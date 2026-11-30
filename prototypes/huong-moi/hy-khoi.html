@@ -117,9 +117,23 @@ label:has(:focus-visible){outline:3px solid var(--man);outline-offset:3px}
 .ca{grid-column:1/-1}
 .muc{grid-column:1/-1;font-size:clamp(34px,10vw,56px);text-align:center;padding-top:20px}
 .nguoi h2{color:var(--son)}
+
+.lop-rung{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.lop-rung i{position:absolute;top:0;display:block;background:var(--mau)}
+.lop-rung i.canh{border-radius:80% 0 80% 0}
+.lop-rung i.giay{border-radius:1px}
+.lop-rung i.bot{border-radius:50%;background:transparent;border:1.5px solid var(--mau)}
+.lich{margin-top:34px;max-width:420px}
+.thang{font-weight:700;text-align:center;margin-bottom:12px}
+.o-ngay{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:15px;align-items:center}
+.o-ngay>*{min-height:40px;display:grid;place-items:center}
+.o-ngay b{font-size:13px;opacity:.75}
+.o-ngay .cuoi i{font-style:normal;font-weight:700;display:grid;place-items:center;width:40px;height:40px}
+.lich{width:100%;margin-inline:auto;background:var(--nga);color:var(--man);border-radius:2px;padding:16px 10px}
+.o-ngay .cuoi i{background:var(--son);color:var(--nga)}
 </style>
 </head>
-<body>
+<body data-rung="giay" data-mau="#c4210f,#e4604f,#f6d3cb,#3a0b12">
 <section class="bia">
   <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
   <div class="nha t"><h3>Nhà trai</h3><p>Ông Trần Văn Hải<br>Bà Lê Thị Tâm</p><p class="so">09:00</p><p>Lễ vu quy tại tư gia nhà gái</p></div>
@@ -140,12 +154,13 @@ label:has(:focus-visible){outline:3px solid var(--man);outline-offset:3px}
   <div class="nha g"><h3>Nhà gái</h3><p>Ông Nguyễn Phước<br>Bà Hồ Ngọc Lan</p><p class="so">17:30</p><p>Tiệc cưới tại nhà hàng Bên Sông</p></div>
   <div class="chan-bia">
     <p>Lễ thành hôn, 24 tháng 10 năm 2027</p>
-    <button class="nut" type="button" id="ghep">Mở thiệp</button>
+    <button class="nut" type="button" id="ghep" data-mo-thiep>Mở thiệp</button>
   </div>
 </section>
 
 <main class="luoi" id="thiep">
-  <div class="o rong son"><h2>Lễ thành hôn</h2><p class="loi">Chủ Nhật, 24 tháng 10 năm 2027, nhằm ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan.</p></div>
+  <div class="o rong son"><h2>Lễ thành hôn</h2><p class="loi">Chủ Nhật, 24 tháng 10 năm 2027, nhằm ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan.</p>
+    <div class="lich" data-lich="2027-10-24"></div></div>
   <div class="rong ca">
   <section class="nguoi trai">
     <figure class="anh " role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></figure>
@@ -192,5 +207,6 @@ nut.addEventListener('click', () => {
 });
 document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
 </script>
+<script src="song-dong.js"></script>
 </body>
 </html>

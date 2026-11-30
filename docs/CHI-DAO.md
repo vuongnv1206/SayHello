@@ -21,6 +21,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 - 30/11: **mỗi ảnh một chỗ**, không dồn ảnh đẹp vào một cụm.
 - 30/11: **tiêu đề là lời thiệp cưới**, không lạc đề hay làm màu theo chủ đề; chủ yếu vẫn là thiệp cưới online.
 - 30/11: chạy trên máy bình thường, **không cần Docker**.
+- 30/11: gửi `thiepcuoithangtrang.web.app` làm ví dụ mẫu đẹp; cần **nhiều mẫu sáng tạo, không lặp**, không sao chép một mẫu (`docs/de-xuat/chuan-dep-va-bien-the.md`).
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 

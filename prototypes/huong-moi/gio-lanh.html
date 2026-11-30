@@ -124,9 +124,22 @@ button{cursor:pointer}
 .anh{border-radius:999px 999px 0 0}
 .anh.ngang{border-radius:0}
 .cam-on.cuoi{max-width:none;background:#fff8f2;padding-inline:max(24px,calc(50% - 286px))}
+
+.lop-rung{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.lop-rung i{position:absolute;top:0;display:block;background:var(--mau)}
+.lop-rung i.canh{border-radius:80% 0 80% 0}
+.lop-rung i.giay{border-radius:1px}
+.lop-rung i.bot{border-radius:50%;background:transparent;border:1.5px solid var(--mau)}
+.lich{margin-top:34px;max-width:420px}
+.thang{font-weight:700;text-align:center;margin-bottom:12px}
+.o-ngay{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:15px;align-items:center}
+.o-ngay>*{min-height:40px;display:grid;place-items:center}
+.o-ngay b{font-size:13px;opacity:.75}
+.o-ngay .cuoi i{font-style:normal;font-weight:700;display:grid;place-items:center;width:40px;height:40px}
+.o-ngay .cuoi i{background:#ffd84d;border-radius:50%;box-shadow:0 0 0 5px #fbdcc4}
 </style>
 </head>
-<body>
+<body data-rung="canh" data-mau="#ee5d6c,#ff9a62,#ffd84d,#a8417f">
 <section class="bia" id="bia" data-gio="0">
   <div class="troi">
     <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
@@ -144,7 +157,7 @@ button{cursor:pointer}
       <button type="button" aria-pressed="false"><b>11:00</b>Thành hôn</button>
       <button type="button" aria-pressed="false"><b>17:30</b>Tiệc cưới</button>
     </div>
-    <a class="nut mo" href="#thiep">Mở thiệp</a>
+    <a class="nut mo" href="#thiep" data-mo-thiep>Mở thiệp</a>
   </div>
 </section>
 
@@ -152,6 +165,7 @@ button{cursor:pointer}
   <div class="khoi">
     <h2>Lễ thành hôn</h2>
     <p class="loi">Ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan cùng chung vui.</p>
+    <div class="lich" data-lich="2027-10-24"></div>
   </div>
   <section class="nguoi trai">
     <figure class="anh " role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></figure>
@@ -224,5 +238,6 @@ troi.addEventListener('click', () => { if (!daKeo) chon((gio + 1) % 3); daKeo = 
 chon(0);
 document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
 </script>
+<script src="song-dong.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@ Ba subagent brainstorm theo yêu cầu chủ dự án. Đây là **đề xuất,
 
 | Tệp | Nội dung |
 |---|---|
+| `chuan-dep-va-bien-the.md` | **Đọc trước:** chuẩn đẹp rút từ mẫu chủ dự án khen, và công thức để nhiều mẫu không lặp |
 | `phe-binh-18-mau.md` | 7 nguyên nhân gốc, chấm 18 mẫu (đề xuất giữ 1, làm lại 5, xoá 12), quy tắc thiết kế, trang chủ |
 | `y-tuong-cuoi-duong-dai.md` | 6 ý: Hỷ Khối, Giờ Lành, Khăn Voan… |
 | `y-tuong-tuong-tac.md` | 6 ý: Tháp Ly, Hai Dấu Vân, Đường Rước Dâu… |
@@ -16,3 +17,4 @@ Các báo cáo viết trước khi chủ dự án chốt hai luật mới (mỗi
 
 1. Chọn hướng nào trong ba bản thử để dựng thành mẫu thật.
 2. Có xoá bớt mẫu cũ theo bảng chấm không. Chưa mẫu nào bị xoá.
+3. Có cho cánh hoa rơi liên tục không (đang trái ràng buộc chuyển động).
