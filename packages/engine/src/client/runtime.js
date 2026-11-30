@@ -125,7 +125,7 @@ export async function boot(theme) {
     get topic() { return activeTopic; },
     setTopic: id => applyTopic(id, true),
     wishes: [],
-    backend: createBackend({ sheetUrl: data.sheetUrl, slug: data.slug }),
+    backend: createBackend({ apiUrl: data.apiUrl, sheetUrl: data.sheetUrl, slug: data.slug }),
     on(ev, fn) { (listeners[ev] ||= []).push(fn); },
     emit(ev, x) { (listeners[ev] || []).forEach(fn => { try { fn(x); } catch (e) { console.error(e); } }); },
     scene: id => document.getElementById(id),

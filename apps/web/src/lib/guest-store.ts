@@ -1,0 +1,27 @@
+// Gọi các hàm Postgres trong supabase/migrations/ bằng khoá bí mật. Chỉ chạy trên máy chủ.
+import "server-only";
+
+function config() {
+  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
+  const key = process.env.SUPABASE_SECRET_KEY;
+  return url && key ? { url, key } : null;
+}
+
+export const guestStoreReady = () => config() !== null;
+
+export async function callGuestFunction<T>(name: "submit_rsvp" | "submit_wish" | "list_wishes", args: Record<string, unknown>): Promise<T> {
+  const env = config();
+  if (!env) throw new Error("Chưa cấu hình SUPABASE_URL và SUPABASE_SECRET_KEY");
+  const headers: Record<string, string> = { apikey: env.key, "Content-Type": "application/json" };
+  // Khoá service_role kiểu cũ là JWT và phải gửi thêm ở Authorization; khoá sb_secret_ thì không phải JWT
+  if (env.key.startsWith("eyJ")) headers.Authorization = `Bearer ${env.key}`;
+  const response = await fetch(`${env.url}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(args),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Supabase ${name}: HTTP ${response.status} ${(await response.text()).slice(0, 300)}`);
+  return (await response.json()) as T;
+}

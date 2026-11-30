@@ -8,3 +8,4 @@ export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
 export { rsvpForm, wishForm, wishList, countdown, quickInfo } from './blocks.js';
 export { renderDocument } from './render.js';
+export { parseGuestInput, isInviteSlug } from './guest-input.js';

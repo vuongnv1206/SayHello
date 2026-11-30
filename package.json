@@ -13,14 +13,15 @@
     "start": "npm run start -w @sayhello/web",
     "lint": "npm run lint -w @sayhello/web",
     "typecheck": "npm run typecheck -w @sayhello/web",
-    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js",
+    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js && node --test tests/db.test.mjs",
     "test:smoke": "node tests/smoke.mjs http://localhost:3000",
+    "test:api": "node tests/guest-api.mjs",
     "test:e2e": "node tests/e2e/run.mjs --tier=all",
-    "db:start": "supabase start",
-    "db:stop": "supabase stop",
-    "db:reset": "supabase db reset"
+    "db:local": "node supabase/local.mjs",
+    "db:push": "supabase db push"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "next": "16.4.6",
     "playwright": "^1.63.0",
     "supabase": "^2.0.0"
