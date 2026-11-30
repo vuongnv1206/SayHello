@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Màu nền ứng dụng (trình sửa, bảng điều khiển), xem docs/DESIGN.md */
+/* Màu nền ứng dụng, xem docs/DESIGN.md */
 :root {
-  --background: #f6f2ec;
-  --foreground: #26211d;
-  --accent: #8e1b2c;
+  --background: #14110f;
+  --foreground: #f4ede1;
+  --accent: #d9a86c;
 }
 
 @theme inline {
@@ -14,12 +14,8 @@
   --font-sans: var(--font-vn), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #14110f;
-    --foreground: #f4ede1;
-    --accent: #d9a86c;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -28,8 +24,39 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Bộ lọc giọng lời mời ở trang bộ sưu tập: thuần CSS, không cần JavaScript */
+/* Quầng sáng ấm trôi chậm một lượt sau lưng trang chủ */
+.trang-chu {
+  position: relative;
+  isolation: isolate;
+}
+.trang-chu::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(217, 168, 108, 0.16), transparent 38%),
+    radial-gradient(circle at 76% 58%, rgba(142, 27, 44, 0.24), transparent 42%);
+  animation: troi-sang 24s ease-in-out 1 both;
+}
+@keyframes troi-sang {
+  to {
+    transform: translate(5%, -3%) rotate(6deg);
+  }
+}
+
+/* Bộ lọc giọng lời mời: thuần CSS, không cần JavaScript */
 .gallery:has(#tone-trang-trong:checked) article:not([data-voice="trang-trong"]),
 .gallery:has(#tone-than-mat:checked) article:not([data-voice="than-mat"]) {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .trang-chu::before {
+    animation: none;
+  }
 }

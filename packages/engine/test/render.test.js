@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defineTheme, renderDocument, buildContext, graphemes, html, toStr, plain, qrUrl, pickMotion, measureFps, bindContextLoss, fmt } from '../src/index.js';
+import { defineTheme, renderDocument, buildContext, graphemes, html, toStr, plain, qrUrl, pickMotion, measureFps, bindContextLoss, fmt, VOICES, rsvpForm } from '../src/index.js';
 
 const invite = {
   slug: 'thu', date: '2027-11-20T18:00:00+07:00', city: 'Hà Nội',
@@ -157,4 +157,28 @@ test('qrUrl: ưu tiên qr sẵn có, dựng VietQR khi đủ bankCode/number, r�
     qrUrl({ bankCode: 'VCB', number: '0123456789', name: 'TRAN GIA HUY' }, 'Mung cuoi'),
     'https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=TRAN%20GIA%20HUY&addInfo=Mung%20cuoi'
   );
+});
+
+test('VOICES: không chứa emoji bị cấm và không chứa sáo ngữ/chữ Anh R1', () => {
+  const forbiddenEmoji = /[\u{1F300}-\u{1FAFF}\u2764\u2665]/u;
+  const bannedPhrases = /(SAVE THE DATE|OUR LOVE STORY|Đạo diễn|Duyên Số|Thời lượng|Trọn đời|hạnh phúc mãi mãi|hai đầu thương nhớ|RSVP|Wedding)/i;
+  for (const tone of ['than-mat', 'trang-trong']) {
+    const dict = VOICES[tone];
+    assert.ok(dict, `Thiếu giọng ${tone}`);
+    for (const [key, value] of Object.entries(dict)) {
+      assert.doesNotMatch(value, forbiddenEmoji, `VOICES['${tone}'].${key} chứa emoji bị cấm`);
+      assert.doesNotMatch(value, bannedPhrases, `VOICES['${tone}'].${key} chứa cụm bị cấm R1`);
+    }
+  }
+});
+
+test('rsvpForm: hỗ trợ noteLabel và notePlaceholder tuỳ chỉnh và giữ mặc định tiếng Việt', () => {
+  const ctx = buildContext(theme, invite);
+  const custom = toStr(rsvpForm(ctx, { noteLabel: 'Bài hát yêu cầu', notePlaceholder: 'Tên bài hát…' }));
+  assert.match(custom, /<span>Bài hát yêu cầu<\/span>/);
+  assert.match(custom, /placeholder="Tên bài hát…"/);
+
+  const fallback = toStr(rsvpForm(ctx));
+  assert.match(fallback, /<span>Ghi chú<\/span>/);
+  assert.match(fallback, /placeholder="Ăn chay, đi cùng em bé, cần xe đưa đón…"/);
 });

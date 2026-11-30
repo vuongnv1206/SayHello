@@ -1,0 +1,781 @@
+/* Mẫu 08: Hành Lang Triển Lãm Ngang — 5-Station Horizontal Wall (Desktop) / Vertical (Mobile) */
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate,
+.theme-hanh-lang-trien-lam-ngang .sh-scene {
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+}
+
+/* ── Gate (Lối vào triển lãm) ── */
+.theme-hanh-lang-trien-lam-ngang .sh-gate {
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 32px);
+  overflow-y: auto;
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1), transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate.is-entering,
+.theme-hanh-lang-trien-lam-ngang .sh-gate.is-open {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-wrap {
+  width: min(940px, 100%);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-plaque {
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(20px, 3vw, 36px);
+  display: grid;
+  gap: 20px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-mono {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  letter-spacing: 0.05em;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-media {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--sh-soft);
+  background: var(--sh-bg);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-copy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-guest {
+  margin: 0;
+  font-size: 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-names {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-names em {
+  font-style: italic;
+  color: var(--sh-accent);
+  font-weight: 400;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-date {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-lunar,
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-venue {
+  margin: 0;
+  font-size: max(14px, 0.9375rem);
+  color: color-mix(in srgb, var(--sh-ink) 84%, transparent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-open-btn {
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-hint {
+  margin: 0;
+  font-size: max(13px, 0.8125rem);
+  color: color-mix(in srgb, var(--sh-ink) 78%, transparent);
+}
+
+@media (max-width: 720px) {
+  .theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-media {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-gate .hl-gate-media img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ── Persistent Top Exhibition Rail ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--sh-surface);
+  border-bottom: 1px solid var(--sh-soft);
+  padding: 10px clamp(14px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-brand {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-brand-pair {
+  font-family: var(--sh-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-room-tag {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  color: var(--sh-accent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-nav-btn,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-arrow-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 4px;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+  font-size: max(13px, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-nav-btn.is-active {
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+  border-color: var(--sh-accent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-rail-rsvp {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: max(14px, 0.9375rem);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-nav-btn:focus-visible,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-arrow-btn:focus-visible {
+  outline: 3px solid var(--sh-accent);
+  outline-offset: 2px;
+}
+
+/* ── Desktop Horizontal Wall Track (>= 900px) ── */
+@media (min-width: 900px) {
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-viewport {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    /* proximity: mandatory kéo ngược trạm khi trình duyệt cuộn tới một ô ở trạm khác (tìm trong trang, scrollIntoView) */
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-track {
+    display: flex;
+    align-items: stretch;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+    min-height: calc(100svh - 76px);
+  }
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station {
+  padding: clamp(24px, 3.6vw, 48px) clamp(16px, 4vw, 48px) clamp(48px, 6vw, 72px);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station-inner {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station-head {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station-num,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-kicker,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-meta-label {
+  margin: 0;
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station-title {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+/* ── Station 01: Centerpiece Wedding Card ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-spread {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-card {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(22px, 3vw, 36px);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-placard-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-names {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-names em {
+  font-style: italic;
+  color: var(--sh-accent);
+  font-weight: 400;
+  margin: 0 0.14em;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-rule {
+  height: 1px;
+  background: var(--sh-soft);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-meta-strong {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-meta-sub,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-lunar {
+  margin: 2px 0 0;
+  font-size: max(14px, 0.9375rem);
+  color: color-mix(in srgb, var(--sh-ink) 84%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-lunar {
+  color: var(--sh-accent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-cd {
+  justify-content: flex-start;
+  padding: 12px 0;
+  border-top: 1px solid var(--sh-soft);
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-cd b {
+  font-family: var(--sh-font-mono);
+  font-size: 26px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-cd span {
+  font-size: max(13px, 0.8125rem);
+  opacity: 1;
+  color: color-mix(in srgb, var(--sh-ink) 80%, transparent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-actions .sh-btn,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ghost-btn {
+  min-height: 48px;
+  border-radius: 4px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ghost-btn {
+  min-height: 44px;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+}
+
+/* ── Artwork Framing & Dolly ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  margin: 0;
+  background: var(--sh-surface);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  transform: translate3d(var(--dolly, 0px), 0, 0);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-img-wrap {
+  overflow: hidden;
+  background: var(--sh-bg);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  aspect-ratio: 3 / 4;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork figcaption {
+  display: grid;
+  gap: 4px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-plate-code {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-plate-title {
+  font-size: max(14px, 0.9375rem);
+  line-height: 1.45;
+}
+
+/* ── Station 02: Families & Events ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-fam-grid,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-grid,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s4-grid,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s5-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-fam-card,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-card,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wish-panel,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-gift-panel,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-rsvp-desk,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-closing-plaque,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-card {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(18px, 2.5vw, 28px);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-fam-card h3,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-card h3,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-item h3 {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-fam-card p,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-card p,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-item p,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-thanks-text,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-lead {
+  margin: 0;
+  font-size: 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-time {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.875rem);
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ── Station 03: Exhibition Wall & Story ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-wall {
+  display: grid;
+  gap: 12px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-item {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-year {
+  font-family: var(--sh-font-mono);
+  font-size: max(14px, 0.9375rem);
+  font-weight: 700;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Station 04 & 05: Guestbook, Gift, RSVP & Closing ── */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-accounts {
+  display: grid;
+  gap: 16px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-card {
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-num {
+  font-family: var(--sh-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-thanks-frame .hl-img-wrap img {
+  max-height: 360px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-closing-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .hl-closing-sign {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Form contrast & sizing */
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+  border-radius: 4px;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-form :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--sh-ink) 74%, transparent);
+  font-size: max(14px, 0.875rem);
+  opacity: 1;
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-field > span,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-pick legend {
+  font-size: max(14px, 0.875rem);
+  opacity: 1;
+  color: color-mix(in srgb, var(--sh-ink) 86%, transparent);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-choice span,
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-pick span {
+  border-radius: 4px;
+  font-size: max(14px, 0.9375rem);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-form .sh-btn {
+  border-radius: 4px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-wish {
+  padding: 12px;
+  border: 1px solid var(--sh-soft);
+  background: var(--sh-bg);
+}
+
+.theme-hanh-lang-trien-lam-ngang .sh-scene .sh-wish b {
+  font-size: max(14px, 0.9375rem);
+}
+
+/* ── Structural Differentiation per data-topic ── */
+
+/* Topic 1: bao-tang-my-thuat (Double archival mat, brass offset placard, 3-col 3:4 wall) */
+html[data-topic="bao-tang-my-thuat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  padding: 14px;
+  border: 1px solid var(--sh-foil);
+  outline: 1px solid var(--sh-soft);
+  outline-offset: -7px;
+  border-radius: 2px;
+}
+html[data-topic="bao-tang-my-thuat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork figcaption {
+  padding-left: 10px;
+  border-left: 3px solid var(--sh-foil);
+}
+html[data-topic="bao-tang-my-thuat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Topic 2: phong-tranh-duong-dai (White Cube frameless bleed, reversed Station 01 order, asymmetric aspect cadence) */
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-media {
+  order: -1;
+}
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-card {
+  border: 0;
+  border-bottom: 2px solid var(--sh-ink);
+  border-radius: 0;
+}
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  padding: 0;
+  border: 0;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-frame:nth-child(3n+1) .hl-img-wrap img {
+  aspect-ratio: 4 / 3;
+}
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-frame:nth-child(3n+2) .hl-img-wrap img {
+  aspect-ratio: 1 / 1;
+}
+html[data-topic="phong-tranh-duong-dai"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-frame:nth-child(3n) .hl-img-wrap img {
+  aspect-ratio: 3 / 4;
+}
+
+/* Topic 3: gac-xep-go-am (1-col centered alcove Station 01, warm wall wash, arched frames, 2-col wall) */
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-spread {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 740px;
+  text-align: center;
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-card {
+  text-align: center;
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-card .sh-cd,
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-actions {
+  justify-content: center;
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station {
+  background-image: radial-gradient(ellipse 64% 38% at 50% 0%, rgba(216, 162, 94, 0.14), transparent 70%);
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  padding: 12px;
+  border-radius: 16px 16px 4px 4px;
+  border: 2px solid color-mix(in srgb, var(--sh-foil) 48%, transparent);
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork .hl-img-wrap {
+  border-radius: 12px 12px 2px 2px;
+}
+html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Topic 4: nha-kinh-thuc-vat (Mullion iron grid, octagonal clip-path frames, vertical-rl tags, architectural ledger desk) */
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station {
+  background-image:
+    linear-gradient(to right, rgba(27, 35, 30, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 35, 30, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  padding: 12px;
+  border: 1px solid var(--sh-ink);
+}
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork .hl-img-wrap {
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+}
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork figcaption {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-plate-code {
+  writing-mode: vertical-rl;
+}
+html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-rsvp-desk {
+  border-left: 0;
+  border-right: 0;
+  border-top: 2px solid var(--sh-ink);
+  border-bottom: 2px solid var(--sh-ink);
+  border-radius: 0;
+}
+
+/* ── Mobile Seamless Vertical Scroll (< 900px & 320px) ── */
+@media (max-width: 899px) {
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-topbar {
+    position: static;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-arrow-btn {
+    display: none;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-viewport {
+    overflow: visible;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-station {
+    padding: 20px 14px 28px;
+    border-bottom: 1px solid var(--sh-soft);
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-spread,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s1-meta,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-fam-grid,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-ev-grid,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid,
+  html[data-topic="bao-tang-my-thuat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid,
+  html[data-topic="gac-xep-go-am"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-story-list,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s4-grid,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-s5-grid,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-acc-card {
+    justify-items: start;
+  }
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+    transform: none !important;
+  }
+  html[data-topic="nha-kinh-thuc-vat"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-plate-code {
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* ── Reduced Motion & Lite Mode Parity ── */
+html[data-motion="lite"] .theme-hanh-lang-trien-lam-ngang .sh-gate,
+html[data-motion="lite"] .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+  transition-duration: 0.01ms !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-hanh-lang-trien-lam-ngang .sh-gate,
+  .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-artwork {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

@@ -16,7 +16,10 @@
 ├── apps/web/
 │   ├── next.config.ts                  # cacheComponents, trailingSlash, transpilePackages
 │   ├── scripts/sync-engine.mjs         # packages/* -> public/_e/ + themes.generated.ts
-│   ├── src/app/page.tsx                # Trang bộ sưu tập /
+│   ├── src/app/page.tsx                # Trang chủ / (khung điện thoại chạy thiệp thật, thử tên)
+│   ├── src/components/showcase.tsx     # Phần tương tác của trang chủ (client)
+│   ├── src/app/thu/[theme]/route.ts    # /thu/<mẫu>/?chu=&dau=&ngay= dựng lúc có yêu cầu
+│   ├── public/posters/                 # Ảnh bìa từng mẫu (tests/make-posters.mjs)
 │   ├── src/app/demo/[theme]/route.ts          # /demo/<mẫu>/ (nhận ?topic=)
 │   ├── src/app/demo/[theme]/[topic]/route.ts  # /demo/<mẫu>/<chủ đề>/
 │   ├── src/lib/                        # theme-types.ts, themes.ts, themes.generated.ts (tự sinh)

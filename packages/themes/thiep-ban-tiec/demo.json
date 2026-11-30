@@ -1,0 +1,127 @@
+{
+  "slug": "demo-thiep-ban-tiec",
+  "groom": {
+    "short": "Gia Minh",
+    "full": "Vũ Gia Minh",
+    "bio": "Bếp trưởng tiệm bánh thủ công, chuộng bữa tiệc tối ấm áp bên ánh nến."
+  },
+  "bride": {
+    "short": "Khánh Vy",
+    "full": "Trịnh Khánh Vy",
+    "bio": "Người phụ trách mỹ thuật bàn tiệc và thiệp viết tay đặt bàn."
+  },
+  "order": "groom-first",
+  "city": "TP. Hồ Chí Minh",
+  "date": "2027-12-18T18:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Vũ Đình Khôi",
+      "mother": "Nguyễn Thị Thanh Hương",
+      "address": "Phường Thảo Điền,\nTP. Thủ Đức, TP. Hồ Chí Minh"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Trịnh Hữu Nghĩa",
+      "mother": "Phan Ngọc Bích",
+      "address": "Phường Đa Kao,\nQuận 1, TP. Hồ Chí Minh"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ Gia Tiên & Trà Chiều",
+      "date": "2027-12-18T09:30:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Số 16 Nguyễn Văn Thủ, Đa Kao, Quận 1, TP. Hồ Chí Minh",
+      "lunar": "Nhằm ngày 21 tháng 11 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc Tối Thân Mật",
+      "date": "2027-12-18T18:30:00+07:00",
+      "venue": "Khu Vườn Hoa Sữa",
+      "address": "Số 88 Xuân Thủy, Thảo Điền, TP. Hồ Chí Minh",
+      "lunar": "Nhằm ngày 21 tháng 11 năm Đinh Mùi",
+      "main": true
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc tối thân mật",
+      "address": "Số 88 Xuân Thủy, Thảo Điền, TP. Hồ Chí Minh",
+      "coords": "10.8038,106.7341"
+    },
+    {
+      "label": "Tư gia nhà gái",
+      "address": "Số 16 Nguyễn Văn Thủ, Đa Kao, Quận 1, TP. Hồ Chí Minh",
+      "coords": "10.7897,106.6989"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh2.jpg",
+    "bride": "images/anh3.jpg",
+    "album": [
+      "images/anh1.jpg",
+      "images/anh2.jpg",
+      "images/anh3.jpg",
+      "images/anh4.jpg",
+      "images/anh5.jpg",
+      "images/anh6.jpg"
+    ],
+    "captions": [
+      "Bàn tiệc dài dưới tán cây xanh",
+      "Thẻ tên khách gấp trên đĩa gốm",
+      "Buổi thử thực đơn chiều cuối tuần",
+      "Khoảnh khắc bên khung cửa kính",
+      "Hoa trắng và khăn ăn vải lanh",
+      "Sổ lưu bút mở sẵn trang đầu"
+    ],
+    "thanks": "images/anh6.jpg",
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "VU GIA MINH"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "ACB",
+      "bankCode": "ACB",
+      "number": "0000000000",
+      "name": "TRINH KHANH VY"
+    }
+  ],
+  "story": [
+    {
+      "year": "2023",
+      "title": "Bữa tối tám người ở Thảo Điền",
+      "text": "Hai đứa ngồi đối diện qua tấm thẻ tên viết tay trên bàn gỗ sồi."
+    },
+    {
+      "year": "2026",
+      "title": "Thực đơn chung một mái nhà",
+      "text": "Cùng chọn từng món ăn và dành một chỗ ngồi riêng cho mỗi người bạn quý."
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời gia đình và khách quý họ nhà gái",
+      "events": [0],
+      "note": "Đón khách dự lễ gia tiên từ 09:00 tại số 16 Nguyễn Văn Thủ"
+    }
+  ],
+  "texts": {
+    "menu": [
+      { "course": "Món 01 · Khai vị", "dish": "Gỏi bưởi tôm càng và lá bạc hà" },
+      { "course": "Món 02 · Món chính", "dish": "Cá tầm nướng lá chuối sốt tiêu xanh" },
+      { "course": "Món 03 · Tráng miệng", "dish": "Chè nhãn nhục hạt sen đường phèn" }
+    ]
+  }
+}

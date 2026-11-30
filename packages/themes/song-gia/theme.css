@@ -145,7 +145,12 @@
   font-size: max(13px, 0.9rem);
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 220ms var(--sh-ease-tactile), color 220ms var(--sh-ease-tactile);
+}
+.theme-song-gia .sg-pill:focus-visible {
+  outline: 3px solid var(--sh-accent);
+  outline-offset: 2px;
 }
 .theme-song-gia .sg-pill.is-active {
   background: var(--sh-accent);
@@ -339,7 +344,7 @@
    ================================================================= */
 
 /* --- Gốm sứ: viền men đôi, chân dung trong lòng đĩa tròn --- */
-html[data-topic="gom-su"] .theme-song-gia :is(.sg-col, .sg-converge) {
+html[data-topic="gom-su"] .theme-song-gia :is(.sg-gate-center, .sg-col, .sg-converge) {
   border: 2px solid var(--sh-accent);
   border-radius: 34px;
   box-shadow: inset 0 0 0 5px var(--sh-surface), inset 0 0 0 6px color-mix(in srgb, var(--sh-accent) 55%, transparent);
@@ -360,6 +365,27 @@ html[data-topic="gom-su"] .theme-song-gia .sg-ev-card { border-radius: 22px 22px
 html[data-topic="gom-su"] .theme-song-gia :is(.sg-ev-top, .sg-ev-links) { justify-content: center; }
 
 /* --- Hai thành phố: đường nối hai điểm, thẻ bản đồ, lịch lễ là chặng đường --- */
+html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-seam {
+  width: 0;
+  background: transparent;
+  border-left: 2px dashed var(--sh-foil);
+}
+html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-gate-center {
+  border-radius: 4px;
+  border-width: 6px 1px 1px;
+  border-top-color: var(--sh-accent);
+}
+html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-gate-center h1::after {
+  content: "";
+  display: block;
+  width: min(220px, 78%);
+  height: 12px;
+  margin: 12px auto 0;
+  background:
+    radial-gradient(circle at 6px 6px, var(--sh-accent) 0 5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 6px) 6px, transparent 0 2px, var(--sh-accent) 3px 5px, transparent 6px),
+    repeating-linear-gradient(90deg, var(--sh-foil) 0 8px, transparent 8px 14px) center / calc(100% - 28px) 2px no-repeat;
+}
 html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-head::after {
   content: "";
   width: min(280px, 80%);

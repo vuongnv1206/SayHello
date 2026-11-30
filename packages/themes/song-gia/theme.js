@@ -87,7 +87,7 @@ export default defineTheme({
         '--sh-ink': '#1F2226',
         '--sh-accent': '#3D5A4C',
         '--sh-accent-ink': '#F5F2EC',
-        '--sh-foil': '#A84632',
+        '--sh-foil': '#9E3E2B',
         '--sh-soft': 'rgba(31, 34, 38, 0.16)',
         '--sh-panel': '#EAE5DC',
         '--sh-font-display': "'Newsreader', Georgia, serif",

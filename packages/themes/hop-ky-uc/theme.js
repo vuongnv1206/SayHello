@@ -52,7 +52,7 @@ export default defineTheme({
         '--sh-surface': '#FBF8F2',
         '--sh-ink': '#1F2420',
         '--jb-box-ink': '#FBF8F2',
-        '--sh-accent': '#8D6A32',
+        '--sh-accent': '#805E29',
         '--sh-accent-ink': '#FBF8F2',
         '--sh-foil': '#C9A461',
         '--sh-soft': 'rgba(31, 36, 32, 0.16)',
@@ -133,8 +133,14 @@ export default defineTheme({
       label: 'Bộ thẻ thiệp cưới',
       provides: ['when', 'where', 'map', 'countdown', 'album'],
       render: ctx => {
-        const { names: n, date, city, main, events, places, families, album, captions, texts: t, guest, img } = ctx;
-        const cards = album.length ? album.map((src, i) => ({ src, cap: captions[i] || `Khoảnh khắc 0${i + 1}` })) : [{ src: img('hero', 0), cap: n.pair }];
+        const { names: n, date, city, main, events, places, families, album, captions, story, texts: t, guest, img } = ctx;
+        const cards = album.length
+          ? album.map((src, i) => ({
+              src,
+              cap: captions[i] || `Khoảnh khắc 0${i + 1}`,
+              sub: story[i]?.text || places[i % Math.max(1, places.length)]?.label || main?.venue || city || fmt.long(date),
+            }))
+          : [{ src: img('hero', 0), cap: n.pair, sub: main?.venue || city || fmt.long(date) }];
         const placeFor = ev => places.find(p => p.address && ev.address && p.address === ev.address) || places[0];
         return html`
           <div class="jb-shell">
@@ -193,7 +199,7 @@ export default defineTheme({
                       <p class="jb-kicker">Mặt sau tấm ảnh</p>
                       <h3 data-deck-back-title>${cards[0].cap}</h3>
                       <p class="jb-back-note">${n.first} &amp; ${n.second} · ${fmt.dots(date)}</p>
-                      <p class="jb-back-sub">Lưu giữ trong hộp ký ức ngày chung đôi.</p>
+                      <p class="jb-back-sub" data-deck-back-sub>${cards[0].sub}</p>
                     </div>
                   </div>
                 </div>
@@ -247,6 +253,7 @@ export default defineTheme({
         const imgEl = el.querySelector('[data-deck-img]');
         const capEl = el.querySelector('[data-deck-cap]');
         const backEl = el.querySelector('[data-deck-back-title]');
+        const backSubEl = el.querySelector('[data-deck-back-sub]');
         const countEl = el.querySelector('[data-deck-count]');
         const flipper = el.querySelector('[data-flipper]');
         const flipBtn = el.querySelector('[data-flip]');
@@ -256,6 +263,7 @@ export default defineTheme({
           if (imgEl) { imgEl.src = item.src; imgEl.alt = item.cap; }
           if (capEl) capEl.textContent = item.cap;
           if (backEl) backEl.textContent = item.cap;
+          if (backSubEl) backSubEl.textContent = item.sub || '';
           if (countEl) countEl.textContent = `${idx + 1} / ${cards.length}`;
         };
 

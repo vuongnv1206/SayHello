@@ -22,7 +22,7 @@ export default defineTheme({
   themeColor: '#2B0F1A',
   tagline: 'Đĩa than bìa gập: lời mời ở bìa trong, chương trình cưới là danh sách bài.',
   fonts: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap',
-  gateMs: 600,
+  gateMs: 450,
   moment: {
     id: 'sleeve-unsheathe',
     verb: 'slide',

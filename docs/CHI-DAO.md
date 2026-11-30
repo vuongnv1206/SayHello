@@ -20,7 +20,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 
-- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (10 mẫu).
+- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (18 mẫu).
 - Site tĩnh cũ (10 mẫu, studio, đặt thiệp, bán hàng, Apps Script) đã xoá; còn trong lịch sử git trước lần cấu trúc lại.
 - **Photobooth**: đã duyệt ("tạm ổn"), đã đạt chuẩn kiểm thử. Giữ đếm 3-2-1; nút "Xem thiệp ngay" mở trong `<= 900ms` (ngoại lệ chủ dự án đồng ý ngày 26/11/2026).
 - **Thẻ Lên Máy Bay**, **Album Nhạc**: đã dựng thành mẫu, mỗi mẫu 4 chủ đề, đang chờ chủ dự án duyệt. Bản thử gốc còn ở `prototypes/` để đối chiếu.
@@ -33,14 +33,14 @@ Chủ dự án giao mục tiêu ngày 26/11/2026: **triển khai hết các ý t
 
 | # | Người làm | Việc (đặc tả trong `docs/DESIGN-BRIEF.md`) | Xong khi | Trạng thái |
 |---|---|---|---|---|
-| 1 | Claude (subagent) | Mẫu 06 `an-ban-kho-lon` | Đạt `tests/preview-theme.mjs`, đã tích hợp | Đang làm |
-| 2 | Claude (subagent) | Mẫu 09 `so-tay-nien-lich` | như trên | Đang làm |
-| 3 | Claude (subagent) | Mẫu 07 `giay-can-xep-lop` | như trên | Đang làm |
-| 4 | Claude (subagent) | Mẫu 04 `binh-phong-tam-boi` | như trên | Đang làm |
-| 5 | **agy** | Mẫu 05 `bang-phim-tiep-xuc` | Đạt `tests/preview-theme.mjs`, báo trong mục Báo cáo | Chờ agy nhận |
-| 6 | **agy** | Mẫu 08 `hanh-lang-trien-lam-ngang` | như trên | Chờ agy nhận |
-| 7 | **agy** | Mẫu 10 `ban-soi-anh-sang` | như trên | Chờ agy nhận |
-| 8 | **agy** | Mẫu 11 `thiep-ban-tiec` | như trên | Chờ agy nhận |
+| 1 | Claude (subagent) | Mẫu 06 `an-ban-kho-lon` | Đạt `tests/preview-theme.mjs`, đã tích hợp | Đã tích hợp |
+| 2 | Claude (subagent) | Mẫu 09 `so-tay-nien-lich` | như trên | Đã tích hợp |
+| 3 | Claude (subagent) | Mẫu 07 `giay-can-xep-lop` | như trên | Đã tích hợp |
+| 4 | Claude (subagent) | Mẫu 04 `binh-phong-tam-boi` | như trên | Đã tích hợp |
+| 5 | agy | Mẫu 05 `bang-phim-tiep-xuc` | Đạt `tests/preview-theme.mjs`, báo trong mục Báo cáo | agy viết, Claude đã tích hợp |
+| 6 | agy | Mẫu 08 `hanh-lang-trien-lam-ngang` | như trên | agy viết, Claude đã tích hợp |
+| 7 | agy | Mẫu 10 `ban-soi-anh-sang` | như trên | agy viết, Claude đã tích hợp |
+| 8 | agy | Mẫu 11 `thiep-ban-tiec` | như trên | agy viết, Claude đã tích hợp |
 | 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Chưa bắt đầu |
 
 ### Cách làm cho phần của agy
@@ -82,4 +82,12 @@ Chủ dự án giao mục tiêu ngày 26/11/2026: **triển khai hết các ý t
 - `the-len-may-bay`: bảng giờ bay lật chữ (nút mở không bị khoá), vé mời mang tên khách, ngày dương và âm lịch, gửi hồi âm thì cuống tách ra và đóng dấu; ảnh qua cửa sổ; hai nhà, QR mừng cưới, lời chúc. Bỏ mây trôi vô hạn và cú thẻ bay xoay.
 - `album-nhac`: kéo đĩa hoặc bấm để mở, lời mời in cố định, mỗi buổi lễ là một bài, hồi âm kèm "bài muốn nghe ở tiệc". Bỏ đĩa quay vòng và lời chạy theo nhạc.
 - Engine: `rsvpForm` nhận thêm `noteLabel`, `notePlaceholder`.
+
+### 27/11/2026: agy hết quota, Claude gộp
+
+Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự án ngày 26/11: giao diện xấu hơn ban đầu, không có gì đặc biệt.
+
+- Trang chủ dựng lại theo bản gốc: nền tối, chữ serif, điện thoại chạy thiệp thật, ô thử tên hai bạn.
+- Giữ của agy: 4 mẫu mới; bìa đổi theo chủ đề ở `thiep-gap-doi`, `hop-ky-uc`, `song-gia`, `chieu-sau`; bỏ hiệu ứng vô hạn ở `cuon-phim`; QR mang tên khách; số tài khoản giả; ngày âm lịch; hai test engine.
+- Không giữ: bản Photobooth bỏ đếm 3-2-1; đổi Album Nhạc và Thẻ Lên Máy Bay; bộ test đòi trang chủ nền sáng và ảnh MD5 duy nhất; `scripts/`, `TEST_INFRA.md`, gói `sharp`. Bản đầy đủ của agy ở ref `refs/backup/agy-truoc-khi-gop` trên máy.
 

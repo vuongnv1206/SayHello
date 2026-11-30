@@ -122,6 +122,15 @@ export default defineTheme({
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;600&display=swap',
   libs: ['three-post'],
   gateMs: 450,
+  moment: {
+    id: 'spotlight-sweep',
+    verb: 'illuminate',
+    verbLabel: 'Bật đèn rọi phòng tranh',
+    trigger: 'click',
+    durationMs: 450,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    reducedFallback: 'instant-fade',
+  },
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', story: 'optional', gift: 'optional', guestbook: 'optional' },
   slots: {
     images: { album: { min: 6, ideal: 14, max: 30, label: 'Ảnh treo trong phòng tranh. Ảnh đầu tiên là bức chính, treo khổ lớn ở tường cuối.' } },
@@ -272,6 +281,16 @@ export default defineTheme({
           (fav || el).querySelector('.ptl-dot')?.classList.add('is-on');
           ctx.emit('reddot', { i: fav ? +fav.dataset.fav - 1 : 0 });
         });
+        if (ctx.guest) {
+          const note = encodeURIComponent(`Mung cuoi ${plain(ctx.guest)}`.slice(0, 50));
+          el.querySelectorAll('.ptl-acc img').forEach(img => {
+            if (/vietqr\.io/.test(img.src)) {
+              img.src = /([?&])addInfo=[^&]*/.test(img.src)
+                ? img.src.replace(/([?&])addInfo=[^&]*/, `$1addInfo=${note}`)
+                : `${img.src}${img.src.includes('?') ? '&' : '?'}addInfo=${note}`;
+            }
+          });
+        }
         el.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
           try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Đã chép'; } catch { b.textContent = b.dataset.copy; }
         }));

@@ -1,0 +1,124 @@
+{
+  "slug": "demo-bang-phim-tiep-xuc",
+  "groom": {
+    "short": "Quốc Bảo",
+    "full": "Trần Quốc Bảo",
+    "bio": "Nhiếp ảnh gia phim đen trắng, thích tự tay rọi từng tờ tiếp xúc trong buồng tối."
+  },
+  "bride": {
+    "short": "Hà Phương",
+    "full": "Ngô Hà Phương",
+    "bio": "Biên tập viên sách ảnh nghệ thuật, lưu giữ mọi cuốn sổ nháp từ những chuyến đi đầu tiên."
+  },
+  "order": "groom-first",
+  "city": "Hà Nội",
+  "date": "2027-10-24T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Trần Minh Tuấn",
+      "mother": "Lê Thu Hương",
+      "address": "Số 24 phố Hàng Bún,\nQuận Ba Đình, Hà Nội"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Ngô Quang Huy",
+      "mother": "Phạm Thanh Tâm",
+      "address": "Số 12 phố Tràng Thi,\nQuận Hoàn Kiếm, Hà Nội"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ Vu Quy",
+      "date": "2027-10-24T09:00:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Số 12 phố Tràng Thi, Hoàn Kiếm, Hà Nội",
+      "lunar": "Nhằm ngày 25 tháng 09 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ Thành Hôn & Tiệc Mừng",
+      "date": "2027-10-24T17:30:00+07:00",
+      "venue": "Nhà khách Chính Phủ",
+      "address": "Số 02 Lê Thạch, Hoàn Kiếm, Hà Nội",
+      "lunar": "Nhằm ngày 25 tháng 09 năm Đinh Mùi",
+      "main": true
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc mừng thành hôn",
+      "address": "Số 02 Lê Thạch, Hoàn Kiếm, Hà Nội",
+      "coords": "21.0258,105.8559"
+    },
+    {
+      "label": "Tư gia nhà gái",
+      "address": "Số 12 phố Tràng Thi, Hoàn Kiếm, Hà Nội",
+      "coords": "21.0268,105.8479"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh2.jpg",
+    "bride": "images/anh3.jpg",
+    "thanks": "images/anh6.jpg",
+    "album": [
+      "images/anh1.jpg",
+      "images/anh2.jpg",
+      "images/anh3.jpg",
+      "images/anh4.jpg",
+      "images/anh5.jpg",
+      "images/anh6.jpg",
+      "images/anh2.jpg",
+      "images/anh4.jpg"
+    ],
+    "captions": [
+      "Ánh nắng xiên qua khung cửa gỗ đầu giờ sáng",
+      "Cuộn phim 35mm ghi lại buổi dạo bộ quanh hồ",
+      "Khoảng lặng trước khi bấm máy ở phòng rọi ảnh",
+      "Bản in thử đầu tiên trên giấy bạc mờ",
+      "Góc bàn trà nơi cả hai chọn ảnh cho thiệp mời",
+      "Hoàng hôn xuống chậm trên con phố cũ",
+      "Khung ảnh cận nét nụ cười ngày thử trang phục",
+      "Tờ ghi chú cuối ngày chuẩn bị cho lễ thành hôn"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "TRAN QUOC BAO"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "NGO HA PHUONG"
+    }
+  ],
+  "story": [
+    {
+      "year": "2023",
+      "title": "Cuộn phim chung đầu tiên",
+      "text": "Hai đứa gặp nhau ở một buổi triển lãm ảnh phim nhỏ cuối tuần và cùng chia sẻ nửa cuộn Ilford còn lại."
+    },
+    {
+      "year": "2025",
+      "title": "Tờ tiếp xúc mang tên hai nhà",
+      "text": "Từ những bức ảnh rọi thử trong phòng tối nhỏ, tụi mình chọn ra tám khung hình gửi đến người thân thương."
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời gia đình họ nhà gái",
+      "events": [0],
+      "note": "Đón khách từ 08:30 sáng tại tư gia số 12 Tràng Thi"
+    }
+  ]
+}

@@ -1,0 +1,1012 @@
+/* Mẫu 05: Bảng Phim Tiếp Xúc & Kính Lúp — Museum-grade Archival Contact Sheet */
+
+.theme-bang-phim-tiep-xuc .sh-scene,
+.theme-bang-phim-tiep-xuc .sh-gate {
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+}
+
+/* ── Gate (Bìa bảo quản tờ tiếp xúc) ── */
+.theme-bang-phim-tiep-xuc .sh-gate {
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 32px);
+  overflow-y: auto;
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1), transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate.is-opening,
+.theme-bang-phim-tiep-xuc .sh-gate.is-open {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--sh-accent) 12%, transparent), transparent 52%);
+  filter: blur(4px);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-shell {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-card {
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(18px, 3vw, 34px);
+  display: grid;
+  gap: 20px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-mono-tag {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-plate {
+  margin: 0;
+  border: 1px solid var(--sh-soft);
+  padding: 8px;
+  background: var(--sh-bg);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-plate img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-copy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-guest {
+  margin: 0;
+  font-size: max(14px, 0.9375rem);
+  color: var(--sh-ink);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-names {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-names em {
+  font-style: italic;
+  color: var(--sh-accent);
+  font-weight: 400;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-date {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-lunar,
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-venue {
+  margin: 0;
+  font-size: max(14px, 0.9375rem);
+  color: color-mix(in srgb, var(--sh-ink) 84%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-actions {
+  padding-top: 6px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-open-btn {
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+.theme-bang-phim-tiep-xuc .sh-gate .bp-gate-hint {
+  margin: 0;
+  font-size: max(13px, 0.8125rem);
+  color: color-mix(in srgb, var(--sh-ink) 78%, transparent);
+}
+
+@media (max-width: 720px) {
+  .theme-bang-phim-tiep-xuc .sh-gate .bp-gate-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-bang-phim-tiep-xuc .sh-gate .bp-gate-plate {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .theme-bang-phim-tiep-xuc .sh-gate .bp-gate-plate img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ── Main Workbench Hub ── */
+.theme-bang-phim-tiep-xuc .sh-scene {
+  padding: clamp(16px, 3vw, 40px) clamp(14px, 3vw, 36px) clamp(48px, 6vw, 72px);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-workbench {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(310px, 380px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+/* ── Sticky Left Colophon Wedding Card ── */
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon {
+  position: sticky;
+  top: 24px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(20px, 2.6vw, 30px);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-top {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-badge {
+  margin: 0;
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  letter-spacing: 0.05em;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-guest {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-names {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-names em {
+  font-style: italic;
+  color: var(--sh-accent);
+  font-weight: 400;
+  margin: 0 0.14em;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-rule {
+  height: 1px;
+  background: var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-meta {
+  display: grid;
+  gap: 14px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-meta-group {
+  display: grid;
+  gap: 4px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-meta-label,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-section-kicker {
+  margin: 0;
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-date-main,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-venue {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-date-sub,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-lunar,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-addr {
+  margin: 0;
+  font-size: max(14px, 0.9375rem);
+  color: color-mix(in srgb, var(--sh-ink) 84%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon .sh-cd {
+  justify-content: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--sh-soft);
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-cd .u {
+  min-width: 54px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-cd b {
+  font-family: var(--sh-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-cd span {
+  font-size: max(13px, 0.8125rem);
+  opacity: 1;
+  color: color-mix(in srgb, var(--sh-ink) 80%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-cta-rsvp {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+/* ── Contact Sheet Area ── */
+.theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-toolbar {
+  order: -2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-title {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-filter-btn,
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 4px;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+  font-size: max(13px, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-filter-btn.is-active,
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-btn.is-marked {
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+  border-color: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-filter-btn:focus-visible,
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-btn:focus-visible,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-thumb:focus-visible {
+  outline: 3px solid var(--sh-accent);
+  outline-offset: 2px;
+}
+
+/* ── Contact Sheet Grid ── */
+.theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+  order: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-item[hidden] {
+  display: none;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-thumb {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 2px;
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-thumb.is-selected {
+  border-color: var(--sh-accent);
+  box-shadow: 0 0 0 1px var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-code {
+  font-weight: 700;
+  color: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-status {
+  font-size: max(13px, 0.8125rem);
+  color: color-mix(in srgb, var(--sh-ink) 80%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--sh-bg);
+  border: 1px solid var(--sh-soft);
+  border-radius: 2px;
+  aspect-ratio: 4 / 5;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-wax-svg {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  color: var(--sh-foil);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-thumb.is-marked .cs-wax-svg {
+  opacity: 0.92;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-cap {
+  font-size: max(13px, 0.8125rem);
+  line-height: 1.4;
+  color: var(--sh-ink);
+  display: block;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-empty-filter {
+  order: 0;
+  padding: 24px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-empty-filter[hidden] {
+  display: none;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-empty-filter p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ── Inline Non-Blocking Rack Focus Loupe ── */
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-stage {
+  order: 2;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(14px, 2vw, 22px);
+  display: grid;
+  gap: 14px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-info {
+  display: grid;
+  gap: 2px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-code {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.875rem);
+  font-weight: 700;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-spec {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  color: color-mix(in srgb, var(--sh-ink) 80%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-figure {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-frame {
+  overflow: hidden;
+  background: var(--sh-bg);
+  border: 1px solid var(--sh-soft);
+  max-height: 480px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-frame img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-stage.is-racking .bp-loupe-frame img {
+  animation: bp-rack-focus 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes bp-rack-focus {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-caption {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sh-ink);
+}
+
+/* ── Notes & Swatch / Blueprint Block ── */
+.theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-notes {
+  order: 1;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-swatches {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-swatch-a {
+  background: var(--sh-foil);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-swatch-b {
+  background: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-spec-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-spec-row {
+  display: grid;
+  gap: 4px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-spec-row dt {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.8125rem);
+  color: var(--sh-accent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-spec-row dd {
+  margin: 0;
+  font-size: max(14px, 0.9375rem);
+}
+
+/* ── Details, Story & Finale Bands ── */
+.theme-bang-phim-tiep-xuc .sh-scene .cs-details-band,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-band,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-finale {
+  width: min(1320px, 100%);
+  margin: clamp(24px, 4vw, 44px) auto 0;
+  display: grid;
+  gap: 24px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-families-block,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-events-block {
+  display: grid;
+  gap: 14px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-fam-grid,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-grid,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-reply-grid,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-fam-card,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-card,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-reply-card,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-wish-card,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-acc-card {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: clamp(16px, 2.5vw, 24px);
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-fam-card h3,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-card h3,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-item h3 {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-fam-card p,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-card p,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-item p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-dim {
+  font-size: max(14px, 0.9375rem);
+  color: color-mix(in srgb, var(--sh-ink) 80%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-time,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-lunar {
+  font-family: var(--sh-font-mono);
+  font-size: max(13px, 0.875rem);
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-venue {
+  font-weight: 600;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-ghost-btn {
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-item {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-story-year {
+  font-family: var(--sh-font-mono);
+  font-size: max(14px, 0.9375rem);
+  font-weight: 700;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-lead {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* Form contrast & sizing */
+.theme-bang-phim-tiep-xuc .sh-scene .sh-form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+  border-radius: 4px;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-form :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--sh-ink) 74%, transparent);
+  font-size: max(14px, 0.875rem);
+  opacity: 1;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-field > span,
+.theme-bang-phim-tiep-xuc .sh-scene .sh-pick legend {
+  font-size: max(14px, 0.875rem);
+  opacity: 1;
+  color: color-mix(in srgb, var(--sh-ink) 86%, transparent);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-choice span,
+.theme-bang-phim-tiep-xuc .sh-scene .sh-pick span {
+  border-radius: 4px;
+  font-size: max(14px, 0.9375rem);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-form .sh-btn {
+  border-radius: 4px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-wish {
+  padding: 12px;
+  border: 1px solid var(--sh-soft);
+  background: var(--sh-bg);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .sh-wish b {
+  font-size: max(14px, 0.9375rem);
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-acc-card {
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-acc-meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.theme-bang-phim-tiep-xuc .sh-scene .cs-acc-num {
+  font-family: var(--sh-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Structural Differentiation per data-topic ── */
+
+/* Topic 1: buong-toi-bac (3-col 4:5 portrait, loupe below grid, wax loop) */
+html[data-topic="buong-toi-bac"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html[data-topic="buong-toi-bac"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box {
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+}
+html[data-topic="buong-toi-bac"] .theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-stage {
+  order: 2;
+}
+
+/* Topic 2: nang-chieu-kodak (2-col 3:2 landscape, 35mm sprocket holes, loupe above grid) */
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-stage {
+  order: -1;
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-thumb {
+  border-radius: 0;
+  border-width: 2px 0;
+  border-color: var(--sh-ink);
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box {
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+  padding: 13px 0;
+  background: var(--sh-ink);
+  border: 0;
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::before,
+.theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::after {
+  display: none;
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::before,
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    var(--sh-surface) 7px 15px,
+    transparent 15px 22px
+  );
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::before {
+  top: 2px;
+}
+html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box::after {
+  bottom: 2px;
+}
+
+/* Topic 3: xuong-in-riso (4-col 1:1 square, asymmetric radius + dashed outline, centered colophon, notes on top) */
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon {
+  text-align: center;
+}
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon .sh-cd {
+  justify-content: center;
+}
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-thumb {
+  border-radius: 14px 0 14px 0;
+  outline: 2px dashed var(--sh-foil);
+  outline-offset: -5px;
+}
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px 0 10px 0;
+}
+html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-notes {
+  order: -1;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+/* Topic 4: ho-so-kien-truc (Full-width horizontal colophon header, left drafting scale, 4:3 octagonal clip-path, vertical-rl codes) */
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-workbench {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon {
+  position: static;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-top {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-rule {
+  display: none;
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon .sh-cd {
+  border: 0;
+  padding: 0;
+  justify-content: center;
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-area {
+  border-left: 3px solid var(--sh-accent);
+  padding-left: 18px;
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-code {
+  writing-mode: vertical-rl;
+}
+
+/* ── Responsive (< 900px Mobile & 320px Narrow) ── */
+@media (max-width: 899px) {
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon {
+    position: static;
+  }
+  html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon,
+  html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-colophon-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-area {
+    padding-left: 12px;
+  }
+  html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-code {
+    writing-mode: horizontal-tb;
+  }
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-grid,
+  html[data-topic="buong-toi-bac"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid,
+  html[data-topic="xuong-in-riso"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid,
+  html[data-topic="ho-so-kien-truc"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-spec-list,
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-fam-grid,
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-ev-grid,
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-reply-grid,
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-accounts,
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-story-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-acc-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+@media (max-width: 360px) {
+  html[data-topic="nang-chieu-kodak"] .theme-bang-phim-tiep-xuc .sh-scene .cs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+/* ── Reduced Motion & Lite Mode Parity ── */
+html[data-motion="lite"] .theme-bang-phim-tiep-xuc .sh-gate,
+html[data-motion="lite"] .theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-frame img {
+  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-bang-phim-tiep-xuc .sh-gate,
+  .theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-frame img {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -69,7 +69,7 @@ export default defineTheme({
   themeColor: '#1D3549',
   tagline: 'Tấm vé là thiệp mời, cuống vé là phiếu hồi âm, ảnh cưới nhìn qua cửa sổ.',
   fonts: 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap',
-  gateMs: 600,
+  gateMs: 450,
   moment: {
     id: 'perforate-detach',
     verb: 'tear',

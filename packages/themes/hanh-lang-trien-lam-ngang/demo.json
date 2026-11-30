@@ -1,0 +1,120 @@
+{
+  "slug": "demo-hanh-lang-trien-lam-ngang",
+  "groom": {
+    "short": "Đức Anh",
+    "full": "Phạm Đức Anh",
+    "bio": "Kiến trúc sư thiết kế không gian trưng bày, thích ánh sáng tự nhiên qua khung cửa cao."
+  },
+  "bride": {
+    "short": "Minh Khuê",
+    "full": "Vũ Minh Khuê",
+    "bio": "Giám tuyển mỹ thuật độc lập, thường ghi chú cảm xúc bằng bút mực trên giấy vellum."
+  },
+  "order": "groom-first",
+  "city": "TP. Hồ Chí Minh",
+  "date": "2027-12-12T18:00:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Phạm Quốc Hưng",
+      "mother": "Đặng Ngọc Lan",
+      "address": "Phường Võ Thị Sáu,\nQuận 3, TP. Hồ Chí Minh"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Vũ Thanh Sơn",
+      "mother": "Nguyễn Thị Hà",
+      "address": "Phường Thảo Điền,\nTP. Thủ Đức, TP. Hồ Chí Minh"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ Vu Quy",
+      "date": "2027-12-12T09:00:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Số 28 Xuân Thủy, Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "lunar": "Nhằm ngày 15 tháng 11 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ Thành Hôn & Tiệc Tối",
+      "date": "2027-12-12T18:00:00+07:00",
+      "venue": "Không gian Triển lãm Sông Sài Gòn",
+      "address": "Số 06 Tôn Đức Thắng, Quận 1, TP. Hồ Chí Minh",
+      "lunar": "Nhằm ngày 15 tháng 11 năm Đinh Mùi",
+      "main": true
+    }
+  ],
+  "places": [
+    {
+      "label": "Không gian Tiệc Tối",
+      "address": "Số 06 Tôn Đức Thắng, Quận 1, TP. Hồ Chí Minh",
+      "coords": "10.7769,106.7069"
+    },
+    {
+      "label": "Tư gia nhà gái",
+      "address": "Số 28 Xuân Thủy, Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "coords": "10.8037,106.7332"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh2.jpg",
+    "bride": "images/anh3.jpg",
+    "thanks": "images/anh6.jpg",
+    "album": [
+      "images/anh2.jpg",
+      "images/anh3.jpg",
+      "images/anh4.jpg",
+      "images/anh5.jpg",
+      "images/anh6.jpg",
+      "images/anh1.jpg"
+    ],
+    "captions": [
+      "Bức tường vôi ấm buổi sáng đầu tiên dựng khung trưng bày",
+      "Ánh nắng nghiêng qua khung cửa sắt mảnh",
+      "Góc bàn cà phê phin trước giờ mở cửa phòng tranh",
+      "Khoảng dừng yên ắng bên những bản phác thảo treo tường",
+      "Bức ảnh cuối buổi chiều trên hành lang hướng ra bờ sông",
+      "Tác phẩm mở màn cho hành trình chung đôi"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/binh-minh.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "PHAM DUC ANH"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "ACB",
+      "bankCode": "ACB",
+      "number": "0000000000",
+      "name": "VU MINH KHUE"
+    }
+  ],
+  "story": [
+    {
+      "year": "2022",
+      "title": "Buổi dựng triển lãm đầu tiên",
+      "text": "Hai đứa cùng căn từng khung tranh trên bức tường dài và nhận ra cả hai đều thích sự phẳng lặng vừa đủ."
+    },
+    {
+      "year": "2026",
+      "title": "Năm trạm kỷ niệm",
+      "text": "Lời mời ngày cưới được sắp đặt như một hành lang nhỏ, để người thân thong thả bước qua từng dấu mốc."
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời gia đình họ nhà gái",
+      "events": [0],
+      "note": "Đón khách từ 08:30 sáng tại tư gia Thảo Điền"
+    }
+  ]
+}

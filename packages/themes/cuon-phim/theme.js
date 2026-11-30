@@ -48,6 +48,15 @@ export default defineTheme({
   fonts: 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=Playfair+Display:ital,wght@0,500;1,400;1,700&family=Space+Mono:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap',
   libs: ['scroll'],
   gateMs: 450,
+  moment: {
+    id: 'curtain-part',
+    verb: 'part',
+    verbLabel: 'Kéo cần mở rèm & xé vé',
+    trigger: 'click',
+    durationMs: 450,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    reducedFallback: 'instant-fade',
+  },
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', story: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional' },
   slots: {
     images: { hero: { required: true, aspect: '4:5', label: 'Ảnh trên màn ảnh mở màn' }, groom: { aspect: '3:4' }, bride: { aspect: '3:4' }, thanks: { aspect: '4:5' }, album: { min: 0, ideal: 6, max: 24 } },
@@ -382,9 +391,9 @@ export default defineTheme({
     /* ===== 9. Danh đề cuối phim ===== */
     {
       id: 'danh-de', kind: 'finale', label: 'Danh đề',
-      render: ({ data: d, names: n, families, city, date, texts: t, img, guest }) => {
+      render: ({ data: d, names: n, families, main, city, date, texts: t, img, guest }) => {
         const fam = families.flatMap(f => [f.father && 'Ông ' + f.father, f.mother && 'Bà ' + f.mother]).filter(Boolean);
-        const credits = [['Nam chính', d.groom.full || d.groom.short], ['Nữ chính', d.bride.full || d.bride.short], ...(fam.length ? [['Nhà sản xuất', fam.join('\n')]] : []), ['Đạo diễn', 'Duyên Số'], ['Biên kịch', 'Thời Gian'], ['Âm nhạc', 'Tiếng cười của mọi người'], ...(city ? [['Bối cảnh', city]] : [])];
+        const credits = [['Nam chính', d.groom.full || d.groom.short], ['Nữ chính', d.bride.full || d.bride.short], ...(fam.length ? [['Nhà sản xuất', fam.join('\n')]] : []), ['Biên tập', `${n.first} & ${n.second}`], ...(main?.venue ? [['Địa điểm', main.venue]] : []), ['Âm nhạc', 'Tiếng cười của mọi người'], ...(city ? [['Bối cảnh', city]] : [])];
         return html`
         <div class="end">
           <figure class="last"><img src="${img('thanks', 5)}" alt="${n.pair}" loading="lazy"><i class="grain" aria-hidden="true"></i></figure>

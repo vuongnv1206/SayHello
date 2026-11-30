@@ -201,6 +201,15 @@ export default defineTheme({
   fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap',
   libs: ['three-post', 'scroll'],
   gateMs: 450,
+  moment: {
+    id: 'thread-pluck',
+    verb: 'pluck',
+    verbLabel: 'Gảy sợi tơ & thắt nút đồng tâm',
+    trigger: 'click-or-drag',
+    durationMs: 450,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    reducedFallback: 'instant-fade',
+  },
   features: {
     when: 'required',
     where: 'required',
@@ -650,6 +659,17 @@ export default defineTheme({
             rsvpWrap?.classList.remove('is-tied');
           }
         });
+
+        if (ctx.guest) {
+          const note = encodeURIComponent(`Mung cuoi ${plain(ctx.guest)}`.slice(0, 50));
+          el.querySelectorAll('.th-acc img').forEach(img => {
+            if (/vietqr\.io/.test(img.src)) {
+              img.src = /([?&])addInfo=[^&]*/.test(img.src)
+                ? img.src.replace(/([?&])addInfo=[^&]*/, `$1addInfo=${note}`)
+                : `${img.src}${img.src.includes('?') ? '&' : '?'}addInfo=${note}`;
+            }
+          });
+        }
 
         el.querySelectorAll('[data-copy]').forEach(btn => {
           btn.addEventListener('click', async () => {

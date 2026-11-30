@@ -19,6 +19,9 @@ test('defineTheme contract: metadata, provides, fallback === 0, motion.lite pair
   assert.equal(theme.layout, 'stage');
   assert.equal(theme.fallback.length, 0, 'All required features (when, where, rsvp) must be provided');
   assert.equal(theme.scenes[0].kind, 'gate');
+  assert.ok(theme.gateMs <= 450 || theme.gateMs <= 900);
+  assert.ok(theme.moment?.verbLabel, 'to-hong must declare moment.verbLabel');
+  assert.ok(theme.moment.durationMs <= 450, 'moment.durationMs must be <= 450ms');
   assert.equal(theme.palettes.length, 2);
   assert.equal(theme.palettes[0].id, 'suong-som');
   assert.equal(theme.palettes[1].id, 'dem-to-do');
@@ -122,6 +125,12 @@ test('renderDocument: full demo, stripped story/accounts, palette dem-to-do, and
   assert.doesNotMatch(xssHtml, /Nhật <b>Minh<\/b>/);
   assert.match(xssHtml, /Nhật &lt;b&gt;Minh&lt;\/b&gt;/);
   assert.equal((xssHtml.match(/<\/script>/g) || []).length, (xssHtml.match(/<script/g) || []).length);
+});
+
+test('to-hong CSS: no infinite animations or scale(0)', () => {
+  const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+  assert.doesNotMatch(css, /\binfinite\b/);
+  assert.doesNotMatch(css, /scale\(0\)/);
 });
 
 test('image assets: 13 files exist, no duplicates', () => {

@@ -170,7 +170,7 @@
   padding-top: 8px;
   border-top: 1px solid var(--sh-soft);
 }
-.theme-chieu-sau .cs-fam-box { display: grid; gap: 2px; font-size: 14px; }
+.theme-chieu-sau .cs-fam-box { display: grid; gap: 2px; font-size: 16px; }
 .theme-chieu-sau .cs-fam-box small {
   font-size: max(13px, 0.85rem);
   text-transform: uppercase;
@@ -236,6 +236,14 @@ html[data-motion="lite"] .theme-chieu-sau .cs-big {
   transition: none !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .theme-chieu-sau .cs-frame img,
+  .theme-chieu-sau .cs-big {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 @media (min-width: 900px) {
   .theme-chieu-sau .cs-gate-shell {
     grid-template-columns: 1.15fr 0.85fr;
@@ -279,7 +287,9 @@ html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-frame::after {
 html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-type-col { justify-items: center; text-align: center; }
 html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-type-col > :is(.cs-venue-card, .cs-fam-row) { justify-self: stretch; }
 html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-hero-cta { justify-content: center; }
-html[data-topic="suong-da-lat"] .theme-chieu-sau :is(.cs-venue-card, .cs-ev-card, .cs-story-card) { border: 0; border-radius: 26px; }
+html[data-topic="suong-da-lat"] .theme-chieu-sau :is(.cs-gate-shell, .cs-venue-card, .cs-ev-card, .cs-story-card, .cs-rsvp-box, .cs-wish-box, .cs-gift-box) { border: 0; border-radius: 26px; }
+html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-gate-media { border-radius: 36% 36% 20px 20px / 20% 20% 16px 16px; }
+html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-gate-copy { justify-items: center; text-align: center; }
 html[data-topic="suong-da-lat"] .theme-chieu-sau .cs-ev-card { text-align: center; }
 html[data-topic="suong-da-lat"] .theme-chieu-sau :is(.cs-ev-head, .cs-ev-actions) { justify-content: center; }
 
@@ -301,7 +311,8 @@ html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-frame::after {
 html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-frame::before { top: 0; }
 html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-frame::after { bottom: 0; }
 html[data-topic="dem-sai-gon"] .theme-chieu-sau :is(.cs-date-line, .cs-ev-head span, .cs-frame-no) { font-variant-numeric: tabular-nums; }
-html[data-topic="dem-sai-gon"] .theme-chieu-sau :is(.cs-venue-card, .cs-ev-card, .cs-story-card) { border-radius: 0; border-width: 0 0 0 6px; border-color: var(--sh-accent); }
+html[data-topic="dem-sai-gon"] .theme-chieu-sau :is(.cs-gate-shell, .cs-venue-card, .cs-ev-card, .cs-story-card, .cs-rsvp-box, .cs-wish-box, .cs-gift-box) { border-radius: 0; border-width: 0 0 0 6px; border-color: var(--sh-accent); }
+html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-gate-media { border-radius: 0; }
 html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-ev-head { flex-direction: column-reverse; align-items: flex-start; }
 html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-ev-head span { font-size: 24px; letter-spacing: 0.02em; }
 html[data-topic="dem-sai-gon"] .theme-chieu-sau .cs-ev-actions { border-top: 1px dashed var(--sh-soft); padding-top: 14px; }
@@ -312,7 +323,10 @@ html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-frame img { object-posit
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-type-col { justify-items: center; text-align: center; position: relative; padding-top: 26px; }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-type-col::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--sh-foil) 18%, var(--sh-foil) 82%, transparent); }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-type-col > :is(.cs-venue-card, .cs-fam-row) { justify-self: stretch; }
+html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-gate-shell { background: transparent; border-width: 1px 0; border-color: var(--sh-foil); border-radius: 0; }
+html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-gate-media { border-radius: 0; }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-venue-card { background: transparent; border-width: 1px 0; border-radius: 0; }
+html[data-topic="chang-vang-bien"] .theme-chieu-sau :is(.cs-rsvp-box, .cs-wish-box, .cs-gift-box) { background: transparent; border-width: 1px 0; border-color: var(--sh-foil); border-radius: 0; padding-inline: 0; }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-hero-cta { justify-content: center; }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-events-grid { grid-template-columns: 1fr; gap: 0; }
 html[data-topic="chang-vang-bien"] .theme-chieu-sau .cs-ev-card { background: transparent; border-width: 1px 0 0; border-color: var(--sh-foil); border-radius: 0; padding-inline: 0; }

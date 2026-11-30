@@ -76,9 +76,10 @@
   margin: 4px 0 0;
   font-size: clamp(32px, 5vw, 48px);
   line-height: 1.1;
+  text-wrap: balance;
 }
 .theme-thiep-gap-doi .fg-cover-names span { font-style: italic; font-weight: 400; color: var(--sh-accent); }
-.theme-thiep-gap-doi .fg-cover-meta { margin: 0; font-size: max(16px, 1rem); opacity: 0.86; }
+.theme-thiep-gap-doi .fg-cover-meta { margin: 0; font-size: max(16px, 1rem); opacity: 0.86; font-variant-numeric: tabular-nums; }
 .theme-thiep-gap-doi .fg-seal {
   margin-top: 8px;
   min-width: 156px;
@@ -131,6 +132,7 @@
   line-height: 1.15;
   display: grid;
   gap: 4px;
+  text-wrap: balance;
 }
 .theme-thiep-gap-doi .fg-names em { font-size: 24px; color: var(--sh-accent); font-style: italic; }
 
@@ -143,7 +145,7 @@
 }
 
 .theme-thiep-gap-doi .fg-date-main { margin: 0; font-size: 18px; font-weight: 600; }
-.theme-thiep-gap-doi .fg-date-dots { margin: 4px 0 0; font-size: max(16px, 1rem); opacity: 0.86; }
+.theme-thiep-gap-doi .fg-date-dots { margin: 4px 0 0; font-size: max(16px, 1rem); opacity: 0.86; font-variant-numeric: tabular-nums; }
 .theme-thiep-gap-doi .fg-lunar { margin: 4px 0 0; font-size: max(13px, 0.875rem); opacity: 0.8; }
 .theme-thiep-gap-doi .fg-venue { margin: 0; font-size: 17px; font-weight: 600; }
 .theme-thiep-gap-doi .fg-addr { margin: 4px 0 0; font-size: max(16px, 1rem); opacity: 0.86; }
@@ -169,6 +171,7 @@
   gap: 12px;
   padding: 12px 16px;
   font-size: max(13px, 0.875rem);
+  font-variant-numeric: tabular-nums;
   border-top: 1px solid var(--sh-soft);
 }
 
@@ -211,7 +214,7 @@
 .theme-thiep-gap-doi .fg-portrait span { font-size: max(16px, 1rem); opacity: 0.84; }
 
 .theme-thiep-gap-doi .fg-ev-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
-.theme-thiep-gap-doi .fg-ev-time { font-size: max(13px, 0.9rem); color: var(--sh-accent); font-weight: 600; }
+.theme-thiep-gap-doi .fg-ev-time { font-size: max(13px, 0.9rem); color: var(--sh-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .theme-thiep-gap-doi .fg-ev-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .theme-thiep-gap-doi .fg-ghost {
   background: transparent;
@@ -248,7 +251,7 @@
 }
 .theme-thiep-gap-doi .fg-story-item {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 76px minmax(0, 1fr);
   gap: 16px;
   padding: 18px;
   border: 1px solid var(--sh-soft);
@@ -297,7 +300,7 @@
 .theme-thiep-gap-doi .fg-acc { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
 .theme-thiep-gap-doi .fg-acc img.qr { border-radius: 6px; background: #fff; padding: 4px; }
 .theme-thiep-gap-doi .fg-acc-meta { display: grid; gap: 4px; justify-items: start; font-size: 15px; }
-.theme-thiep-gap-doi .fg-acc-num { font-size: 16px; font-weight: 600; letter-spacing: 0.04em; }
+.theme-thiep-gap-doi .fg-acc-num { font-size: 16px; font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
 
 @media (min-width: 900px) {
   .theme-thiep-gap-doi .fg-spread {
@@ -338,6 +341,16 @@
    ================================================================= */
 
 /* --- Sơn mài: hộp sơn, hai đường chỉ nhũ, ảnh vòm --- */
+html[data-topic="son-mai"] .theme-thiep-gap-doi :is(.fg-envelope, .fg-fam-card, .fg-reply-sheet, .fg-gift-sheet) {
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--sh-foil) 70%, transparent);
+  outline-offset: -10px;
+}
+html[data-topic="son-mai"] .theme-thiep-gap-doi .fg-monogram {
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--sh-foil) 50%, transparent);
+  outline-offset: -5px;
+}
 html[data-topic="son-mai"] .theme-thiep-gap-doi .fg-card {
   border-radius: 2px;
   outline: 1px solid color-mix(in srgb, var(--sh-foil) 70%, transparent);
@@ -368,10 +381,31 @@ html[data-topic="son-mai"] .theme-thiep-gap-doi .fg-ev-top { flex-direction: col
 html[data-topic="son-mai"] .theme-thiep-gap-doi .fg-ev-links { justify-content: center; }
 
 /* --- Giấy Dó: lá thư viết tay, căn trái, triện vuông, dòng kẻ --- */
-html[data-topic="giay-do"] .theme-thiep-gap-doi :is(.fg-card, .fg-fam-card, .fg-gift-sheet) {
+html[data-topic="giay-do"] .theme-thiep-gap-doi :is(.fg-envelope, .fg-card, .fg-fam-card, .fg-reply-sheet, .fg-gift-sheet) {
   background-image:
     repeating-linear-gradient(96deg, rgba(120, 96, 60, 0.05) 0 1px, transparent 1px 7px),
     repeating-linear-gradient(4deg, rgba(120, 96, 60, 0.04) 0 1px, transparent 1px 11px);
+}
+html[data-topic="giay-do"] .theme-thiep-gap-doi .fg-envelope {
+  text-align: left;
+  border: 0;
+  border-left: 4px double var(--sh-accent);
+  border-radius: 1px 14px 3px 10px;
+}
+html[data-topic="giay-do"] .theme-thiep-gap-doi .fg-jacket { justify-items: start; }
+html[data-topic="giay-do"] .theme-thiep-gap-doi .fg-monogram {
+  border-radius: 6px;
+  background: var(--sh-accent);
+  color: var(--sh-accent-ink);
+  border: 2px solid var(--sh-accent);
+  outline: 1px solid var(--sh-accent-ink);
+  outline-offset: -6px;
+  transform: rotate(-4deg);
+}
+html[data-topic="giay-do"] .theme-thiep-gap-doi :is(.fg-fam-card, .fg-reply-sheet, .fg-gift-sheet) {
+  border: 0;
+  border-left: 3px double var(--sh-accent);
+  border-radius: 1px 12px 3px 8px;
 }
 html[data-topic="giay-do"] .theme-thiep-gap-doi .fg-card {
   text-align: left;
@@ -406,6 +440,33 @@ html[data-topic="giay-do"] .theme-thiep-gap-doi .fg-ev-card {
 }
 
 /* --- Lụa ngà: giấy can thoáng, đường chỉ dọc, lịch lễ dạng bảng --- */
+html[data-topic="lua-nga"] .theme-thiep-gap-doi .fg-envelope {
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 60px rgba(198, 169, 114, 0.16), 0 24px 50px -36px rgba(45, 41, 38, 0.5);
+}
+html[data-topic="lua-nga"] .theme-thiep-gap-doi .fg-monogram { display: none; }
+html[data-topic="lua-nga"] .theme-thiep-gap-doi .fg-jacket::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: var(--sh-foil);
+}
+html[data-topic="lua-nga"] .theme-thiep-gap-doi .fg-fam-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--sh-foil);
+  border-radius: 0;
+  padding-inline: 0;
+}
+html[data-topic="lua-nga"] .theme-thiep-gap-doi :is(.fg-reply-sheet, .fg-gift-sheet) {
+  background: transparent;
+  border-width: 1px 0;
+  border-color: var(--sh-foil);
+  border-radius: 0;
+  padding-inline: 0;
+}
 html[data-topic="lua-nga"] .theme-thiep-gap-doi .fg-card {
   border: 0;
   border-radius: 0;

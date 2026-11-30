@@ -47,13 +47,14 @@ body.sh { font: 16px/1.6 var(--f-body); background: radial-gradient(120% 60% at 
 .lever .knob { position: absolute; right: -12px; top: -9px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a7a, #b3261e); box-shadow: 0 4px 10px #0008; }
 .lever:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 12px; }
 .cover-hint { font: 13px/1.4 var(--f-mono); opacity: .78; margin: 8px 0 0; text-align: center; animation: blink 2.4s 2; }
-.cover-skip { margin: 8px 0 0; min-height: 40px; padding: 8px 16px; border: 1px solid var(--sh-soft); border-radius: 999px; background: transparent; color: var(--sh-ink); font: 500 13px/1.2 var(--f-body); cursor: pointer; }
-@media (max-width: 360px) { .lever { margin-left: 170px; } }
+.cover-skip { margin: 8px 0 0; min-height: 40px; padding: 8px 16px; border: 1px solid var(--sh-soft); border-radius: 999px; background: transparent; color: var(--sh-ink); font: 500 13px/1.2 var(--f-body); cursor: pointer; touch-action: manipulation; }
+.cover-skip:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 360px) { .lever { margin-left: 136px; } }
 
 /* Kéo cần: đèn bật, cuộn quay, phim đầu 3-2-1 */
 .rolling .beam { opacity: 1; border-bottom-width: 54svh; }
-.rolling .dust { opacity: 1; animation: drift 6s linear infinite; }
-.rolling .reel { animation: spin .5s linear infinite; }
+.rolling .dust { opacity: 1; animation: drift 0.7s linear 1 forwards; }
+.rolling .reel { animation: spin .45s linear 2; }
 .rolling .screen { background: #2a231d; box-shadow: 0 0 0 1px #000, 0 0 120px #ffe9b355; }
 .rolling .card-title { opacity: 0; }
 .rolling .leader { opacity: 1; transition: opacity .12s .05s; }
@@ -145,7 +146,8 @@ html.sh-open[data-motion=lite] .curtain { transition: transform 1.2s var(--sh-ea
 .tk-actions { display: flex; flex-wrap: wrap; gap: 8px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s var(--sh-ease), opacity .4s, margin .4s; }
 .tk-actions .sh-btn { min-height: 44px; padding: 10px 16px; font-size: 14px; }
 .tk-actions .sh-btn.ghost { color: var(--ink-dark); border-color: #24170f44; }
-.tk-stub { display: grid; align-content: center; justify-items: center; gap: 2px; padding: 10px 4px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; transition: transform .5s var(--sh-ease), opacity .5s; transform-origin: 0 100%; }
+.tk-stub { display: grid; align-content: center; justify-items: center; gap: 2px; padding: 10px 4px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; transition: transform .5s var(--sh-ease), opacity .5s; transform-origin: 0 100%; }
+.tk-stub:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; border-radius: 8px; }
 .tk-stub small { font: 13px/1.15 var(--f-mono); opacity: .74; text-transform: uppercase; }
 .tk-stub b { font: 700 18px/1.2 var(--f-mono); }
 .tk-stub i { margin-top: 8px; padding: 6px 8px; border: 1px dashed #24170f66; border-radius: 6px; font: 600 13px/1 var(--f-body); font-style: normal; }
@@ -197,12 +199,12 @@ html.sh-open[data-motion=lite] .curtain { transition: transform 1.2s var(--sh-ea
 
 /* ================= 8. Quầy bắp nước ================= */
 #quay-bap { text-align: center; }
-.bucket { position: relative; width: 170px; height: 210px; margin: 6px auto 0; border: 0; background: none; cursor: pointer; display: block; }
+.bucket { position: relative; width: 170px; height: 210px; margin: 6px auto 0; border: 0; background: none; cursor: pointer; display: block; touch-action: manipulation; }
 .bucket:focus-visible { outline: 3px solid var(--amber); outline-offset: 6px; border-radius: 14px; }
 .tub { position: absolute; left: 20px; right: 20px; bottom: 0; height: 140px; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); background: repeating-linear-gradient(90deg, #b3261e 0 20px, #f5efe3 20px 40px); display: grid; place-items: center; }
 .tub b { padding: 6px 10px; background: var(--amber); color: #1d1408; font: 800 15px/1 var(--f-sign); letter-spacing: .1em; text-transform: uppercase; border-radius: 4px; }
 .pop { position: absolute; left: 24px; right: 24px; bottom: 120px; height: 70px; }
-.pop i { position: absolute; bottom: 0; left: calc(var(--k) * 14%); width: 34px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #f3d79a); transition: transform .6s cubic-bezier(.2, 1.6, .4, 1); }
+.pop i { position: absolute; bottom: 0; left: calc(var(--k) * 14%); width: 34px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffaf0, #f3d79a); transition: transform 280ms var(--sh-ease-tactile, cubic-bezier(0.22, 1, 0.36, 1)); }
 .popped .pop i { transform: translate(calc((var(--k) - 3) * 14px), calc(-40px - var(--k) * 6px)) rotate(calc(var(--k) * 40deg)); }
 .accounts { display: grid; gap: 18px; max-width: 440px; margin: 26px auto 0; }
 .acc { padding: 18px; background: var(--ticket); color: var(--ink-dark); border-radius: 14px; display: grid; justify-items: center; gap: 4px; }
@@ -210,7 +212,8 @@ html.sh-open[data-motion=lite] .curtain { transition: transform 1.2s var(--sh-ea
 .acc .qr { width: 220px; height: 220px; margin: 8px 0; background: #fff; border-radius: 8px; }
 .acc p { margin: 0; }
 .acc .num { display: flex; align-items: center; gap: 10px; font: 700 18px/1 var(--f-mono); }
-.copy { min-height: 40px; padding: 8px 12px; border: 1px solid #24170f44; border-radius: 999px; background: transparent; font: 500 13px/1 var(--f-body); cursor: pointer; }
+.copy { min-height: 40px; padding: 8px 12px; border: 1px solid #24170f44; border-radius: 999px; background: transparent; font: 500 13px/1 var(--f-body); cursor: pointer; touch-action: manipulation; }
+.copy:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
 /* ================= 9. Danh đề ================= */
 #danh-de { padding: 0; }

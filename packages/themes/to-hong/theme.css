@@ -878,6 +878,13 @@ html.th-ready .th-veil {
   color: var(--ink);
   font: 600 15px/1 var(--f-ui);
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.th-inspect-back:focus-visible,
+.th-inspect-zoom:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 2px;
 }
 
 .th-inspect-zoom {
@@ -1060,6 +1067,9 @@ html.th-portrait .th-c-finale .th-finale-plate { width: 520px; }
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+  max-width: min(280px, 85vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
   border-radius: 4px;
 }
 
@@ -1145,6 +1155,12 @@ html.th-portrait .th-c-finale .th-finale-plate { width: 520px; }
   color: inherit;
   font: 500 15px/1.2 var(--f-ui);
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.th-copy:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 2px;
 }
 
 .th-desk .sh-wishes {
@@ -1177,6 +1193,16 @@ html.th-portrait .th-c-finale .th-finale-plate { width: 520px; }
   }
 }
 
+@media (max-width: 440px) {
+  .th-acc {
+    grid-template-columns: 1fr;
+  }
+
+  .th-copy {
+    grid-column: 1;
+  }
+}
+
 /* Thông tin nhanh & Nút nhạc */
 .theme-to-hong .sh-quick-btn {
   background: var(--sh-panel);
@@ -1190,6 +1216,14 @@ html.th-portrait .th-c-finale .th-finale-plate { width: 520px; }
 
 .theme-to-hong .sh-music {
   z-index: 40;
+}
+
+html[data-motion="lite"] .th-frame,
+html[data-motion="lite"] .th-photo-btn,
+html[data-motion="lite"] .th-gate-mist,
+html[data-motion="lite"] .th-guest-ribbon.is-released {
+  transition: none;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

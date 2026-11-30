@@ -94,6 +94,12 @@ Trên điện thoại, các tờ của Thiệp Gấp Đôi có nếp gấp. Than
 
 ---
 
+## 1b. Tám mẫu kiến trúc mới (đặc tả trong `docs/DESIGN-BRIEF.md`)
+
+`binh-phong-tam-boi`, `bang-phim-tiep-xuc`, `an-ban-kho-lon`, `giay-can-xep-lop`, `hanh-lang-trien-lam-ngang`, `so-tay-nien-lich`, `ban-soi-anh-sang`, `thiep-ban-tiec`: mỗi mẫu bốn chủ đề. Chờ chủ dự án duyệt.
+
+---
+
 ## 2. Các mẫu khác đang có
 
 | Mẫu | Ghi chú |

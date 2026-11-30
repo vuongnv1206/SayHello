@@ -1,0 +1,578 @@
+/* Giấy Can Xếp Lớp: ảnh cưới khổ lớn nằm dưới các tờ giấy can.
+   Chữ luôn nằm trên nền có màu đủ đặc. Độ mờ của giấy can là một bản sao ảnh làm nhòe sẵn (không dùng
+   backdrop-filter khi cuộn). Chuyển động chỉ dùng clip-path, transform, opacity, theo tay khách hoặc theo cuộn. */
+.theme-giay-can-xep-lop {
+  --gc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gc-hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gc-trang:
+    radial-gradient(90% 34rem at 10% 0%, rgba(255,255,255,.95), transparent 70%),
+    radial-gradient(70% 38rem at 100% 26%, rgba(196,216,220,.5), transparent 72%),
+    radial-gradient(80% 40rem at 0% 72%, rgba(238,212,198,.42), transparent 72%);
+  margin: 0; color: var(--sh-ink);
+  background-color: var(--sh-bg); background-image: var(--gc-trang);
+  font: 400 16px/1.65 var(--sh-font-body); -webkit-font-smoothing: antialiased;
+}
+.theme-giay-can-xep-lop img { display: block; max-width: 100%; }
+.theme-giay-can-xep-lop p { margin: 0; }
+.theme-giay-can-xep-lop figure { margin: 0; }
+.theme-giay-can-xep-lop a { color: inherit; }
+.theme-giay-can-xep-lop :focus-visible { outline: 2px solid var(--sh-accent); outline-offset: 3px; }
+.theme-giay-can-xep-lop .sh-scene:not(.sh-gate) { min-height: 0; }
+.theme-giay-can-xep-lop .sh-quick-btn, .theme-giay-can-xep-lop .sh-quick { font-family: var(--sh-font-body); }
+
+/* ---------- Tờ giấy can ---------- */
+.theme-giay-can-xep-lop .gc-can {
+  --sh-ink: var(--gc-muc); --sh-accent: var(--gc-nut); --sh-accent-ink: var(--gc-nut-chu); --sh-soft: var(--gc-ke);
+  --gc-chu-mo: var(--gc-mo); --gc-chu-nhan: var(--gc-nhan);
+  position: relative; color: var(--gc-muc);
+  background-color: var(--gc-can);
+  background-image: linear-gradient(142deg, rgba(255,255,255,.6), rgba(255,255,255,0) 32%, rgba(255,255,255,0) 74%, rgba(255,255,255,.34));
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 34px 60px -30px rgba(8,22,18,.6), 0 6px 18px -12px rgba(8,22,18,.4);
+}
+.theme-giay-can-xep-lop .gc-mo-chu, .theme-giay-can-xep-lop .gc-am { color: var(--gc-chu-mo); font-size: 15px; }
+.gc-tm { display: none; }
+
+/* Triện đôi chữ: mặc định ẩn, từng chủ đề tự bật */
+.gc-an { display: none; font-style: normal; }
+.gc-an b { font-weight: 400; }
+
+/* Nút chính */
+.theme-giay-can-xep-lop .sh-btn, .theme-giay-can-xep-lop .gc-mo-bia {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 13px 28px;
+  border: 0; border-radius: 1px; background-color: var(--sh-accent); color: var(--sh-accent-ink);
+  font: 500 16px/1.3 var(--sh-font-body); letter-spacing: .02em; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 14px 24px -16px rgba(8,22,18,.75); transition: transform .16s var(--gc-ease);
+}
+.theme-giay-can-xep-lop :is(.sh-btn, .gc-mo-bia, .gc-doi, .gc-lat):active { transform: scale(.97); }
+
+/* ---------- Tên cô dâu chú rể ---------- */
+.theme-giay-can-xep-lop .gc-ten { margin: 0; font: 300 clamp(42px, 13vw, 64px)/1.14 var(--sh-font-display); letter-spacing: -.005em; text-wrap: balance; overflow-wrap: anywhere; }
+.gc-ten span { display: block; }
+.gc-ten i { display: block; font-size: max(13px, .4em); line-height: 1.45; color: var(--gc-chu-nhan); }
+.theme-giay-can-xep-lop .gc-loai { font: 600 13px/1.5 var(--sh-font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--gc-chu-nhan); }
+
+/* ---------- Mép giấy đang cuộn (trình duyệt đặt hình và màu đổ) ---------- */
+.gc-mep { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(-9px -11px 14px rgba(6,20,15,.42)); }
+.gc-mep > i { position: absolute; inset: 0; display: block; clip-path: polygon(0 0, 0 0, 0 0); --gc-nep: rgba(112,126,118,.8); --gc-sang: #fff; --gc-lung: #e6ebe5; --gc-vien-mep: rgba(252,253,250,.94); }
+
+/* =================================================================
+   1. Bìa
+   ================================================================= */
+.theme-giay-can-xep-lop #bia {
+  --o-t: 33%; --o-b: 69%; --o-l: 9%; --o-r: 91%;
+  --gc-o-cua: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--o-l) var(--o-t), var(--o-l) var(--o-b), var(--o-r) var(--o-b), var(--o-r) var(--o-t), var(--o-l) var(--o-t));
+  overflow: hidden; background-color: var(--sh-bg); background-image: var(--gc-trang); transition: opacity .22s var(--gc-ease) .1s;
+}
+.theme-giay-can-xep-lop #bia.is-open { opacity: 0; }
+.theme-giay-can-xep-lop #bia .gc-nen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.gc-lot, .gc-to-bia { position: absolute; inset: 0; }
+.gc-lot { z-index: 1; pointer-events: none; }
+.gc-lot > i { position: absolute; inset: 0; background-color: var(--gc-lot); clip-path: var(--gc-o-cua); }
+.gc-mep-lot { z-index: 2; }
+.theme-giay-can-xep-lop .gc-to-bia { z-index: 3; touch-action: none; cursor: grab; }
+.gc-mep-bia { z-index: 4; }
+.gc-mang { position: absolute; inset: 0; overflow: hidden; clip-path: var(--gc-o-cua); background-color: var(--gc-can); }
+.theme-giay-can-xep-lop .gc-mang img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.1); filter: blur(16px) saturate(1.25); }
+.gc-mang::after { content: ""; position: absolute; inset: 0; background-color: var(--gc-phim); background-image: var(--gc-hat), linear-gradient(128deg, rgba(255,255,255,.5), rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 58%, rgba(255,255,255,0) 76%, rgba(255,255,255,.35)); }
+/* Viền ô cửa: nét kép và bóng đổ vào trong để thấy độ dày của giấy */
+.gc-o { position: absolute; top: var(--o-t); bottom: calc(100% - var(--o-b)); left: var(--o-l); right: calc(100% - var(--o-r)); pointer-events: none; outline: 1px solid var(--gc-vien); outline-offset: 6px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 5px 18px rgba(6,20,15,.42); }
+.gc-chu { position: absolute; inset: 0; display: grid; grid-template-rows: var(--o-t) minmax(0, 1fr) calc(100% - var(--o-b)); justify-items: center; padding: 0 14px; text-align: center; color: var(--gc-muc); --gc-chu-mo: var(--gc-mo); --gc-chu-nhan: var(--gc-nhan); }
+.gc-dinh, .gc-day { place-self: center; max-width: 100%; background-color: var(--gc-quang); box-shadow: 0 0 22px 12px var(--gc-quang); }
+.gc-dinh { grid-row: 1; display: grid; justify-items: center; gap: 4px; }
+.gc-day { grid-row: 3; display: grid; justify-items: center; gap: 8px; }
+.theme-giay-can-xep-lop #bia .gc-ten { font-size: clamp(36px, 12.6vw, 58px); line-height: 1.1; }
+.theme-giay-can-xep-lop #bia .gc-ten i { line-height: 1.25; }
+.gc-hen { display: grid; }
+.gc-ngay { font: 600 17px/1.45 var(--sh-font-body); font-variant-numeric: tabular-nums; }
+.theme-giay-can-xep-lop .gc-hen .gc-am { font-size: 14px; line-height: 1.45; }
+.gc-moi { font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.gc-moi b { display: block; font: italic 400 22px/1.35 var(--sh-font-display); }
+.theme-giay-can-xep-lop .gc-mo-bia { min-width: min(76vw, 260px); }
+.theme-giay-can-xep-lop .gc-goi-y { font-size: 13px; line-height: 1.4; color: var(--gc-chu-mo); }
+/* Vệt sáng lướt qua ảnh một lần khi giấy vừa gạt */
+.gc-quet { position: absolute; z-index: 5; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(112deg, transparent 34%, rgba(255,248,230,.5) 50%, transparent 66%); transform: translateX(-100%); }
+#bia.is-open .gc-quet { animation: gc-quet .32s var(--gc-ease) 0s 1 both; }
+@keyframes gc-quet { 0% { opacity: 0; transform: translateX(-80%); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateX(80%); } }
+
+@media (max-height: 700px) {
+  .gc-day { gap: 4px; }
+  .theme-giay-can-xep-lop #bia .gc-ten { font-size: clamp(30px, 9.6vw, 38px); line-height: 1.08; }
+  .theme-giay-can-xep-lop #bia .gc-ten i { line-height: 1.15; }
+  .gc-ngay { font-size: 16px; }
+  .gc-moi b { font-size: 19px; }
+  .theme-giay-can-xep-lop .gc-mo-bia { min-height: 46px; padding-block: 8px; }
+  .theme-giay-can-xep-lop .gc-goi-y { display: none; }
+  .gc-dinh, .gc-day { box-shadow: 0 0 14px 6px var(--gc-quang); }
+}
+@media (min-width: 900px) {
+  /* Máy tính: ảnh và ô cửa bên trái, chữ trên mảng giấy bên phải */
+  .theme-giay-can-xep-lop #bia { --o-t: 7%; --o-b: 93%; --o-l: 4%; --o-r: 54%; }
+  .theme-giay-can-xep-lop #bia .gc-nen, .theme-giay-can-xep-lop .gc-mang img { width: 58%; }
+  .theme-giay-can-xep-lop .gc-mang img { transform: none; }
+  .gc-chu { grid-template-columns: 56% minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 40px; padding: 0 32px 0 0; }
+  .gc-dinh { grid-column: 2; grid-row: 2; }
+  .gc-day { grid-column: 2; grid-row: 3; gap: 14px; }
+  .theme-giay-can-xep-lop #bia .gc-ten { font-size: clamp(56px, 6.4vw, 92px); }
+  .gc-ngay { font-size: 20px; }
+  .gc-moi b { font-size: 28px; }
+}
+
+/* =================================================================
+   2. Thiệp chính
+   ================================================================= */
+.gc-san { position: sticky; z-index: 0; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.theme-giay-can-xep-lop .gc-san > img { width: 100%; height: 100%; object-fit: cover; }
+.gc-khung { position: absolute; inset: 12px; pointer-events: none; border: 1px solid rgba(255,255,255,.55); }
+.theme-giay-can-xep-lop .gc-doi { position: absolute; z-index: 2; top: 22px; right: 22px; min-height: 44px; padding: 9px 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 1px; background-color: var(--gc-can); color: var(--gc-muc); font: 500 14px/1.3 var(--sh-font-body); cursor: pointer; touch-action: manipulation; box-shadow: 0 10px 20px -12px rgba(8,22,18,.8); transition: transform .16s var(--gc-ease); }
+.gc-chong { position: relative; z-index: 1; margin-top: -42vh; margin-top: -42svh; padding: 0 14px 26svh; pointer-events: none; }
+.gc-chong > * { pointer-events: auto; }
+.gc-boc { position: relative; width: min(100%, 470px); margin: 0 auto; }
+#thiep.is-anh .gc-boc { pointer-events: none; }
+#thiep.is-anh .gc-ho { visibility: hidden; }
+.gc-mep-to { z-index: 2; }
+.theme-giay-can-xep-lop .gc-to { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px 26px; text-align: center; }
+.theme-giay-can-xep-lop .gc-to .gc-ten { font-size: clamp(44px, 13.6vw, 66px); line-height: 1.12; }
+.gc-lich { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; align-self: stretch; margin-top: 10px !important; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.gc-lich b { margin: 0 12px; padding: 0 16px; border-inline: 1px solid var(--sh-soft); font: 300 clamp(46px, 15vw, 64px)/1.12 var(--sh-font-display); color: var(--gc-chu-nhan); }
+.gc-lich span:first-child { text-align: right; }
+.gc-lich span:last-child { text-align: left; }
+.gc-loi-moi { display: grid; justify-items: center; align-self: stretch; gap: 4px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--sh-soft); }
+.theme-giay-can-xep-lop .gc-loi { font: italic 400 20px/1.45 var(--sh-font-display); color: var(--gc-chu-nhan); }
+.theme-giay-can-xep-lop .gc-khach { font: 400 30px/1.3 var(--sh-font-display); overflow-wrap: anywhere; }
+.gc-dan { max-width: 30ch; margin-inline: auto !important; color: var(--gc-chu-mo); text-wrap: balance; }
+.gc-mocs { display: grid; align-self: stretch; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--sh-soft); }
+.gc-mocs .gc-moc { display: none; }
+.gc-mocs .gc-moc.gc-chinh { display: block; }
+.gc-mocs:has(.gc-chinh[hidden]) .gc-moc { display: block; }
+.gc-gio-nho { font-variant-numeric: tabular-nums; }
+.gc-noi-ten { font: 500 21px/1.45 var(--sh-font-display); }
+.theme-giay-can-xep-lop .gc-lien-ket { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.theme-giay-can-xep-lop .gc-lien-ket a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--gc-chu-nhan); text-underline-offset: 5px; }
+.theme-giay-can-xep-lop .gc-hoi { align-self: stretch; }
+
+/* Gia đình hai họ: ba tờ giấy xếp lệch nhau trên tấm ảnh */
+.gc-ho { width: min(100%, 470px); margin: 44svh auto 0; }
+.theme-giay-can-xep-lop .gc-ho-dau { display: grid; justify-items: center; gap: 6px; margin-right: 22px; padding: 24px 20px 30px; text-align: center; }
+.gc-ho-dau p { max-width: 30ch; text-wrap: balance; }
+.gc-hai { position: relative; z-index: 1; display: grid; margin-top: -10px; }
+.theme-giay-can-xep-lop .gc-nha { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 24px 18px 20px; text-align: center; }
+.theme-giay-can-xep-lop .gc-nha:nth-child(odd) { margin-left: 30px; }
+.theme-giay-can-xep-lop .gc-nha:nth-child(even) { margin: -8px 30px 0 0; }
+.theme-giay-can-xep-lop .sh-scene .gc-nha h3 { margin-bottom: 8px; font: 600 13px/1.5 var(--sh-font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--gc-chu-nhan); }
+.gc-nha > p { font-size: 17px; }
+.theme-giay-can-xep-lop .gc-nha .gc-mo-chu { margin-top: 4px; font-size: 15px; }
+.gc-con { display: grid; justify-self: stretch; margin-top: 12px !important; padding-top: 10px; border-top: 1px solid var(--sh-soft); }
+.gc-con span { font-size: 14px; color: var(--gc-chu-mo); }
+.gc-con b { font: 400 27px/1.35 var(--sh-font-display); overflow-wrap: anywhere; }
+.theme-giay-can-xep-lop .gc-lat { display: none; min-height: 48px; margin: 18px auto 0; padding: 10px 28px; border: 0; background-color: var(--gc-nut); color: var(--gc-nut-chu); font: 500 15px/1.3 var(--sh-font-body); cursor: pointer; touch-action: manipulation; transition: transform .16s var(--gc-ease); }
+
+@media (min-width: 900px) {
+  #thiep { display: grid; grid-template-columns: 58% minmax(0, 1fr); }
+  .gc-san { grid-area: 1 / 1; align-self: start; }
+  .gc-khung { inset: 20px; }
+  .theme-giay-can-xep-lop .gc-doi { top: 36px; right: auto; left: 36px; }
+  .gc-chong { grid-area: 1 / 2; margin: 0 0 0 -104px; padding: 56px 36px 24vh 0; }
+  .gc-boc { width: min(100%, 520px); margin: 0 auto 0 0; }
+  .theme-giay-can-xep-lop .gc-to { padding: 38px 48px 34px; }
+  .theme-giay-can-xep-lop .gc-to .gc-ten { font-size: clamp(60px, 5.4vw, 82px); }
+  .gc-ho { width: min(100%, 520px); margin: 30vh 0 0; }
+}
+
+/* =================================================================
+   3. Tập ảnh
+   ================================================================= */
+.theme-giay-can-xep-lop #anh { padding: 64px 0 40px; }
+.gc-dau { display: grid; justify-items: center; gap: 8px; margin: 0 0 32px; padding: 0 20px; text-align: center; }
+.theme-giay-can-xep-lop .sh-scene h2 { margin: 0; font: 300 clamp(38px, 11vw, 64px)/1.22 var(--sh-font-display); text-wrap: balance; }
+.theme-giay-can-xep-lop .sh-scene h3 { margin: 0; font: 500 23px/1.35 var(--sh-font-display); }
+.gc-dau p { max-width: 36ch; text-wrap: balance; }
+.gc-album { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; width: min(100%, 560px); margin: 0 auto; padding: 0 16px; }
+.gc-tam-anh { position: relative; overflow: hidden; cursor: pointer; box-shadow: 0 34px 50px -34px rgba(8,22,18,.75); }
+.theme-giay-can-xep-lop .gc-tam-anh > img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.gc-lot-anh { position: absolute; inset: 0; z-index: 1; overflow: hidden; background-color: var(--gc-can); }
+.theme-giay-can-xep-lop .gc-lot-anh img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); filter: blur(13px) saturate(1.2); }
+.gc-lot-anh::after { content: ""; position: absolute; inset: 0; background-color: var(--gc-phim); background-image: var(--gc-hat), linear-gradient(128deg, rgba(255,255,255,.55), rgba(255,255,255,0) 34%, rgba(255,255,255,.3) 62%, rgba(255,255,255,0) 82%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 0 0 12px rgba(255,255,255,.14); }
+.gc-mep-anh { z-index: 2; }
+.gc-album figcaption { padding: 8px 2px 0; font-size: 15px; text-align: center; }
+@media (min-width: 900px) {
+  .theme-giay-can-xep-lop #anh { padding-block: 110px 80px; }
+  .gc-album { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; width: min(100%, 960px); }
+}
+
+/* =================================================================
+   4. Chương trình
+   ================================================================= */
+.theme-giay-can-xep-lop #lich { width: min(100%, 780px); margin: 0 auto; padding: 56px 16px; }
+.theme-giay-can-xep-lop .gc-so-lon { font: 300 clamp(34px, 11vw, 104px)/1.15 var(--sh-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.gc-so-lon i { padding: 0 .04em; font-style: normal; color: var(--sh-accent); }
+.gc-buoc { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.theme-giay-can-xep-lop .gc-tam { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 22px 18px 12px; }
+.gc-gio { font: 300 32px/1.3 var(--sh-font-display); font-variant-numeric: tabular-nums; color: var(--gc-chu-nhan); }
+.gc-chi-tiet { display: grid; gap: 3px; }
+.theme-giay-can-xep-lop .gc-chi-tiet .gc-lien-ket { justify-content: flex-start; }
+.gc-dem { margin-top: 40px; }
+.theme-giay-can-xep-lop .sh-cd { gap: 0; }
+.theme-giay-can-xep-lop .sh-cd .u { min-width: 70px; padding: 0 6px; }
+.theme-giay-can-xep-lop .sh-cd .u + .u { border-left: 1px solid var(--sh-soft); }
+.theme-giay-can-xep-lop .sh-cd b { font: 300 44px/1.25 var(--sh-font-display); font-variant-numeric: tabular-nums; }
+.theme-giay-can-xep-lop .sh-cd span { font-size: 13px; opacity: 1; }
+.theme-giay-can-xep-lop .sh-cd.is-done { font: italic 400 24px/1.4 var(--sh-font-display); text-align: center; }
+
+/* =================================================================
+   5. Hồi âm: tờ phúc đáp trên nền ảnh
+   ================================================================= */
+.theme-giay-can-xep-lop #hoi-am { position: relative; padding: 38svh 14px 56px; }
+.theme-giay-can-xep-lop .gc-sau { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+#hoi-am .gc-sau { height: 78svh; }
+.theme-giay-can-xep-lop .gc-phieu { width: min(100%, 520px); margin: 0 auto; padding: 30px 22px 18px; }
+.theme-giay-can-xep-lop .gc-phieu .gc-dau { margin-bottom: 18px; padding: 0; }
+.theme-giay-can-xep-lop .sh-form { gap: 18px; font-family: var(--sh-font-body); }
+.theme-giay-can-xep-lop .sh-field { gap: 2px; }
+.theme-giay-can-xep-lop .sh-field > span, .theme-giay-can-xep-lop .sh-pick legend { font-size: 14px; opacity: 1; color: var(--gc-chu-mo, var(--sh-ink)); }
+.theme-giay-can-xep-lop .sh-pick legend { margin-bottom: 6px; padding: 0; }
+.theme-giay-can-xep-lop .sh-form :is(input:not([type=radio]):not([type=checkbox]), select, textarea) {
+  padding: 8px 0; border: 0; border-bottom: 1px solid var(--sh-ink); border-radius: 0; background-color: transparent; color: var(--sh-ink); font: 400 19px/1.4 var(--sh-font-display);
+}
+.theme-giay-can-xep-lop .sh-form :is(input, textarea)::placeholder { font: 400 16px/1.4 var(--sh-font-body); }
+.theme-giay-can-xep-lop .sh-form select option { color: #111; background: #fff; font-family: var(--sh-font-body); }
+.theme-giay-can-xep-lop .sh-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.theme-giay-can-xep-lop .sh-choice span { height: 100%; min-height: 58px; border-radius: 0; border-color: var(--sh-ink); font: italic 400 19px/1.3 var(--sh-font-display); }
+.theme-giay-can-xep-lop .sh-choice label + label span { border-left: 0; }
+.theme-giay-can-xep-lop .sh-choice input:checked + span { background-color: var(--sh-accent); color: var(--sh-accent-ink); border-color: var(--sh-accent); }
+.theme-giay-can-xep-lop .sh-pick span { border-radius: 0; border-width: 0 0 1px; font-size: 15px; }
+.theme-giay-can-xep-lop .sh-pick input:checked + span { border-color: transparent; }
+.theme-giay-can-xep-lop .sh-form .sh-btn { width: 100%; }
+.theme-giay-can-xep-lop .sh-msg { text-align: center; }
+@media (max-width: 420px) { .theme-giay-can-xep-lop .sh-row { grid-template-columns: 1fr; } }
+@media (min-width: 900px) {
+  .theme-giay-can-xep-lop #hoi-am { padding: 100px 8vw; }
+  #hoi-am .gc-sau { width: 58%; height: 100%; object-position: 50% 50%; }
+  .theme-giay-can-xep-lop .gc-phieu { margin: 0 0 0 auto; padding: 48px 48px 30px; }
+}
+
+/* =================================================================
+   6. Mừng cưới và lời chúc
+   ================================================================= */
+.theme-giay-can-xep-lop #mung { width: min(100%, 760px); margin: 0 auto; padding: 64px 14px 40px; }
+.theme-giay-can-xep-lop .gc-tai-khoan { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 18px; }
+.gc-tk { display: grid; justify-items: center; gap: 3px; padding: 22px 4px; text-align: center; }
+.gc-tk + .gc-tk { border-top: 1px solid var(--sh-soft); }
+.theme-giay-can-xep-lop .gc-tk .gc-qr { width: 168px; height: 168px; margin: 8px 0; background: #fff; }
+.gc-so { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.theme-giay-can-xep-lop .gc-chep { min-height: 44px; padding: 8px 14px; border: 1px solid var(--sh-soft); border-radius: 1px; background: transparent; color: var(--sh-ink); font: 500 14px/1.3 var(--sh-font-body); cursor: pointer; touch-action: manipulation; }
+@media (min-width: 600px) {
+  .theme-giay-can-xep-lop .gc-tai-khoan { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 14px; }
+  .gc-tk + .gc-tk { border-top: 0; border-left: 1px solid var(--sh-soft); }
+}
+.gc-chuc { margin-top: 80px; }
+.gc-viet { width: min(100%, 520px); margin: 0 auto; padding: 0 8px; }
+.theme-giay-can-xep-lop .sh-wishes { width: min(100%, 520px); margin: 24px auto 0; padding: 0 8px; gap: 0; text-align: center; }
+.theme-giay-can-xep-lop .sh-wish { padding: 20px 0; border-top: 1px solid var(--sh-soft); overflow-wrap: anywhere; }
+.theme-giay-can-xep-lop .sh-wish p { font: italic 400 22px/1.5 var(--sh-font-display); }
+.theme-giay-can-xep-lop .sh-wish b { margin-top: 6px; font-weight: 500; }
+.theme-giay-can-xep-lop .sh-wish { display: flex; flex-direction: column-reverse; }
+
+/* =================================================================
+   7. Lời cảm ơn
+   ================================================================= */
+.theme-giay-can-xep-lop #cam-on { display: grid; align-content: end; justify-items: center; min-height: 100vh; min-height: 100svh; padding: 0 14px 96px; }
+.theme-giay-can-xep-lop #cam-on .gc-sau { object-position: 50% 50%; }
+.theme-giay-can-xep-lop .gc-ket { display: grid; justify-items: center; gap: 6px; width: min(100%, 470px); padding: 24px 22px 20px; text-align: center; }
+.gc-cam-on { font: italic 400 21px/1.5 var(--sh-font-display); text-wrap: balance; }
+.gc-ky { font: 400 30px/1.35 var(--sh-font-display); color: var(--gc-chu-nhan); overflow-wrap: anywhere; }
+.gc-ky span { display: inline-block; }
+@media (min-width: 900px) {
+  .theme-giay-can-xep-lop #cam-on { align-content: center; justify-items: end; padding: 40px 7vw; }
+  .theme-giay-can-xep-lop .gc-ket { gap: 14px; padding: 56px 44px; }
+}
+
+/* =================================================================
+   Bản nhẹ: giấy phẳng, không tờ lót, không làm nhòe, đổi lớp tức thì
+   ================================================================= */
+html[data-motion="lite"] .theme-giay-can-xep-lop :is(.gc-mep, .gc-lot, .gc-lot-anh, .gc-quet, .gc-chi-dan) { display: none; }
+html[data-motion="lite"] .theme-giay-can-xep-lop .gc-mang img { display: none; }
+html[data-motion="lite"] .theme-giay-can-xep-lop :is(#bia, .gc-to-bia, .sh-btn, .gc-mo-bia, .gc-doi, .gc-lat) { transition: none !important; transition-delay: 0s !important; }
+html[data-motion="lite"] .theme-giay-can-xep-lop .gc-quet { animation: none !important; animation-delay: 0s !important; }
+html[data-motion="lite"] .theme-giay-can-xep-lop .gc-tam-anh { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-giay-can-xep-lop :is(.gc-mep, .gc-lot, .gc-lot-anh, .gc-quet, .gc-chi-dan) { display: none; }
+  .theme-giay-can-xep-lop .gc-mang img { display: none; }
+  .theme-giay-can-xep-lop :is(#bia, .gc-to-bia, .sh-btn, .gc-mo-bia, .gc-doi, .gc-lat) { transition: none !important; transition-delay: 0s !important; }
+  .theme-giay-can-xep-lop .gc-quet { animation: none !important; animation-delay: 0s !important; }
+}
+
+/* =================================================================
+   Chủ đề 1. Giấy can và mực tàu: ô cửa vuông, triện son chốt góc, tờ lót đỏ son,
+   chữ xếp cột đứng cạnh đường chỉ, chương trình như trang sổ lễ, ảnh lồng khung so le
+   ================================================================= */
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-can { background-image: var(--gc-hat), linear-gradient(142deg, rgba(255,255,255,.62), rgba(255,255,255,0) 38%); }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-mep-lot > i { --gc-nep: #7c130e; --gc-sang: #d8574a; --gc-lung: #b32a20; --gc-vien-mep: rgba(190,52,40,.9); }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop :is(.gc-to-bia, .gc-to) > .gc-an {
+  position: absolute; z-index: 3; display: grid; grid-template-rows: 1fr 1fr; place-items: center; width: 54px; height: 54px; padding: 6px 0;
+  background: #A5251D; color: #FFF9F3; font: 400 18px/1 var(--sh-font-display); outline: 1px solid rgba(255,249,243,.8); outline-offset: -5px; box-shadow: 0 10px 18px -8px rgba(80,14,10,.75);
+}
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-to-bia > .gc-an { top: calc(var(--o-t) - 22px); left: calc(var(--o-l) - 4px); }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-to > .gc-an { top: -24px; left: 20px; }
+/* Bìa: "Lễ Thành Hôn" đứng thành cột cạnh tên */
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-dinh { grid-template-columns: auto minmax(0, auto); align-items: center; justify-items: start; column-gap: 18px; text-align: left; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-dinh .gc-loai { align-self: stretch; display: grid; align-content: center; justify-items: center; padding-right: 16px; border-right: 1px solid var(--gc-ke); letter-spacing: .04em; line-height: 2.1; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-dinh .gc-loai span { display: block; }
+/* Thiệp chính: lời mời xếp cột đứng */
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-loi-moi { grid-template-columns: 60px minmax(0, 1fr); align-items: center; justify-items: start; gap: 18px; text-align: left; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-loi { justify-self: stretch; border-right: 1px solid var(--sh-soft); line-height: 1.7; text-align: center; font-size: 18px; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-loi span span { display: block; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-dan { margin-inline: 0 !important; }
+/* Chương trình: một tờ sổ lễ, giờ ở cột riêng */
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-buoc { gap: 0; border-top: 2px solid var(--sh-ink); border-bottom: 1px solid var(--sh-ink); }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-tam { gap: 0; padding: 0; border: 0; box-shadow: none; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-tam + .gc-tam { border-top: 1px solid var(--sh-soft); }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-gio { padding: 22px 0 0 14px; font-size: 27px; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-chi-tiet { padding: 22px 16px 10px; border-left: 1px solid var(--sh-soft); }
+/* Ảnh lồng khung giấy, so le trái phải */
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-album figure { width: 92%; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-album figure:nth-child(even) { justify-self: end; }
+html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-tam-anh { border: 10px solid #FFFEFB; }
+@media (min-width: 900px) {
+  html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-album { padding-bottom: 70px; }
+  html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-album figure { width: 100%; }
+  html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-album figure:nth-child(even) { position: relative; top: 70px; }
+  html[data-topic="giay-can-muc-tau"] .theme-giay-can-xep-lop .gc-loi-moi { grid-template-columns: 72px minmax(0, 1fr); gap: 26px; }
+}
+
+/* =================================================================
+   Chủ đề 2. Sương sớm Tam Đảo: ô cửa là dải ảnh cắt chéo, giấy sương trên nền thông,
+   tên xếp bậc, lịch ngày cưới chồng bậc thang khi cuộn, ảnh cắt chéo gối lên nhau
+   ================================================================= */
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop {
+  --gc-trang:
+    radial-gradient(90% 30rem at 80% 0%, rgba(186,214,198,.22), transparent 72%),
+    radial-gradient(90% 36rem at 0% 45%, rgba(150,188,176,.16), transparent 72%),
+    radial-gradient(80% 36rem at 100% 85%, rgba(186,214,198,.14), transparent 72%);
+}
+html[data-topic="suong-som-tam-dao"] .gc-tt { display: none; }
+html[data-topic="suong-som-tam-dao"] .gc-tm { display: inline; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop #bia { --o-t: 31%; --o-b: 72%; --gc-o-cua: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 38%, 0 72%, 100% 65%, 100% 31%, 0 38%); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-o { inset: 0; outline: 0; box-shadow: none; background: var(--gc-vien); clip-path: polygon(0 calc(38% - 7px), 100% calc(31% - 7px), 100% calc(31% - 5.5px), 0 calc(38% - 5.5px), 0 calc(38% - 7px), 0 calc(72% + 5.5px), 100% calc(65% + 5.5px), 100% calc(65% + 7px), 0 calc(72% + 7px), 0 calc(72% + 5.5px)); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-mep-lot > i { --gc-nep: #0f2a20; --gc-sang: #7fa892; --gc-lung: #2f5a47; --gc-vien-mep: rgba(60,100,82,.92); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-mep { filter: drop-shadow(-5px -12px 16px rgba(2,14,9,.5)); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day) { justify-self: start; justify-items: start; margin-left: 14px; text-align: left; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-ten span:last-child { padding-left: .9em; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-ten i { padding-left: 1.2em; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-khung { border: 0; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-can { border: 0; background-image: linear-gradient(168deg, rgba(255,255,255,.7), rgba(255,255,255,0) 40%); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-boc { clip-path: polygon(0 46px, 100% 0, 100% 100%, 0 100%); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-to { align-items: flex-start; padding-top: 54px; text-align: left; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-lich { grid-template-columns: auto auto minmax(0, 1fr); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-lich b { order: -1; margin: 0 16px 0 0; padding: 0 16px 0 0; border-left: 0; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-lich span:first-child { margin-right: 14px; text-align: left; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-loi-moi { justify-items: start; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-dan { margin-inline: 0 !important; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-to .gc-lien-ket { justify-content: flex-start; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-ho-dau { justify-items: start; padding-top: 38px; clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%); text-align: left; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-nha { justify-items: start; padding-top: 32px; clip-path: polygon(0 0, 100% 16px, 100% 100%, 0 100%); text-align: left; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop #lich .gc-dau { justify-items: start; text-align: left; }
+/* Bậc thang: mỗi buổi lễ lùi vào một bậc, dừng lại chồng lên bậc trước khi cuộn */
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-buoc { display: block; padding-bottom: 10px; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-tam { position: sticky; top: calc(12px + var(--b) * 72px); grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 0 40px calc(var(--b) * 28px); margin-right: calc((2 - var(--b)) * 14px); padding: 18px 22px 14px; background-color: #E8EEEA; border-radius: 0 34px 0 0; box-shadow: 0 -16px 32px -18px rgba(0,0,0,.65); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-gio { font-size: 40px; line-height: 1.3; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album { gap: 0; padding: 0; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album figure:nth-child(n+2) { position: relative; margin-top: -30px; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-tam-anh { box-shadow: none; clip-path: polygon(0 38px, 100% 0, 100% calc(100% - 38px), 0 100%); }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-phieu { border-radius: 0 54px 0 0; }
+html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-ket { justify-items: start; border-radius: 0 54px 0 0; text-align: left; }
+@media (min-width: 900px) {
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop #bia { --o-t: 7%; --o-b: 93%; --gc-o-cua: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 7%, 0 93%, 47% 93%, 55% 7%, 0 7%); }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-o { clip-path: polygon(calc(55% + 8px) 7%, calc(55% + 9.5px) 7%, calc(47% + 9.5px) 93%, calc(47% + 8px) 93%); }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day) { margin-left: 40px; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-san { clip-path: polygon(0 0, 100% 0, calc(100% - 90px) 100%, 0 100%); }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-to { padding-top: 66px; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-tam { margin-left: calc(var(--b) * 96px); margin-right: calc((2 - var(--b)) * 60px); }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; width: min(100%, 1280px); padding: 0 24px 40px; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album figure:nth-child(n) { margin: 0; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album figure:nth-child(4n+2) { margin-top: 46px; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album figure:nth-child(4n+3) { margin-top: 92px; }
+  html[data-topic="suong-som-tam-dao"] .theme-giay-can-xep-lop .gc-album figure:nth-child(4n+4) { margin-top: 138px; }
+}
+
+/* =================================================================
+   Chủ đề 3. Men ngọc và thủy tinh mờ: ô cửa tám cạnh viền đồng, góc vát,
+   bố cục đối xứng, hai gia đình ở hai mặt thẻ lật
+   ================================================================= */
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop {
+  --vat: 24px;
+  --gc-trang:
+    radial-gradient(70% 30rem at 50% 0%, rgba(255,255,255,.95), transparent 72%),
+    radial-gradient(70% 34rem at 0% 38%, rgba(150,198,180,.45), transparent 70%),
+    radial-gradient(70% 34rem at 100% 70%, rgba(250,252,246,.9), transparent 70%);
+}
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #bia { --o-t: 32%; --o-b: 69%; --n: 42px; --gc-o-cua: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--o-l) + var(--n)) var(--o-t), var(--o-l) calc(var(--o-t) + var(--n)), var(--o-l) calc(var(--o-b) - var(--n)), calc(var(--o-l) + var(--n)) var(--o-b), calc(var(--o-r) - var(--n)) var(--o-b), var(--o-r) calc(var(--o-b) - var(--n)), var(--o-r) calc(var(--o-t) + var(--n)), calc(var(--o-r) - var(--n)) var(--o-t), calc(var(--o-l) + var(--n)) var(--o-t)); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-o {
+  --v: calc(var(--n) + 3px); outline: 0; box-shadow: none; background: var(--gc-vien); margin: -7px;
+  clip-path: polygon(evenodd, var(--v) 0, calc(100% - var(--v)) 0, 100% var(--v), 100% calc(100% - var(--v)), calc(100% - var(--v)) 100%, var(--v) 100%, 0 calc(100% - var(--v)), 0 var(--v), var(--v) 0,
+    calc(var(--v) + .7px) 1.6px, 1.6px calc(var(--v) + .7px), 1.6px calc(100% - var(--v) - .7px), calc(var(--v) + .7px) calc(100% - 1.6px), calc(100% - var(--v) - .7px) calc(100% - 1.6px), calc(100% - 1.6px) calc(100% - var(--v) - .7px), calc(100% - 1.6px) calc(var(--v) + .7px), calc(100% - var(--v) - .7px) 1.6px, calc(var(--v) + .7px) 1.6px);
+}
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-mep { filter: drop-shadow(9px -11px 14px rgba(6,20,15,.42)); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-mep-lot > i { --gc-nep: #5a431c; --gc-sang: #f0ddb2; --gc-lung: #b79a62; --gc-vien-mep: rgba(196,168,112,.92); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.gc-to-bia, .gc-to) > .gc-an {
+  display: flex; flex: none; align-items: center; justify-content: center; width: 54px; height: 54px; background: #54401C; color: #F8F4EA; font: 500 22px/1 var(--sh-font-display);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-to-bia > .gc-an { position: absolute; z-index: 3; top: calc(var(--o-t) - 27px); left: calc((var(--o-l) + var(--o-r)) / 2 - 27px); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-to > .gc-an { order: -1; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-an b + b { margin-left: 5px; padding-left: 5px; border-left: 1px solid rgba(248,244,234,.6); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-ten { font-weight: 400; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-dinh { transform: translateY(-8px); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.gc-boc, .gc-ho-dau, .gc-nha, .gc-phieu, .gc-ket, .gc-tai-khoan, #lich .gc-tam, .gc-tam-anh) {
+  border: 0; clip-path: polygon(var(--vat) 0, calc(100% - var(--vat)) 0, 100% var(--vat), 100% calc(100% - var(--vat)), calc(100% - var(--vat)) 100%, var(--vat) 100%, 0 calc(100% - var(--vat)), 0 var(--vat));
+}
+/* Viền đồng mảnh chạy theo góc vát, cách mép 7px */
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.gc-to, .gc-ho-dau, .gc-nha, .gc-phieu, .gc-ket, .gc-tai-khoan, #lich .gc-tam)::before {
+  --v: calc(var(--vat) - 4px);
+  content: ""; position: absolute; inset: 7px; pointer-events: none; background: rgba(122,99,66,.65);
+  clip-path: polygon(evenodd, var(--v) 0, calc(100% - var(--v)) 0, 100% var(--v), 100% calc(100% - var(--v)), calc(100% - var(--v)) 100%, var(--v) 100%, 0 calc(100% - var(--v)), 0 var(--v), var(--v) 0,
+    calc(var(--v) + .5px) 1px, 1px calc(var(--v) + .5px), 1px calc(100% - var(--v) - .5px), calc(var(--v) + .5px) calc(100% - 1px), calc(100% - var(--v) - .5px) calc(100% - 1px), calc(100% - 1px) calc(100% - var(--v) - .5px), calc(100% - 1px) calc(var(--v) + .5px), calc(100% - var(--v) - .5px) 1px, calc(var(--v) + .5px) 1px);
+}
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.sh-btn, .gc-mo-bia, .gc-doi, .gc-lat, .gc-chep) { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-chep { background-color: var(--gc-nut); color: var(--gc-nut-chu); }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-khung { inset: 14px; border-color: rgba(248,244,234,.75); outline: 1px solid rgba(248,244,234,.4); outline-offset: -7px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-nha:nth-child(n) { margin: 0 10px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-ho-dau { margin: 0; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-hai { margin-top: 12px; gap: 10px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-ho:has(.gc-lat) .gc-nha { grid-area: 1 / 1; padding-block: 34px 28px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-ho .gc-hai[data-mat="0"] .gc-nha[data-i="1"],
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-ho .gc-hai[data-mat="1"] .gc-nha[data-i="0"] { visibility: hidden; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #thiep:not(.is-anh) .gc-lat { display: flex; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #lich .gc-tam { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; padding: 30px 22px 18px; text-align: center; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-gio { padding: 0 24px 4px; border-bottom: 1px solid var(--sh-soft); font-size: 44px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-chi-tiet { justify-items: center; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-chi-tiet .gc-lien-ket { justify-content: center; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album { --vat: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(3n+1) { grid-column: 1 / -1; }
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(3n+2),
+html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(3n) { --vat: 18px; }
+@media (min-width: 900px) {
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #bia { --o-t: 8%; --o-b: 92%; --o-l: 46%; --o-r: 96%; --n: 90px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #bia .gc-nen, html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-mang img { left: 42%; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-chu { grid-template-columns: minmax(0, 1fr) 56%; padding: 0 0 0 32px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day) { grid-column: 1; transform: none; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-to-bia > .gc-an { top: calc(var(--o-t) - 27px); }
+  /* Thiệp chính đổi bên: ảnh ở phải, tờ lời mời ở trái */
+  html[data-topic="men-ngoc-thuy-tinh"] #thiep { grid-template-columns: minmax(0, 1fr) 58%; }
+  html[data-topic="men-ngoc-thuy-tinh"] .gc-san { grid-area: 1 / 2; }
+  html[data-topic="men-ngoc-thuy-tinh"] .gc-chong { grid-area: 1 / 1; margin: 0 -104px 0 0; padding: 56px 0 24vh 36px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop :is(.gc-boc, .gc-ho) { margin-right: 0; margin-left: auto; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-doi { left: auto; right: 38px; top: 38px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; width: min(100%, 1000px); }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(n) { grid-column: auto; --vat: 26px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(4n+1),
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop .gc-album figure:nth-child(4n+4) { grid-column: span 2; --vat: 44px; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #hoi-am { padding-inline: 8vw; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #hoi-am .gc-sau { left: auto; right: 0; }
+  html[data-topic="men-ngoc-thuy-tinh"] .theme-giay-can-xep-lop #hoi-am .gc-phieu { margin: 0 auto 0 0; }
+}
+
+/* =================================================================
+   Chủ đề 4. Lụa tơ tằm Bảo Lộc: dải voan ôm ngang tấm ảnh, mở bìa thì dải voan
+   tách sang hai mép; ảnh trải sát mép và đứng ngay sau lời mời
+   ================================================================= */
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop {
+  display: flex; flex-direction: column;
+  --gc-trang:
+    repeating-linear-gradient(0deg, rgba(120,90,58,.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120,90,58,.045) 0 1px, transparent 1px 4px),
+    radial-gradient(90% 34rem at 50% 0%, rgba(255,251,243,.95), transparent 72%);
+}
+/* Nhịp đọc riêng: tập ảnh đứng ngay sau thiệp chính */
+html[data-topic="lua-to-tam-bao-loc"] #thiep { order: 1; }
+html[data-topic="lua-to-tam-bao-loc"] #anh { order: 2; }
+html[data-topic="lua-to-tam-bao-loc"] #lich { order: 3; align-self: center; }
+html[data-topic="lua-to-tam-bao-loc"] #hoi-am { order: 4; }
+html[data-topic="lua-to-tam-bao-loc"] #mung { order: 5; align-self: center; }
+html[data-topic="lua-to-tam-bao-loc"] #cam-on { order: 6; }
+html[data-topic="lua-to-tam-bao-loc"] .gc-tt { display: none; }
+html[data-topic="lua-to-tam-bao-loc"] .gc-tm { display: inline; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ten { font-style: italic; font-weight: 400; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-can { border: 0; background-image: linear-gradient(100deg, rgba(255,255,255,.6), rgba(255,255,255,0) 24%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 72%, rgba(255,255,255,.45)); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.sh-btn, .gc-mo-bia, .gc-doi) { border-radius: 99px; }
+/* Bìa: ảnh để trần, dải voan ngang phía dưới khuôn mặt */
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.gc-mang, .gc-o, .gc-lot, .gc-mep-lot, .gc-mep-bia) { display: none; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia .gc-nen { top: -8%; height: 108%; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to-bia {
+  clip-path: polygon(0 0, 50.2% 0, 50.2% 100%, 0 100%, 0 0, 49.8% 0, 100% 0, 100% 100%, 49.8% 100%, 49.8% 0, 0 0);
+  transition: clip-path .32s var(--gc-ease);
+}
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia.is-open .gc-to-bia { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 100% 0, 0 0); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-chu { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 0 0 clamp(12px, 3.4svh, 40px); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day) { align-self: stretch; max-width: none; box-shadow: none; background-color: var(--gc-quang); background-image: linear-gradient(100deg, rgba(255,255,255,.55), rgba(255,255,255,0) 28%, rgba(255,255,255,.45) 54%, rgba(255,255,255,0) 76%, rgba(255,255,255,.4)); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-dinh { position: relative; padding: 18px 16px 4px; box-shadow: 0 -18px 30px -24px rgba(58,34,20,.6); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-day { position: relative; padding: 4px 16px 18px; box-shadow: 0 22px 30px -22px rgba(58,34,20,.65); }
+/* Hai đường chỉ chạy dọc mép dải voan */
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day)::before { content: ""; position: absolute; left: 0; right: 0; height: 3px; border-block: 1px solid var(--gc-vien); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-dinh::before { top: 7px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-day::before { bottom: 7px; }
+html[data-motion="standard"][data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia:not(.is-open) :is(.gc-dinh, .gc-day),
+html[data-motion="cinematic"][data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia:not(.is-open) :is(.gc-dinh, .gc-day) { -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
+@media (max-height: 700px) {
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-dinh { padding-top: 14px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-day { padding-bottom: 14px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia .gc-ten { font-size: 29px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-moi b { display: inline; }
+}
+/* Thiệp chính: các dải voan trải hết bề ngang */
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-khung { display: none; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-chong { padding-inline: 0; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-boc { width: 100%; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to { padding-block: 34px 30px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 3px; border-block: 1px solid var(--gc-vien); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ho { width: 100%; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ho-dau { margin: 0; border-block: 3px double var(--gc-vien); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-hai { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin-top: 2px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-nha:nth-child(n) { margin: 0; padding-inline: 10px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #anh { width: 100%; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-album { gap: 3px; width: 100%; padding: 0; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-tam-anh { box-shadow: none; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-tam-anh > img { aspect-ratio: 4 / 5; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #lich { width: min(100%, 860px); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-buoc { gap: 22px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-tam { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: 0; padding: 0 0 14px; text-align: center; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-gio { justify-self: stretch; margin-bottom: 16px; padding: 10px; background-color: #3A2921; color: #FAF6EE; font-size: 32px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-chi-tiet { justify-items: center; padding-inline: 18px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-chi-tiet .gc-lien-ket { justify-content: center; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #hoi-am { padding-inline: 0; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-phieu { border-block: 3px double var(--gc-vien); }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.sh-choice label:first-of-type span) { border-radius: 99px 0 0 99px; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.sh-choice label:last-of-type span) { border-radius: 0 99px 99px 0; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #cam-on { padding-inline: 0; }
+html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ket { width: 100%; border-block: 3px double var(--gc-vien); }
+@media (min-width: 900px) {
+  /* Máy tính: ảnh trải toàn màn hình, dải voan ngang chia ba cột */
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia .gc-nen { top: -12%; height: 112%; width: 100%; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-chu { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; row-gap: 0; padding: 0 0 48px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-dinh { grid-area: 2 / 1; align-self: stretch; align-content: center; justify-items: end; padding: 28px 48px 28px 32px; text-align: right; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-day { grid-area: 2 / 2; align-self: stretch; align-content: center; width: 50vw; gap: 8px; padding: 28px max(32px, calc(50vw - 520px)) 28px 48px; justify-items: start; border-left: 1px solid var(--gc-ke); text-align: left; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day)::before { display: none; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop :is(.gc-dinh, .gc-day) { border-block: 3px double var(--gc-vien); }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #bia .gc-ten { font-size: 50px; line-height: 1.1; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-moi b { display: inline; font-size: 24px; }
+  html[data-topic="lua-to-tam-bao-loc"] #thiep { display: block; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-san > img { object-position: 50% 60%; }
+  html[data-topic="lua-to-tam-bao-loc"] .gc-chong { margin: -36vh 0 0; padding: 0 0 24vh; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-doi { left: auto; right: 36px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 460px); grid-auto-flow: row dense; justify-content: center; justify-items: center; column-gap: 72px; padding: 46px 32px 40px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to > * { grid-column: 2; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to > :is(.gc-loai, .gc-ten, .gc-lich, .gc-am) { grid-column: 1; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-to > :is(.gc-loi-moi, .gc-mocs, .gc-hoi) { justify-self: stretch; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-loi-moi { margin: 0; padding: 0; border: 0; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ho { display: grid; grid-template-columns: 1fr 1.6fr; align-items: stretch; margin-top: 44vh; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ho-dau { align-content: center; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-hai { margin: 0 0 0 2px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-album { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-tam-anh > img { aspect-ratio: 3 / 5; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-buoc { grid-template-columns: 1fr 1fr; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #hoi-am { padding: 52vh 0 80px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #hoi-am .gc-sau { width: 100%; height: 100%; object-position: 50% 55%; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-phieu { width: 100%; margin: 0; padding-inline: calc(50% - 280px); }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #cam-on { align-content: end; justify-items: stretch; padding: 0 0 56px; }
+  html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ket { gap: 4px; padding: 30px; }
+}

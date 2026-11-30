@@ -22,6 +22,8 @@ test('phong-trien-lam contract: metadata, version parity, stage layout, fallback
   assert.equal(theme.fallback.length, 0, 'All required features (when, where, rsvp) must be provided');
   assert.equal(theme.scenes[0].kind, 'gate');
   assert.ok(theme.gateMs <= 900);
+  assert.ok(theme.moment?.verbLabel, 'phong-trien-lam must declare moment.verbLabel');
+  assert.ok(theme.moment.durationMs <= 450, 'moment.durationMs must be <= 450ms');
   assert.deepEqual(theme.palettes.map(p => p.id), ['xam-luc', 'nhung-man', 'thach-cao', 'men-lam']);
   assert.match(theme.fonts, /Be\+Vietnam\+Pro/i);
 
@@ -79,6 +81,12 @@ test('phong-trien-lam renderDocument: scenes, stripped optional fields, palette,
   assert.doesNotMatch(xssHtml, /Gia <b>Huy<\/b>/);
   assert.match(xssHtml, /Gia &lt;b&gt;Huy&lt;\/b&gt;/);
   assert.equal((xssHtml.match(/<\/script>/g) || []).length, (xssHtml.match(/<script/g) || []).length);
+});
+
+test('phong-trien-lam CSS: no infinite animations or scale(0)', () => {
+  const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+  assert.doesNotMatch(css, /\binfinite\b/);
+  assert.doesNotMatch(css, /scale\(0\)/);
 });
 
 test('phong-trien-lam images: 6 unique files, no duplicates', () => {

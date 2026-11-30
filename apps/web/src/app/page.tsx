@@ -1,17 +1,22 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { Cormorant_Garamond } from "next/font/google";
+import { NamesProvider, Phone, TryNames } from "@/components/showcase";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
 
-const LAYOUT_LABELS: Record<string, string> = {
-  folio: "Bìa gập hai cánh",
-  lookbook: "Lookbook 2.5D",
-  deck: "Bộ thẻ",
-  split: "Chia đôi",
-  scroll: "Cuộn dọc",
-  stage: "Sân Khấu 3D",
-  pager: "Lật Trang",
-  hub: "Trung Tâm",
-  chat: "Hội Thoại",
-  custom: "Tuỳ Biến",
-};
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+});
+
+// Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
+const FEATURED = ["photobooth", "the-len-may-bay", "album-nhac", "chieu-sau", "thiep-gap-doi", "hop-ky-uc"];
+const ORDERED = [...THEME_LIST].sort((a, b) => {
+  const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
+  return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
+});
 
 // Giọng lời mời của mẫu, dùng cho bộ lọc (ẩn hiện bằng CSS trong globals.css)
 const TONES = [
@@ -20,168 +25,140 @@ const TONES = [
   { id: "than-mat", label: "Thân mật, mời bạn bè" },
 ];
 
-// Sơ đồ bộ khung của từng kiểu bố cục: các khối [x, y, rộng, cao] trên khung 48×32
-const SKETCHES: Record<string, number[][]> = {
-  folio: [[4, 4, 19, 24], [25, 4, 19, 24]],
-  lookbook: [[4, 4, 25, 24], [31, 4, 13, 11], [31, 17, 13, 11]],
-  deck: [[6, 9, 24, 19], [12, 6, 24, 19], [18, 3, 24, 19]],
-  split: [[4, 4, 18, 24], [26, 4, 18, 24], [22, 14, 4, 4]],
-  scroll: [[12, 3, 24, 10], [12, 15, 24, 6], [12, 23, 24, 6]],
-  stage: [[3, 9, 10, 14], [16, 5, 16, 22], [35, 9, 10, 14]],
-};
+const STEPS = [
+  ["01", "Chọn mẫu", "Mỗi mẫu là một cách mở thiệp riêng, không phải cùng một khung đổi màu."],
+  ["02", "Gửi ảnh và thông tin", "Tên, ngày giờ, địa điểm, ảnh cưới, tài khoản mừng cưới."],
+  ["03", "Nhận đường dẫn riêng", "Ghi sẵn tên từng khách mời, gửi qua Zalo là mở được ngay."],
+  ["04", "Đón khách", "Khách xác nhận tham dự và gửi lời chúc ngay trên điện thoại."],
+];
 
-function LayoutSketch({ layout }: { layout: string }) {
-  const blocks = SKETCHES[layout] || SKETCHES.scroll;
-  return (
-    <svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true" className="shrink-0">
-      {blocks.map(([x, y, w, h]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="1.5" fill="#FAF8F4" stroke="#8E1B2C" strokeWidth="1.2" />
-      ))}
-    </svg>
-  );
-}
+// Ảnh bìa chụp từ chính mẫu (tests/make-posters.mjs); mẫu chưa có thì dùng ảnh xem trước
+const posterOf = (id: string, preview: string) =>
+  existsSync(join(process.cwd(), "public", "posters", `${id}.jpg`)) ? `/posters/${id}.jpg` : preview;
 
 export default function HomePage() {
+  const hero = ORDERED.slice(0, 3);
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#FAF8F4] text-[#1C1917]">
-      <header className="mx-auto w-full max-w-6xl border-b border-[#E5DFD5] px-4 py-10 sm:px-8 sm:py-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#8E1B2C]">
-            SayHello · Bộ Sưu Tập Thiệp Cưới
-          </p>
-        </div>
-        <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-5xl sm:leading-[1.12]">
-          Tấm thiệp là trung tâm. Mỗi cấu trúc là một chất liệu riêng.
-        </h1>
-        <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[#4A433C]">
-          Mỗi mẫu có một bố cục và một cách mở riêng. Mở thử trên điện thoại để thấy tên cô dâu chú rể,
-          ngày dương và âm lịch, địa điểm và phiếu hồi âm.
-        </p>
-      </header>
-
-      <main className="gallery mx-auto w-full max-w-6xl px-4 py-10 sm:px-8 sm:py-12">
-        <fieldset className="mb-8 flex flex-wrap items-center gap-2">
-          <legend className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6B6258]">
-            Giọng lời mời
-          </legend>
-          {TONES.map((tone, i) => (
-            <label
-              key={tone.id}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[#D8D0C4] px-4 py-2 text-[14px] font-medium text-[#1C1917] transition-colors hover:bg-[#EFECE5] has-[:checked]:border-[#1C1917] has-[:checked]:bg-[#1C1917] has-[:checked]:text-[#FAF8F4] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#8E1B2C]"
+    <NamesProvider>
+      <div className={`${serif.variable} trang-chu min-h-screen w-full overflow-x-clip bg-[#14110F] text-[#F4EDE1]`}>
+        <header className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-20">
+          <div>
+            <p className="text-[13px] uppercase tracking-[0.42em] text-[#D9A86C]">SayHello</p>
+            <h1 className="mt-5 font-[family-name:var(--font-serif)] text-[clamp(46px,9vw,92px)] font-medium leading-[1.02] tracking-[-0.015em]">
+              Mỗi tấm thiệp, <em className="text-[#D9A86C]">một câu chuyện</em>.
+            </h1>
+            <p className="mt-6 max-w-xl text-[17px] font-light leading-relaxed text-[#C9BCA6]">
+              Thiệp cưới online mở ra như một món quà: bảng giờ bay lật chữ mang tên khách, đĩa than rút khỏi bìa,
+              dải ảnh in ra từ góc chụp. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
+            </p>
+            <a
+              href="#mau"
+              className="mt-8 inline-flex min-h-[52px] items-center rounded-full bg-[#D9A86C] px-8 text-[16px] font-medium text-[#1A140F] transition-transform hover:-translate-y-0.5"
             >
-              <input type="radio" name="tone" id={`tone-${tone.id}`} defaultChecked={i === 0} className="sr-only" />
-              {tone.label}
-            </label>
-          ))}
-        </fieldset>
-
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {THEME_LIST.map((entry) => {
-            const { theme, demo, preview } = entry;
-            const variants = getThemeVariants(entry);
-            const layoutLabel = LAYOUT_LABELS[theme.layout || "scroll"] || theme.layout || "Scroll";
-            const momentLabel = theme.moment?.verbLabel;
-            const couple =
-              demo.groom?.short && demo.bride?.short
-                ? `${demo.groom.short} & ${demo.bride.short}`
-                : theme.name;
-
-            return (
-              <article
+              Xem {ORDERED.length} mẫu thiệp
+            </a>
+          </div>
+          <div className="flex items-center justify-center">
+            {hero.map((entry, index) => (
+              <div
                 key={entry.id}
-                data-voice={theme.voice || "than-mat"}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#FFFFFF] shadow-[0_8px_28px_rgba(28,25,23,0.05)]"
+                className={
+                  index === 1
+                    ? "relative z-10 w-full max-w-[270px]"
+                    : `hidden w-full max-w-[210px] opacity-90 sm:block ${index === 0 ? "-mr-8 -rotate-3" : "-ml-8 rotate-3"}`
+                }
               >
-                <a
-                  href={`/demo/${entry.id}/`}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#EFECE5]"
-                >
-                  {preview ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={preview}
-                      alt={`Xem trước mẫu ${theme.name}`}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[15px] text-[#5C5349]">
-                      {theme.name}
-                    </div>
-                  )}
-                </a>
+                <Phone id={entry.id} name={entry.theme.name} poster={posterOf(entry.id, entry.preview)} className="mx-auto" />
+              </div>
+            ))}
+          </div>
+        </header>
 
-                <div className="flex flex-1 flex-col gap-4 p-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <LayoutSketch layout={theme.layout || "scroll"} />
-                    <span className="inline-flex items-center rounded-full border border-[#DCD4C8] bg-[#FAF8F4] px-3 py-1 text-[13px] font-semibold text-[#1C1917]">
-                      {layoutLabel}
-                    </span>
-                    {momentLabel && (
-                      <span className="inline-flex items-center rounded-full bg-[#EFECE5] px-3 py-1 text-[13px] font-medium text-[#5A4636]">
-                        {momentLabel}
-                      </span>
-                    )}
+        <section className="border-y border-[#F4EDE1]/10 bg-white/[0.02] px-5 py-12 sm:px-8" aria-label="Thử tên">
+          <TryNames />
+        </section>
+
+        <main id="mau" className="gallery mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+          <h2 className="text-center font-[family-name:var(--font-serif)] text-[clamp(36px,6vw,58px)] font-medium leading-tight">
+            Các mẫu thiệp
+          </h2>
+          <fieldset className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <legend className="sr-only">Giọng lời mời</legend>
+            {TONES.map((tone, i) => (
+              <label
+                key={tone.id}
+                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/20 px-5 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] has-[:checked]:border-[#D9A86C] has-[:checked]:bg-[#D9A86C] has-[:checked]:text-[#1A140F] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#F4EDE1]"
+              >
+                <input type="radio" name="tone" id={`tone-${tone.id}`} defaultChecked={i === 0} className="sr-only" />
+                {tone.label}
+              </label>
+            ))}
+          </fieldset>
+
+          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+            {ORDERED.map((entry, index) => {
+              const { theme, preview } = entry;
+              const variants = getThemeVariants(entry);
+              return (
+                <article key={entry.id} data-voice={theme.voice || "than-mat"} className="flex flex-col items-center">
+                  <div className={`w-full max-w-[300px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 ${index % 2 ? "rotate-[1.6deg]" : "-rotate-[1.6deg]"}`}>
+                    <Phone id={entry.id} name={theme.name} poster={posterOf(entry.id, preview)} />
                   </div>
-
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h2 className="text-2xl font-semibold text-[#1C1917]">{theme.name}</h2>
-                      <span className="text-[14px] text-[#6B6258]">{couple}</span>
-                    </div>
-                    <p className="mt-1.5 text-[16px] leading-relaxed text-[#4A433C]">
-                      {theme.tagline || `Mẫu thiệp ${theme.name}.`}
+                  <div className="mt-6 flex w-full max-w-[320px] flex-col gap-3">
+                    <p className="font-[family-name:var(--font-serif)] text-[15px] tracking-[0.28em] text-[#D9A86C]">
+                      MẪU {String(index + 1).padStart(2, "0")}
                     </p>
-                  </div>
-
-                  {variants.length > 0 && (
-                    <div className="flex flex-col gap-2 border-t border-[#EEE8DE] pt-4">
-                      <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6B6258]">
-                        Chủ đề ({variants.length})
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {variants.map((variant) => {
-                          const c0 = variant.swatch?.[0] || "#1C1917";
-                          const c1 = variant.swatch?.[1] || "#8E1B2C";
-                          return (
+                    <h3 className="font-[family-name:var(--font-serif)] text-[38px] font-medium leading-[1.05]">{theme.name}</h3>
+                    {theme.moment?.verbLabel && (
+                      <p className="text-[13px] uppercase tracking-[0.14em] text-[#E9DFCD]">{theme.moment.verbLabel}</p>
+                    )}
+                    <p className="text-[15px] font-light leading-relaxed text-[#C9BCA6]">{theme.tagline || `Mẫu thiệp ${theme.name}.`}</p>
+                    {variants.length > 0 && (
+                      <ul className="flex flex-wrap gap-2" aria-label={`Chủ đề của mẫu ${theme.name}`}>
+                        {variants.map((variant) => (
+                          <li key={variant.id}>
                             <a
-                              key={variant.id}
                               href={`/demo/${entry.id}/${encodeURIComponent(variant.id)}/`}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#DCD4C8] bg-[#FAF8F4] px-3.5 py-1.5 text-[14px] font-medium text-[#1C1917] transition-colors hover:border-[#8E1B2C] hover:bg-[#F3EDE3]"
+                              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F4EDE1]/15 px-3.5 text-[13px] text-[#D8CCB6] transition-colors hover:border-[#D9A86C] hover:text-[#F4EDE1]"
                             >
                               <span
                                 aria-hidden="true"
-                                className="inline-block h-3.5 w-3.5 rounded-full border border-black/15"
-                                style={{ background: `linear-gradient(135deg, ${c0} 50%, ${c1} 50%)` }}
+                                className="inline-block h-3.5 w-3.5 rounded-full border border-white/25"
+                                style={{ background: `linear-gradient(135deg, ${variant.swatch?.[0] || "#D9A86C"} 50%, ${variant.swatch?.[1] || "#8E1B2C"} 50%)` }}
                               />
-                              <span>{variant.name || variant.id}</span>
+                              {variant.name || variant.id}
                             </a>
-                          );
-                        })}
-                      </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="mt-1 flex flex-wrap items-center gap-6">
+                      <a href={`/demo/${entry.id}/`} className="inline-flex min-h-[44px] items-center border-b border-[#D9A86C] text-[15px] tracking-wide text-[#F4EDE1]">
+                        Xem thiệp mẫu →
+                      </a>
+                      <a href={`/demo/${entry.id}/?tier=lite`} className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline underline-offset-4">
+                        Bản nhẹ cho máy yếu
+                      </a>
                     </div>
-                  )}
-
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={`/demo/${entry.id}/`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#1C1917] px-5 py-2.5 text-[15px] font-semibold text-[#FAF8F4] transition-colors hover:bg-[#8E1B2C]"
-                    >
-                      Mở thiệp mẫu
-                    </a>
-                    <a
-                      href={`/demo/${entry.id}/?tier=lite`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#D8D0C4] px-4 py-2.5 text-[14px] font-medium text-[#3D3630] transition-colors hover:bg-[#EFECE5]"
-                    >
-                      Bản nhẹ cho máy yếu
-                    </a>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </main>
-    </div>
+                </article>
+              );
+            })}
+          </div>
+        </main>
+
+        <section className="mx-auto grid w-full max-w-6xl gap-10 border-t border-[#F4EDE1]/10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4" aria-label="Quy trình">
+          {STEPS.map(([number, title, text]) => (
+            <div key={number}>
+              <b className="block font-[family-name:var(--font-serif)] text-[54px] font-medium italic leading-none text-[#D9A86C]">{number}</b>
+              <h3 className="mt-3 text-[17px] font-medium">{title}</h3>
+              <p className="mt-1.5 text-[15px] font-light leading-relaxed text-[#C9BCA6]">{text}</p>
+            </div>
+          ))}
+        </section>
+
+        <footer className="border-t border-[#F4EDE1]/10 px-5 py-8 text-center text-[14px] text-[#A89B86]">SayHello · Thiệp cưới online</footer>
+      </div>
+    </NamesProvider>
   );
 }

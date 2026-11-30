@@ -1,0 +1,668 @@
+/* Mẫu 11: Thiệp Bàn Tiệc & Sổ Lưu Bút (Place-Card & Live Guestbook) */
+
+.theme-thiep-ban-tiec {
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+}
+
+.theme-thiep-ban-tiec .pc-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-thiep-ban-tiec .sh-scene h2,
+.theme-thiep-ban-tiec .sh-scene h3,
+.theme-thiep-ban-tiec .sh-scene h4 {
+  font-family: var(--sh-font-display);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.theme-thiep-ban-tiec .sh-scene {
+  padding: clamp(20px, 3vw, 44px) clamp(14px, 3vw, 40px);
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+/* Gate: Thẻ tên đặt bàn trên đế chữ U */
+.theme-thiep-ban-tiec .sh-gate {
+  background: var(--sh-bg);
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+  transition: opacity 280ms var(--ease-drawer), transform 280ms var(--ease-drawer);
+}
+
+.theme-thiep-ban-tiec .sh-gate.is-open {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.theme-thiep-ban-tiec .pc-gate-stage {
+  width: min(520px, 100%);
+  display: grid;
+  justify-items: center;
+}
+
+.theme-thiep-ban-tiec .pc-gate-card {
+  width: 100%;
+  padding: clamp(24px, 5vw, 42px);
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  transition: transform 280ms var(--ease-drawer);
+}
+
+.theme-thiep-ban-tiec .pc-gate-stage.is-seating .pc-gate-card {
+  transform: translateY(10px);
+}
+
+.theme-thiep-ban-tiec .pc-gate-stand {
+  width: min(260px, 72%);
+  height: 14px;
+  border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--sh-foil) 42%, var(--sh-surface));
+  border: 1px solid var(--sh-soft);
+  border-top: 0;
+}
+
+.theme-thiep-ban-tiec .pc-gate-kicker {
+  margin: 0;
+  font-size: max(13px, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--sh-ink) 74%, var(--sh-surface));
+}
+
+.theme-thiep-ban-tiec .pc-gate-guest {
+  margin: 0;
+  font-size: max(17px, 1.05rem);
+  font-weight: 600;
+}
+
+.theme-thiep-ban-tiec .pc-gate-guest [data-guest] {
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-gate-rule {
+  width: 64px;
+  height: 1px;
+  background: var(--sh-foil);
+}
+
+.theme-thiep-ban-tiec .pc-gate-title {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.theme-thiep-ban-tiec .pc-gate-date,
+.theme-thiep-ban-tiec .pc-gate-lunar,
+.theme-thiep-ban-tiec .pc-gate-venue {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-thiep-ban-tiec .pc-gate-date {
+  font-size: max(16px, 1rem);
+  font-weight: 600;
+}
+
+.theme-thiep-ban-tiec .pc-gate-lunar,
+.theme-thiep-ban-tiec .pc-gate-venue {
+  font-size: max(14px, 0.9rem);
+  color: color-mix(in srgb, var(--sh-ink) 78%, var(--sh-surface));
+}
+
+/* Split 50/50 Layout */
+.theme-thiep-ban-tiec .pc-split,
+.theme-thiep-ban-tiec .pc-story-wrap {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.theme-thiep-ban-tiec .pc-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 84px;
+}
+
+.theme-thiep-ban-tiec .pc-card-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.theme-thiep-ban-tiec .pc-card {
+  width: 100%;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  border-radius: 12px;
+  padding: clamp(20px, 3.2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  transition: transform 280ms var(--ease-drawer), border-color 280ms var(--ease-drawer);
+}
+
+.theme-thiep-ban-tiec .pc-card.is-seated {
+  transform: translateY(6px);
+  border-color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-stand {
+  width: min(240px, 66%);
+  height: 12px;
+  border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--sh-foil) 36%, var(--sh-surface));
+  border: 1px solid var(--sh-soft);
+  border-top: 0;
+}
+
+.theme-thiep-ban-tiec .pc-guest-banner {
+  order: -2;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sh-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  font-size: max(16px, 1rem);
+}
+
+.theme-thiep-ban-tiec .pc-guest-label {
+  font-size: max(13px, 0.85rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--sh-ink) 74%, var(--sh-surface));
+}
+
+.theme-thiep-ban-tiec .pc-guest-name {
+  font-family: var(--sh-font-display);
+  font-size: 24px;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-tent-fold {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.theme-thiep-ban-tiec .pc-tent-fold::before,
+.theme-thiep-ban-tiec .pc-tent-fold::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--sh-foil);
+}
+
+.theme-thiep-ban-tiec .pc-tent-fold span {
+  font-size: max(13px, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-card-core {
+  display: grid;
+  gap: 10px;
+}
+
+.theme-thiep-ban-tiec .pc-names {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.1;
+}
+
+.theme-thiep-ban-tiec .pc-names em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-date {
+  margin: 0;
+  font-size: max(17px, 1.05rem);
+  font-weight: 600;
+}
+
+.theme-thiep-ban-tiec .pc-lunar,
+.theme-thiep-ban-tiec .pc-venue {
+  margin: 0;
+  font-size: max(15px, 0.95rem);
+  color: color-mix(in srgb, var(--sh-ink) 80%, var(--sh-surface));
+}
+
+.theme-thiep-ban-tiec .sh-cd span {
+  opacity: 1;
+  font-size: max(13px, 0.82rem);
+  color: color-mix(in srgb, var(--sh-ink) 74%, var(--sh-surface));
+}
+
+.theme-thiep-ban-tiec .pc-subhead {
+  font-size: 19px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-thiep-ban-tiec .pc-families,
+.theme-thiep-ban-tiec .pc-ceremony {
+  display: grid;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sh-soft);
+}
+
+.theme-thiep-ban-tiec .pc-fam-grid,
+.theme-thiep-ban-tiec .pc-events,
+.theme-thiep-ban-tiec .pc-menu,
+.theme-thiep-ban-tiec .pc-album-grid,
+.theme-thiep-ban-tiec .pc-story-grid,
+.theme-thiep-ban-tiec .accounts {
+  display: grid;
+  gap: 12px;
+}
+
+.theme-thiep-ban-tiec .pc-fam-item,
+.theme-thiep-ban-tiec .pc-ev-item,
+.theme-thiep-ban-tiec .pc-story-card,
+.theme-thiep-ban-tiec .pc-acc {
+  padding: 14px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sh-bg) 35%, var(--sh-surface));
+  display: grid;
+  gap: 6px;
+}
+
+.theme-thiep-ban-tiec .pc-fam-item p,
+.theme-thiep-ban-tiec .pc-ev-item p,
+.theme-thiep-ban-tiec .pc-story-card p {
+  margin: 0;
+  font-size: max(16px, 1rem);
+}
+
+.theme-thiep-ban-tiec .pc-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.theme-thiep-ban-tiec .pc-ev-head span,
+.theme-thiep-ban-tiec .pc-story-year {
+  font-size: max(13px, 0.85rem);
+  font-weight: 700;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-ev-lunar,
+.theme-thiep-ban-tiec .pc-ev-addr,
+.theme-thiep-ban-tiec .pc-fam-addr {
+  font-size: max(14px, 0.9rem);
+  color: color-mix(in srgb, var(--sh-ink) 78%, var(--sh-surface));
+}
+
+.theme-thiep-ban-tiec .pc-ev-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.theme-thiep-ban-tiec .pc-ghost-btn {
+  background: transparent;
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-soft);
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: max(14px, 0.9rem);
+}
+
+.theme-thiep-ban-tiec .pc-menu {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.theme-thiep-ban-tiec .pc-menu-item {
+  padding: 12px 14px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.theme-thiep-ban-tiec .pc-menu-course {
+  font-size: max(13px, 0.85rem);
+  font-weight: 700;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-menu-dish {
+  font-size: max(16px, 1rem);
+}
+
+/* Cột phải: Ngăn kéo RSVP + Tường lưu bút + Ảnh + Quà */
+.theme-thiep-ban-tiec .pc-right {
+  display: grid;
+  gap: 20px;
+}
+
+.theme-thiep-ban-tiec .pc-drawer-toggle {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 10px;
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+  font-family: inherit;
+  font-size: max(15px, 0.95rem);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.theme-thiep-ban-tiec .pc-drawer-toggle:focus-visible {
+  outline: 3px solid var(--sh-accent);
+  outline-offset: 2px;
+}
+
+.theme-thiep-ban-tiec .pc-drawer-state {
+  font-size: max(13px, 0.85rem);
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .pc-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-drawer);
+}
+
+.theme-thiep-ban-tiec .pc-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.theme-thiep-ban-tiec .pc-drawer-inner {
+  overflow: hidden;
+  display: grid;
+  gap: 20px;
+}
+
+.theme-thiep-ban-tiec .pc-box {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-soft);
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+}
+
+.theme-thiep-ban-tiec .pc-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sh-soft);
+}
+
+.theme-thiep-ban-tiec .pc-box-head h3 {
+  font-size: 22px;
+}
+
+.theme-thiep-ban-tiec .pc-box-head span {
+  font-size: max(13px, 0.85rem);
+  font-weight: 600;
+  color: var(--sh-accent);
+}
+
+.theme-thiep-ban-tiec .sh-form :is(input:not([type=radio]):not([type=checkbox]), select, textarea) {
+  background: var(--sh-panel);
+  border-color: var(--sh-soft);
+}
+
+.theme-thiep-ban-tiec .sh-wish {
+  padding: 12px 14px;
+  border: 1px solid var(--sh-soft);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sh-bg) 30%, var(--sh-surface));
+  transition: transform 280ms var(--ease-drawer), border-color 280ms var(--ease-drawer);
+}
+
+.theme-thiep-ban-tiec .sh-wish.is-fresh {
+  border-color: var(--sh-accent);
+  transform: translateY(-2px);
+}
+
+.theme-thiep-ban-tiec .pc-photo {
+  margin: 0;
+  border: 1px solid var(--sh-soft);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sh-surface);
+}
+
+.theme-thiep-ban-tiec .pc-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.theme-thiep-ban-tiec .pc-photo figcaption {
+  padding: 10px 12px;
+  font-size: max(13px, 0.875rem);
+}
+
+.theme-thiep-ban-tiec .pc-acc {
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.theme-thiep-ban-tiec .pc-acc img.qr {
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.theme-thiep-ban-tiec .pc-acc-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  font-size: max(15px, 0.95rem);
+}
+
+.theme-thiep-ban-tiec .pc-acc-num {
+  font-size: max(16px, 1rem);
+  font-weight: 700;
+}
+
+.theme-thiep-ban-tiec .sh-scene[data-scene="ky-niem"] {
+  min-height: auto;
+}
+
+@media (max-width: 480px) {
+  .theme-thiep-ban-tiec .pc-acc {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .theme-thiep-ban-tiec .pc-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .theme-thiep-ban-tiec .pc-left {
+    position: sticky;
+    top: 24px;
+  }
+  .theme-thiep-ban-tiec .pc-drawer-toggle {
+    display: none;
+  }
+  .theme-thiep-ban-tiec .pc-drawer {
+    grid-template-rows: 1fr;
+  }
+  .theme-thiep-ban-tiec .pc-fam-grid,
+  .theme-thiep-ban-tiec .pc-story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   4 TOPIC CẤU TRÚC ĐỘC LẬP — html[data-topic="..."]
+   ============================================================ */
+
+/* Topic 1: tiec-toi-duoi-tan-cay — Thẻ đỉnh vòm mềm, thực đơn 3 phần căn giữa, ảnh vòm 4:5 */
+html[data-topic="tiec-toi-duoi-tan-cay"] .theme-thiep-ban-tiec .pc-card {
+  border-radius: 50% 50% 14px 14px / 64px 64px 14px 14px;
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+html[data-topic="tiec-toi-duoi-tan-cay"] .theme-thiep-ban-tiec .pc-photo {
+  border-radius: 999px 999px 10px 10px;
+}
+
+html[data-topic="tiec-toi-duoi-tan-cay"] .theme-thiep-ban-tiec .pc-photo img {
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 6px 6px;
+}
+
+/* Topic 2: phong-tra-chieu — Thẻ dáng lều 2 nếp gấp, đổi chiều 50/50 trên desktop & tường lưu bút 2 cột */
+html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-card {
+  border-radius: 4px;
+}
+
+html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-tent-fold {
+  display: flex;
+}
+
+html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-photo,
+html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-photo img {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+@media (min-width: 900px) {
+  html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-left {
+    order: 2;
+  }
+  html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-right {
+    order: 1;
+  }
+  html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .pc-album-grid,
+  html[data-topic="phong-tra-chieu"] .theme-thiep-ban-tiec .sh-wishes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Topic 3: bistro-sai-gon — Khung viền kép cổ điển, căn trái, thực đơn bảng 2 cột & ảnh vát góc 3:2 */
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-card {
+  text-align: left;
+  border-radius: 0;
+  border: 2px solid var(--sh-ink);
+  outline: 2px solid var(--sh-foil);
+  outline-offset: -8px;
+}
+
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-guest-banner,
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-ev-links {
+  justify-content: flex-start;
+}
+
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-menu-item {
+  grid-template-columns: minmax(110px, auto) 1fr;
+  align-items: baseline;
+  gap: 12px;
+  border-radius: 0;
+}
+
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-photo {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+html[data-topic="bistro-sai-gon"] .theme-thiep-ban-tiec .pc-photo img {
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+}
+
+/* Topic 4: mam-com-gia-dinh — Đưa Hai Gia Đình lên ngay dưới thẻ tên, cỡ chữ >= 17px, viền đứt nét ấm áp */
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-card {
+  border-radius: 18px;
+  border: 2px dashed var(--sh-foil);
+}
+
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-families {
+  order: -1;
+  border-top: 0;
+  padding-top: 0;
+  border-bottom: 1px solid var(--sh-soft);
+  padding-bottom: 14px;
+}
+
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-fam-item p,
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-fam-item h4 {
+  font-size: max(17px, 1.0625rem);
+}
+
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-menu-item,
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .sh-wish {
+  border-style: dashed;
+  border-radius: 14px;
+}
+
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-photo {
+  border-radius: 16px;
+}
+
+html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-photo img {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+
+@media (min-width: 900px) {
+  html[data-topic="mam-com-gia-dinh"] .theme-thiep-ban-tiec .pc-album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Chế độ ?tier=lite & prefers-reduced-motion: mở phẳng cố định thay ngăn kéo */
+@media (prefers-reduced-motion: reduce) {
+  .theme-thiep-ban-tiec .pc-drawer-toggle {
+    display: none;
+  }
+  .theme-thiep-ban-tiec .pc-drawer {
+    grid-template-rows: 1fr;
+  }
+}
+
+html[data-motion="lite"] .theme-thiep-ban-tiec .pc-drawer-toggle {
+  display: none;
+}
+
+html[data-motion="lite"] .theme-thiep-ban-tiec .pc-drawer {
+  grid-template-rows: 1fr;
+}

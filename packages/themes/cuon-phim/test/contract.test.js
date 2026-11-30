@@ -20,6 +20,8 @@ test('cuon-phim contract: metadata, scroll layout, palettes, gateMs <= 900, moti
   assert.equal(theme.fallback.length, 0, 'All required features (when, where, rsvp) must be provided');
   assert.equal(theme.scenes[0].kind, 'gate');
   assert.ok(theme.gateMs <= 900);
+  assert.ok(theme.moment?.verbLabel, 'cuon-phim must declare moment.verbLabel');
+  assert.ok(theme.moment.durationMs <= 450, 'moment.durationMs must be <= 450ms');
   assert.deepEqual(theme.palettes.map(p => p.id), ['nhung-do', 'luc-bao', 'hai-quan']);
   assert.match(theme.fonts, /Be\+Vietnam\+Pro/i);
 
@@ -76,6 +78,8 @@ test('cuon-phim CSS: stops infinite animations under html[data-motion="lite"] an
   assert.match(css, /html\[data-motion="?lite"?\]/);
   assert.match(css, /\.cover-hint/);
   assert.match(css, /\.seat\.mine/);
+  assert.doesNotMatch(css, /\binfinite\b/);
+  assert.doesNotMatch(css, /scale\(0\)/);
   const pxMatches = [...css.matchAll(/font-size\s*:\s*(\d+(?:\.\d+)?)px/g)];
   for (const m of pxMatches) {
     assert.ok(parseFloat(m[1]) >= 13, `Found font-size < 13px in cuon-phim/theme.css: ${m[0]}`);
