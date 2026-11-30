@@ -1010,3 +1010,16 @@ html[data-motion="lite"] .theme-bang-phim-tiep-xuc .sh-scene .bp-loupe-frame img
     transform: none !important;
   }
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-bang-phim-tiep-xuc .sh-scene .cs-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-bang-phim-tiep-xuc .sh-scene .cs-grid > .cs-frame-item:not([hidden]) { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 560px) !important; transform: none !important; }
+html .theme-bang-phim-tiep-xuc .sh-scene .cs-grid .cs-frame-box img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-bang-phim-tiep-xuc .sh-scene .cs-frame-box { aspect-ratio: auto !important; height: auto !important; }
+html .theme-bang-phim-tiep-xuc .sh-scene .cs-sheet-area { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* Không hiện nhãn kỹ thuật hay mã số trang trí trên thiệp cưới (30/11/2026) */
+html .theme-bang-phim-tiep-xuc .cs-frame-head,
+html .theme-bang-phim-tiep-xuc .bp-loupe-info,
+html .theme-bang-phim-tiep-xuc .cs-sheet-notes .cs-swatches { display: none !important; }

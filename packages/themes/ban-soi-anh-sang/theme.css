@@ -761,3 +761,13 @@ html[data-motion="lite"] .theme-ban-soi-anh-sang .lt-tile::before {
 html[data-motion="lite"] .theme-ban-soi-anh-sang .lt-tile.is-active::before {
   opacity: 1;
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-ban-soi-anh-sang .sh-scene .lt-album-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-ban-soi-anh-sang .sh-scene .lt-album-grid > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 640px) !important; transform: none !important; }
+html .theme-ban-soi-anh-sang .sh-scene .lt-album-grid img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+
+/* Không hiện nhãn kỹ thuật hay mã số trang trí trên thiệp cưới (30/11/2026) */
+html .theme-ban-soi-anh-sang .lt-grid,
+html .theme-ban-soi-anh-sang .lt-tray { display: none !important; }

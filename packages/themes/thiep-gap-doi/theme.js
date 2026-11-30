@@ -106,13 +106,13 @@ export default defineTheme({
       coverTitle: 'Thiệp Báo Hỷ',
       coverHint: 'Chạm niêm phong để mở thiệp hai cánh',
       cardKicker: 'Trân trọng kính mời',
-      eventsTitle: 'Lịch Lễ & Tiệc',
-      albumTitle: 'Khung Hình Kỷ Niệm',
-      storyTitle: 'Chuyện Hai Đứa',
-      rsvpTitle: 'Phiếu Hồi Âm',
+      eventsTitle: 'Thời gian và địa điểm',
+      albumTitle: 'Album ảnh cưới',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Sự hiện diện của quý khách là niềm vinh hạnh lớn của hai gia đình.',
-      giftTitle: 'Mừng Hỷ',
-      wishTitle: 'Sổ Lưu Bút',
+      giftTitle: 'Mừng cưới',
+      wishTitle: 'Sổ lời chúc',
     },
   },
   scenes: [
@@ -129,7 +129,7 @@ export default defineTheme({
             <div class="fg-monogram" aria-hidden="true">${monogram(n.first, n.second)}</div>
             <h1 class="fg-cover-names">${n.first} <span>&amp;</span> ${n.second}</h1>
             <p class="fg-cover-meta">${fmt.dots(date)}${city ? html` · ${city}` : ''}</p>
-            <button type="button" class="fg-seal sh-tactile-btn" data-open aria-label="Mở niêm phong thiệp cưới">
+            <button type="button" class="fg-seal sh-tactile-btn" data-open aria-label="Mở thiệp">
               <span>Mở thiệp</span>
             </button>
             <p class="fg-cover-hint">${t.coverHint}</p>
@@ -199,7 +199,7 @@ export default defineTheme({
 
               ${families.length ? html`
                 <section class="fg-sheet fg-families" aria-label="Thông tin hai gia đình">
-                  <p class="fg-kicker">Song gia</p>
+                  <p class="fg-kicker">Hai gia đình</p>
                   <div class="fg-fam-grid">
                     ${families.map(f => html`
                       <article class="fg-fam-card">
@@ -276,7 +276,7 @@ export default defineTheme({
     },
     {
       id: 'chuyen-tinh',
-      label: 'Chuyện hai đứa',
+      label: 'Chuyện của chúng mình',
       provides: ['story'],
       when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`
@@ -297,7 +297,7 @@ export default defineTheme({
     {
       id: 'hoi-am',
       kind: 'finale',
-      label: 'Phiếu hồi âm & lưu bút',
+      label: 'Xác nhận và lời chúc',
       provides: ['rsvp', 'guestbook', 'gift'],
       render: ctx => html`
         <div class="fg-finale">
@@ -307,7 +307,7 @@ export default defineTheme({
               <div class="fg-rsvp-col">
                 <p class="fg-kicker">${ctx.texts.rsvpTitle}</p>
                 <p class="fg-lead">${ctx.texts.rsvpLead}</p>
-                ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi phiếu hồi âm' })}
+                ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
               </div>
               <div class="fg-wish-col">
                 <p class="fg-kicker">${ctx.texts.wishTitle}</p>

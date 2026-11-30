@@ -199,21 +199,21 @@ export default defineTheme({
       inviteCasual: 'Thân mời bạn',
       lineFormal: 'đến dự tiệc mừng lễ thành hôn của chúng tôi',
       lineCasual: 'đến chung vui trong ngày cưới của chúng mình',
-      coverOpen: 'Gạt lớp giấy can',
+      coverOpen: 'Mở thiệp',
       coverHint: 'hoặc kéo góc giấy',
       rsvpButton: 'Xác nhận tham dự',
       veil: 'Phủ giấy can',
       unveil: 'Xem trọn ảnh',
-      familiesTitle: 'Gia đình hai họ',
+      familiesTitle: 'Hai gia đình',
       familiesLine: 'Trân trọng báo tin lễ thành hôn của con chúng tôi',
-      programTitle: 'Ngày chung đôi',
-      albumTitle: 'Ảnh cưới',
+      programTitle: 'Thời gian và địa điểm',
+      albumTitle: 'Album ảnh cưới',
       albumHint: 'Mỗi tấm ảnh nằm dưới một tờ giấy can.',
-      rsvpTitle: 'Hồi âm',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Xin cho chúng tôi biết trước để đón tiếp được chu đáo.',
       giftTitle: 'Mừng cưới',
       giftLead: 'Nếu muốn gửi quà mừng từ xa, xin dùng mã bên dưới.',
-      wishTitle: 'Lời chúc',
+      wishTitle: 'Sổ lời chúc',
       thanksLine: 'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.',
       thanksCasual: 'Có bạn ở đó, ngày vui của chúng mình mới trọn vẹn.',
     },
@@ -517,7 +517,7 @@ export default defineTheme({
         ${back ? html`<img class="gc-sau" src="${back}" alt="" loading="lazy" decoding="async">` : ''}
         <div class="gc-phieu gc-can">
           <header class="gc-dau"><h2>${ctx.texts.rsvpTitle}</h2><p>${ctx.texts.rsvpLead}</p></header>
-          ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Rất tiếc, vắng mặt', submit: 'Gửi hồi âm', wish: false, noteLabel: 'Lời nhắn (không bắt buộc)', notePlaceholder: 'Ăn chay, đi cùng em bé' })}
+          ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Rất tiếc, vắng mặt', submit: 'Gửi xác nhận', wish: false, noteLabel: 'Lời nhắn (không bắt buộc)', notePlaceholder: 'Ăn chay, đi cùng em bé' })}
         </div>`;
       },
     },

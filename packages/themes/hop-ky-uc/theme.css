@@ -407,3 +407,7 @@ html[data-topic="buu-thiep"] .theme-hop-ky-uc .jb-front { display: flex; flex-di
 html[data-topic="buu-thiep"] .theme-hop-ky-uc .jb-front img { flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; }
 html[data-topic="buu-thiep"] .theme-hop-ky-uc .jb-deck-cap { font-family: var(--sh-font-display); font-style: italic; font-size: 19px; text-align: right; }
 html[data-topic="buu-thiep"] .theme-hop-ky-uc :is(.jb-ev-item, .jb-story-card) { border-radius: 0; border-width: 2px 0 0; border-style: dashed; background: transparent; padding-inline: 0; }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-hop-ky-uc .jb-thumbs { display: none; }

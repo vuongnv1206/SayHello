@@ -74,7 +74,7 @@ function stopHtml(st, ctx) {
   if (st.kind === 'info') return html`
     <li class="ptl-stop ptl-s-info" data-stop="info">
       <div class="ptl-plate ptl-wall">
-        <h2>Ngày khai mạc</h2>
+        <h2>Lễ thành hôn</h2>
         <ol class="ptl-evs">
           ${events.map((e, i) => html`<li data-ev="${i}">
             <b>${e.title}</b>
@@ -165,7 +165,7 @@ export default defineTheme({
         </div>
         <div class="ptl-gtitle">
           <p class="ptl-to">Kính mời ${guest()}</p>
-          <h1 class="ptl-gname">tới phòng tranh của ${n.first} và ${n.second}</h1>
+          <h1 class="ptl-gname">dự lễ cưới của ${n.first} và ${n.second}</h1>
           <p class="ptl-gmeta">${fmt.short(date)}${city ? html` · ${city}` : ''}</p>
         </div>
         <div class="ptl-switch-wrap">
@@ -233,21 +233,17 @@ export default defineTheme({
 
     /* ===== Quầy lễ tân: chấm đỏ lên bức ảnh thích nhất, quà mừng, sổ cảm tưởng ===== */
     {
-      id: 'le-tan', label: 'Giữ chỗ và lời chúc', provides: ['rsvp', 'gift', 'guestbook'],
+      id: 'le-tan', label: 'Xác nhận và lời chúc', provides: ['rsvp', 'gift', 'guestbook'],
       render: ctx => html`
         <div class="ptl-desk">
           <div class="ptl-desk-rsvp">
-            <h2>Giữ chỗ dự khai mạc</h2>
-            <p class="ptl-lead">Ở phòng tranh, chấm đỏ cạnh một tác phẩm nghĩa là đã có người giữ. Chọn bức bạn thích nhất rồi dán chấm đỏ để báo chúng mình bạn sẽ tới.</p>
-            ${ctx.album.length ? html`
-            <div class="ptl-fav" role="radiogroup" aria-label="Bức ảnh bạn thích nhất">
-              ${ctx.album.map((src, i) => html`<button type="button" role="radio" aria-checked="false" class="ptl-thumb" data-fav="${i + 1}" aria-label="Ảnh số ${i + 1}"><img src="${src}" alt="" loading="lazy" decoding="async"><i class="ptl-dot" aria-hidden="true"></i></button>`)}
-            </div>` : html`<div class="ptl-dot-slot" aria-hidden="true"><i class="ptl-dot"></i></div>`}
-            ${rsvpForm(ctx, { yes: 'Tôi sẽ tới', no: 'Tiếc quá, tôi bận', submit: 'Dán chấm đỏ' })}
+            <h2>Xác nhận tham dự</h2>
+            <p class="ptl-lead">Bạn báo giúp để chúng mình đón tiếp chu đáo nhé.</p>
+            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
           </div>
           ${ctx.has('gift') ? html`
           <div class="ptl-desk-gift">
-            <h2>Gửi quà mừng</h2>
+            <h2>Mừng cưới</h2>
             <div class="ptl-accs">${ctx.accounts.map(a => {
               const note = plain(`${ctx.names.first} ${ctx.names.second} mung cuoi`).slice(0, 50);
               const qr = qrUrl(a, note);
@@ -259,8 +255,8 @@ export default defineTheme({
             })}</div>
           </div>` : ''}
           <div class="ptl-desk-book">
-            <h2>Sổ cảm tưởng</h2>
-            ${wishForm(ctx, { submit: 'Ghi vào sổ' })}
+            <h2>Sổ lời chúc</h2>
+            ${wishForm(ctx, { submit: 'Gửi lời chúc' })}
             ${wishList(ctx)}
           </div>
         </div>`,

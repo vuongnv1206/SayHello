@@ -60,24 +60,24 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverNote: 'Album cưới',
+      coverNote: 'Thiệp mời cưới',
       sticker: 'Dành tặng',
-      coverOpen: 'Mở bìa đĩa',
-      coverHint: 'Kéo đĩa sang phải, hoặc bấm nút',
-      sideA: 'Mặt A · Lời mời',
+      coverOpen: 'Mở thiệp',
+      coverHint: 'Hoặc kéo đĩa sang phải',
+      sideA: 'Lời mời',
       inviteKicker: 'Trân trọng kính mời',
       inviteLine: 'đến dự lễ thành hôn của chúng mình',
-      tracksTitle: 'Danh sách bài',
-      rsvpTrack: 'Hồi âm và xin một bài',
-      sleeveTitle: 'Bìa sau',
-      madeIn: 'Thực hiện tại',
-      sideB: 'Mặt B · Hồi âm',
+      tracksTitle: 'Thời gian và địa điểm',
+      rsvpTrack: 'Xác nhận tham dự',
+      sleeveTitle: 'Album ảnh cưới',
+      madeIn: 'Tổ chức tại',
+      sideB: 'Xác nhận tham dự',
       rsvpLead: 'Báo chúng mình bạn có đến không, và xin một bài bạn muốn nghe ở tiệc cưới.',
       songLabel: 'Bài bạn muốn nghe ở tiệc (không bắt buộc)',
       songPlaceholder: 'Tên bài hát, ca sĩ',
       songAdded: 'đã vào danh sách phát của tiệc cưới.',
       giftTitle: 'Mừng cưới',
-      wishTitle: 'Lời đề tặng',
+      wishTitle: 'Sổ lời chúc',
       goodbye: 'Hẹn gặp {k} ở {c}',
     },
   },
@@ -178,7 +178,7 @@ export default defineTheme({
 
     /* ===== 3. Bìa sau: ảnh và ghi danh ===== */
     {
-      id: 'bia-sau', label: 'Ảnh và ghi danh', provides: ['album'],
+      id: 'bia-sau', label: 'Ảnh cưới và hai gia đình', provides: ['album'],
       render: ({ album, captions, families, texts: t, city, date }) => html`
         <h2>${t.sleeveTitle}</h2>
         ${album.length ? html`
@@ -197,7 +197,7 @@ export default defineTheme({
       render: ctx => html`
         <p class="mat">${ctx.texts.sideB}</p>
         <p class="dan">${ctx.texts.rsvpLead}</p>
-        ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Tiếc là không đến được', submit: 'Gửi hồi âm', wish: false, noteLabel: ctx.texts.songLabel, notePlaceholder: ctx.texts.songPlaceholder })}
+        ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Tiếc là không đến được', submit: 'Gửi xác nhận', wish: false, noteLabel: ctx.texts.songLabel, notePlaceholder: ctx.texts.songPlaceholder })}
         <p class="da-xin" role="status" hidden></p>`,
       mount(el, ctx) {
         const line = el.querySelector('.da-xin');
@@ -243,7 +243,7 @@ export default defineTheme({
 
     /* ===== 6. Lời hẹn ===== */
     {
-      id: 'loi-hen', kind: 'finale', label: 'Lời hẹn',
+      id: 'loi-hen', kind: 'finale', label: 'Lời cảm ơn',
       render: ({ names: n, texts: t, city, img, guest, date }) => {
         const [a, rest = ''] = (t.goodbye || '').split('{k}');
         const [b, c] = rest.split('{c}');

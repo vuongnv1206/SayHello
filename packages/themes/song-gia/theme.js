@@ -100,13 +100,13 @@ export default defineTheme({
       coverTitle: 'Lễ Thành Hôn & Vu Quy',
       coverHint: 'Chạm để hợp hai nửa tấm thiệp',
       convergeKicker: 'Trân trọng kính mời',
-      eventsTitle: 'Nghi Lễ Hai Gia Đình',
-      albumTitle: 'Ảnh Cưới Hai Miền',
-      storyTitle: 'Hành Trình Gặp Gỡ',
-      rsvpTitle: 'Kết Nút Xác Nhận',
+      eventsTitle: 'Thời gian và địa điểm',
+      albumTitle: 'Album ảnh cưới',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Hai gia đình trân trọng đón tiếp quý khách trong ngày chung vui.',
-      giftTitle: 'Mừng Cưới Hai Nhà',
-      wishTitle: 'Sổ Lưu Bút Song Gia',
+      giftTitle: 'Mừng cưới',
+      wishTitle: 'Sổ lời chúc',
     },
   },
   scenes: [
@@ -129,7 +129,7 @@ export default defineTheme({
             <p class="sg-guest">Trân trọng kính mời ${guest()}</p>
             <h1>${n.first} <em>&amp;</em> ${n.second}</h1>
             <p class="sg-gate-meta">${fmt.dots(date)}${city ? html` · ${city}` : ''}</p>
-            <button type="button" class="sh-btn sh-tactile-btn" data-open>Hợp lễ mở thiệp</button>
+            <button type="button" class="sh-btn sh-tactile-btn" data-open>Mở thiệp</button>
             <p class="sg-gate-hint">${t.coverHint}</p>
           </div>
         </div>`,
@@ -273,7 +273,7 @@ export default defineTheme({
     },
     {
       id: 'hanh-trinh',
-      label: 'Hành trình hai nhà',
+      label: 'Chuyện của chúng mình',
       provides: ['story'],
       when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`
@@ -292,7 +292,7 @@ export default defineTheme({
     {
       id: 'chung-doi',
       kind: 'finale',
-      label: 'Kết nút xác nhận & quà mừng',
+      label: 'Xác nhận và mừng cưới',
       provides: ['rsvp', 'guestbook', 'gift'],
       render: ctx => html`
         <div class="sg-wrap sg-finale">

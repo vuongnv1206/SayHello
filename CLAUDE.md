@@ -21,7 +21,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - `packages/themes/` — Mỗi thư mục là một mẫu (hiện 18).
 - `assets/anh-minh-hoa/` — Ảnh minh hoạ mặc định.
 - `prototypes/` — Bản thử topic chờ duyệt.
-- `supabase/` — Cấu hình PG17, chưa có migration.
+- `supabase/` — Migration hồi âm và lời chúc; `local.mjs` là database thử trên máy (PGlite).
 - `tests/` — `smoke.mjs`, `e2e/run.mjs`.
 
 ## Lệnh
@@ -29,9 +29,11 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - `npm test` — unit test engine + hợp đồng các mẫu.
 - `npm run test:smoke` — cần server ở `:3000`.
 - `npm run test:e2e` — Playwright đầy đủ (tự dò hoặc khởi chạy server).
+- `npm run db:local` · `npm run test:api` — database thử và đường hồi âm (không cần Docker).
 
 ## Ràng buộc
 1. **Không React trong trang thiệp** (`packages/engine/`, `packages/themes/`). Thư viện nặng chỉ nạp qua `ctx.lib()`; bìa mở trong `<= 900ms` (chuẩn `450ms`); nghi thức mở dài (`data-ritual`) phải có nút `data-skip` mở trong `<= 900ms`.
 2. **Card-as-Centerpiece, không chóng mặt:** không bay camera 3D, không rung lắc nhàn rỗi, nghiêng tối đa `±5°`, không hiệu ứng `infinite` phủ lớn. Hỗ trợ `?tier=lite`, `prefers-reduced-motion`, `bindContextLoss`.
 3. **Tiếng Việt và an toàn:** HTML escape qua `` html`...` ``; font có subset `vietnamese`; nhãn `>= 13px`, thân bài `>= 16px`; tách chữ qua `splitText()`; kiểm tra ở `320×568`, `390×844`, `1440×900`.
 4. **Vệ sinh:** không commit `.env`, khoá `service_role`, hay dữ liệu thật của cặp đôi.
+5. **Ảnh và lời:** mỗi ảnh một chỗ (không lưới ảnh); tiêu đề và nút là lời thiệp cưới thông thường (`docs/RULES.md` luật 7, 8).

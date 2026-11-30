@@ -144,7 +144,7 @@ export default defineTheme({
     texts: {
       inviteKicker: 'Trân trọng kính mời',
       inviteLine: 'đến dự lễ thành hôn của',
-      coverOpen: 'Mở thiệp cưới',
+      coverOpen: 'Mở thiệp',
       coverHint: 'Hoặc kéo hai cánh sang hai bên',
       cardCta: 'Xác nhận tham dự',
       cardMore: 'Xem lịch lễ và đường đi',
@@ -152,11 +152,11 @@ export default defineTheme({
       announce: 'Trân trọng báo tin lễ thành hôn của hai con chúng tôi',
       honour: 'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.',
       eventsTitle: 'Lịch lễ và tiệc',
-      rsvpTitle: 'Hồi âm',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Quý khách vui lòng báo trước để gia đình đón tiếp chu đáo.',
       albumTitle: 'Ảnh cưới',
       giftTitle: 'Mừng cưới',
-      wishTitle: 'Lời chúc',
+      wishTitle: 'Sổ lời chúc',
       closing: 'Rất hân hạnh được đón tiếp',
     },
   },
@@ -237,9 +237,9 @@ export default defineTheme({
         const am = amLich(events, main?.date || date);
         return html`
         <nav class="bp-tabs" aria-label="Ba cánh bình phong">
-          <button type="button" class="bp-tab is-active" data-bp-tab="01" data-bp-target="binh-phong" aria-pressed="true">01 Thiệp Chính</button>
-          <button type="button" class="bp-tab" data-bp-tab="02" data-bp-target="hai-nha" aria-pressed="false">02 Hai Nhà</button>
-          <button type="button" class="bp-tab" data-bp-tab="03" data-bp-target="hoi-am" aria-pressed="false">03 RSVP</button>
+          <button type="button" class="bp-tab is-active" data-bp-tab="01" data-bp-target="binh-phong" aria-pressed="true">Thiệp mời</button>
+          <button type="button" class="bp-tab" data-bp-tab="02" data-bp-target="hai-nha" aria-pressed="false">Hai gia đình</button>
+          <button type="button" class="bp-tab" data-bp-tab="03" data-bp-target="hoi-am" aria-pressed="false">Xác nhận</button>
         </nav>
         <div class="bp-man">
           <div class="bp-la bp-la-ten">
@@ -394,7 +394,7 @@ export default defineTheme({
             <div class="bp-trong">
               <h2 class="bp-dau">${t.rsvpTitle}</h2>
               <p class="bp-loi-dan">${t.rsvpLead}</p>
-              ${rsvpForm(ctx, { wish: false, submit: 'Gửi hồi âm', notePlaceholder: 'Ăn chay, cần xe đón' })}
+              ${rsvpForm(ctx, { wish: false, submit: 'Gửi xác nhận', notePlaceholder: 'Ăn chay, cần xe đón' })}
             </div>
           </div>
         </div>`;

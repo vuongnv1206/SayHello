@@ -4,22 +4,22 @@ const TOPIC_META = {
   'bao-tang-my-thuat': {
     room: 'PHÒNG TRƯNG BÀY · BẢO TÀNG MỸ THUẬT',
     platePrefix: 'Hiện vật số',
-    deskLabel: 'Bàn Ghi Danh Tham Dự',
+    deskLabel: 'Xác nhận tham dự',
   },
   'phong-tranh-duong-dai': {
     room: 'PHÒNG TRƯNG BÀY ĐƯƠNG ĐẠI · WHITE CUBE',
     platePrefix: 'Tác phẩm №',
-    deskLabel: 'Danh Sách Tham Dự',
+    deskLabel: 'Xác nhận tham dự',
   },
   'gac-xep-go-am': {
     room: 'GÁC XÉP GỖ ẤM · ÁNH ĐÈN CHIẾU',
     platePrefix: 'Khung ấm',
-    deskLabel: 'Bàn Đón Khách Buổi Tối',
+    deskLabel: 'Xác nhận tham dự',
   },
   'nha-kinh-thuc-vat': {
     room: 'NHÀ KÍNH THỰC VẬT · KHU VƯỜN',
     platePrefix: 'Mẫu lưu trữ',
-    deskLabel: 'Bàn Ghi Danh Giữa Vườn',
+    deskLabel: 'Xác nhận tham dự',
   },
 };
 
@@ -161,16 +161,16 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverTitle: 'Triển Lãm Mừng Hỷ · 05 Trạm Kỷ Niệm',
+      coverTitle: 'Thiệp mời cưới',
       coverHint: 'Chạm nút bên dưới để bước vào hành lang trưng bày',
       cardKicker: 'Trân trọng kính mời',
-      eventsTitle: 'Nghi Lễ & Giờ Đón Khách',
-      albumTitle: 'Phòng Trưng Bày Tác Phẩm',
-      storyTitle: 'Chú Giải Hành Lang',
+      eventsTitle: 'Thời gian và địa điểm',
+      albumTitle: 'Album ảnh cưới',
+      storyTitle: 'Chuyện của chúng mình',
       rsvpTitle: 'Xác Nhận Tham Dự',
       rsvpLead: 'Quý khách vui lòng điền thông tin tham dự để gia đình chuẩn bị đón tiếp chu đáo.',
-      giftTitle: 'Mừng Hỷ',
-      wishTitle: 'Sổ Lưu Bút Triển Lãm',
+      giftTitle: 'Mừng cưới',
+      wishTitle: 'Sổ lời chúc',
       thanksText: 'Cảm ơn quý khách đã ghé thăm và chung vui cùng hai gia đình trong ngày trọng đại.',
     },
   },
@@ -199,7 +199,7 @@ export default defineTheme({
                   ${main?.lunar ? html`<p class="hl-gate-lunar">${main.lunar}</p>` : ''}
                   ${(main?.venue || city) ? html`<p class="hl-gate-venue">${[main?.venue, city].filter(Boolean).join(' · ')}</p>` : ''}
                   <div class="hl-gate-actions">
-                    <button type="button" class="sh-btn hl-open-btn" data-open>Bước vào phòng tranh</button>
+                    <button type="button" class="sh-btn hl-open-btn" data-open>Mở thiệp</button>
                   </div>
                   <p class="hl-gate-hint">${t.coverHint}</p>
                 </div>
@@ -226,7 +226,7 @@ export default defineTheme({
     {
       id: 'hanh-lang',
       kind: 'finale',
-      label: 'Hành lang 5 trạm',
+      label: 'Thiệp mời',
       provides: ['when', 'where', 'map', 'countdown', 'album', 'story', 'rsvp', 'guestbook', 'gift'],
       render: ctx => {
         const { names: n, date, city, main, events, places, families, album, captions, story, texts: t, img, guest } = ctx;

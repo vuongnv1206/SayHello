@@ -4,7 +4,8 @@
 
 - **Chỉ làm trên nhánh `main`.** Không tạo nhánh phát triển song song, không chia phiên bản trong mã (không `v2`, không thư mục bản cũ). Lịch sử cũ nằm trong git.
 - Thông điệp commit ngắn gọn bằng tiếng Việt, mỗi commit một mục tiêu.
-- Chạy `npm test`, `npm run build` và `npm run test:smoke` trước khi đẩy. Chỉ đẩy khi chủ dự án đồng ý.
+- Chạy `npm test`, `npm run build`, `npm run test:smoke` và `npm run test:api` trước khi đẩy. Chỉ đẩy khi chủ dự án đồng ý.
+- Phát triển trên máy chỉ dùng lệnh npm, **không cần Docker** (chủ dự án, 30/11/2026).
 - Không `push --force` lên `main`.
 - Đổi cấu trúc, mẫu hoặc lệnh thì cập nhật `README.md`, `CLAUDE.md` và `docs/` trong cùng commit. Tài liệu hết dùng thì xoá.
 
@@ -19,6 +20,8 @@
 4. **Chữ và tương phản:** thân bài `>= 16px`, nhãn tiếng Việt `>= 13px`, tương phản `>= 4.5:1`, font có bộ ký tự `vietnamese`, tách chữ bằng `splitText()`, không tràn ngang ở `320×568`, `390×844`, `1440×900`.
 5. **An toàn:** HTML escape qua `` html`...` `` (`raw()` chỉ cho chuỗi tĩnh tự viết); chặn `?topic=__proto__`; link VietQR qua `qrUrl()` hoặc `encodeURIComponent`.
 6. **Ảnh:** dùng ảnh minh hoạ mặc định trong `assets/anh-minh-hoa/`, không tạo ảnh AI.
+7. **Mỗi ảnh một chỗ** (chủ dự án, 30/11/2026): không ghép lưới, không dải ảnh nhỏ, không đặt hai ảnh sát nhau. Mỗi khung nhìn một ảnh lớn, đặt ở chỗ có ý nghĩa (chú rể cạnh nhà trai, cô dâu cạnh nhà gái, hai người cạnh lời mời hoặc lời cảm ơn).
+8. **Tiêu đề và nút là lời thiệp cưới** (chủ dự án, 30/11/2026): Mở thiệp, Lễ thành hôn, Thời gian và địa điểm, Album ảnh cưới, Chuyện của chúng mình, Xác nhận tham dự, Gửi xác nhận, Mừng cưới, Sổ lời chúc, Lời cảm ơn. Chủ đề thể hiện bằng bố cục, chữ, màu và một tương tác; không đổi tên mục theo ẩn dụ, không nhãn kỹ thuật hay mã số trang trí.
 
 ## 3. Bảo mật và dữ liệu
 

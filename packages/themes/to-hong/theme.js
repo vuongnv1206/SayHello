@@ -138,7 +138,7 @@ function stopHtml(st, ctx) {
       <div class="th-plate th-info-plate">
         ${families.length ? html`
         <div class="th-song-gia">
-          <h2>Song Gia</h2>
+          <h2>Hai gia đình</h2>
           <div class="th-fams">
             ${families.map(f => html`
               <div class="th-fam">
@@ -150,7 +150,7 @@ function stopHtml(st, ctx) {
           </div>
         </div>` : ''}
         <div class="th-schedule">
-          <h2>Lịch lễ và đường đi</h2>
+          <h2>Thời gian và địa điểm</h2>
           <ol class="th-evs">
             ${events.map((e, i) => html`<li data-ev="${i}">
               <span class="th-time">${fmt.time(e.date)}</span>
@@ -332,7 +332,7 @@ export default defineTheme({
             <p class="th-gate-lede">Chạm kéo sợi chỉ đỏ để gảy lên một nhịp duyên và mở thiệp cưới.</p>
           </div>
           <div class="th-gate-actions">
-            <button type="button" class="th-open-btn" data-open>Gảy sợi tơ mở thiệp</button>
+            <button type="button" class="th-open-btn" data-open>Mở thiệp</button>
           </div>
         </div>`,
       mount(el, ctx) {
@@ -431,7 +431,7 @@ export default defineTheme({
           <div class="th-css"></div>
           <div class="th-veil"><p>Sương đang tan…</p></div>
           <div class="th-inspect-ui">
-            <button type="button" class="th-inspect-back" tabindex="-1">Trở lại sợi tơ</button>
+            <button type="button" class="th-inspect-back" tabindex="-1">Quay lại</button>
             <button type="button" class="th-inspect-zoom" tabindex="-1">Xem ảnh lớn</button>
             <p>Kéo hoặc nghiêng để soi chiều sâu · Chạm ra ngoài để thoát</p>
           </div>
@@ -532,7 +532,7 @@ export default defineTheme({
           <div class="th-desk-rsvp">
             <div class="th-knot-head">
               <div>
-                <h2>Thắt nút hẹn ước</h2>
+                <h2>Xác nhận tham dự</h2>
                 <p class="th-lead">Giữ nút chỉ đỏ để thắt chặt mối duyên hoặc điền phiếu xác nhận bên dưới để chúng mình chuẩn bị chỗ đón ${ctx.guest('bạn')}.</p>
               </div>
               <div class="th-knot-control">
@@ -548,11 +548,11 @@ export default defineTheme({
                 </div>
               </div>
             </div>
-            ${rsvpForm(ctx, { yes: 'Sẽ tới chung vui', no: 'Tiếc quá, mình bận', submit: 'Thắt nút xác nhận' })}
+            ${rsvpForm(ctx, { yes: 'Sẽ tới chung vui', no: 'Tiếc quá, mình bận', submit: 'Gửi xác nhận' })}
           </div>
           ${ctx.has('gift') ? html`
           <div class="th-desk-gift">
-            <h2>Gửi quà mừng</h2>
+            <h2>Mừng cưới</h2>
             <div class="th-accs">${ctx.accounts.map(a => {
               const note = plain(`${ctx.names.first} ${ctx.names.second} mung cuoi`).slice(0, 50);
               const qr = qrUrl(a, note);

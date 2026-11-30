@@ -250,3 +250,14 @@ html[data-motion="lite"] .rolling .reel {
     animation: none;
   }
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-cuon-phim .strip-track { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-cuon-phim .strip-track > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 520px) !important; transform: none !important; }
+html .theme-cuon-phim .strip-track .shot img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-cuon-phim .strip { overflow: visible; margin: 0; }
+html .theme-cuon-phim .cast { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-cuon-phim .cast > .still { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 420px) !important; transform: none !important; }
+html .theme-cuon-phim .cast .frame img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-cuon-phim .frame { width: 100%; }

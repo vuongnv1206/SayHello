@@ -70,12 +70,12 @@
       "images/anh1.jpg"
     ],
     "captions": [
-      "Bức tường vôi ấm buổi sáng đầu tiên dựng khung trưng bày",
-      "Ánh nắng nghiêng qua khung cửa sắt mảnh",
-      "Góc bàn cà phê phin trước giờ mở cửa phòng tranh",
-      "Khoảng dừng yên ắng bên những bản phác thảo treo tường",
-      "Bức ảnh cuối buổi chiều trên hành lang hướng ra bờ sông",
-      "Tác phẩm mở màn cho hành trình chung đôi"
+      "Ngày đầu hẹn hò",
+      "Chuyến đi chung",
+      "Lễ dạm ngõ",
+      "Chiều chụp ảnh cưới",
+      "Áo dài ngày ăn hỏi",
+      "Bên gia đình"
     ],
     "preview": "images/xem-truoc.jpg"
   },
@@ -99,13 +99,13 @@
   "story": [
     {
       "year": "2022",
-      "title": "Buổi dựng triển lãm đầu tiên",
-      "text": "Hai đứa cùng căn từng khung tranh trên bức tường dài và nhận ra cả hai đều thích sự phẳng lặng vừa đủ."
+      "title": "Lần đầu gặp nhau",
+      "text": "Hai đứa quen nhau qua một người bạn chung và nói chuyện đến lúc quán đóng cửa."
     },
     {
       "year": "2026",
-      "title": "Năm trạm kỷ niệm",
-      "text": "Lời mời ngày cưới được sắp đặt như một hành lang nhỏ, để người thân thong thả bước qua từng dấu mốc."
+      "title": "Ngày chúng mình hẹn ước",
+      "text": "Sau những năm đi cùng nhau, hai gia đình gặp mặt và chọn ngày lành cho hai đứa."
     }
   ],
   "guestGroups": [

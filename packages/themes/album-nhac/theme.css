@@ -190,3 +190,9 @@ html[data-topic="bang-cassette"] .theme-album-nhac #hoi-am { border-radius: 2px;
 @media (min-width: 960px) {
   html[data-topic="bang-cassette"] .theme-album-nhac .luoi-anh { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-album-nhac .luoi-anh { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-album-nhac .luoi-anh > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 640px) !important; transform: none !important; }
+html .theme-album-nhac .luoi-anh img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }

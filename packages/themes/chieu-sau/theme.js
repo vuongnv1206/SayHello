@@ -143,16 +143,16 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverKicker: 'Thư mời ngày chung đôi',
+      coverKicker: 'Thiệp mời cưới',
       coverHint: 'Chạm mở khung hình để bước vào thiệp cưới',
       heroKicker: 'Trân trọng kính mời',
-      eventsTitle: 'Lịch Lễ & Tiệc',
-      albumTitle: 'Cuộn Ảnh Chiều Sâu',
-      storyTitle: 'Những Khung Hình Giữ Lại',
-      rsvpTitle: 'Hẹn Gặp Bạn Trong Ngày Vui',
+      eventsTitle: 'Thời gian và địa điểm',
+      albumTitle: 'Album ảnh cưới',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Báo giúp tụi mình biết bạn có thể thu xếp tới chung vui nhé.',
-      giftTitle: 'Gửi Quà Mừng',
-      wishTitle: 'Lưu Bút Khách Mời',
+      giftTitle: 'Mừng cưới',
+      wishTitle: 'Sổ lời chúc',
     },
   },
   scenes: [
@@ -172,7 +172,7 @@ export default defineTheme({
               <p class="cs-gate-guest">Kính mời ${guest()}</p>
               <h1>${n.first} <em>&amp;</em> ${n.second}</h1>
               <p class="cs-gate-meta">${fmt.dots(date)}${city ? html` · ${city}` : ''}</p>
-              <button type="button" class="sh-btn sh-tactile-btn cs-open-btn" data-open>Mở khung hình</button>
+              <button type="button" class="sh-btn sh-tactile-btn cs-open-btn" data-open>Mở thiệp</button>
               <p class="cs-gate-hint">${t.coverHint}</p>
             </div>
           </div>`;
@@ -260,7 +260,7 @@ export default defineTheme({
     },
     {
       id: 'cuon-anh',
-      label: 'Cuộn ảnh cưới',
+      label: 'Album ảnh cưới',
       provides: ['album'],
       when: ctx => ctx.has('album'),
       render: ctx => {

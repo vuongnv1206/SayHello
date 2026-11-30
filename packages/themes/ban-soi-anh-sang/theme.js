@@ -139,16 +139,16 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      gateKicker: 'Bàn soi chuẩn sáng 5000K · Kính mời',
-      gateBtn: 'Bật đèn bàn soi',
+      gateKicker: 'Trân trọng kính mời',
+      gateBtn: 'Mở thiệp',
       cardKicker: 'Thiệp mời lễ thành hôn',
-      albumTitle: '01 · Cuộn ảnh film dương bản',
-      familyTitle: '02 · Hai gia đình & Giờ nghi lễ',
-      mapTitle: '03 · Sơ đồ & Mốc địa điểm',
-      storyTitle: 'Ghi chép bàn soi kỷ niệm',
-      rsvpTitle: '04 · Hồi âm tham dự',
-      wishTitle: 'Lời chúc trên bàn soi',
-      giftTitle: 'Mừng hỷ cùng đôi bạn',
+      albumTitle: 'Album ảnh cưới',
+      familyTitle: 'Hai gia đình và lịch lễ',
+      mapTitle: 'Địa điểm tổ chức',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
+      wishTitle: 'Sổ lời chúc',
+      giftTitle: 'Mừng cưới',
       dressTitle: 'Bảng màu trang phục dự tiệc',
     },
   },
@@ -158,10 +158,6 @@ export default defineTheme({
       kind: 'gate',
       render: ({ names: n, date, main, city, guest, texts: t }) => html`
         <div class="lt-gate-stage">
-          <div class="lt-gate-bar">
-            <span class="lt-gate-spec">5000K · BÀN SOI MẪU</span>
-            <span class="lt-gate-state">Chế độ chờ</span>
-          </div>
           <div class="lt-gate-card">
             <p class="lt-gate-kicker">${t.gateKicker} ${guest()}</p>
             <h1 class="lt-gate-title">${splitText(n.pair)}</h1>
@@ -183,7 +179,7 @@ export default defineTheme({
     },
     {
       id: 'ban-soi',
-      label: 'Bàn soi thiệp chính & 4 vật mẫu',
+      label: 'Thiệp mời',
       provides: ['when', 'where', 'map', 'countdown', 'album'],
       render: ctx => {
         const { names: n, date, main, city, guest, families, events, places, album, captions, img, texts: t, data } = ctx;
@@ -198,7 +194,6 @@ export default defineTheme({
             <article class="lt-card">
               <div class="lt-card-head">
                 <span class="lt-card-kicker">${t.cardKicker}</span>
-                <span class="lt-card-code">5000K</span>
               </div>
               <p class="lt-guest-line">Kính mời ${guest()}</p>
               <h2 class="lt-names">${n.firstFull} <em>&amp;</em> ${n.secondFull}</h2>
@@ -265,7 +260,7 @@ export default defineTheme({
                 <div class="lt-tray-item is-active" data-tray="01">
                   <div class="lt-tray-copy">
                     <span class="lt-tray-tag">Vật mẫu 01 · Cuộn phim 120mm</span>
-                    <h3>${captions[0] || 'Khung hình thử ánh sáng 5000K'}</h3>
+                    <h3>${captions[0] || 'Ảnh cưới'}</h3>
                     <p>Phim dương bản đặt trực giao trên mặt kính, giữ nguyên sắc độ giấy ảnh thật.</p>
                     <a class="lt-tray-link" href="#mau-01">Xem trọn ${album.length} ảnh bên dưới</a>
                   </div>
@@ -366,7 +361,7 @@ export default defineTheme({
                       <span class="lt-place-code lt-tabular">ĐIỂM 0${i + 1}</span>
                       <h4>${p.label}</h4>
                       ${p.address ? html`<p>${br(p.address)}</p>` : ''}
-                      ${p.coords ? html`<p class="lt-coords lt-tabular">Tọa độ: ${p.coords}</p>` : ''}
+                      
                       <a class="sh-btn lt-ghost-btn" href="${p.url}" target="_blank" rel="noopener">Mở bản đồ</a>
                     </article>`)}
                 </div>

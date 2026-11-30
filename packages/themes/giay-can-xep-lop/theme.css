@@ -576,3 +576,10 @@ html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ket { width: 1
   html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop #cam-on { align-content: end; justify-items: stretch; padding: 0 0 56px; }
   html[data-topic="lua-to-tam-bao-loc"] .theme-giay-can-xep-lop .gc-ket { gap: 4px; padding: 30px; }
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-giay-can-xep-lop .gc-album { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-giay-can-xep-lop .gc-album > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 640px) !important; transform: none !important; }
+html .theme-giay-can-xep-lop .gc-album .gc-tam-anh > img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-giay-can-xep-lop .gc-tam-anh { clip-path: none !important; }

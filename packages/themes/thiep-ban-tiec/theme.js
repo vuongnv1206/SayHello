@@ -138,15 +138,15 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      gateKicker: 'Thẻ tên dành riêng trên bàn tiệc',
-      gateBtn: 'Ngồi vào bàn tiệc',
-      ceremonyTitle: 'Lịch nghi lễ & Thực đơn 3 phần',
-      familiesTitle: 'Trân trọng báo hỷ hai gia đình',
-      rsvpTitle: 'Xác nhận chỗ ngồi',
-      guestbookTitle: 'Tường lưu bút trực tiếp',
-      albumTitle: 'Không gian & Khoảnh khắc bàn tiệc',
-      giftTitle: 'Mừng hỷ cùng cô dâu chú rể',
-      storyTitle: 'Chuyện bên bàn ăn',
+      gateKicker: 'Trân trọng kính mời',
+      gateBtn: 'Mở thiệp',
+      ceremonyTitle: 'Thời gian và địa điểm',
+      familiesTitle: 'Hai gia đình',
+      rsvpTitle: 'Xác nhận tham dự',
+      guestbookTitle: 'Sổ lời chúc',
+      albumTitle: 'Album ảnh cưới',
+      giftTitle: 'Mừng cưới',
+      storyTitle: 'Chuyện của chúng mình',
     },
   },
   scenes: [
@@ -178,7 +178,7 @@ export default defineTheme({
     },
     {
       id: 'ban-tiec',
-      label: 'Thẻ bàn tiệc & sổ lưu bút',
+      label: 'Thiệp mời',
       provides: ['when', 'where', 'map', 'countdown', 'rsvp', 'guestbook', 'album', 'gift'],
       render: ctx => {
         const { names: n, date, main, city, guest, families, events, places, album, captions, accounts, texts: t } = ctx;
@@ -274,8 +274,8 @@ export default defineTheme({
                       wish: false,
                       yes: 'Mình sẽ tham dự',
                       no: 'Tiếc quá, mình bận',
-                      submit: 'Xác nhận chỗ ngồi',
-                      noteLabel: 'Ghi chú chỗ ngồi',
+                      submit: 'Gửi xác nhận',
+                      noteLabel: 'Ghi chú',
                       notePlaceholder: 'Đi cùng em bé, ngồi gần bạn học…',
                     })}
                   </section>
@@ -285,7 +285,7 @@ export default defineTheme({
                       <h3>${t.guestbookTitle}</h3>
                       <span>Gắn ngay lên tường</span>
                     </header>
-                    ${wishForm(ctx, { submit: 'Gửi lời chúc lên tường' })}
+                    ${wishForm(ctx, { submit: 'Gửi lời chúc' })}
                     ${wishList(ctx)}
                   </section>
                 </div>
@@ -343,7 +343,7 @@ export default defineTheme({
           const next = !drawer?.classList.contains('is-open');
           drawer?.classList.toggle('is-open', next);
           toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
-          if (stateLabel) stateLabel.textContent = next ? 'Thu gọn' : 'Mở ngăn xác nhận';
+          if (stateLabel) stateLabel.textContent = next ? 'Thu gọn' : 'Xác nhận tham dự';
         });
 
         const applyTopicCopy = topicId => {
@@ -401,7 +401,7 @@ export default defineTheme({
     },
     {
       id: 'ky-niem',
-      label: 'Câu chuyện bàn tiệc',
+      label: 'Chuyện của chúng mình',
       provides: ['story'],
       when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`

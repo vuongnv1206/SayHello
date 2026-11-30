@@ -72,14 +72,14 @@
       "images/anh4.jpg"
     ],
     "captions": [
-      "Ánh nắng xiên qua khung cửa gỗ đầu giờ sáng",
-      "Cuộn phim 35mm ghi lại buổi dạo bộ quanh hồ",
-      "Khoảng lặng trước khi bấm máy ở phòng rọi ảnh",
-      "Bản in thử đầu tiên trên giấy bạc mờ",
-      "Góc bàn trà nơi cả hai chọn ảnh cho thiệp mời",
-      "Hoàng hôn xuống chậm trên con phố cũ",
-      "Khung ảnh cận nét nụ cười ngày thử trang phục",
-      "Tờ ghi chú cuối ngày chuẩn bị cho lễ thành hôn"
+      "Ngày đầu hẹn hò",
+      "Chuyến đi chung",
+      "Lễ dạm ngõ",
+      "Chiều chụp ảnh cưới",
+      "Áo dài ngày ăn hỏi",
+      "Bên gia đình",
+      "Trước ngày cưới",
+      "Chờ ngày chung đôi"
     ],
     "preview": "images/xem-truoc.jpg"
   },
@@ -103,13 +103,13 @@
   "story": [
     {
       "year": "2023",
-      "title": "Cuộn phim chung đầu tiên",
-      "text": "Hai đứa gặp nhau ở một buổi triển lãm ảnh phim nhỏ cuối tuần và cùng chia sẻ nửa cuộn Ilford còn lại."
+      "title": "Lần đầu gặp nhau",
+      "text": "Hai đứa quen nhau qua một người bạn chung và nói chuyện đến lúc quán đóng cửa."
     },
     {
       "year": "2025",
-      "title": "Tờ tiếp xúc mang tên hai nhà",
-      "text": "Từ những bức ảnh rọi thử trong phòng tối nhỏ, tụi mình chọn ra tám khung hình gửi đến người thân thương."
+      "title": "Ngày chúng mình hẹn ước",
+      "text": "Sau những năm đi cùng nhau, hai gia đình gặp mặt và chọn ngày lành cho hai đứa."
     }
   ],
   "guestGroups": [

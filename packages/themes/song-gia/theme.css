@@ -404,3 +404,13 @@ html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-ev-grid { grid-template-col
 html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-ev-grid::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; border-left: 2px dashed var(--sh-foil); }
 html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-ev-card { position: relative; border-radius: 4px; }
 html[data-topic="hai-thanh-pho"] .theme-song-gia .sg-ev-card::before { content: ""; position: absolute; left: -28px; top: 24px; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--sh-accent); background: var(--sh-bg); }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-song-gia .sg-album-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-song-gia .sg-album-grid > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 640px) !important; transform: none !important; }
+html .theme-song-gia .sg-album-grid .sg-album-item img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-song-gia .sh-scene .sg-split { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-song-gia .sh-scene .sg-split > .sg-col { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 560px) !important; transform: none !important; }
+html .theme-song-gia .sh-scene .sg-split .sg-portrait img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-song-gia .sg-split::before { display: none; }

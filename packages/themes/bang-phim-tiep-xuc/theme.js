@@ -3,45 +3,45 @@ import { defineTheme, html, raw, br, plain, qrUrl, rsvpForm, wishForm, wishList,
 const TOPIC_META = {
   'buong-toi-bac': {
     badge: 'BUỒNG TỐI BẠC · GIẤY ẢNH ILFORD',
-    sheetTitle: 'BẢNG PHIM TIẾP XÚC · 01A–08A',
+    sheetTitle: 'Album ảnh cưới',
     spec: 'Khay bạc 20°C · Khẩu f/2.8 · 1/125s',
     filterAll: 'Tất cả ảnh',
-    filterPrefix: 'Ảnh đã khoanh',
-    markAdd: 'Khoanh bút chì sáp',
-    markRemove: 'Bỏ khoanh ảnh này',
+    filterPrefix: 'Ảnh yêu thích',
+    markAdd: 'Thích ảnh này',
+    markRemove: 'Bỏ thích',
     codes: ['01A', '02A', '03A', '04A', '05A', '06A', '07A', '08A'],
     marker: 'wax',
   },
   'nang-chieu-kodak': {
     badge: 'PHIM MÀU HỔ PHÁCH · 35MM',
-    sheetTitle: 'DẢI PHIM LƯU TRỮ · 35A–42A',
+    sheetTitle: 'Album ảnh cưới',
     spec: 'Mã phim 35A–42A · Cân bằng 5200K',
-    filterAll: 'Tất cả khung',
-    filterPrefix: 'Khung đã đánh dấu',
-    markAdd: 'Đánh dấu khung phim',
-    markRemove: 'Bỏ đánh dấu khung',
+    filterAll: 'Tất cả ảnh',
+    filterPrefix: 'Ảnh yêu thích',
+    markAdd: 'Thích ảnh này',
+    markRemove: 'Bỏ thích',
     codes: ['35A', '36A', '37A', '38A', '39A', '40A', '41A', '42A'],
     marker: 'crop',
   },
   'xuong-in-riso': {
     badge: 'XƯỞNG IN RISO · CHÀM & SON',
-    sheetTitle: 'BẢN IN THỬ HAI MỰC · R01–R08',
+    sheetTitle: 'Album ảnh cưới',
     spec: 'Bản in thử 2 màu · Chàm #1E356B / Son #B53827',
-    filterAll: 'Tất cả bản in',
-    filterPrefix: 'Bản in đã chọn',
-    markAdd: 'Chọn bản in thử',
-    markRemove: 'Bỏ chọn bản in',
+    filterAll: 'Tất cả ảnh',
+    filterPrefix: 'Ảnh yêu thích',
+    markAdd: 'Thích ảnh này',
+    markRemove: 'Bỏ thích',
     codes: ['R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08'],
     marker: 'riso',
   },
   'ho-so-kien-truc': {
     badge: 'HỒ SƠ BẢN VẼ · TỶ LỆ 1:1',
-    sheetTitle: 'BẢNG CHỈ MỤC HỒ SƠ · BV-01–08',
+    sheetTitle: 'Album ảnh cưới',
     spec: 'Mặt bằng lưu trữ · Tọa độ & kích thước chuẩn',
-    filterAll: 'Tất cả hồ sơ',
-    filterPrefix: 'Hồ sơ đã ghim',
-    markAdd: 'Ghim hồ sơ này',
-    markRemove: 'Bỏ ghim hồ sơ',
+    filterAll: 'Tất cả ảnh',
+    filterPrefix: 'Ảnh yêu thích',
+    markAdd: 'Thích ảnh này',
+    markRemove: 'Bỏ thích',
     codes: ['BV-01', 'BV-02', 'BV-03', 'BV-04', 'BV-05', 'BV-06', 'BV-07', 'BV-08'],
     marker: 'caliper',
   },
@@ -184,15 +184,15 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverTitle: 'Hồ Sơ Ảnh Lưu Trữ · Thiệp Báo Hỷ',
+      coverTitle: 'Thiệp báo hỷ',
       coverHint: 'Chạm nút bên dưới để soi bảng phim và mở thiệp',
       cardKicker: 'Trân trọng kính mời',
-      eventsTitle: 'Lịch Nghi Lễ & Tiếp Khách',
-      storyTitle: 'Ghi Chú Cuộn Phim',
-      rsvpTitle: 'Phiếu Xác Nhận Tham Dự',
+      eventsTitle: 'Thời gian và địa điểm',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Hai gia đình trân trọng ghi nhận sự hiện diện của quý khách để chuẩn bị đón tiếp chu đáo.',
-      giftTitle: 'Hộp Mừng Hỷ',
-      wishTitle: 'Sổ Lưu Bút',
+      giftTitle: 'Mừng cưới',
+      wishTitle: 'Sổ lời chúc',
     },
   },
   scenes: [
@@ -221,7 +221,7 @@ export default defineTheme({
                   ${main?.lunar ? html`<p class="bp-gate-lunar">${main.lunar}</p>` : ''}
                   ${(main?.venue || city) ? html`<p class="bp-gate-venue">${[main?.venue, city].filter(Boolean).join(' · ')}</p>` : ''}
                   <div class="bp-gate-actions">
-                    <button type="button" class="sh-btn bp-open-btn" data-open>Soi bảng phim &amp; mở thiệp</button>
+                    <button type="button" class="sh-btn bp-open-btn" data-open>Mở thiệp</button>
                   </div>
                   <p class="bp-gate-hint">${t.coverHint}</p>
                 </div>
@@ -247,7 +247,7 @@ export default defineTheme({
     },
     {
       id: 'ban-tiep-xuc',
-      label: 'Bảng phim & Thiệp mời',
+      label: 'Thiệp mời',
       provides: ['when', 'where', 'map', 'countdown', 'album'],
       render: ctx => {
         const { names: n, date, city, main, events, places, families, album, captions, texts: t, guest } = ctx;
@@ -308,7 +308,7 @@ export default defineTheme({
                       <button type="button" class="cs-thumb ${i === 0 ? 'is-selected is-marked' : ''}" data-frame="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
                         <span class="cs-frame-head">
                           <span class="cs-frame-code" data-frame-code="${i}">${f.code}</span>
-                          <span class="cs-frame-status" data-frame-status="${i}">${i === 0 ? 'Đang soi' : 'Xem nét'}</span>
+                          <span class="cs-frame-status" data-frame-status="${i}">${i === 0 ? 'Đang xem' : 'Xem ảnh'}</span>
                         </span>
                         <span class="cs-frame-box">
                           <img src="${f.src}" alt="${f.caption}" ${i < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
@@ -319,7 +319,7 @@ export default defineTheme({
                     </figure>`)}
                 </div>
                 <div class="cs-empty-filter" data-empty-filter hidden>
-                  <p>Chưa có khung ảnh nào được đánh dấu trong phiên xem này.</p>
+                  <p>Bạn chưa chọn ảnh yêu thích.</p>
                   <button type="button" class="sh-btn cs-reset-filter" data-filter-reset>Xem tất cả ảnh</button>
                 </div>` : ''}
 
@@ -346,7 +346,7 @@ export default defineTheme({
 
               <section class="cs-sheet-notes" aria-label="Thông số bảng in và trang phục">
                 <div class="cs-notes-head">
-                  <span class="cs-meta-label">Ghi chú ấn bản &amp; tiếp đón</span>
+                  <span class="cs-meta-label">Thông tin đón khách</span>
                   <div class="cs-swatches" aria-hidden="true">
                     <span class="cs-swatch cs-swatch-a"></span>
                     <span class="cs-swatch cs-swatch-b"></span>
@@ -373,7 +373,7 @@ export default defineTheme({
           <section class="cs-details-band" aria-label="Thông tin hai gia đình và lịch lễ">
             ${families.length ? html`
               <div class="cs-families-block">
-                <p class="cs-section-kicker">Song gia</p>
+                <p class="cs-section-kicker">Hai gia đình</p>
                 <div class="cs-fam-grid">
                   ${families.map(f => html`
                     <article class="cs-fam-card">
@@ -579,7 +579,7 @@ export default defineTheme({
     },
     {
       id: 'chuyen-anh',
-      label: 'Ghi chú cuộn phim',
+      label: 'Chuyện của chúng mình',
       provides: ['story'],
       when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`

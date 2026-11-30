@@ -17,6 +17,10 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 - Dùng **ảnh minh hoạ mặc định** trong `assets/anh-minh-hoa/`, không tạo ảnh AI.
 - **Chỉ làm trên nhánh `main`, không chia phiên bản** (không còn site cũ, đường dẫn `/v2`, nhánh `redesign`). Chốt ngày 26/11/2026.
 - Thông tin ngày, giờ, nơi, trả lời phải dễ tìm. Kiểm tra ở khổ 390×844 và 1440×900.
+- 30/11: giao diện hiện tại **xấu, layout chung chung, không sáng tạo**; không cần ảnh thật, quan trọng là giao diện.
+- 30/11: **mỗi ảnh một chỗ**, không dồn ảnh đẹp vào một cụm.
+- 30/11: **tiêu đề là lời thiệp cưới**, không lạc đề hay làm màu theo chủ đề; chủ yếu vẫn là thiệp cưới online.
+- 30/11: chạy trên máy bình thường, **không cần Docker**.
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 
@@ -41,7 +45,9 @@ Chủ dự án giao mục tiêu ngày 26/11/2026: **triển khai hết các ý t
 | 6 | agy | Mẫu 08 `hanh-lang-trien-lam-ngang` | như trên | agy viết, Claude đã tích hợp |
 | 7 | agy | Mẫu 10 `ban-soi-anh-sang` | như trên | agy viết, Claude đã tích hợp |
 | 8 | agy | Mẫu 11 `thiep-ban-tiec` | như trên | agy viết, Claude đã tích hợp |
-| 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Chưa bắt đầu |
+| 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Xong (`fa0c31f`); chưa nối dự án Supabase thật |
+| 10 | Claude (subagent) | Brainstorm nâng cấp giao diện, ba bản thử | Chủ dự án chọn hướng | Chờ chọn (`prototypes/huong-moi/`, `docs/de-xuat/`) |
+| 11 | Claude | Áp luật "mỗi ảnh một chỗ" và "tiêu đề thiệp cưới" cho 18 mẫu | Kiểm thử đạt | Xong |
 
 ### Cách làm cho phần của agy
 
@@ -90,4 +96,12 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Trang chủ dựng lại theo bản gốc: nền tối, chữ serif, điện thoại chạy thiệp thật, ô thử tên hai bạn.
 - Giữ của agy: 4 mẫu mới; bìa đổi theo chủ đề ở `thiep-gap-doi`, `hop-ky-uc`, `song-gia`, `chieu-sau`; bỏ hiệu ứng vô hạn ở `cuon-phim`; QR mang tên khách; số tài khoản giả; ngày âm lịch; hai test engine.
 - Không giữ: bản Photobooth bỏ đếm 3-2-1; đổi Album Nhạc và Thẻ Lên Máy Bay; bộ test đòi trang chủ nền sáng và ảnh MD5 duy nhất; `scripts/`, `TEST_INFRA.md`, gói `sharp`. Bản đầy đủ của agy ở ref `refs/backup/agy-truoc-khi-gop` trên máy.
+
+### 30/11/2026: hồi âm, brainstorm giao diện, hai luật mới
+
+- Agy hết quota, Claude làm toàn bộ. Đã commit phần dở dang (`820048a`).
+- Nơi nhận hồi âm: `supabase/migrations/`, API `/api/thiep/<slug>/`, `npm run db:local` (Postgres trong Node), `npm run test:api`. Thiệp bật bằng `apiUrl: "/api/thiep"`.
+- Ba subagent brainstorm: `docs/de-xuat/`. Ba bản thử chờ chọn: `prototypes/huong-moi/`.
+- 18 mẫu: bỏ lưới ảnh, mỗi ảnh một khung nhìn; tiêu đề và nút đổi về lời thiệp cưới; bỏ ô chọn ảnh ở Phòng Triển Lãm; ẩn nhãn kỹ thuật ở Bàn Soi, Bảng Phim, Hành Lang.
+- Chưa làm, cần chủ dự án quyết: xoá bớt mẫu; dựng bản thử nào thành mẫu; sửa khối dùng chung (form hồi âm 7 trường, `splitText` ngắt giữa tên, QR kèm logo).
 

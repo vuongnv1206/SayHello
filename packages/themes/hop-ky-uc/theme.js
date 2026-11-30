@@ -84,16 +84,16 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverKicker: 'Hộp thẻ mời cưới',
+      coverKicker: 'Thiệp mời cưới',
       coverHint: 'Chạm mở nắp hộp để xem bộ thẻ mời',
-      inviteKicker: 'Thiệp mời trân trọng',
-      albumTitle: 'Bộ Thẻ Ảnh Kỷ Niệm',
-      eventsTitle: 'Giờ & Đường Tới Lễ',
-      storyTitle: 'Ghi Chú Mặt Sau',
-      rsvpTitle: 'Thẻ Hồi Âm',
-      rsvpLead: 'Điền thẻ hồi âm để cất gọn vào ngăn xác nhận của buổi tiệc.',
+      inviteKicker: 'Trân trọng kính mời',
+      albumTitle: 'Album ảnh cưới',
+      eventsTitle: 'Thời gian và địa điểm',
+      storyTitle: 'Chuyện của chúng mình',
+      rsvpTitle: 'Xác nhận tham dự',
+      rsvpLead: 'Bạn báo giúp để hai gia đình đón tiếp chu đáo.',
       giftTitle: 'Mừng Cưới',
-      wishTitle: 'Lưu Bút',
+      wishTitle: 'Sổ lời chúc',
     },
   },
   scenes: [
@@ -108,7 +108,7 @@ export default defineTheme({
             <p class="jb-lid-guest">Gửi ${guest()}</p>
             <h1>${n.first} <em>&amp;</em> ${n.second}</h1>
             <p class="jb-lid-meta">${fmt.dots(date)}${city ? html` · ${city}` : ''}</p>
-            <button type="button" class="sh-btn sh-tactile-btn jb-open-btn" data-open>Mở hộp thiệp</button>
+            <button type="button" class="sh-btn sh-tactile-btn jb-open-btn" data-open>Mở thiệp</button>
             <p class="jb-lid-hint">${t.coverHint}</p>
           </div>
         </div>`,
@@ -130,7 +130,7 @@ export default defineTheme({
     },
     {
       id: 'khung-chinh',
-      label: 'Bộ thẻ thiệp cưới',
+      label: 'Thiệp mời',
       provides: ['when', 'where', 'map', 'countdown', 'album'],
       render: ctx => {
         const { names: n, date, city, main, events, places, families, album, captions, story, texts: t, guest, img } = ctx;
@@ -196,7 +196,7 @@ export default defineTheme({
                       <p class="jb-deck-cap" data-deck-cap>${cards[0].cap}</p>
                     </div>
                     <div class="jb-face jb-back">
-                      <p class="jb-kicker">Mặt sau tấm ảnh</p>
+                      <p class="jb-kicker">Chú thích ảnh</p>
                       <h3 data-deck-back-title>${cards[0].cap}</h3>
                       <p class="jb-back-note">${n.first} &amp; ${n.second} · ${fmt.dots(date)}</p>
                       <p class="jb-back-sub" data-deck-back-sub>${cards[0].sub}</p>
@@ -204,9 +204,9 @@ export default defineTheme({
                   </div>
                 </div>
                 <div class="jb-deck-controls">
-                  <button type="button" class="sh-btn jb-ghost" data-prev>Thẻ trước</button>
-                  <button type="button" class="sh-btn jb-ghost" data-flip aria-pressed="false">Lật mặt sau</button>
-                  <button type="button" class="sh-btn" data-next>Chia thẻ tiếp</button>
+                  <button type="button" class="sh-btn jb-ghost" data-prev>Ảnh trước</button>
+                  <button type="button" class="sh-btn jb-ghost" data-flip aria-pressed="false">Xem chú thích</button>
+                  <button type="button" class="sh-btn" data-next>Ảnh tiếp theo</button>
                 </div>
                 <div class="jb-thumbs" aria-hidden="true">
                   ${cards.slice(1).map(c => html`<img src="${c.src}" alt="" loading="lazy" width="60" height="75">`)}
@@ -310,7 +310,7 @@ export default defineTheme({
     },
     {
       id: 'ky-niem',
-      label: 'Ghi chú kỷ niệm',
+      label: 'Chuyện của chúng mình',
       provides: ['story'],
       when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`
@@ -340,7 +340,7 @@ export default defineTheme({
               <p class="jb-kicker">${ctx.texts.rsvpTitle}</p>
               <p class="jb-lead">${ctx.texts.rsvpLead}</p>
               <p class="jb-tuck-badge" data-tuck-badge hidden>Thẻ hồi âm đã được xếp gọn vào ngăn hộp.</p>
-              ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Tiếc quá, mình bận', submit: 'Gửi thẻ hồi âm' })}
+              ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Tiếc quá, mình bận', submit: 'Gửi xác nhận' })}
             </div>
 
             <div class="jb-card">

@@ -95,7 +95,7 @@ export default defineTheme({
   slots: {
     images: {
       hero: { required: true, aspect: '3:4', label: 'Chân dung khổ lớn (bìa và trang thư mời)' },
-      album: { min: 2, ideal: 5, max: 14, label: 'Bộ ảnh' },
+      album: { min: 2, ideal: 5, max: 14, label: 'Album ảnh cưới' },
       thanks: { aspect: '3:4', label: 'Ảnh trang cuối' },
     },
   },
@@ -147,7 +147,7 @@ export default defineTheme({
   defaults: {
     texts: {
       coverKicker: 'Thiệp mời cưới',
-      coverOpen: 'Mở thiệp mời',
+      coverOpen: 'Mở thiệp',
       coverHint: 'Chạm bìa sách hoặc kéo bìa sang trái',
       inviteFormal: 'Trân trọng kính mời',
       inviteFormalLine: 'tới dự lễ thành hôn của chúng tôi',
@@ -155,16 +155,16 @@ export default defineTheme({
       inviteWarmLine: 'đến chung vui trong ngày cưới của chúng mình',
       chapter1: 'Thư mời cưới',
       chapter2: 'Gia đình và lịch lễ',
-      chapter3: 'Bộ ảnh',
-      chapter4: 'Phiếu hồi âm',
+      chapter3: 'Album ảnh cưới',
+      chapter4: 'Xác nhận tham dự',
       familiesLead: 'Hai gia đình trân trọng báo tin lễ thành hôn của các con',
       rsvpTitle: 'Xác nhận tham dự',
       rsvpLeadFormal: 'Xin quý khách hồi âm để hai gia đình chuẩn bị chỗ ngồi thật chu đáo.',
       rsvpLeadWarm: 'Bạn báo giúp chúng mình để giữ cho bạn một chỗ ngồi thật vui nhé.',
       rsvpButton: 'Gửi hồi âm',
-      appendix: 'Phụ lục',
+      appendix: 'Mừng cưới và lời chúc',
       giftTitle: 'Mừng cưới',
-      wishTitle: 'Sổ lưu bút',
+      wishTitle: 'Sổ lời chúc',
       goodbyeLead: 'Hẹn gặp',
       goodbyeTail: 'trong ngày vui',
     },
@@ -244,7 +244,7 @@ export default defineTheme({
 
     /* ===== Cột lề ghi chú (máy tính) / thanh chương (điện thoại) ===== */
     {
-      id: 'muc-luc', label: 'Mục lục',
+      id: 'muc-luc', label: 'Các phần của thiệp',
       render: ctx => {
         const { names: n, texts: t, date, city, main, events, album } = ctx;
         const am = amLich(ctx), mi = events.indexOf(main);
@@ -445,7 +445,7 @@ export default defineTheme({
         </ol>
         ${places.length ? html`
         <div class="chi-dan">
-          <h3>Chỉ dẫn di chuyển</h3>
+          <h3>Chỉ đường</h3>
           <div class="chi-dan-cot">
             ${places.map((p, i) => {
               const ev = events.findIndex(e => e.address && e.address === p.address);
@@ -468,7 +468,7 @@ export default defineTheme({
 
     /* ===== Chương 03: bộ ảnh và ghi chú lề ===== */
     {
-      id: 'bo-anh', label: 'Bộ ảnh', provides: ['album', 'story'],
+      id: 'bo-anh', label: 'Album ảnh cưới', provides: ['album', 'story'],
       when: ctx => ctx.album.length > 0,
       render: ctx => {
         const { names: n, texts: t, album, captions, story, city } = ctx;
@@ -519,7 +519,7 @@ export default defineTheme({
             </div>
             <p class="dau-nhan" role="status" hidden><span>Đã ghi nhận</span> <b></b></p>
           </div>
-          ${rsvpForm(ctx, { submit: t.rsvpButton })}
+          ${rsvpForm(ctx, { submit: 'Gửi xác nhận' })}
         </div>`;
       },
       mount(el, ctx) {
@@ -590,7 +590,7 @@ export default defineTheme({
 
     /* ===== Trang cuối: lời hẹn và dòng kết sách ===== */
     {
-      id: 'loi-ket', kind: 'finale', label: 'Lời hẹn',
+      id: 'loi-ket', kind: 'finale', label: 'Lời cảm ơn',
       render: ctx => {
         const { names: n, texts: t, city, date, img, guest } = ctx;
         const src = img('thanks', 0);

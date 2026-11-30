@@ -107,22 +107,22 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      boardTitle: 'Khởi hành',
+      boardTitle: 'Lễ cưới',
       boardInvite: 'Mời {k} lên chuyến',
-      boardOpen: 'Nhận thẻ lên máy bay',
+      boardOpen: 'Mở thiệp',
       inviteKicker: 'Trân trọng kính mời',
       inviteLine: 'đến dự lễ thành hôn của chúng mình',
       fromCode: 'BẠN',
       fromLabel: 'Từ nhà bạn',
       toLabel: 'Nơi tụi mình cưới',
-      stubTitle: 'Cuống xác nhận chỗ',
-      stubLead: 'Gửi hồi âm để giữ chỗ trên chuyến này.',
+      stubTitle: 'Xác nhận tham dự',
+      stubLead: 'Bạn báo giúp để chúng mình đón tiếp chu đáo.',
       stampYes: 'Đã lên chuyến',
       stampNo: 'Đã nhận hồi âm',
-      windowTitle: 'Nhìn qua cửa sổ',
-      eventsTitle: 'Lịch trình',
+      windowTitle: 'Album ảnh cưới',
+      eventsTitle: 'Thời gian và địa điểm',
       giftTitle: 'Mừng cưới',
-      wishTitle: 'Lời chúc',
+      wishTitle: 'Sổ lời chúc',
       landing: 'Hẹn gặp {k} ở {c}',
     },
   },
@@ -154,7 +154,7 @@ export default defineTheme({
 
     /* ===== 2. Tấm vé: thiệp mời và cuống hồi âm ===== */
     {
-      id: 'tam-ve', label: 'Thẻ lên máy bay', provides: ['when', 'where', 'rsvp', 'countdown'],
+      id: 'tam-ve', label: 'Thiệp mời', provides: ['when', 'where', 'rsvp', 'countdown'],
       render: ctx => {
         const { names: n, texts: t, date, city, main, guest } = ctx;
         const code = flightNo(n, date);
@@ -188,7 +188,7 @@ export default defineTheme({
               <p class="cuong-dau">${t.stubTitle}</p>
               ${barcode(code)}
               <p class="cuong-loi">${t.stubLead}</p>
-              ${rsvpForm(ctx, { yes: 'Mình sẽ bay cùng', no: 'Tiếc là không bay được', submit: 'Gửi và xé cuống vé' })}
+              ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
               <p class="dau-moc" hidden></p>
             </div>
           </div>
@@ -237,7 +237,7 @@ export default defineTheme({
 
     /* ===== 4. Lịch trình ===== */
     {
-      id: 'lich-trinh', label: 'Lịch trình', provides: ['when', 'where', 'map'],
+      id: 'lich-trinh', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
       render: ({ events, places, families, texts: t }) => {
         const place = e => places.find(p => p.address && e.address && p.address === e.address) || null;
         return html`

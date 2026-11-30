@@ -69,18 +69,18 @@ export default defineTheme({
   ],
   defaults: {
     texts: {
-      coverTitle: 'Suất chiếu đặc biệt',
+      coverTitle: 'Thiệp mời cưới',
       coverHint: 'Kéo cần máy chiếu để bắt đầu',
-      heroKicker: 'Một bộ phim tình cảm của',
-      heroLead: 'Phim dài cả một đời, tập đầu tiên khởi chiếu vào ngày cưới. Chúng mình giữ cho bạn một chỗ ngồi đẹp nhất.',
-      coupleTitle: 'Diễn viên chính',
-      storyTitle: 'Những cảnh phim đáng nhớ',
-      eventsTitle: 'Vé mời',
-      rsvpTitle: 'Giữ ghế cho bạn',
-      rsvpLead: 'Báo giúp chúng mình để rạp chừa sẵn ghế có tên bạn.',
-      albumTitle: 'Cuộn phim kỷ niệm',
-      giftTitle: 'Quầy bắp nước',
-      giftLead: 'Nếu muốn gửi quà mừng, chạm vào hộp bắp.',
+      heroKicker: 'Lễ thành hôn của',
+      heroLead: 'Chúng mình trân trọng mời bạn đến chung vui trong ngày cưới.',
+      coupleTitle: 'Cô dâu và chú rể',
+      storyTitle: 'Chuyện của chúng mình',
+      eventsTitle: 'Thời gian và địa điểm',
+      rsvpTitle: 'Xác nhận tham dự',
+      rsvpLead: 'Bạn báo giúp để chúng mình đón tiếp chu đáo nhé.',
+      albumTitle: 'Album ảnh cưới',
+      giftTitle: 'Mừng cưới',
+      giftLead: 'Nếu muốn gửi quà mừng, bạn chạm vào nút bên dưới.',
       thanks: 'Cảm ơn bạn đã xem đến cuối. Phần tiếp theo, mời bạn tới xem tận mắt.',
     },
   },
@@ -104,7 +104,7 @@ export default defineTheme({
         <div class="projector" aria-hidden="true"><i class="reel r1"></i><i class="reel r2"></i><i class="body"><i class="lens"></i></i></div>
         <button class="lever" type="button" aria-label="Kéo cần máy chiếu để mở thiệp"><i class="arm"><i class="knob"></i></i></button>
         <p class="cover-hint">${t.coverHint}</p>
-        <button class="cover-skip" type="button" data-skip>Bỏ qua &amp; mở ngay</button>`,
+        <button class="cover-skip" type="button" data-skip>Mở thiệp</button>`,
       mount(el, ctx) {
         const lever = el.querySelector('.lever');
         let pulled = false, dragged = false, y0 = null, openTimer = 0;
@@ -188,7 +188,7 @@ export default defineTheme({
             </figure>`)}
         </div>
         ${families.length ? html`
-          <div class="producers"><h3>Nhà sản xuất</h3>
+          <div class="producers"><h3>Hai gia đình</h3>
             ${families.map(f => html`<div><small>${f.side}</small>${f.father ? html`<p>Ông ${f.father}</p>` : ''}${f.mother ? html`<p>Bà ${f.mother}</p>` : ''}${f.address ? html`<span>${br(f.address)}</span>` : ''}</div>`)}
           </div>` : ''}`,
       motion: {
@@ -203,21 +203,21 @@ export default defineTheme({
 
     /* ===== 4. Những cảnh phim: tua ngang ===== */
     {
-      id: 'canh-phim', label: 'Những cảnh phim', provides: ['story'], when: ctx => ctx.has('story'),
+      id: 'canh-phim', label: 'Chuyện của chúng mình', provides: ['story'], when: ctx => ctx.has('story'),
       render: ({ story, texts: t }) => html`
         <h2 class="title">${t.storyTitle}</h2>
         <div class="reel-h"><ol class="track">
           ${story.map((s, i) => html`
             <li class="scene-card">
               <div class="slate"><i class="clap" aria-hidden="true"></i>
-                <dl><div><dt>Cảnh</dt><dd>${i + 1}</dd></div><div><dt>Năm</dt><dd>${s.year}</dd></div><div><dt>Lần quay</dt><dd>1</dd></div></dl>
+                <dl><div><dt>Chuyện</dt><dd>${i + 1}</dd></div><div><dt>Năm</dt><dd>${s.year}</dd></div></dl>
               </div>
               <h3>${s.title}</h3>
               ${s.text ? html`<p>${s.text}</p>` : ''}
               <span class="tc">${tc(i)}</span>
             </li>`)}
         </ol></div>
-        <p class="hint">Cuộn tiếp để tua phim</p>`,
+        <p class="hint">Cuộn tiếp để xem</p>`,
       mount(el) {
         // Mức lite (và trước khi GSAP về): vuốt ngang tự nhiên, clapper đập khi khung vào giữa màn hình
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('clapped'); }), { threshold: .6 });
@@ -238,7 +238,7 @@ export default defineTheme({
 
     /* ===== 5. Vé mời: giờ, địa điểm, chỉ đường, đếm ngược ===== */
     {
-      id: 've-moi', label: 'Vé mời', provides: ['when', 'where', 'map', 'countdown'],
+      id: 've-moi', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map', 'countdown'],
       render: ctx => {
         const { events, places, texts: t } = ctx;
         const place = e => places.find(p => p.address && e.address && p.address === e.address) || places[0];
@@ -284,7 +284,7 @@ export default defineTheme({
 
     /* ===== 6. Giữ ghế: xác nhận + lời chúc thành phụ đề ===== */
     {
-      id: 'giu-ghe', label: 'Giữ ghế', provides: ['rsvp', 'guestbook'],
+      id: 'giu-ghe', label: 'Xác nhận tham dự', provides: ['rsvp', 'guestbook'],
       render: ctx => {
         const { texts: t, guest } = ctx;
         return html`
@@ -296,12 +296,12 @@ export default defineTheme({
         </div>
         <div class="booth">
           <p class="lead">${t.rsvpLead}</p>
-          ${rsvpForm(ctx, { yes: 'Giữ ghế nhé', no: 'Tiếc quá, bận rồi', submit: 'Gửi vé xác nhận' })}
+          ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
         </div>
         <div class="subs">
-          <h3>Phụ đề từ khán giả</h3>
+          <h3>Sổ lời chúc</h3>
           <div class="subtitle-screen"><p class="subtitle" aria-live="off"></p></div>
-          ${wishForm(ctx, { submit: 'Chiếu lời chúc', placeholder: 'Viết một dòng phụ đề chúc mừng…' })}
+          ${wishForm(ctx, { submit: 'Gửi lời chúc', placeholder: 'Lời chúc gửi cô dâu chú rể…' })}
           <details class="all-wishes"><summary>Xem tất cả lời chúc</summary>${wishList(ctx)}</details>
         </div>`;
       },
@@ -327,12 +327,12 @@ export default defineTheme({
       id: 'album', label: 'Album ảnh', provides: ['album'], when: ctx => ctx.has('album'),
       render: ({ album, captions, texts: t }) => html`
         <h2 class="title">${t.albumTitle}</h2>
-        <div class="strip" tabindex="0" aria-label="Dải ảnh, vuốt ngang để xem">
+        <div class="strip" tabindex="0" aria-label="Ảnh cưới">
           <div class="strip-track">${album.map((src, i) => html`
             <figure class="shot"><button type="button" class="shot-btn" aria-label="Xem ảnh ${i + 1} lớn hơn"><img src="${src}" alt="${captions[i] || 'Ảnh cưới ' + (i + 1)}" decoding="async"></button>
               <figcaption><span>${captions[i] || ''}</span><i>${i + 1}A ▸</i></figcaption></figure>`)}</div>
         </div>
-        <p class="hint">Vuốt ngang để tua · chạm để xem ảnh lớn</p>
+        <p class="hint">Chạm vào ảnh để xem lớn</p>
         <dialog class="lightbox"><img alt=""><button type="button" class="sh-x" aria-label="Đóng">×</button></dialog>`,
       mount(el, ctx) {
         const box = el.querySelector('.lightbox'), big = box.querySelector('img');

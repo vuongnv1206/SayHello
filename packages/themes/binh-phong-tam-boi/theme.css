@@ -655,3 +655,12 @@ html[data-topic="gio-bien-quy-nhon"] .theme-binh-phong-tam-boi .bp-hen-chu { mar
   html[data-topic="gio-bien-quy-nhon"] .theme-binh-phong-tam-boi .bp-day-anh.dang-gap figure::before { opacity: 0; }
   html[data-topic="gio-bien-quy-nhon"] .theme-binh-phong-tam-boi .bp-hen-chu { margin: -170px auto 0; }
 }
+
+/* Mỗi ảnh một chỗ: không ghép lưới, không đặt ảnh sát nhau (chủ dự án chốt ngày 30/11/2026).
+   Dùng !important để thắng bố cục lưới riêng của từng chủ đề phía trên. */
+html .theme-binh-phong-tam-boi .bp-day-anh { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: clamp(56px, 12vw, 120px) !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding-bottom: 0 !important; }
+html .theme-binh-phong-tam-boi .bp-day-anh > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 640px) !important; transform: none !important; }
+html .theme-binh-phong-tam-boi .bp-day-anh img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
+html .theme-binh-phong-tam-boi .bp-day-anh figure { aspect-ratio: auto !important; clip-path: none !important; }
+html .theme-binh-phong-tam-boi .bp-day-anh figure::before { display: none; }
+html .theme-binh-phong-tam-boi .bp-day-anh figcaption { bottom: 0; }

@@ -156,10 +156,10 @@ const haiHo = (families, ma) => families.length ? html`
 
 const FONT = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600';
 const NHAN_MO = [
-  ['lich-boc-co-dien', 'Lật tờ lịch ngày lành', 'hoặc vuốt tờ thiệp lên'],
-  ['so-gia-pha-bia-vai', 'Mở sổ lễ', 'hoặc vuốt bìa sang trái'],
-  ['nien-lich-thien-van', 'Đón đêm trăng cưới', 'hoặc vuốt lên'],
-  ['thuc-don-hen-gap', 'Mở hai cánh thiệp', 'hoặc vuốt ngang để mở'],
+  ['lich-boc-co-dien', 'Mở thiệp', 'hoặc vuốt tờ thiệp lên'],
+  ['so-gia-pha-bia-vai', 'Mở thiệp', 'hoặc vuốt bìa sang trái'],
+  ['nien-lich-thien-van', 'Mở thiệp', 'hoặc vuốt lên'],
+  ['thuc-don-hen-gap', 'Mở thiệp', 'hoặc vuốt ngang để mở'],
 ];
 
 export default defineTheme({
@@ -176,7 +176,7 @@ export default defineTheme({
   moment: {
     id: 'almanac-leaf-settle',
     verb: 'turn',
-    verbLabel: 'Lật tờ lịch ngày lành',
+    verbLabel: 'Mở thiệp',
     trigger: 'click',
     durationMs: 300,
     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -242,14 +242,14 @@ export default defineTheme({
   defaults: {
     texts: {
       coverKicker: 'Thiệp mời Lễ Thành Hôn',
-      calendarTitle: 'Ngày lành đã chọn',
-      programTitle: 'Bảng giờ lễ',
+      calendarTitle: 'Ngày cưới',
+      programTitle: 'Thời gian và địa điểm',
       programHint: 'Chạm vào từng lễ để xem đường đi và lưu lịch.',
       familyTitle: 'Hai gia đình',
       menuTitle: 'Thực đơn tiệc cưới',
-      rsvpTitle: 'Hồi âm',
+      rsvpTitle: 'Xác nhận tham dự',
       rsvpLead: 'Xin quý khách báo tin trước để hai gia đình sắp chỗ được chu đáo.',
-      albumTitle: 'Những khung hình trước ngày cưới',
+      albumTitle: 'Album ảnh cưới',
       giftTitle: 'Mừng cưới',
       giftLead: 'Quý khách ở xa muốn gửi quà mừng có thể dùng thông tin dưới đây.',
       wishTitle: 'Sổ lời chúc',
@@ -426,7 +426,7 @@ export default defineTheme({
 
     /* ===== 4. Bảng giờ lễ ===== */
     {
-      id: 'le-cuoi', label: 'Bảng giờ lễ', provides: ['when', 'where', 'map'],
+      id: 'le-cuoi', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
       render: ctx => {
         const { texts: t, families } = ctx;
         const thucDon = Array.isArray(t.menu) ? t.menu.filter(m => m && m.dish) : [];
@@ -485,7 +485,7 @@ export default defineTheme({
             <p class="ha-ngay">${ngayChu(p)}</p>
             ${main?.venue ? html`<p class="ha-noi" data-ev="${viTriChinh(ctx)}">${main.venue}</p>` : ''}
           </div>
-          ${rsvpForm(ctx, { submit: 'Gửi hồi âm', wish: false, notePlaceholder: 'Ăn chay, đi cùng em bé…' })}
+          ${rsvpForm(ctx, { submit: 'Gửi xác nhận', wish: false, notePlaceholder: 'Ăn chay, đi cùng em bé…' })}
         </div>`;
       },
       mount(el, ctx) {

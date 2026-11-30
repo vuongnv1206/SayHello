@@ -29,7 +29,9 @@ packages/themes/<id>/
     └── contract.test.js    # Kiểm tra hợp đồng, renderDocument, XSS, prototype pollution & ảnh
 ```
 
-*(Tham khảo triển khai thực tế tại `packages/themes/thiep-gap-doi/`, `packages/themes/chieu-sau/`, `packages/themes/hop-ky-uc/`, `packages/themes/song-gia/`.)*
+*(Tham khảo cấu trúc gói tại `packages/themes/photobooth/`, mẫu đã được duyệt. Về giao diện, đừng chép khung "thẻ nhỏ giữa màn hình" của các mẫu cũ; xem `docs/de-xuat/`.)*
+
+**Trước khi viết mã:** dựng bản thử tĩnh trong `prototypes/` (bìa, màn đã mở, hồi âm; 390×844 và 1440×900) và chờ chủ dự án duyệt. Ảnh và tiêu đề theo luật 7 và 8 trong `docs/RULES.md`.
 
 ---
 

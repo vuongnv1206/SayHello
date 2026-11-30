@@ -7,7 +7,7 @@
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập và các route thiệp mẫu (SSG) |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, dựng HTML trên máy chủ, runtime trình duyệt |
 | `packages/themes/` | ESM + CSS + ảnh | Mỗi thư mục một mẫu |
-| `supabase/` | Supabase CLI, PostgreSQL 17 | Đã cấu hình cục bộ, `migrations/` còn trống |
+| `supabase/` | PostgreSQL 17 | Migration hồi âm và lời chúc; `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Playwright | `smoke.mjs` và `e2e/` (tầng 1–4) |
 
 ## 2. Thư mục
@@ -56,7 +56,17 @@ Chạy trước `npm run dev` và `npm run build`:
 3. Bìa hiện ngay từ HTML tĩnh; thư viện nặng chỉ nạp qua `ctx.lib()`.
 4. Mở bìa: `.sh-gate` được ẩn và phát sự kiện `open`.
 
-Hồi âm và lời chúc: `client/backend.js` gửi tới `sheetUrl` (Google Apps Script) nếu thiệp có khai báo, không thì chỉ lưu trên máy khách. Repo hiện không có máy chủ nhận dữ liệu; phần này chờ Supabase.
+### 3.4 Hồi âm và lời chúc
+
+```text
+form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput() -> rpc submit_rsvp / submit_wish
+                                      GET  /api/thiep/<slug>/ -> rpc list_wishes
+```
+
+- `client/backend.js` chọn nơi nhận: `apiUrl` (chỉ đường dẫn cùng nguồn), rồi `sheetUrl` (Google Apps Script), không có thì lưu trên máy khách.
+- API (`apps/web/src/app/api/thiep/[slug]/route.ts`) chỉ nhận JSON tối đa 4000 ký tự, kiểm tra bằng `packages/engine/src/guest-input.js`, gọi Supabase bằng khoá bí mật (`src/lib/guest-store.ts`). Thiếu cấu hình thì trả 503.
+- Database: khách không có quyền nào; chủ thiệp đăng nhập chỉ đọc thiệp của mình và ẩn hoặc xoá lời chúc. Hạn mức mỗi thiệp: 20 lời chúc và 60 khách mới mỗi phút, tối đa 2000 lời chúc và 3000 hồi âm.
+- Chưa có: giao diện đăng nhập cho chủ thiệp, trang xem danh sách khách.
 
 ## 4. Định tuyến và CI
 

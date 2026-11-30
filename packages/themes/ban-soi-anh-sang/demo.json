@@ -69,12 +69,12 @@
       "images/anh6.jpg"
     ],
     "captions": [
-      "Cuộn phim thử ánh sáng 5000K",
-      "Bản in nổi đầu tiên trên giấy bông",
-      "Góc sân nắng phố Quán Thánh",
-      "Bảng màu vải lanh và gốm men",
-      "Khung hình trước giờ đón khách",
-      "Buổi chiều thử thiệp bên bàn soi"
+      "Ngày đầu hẹn hò",
+      "Chuyến đi chung",
+      "Lễ dạm ngõ",
+      "Chiều chụp ảnh cưới",
+      "Áo dài ngày ăn hỏi",
+      "Bên gia đình"
     ],
     "thanks": "images/anh6.jpg",
     "preview": "images/xem-truoc.jpg"
@@ -99,13 +99,13 @@
   "story": [
     {
       "year": "2022",
-      "title": "Chiếc bàn soi phim ở xưởng in",
-      "text": "Hai đứa cùng kiểm từng tấm phim thử màu giấy dưới ánh sáng chuẩn 5000K."
+      "title": "Lần đầu gặp nhau",
+      "text": "Hai đứa quen nhau qua một người bạn chung và nói chuyện đến lúc quán đóng cửa."
     },
     {
       "year": "2026",
-      "title": "Bốn mẫu vật chọn ngày chung vui",
-      "text": "Tấm ảnh đầu tiên, mẫu vải lanh, sơ đồ phố Tràng Tiền và tấm thiệp in nổi."
+      "title": "Ngày chúng mình hẹn ước",
+      "text": "Sau những năm đi cùng nhau, hai gia đình gặp mặt và chọn ngày lành cho hai đứa."
     }
   ],
   "guestGroups": [
