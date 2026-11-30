@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba hướng giao diện mới chờ chọn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 system-ui,sans-serif;background:#fff;color:#16181d;padding:28px 20px 60px}
+header,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin-bottom:8px}
+header p{max-width:70ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:36px;margin-top:32px}
+h2{font-size:22px;margin-bottom:4px}
+article p{min-height:76px}
+.may{width:312px;height:675px;border:1px solid #d6d8de;border-radius:26px;overflow:hidden;margin:12px 0}
+.may iframe{width:390px;height:844px;border:0;transform:scale(.8);transform-origin:0 0;display:block}
+a{color:#1b2c97;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ba hướng giao diện mới</h1>
+  <p>Mỗi khung là một thiệp chạy thật: bấm nút, cuộn để xem hết. Ô màu ghi “Chỗ đặt ảnh” là vị trí ảnh cưới, mỗi ảnh một chỗ. Mở toàn màn hình trên máy tính để xem bố cục riêng cho khổ rộng. Đây là bản thử giao diện, chưa nối hồi âm.</p>
+</header>
+<main>
+  <article>
+    <h2>Tháp Ly</h2>
+    <p>Tháp ly champagne của tiệc cưới. Mở thiệp thì rượu rót đầy từ đỉnh xuống. Nền xanh coban, chữ mảnh, cao.</p>
+    <div class="may"><iframe src="thap-ly.html" title="Bản thử Tháp Ly" loading="lazy"></iframe></div>
+    <a href="thap-ly.html">Mở Tháp Ly toàn màn hình</a>
+  </article>
+  <article>
+    <h2>Hỷ Khối</h2>
+    <p>Chữ Song Hỷ khổ lớn là khung xương: tên, ngày, giờ nằm trong chữ. Hai nửa ghép lại khi mở thiệp. Son trên nền ngà.</p>
+    <div class="may"><iframe src="hy-khoi.html" title="Bản thử Hỷ Khối" loading="lazy"></iframe></div>
+    <a href="hy-khoi.html">Mở Hỷ Khối toàn màn hình</a>
+  </article>
+  <article>
+    <h2>Giờ Lành</h2>
+    <p>Trời đổi màu theo giờ lễ: kéo mặt trời hoặc bấm giờ để xem từng buổi. Mảng màu phẳng, chữ nhẹ.</p>
+    <div class="may"><iframe src="gio-lanh.html" title="Bản thử Giờ Lành" loading="lazy"></iframe></div>
+    <a href="gio-lanh.html">Mở Giờ Lành toàn màn hình</a>
+  </article>
+</main>
+</body>
+</html>

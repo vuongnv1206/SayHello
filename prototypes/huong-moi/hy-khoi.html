@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản thử: Hỷ Khối</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&display=swap">
+<style>
+:root{--son:#c4210f;--nga:#fff6f0;--phan:#f6d3cb;--man:#3a0b12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nga)}
+body{font:400 16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--man);overflow-x:hidden}
+h1,h2,h3,.so{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-stretch:78%;font-weight:800;line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--man);outline-offset:3px}
+
+.bia{height:100svh;min-height:540px;display:flex;flex-direction:column;padding:clamp(12px,2.6svh,26px) 14px;gap:clamp(10px,2svh,20px);overflow:hidden}
+.moi{text-align:center;font-size:14px;line-height:1.4}
+.moi b{display:block;font-size:19px}
+/* Chữ Song Hỷ: hai chữ Hỷ, mỗi chữ gồm sĩ, khẩu, hai chấm, nét ngang, khẩu. --n là độ dày nét */
+.khung{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+.chu{--n:clamp(8px,2.8cqw,18px);width:min(100cqw,86cqh,520px);height:min(100cqh,116cqw,600px);display:grid;grid-template-columns:1fr 1fr;column-gap:0;transition:column-gap .55s cubic-bezier(.7,0,.2,1)}
+.hy{display:grid;grid-template-rows:var(--n) calc(var(--n)*1.1) var(--n) calc(var(--n)*.9) minmax(0,1.05fr) calc(var(--n)*2.4) var(--n) calc(var(--n)*.9) minmax(0,1fr);justify-items:center;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.hy>i{background:var(--son);width:100%;position:relative}
+.hy .si1{grid-row:1;width:92%}
+.hy .si1::after{content:"";position:absolute;left:calc(50% - var(--n)/2);top:calc(var(--n)*-.9);width:var(--n);height:calc(var(--n)*4)}
+.hy .si1::after{background:var(--son)}
+.hy .si2{grid-row:3;width:60%}
+.hy .khau{border:var(--n) solid var(--son);width:84%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;min-height:0;container-type:size}
+.hy .tren{grid-row:5}
+.hy .duoi{grid-row:9;width:94%}
+.hy .cham{grid-row:6;background:none;width:62%;display:flex;justify-content:space-between;align-items:center}
+.cham::before,.cham::after{content:"";width:var(--n);height:76%;background:var(--son);transform:skewX(24deg)}
+.cham::after{transform:skewX(-24deg)}
+.hy .ngang{grid-row:7}
+.khau h1{font-size:min(30cqw,38cqh,76px);color:var(--man)}
+.khau h1 span{display:block;white-space:nowrap}
+.duoi .so{font-size:min(36cqw,52cqh,70px);color:var(--son)}
+.duoi p{font-size:max(13px,min(10cqw,17cqh));line-height:1.25;font-weight:500}
+.tach .hy:first-child{transform:translate(-9px,-14px)}
+.tach .hy:last-child{transform:translate(9px,14px)}
+.tach{column-gap:22px}
+.hy .si1,.hy .ngang{transition:width .3s .45s}
+.chu:not(.tach) .si1,.chu:not(.tach) .ngang{width:101%}
+.chan-bia{text-align:center}
+.chan-bia p{font-weight:500;margin-bottom:10px}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:52px;width:min(100%,320px);border:0;border-radius:2px;background:var(--man);color:var(--nga);font-weight:700;font-size:17px;text-decoration:none}
+
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;max-width:900px;margin:0 auto}
+.o{padding:26px 18px;border-radius:2px}
+.o.rong{grid-column:1/-1}
+.o.son{background:var(--son);color:var(--nga)}
+.o.phan{background:var(--phan)}
+.o.vien{border:12px solid var(--son)}
+.o.man{background:var(--man);color:var(--nga)}
+.o h2{font-size:clamp(34px,10vw,64px);margin-bottom:12px}
+.o h3{font-size:24px;margin-bottom:8px}
+.o .so{font-size:clamp(46px,14vw,92px);line-height:1;margin-bottom:10px}
+.o a{display:inline-block;margin-top:12px;color:inherit;font-weight:700;text-underline-offset:4px}
+.loi{font-size:18px;max-width:44ch}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.chon label{position:relative;min-height:76px;border:3px solid var(--son);border-radius:2px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:pointer;padding:8px}
+.chon input{position:absolute;opacity:0}
+.chon label:has(:checked){background:var(--son);color:var(--nga)}
+label:has(:focus-visible){outline:3px solid var(--man);outline-offset:3px}
+.truong{display:block;margin-bottom:14px}
+.truong span{display:block;font-size:14px;margin-bottom:4px}
+.truong input,.truong textarea{width:100%;border:2px solid var(--man);border-radius:2px;background:#fff;padding:11px;font-size:17px}
+.bao{min-height:28px;margin-top:10px;font-weight:700}
+
+@media (min-width:1000px){
+  .bia{display:grid;grid-template:"moi moi moi" auto "trai chu phai" minmax(0,1fr) "chan chan chan" auto / 1fr min(52vw,calc(100svh - 190px),820px) 1fr;column-gap:3vw;padding:22px 3vw 24px;min-height:640px}
+  .moi{grid-area:moi;font-size:16px}.moi b{display:inline;margin-left:6px}
+  .khung{grid-area:chu}
+  .chu{--n:clamp(12px,2.4cqw,20px);width:min(100cqw,92cqh,760px);height:min(100cqh,110cqw)}
+  .nha{display:block!important;align-self:center}
+  .nha.t{grid-area:trai}.nha.g{grid-area:phai;text-align:right}
+  .chan-bia{grid-area:chan;display:flex;justify-content:center;align-items:center;gap:32px}
+  .chan-bia p{margin:0}
+  .nut{width:auto;padding:0 40px}
+  .luoi{grid-template-columns:repeat(4,1fr);max-width:1280px}
+  .o.rong{grid-column:span 2}
+}
+.nha{display:none}
+.nha h3{font-size:34px;color:var(--son);margin-bottom:10px}
+.nha p{margin-bottom:34px;font-size:17px}
+.nha .so{font-size:64px;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.anh{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;background:var(--anh-nen);color:var(--anh-chu)}
+.anh figcaption{position:relative;font-size:14px;font-weight:700;padding:8px 14px;text-align:center}
+.nguoi{display:grid;gap:22px;padding:56px 24px;max-width:620px;margin:0 auto;text-align:center}
+.nguoi .anh{height:min(72svh,520px)}
+.nguoi h2{font-size:30px}
+.ten-nguoi{font-size:22px;font-weight:700;margin:2px 0 6px}
+.album{padding:56px 24px;max-width:760px;margin:0 auto;display:grid;gap:56px}
+.album h2{font-size:clamp(34px,10vw,56px);text-align:center;margin-bottom:-24px}
+.album .dung{height:min(82svh,640px)}
+.album .ngang{aspect-ratio:4/3}
+.cam-on{max-width:620px;margin:0 auto;padding:56px 24px 80px;text-align:center}
+.cam-on .anh{height:min(72svh,540px);margin-bottom:28px}
+.cam-on h2{font-size:38px;margin-bottom:8px}
+@media (min-width:900px){
+  .nguoi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;max-width:1180px;min-height:92vh;padding:60px 5vw;text-align:left}
+  .nguoi .anh{height:min(80vh,720px)}
+  .nguoi.gai{text-align:right}
+  .nguoi.gai .anh{order:2}
+  .nguoi h2{font-size:52px}
+  .ten-nguoi{font-size:34px}
+  .album{max-width:1080px;gap:90px}
+  .album .dung{height:86vh;max-height:860px;width:auto;aspect-ratio:4/5;justify-self:center}
+}
+:root{--anh-nen:#f6d3cb;--anh-chu:#3a0b12}
+.anh{border:clamp(8px,2.4vw,16px) solid var(--son)}
+.ca{grid-column:1/-1}
+.muc{grid-column:1/-1;font-size:clamp(34px,10vw,56px);text-align:center;padding-top:20px}
+.nguoi h2{color:var(--son)}
+</style>
+</head>
+<body>
+<section class="bia">
+  <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
+  <div class="nha t"><h3>Nhà trai</h3><p>Ông Trần Văn Hải<br>Bà Lê Thị Tâm</p><p class="so">09:00</p><p>Lễ vu quy tại tư gia nhà gái</p></div>
+  <div class="khung"><div class="chu tach" id="chu">
+    <div class="hy">
+      <i class="si1"></i><i class="si2"></i>
+      <div class="khau tren"><h1><span>Nhật</span><span>Minh</span></h1></div>
+      <i class="cham"></i><i class="ngang"></i>
+      <div class="khau duoi"><p class="so">24.10</p><p>Chủ Nhật, 2027</p></div>
+    </div>
+    <div class="hy">
+      <i class="si1"></i><i class="si2"></i>
+      <div class="khau tren"><h1><span>Thanh</span><span>Trúc</span></h1></div>
+      <i class="cham"></i><i class="ngang"></i>
+      <div class="khau duoi"><p class="so">17:30</p><p>Bên Sông, Huế</p></div>
+    </div>
+  </div></div>
+  <div class="nha g"><h3>Nhà gái</h3><p>Ông Nguyễn Phước<br>Bà Hồ Ngọc Lan</p><p class="so">17:30</p><p>Tiệc cưới tại nhà hàng Bên Sông</p></div>
+  <div class="chan-bia">
+    <p>Lễ thành hôn, 24 tháng 10 năm 2027</p>
+    <button class="nut" type="button" id="ghep">Mở thiệp</button>
+  </div>
+</section>
+
+<main class="luoi" id="thiep">
+  <div class="o rong son"><h2>Lễ thành hôn</h2><p class="loi">Chủ Nhật, 24 tháng 10 năm 2027, nhằm ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan.</p></div>
+  <div class="rong ca">
+  <section class="nguoi trai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></figure>
+    <div class="chu-giai"><h2>Chú rể</h2><p class="ten-nguoi">Trần Nhật Minh</p><p>Con của ông Trần Văn Hải và bà Lê Thị Tâm</p><p>Phường Vỹ Dạ, Huế</p></div>
+  </section>
+  <section class="nguoi gai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh cô dâu"><figcaption>Chỗ đặt ảnh cô dâu</figcaption></figure>
+    <div class="chu-giai"><h2>Cô dâu</h2><p class="ten-nguoi">Nguyễn Thanh Trúc</p><p>Con của ông Nguyễn Phước và bà Hồ Ngọc Lan</p><p>Phường Kim Long, Huế</p></div>
+  </section>
+  </div>
+  <h2 class="rong muc">Thời gian và địa điểm</h2>
+  <div class="o phan"><p class="so">09:00</p><h3>Lễ vu quy</h3><p>Tư gia nhà gái, phường Kim Long</p><a href="https://maps.google.com/?q=Kim+Long+Hue">Chỉ đường</a></div>
+  <div class="o man"><p class="so">17:30</p><h3>Tiệc cưới</h3><p>Nhà hàng Bên Sông, 12 Lê Lợi, Huế</p><a href="https://maps.google.com/?q=Le+Loi+Hue">Chỉ đường</a></div>
+  <div class="rong ca">
+  <section class="album" aria-label="Album ảnh cưới">
+    <h2>Album ảnh cưới</h2>
+    <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh cưới 1"><figcaption>Chỗ đặt ảnh cưới 1</figcaption></figure>
+    <figure class="anh ngang" role="img" aria-label="Chỗ đặt ảnh cưới 2"><figcaption>Chỗ đặt ảnh cưới 2</figcaption></figure>
+  </section>
+  </div>
+  <form class="o rong phan" id="form">
+    <h2>Xác nhận tham dự</h2>
+    <div class="chon">
+      <label><input type="radio" name="den" value="co" checked>Sẽ tham dự</label>
+      <label><input type="radio" name="den" value="khong">Xin cáo lỗi</label>
+    </div>
+    <label class="truong"><span>Tên của bạn</span><input name="ten" value="Chị Lan" required></label>
+    <label class="truong"><span>Lời chúc (không bắt buộc)</span><textarea name="chuc" rows="2"></textarea></label>
+    <button class="nut" type="submit">Gửi xác nhận</button>
+    <p class="bao" role="status" id="bao"></p>
+  </form>
+</main>
+<section class="cam-on">
+  <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh hai người"><figcaption>Chỗ đặt ảnh hai người</figcaption></figure>
+  <h2>Lời cảm ơn</h2>
+  <p>Cảm ơn Chị Lan đã dành thời gian chung vui cùng gia đình chúng tôi.</p>
+</section>
+
+<script>
+const chu = document.getElementById('chu'), nut = document.getElementById('ghep');
+nut.addEventListener('click', () => {
+  if (chu.classList.contains('tach')) { chu.classList.remove('tach'); nut.textContent = 'Xem thời gian, địa điểm'; }
+  else document.getElementById('thiep').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
+</script>
+</body>
+</html>

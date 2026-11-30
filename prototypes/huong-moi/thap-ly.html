@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản thử: Tháp Ly</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Serif+Display:ital,wdth,wght@0,75,200;0,75,300;0,75,500;1,75,300&display=swap">
+<style>
+:root{--coban:#1b2c97;--sau:#121e70;--sua:#fff8ec;--ruou:#ffc978;--bot:#ffe4b5;--muc:#121e70}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--coban)}
+body{font:400 16px/1.55 Manrope,system-ui,sans-serif;color:var(--sua);overflow-x:hidden}
+h1,h2,h3,.so{font-family:"Noto Serif Display",Georgia,serif;font-stretch:75%;font-weight:300}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ruou);outline-offset:3px}
+
+.bia{height:100svh;min-height:540px;display:grid;grid-template:
+  "moi" auto "ten" auto "thap" minmax(0,1fr) "chan" auto / minmax(0,1fr);
+  padding:clamp(14px,3svh,30px) 20px clamp(14px,3svh,28px);text-align:center;position:relative;overflow:hidden}
+.moi{grid-area:moi;font-size:14px}
+.moi b{display:block;font-size:19px;font-weight:700;margin-top:1px}
+.ten{grid-area:ten;margin-top:clamp(6px,1.6svh,18px)}
+.ten h1{font-size:clamp(40px,min(17vw,9.6svh),82px);line-height:1.12;font-weight:200}
+.ten h1 span{display:block;white-space:nowrap}
+.ten h1 i{display:block;font-size:.34em;line-height:1.1;color:var(--ruou)}
+.thap{grid-area:thap;min-height:0;position:relative;margin:6px -8px 0}
+.thap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ly .than{fill:rgba(255,248,236,.07);stroke:var(--sua);stroke-width:1.3}
+.ly .mieng{fill:none;stroke:var(--sua);stroke-width:1.1;opacity:.75}
+.ly .chan{stroke:var(--sua);stroke-width:1.3;fill:none}
+.ly .soi{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.65}
+.ly .day{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2,0);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1);transition-delay:var(--tre)}
+.ly .bot{fill:none;stroke:var(--bot);stroke-width:2;opacity:0;transition:opacity .2s;transition-delay:calc(var(--tre) + .22s)}
+.da-rot .ly .day{transform:none}
+.da-rot .ly .bot{opacity:1}
+.dong{stroke:var(--ruou);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.da-rot .dong{animation:rot .5s ease-in forwards;animation-delay:var(--tre,0s)}
+@keyframes rot{0%{stroke-dashoffset:1;opacity:1}35%{stroke-dashoffset:0;opacity:1}75%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+.chan-bia{grid-area:chan}
+.ngay{font-size:clamp(25px,4.4svh,34px);line-height:1.25}
+.noi{font-size:15px;margin-bottom:clamp(8px,1.8svh,18px)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;width:min(100%,320px);
+  border:0;border-radius:4px;background:var(--ruou);color:var(--muc);font-weight:700;font-size:17px;text-decoration:none}
+.nut.vien{background:transparent;color:inherit;border:1.5px solid currentColor}
+
+.thiep{background:var(--sua);color:var(--muc)}
+.khoi{padding:56px 24px;max-width:620px;margin:0 auto}
+.khoi h2{font-size:clamp(36px,10vw,56px);line-height:1.15;margin-bottom:22px}
+.loi{font-size:18px;max-width:34ch}
+.le{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;padding:26px 0;border-top:1.5px solid var(--muc)}
+.le .so{font-size:clamp(44px,13vw,68px);line-height:1;grid-row:span 3}
+.le h3{font-size:25px;line-height:1.2}
+.le a{color:inherit;font-weight:700;text-underline-offset:4px;padding:6px 0;justify-self:start}
+.nha{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--muc);padding-top:24px;gap:16px;text-align:center}
+.nha h3{font-size:24px;margin-bottom:6px}
+
+.hoi{background:var(--coban);color:var(--sua)}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.chon label,.dem label{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;border:1.5px solid var(--sua);border-radius:4px;cursor:pointer;font-weight:700;text-align:center}
+.chon input,.dem input{position:absolute;opacity:0}
+.chon label:has(:checked),.dem label:has(:checked){background:var(--sua);color:var(--muc)}
+label:has(:focus-visible){outline:3px solid var(--ruou);outline-offset:3px}
+.dem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.o{display:block;margin-bottom:18px}
+.o span{display:block;font-size:14px;margin-bottom:6px}
+.o input,.o textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--sua);border-radius:0;padding:8px 0;font-size:17px}
+.bao{min-height:28px;margin-top:12px;font-weight:700}
+
+@media (min-width:900px){
+  .bia{grid-template:"ten ten" auto "thap moi" minmax(0,1fr) "thap chan" auto / minmax(0,1.55fr) minmax(0,1fr);column-gap:5vw;padding:34px 5vw 40px}
+  .ten{margin:0;padding-bottom:12px;border-bottom:1.5px solid rgba(255,248,236,.5)}
+  .ten h1{font-size:clamp(56px,6.4vw,120px);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  .moi{align-self:end;text-align:left;font-size:17px;padding-bottom:28px}
+  .moi b{font-size:34px}
+  .chan-bia{text-align:left;align-self:start;padding-bottom:4vh}
+  .ngay{font-size:44px;margin-bottom:4px}
+  .noi{font-size:18px;margin-bottom:28px}
+  .khoi{max-width:760px;padding:84px 24px}
+}
+@media (max-height:620px) and (max-width:899px){
+  .moi b{display:inline;font-size:15px;margin-left:5px}
+  .nut{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.anh{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;background:var(--anh-nen);color:var(--anh-chu)}
+.anh figcaption{position:relative;font-size:14px;font-weight:700;padding:8px 14px;text-align:center}
+.nguoi{display:grid;gap:22px;padding:56px 24px;max-width:620px;margin:0 auto;text-align:center}
+.nguoi .anh{height:min(72svh,520px)}
+.nguoi h2{font-size:30px}
+.ten-nguoi{font-size:22px;font-weight:700;margin:2px 0 6px}
+.album{padding:56px 24px;max-width:760px;margin:0 auto;display:grid;gap:56px}
+.album h2{font-size:clamp(34px,10vw,56px);text-align:center;margin-bottom:-24px}
+.album .dung{height:min(82svh,640px)}
+.album .ngang{aspect-ratio:4/3}
+.cam-on{max-width:620px;margin:0 auto;padding:56px 24px 80px;text-align:center}
+.cam-on .anh{height:min(72svh,540px);margin-bottom:28px}
+.cam-on h2{font-size:38px;margin-bottom:8px}
+@media (min-width:900px){
+  .nguoi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;max-width:1180px;min-height:92vh;padding:60px 5vw;text-align:left}
+  .nguoi .anh{height:min(80vh,720px)}
+  .nguoi.gai{text-align:right}
+  .nguoi.gai .anh{order:2}
+  .nguoi h2{font-size:52px}
+  .ten-nguoi{font-size:34px}
+  .album{max-width:1080px;gap:90px}
+  .album .dung{height:86vh;max-height:860px;width:auto;aspect-ratio:4/5;justify-self:center}
+}
+:root{--anh-nen:#e7e2f0;--anh-chu:#121e70}
+.anh{border-radius:999px 999px 6px 6px}
+.anh.ngang{border-radius:6px}
+.cam-on.thiep{max-width:none;padding-inline:max(24px,calc(50% - 286px))}
+</style>
+</head>
+<body>
+<section class="bia" id="bia">
+  <p class="moi">Trân trọng kính mời <b>Chị Lan</b> đến dự lễ thành hôn của</p>
+  <div class="ten"><h1><span>Nhật Minh</span> <i>và</i> <span>Thanh Trúc</span></h1></div>
+  <div class="thap"><svg id="thap" viewBox="0 0 340 322" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Tháp ly champagne mừng cưới"></svg></div>
+  <div class="chan-bia">
+    <p class="ngay so">24 tháng 10, 2027</p>
+    <p class="noi">17 giờ 30, nhà hàng Bên Sông, Huế</p>
+    <button class="nut" id="rot" type="button">Mở thiệp</button>
+  </div>
+</section>
+
+<main class="thiep" id="thiep">
+  <div class="khoi">
+    <h2>Lễ thành hôn</h2>
+    <p class="loi">Chủ Nhật, 24 tháng 10 năm 2027, nhằm ngày 25 tháng 9 năm Đinh Mùi. Sự hiện diện của Chị Lan là niềm vinh hạnh của hai gia đình.</p>
+  </div>
+    <section class="nguoi trai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></figure>
+    <div class="chu-giai"><h2>Chú rể</h2><p class="ten-nguoi">Trần Nhật Minh</p><p>Con của ông Trần Văn Hải và bà Lê Thị Tâm</p><p>Phường Vỹ Dạ, Huế</p></div>
+  </section>
+  <section class="nguoi gai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh cô dâu"><figcaption>Chỗ đặt ảnh cô dâu</figcaption></figure>
+    <div class="chu-giai"><h2>Cô dâu</h2><p class="ten-nguoi">Nguyễn Thanh Trúc</p><p>Con của ông Nguyễn Phước và bà Hồ Ngọc Lan</p><p>Phường Kim Long, Huế</p></div>
+  </section>
+  <div class="khoi">
+    <h2>Thời gian và địa điểm</h2>
+    <div class="le"><p class="so">09:00</p><h3>Lễ vu quy</h3><p>Tư gia nhà gái, phường Kim Long</p><a href="https://maps.google.com/?q=Kim+Long+Hue">Chỉ đường</a></div>
+    <div class="le"><p class="so">17:30</p><h3>Tiệc cưới</h3><p>Nhà hàng Bên Sông, 12 Lê Lợi, Huế</p><a href="https://maps.google.com/?q=Le+Loi+Hue">Chỉ đường</a></div>
+  </div>
+  <section class="album" aria-label="Album ảnh cưới">
+    <h2>Album ảnh cưới</h2>
+    <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh cưới 1"><figcaption>Chỗ đặt ảnh cưới 1</figcaption></figure>
+    <figure class="anh ngang" role="img" aria-label="Chỗ đặt ảnh cưới 2"><figcaption>Chỗ đặt ảnh cưới 2</figcaption></figure>
+  </section>
+</main>
+
+<section class="hoi">
+  <form class="khoi" id="form">
+    <h2>Xác nhận tham dự</h2>
+    <div class="chon">
+      <label><input type="radio" name="den" value="co" checked>Sẽ tham dự</label>
+      <label><input type="radio" name="den" value="khong">Xin cáo lỗi</label>
+    </div>
+    <div id="khi-den">
+      <p style="margin-bottom:8px">Số người tham dự</p>
+      <div class="dem"><label><input type="radio" name="so" value="1" checked>1</label><label><input type="radio" name="so" value="2">2</label><label><input type="radio" name="so" value="3">3</label><label><input type="radio" name="so" value="4">4</label></div>
+    </div>
+    <label class="o"><span>Tên của bạn</span><input name="ten" value="Chị Lan" required></label>
+    <label class="o"><span>Lời chúc (không bắt buộc)</span><textarea name="chuc" rows="2"></textarea></label>
+    <button class="nut" type="submit">Gửi xác nhận</button>
+    <p class="bao" role="status" id="bao"></p>
+  </form>
+</section>
+<section class="cam-on thiep">
+  <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh hai người"><figcaption>Chỗ đặt ảnh hai người</figcaption></figure>
+  <h2>Lời cảm ơn</h2>
+  <p>Cảm ơn Chị Lan đã dành thời gian chung vui cùng gia đình chúng tôi.</p>
+</section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const than = 'M-31 0C-30 17-17 25 0 25S30 17 31 0Z';
+const ly = (tre) => `<path class="day" fill="url(#vang)" d="M-28.5 3C-27 17-15 23 0 23S27 17 28.5 3Z"/>
+  <path class="bot" d="M-27 3.5Q0 8 27 3.5"/><path class="than" d="${than}"/><ellipse class="mieng" rx="31" ry="3.6"/>
+  <path class="chan" d="M0 25V65M-15 68Q0 62 15 68Q0 71-15 68Z"/><path class="soi" d="M-23 7Q-20 16-11 20"/>`;
+const svg = document.getElementById('thap');
+let noiDung = `<defs><linearGradient id="vang" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd896"/><stop offset="1" stop-color="#e99a3c"/></linearGradient></defs>
+<path d="M-60 319H400" stroke="#fff8ec" stroke-width="1.3" opacity=".5"/>`;
+for (let tang = 0; tang < 4; tang++) {
+  for (let i = 0; i <= tang; i++) {
+    const x = 170 + (i - tang / 2) * 76, y = 35 + tang * 72;
+    noiDung += `<g class="ly" transform="translate(${x} ${y})" style="--tre:${(tang * .15 + .08).toFixed(2)}s">${ly()}</g>`;
+    if (tang < 3) for (const s of [-1, 1]) noiDung += `<path class="dong" pathLength="1" style="--tre:${(tang * .15 + .12).toFixed(2)}s;stroke-width:1.8" d="M${x + s * 29} ${y + 2}Q${x + s * 40} ${y + 26} ${x + s * 38} ${y + 70}"/>`;
+  }
+}
+noiDung += `<path class="dong" pathLength="1" d="M170-90V40"/>`;
+svg.innerHTML = noiDung;
+
+const bia = document.getElementById('bia'), nut = document.getElementById('rot');
+nut.addEventListener('click', () => {
+  if (!bia.classList.contains('da-rot')) {
+    bia.classList.add('da-rot');
+    nut.textContent = 'Xem thời gian, địa điểm';
+  } else document.getElementById('thiep').scrollIntoView({ behavior: 'smooth' });
+});
+
+const form = document.getElementById('form');
+form.addEventListener('change', () => { document.getElementById('khi-den').hidden = form.elements.den.value !== 'co'; });
+form.addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
+</script>
+</body>
+</html>

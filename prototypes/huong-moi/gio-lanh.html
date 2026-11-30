@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản thử: Giờ Lành</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Epilogue:wght@200;300;600&display=swap">
+<style>
+@property --troi1{syntax:"<color>";inherits:true;initial-value:#bfe0ee}
+@property --troi2{syntax:"<color>";inherits:true;initial-value:#d9ebe9}
+@property --troi3{syntax:"<color>";inherits:true;initial-value:#f4ecdd}
+@property --troi4{syntax:"<color>";inherits:true;initial-value:#fbdcc4}
+@property --nang{syntax:"<color>";inherits:true;initial-value:#fff6cf}
+@property --chu{syntax:"<color>";inherits:true;initial-value:#231a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#231a3d}
+body{font:400 16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:#231a3d;overflow-x:hidden}
+h1,h2,h3,.so{font-family:Epilogue,system-ui,sans-serif;font-weight:200;line-height:1.14}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8a5c;outline-offset:3px}
+
+/* Trời chia dải phẳng, không chuyển màu mờ: cạnh sắc cho ra chất sắp đặt ánh sáng */
+.bia{height:100svh;min-height:540px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
+  transition:--troi1 .6s,--troi2 .6s,--troi3 .6s,--troi4 .6s,--nang .6s,--chu .6s}
+.bia[data-gio="1"]{--troi1:#5db4e8;--troi2:#8accee;--troi3:#bde3f0;--troi4:#e8f3e6;--nang:#ffd84d}
+.bia[data-gio="2"]{--troi1:#4b2f7f;--troi2:#a8417f;--troi3:#ee5d6c;--troi4:#ff9a62;--nang:#ffe0a3;--chu:#fff8f2}
+.troi{position:relative;min-height:0;color:var(--chu);display:flex;flex-direction:column;
+  background:linear-gradient(var(--troi1) 0 30%,var(--troi2) 30% 56%,var(--troi3) 56% 78%,var(--troi4) 78%)}
+.moi{text-align:center;padding-top:clamp(14px,3svh,28px);font-size:14px;position:relative;z-index:2}
+.moi b{display:block;font-size:19px}
+.cung{position:relative;flex:1;min-height:0;touch-action:pan-y}
+.cung svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mat-troi{position:absolute;width:clamp(96px,30vw,150px);aspect-ratio:1;border-radius:50%;background:var(--nang);
+  translate:-50% -50%;left:var(--x);top:var(--y);transition:left .6s cubic-bezier(.5,0,.2,1),top .6s cubic-bezier(.5,0,.2,1);
+  border:0;touch-action:none;z-index:1;color:#231a3d;display:grid;place-content:center}
+.keo .mat-troi{transition:none}
+.mat-troi .so{font-size:clamp(26px,8vw,40px);font-weight:300}
+.bang{position:absolute;left:20px;right:20px;bottom:12px;text-align:center;z-index:2;pointer-events:none}
+.bang h2{font-size:clamp(25px,7vw,34px);font-weight:300}
+.bang p{font-size:15px;font-weight:500}
+.bia[data-gio="1"] .bang,.bia[data-gio="0"] .bang{color:#231a3d}
+.bia[data-gio="2"] .bang{color:#231a3d}
+.dat{background:#231a3d;color:#fff8f2;padding:clamp(12px,2.4svh,24px) 20px clamp(12px,2.4svh,24px);text-align:center}
+.dat h1{font-size:clamp(34px,min(11.4vw,6.8svh),56px)}
+.dat h1 span{display:block;white-space:nowrap}
+.dat .ngay{font-size:15px;margin-top:6px}
+.moc{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(10px,2svh,18px);border-top:1px solid rgba(255,248,242,.35)}
+.moc button{background:none;border:0;border-top:4px solid transparent;margin-top:-1px;padding:8px 2px 2px;min-height:52px;font-size:13px;line-height:1.3}
+.moc button b{display:block;font:300 22px/1.2 Epilogue,sans-serif}
+.moc button[aria-pressed="true"]{border-top-color:#ff9a62;color:#ffc49f}
+
+.thiep{background:#fff8f2}
+.khoi{padding:60px 24px;max-width:640px;margin:0 auto}
+.khoi h2{font-size:clamp(38px,11vw,60px);margin-bottom:20px}
+.loi{font-size:18px;max-width:36ch}
+.hang{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:28px 0;align-items:start}
+.hang+.hang{border-top:1px solid #231a3d}
+.dia{width:96px;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;font:300 23px Epilogue,sans-serif}
+.hang h3{font-size:27px;font-weight:300;margin-bottom:4px}
+.hang a{display:inline-block;margin-top:10px;color:inherit;font-weight:700;text-underline-offset:4px}
+.nha{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;border-top:1px solid #231a3d;padding-top:28px}
+.nha h3{font-size:24px;font-weight:300;margin-bottom:6px}
+
+.hoi{background:#35255f;color:#fff8f2}
+.chon{display:grid;gap:10px;margin-bottom:24px}
+.chon label{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 18px;border:1px solid rgba(255,248,242,.55);border-radius:999px;cursor:pointer;font-weight:500}
+.chon input{width:22px;height:22px;accent-color:#ff9a62}
+.chon label:has(:checked){background:#ffe0a3;color:#231a3d;border-color:#ffe0a3}
+.truong{display:block;margin-bottom:18px}
+.truong span{display:block;font-size:14px;margin-bottom:4px}
+.truong input,.truong textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #fff8f2;padding:8px 0;font-size:17px}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:54px;width:min(100%,320px);border:0;border-radius:999px;background:#ff9a62;color:#231a3d;font-weight:700;font-size:17px}
+.bao{min-height:28px;margin-top:10px;font-weight:700}
+.mo{margin-top:clamp(8px,1.6svh,14px);min-height:46px;text-decoration:none}
+.thiep{scroll-margin-top:0}
+
+@media (min-width:900px){
+  .bia{grid-template-rows:minmax(0,1fr) auto}
+  .moi{text-align:left;padding:34px 5vw 0;font-size:16px}.moi b{font-size:26px}
+  .mat-troi{width:min(17vw,230px)}
+  .mat-troi .so{font-size:54px}
+  .bang{left:auto;right:5vw;top:34px;bottom:auto;text-align:right;color:var(--chu)!important}
+  .bang h2{font-size:48px}.bang p{font-size:19px}
+  .mo{grid-area:mo;margin:12px 0 0;justify-self:end}
+  .dat{display:grid;grid-template:"ten moc" auto "ngay mo" auto / minmax(0,1.5fr) minmax(0,1fr);text-align:left;column-gap:5vw;padding:26px 5vw 30px;align-items:center}
+  .dat h1{grid-area:ten;font-size:clamp(48px,5.4vw,92px);display:flex;gap:.28em;flex-wrap:wrap}
+  .dat .ngay{grid-area:ngay;font-size:18px}
+  .moc{grid-area:moc;margin:0}
+  .moc button{font-size:15px}.moc button b{font-size:34px}
+}
+@media (max-height:620px) and (max-width:899px){
+  .moi b{display:inline;font-size:15px;margin-left:5px}
+  .mat-troi{width:84px}
+  .bang h2{font-size:21px}.bang p{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.anh{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;background:var(--anh-nen);color:var(--anh-chu)}
+.anh figcaption{position:relative;font-size:14px;font-weight:700;padding:8px 14px;text-align:center}
+.nguoi{display:grid;gap:22px;padding:56px 24px;max-width:620px;margin:0 auto;text-align:center}
+.nguoi .anh{height:min(72svh,520px)}
+.nguoi h2{font-size:30px}
+.ten-nguoi{font-size:22px;font-weight:700;margin:2px 0 6px}
+.album{padding:56px 24px;max-width:760px;margin:0 auto;display:grid;gap:56px}
+.album h2{font-size:clamp(34px,10vw,56px);text-align:center;margin-bottom:-24px}
+.album .dung{height:min(82svh,640px)}
+.album .ngang{aspect-ratio:4/3}
+.cam-on{max-width:620px;margin:0 auto;padding:56px 24px 80px;text-align:center}
+.cam-on .anh{height:min(72svh,540px);margin-bottom:28px}
+.cam-on h2{font-size:38px;margin-bottom:8px}
+@media (min-width:900px){
+  .nguoi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;max-width:1180px;min-height:92vh;padding:60px 5vw;text-align:left}
+  .nguoi .anh{height:min(80vh,720px)}
+  .nguoi.gai{text-align:right}
+  .nguoi.gai .anh{order:2}
+  .nguoi h2{font-size:52px}
+  .ten-nguoi{font-size:34px}
+  .album{max-width:1080px;gap:90px}
+  .album .dung{height:86vh;max-height:860px;width:auto;aspect-ratio:4/5;justify-self:center}
+}
+:root{--anh-nen:linear-gradient(#bde3f0 0 40%,#fbdcc4 40% 72%,#ff9a62 72%);--anh-chu:#231a3d}
+.anh{border-radius:999px 999px 0 0}
+.anh.ngang{border-radius:0}
+.cam-on.cuoi{max-width:none;background:#fff8f2;padding-inline:max(24px,calc(50% - 286px))}
+</style>
+</head>
+<body>
+<section class="bia" id="bia" data-gio="0">
+  <div class="troi">
+    <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
+    <div class="cung" id="cung">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 80C16 6 84 6 92 80" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <button class="mat-troi" id="troi" type="button" aria-label="Mặt trời, kéo hoặc bấm để đổi giờ lễ"><span class="so" id="gio">09:00</span></button>
+    </div>
+    <div class="bang" aria-live="polite"><h2 id="le">Lễ vu quy</h2><p id="noi">Tư gia nhà gái, Kim Long</p></div>
+  </div>
+  <div class="dat">
+    <h1><span>Nhật Minh</span><span>&amp; Thanh Trúc</span></h1>
+    <p class="ngay">Chủ Nhật, 24 tháng 10 năm 2027 tại Huế</p>
+    <div class="moc" id="moc">
+      <button type="button" aria-pressed="true"><b>09:00</b>Vu quy</button>
+      <button type="button" aria-pressed="false"><b>11:00</b>Thành hôn</button>
+      <button type="button" aria-pressed="false"><b>17:30</b>Tiệc cưới</button>
+    </div>
+    <a class="nut mo" href="#thiep">Mở thiệp</a>
+  </div>
+</section>
+
+<main class="thiep" id="thiep">
+  <div class="khoi">
+    <h2>Lễ thành hôn</h2>
+    <p class="loi">Ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan cùng chung vui.</p>
+  </div>
+  <section class="nguoi trai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></figure>
+    <div class="chu-giai"><h2>Chú rể</h2><p class="ten-nguoi">Trần Nhật Minh</p><p>Con của ông Trần Văn Hải và bà Lê Thị Tâm</p><p>Phường Vỹ Dạ, Huế</p></div>
+  </section>
+  <section class="nguoi gai">
+    <figure class="anh " role="img" aria-label="Chỗ đặt ảnh cô dâu"><figcaption>Chỗ đặt ảnh cô dâu</figcaption></figure>
+    <div class="chu-giai"><h2>Cô dâu</h2><p class="ten-nguoi">Nguyễn Thanh Trúc</p><p>Con của ông Nguyễn Phước và bà Hồ Ngọc Lan</p><p>Phường Kim Long, Huế</p></div>
+  </section>
+  <div class="khoi">
+    <h2>Thời gian và địa điểm</h2>
+    <div class="hang"><p class="dia" style="background:#fbdcc4">09:00</p><div><h3>Lễ vu quy</h3><p>Tư gia nhà gái, phường Kim Long, Huế</p><a href="https://maps.google.com/?q=Kim+Long+Hue">Chỉ đường</a></div></div>
+    <div class="hang"><p class="dia" style="background:#ffd84d">11:00</p><div><h3>Lễ thành hôn</h3><p>Tư gia nhà trai, phường Vỹ Dạ, Huế</p><a href="https://maps.google.com/?q=Vy+Da+Hue">Chỉ đường</a></div></div>
+    <div class="hang"><p class="dia" style="background:#ee5d6c;color:#231a3d">17:30</p><div><h3>Tiệc cưới</h3><p>Nhà hàng Bên Sông, 12 Lê Lợi, Huế</p><a href="https://maps.google.com/?q=Le+Loi+Hue">Chỉ đường</a></div></div>
+  </div>
+  <section class="album" aria-label="Album ảnh cưới">
+    <h2>Album ảnh cưới</h2>
+    <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh cưới 1"><figcaption>Chỗ đặt ảnh cưới 1</figcaption></figure>
+    <figure class="anh ngang" role="img" aria-label="Chỗ đặt ảnh cưới 2"><figcaption>Chỗ đặt ảnh cưới 2</figcaption></figure>
+  </section>
+</main>
+
+<section class="hoi">
+  <form class="khoi" id="form">
+    <h2>Xác nhận tham dự</h2>
+    <div class="chon">
+      <label><input type="checkbox" name="le" value="0">09:00, lễ vu quy</label>
+      <label><input type="checkbox" name="le" value="1">11:00, lễ thành hôn</label>
+      <label><input type="checkbox" name="le" value="2" checked>17:30, tiệc cưới</label>
+    </div>
+    <label class="truong"><span>Tên của bạn</span><input name="ten" value="Chị Lan" required></label>
+    <label class="truong"><span>Lời chúc (không bắt buộc)</span><textarea name="chuc" rows="2"></textarea></label>
+    <button class="nut" type="submit">Gửi xác nhận</button>
+    <p class="bao" role="status" id="bao"></p>
+  </form>
+</section>
+<section class="cam-on cuoi">
+  <figure class="anh dung" role="img" aria-label="Chỗ đặt ảnh hai người"><figcaption>Chỗ đặt ảnh hai người</figcaption></figure>
+  <h2>Lời cảm ơn</h2>
+  <p>Cảm ơn Chị Lan đã dành thời gian chung vui cùng gia đình chúng tôi.</p>
+</section>
+
+<script>
+const LE = [['09:00', 'Lễ vu quy', 'Tư gia nhà gái, Kim Long'], ['11:00', 'Lễ thành hôn', 'Tư gia nhà trai, Vỹ Dạ'], ['17:30', 'Tiệc cưới', 'Nhà hàng Bên Sông, 12 Lê Lợi']];
+const VI_TRI = [.19, .5, .81];
+const bia = document.getElementById('bia'), cung = document.getElementById('cung'), troi = document.getElementById('troi');
+const nutMoc = [...document.querySelectorAll('#moc button')];
+let gio = 0;
+// điểm trên đường cong M8 80 C16 6 84 6 92 80
+const diem = t => { const u = 1 - t, b = (a, c, d, e) => u*u*u*a + 3*u*u*t*c + 3*u*t*t*d + t*t*t*e; return [b(8, 16, 84, 92), b(80, 6, 6, 80)]; };
+const dat = t => { const [x, y] = diem(t); cung.style.setProperty('--x', x + '%'); cung.style.setProperty('--y', y + '%'); };
+const chon = i => {
+  gio = i; bia.dataset.gio = i; dat(VI_TRI[i]);
+  [document.getElementById('gio').textContent, document.getElementById('le').textContent, document.getElementById('noi').textContent] = LE[i];
+  nutMoc.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+};
+nutMoc.forEach((b, i) => b.addEventListener('click', () => chon(i)));
+let dangKeo = false, daKeo = false;
+troi.addEventListener('pointerdown', e => { dangKeo = true; daKeo = false; troi.setPointerCapture(e.pointerId); });
+troi.addEventListener('pointermove', e => {
+  if (!dangKeo) return;
+  const r = cung.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  daKeo = true; cung.classList.add('keo'); dat(t);
+  const gan = VI_TRI.reduce((m, v, k) => Math.abs(v - t) < Math.abs(VI_TRI[m] - t) ? k : m, 0);
+  if (gan !== gio) { chon(gan); dat(t); }
+});
+const tha = () => { if (!dangKeo) return; dangKeo = false; cung.classList.remove('keo'); dat(VI_TRI[gio]); };
+troi.addEventListener('pointerup', tha); troi.addEventListener('pointercancel', tha);
+troi.addEventListener('click', () => { if (!daKeo) chon((gio + 1) % 3); daKeo = false; });
+chon(0);
+document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
+</script>
+</body>
+</html>
