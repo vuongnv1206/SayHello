@@ -46,9 +46,10 @@ export default function HomePage() {
             </p>
             <a
               href="#mau"
-              className="mt-8 inline-flex min-h-[52px] items-center rounded-full bg-[#D9A86C] px-8 text-[16px] font-medium text-[#1A140F] transition-transform hover:-translate-y-0.5"
+              className="mt-8 inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#D9A86C] px-8 text-[16px] font-medium text-[#1A140F] shadow-[0_14px_34px_rgba(217,168,108,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E4B87E]"
             >
               Xem {ORDERED.length} mẫu thiệp
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div className="flex items-center justify-center">
@@ -61,13 +62,19 @@ export default function HomePage() {
                     : `hidden w-full max-w-[210px] opacity-90 sm:block ${index === 0 ? "-mr-8 -rotate-3" : "-ml-8 rotate-3"}`
                 }
               >
-                <Phone id={entry.id} name={entry.theme.name} poster={posterOf(entry.id, entry.preview)} className="mx-auto" />
+                <Phone
+                  id={entry.id}
+                  name={entry.theme.name}
+                  poster={posterOf(entry.id, entry.preview)}
+                  compact={index !== 1}
+                  className="mx-auto"
+                />
               </div>
             ))}
           </div>
         </header>
 
-        <section className="border-y border-[#F4EDE1]/10 bg-white/[0.02] px-5 py-12 sm:px-8" aria-label="Thử tên">
+        <section className="relative z-20 border-y border-[#F4EDE1]/10 bg-white/[0.015] px-5 py-10 sm:px-8 sm:py-12" aria-label="Thử tên">
           <TryNames />
         </section>
 
@@ -99,11 +106,11 @@ export default function HomePage() {
                           <li key={variant.id}>
                             <a
                               href={`/demo/${entry.id}/${encodeURIComponent(variant.id)}/`}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F4EDE1]/15 px-3.5 text-[13px] text-[#D8CCB6] transition-colors hover:border-[#D9A86C] hover:text-[#F4EDE1]"
+                              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#F4EDE1]/14 bg-white/[0.03] px-3.5 text-[13px] text-[#D8CCB6] transition-all duration-200 hover:border-[#D9A86C]/60 hover:bg-[#D9A86C]/10 hover:text-[#F4EDE1]"
                             >
                               <span
                                 aria-hidden="true"
-                                className="inline-block h-3.5 w-3.5 rounded-full border border-white/25"
+                                className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-white/25"
                                 style={{ background: `linear-gradient(135deg, ${variant.swatch?.[0] || "#D9A86C"} 50%, ${variant.swatch?.[1] || "#8E1B2C"} 50%)` }}
                               />
                               {variant.name || variant.id}
@@ -112,11 +119,18 @@ export default function HomePage() {
                         ))}
                       </ul>
                     )}
-                    <div className="mt-1 flex flex-wrap items-center gap-6">
-                      <a href={`/demo/${entry.id}/`} className="inline-flex min-h-[44px] items-center border-b border-[#D9A86C] text-[15px] tracking-wide text-[#F4EDE1]">
-                        Xem thiệp mẫu →
+                    <div className="mt-1 flex flex-wrap items-center gap-5">
+                      <a
+                        href={`/demo/${entry.id}/`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#D9A86C] text-[15px] font-medium tracking-wide text-[#F4EDE1] transition-colors hover:text-[#D9A86C]"
+                      >
+                        Xem thiệp mẫu
+                        <span aria-hidden="true">→</span>
                       </a>
-                      <a href={`/demo/${entry.id}/?tier=lite`} className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline underline-offset-4">
+                      <a
+                        href={`/demo/${entry.id}/?tier=lite`}
+                        className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
+                      >
                         Bản nhẹ cho máy yếu
                       </a>
                     </div>
