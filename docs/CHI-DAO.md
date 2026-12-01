@@ -46,7 +46,7 @@ Chủ dự án giao mục tiêu ngày 26/11/2026: **triển khai hết các ý t
 | 6 | agy | Mẫu 08 `hanh-lang-trien-lam-ngang` | như trên | agy viết, Claude đã tích hợp |
 | 7 | agy | Mẫu 10 `ban-soi-anh-sang` | như trên | agy viết, Claude đã tích hợp |
 | 8 | agy | Mẫu 11 `thiep-ban-tiec` | như trên | agy viết, Claude đã tích hợp |
-| 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Xong. Dự án Supabase `sayhello` (Singapore, gói Free) đã chạy migration ngày 01/12/2026; chờ đặt biến môi trường trên Vercel |
+| 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Xong. Dự án Supabase `sayhello` (Singapore, gói Free) đã chạy migration ngày 01/12/2026; biến môi trường đã đặt trên Vercel, đã gửi thử hồi âm qua trang thật (01/12/2026) |
 | 10 | Claude (subagent) | Brainstorm nâng cấp giao diện, sáu bản thử | Chủ dự án chọn hướng | Chờ chọn (`prototypes/huong-moi/`, `docs/de-xuat/`) |
 | 11 | Claude | Áp luật "mỗi ảnh một chỗ" và "tiêu đề thiệp cưới" cho 18 mẫu | Kiểm thử đạt | Xong |
 
