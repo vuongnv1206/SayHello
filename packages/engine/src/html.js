@@ -30,8 +30,13 @@ export function graphemes(text) {
   return [...s];
 }
 
-// Chữ tách thành <span> cho hiệu ứng, có aria-label để trình đọc màn hình vẫn đọc nguyên chữ
-export const splitText = (text, cls = 'ch') => html`<span class="split" aria-label="${text}">${graphemes(text).map((g, i) => g === ' ' ? raw(' ') : html`<span class="${cls}" aria-hidden="true" style="--i:${i}">${g}</span>`)}</span>`;
+// Chữ tách thành <span> cho hiệu ứng, có aria-label để trình đọc màn hình vẫn đọc nguyên chữ.
+// Mỗi từ nằm trong một khối riêng để trình duyệt chỉ xuống dòng ở dấu cách, không bẻ đôi tên.
+export const splitText = (text, cls = 'ch') => {
+  const words = [[]];
+  graphemes(text).forEach((g, i) => { if (g === ' ') words.push([]); else words.at(-1).push(html`<span class="${cls}" aria-hidden="true" style="--i:${i}">${g}</span>`); });
+  return html`<span class="split" aria-label="${text}">${words.map((word, i) => [i ? raw(' ') : '', word.length ? html`<span class="split-w">${word}</span>` : ''])}</span>`;
+};
 
 // Bỏ dấu tiếng Việt cho nội dung chuyển khoản / chuỗi ASCII an toàn
 export const plain = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '').trim();

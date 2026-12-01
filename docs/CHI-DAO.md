@@ -104,5 +104,7 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Nơi nhận hồi âm: `supabase/migrations/`, API `/api/thiep/<slug>/`, `npm run db:local` (Postgres trong Node), `npm run test:api`. Thiệp bật bằng `apiUrl: "/api/thiep"`.
 - Ba subagent brainstorm: `docs/de-xuat/`. Ba bản thử chờ chọn: `prototypes/huong-moi/`.
 - 18 mẫu: bỏ lưới ảnh, mỗi ảnh một khung nhìn; tiêu đề và nút đổi về lời thiệp cưới; bỏ ô chọn ảnh ở Phòng Triển Lãm; ẩn nhãn kỹ thuật ở Bàn Soi, Bảng Phim, Hành Lang.
-- Chưa làm, cần chủ dự án quyết: xoá bớt mẫu; dựng bản thử nào thành mẫu; sửa khối dùng chung (form hồi âm 7 trường, `splitText` ngắt giữa tên, QR kèm logo).
+- Soát lại phần ảnh của các mẫu bằng ảnh chụp; tường ảnh Hành Lang trên máy tính có thanh cuộn cho người dùng chuột.
+- Sửa lỗi bộ máy: `splitText` bẻ đôi tên giữa chữ (ví dụ "Trung Kiê / n").
+- Chưa làm, cần chủ dự án quyết: xoá bớt mẫu; dựng bản thử nào thành mẫu; cánh hoa rơi liên tục; thiết kế lại khối dùng chung (form hồi âm nhiều trường, QR kèm logo).
 

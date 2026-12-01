@@ -786,7 +786,7 @@ html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid { display: grid !i
 html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid > * { grid-column: auto !important; grid-row: auto !important; justify-self: center !important; position: relative; top: 0 !important; margin: 0 !important; width: min(100%, 520px) !important; transform: none !important; }
 html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid .hl-img-wrap img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; max-height: 88svh; object-fit: cover; }
 @media (min-width: 900px) {
-  html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid { grid-auto-flow: column; grid-auto-columns: 100%; grid-template-columns: none !important; gap: 24px !important; overflow-x: auto !important; scroll-snap-type: x mandatory; }
+  html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid { grid-auto-flow: column; grid-auto-columns: 100%; grid-template-columns: none !important; gap: 24px !important; overflow-x: auto !important; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 10px !important; }
   html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid > * { scroll-snap-align: center; }
   html .theme-hanh-lang-trien-lam-ngang .sh-scene .hl-wall-grid .hl-img-wrap img { height: min(64svh, 620px) !important; width: auto !important; margin: 0 auto; }
 }

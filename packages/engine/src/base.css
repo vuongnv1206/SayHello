@@ -33,6 +33,7 @@
 /* Chữ tách từng ký tự (splitText) */
 :where(.split) { display: inline; }
 :where(.split .ch) { display: inline-block; white-space: pre; }
+:where(.split-w) { display: inline-block; white-space: nowrap; }
 
 /* Nút và form mặc định */
 :where(.sh-btn, .sh-tactile-btn) {
