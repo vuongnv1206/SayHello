@@ -9,12 +9,12 @@ Ba subagent brainstorm theo yêu cầu chủ dự án. Đây là **đề xuất,
 | `y-tuong-cuoi-duong-dai.md` | 6 ý: Hỷ Khối, Giờ Lành, Khăn Voan… |
 | `y-tuong-tuong-tac.md` | 6 ý: Tháp Ly, Hai Dấu Vân, Đường Rước Dâu… |
 
-Bản thử bấm được của ba hướng: `prototypes/huong-moi/index.html` (Tháp Ly, Hỷ Khối, Giờ Lành).
+Bản thử bấm được của sáu hướng: `prototypes/huong-moi/index.html` (Tháp Ly, Hỷ Khối, Giờ Lành, Khăn Voan, Đường Rước Dâu, Vườn Trắng).
 
 Các báo cáo viết trước khi chủ dự án chốt hai luật mới (mỗi ảnh một chỗ; tiêu đề là lời thiệp cưới). Chỗ nào trong báo cáo đặt tên mục theo ẩn dụ hoặc ghép nhiều ảnh thì theo luật mới ở `docs/RULES.md`.
 
 ## Đang chờ chủ dự án
 
-1. Chọn hướng nào trong ba bản thử để dựng thành mẫu thật.
+1. Chọn hướng nào trong sáu bản thử để dựng thành mẫu thật.
 2. Có xoá bớt mẫu cũ theo bảng chấm không. Chưa mẫu nào bị xoá.
 3. Có cho cánh hoa rơi liên tục không (đang trái ràng buộc chuyển động).

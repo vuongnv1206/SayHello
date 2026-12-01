@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản thử: Đường Rước Dâu</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,500;0,800;1,500&display=swap">
+<style>
+:root{--giay:#f4ebd7;--reu:#25402f;--son:#ac2c27;--song:#a9ccd3;--ngoi:#c4774c;--la:#7f9d6c;--trang:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--giay)}
+body{font:400 17px/1.55 "Alegreya Sans",system-ui,sans-serif;color:var(--reu);overflow-x:hidden}
+h1,h2,h3,.gio{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.16}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--son);outline-offset:3px}
+
+.bia{height:100svh;min-height:540px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;
+  padding:clamp(10px,2svh,20px) 12px clamp(12px,2.4svh,22px);text-align:center}
+.dau{border:2px solid var(--reu);outline:1px solid var(--reu);outline-offset:3px;margin:4px 4px 0;padding:clamp(6px,1.4svh,14px) 8px;background:var(--trang)}
+.moi{font-size:15px}.moi b{font-size:18px}
+.dau h1{font-size:clamp(28px,min(10vw,5.4svh),46px)}
+.dau h1 span{display:block;white-space:nowrap}
+.dau h1 i{display:block;font-weight:500;color:var(--son);font-size:.5em;line-height:1.2}
+.ban-do{min-height:0;position:relative}
+.ban-do svg{position:absolute;inset:0;width:100%;height:100%}
+.ban-do text{font-family:"Alegreya Sans",sans-serif;font-weight:700;fill:var(--reu);paint-order:stroke;stroke:var(--giay);stroke-width:5px;stroke-linejoin:round}
+.ban-do .gio-tram{fill:var(--son);font-family:Alegreya,serif;font-weight:800}
+.ngay{font-size:17px;font-weight:700;margin-bottom:clamp(6px,1.4svh,12px)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:52px;width:min(100%,320px);border:0;border-radius:8px;background:var(--son);color:var(--trang);font-weight:700;font-size:18px;text-decoration:none}
+
+.phan{padding:64px 22px;max-width:660px;margin:0 auto;position:relative}
+h2{font-size:clamp(34px,9.6vw,52px);margin-bottom:16px;text-align:center}
+.loi{font-size:19px;text-align:center}
+/* Con đường chạy dọc trang, mỗi buổi lễ là một trạm trên đường */
+.hanh-trinh{position:relative}
+.hanh-trinh::before{content:"";position:absolute;top:0;bottom:0;left:30px;border-left:4px dashed var(--son)}
+.tram{padding:36px 18px 48px 68px;position:relative;max-width:660px;margin:0 auto}
+.moc{position:absolute;left:10px;top:40px;width:44px;height:44px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--son);display:grid;place-items:center}
+.moc b{transform:rotate(45deg);color:var(--trang);font:800 21px Alegreya,serif}
+.tram .gio{font-size:48px;color:var(--son)}
+.tram h2{text-align:left;font-size:30px;margin-bottom:4px}
+.tram a{display:inline-block;color:var(--son);font-weight:700;text-underline-offset:4px;padding:8px 0}
+.buu{background:var(--trang);padding:10px 10px 0;box-shadow:0 14px 26px -18px rgba(37,64,47,.7);margin-top:20px}
+.anh{display:grid;place-items:center;width:100%;height:min(74svh,520px);background:linear-gradient(var(--song) 0 52%,var(--la) 52% 70%,#d9c9a6 70%);color:var(--reu)}
+.anh figcaption{background:var(--trang);font-weight:700;font-size:15px;padding:6px 14px;text-align:center}
+.buu p{padding:10px 4px 14px;text-align:center}
+.buu strong{display:block;font:800 22px Alegreya,serif}
+
+.rieng{background:var(--reu);color:var(--trang)}
+.rieng .phan{max-width:660px}
+.album .buu{margin-bottom:44px;color:var(--reu)}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 20px}
+.chon label{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;border:2px solid var(--reu);border-radius:8px;font-weight:700;background:var(--trang);cursor:pointer}
+.chon input{position:absolute;opacity:0}
+.chon label:has(:checked){background:var(--reu);color:var(--trang)}
+.chon label:has(:focus-visible){outline:3px solid var(--son);outline-offset:3px}
+.o{display:block;margin-bottom:14px}
+.o span{font-size:15px;font-weight:700}
+.o input,.o textarea,.o select{display:block;width:100%;font:inherit;color:var(--reu);border:2px solid var(--reu);border-radius:8px;background:var(--trang);padding:11px}
+.giua{text-align:center}
+.bao{min-height:28px;margin-top:10px;font-weight:700}
+.qua{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+.qua div{border:2px solid var(--trang);border-radius:8px;padding:18px 8px}
+.qua h3{font-size:22px}
+.cam-on .anh{height:min(78svh,600px)}
+
+@media (min-width:900px){
+  .bia{grid-template:"map dau" minmax(0,1fr) "map chan" auto / minmax(0,1.5fr) minmax(0,1fr);column-gap:4vw;padding:30px 4vw}
+  .ban-do{grid-area:map;border:2px solid var(--reu);background:rgba(255,250,240,.45)}
+  .dau{grid-area:dau;align-self:end;padding:44px 20px;margin:0}
+  .dau h1{font-size:clamp(48px,5vw,80px)}
+  .dau h1 i{font-size:.6em}
+  .moi{font-size:19px;margin-bottom:14px}.moi b{display:block;font-size:30px}
+  .chan{grid-area:chan;padding:26px 0 8vh}
+  .ngay{font-size:22px}
+  .hanh-trinh::before{left:50%;margin-left:-2px}
+  .tram{max-width:1180px;display:grid;grid-template-columns:1fr 1fr;column-gap:110px;align-items:center;padding:60px 40px}
+  .moc{left:calc(50% - 22px);top:calc(50% - 22px)}
+  .tram .thong-tin{text-align:right}.tram h2{text-align:right}
+  .tram .buu{margin:0}
+  .tram.doi .thong-tin{order:2;text-align:left}.tram.doi h2{text-align:left}
+  .anh{height:min(78vh,660px)}
+}
+@media (max-height:620px) and (max-width:899px){.moi{font-size:14px}.moi b{font-size:15px}.nut{min-height:44px}.ngay{font-size:15px}}
+.lop-rung{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.lop-rung i{position:absolute;top:0;display:block;background:var(--mau);border-radius:0 80% 0 80%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-rung="canh" data-mau="#7f9d6c,#5d7f52,#c4774c">
+<section class="bia">
+  <header class="dau">
+    <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
+    <h1><span>Nhật Minh</span> <i>và</i> <span>Thanh Trúc</span></h1>
+  </header>
+  <div class="ban-do">
+    <svg id="ban-do" viewBox="0 0 360 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sơ đồ minh hoạ đường rước dâu: nhà gái, nhà trai, tiệc cưới"></svg>
+  </div>
+  <div class="chan">
+    <p class="ngay">Lễ thành hôn, Chủ Nhật 24.10.2027</p>
+    <button class="nut" id="mo" type="button" data-mo-thiep>Mở thiệp</button>
+  </div>
+</section>
+
+<main id="thiep">
+  <section class="phan">
+    <h2>Lễ thành hôn</h2>
+    <p class="loi">Chủ Nhật, 24 tháng 10 năm 2027, nhằm ngày 25 tháng 9 năm Đinh Mùi. Hai gia đình rất mong được đón Chị Lan cùng chung vui.</p>
+  </section>
+
+  <div class="hanh-trinh">
+    <section class="tram">
+      <i class="moc" aria-hidden="true"><b>1</b></i>
+      <div class="thong-tin"><p class="gio">09:00</p><h2>Lễ vu quy</h2><p>Tư gia nhà gái, phường Kim Long, Huế</p><a href="https://maps.google.com/?q=Kim+Long+Hue">Chỉ đường</a></div>
+      <figure class="buu"><div class="anh" role="img" aria-label="Chỗ đặt ảnh cô dâu"><figcaption>Chỗ đặt ảnh cô dâu</figcaption></div><p><strong>Cô dâu Nguyễn Thanh Trúc</strong>Con của ông Nguyễn Phước và bà Hồ Ngọc Lan</p></figure>
+    </section>
+    <section class="tram doi">
+      <i class="moc" aria-hidden="true"><b>2</b></i>
+      <div class="thong-tin"><p class="gio">11:00</p><h2>Lễ thành hôn</h2><p>Tư gia nhà trai, phường Vỹ Dạ, Huế</p><a href="https://maps.google.com/?q=Vy+Da+Hue">Chỉ đường</a></div>
+      <figure class="buu"><div class="anh" role="img" aria-label="Chỗ đặt ảnh chú rể"><figcaption>Chỗ đặt ảnh chú rể</figcaption></div><p><strong>Chú rể Trần Nhật Minh</strong>Con của ông Trần Văn Hải và bà Lê Thị Tâm</p></figure>
+    </section>
+    <section class="tram">
+      <i class="moc" aria-hidden="true"><b>3</b></i>
+      <div class="thong-tin"><p class="gio">17:30</p><h2>Tiệc cưới</h2><p>Nhà hàng Bên Sông, 12 Lê Lợi, Huế</p><a href="https://maps.google.com/?q=Le+Loi+Hue">Chỉ đường</a></div>
+      <figure class="buu"><div class="anh" role="img" aria-label="Chỗ đặt ảnh hai người"><figcaption>Chỗ đặt ảnh hai người</figcaption></div><p><strong>Nhật Minh và Thanh Trúc</strong>Đón khách từ 17:00</p></figure>
+    </section>
+  </div>
+
+  <section class="rieng"><div class="phan album">
+    <h2>Album ảnh cưới</h2>
+    <figure class="buu"><div class="anh" role="img" aria-label="Chỗ đặt ảnh cưới 1"><figcaption>Chỗ đặt ảnh cưới 1</figcaption></div><p>Chiều chụp ảnh cưới</p></figure>
+    <figure class="buu"><div class="anh" role="img" aria-label="Chỗ đặt ảnh cưới 2"><figcaption>Chỗ đặt ảnh cưới 2</figcaption></div><p>Ngày ăn hỏi</p></figure>
+  </div></section>
+
+  <section class="phan">
+    <h2>Xác nhận tham dự</h2>
+    <form id="form">
+      <div class="chon">
+        <label><input type="radio" name="den" value="co" checked>Sẽ tham dự</label>
+        <label><input type="radio" name="den" value="khong">Xin cáo lỗi</label>
+      </div>
+      <label class="o"><span>Tên của bạn</span><input name="ten" value="Chị Lan" required></label>
+      <label class="o" id="khi-den"><span>Bạn dự buổi nào?</span><select name="buoi"><option>Tiệc cưới, 17:30</option><option>Lễ thành hôn, 11:00</option><option>Lễ vu quy, 09:00</option></select></label>
+      <label class="o"><span>Lời chúc (không bắt buộc)</span><textarea name="chuc" rows="2"></textarea></label>
+      <p class="giua"><button class="nut" type="submit">Gửi xác nhận</button></p>
+      <p class="bao giua" role="status" id="bao"></p>
+    </form>
+  </section>
+
+  <section class="rieng"><div class="phan">
+    <h2>Mừng cưới</h2>
+    <div class="qua"><div><h3>Chú rể</h3><p>Vietcombank<br>0000000000</p></div><div><h3>Cô dâu</h3><p>Techcombank<br>0000000000</p></div></div>
+  </div></section>
+
+  <section class="phan cam-on">
+    <figure class="buu" style="margin:0 0 28px"><div class="anh" role="img" aria-label="Chỗ đặt ảnh lời cảm ơn"><figcaption>Chỗ đặt ảnh lời cảm ơn</figcaption></div><p>Hẹn gặp bạn trong ngày vui</p></figure>
+    <h2>Lời cảm ơn</h2>
+    <p class="loi">Cảm ơn Chị Lan đã dành thời gian chung vui cùng gia đình chúng tôi.</p>
+  </section>
+</main>
+
+<script>
+const svg = document.getElementById('ban-do');
+const cay = (x, y, r = 11) => `<path d="M${x} ${y + r}v${r * .8}" stroke="#25402f" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="#7f9d6c"/>`;
+const nha = (x, y, c = '#c4774c') => `<path d="M${x - 24} ${y}h48v24h-48z" fill="#fffaf0" stroke="#25402f" stroke-width="1.5"/><path d="M${x - 32} ${y + 2}Q${x} ${y - 30} ${x + 32} ${y + 2}Z" fill="${c}" stroke="#25402f" stroke-width="1.5"/><path d="M${x - 6} ${y + 24}v-13h12v13" fill="#ac2c27"/>`;
+const nhan = (x, y, gio, ten, neo = 'middle') => `<g text-anchor="${neo}"><text class="gio-tram" x="${x}" y="${y}" font-size="23">${gio}</text><text x="${x}" y="${y + 18}" font-size="17">${ten}</text></g>`;
+// Xe đi từ cạnh nhà gái tới cạnh sảnh tiệc, không che nhãn giờ
+const duong = 'M124 66C180 72 220 114 262 150S300 216 262 238S150 232 108 268S86 336 128 350';
+svg.innerHTML = `
+  <path d="M-30 196C60 160 140 214 220 190S330 150 395 176V204C330 180 300 202 220 220S60 190-30 228Z" fill="#a9ccd3"/>
+  <path d="M30 188q14 7 28 0M150 204q14 7 28 0M300 174q14 7 28 0" fill="none" stroke="#fffaf0" stroke-width="2"/>
+  ${cay(190, 56)}${cay(214, 70, 8)}${cay(30, 140, 9)}${cay(330, 98)}${cay(312, 116, 8)}${cay(40, 300)}${cay(62, 318, 8)}${cay(318, 308)}${cay(296, 330, 9)}${cay(334, 336, 7)}
+  <path d="${duong}" fill="none" stroke="#25402f" stroke-width="2" stroke-dasharray="3 7" opacity=".45"/>
+  <path id="da-di" d="${duong}" fill="none" stroke="#ac2c27" stroke-width="5" stroke-linecap="round"/>
+  ${nha(76, 54)}${nhan(76, 108, '09:00', 'Nhà gái')}
+  ${nha(292, 138, '#25402f')}${nhan(318, 190, '11:00', 'Nhà trai')}
+  <g><path d="M156 330h74v28h-74z" fill="#fffaf0" stroke="#25402f" stroke-width="1.5"/><path d="M146 332Q193 292 240 332Z" fill="#ac2c27" stroke="#25402f" stroke-width="1.5"/><path d="M150 318q43 28 86 0" fill="none" stroke="#25402f"/><g fill="#e0a526"><circle cx="165" cy="326" r="3"/><circle cx="181" cy="331" r="3"/><circle cx="205" cy="331" r="3"/><circle cx="221" cy="326" r="3"/></g><path d="M186 358v-16h14v16" fill="#25402f"/></g>
+  ${nhan(193, 386, '17:30', 'Tiệc cưới')}
+  <g id="xe"><rect x="-19" y="-11" width="38" height="17" rx="5" fill="#fffaf0" stroke="#25402f" stroke-width="1.8"/><path d="M-9-11l4-8h13l6 8" fill="#fffaf0" stroke="#25402f" stroke-width="1.8"/><circle cx="-10" cy="8" r="4.5" fill="#25402f"/><circle cx="11" cy="8" r="4.5" fill="#25402f"/><circle cx="2" cy="-3" r="4" fill="#ac2c27"/></g>`;
+
+const daDi = document.getElementById('da-di'), xe = document.getElementById('xe'), dai = daDi.getTotalLength();
+const dat = p => {
+  const diem = daDi.getPointAtLength(dai * p);
+  xe.setAttribute('transform', `translate(${diem.x} ${diem.y - 6})`);
+  daDi.style.strokeDasharray = `${dai * p} ${dai}`;
+};
+dat(0.02);
+const bia = document.querySelector('.bia'), nut = document.getElementById('mo');
+nut.addEventListener('click', () => {
+  if (bia.classList.contains('mo')) return document.getElementById('thiep').scrollIntoView({ behavior: 'smooth' });
+  bia.classList.add('mo');
+  nut.textContent = 'Xem thời gian, địa điểm';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return dat(1);
+  const tu = performance.now();
+  const buoc = nay => { const t = Math.min(1, (nay - tu) / 880); dat(.02 + .98 * (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)); if (t < 1) requestAnimationFrame(buoc); };
+  requestAnimationFrame(buoc);
+});
+const form = document.getElementById('form');
+form.addEventListener('change', () => { document.getElementById('khi-den').hidden = form.elements.den.value !== 'co'; });
+form.addEventListener('submit', e => { e.preventDefault(); document.getElementById('bao').textContent = 'Bản thử: xác nhận chưa được gửi đi đâu.'; });
+</script>
+<script src="song-dong.js"></script>
+</body>
+</html>

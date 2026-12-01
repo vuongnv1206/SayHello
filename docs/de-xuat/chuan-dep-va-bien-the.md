@@ -28,17 +28,17 @@ Phần nội dung giữ cố định cho mọi mẫu (bìa, lời mời, chú r�
 
 ## 3. Bảng phân bổ (tám mẫu, không ô nào trùng)
 
-Ba dòng đầu đã có bản thử trong `prototypes/huong-moi/`. Năm dòng sau mới là ý, chưa dựng.
+Sáu dòng đầu đã có bản thử trong `prototypes/huong-moi/`. Hai dòng cuối mới là ý, chưa dựng.
 
 | Mẫu | Hình bìa | Màu | Chữ | Ảnh | Mở và rơi | Ngày giờ | Nhịp |
 |---|---|---|---|---|---|---|---|
 | Tháp Ly | Tháp ly | Xanh coban, vàng champagne | Noto Serif Display, Manrope | Vòm | Rót; bọt bay lên | Số lớn theo hàng | Coban và ngà xen kẽ |
 | Hỷ Khối | Chữ Song Hỷ | Son, ngà | Bricolage Grotesque, Be Vietnam Pro | Khung nét chữ | Ghép; mảnh giấy đỏ | Ô khối | Lưới ô |
 | Giờ Lành | Mặt trời trên cung | Dải trời theo giờ | Epilogue, Be Vietnam Pro | Cửa tròn đỉnh theo giờ | Kéo mặt trời; cánh hoa | Đĩa tròn theo giờ | Dải ngang |
-| Khăn Voan | Lớp voan rủ | Đen lụa, ngà | Chữ serif mảnh | Tràn viền sau voan | Vén; sợi sáng | Một dòng lớn | Đường rủ |
-| Đường Rước Dâu | Bản đồ vẽ | Rêu, đất nung | Alegreya, Alegreya Sans | Trạm dừng | Xe hoa chạy; lá | Lộ trình đánh số buổi | Theo con đường |
+| Khăn Voan | Lớp voan rủ | Xanh lá đậm, ngà, hồng ngọc | Italianno, Mulish | Tràn viền sau voan | Vén; đốm sáng | Ngày viết bằng chữ | Viền ren |
+| Đường Rước Dâu | Bản đồ vẽ | Giấy cát, rêu, đỏ son | Alegreya, Alegreya Sans | Bưu thiếp ở trạm | Xe hoa chạy; lá | Lộ trình đánh số buổi | Theo con đường |
+| Vườn Trắng | Cổng hoa | Trắng, xanh rừng, hồng phấn | Fraunces, Lexend | Khung bầu dục | Hoa nở; cánh trắng | Thẻ treo so le | Nhánh lá, khoảng trắng |
 | Lụa Đỏ | Dải lụa chéo, đèn lồng đơn sắc | Đỏ thắm, vàng nhạt | Chữ viết tay có tiếng Việt | Toàn màn hình, tên đè ảnh | Lụa trượt; cánh đào | Lịch tháng | Mảng đỏ và kem |
-| Vườn Trắng | Vòm hoa nét | Trắng, xanh lá đậm | Fraunces, Lexend | Dưới vòm hoa | Hoa nở; hoa trắng | Thẻ cài hoa | Khoảng thở rộng |
 | Hai Dấu Vân | Hai vân tay ghép tim | Sữa, chàm, son | Fraunces, Mulish | Trong nét vân | Ấn giữ; chấm mực | Con dấu | Nét vẽ nối |
 
 ## 4. Đã đưa vào bản thử

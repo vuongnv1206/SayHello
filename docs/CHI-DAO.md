@@ -47,7 +47,7 @@ Chủ dự án giao mục tiêu ngày 26/11/2026: **triển khai hết các ý t
 | 7 | agy | Mẫu 10 `ban-soi-anh-sang` | như trên | agy viết, Claude đã tích hợp |
 | 8 | agy | Mẫu 11 `thiep-ban-tiec` | như trên | agy viết, Claude đã tích hợp |
 | 9 | Claude | Nơi nhận hồi âm và lời chúc (Supabase) | Có migration, API và test | Xong (`fa0c31f`); chưa nối dự án Supabase thật |
-| 10 | Claude (subagent) | Brainstorm nâng cấp giao diện, ba bản thử | Chủ dự án chọn hướng | Chờ chọn (`prototypes/huong-moi/`, `docs/de-xuat/`) |
+| 10 | Claude (subagent) | Brainstorm nâng cấp giao diện, sáu bản thử | Chủ dự án chọn hướng | Chờ chọn (`prototypes/huong-moi/`, `docs/de-xuat/`) |
 | 11 | Claude | Áp luật "mỗi ảnh một chỗ" và "tiêu đề thiệp cưới" cho 18 mẫu | Kiểm thử đạt | Xong |
 
 ### Cách làm cho phần của agy
