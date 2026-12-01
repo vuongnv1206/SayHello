@@ -9,7 +9,7 @@ import { ROOT } from './e2e/lib/registries.mjs';
 import { createSafeContext, ensureQuickOpenVisible, launchBrowser, openGate, runGateRitual } from './e2e/lib/browser.mjs';
 import {
   assertCoverGateTiming, assertFiveSecondDiscoverability, assertNoHorizontalOverflow, assertReadableVietnameseText,
-  assertVestibularComfort, assertVisibleImagesLoaded, assertWcagContrast, scrollFullPage,
+  assertReducedMotion, assertVisibleImagesLoaded, assertWcagContrast, scrollFullPage,
 } from './e2e/lib/assertions.mjs';
 
 const [dirArg, ...rest] = process.argv.slice(2);
@@ -87,7 +87,7 @@ for (const topic of topics) {
       await go(page, `topic=${topic}&tier=standard&k=${encodeURIComponent('Khách Thử')}`);
       await assertWcagContrast(page, { label: `${label} (bìa)` });
       await assertNoHorizontalOverflow(page, `${label} (bìa)`);
-      await assertVestibularComfort(page, { label: `${label} (bìa)` });
+      await assertReducedMotion(page, { label: `${label} (bìa)` });
       const timing = await openGate(page);
       assertCoverGateTiming({ unlockMs: timing.unlockMs, maxMs: 900, label });
       await assertFiveSecondDiscoverability(page, {
@@ -99,7 +99,7 @@ for (const topic of topics) {
       await assertNoHorizontalOverflow(page, label);
       await assertReadableVietnameseText(page, { minPx: 13, label });
       await assertWcagContrast(page, { label: `${label} (mở)` });
-      await assertVestibularComfort(page, { label });
+      await assertReducedMotion(page, { label });
 
       const quick = await ensureQuickOpenVisible(page);
       await quick.click({ timeout: 5000 });
@@ -130,7 +130,7 @@ for (const topic of topics) {
     await go(page, `topic=${topic}&tier=lite`);
     await openGate(page);
     await scrollFullPage(page);
-    await assertVestibularComfort(page, { label: 'bản nhẹ', motionTier: 'lite', reducedMotion: true });
+    await assertReducedMotion(page, { label: 'bản nhẹ', motionTier: 'lite', reducedMotion: true });
     await assertNoHorizontalOverflow(page, 'bản nhẹ');
   });
 }

@@ -53,13 +53,10 @@ Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm 
 
 ---
 
-## 4. SLA Mở Bìa, Chống Chóng Mặt & Khả năng Tiếp cận
+## 4. SLA Mở Bìa, Chuyển động & Khả năng Tiếp cận
 
 1. **Thời gian mở bìa (`gateMs`):** Hạn mức tối đa **`<= 900ms`**, mục tiêu chuẩn **`<= 450ms`** (đa số mẫu dùng `gateMs: 450` với tự mở/bỏ qua `280ms` ở chế độ thường và `80ms` ở `reduced`). Không khóa khách bằng đếm ngược thụ động. Nghi thức mở dài chỉ được dùng khi khách tự bấm (`data-ritual`) và luôn có nút `data-skip` thấy ngay trên màn đầu, mở trong `<= 900ms`.
-2. **Chống chóng mặt & An toàn tiền đình:**
-   - Cấm bay camera xuyên không gian 3D, cấm rung lắc camera nhàn rỗi, cấm quay camera xoay mặt chữ `CSS3DRenderer`.
-   - Mọi góc nghiêng theo chuột/cảm biến (nếu dùng) chỉ tác động lên khung tranh hoặc ánh phản quang trong giới hạn **`<= ±5°`**.
-   - Cấm hiệu ứng `infinite` phủ diện tích lớn (lớp lấp lánh, chớp nháy vô hạn).
+2. **Chuyển động:** được khuyến khích khi làm thiệp sống động (chủ dự án bỏ các luật cấm ngày 01/12/2026). Khách bật giảm chuyển động hoặc máy yếu (`?tier=lite`) thì thiệp đứng yên.
 3. **Tương tác & Bố cục đáp ứng (`320×568`, `390×844`, `1440×900`):**
    - Vùng chạm tối thiểu `44×44px` (`48px` cho nút `.sh-btn` và ô nhập), hỗ trợ `:focus-visible`, `touch-action: manipulation`.
    - Không tràn ngang (`overflow-x: clip`, `docOverflow === 0` ngay cả ở `320px`, như `.sh-cd` tự xuống dòng dưới `380px`).

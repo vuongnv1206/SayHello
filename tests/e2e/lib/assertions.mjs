@@ -258,165 +258,46 @@ export async function assertFiveSecondDiscoverability(page, {
 }
 
 /**
- * Verifies vestibular comfort & anti-dizziness via observable browser APIs:
- * 1. Zero infinite CSS spin/shake/flicker on cards/photos/UI (allows only .sh-music[aria-pressed="true"] i when not lite/reduced).
- * 2. Bounded transform tilt <= 6° on readable cards/plates/text via DOMMatrix.
- * 3. Idle stability (<= 1.5px drift over 350ms with no input).
- * 4. Static parity on tier=lite or prefers-reduced-motion: reduce (0 WebGL canvases, 0 .pin-spacer, 0 infinite anims, visible text opacity > 0.5).
+ * Bản nhẹ (?tier=lite hoặc máy bật giảm chuyển động) phải đứng yên và đọc được ngay: không canvas WebGL,
+ * không khung ghim cuộn, không hiệu ứng lặp, chữ không mờ. Ở mức thường, chuyển động được tự do
+ * (chủ dự án bỏ các luật cấm chuyển động ngày 01/12/2026).
  */
-export async function assertVestibularComfort(page, {
-  label = '',
-  reducedMotion = false,
-  motionTier = 'standard',
-  checkIdleDrift = true,
-} = {}) {
-  const isLite = reducedMotion || motionTier === 'lite';
-
-  const report = await page.evaluate(({ lite }) => {
+export async function assertReducedMotion(page, { label = '', reducedMotion = false, motionTier = 'standard' } = {}) {
+  if (!reducedMotion && motionTier !== 'lite') return;
+  const issues = await page.evaluate(() => {
     const isVisibleEl = el => {
       if (!el || el.nodeType !== 1) return false;
       for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
         if (cur.hasAttribute('hidden')) return false;
-        if (cur.classList.contains('sh-gate') && cur.hidden) return false;
         const cs = getComputedStyle(cur);
         if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.05) return false;
       }
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     };
-
-    // 1. Check infinite animations
-    const badAnimations = [];
+    const out = [];
+    const motion = document.documentElement.dataset.motion;
+    if (motion !== 'lite') out.push(`data-motion="${motion}" (expected "lite")`);
     for (const anim of document.getAnimations()) {
-      if (anim.playState !== 'running') continue;
-      const timing = anim.effect?.getComputedTiming?.();
-      if (!timing || timing.iterations !== Infinity) continue;
+      if (anim.playState !== 'running' || anim.effect?.getComputedTiming?.().iterations !== Infinity) continue;
       const target = anim.effect?.target;
-      if (!target || !isVisibleEl(target)) continue;
-
-      const isMusicIcon = Boolean(target.matches?.('.sh-music[aria-pressed="true"] i') || target.closest?.('.sh-music[aria-pressed="true"]'));
-      if (!lite && isMusicIcon) continue;
-
-      const animName = anim.animationName || '';
-      const r = target.getBoundingClientRect();
-      // In non-lite mode, allow tiny subtle pulse dots <= 28px; flag any spin/shake/flicker/wobble/orbit or larger elements
-      const isTinyDot = !lite && r.width <= 28 && r.height <= 28 && /pulse/i.test(animName);
-      if (isTinyDot) continue;
-
-      badAnimations.push({
-        animationName: animName,
-        tag: target.tagName?.toLowerCase() || '',
-        className: typeof target.className === 'string' ? target.className : '',
-        width: Math.round(r.width),
-        height: Math.round(r.height),
-      });
+      if (target && isVisibleEl(target)) out.push(`infinite animation "${anim.animationName || ''}" on ${target.tagName.toLowerCase()}.${target.className}`);
     }
-
-    // 2. Check transform tilt > 6 degrees on readable plates/cards/text
-    const tiltedElements = [];
-    const tiltTargets = document.querySelectorAll(
-      '.sh-scene, .sh-scene > *, .sh-scene div, .sh-scene img, article, figure, .ptl-plate, .th-plate, .ptl-css > *, .th-css > *, .card, .ticket:not(.torn), h1, h2, h3, p, form'
-    );
-    for (const el of tiltTargets) {
-      if (!isVisibleEl(el)) continue;
-      if (el.closest('.clap, .lever, .pop, .sh-music')) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 40 || r.height < 20) continue;
-      const t = getComputedStyle(el).transform;
-      if (!t || t === 'none') continue;
-      try {
-        const m = new DOMMatrix(t);
-        const deg2d = Math.abs(Math.atan2(m.b, m.a) * 180 / Math.PI);
-        const yaw = Math.abs(Math.asin(Math.max(-1, Math.min(1, m.m13))) * 180 / Math.PI);
-        const pitch = Math.abs(Math.asin(Math.max(-1, Math.min(1, m.m23))) * 180 / Math.PI);
-        const maxDeg = Math.max(deg2d, yaw, pitch);
-        if (maxDeg > 6.2) {
-          tiltedElements.push({
-            tag: el.tagName.toLowerCase(),
-            className: typeof el.className === 'string' ? el.className : '',
-            deg: Math.round(maxDeg * 10) / 10,
-          });
-        }
-      } catch {}
-    }
-
-    // 3. Static parity checks when lite / reduced-motion
-    const liteIssues = [];
-    if (lite) {
-      const actualMotion = document.documentElement.dataset.motion;
-      if (actualMotion !== 'lite') {
-        liteIssues.push(`data-motion="${actualMotion}" (expected "lite")`);
-      }
-      const visibleWebgl = [...document.querySelectorAll('canvas')].filter(c => {
-        if (c.classList.contains('fx-canvas')) return false;
-        const cs = getComputedStyle(c);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.05) return false;
-        const r = c.getBoundingClientRect();
-        return r.width > 100 && r.height > 100;
-      });
-      if (visibleWebgl.length > 0) {
-        liteIssues.push(`${visibleWebgl.length} visible WebGL canvas(es) active in lite mode`);
-      }
-      const pinSpacers = document.querySelectorAll('.pin-spacer').length;
-      if (pinSpacers > 0) {
-        liteIssues.push(`${pinSpacers} .pin-spacer element(s) active in lite mode`);
-      }
-      for (const el of document.querySelectorAll('.sh-scene h1, .sh-scene h2, .sh-scene h3, .sh-scene p, .sh-scene .sh-btn')) {
-        if (!isVisibleEl(el) || el.closest('[aria-hidden="true"]')) continue;
-        const op = parseFloat(getComputedStyle(el).opacity);
-        if (Number.isFinite(op) && op <= 0.5) {
-          liteIssues.push(`low opacity (${op}) on ${el.tagName.toLowerCase()}`);
-          break;
-        }
-      }
-    }
-
-    return { badAnimations, tiltedElements, liteIssues };
-  }, { lite: isLite });
-
-  assert.equal(
-    report.badAnimations.length,
-    0,
-    `${label ? label + ': ' : ''}Infinite vestibular-hazard animations detected: ${JSON.stringify(report.badAnimations.slice(0, 5))}`
-  );
-  assert.equal(
-    report.tiltedElements.length,
-    0,
-    `${label ? label + ': ' : ''}Extreme tilt (>6 deg) detected on readable elements: ${JSON.stringify(report.tiltedElements.slice(0, 5))}`
-  );
-  assert.equal(
-    report.liteIssues.length,
-    0,
-    `${label ? label + ': ' : ''}Reduced-motion / lite static parity failed: ${report.liteIssues.join('; ')}`
-  );
-
-  if (checkIdleDrift) {
-    const sample = () => page.evaluate(() => {
-      const els = [...document.querySelectorAll('.sh-scene h1, .sh-scene h2, .ptl-plate, .th-plate, form[data-sh="rsvp"], .sh-scene article')].slice(0, 8);
-      return els.map(el => {
-        const r = el.getBoundingClientRect();
-        return {
-          x: r.left,
-          y: r.top,
-          t: getComputedStyle(el).transform,
-        };
-      });
+    const webgl = [...document.querySelectorAll('canvas')].filter(c => {
+      if (c.classList.contains('fx-canvas') || !isVisibleEl(c)) return false;
+      const r = c.getBoundingClientRect();
+      return r.width > 100 && r.height > 100;
     });
-    await page.waitForTimeout(150);
-    const s1 = await sample();
-    await page.waitForTimeout(350);
-    const s2 = await sample();
-    let maxDrift = 0;
-    let transformChanged = false;
-    for (let i = 0; i < Math.min(s1.length, s2.length); i++) {
-      maxDrift = Math.max(maxDrift, Math.abs(s1[i].x - s2[i].x), Math.abs(s1[i].y - s2[i].y));
-      if (s1[i].t !== s2[i].t) transformChanged = true;
+    if (webgl.length) out.push(`${webgl.length} visible canvas(es) active in lite mode`);
+    if (document.querySelector('.pin-spacer')) out.push('.pin-spacer active in lite mode');
+    for (const el of document.querySelectorAll('.sh-scene h1, .sh-scene h2, .sh-scene h3, .sh-scene p, .sh-scene .sh-btn')) {
+      if (!isVisibleEl(el) || el.closest('[aria-hidden="true"]')) continue;
+      const opacity = parseFloat(getComputedStyle(el).opacity);
+      if (Number.isFinite(opacity) && opacity <= 0.5) { out.push(`low opacity (${opacity}) on ${el.tagName.toLowerCase()}`); break; }
     }
-    assert.ok(
-      maxDrift <= 1.5 && !transformChanged,
-      `${label ? label + ': ' : ''}Idle instability detected (drift=${maxDrift.toFixed(2)}px, transformChanged=${transformChanged})`
-    );
-  }
+    return out;
+  });
+  assert.equal(issues.length, 0, `${label ? label + ': ' : ''}Reduced-motion / lite static parity failed: ${issues.slice(0, 5).join('; ')}`);
 }
 
 export async function assertVisibleImagesLoaded(page, label = '') {

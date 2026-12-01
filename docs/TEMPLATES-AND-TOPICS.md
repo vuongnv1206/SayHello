@@ -1,6 +1,6 @@
 # Kiến trúc 5 Template, Hệ Chủ đề (Topics) & Chuẩn Chống Sến (`Anti-Cringe`)
 
-> **Mục tiêu cốt lõi:** Chấm dứt tình trạng "một khung cột dọc 520px mặc 10 lớp áo" và tình trạng "bay camera 3D chóng mặt". Mỗi template trong SayHello phải khác biệt thực chất về **bố cục cấu trúc**, **khoảnh khắc tương tác chữ ký (Signature Moment)**, và **bộ chủ đề thẩm mỹ (Topics)** — trong khi luôn giữ **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*).
+> **Mục tiêu cốt lõi:** Chấm dứt tình trạng "một khung cột dọc 520px mặc 10 lớp áo". Mỗi template trong SayHello phải khác biệt thực chất về **bố cục cấu trúc**, **khoảnh khắc tương tác chữ ký (Signature Moment)**, và **bộ chủ đề thẩm mỹ (Topics)** — trong khi luôn giữ **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*).
 
 ---
 
@@ -145,9 +145,7 @@ Các quy tắc tinh hoa từ bảng kiểm chống khuôn mẫu được hợp n
   - Không dùng emoji (`💌`, `📌`, `📅`, `🥰`) trong giao diện thiệp trang trọng/biên tập.
   - Mục **Câu chuyện (`story`)** luôn là tùy chọn (`optional`), không bao giờ bắt ép hiện văn mẫu nếu cặp đôi chỉ muốn trưng ảnh.
   - Tách thông tin bằng lưới hoặc ngắt dòng rõ ràng, hạn chế chuỗi nối `" · "` dày đặc ở dữ liệu quan trọng.
-- **Chuyển động & Chống chóng mặt:**
-  - **Không xoay liên tục (`infinite`), không rung camera nhàn rỗi, không bay spline.**
-  - Nếu có nghiêng theo con trỏ/cảm biến, chỉ áp dụng cho góc ánh sáng hoặc khung ảnh ở biên độ **`<= ±5°`**, tuyệt đối không xoay chữ làm mất nét đọc.
+- **Chuyển động (được khuyến khích từ 01/12/2026):**
   - Màn mở bìa giải phóng nội dung trong **`<= 900ms`** (khuyến nghị `<= 450ms`), luôn có nút bỏ qua hoặc mở tức thì.
   - Âm thanh tắt mặc định, chỉ phát khi khách bấm bật; mọi template dùng WebGL/chuyển động nặng bắt buộc có bản tĩnh `?tier=lite` và tuân thủ `prefers-reduced-motion` giữ nguyên bố cục và đầy đủ thông tin.
 
@@ -158,6 +156,6 @@ Mỗi template muốn được duyệt đưa vào sản phẩm phải đạt **4
 | # | Tiêu chí | Yêu cầu kiểm chứng bắt buộc | Kết quả |
 |---|---|---|---|
 | **1** | **Tấm thiệp là trung tâm (Card-as-Centerpiece)** | Ngay sau khi mở bìa và ở trạng thái nghỉ, tấm thiệp (Tên cặp đôi, Ngày dương + âm, Địa điểm, Nút RSVP) hiển thị trong `<= 5s` làm trọng tâm, không bị chìm trong khung cảnh 3D trống rỗng hay bị ẩn sau 10+ điểm dừng. | `Đạt / Chưa đạt` |
-| **2** | **Chống chóng mặt & An toàn tiền đình** | Không có phần tử lớn hoặc vòng xoay `infinite`, không rung lắc camera tự do, không xoay camera `CSS3DRenderer`; mọi độ nghiêng khung/sáng giới hạn `<= ±5°`. | `Đạt / Chưa đạt` |
+| **2** | **Bản đứng yên** | `?tier=lite` và `prefers-reduced-motion` không còn hiệu ứng lặp, nội dung đọc được ngay. | `Đạt / Chưa đạt` |
 | **3** | **Chủ đề độc đáo, chống sến & chuẩn chữ Việt** | Chủ đề mang bản sắc văn hóa/vật liệu tinh tế, 0 sáo ngữ/clip-art rẻ tiền, chữ thân `>= 16px`, nhãn tiếng Việt `>= 13px`, tương phản văn bản `>= 4.5:1`, không tràn ngang `docOverflow = 0`. | `Đạt / Chưa đạt` |
 | **4** | **Điểm nhấn "Wow" kiểm chứng được & `tier=lite` tương đương** | Chụp ảnh/tương tác Playwright chứng minh rõ khoảnh khắc chữ ký (`unseal-gleam`, `optical-push`, `deal-flip`, `seam-converge`, hoặc `develop-register`), đồng thời chế độ `?tier=lite` & `prefers-reduced-motion` hiển thị đầy đủ 100% nội dung và thao tác RSVP/Quà bình thường. | `Đạt / Chưa đạt` |

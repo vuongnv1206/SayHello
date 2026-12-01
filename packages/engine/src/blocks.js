@@ -3,7 +3,7 @@
 //   rsvp: name, attend (Có|Không), guests, side, ev (nhiều ô, chỉ số buổi lễ), note, wish
 //   wish: name, message
 import { html, br } from './html.js';
-import { fmt } from './date.js';
+import { fmt, parts } from './date.js';
 
 // note/wish: false để bỏ ô ghi chú, ô lời chúc (mẫu có chỗ viết lời chúc riêng, form gọn còn ≤ 3 ô chính)
 export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
@@ -51,6 +51,25 @@ export const countdown = (ctx, { labels = ['Ngày', 'Giờ', 'Phút', 'Giây'], 
   <div class="sh-cd" data-sh="countdown" data-target="${ctx.date}" data-done="${done || ctx.say('countdownDone')}" role="timer">
     ${labels.map((l, i) => html`<div class="u"><b data-u="${i}">00</b><span>${l}</span></div>`)}
   </div>`;
+
+// Lịch tháng đánh dấu ngày cưới. Dựng trên máy chủ; mẫu tô .sh-cal .is-day theo kiểu riêng.
+export function calendar(ctx, { date = ctx.date, cls = '' } = {}) {
+  const p = parts(date);
+  if (!p) return '';
+  const lead = (new Date(Date.UTC(p.y, p.mo - 1, 1)).getUTCDay() + 6) % 7;
+  const total = new Date(Date.UTC(p.y, p.mo, 0)).getUTCDate();
+  return html`
+  <figure class="sh-cal ${cls}">
+    <figcaption>Tháng ${p.mo} năm ${p.y}</figcaption>
+    <div class="sh-cal-grid">
+      ${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => html`<b>${d}</b>`)}
+      ${Array.from({ length: lead }, () => html`<span></span>`)}
+      ${Array.from({ length: total }, (_, i) => i + 1 === p.d
+        ? html`<span class="is-day" aria-label="Ngày cưới, ${p.d} tháng ${p.mo}"><i>${i + 1}</i></span>`
+        : html`<span>${i + 1}</span>`)}
+    </div>
+  </figure>`;
+}
 
 // Ngăn kéo "Thông tin nhanh": luôn có trên mọi thiệp, kể cả mẫu lạ nhất. Người lớn tuổi, trình đọc màn hình
 // và người bật giảm chuyển động vẫn xem được giờ, đường đi và xác nhận ngay.

@@ -21,7 +21,7 @@ import {
   assertVisibleClickableCta,
   assertCoverGateTiming,
   assertFiveSecondDiscoverability,
-  assertVestibularComfort,
+  assertReducedMotion,
   assertWcagContrast,
   measureDesktopLayoutFingerprint,
 } from '../lib/assertions.mjs';
@@ -37,11 +37,11 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
   const { renderDocument } = await import(pathToFileURL(join(ROOT, 'packages', 'engine', 'src', 'render.js')).href);
   const fingerprints = {};
 
-  // 2. Dynamically discovered themes: Desktop & Mobile bounds, >= 13px typography, gate <= 900ms, vestibular comfort
+  // 2. Dynamically discovered themes: Desktop & Mobile bounds, >= 13px typography, gate <= 900ms, motion comfort
   for (const theme of themes) {
 
     for (const vp of VIEWPORTS) {
-      await record('tier2', 'viewport-bounds', `${theme.id} (${vp.name} ${vp.width}x${vp.height}): overflow, CTA, >=13px, vestibular`, async () => {
+      await record('tier2', 'viewport-bounds', `${theme.id} (${vp.name} ${vp.width}x${vp.height}): overflow, CTA, >=13px, motion`, async () => {
         const session = await createSafeContext(browser, {
           webUrl,
           viewport: { width: vp.width, height: vp.height },
@@ -84,9 +84,9 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
 
           // Self-contained asset isolation check
 
-          // Vestibular comfort check
+          // Reduced-motion parity check
           const actualMotion = await page.getAttribute('html', 'data-motion');
-          await assertVestibularComfort(page, {
+          await assertReducedMotion(page, {
             label: `${theme.id} ${vp.name}`,
             motionTier: actualMotion || 'standard',
           });
@@ -140,11 +140,10 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
           assert.equal(actual, c.expected, `Expected html[data-motion="${c.expected}"], got "${actual}"`);
 
           // Also check gate-phase vestibular safety before opening (e.g. .cover-hint in lite mode)
-          await assertVestibularComfort(page, {
+          await assertReducedMotion(page, {
             label: `${theme.id} ${c.label} (gate)`,
             reducedMotion: c.reducedMotion === 'reduce',
             motionTier: c.expected,
-            checkIdleDrift: false,
           });
 
           await openGate(page);
@@ -159,7 +158,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
             });
           }
 
-          await assertVestibularComfort(page, {
+          await assertReducedMotion(page, {
             label: `${theme.id} ${c.label}`,
             reducedMotion: c.reducedMotion === 'reduce',
             motionTier: c.expected,
@@ -231,35 +230,6 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
       });
     }
   }
-
-  await record('tier2', 'motion-tiers', 'phong-trien-lam (?tier=lite&open=1, no-preference): .ptl-imgs img filter === "none" without scroll', async () => {
-    const session = await createSafeContext(browser, {
-      webUrl,
-      viewport: { width: VIEWPORTS[1].width, height: VIEWPORTS[1].height },
-      isMobile: VIEWPORTS[1].isMobile,
-      hasTouch: VIEWPORTS[1].hasTouch,
-      reducedMotion: 'no-preference',
-    });
-    try {
-      const { page, tracker } = await session.newTrackedPage();
-      await page.goto(`${webUrl}/demo/phong-trien-lam/?tier=lite&open=1`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'), null, { timeout: 20000 });
-      const actualMotion = await page.getAttribute('html', 'data-motion');
-      assert.equal(actualMotion, 'lite', `Expected html[data-motion="lite"], got "${actualMotion}"`);
-      const filters = await page.$$eval('.ptl-imgs img', imgs => imgs.map(img => getComputedStyle(img).filter));
-      assert.ok(filters.length > 0, 'Expected .ptl-imgs img elements in phong-trien-lam');
-      assert.ok(
-        filters.every(f => f === 'none'),
-        `Expected all .ptl-imgs img filter === "none" in ?tier=lite&open=1 without scroll, got ${JSON.stringify(filters)}`
-      );
-      tracker.assertClean('phong-trien-lam lite static image parity');
-    } catch (err) {
-      await saveFailureShot(session.ctx, shotsDir, 'tier2-motion-phong-trien-lam-lite-img', err);
-      throw err;
-    } finally {
-      await session.ctx.close();
-    }
-  });
 
   // 5. Boundary & Invalid-Input Rejection (empty RSVP/wish, attend="Không", XSS ?k=, 60-char Vietnamese ?k=)
   for (const theme of themes) {
@@ -570,7 +540,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         await assertVisibleClickableCta(page, '[data-sh="quick-open"]', { label: `${theme.id} mobile-320 Quick Info button` });
 
         const actualMotion = await page.getAttribute('html', 'data-motion');
-        await assertVestibularComfort(page, {
+        await assertReducedMotion(page, {
           label: `${theme.id} mobile-320`,
           motionTier: actualMotion || 'standard',
         });
@@ -655,7 +625,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
       '/demo/constructor/',
       '/demo/valueOf/',
       '/demo/toString/foo/',
-      '/demo/chieu-sau/toString/',
+      '/demo/hy-khoi/toString/',
     ];
     for (const p of badPaths) {
       const res = await fetch(`${webUrl}${p}`, { redirect: 'follow' });

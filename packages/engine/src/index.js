@@ -6,6 +6,7 @@ export { parts, fmt, gcalUrl } from './date.js';
 export { buildContext, merge, mapUrl, qrUrl } from './model.js';
 export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
-export { rsvpForm, wishForm, wishList, countdown, quickInfo } from './blocks.js';
+export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './blocks.js';
+export { ambient, AMBIENT_SHAPES } from './ambient.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';

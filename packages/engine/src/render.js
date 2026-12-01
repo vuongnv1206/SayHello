@@ -21,7 +21,7 @@ const sanitizeFontUrl = u => (typeof u === 'string' && /^https:\/\/fonts\.google
  * @param theme   mẫu đã qua defineTheme
  * @param invite  dữ liệu thiệp
  * @param opts.engineUrl  nơi phục vụ thư mục src/ của engine cho trình duyệt (vd. /_e/engine/)
- * @param opts.themeUrl   nơi phục vụ thư mục của mẫu (vd. /_e/themes/cuon-phim/)
+ * @param opts.themeUrl   nơi phục vụ thư mục của mẫu (vd. /_e/themes/hy-khoi/)
  * @param opts.assetBase  gốc của ảnh tương đối trong dữ liệu thiệp
  * @param opts.topic      chủ đề/bảng màu mặc định khi dựng HTML (tuỳ chọn)
  * @param opts.url, opts.ogImage  cho thẻ xem trước khi gửi link

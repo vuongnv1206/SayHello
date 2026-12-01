@@ -187,6 +187,7 @@ async function checkSmallText(page, minPx = 13) {
 }
 
 async function checkVestibular(page, tier) {
+  if (tier !== 'lite') return []; // chuyển động ở mức thường được tự do
   return page.evaluate(isLite => {
     const isVis = el => {
       for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {

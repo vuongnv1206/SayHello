@@ -35,11 +35,30 @@
 :where(.split .ch) { display: inline-block; white-space: pre; }
 :where(.split-w) { display: inline-block; white-space: nowrap; }
 
+/* Lịch tháng (calendar) */
+:where(.sh-cal) { margin: 0 auto; width: min(100%, 420px); }
+:where(.sh-cal figcaption) { text-align: center; font-weight: 700; margin-bottom: 12px; }
+:where(.sh-cal-grid) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; align-items: center; font-size: 15px; }
+:where(.sh-cal-grid > *) { min-height: 40px; display: grid; place-items: center; }
+:where(.sh-cal-grid b) { font-size: 13px; opacity: .8; }
+:where(.sh-cal-grid .is-day i) { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--sh-accent); color: var(--sh-accent-ink); }
+
+/* Lớp rơi liên tục (ambient) */
+:where(.sh-roi) { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+:where(.sh-roi i) { position: absolute; top: 0; left: var(--x); width: var(--co); height: var(--co); background: var(--c); opacity: .9; animation: sh-roi var(--t) linear var(--d) infinite; }
+:where(.sh-roi[data-shape=canh] i) { height: calc(var(--co) * 1.35); border-radius: 80% 0 80% 0; }
+:where(.sh-roi[data-shape=giay] i) { border-radius: 1px; }
+:where(.sh-roi[data-shape=bot] i) { border-radius: 50%; background: transparent; border: 1.5px solid var(--c); }
+:where(.sh-roi[data-direction=up] i) { animation-name: sh-bay; }
+@keyframes sh-roi { from { transform: translate3d(0, -6vh, 0) rotate(0deg); } to { transform: translate3d(var(--lac), 106vh, 0) rotate(var(--xoay)); } }
+@keyframes sh-bay { from { transform: translate3d(0, 106vh, 0) rotate(0deg); } to { transform: translate3d(var(--lac), -6vh, 0) rotate(var(--xoay)); } }
+html[data-motion="lite"] .sh-roi { display: none; }
+
 /* Nút và form mặc định */
 :where(.sh-btn, .sh-tactile-btn) {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 12px 22px;
   border: 0; border-radius: 999px; background: var(--sh-accent); color: var(--sh-accent-ink);
-  font: 600 16px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; touch-action: manipulation;
   transition: transform var(--sh-dur-ui) var(--sh-ease-tactile), background-color var(--sh-dur-ui) var(--sh-ease-tactile), border-color var(--sh-dur-ui) var(--sh-ease-tactile), opacity var(--sh-dur-ui) var(--sh-ease-tactile);
 }
 :where(.sh-btn:disabled) { opacity: .6; }
@@ -78,14 +97,14 @@
 :where(.sh-quick-btn) {
   position: fixed; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; min-height: 44px; padding: 10px 16px;
   border: 1px solid var(--sh-soft); border-radius: 999px; background: color-mix(in srgb, var(--sh-panel) 86%, transparent); color: var(--sh-ink);
-  font: 500 14px/1 inherit; font-family: inherit; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer;
 }
 :where(html.sh-locked .sh-quick-btn) { opacity: 0; pointer-events: none; }
 :where(.sh-quick-btn) { transition: transform .3s var(--sh-ease), opacity .3s; }
 :where(.sh-quick-btn.is-away) { transform: translateY(calc(100% + 24px)); opacity: 0; }
 :where(.sh-quick-btn:focus-visible) { transform: none; opacity: 1; }
 :where(.sh-quick) { width: min(560px, 100%); max-height: 88svh; margin: auto auto 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--sh-panel); color: var(--sh-ink); }
-:where(.sh-quick::backdrop) { background: rgba(0,0,0,.55); }
+:where(.sh-quick)::backdrop { background: rgba(0,0,0,.55); }
 :where(.sh-quick-in) { padding: 18px 16px max(20px, env(safe-area-inset-bottom)); display: grid; gap: 14px; }
 :where(.sh-quick header) { display: flex; align-items: center; justify-content: space-between; }
 :where(.sh-quick h2) { margin: 0; font-size: 20px; }

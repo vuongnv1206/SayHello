@@ -11,7 +11,7 @@ import {
 import {
   assertNoHorizontalOverflow,
   assertReadableVietnameseText,
-  assertVestibularComfort,
+  assertReducedMotion,
   assertCoverGateTiming,
   assertFiveSecondDiscoverability,
   instantScrollTo,
@@ -91,7 +91,7 @@ export async function runTier3Combos({ browser, webUrl, shotsDir, record }) {
         await scrollFullPage(page);
         await assertNoHorizontalOverflow(page, `${theme.id} mobile combo`);
 
-        await assertVestibularComfort(page, { label: `${theme.id} mobile lite combo`, motionTier: 'lite' });
+        await assertReducedMotion(page, { label: `${theme.id} mobile lite combo`, motionTier: 'lite' });
 
         const quickBtn = await ensureQuickOpenVisible(page);
         await quickBtn.click();
@@ -169,7 +169,7 @@ export async function runTier3Combos({ browser, webUrl, shotsDir, record }) {
         await assertNoHorizontalOverflow(page, `${theme.id} desktop combo`);
 
         await assertReadableVietnameseText(page, { minPx: 13, label: `${theme.id} desktop combo` });
-        await assertVestibularComfort(page, { label: `${theme.id} desktop standard combo`, motionTier: 'standard' });
+        await assertReducedMotion(page, { label: `${theme.id} desktop standard combo`, motionTier: 'standard' });
 
         tracker.assertClean(`${theme.id} desktop combo`);
       } catch (err) {

@@ -1,5 +1,7 @@
 // Hành vi dùng chung gắn vào markup có data-sh (không sinh HTML, nên mẫu tự vẽ giao diện tuỳ ý):
 //   form[data-sh=rsvp], form[data-sh=wish], [data-sh=wishes], [data-sh=countdown], ngăn kéo Thông tin nhanh
+import { plain } from '../html.js';
+
 const pad = n => String(n).padStart(2, '0');
 
 export function bindServices(root, ctx) {
@@ -60,6 +62,21 @@ export function bindServices(root, ctx) {
     }
   });
   ctx.on('wishes', renderWishes);
+
+  // Nút chép số tài khoản: <button data-sh="copy" data-copy="0123">
+  root.querySelectorAll('[data-sh=copy]').forEach(button => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(button.dataset.copy || ''); button.textContent = 'Đã chép'; }
+      catch { button.textContent = button.dataset.copy || label; }
+      setTimeout(() => { button.textContent = label; }, 2000);
+    });
+  });
+  // Mã QR mừng cưới ghi tên khách mời trong nội dung chuyển khoản: <img data-sh="qr">
+  if (ctx.guest) {
+    const note = encodeURIComponent(`Mung cuoi ${plain(ctx.guest)}`.slice(0, 50));
+    root.querySelectorAll('img[data-sh=qr]').forEach(img => { img.src = img.src.replace(/addInfo=[^&]*/, `addInfo=${note}`); });
+  }
 
   // Đếm ngược
   const cds = [...root.querySelectorAll('[data-sh=countdown]')];

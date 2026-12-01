@@ -29,7 +29,7 @@ packages/themes/<id>/
     └── contract.test.js    # Kiểm tra hợp đồng, renderDocument, XSS, prototype pollution & ảnh
 ```
 
-*(Tham khảo cấu trúc gói tại `packages/themes/photobooth/`, mẫu đã được duyệt. Về giao diện, đừng chép khung "thẻ nhỏ giữa màn hình" của các mẫu cũ; xem `docs/de-xuat/`.)*
+*(Tham khảo `packages/themes/hy-khoi/`, `thap-ly/` và `gio-lanh/`, các mẫu chủ dự án đã chọn. Về giao diện, đừng chép khung "thẻ nhỏ giữa màn hình" của các mẫu cũ; xem `docs/de-xuat/`.)*
 
 **Trước khi viết mã:** dựng bản thử tĩnh trong `prototypes/` (bìa, màn đã mở, hồi âm; 390×844 và 1440×900) và chờ chủ dự án duyệt. Ảnh và tiêu đề theo luật 7 và 8 trong `docs/RULES.md`.
 
@@ -106,7 +106,7 @@ export default composeInvitation({
 1. **Không đọc `window`/`document` trong `render(ctx)`:** `renderDocument()` chạy trên server Next.js (`apps/web/src/app/demo/[theme]/route.ts`). Mọi tương tác DOM chỉ viết trong `mount(el, ctx)` hoặc `motion.standard/cinematic(el, ctx)`.
 2. **Bảo mật HTML & chữ tiếng Việt:** Luôn dùng `` html`...` `` để tự động escape; chỉ dùng `raw()` cho SVG tĩnh do bạn tự viết. Tách chữ bằng `splitText()` từ `@sayhello/engine`, dùng `plain()` và `qrUrl(account, 'Mung cuoi ' + plain(ctx.guest))` (giữ mã hóa `%20`, không dùng `+`).
 3. **Lớp cắt ảnh 2.5D (`ctx.imgPair`):** Nếu mẫu tách tiền cảnh nhân vật, dùng `ctx.imgPair(slot, i)` trong `packages/engine/src/model.js` và đặt overscan đối xứng (như `--cs-bleed: 10px` trong `packages/themes/chieu-sau/theme.css`) kèm fallback `.no-fg` khi thiếu tệp cutout.
-4. **Sàn chữ & Không tràn ngang:** Mọi nhãn tiếng Việt `>= 13px`, đoạn văn bản `<p>` `>= 16px`, `.sh-scene { overflow-x: clip; }`, không dùng `loading="lazy"` ở ảnh bìa/ảnh đầu, không dùng animation `infinite` trên lớp phủ lớn.
+4. **Sàn chữ & Không tràn ngang:** Mọi nhãn tiếng Việt `>= 13px`, đoạn văn bản `<p>` `>= 16px`, `.sh-scene { overflow-x: clip; }`, không dùng `loading="lazy"` ở ảnh bìa/ảnh đầu.
 
 ---
 
@@ -160,7 +160,7 @@ Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không s�
 
 - Nhìn vào phải nhận ra ngay là **thiệp cưới**: lời mời trang trọng, tên cô dâu chú rể là nhân vật chính, ngày dương và âm lịch, địa điểm, hồi âm tìm thấy ngay.
 - Mỗi mẫu một **bố cục và tương tác riêng**, không chỉ đổi màu. Mỗi chủ đề đổi cả khung, chất liệu hoặc nhịp đọc bằng `html[data-topic="..."]`.
-- Đẹp, hiện đại, tinh tế. Tránh quê mùa, sến, chóng mặt; không vẽ đồ vật kiểu clip-art bằng CSS.
+- Đẹp, hiện đại, tinh tế, **có chuyển động**. Tránh quê mùa, sến; không vẽ đồ vật kiểu clip-art bằng CSS.
 
 ### Lỗi hay gặp
 
@@ -168,7 +168,7 @@ Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không s�
 - Chữ trên ảnh cần nền đặc (`background-color`) phía sau, không chỉ gradient.
 - Nút chọn trong form: giữ cách của engine (ô radio ẩn, `span` làm nút), chỉ đổi kiểu `span`.
 - `.sh-cd span` mặc định `opacity: .8`; đặt `opacity: 1` nếu chữ đã nhạt.
-- Mọi thứ có `transform: rotate` quá `6deg`, `infinite`, chữ dưới `13px`, hay tràn ngang ở `320px` đều bị test chặn.
+- Chữ dưới `13px`, tràn ngang ở `320px`, hay còn hiệu ứng lặp ở bản nhẹ đều bị test chặn.
 - Nút mở bìa (`data-open`) phải thấy được trên màn `320×568` và bấm được ngay; bìa mở xong trong `900ms`.
 - Git Bash đổi đối số bắt đầu bằng `/` thành đường dẫn Windows: dùng tên nhạc trần như trên.
 

@@ -11,7 +11,7 @@ Mỗi mẫu đặt trong `packages/themes/<id>/` gồm `package.json`, `theme.js
 
 **Không cần đăng ký thủ công:** `apps/web/scripts/sync-engine.mjs` tự động quét `packages/themes/*` (khi chạy `npm run dev`, `npm run build` hoặc `npm run sync -w @sayhello/web`), sao chép tài nguyên sang `apps/web/public/_e/` và sinh `apps/web/public/_e/manifest.json` cùng `apps/web/src/lib/themes.generated.ts`.
 
-Xem triển khai mẫu theo kiến trúc `Layout × Topic × Moment` tại `packages/themes/thiep-gap-doi/`, `packages/themes/chieu-sau/`, `packages/themes/hop-ky-uc/`, `packages/themes/song-gia/` (và mẫu cuộn/3D tại `packages/themes/cuon-phim/`, `packages/themes/phong-trien-lam/`, `packages/themes/to-hong/`).
+Xem triển khai mẫu tại `packages/themes/hy-khoi/`, `packages/themes/thap-ly/`, `packages/themes/gio-lanh/` và `packages/themes/photobooth/`.
 
 ```js
 import {

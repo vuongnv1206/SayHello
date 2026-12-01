@@ -46,12 +46,6 @@ body {
   }
 }
 
-/* Bộ lọc giọng lời mời: thuần CSS, không cần JavaScript */
-.gallery:has(#tone-trang-trong:checked) article:not([data-voice="trang-trong"]),
-.gallery:has(#tone-than-mat:checked) article:not([data-voice="than-mat"]) {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

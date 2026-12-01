@@ -79,13 +79,13 @@ try {
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     // Thiệp mẫu không bật nơi nhận; sửa dữ liệu trong trang để trỏ vào thiệp thử
-    await page.route(u => u.pathname === '/demo/thiep-gap-doi/', async route => {
+    await page.route(u => u.pathname === '/demo/hy-khoi/', async route => {
       const response = await route.fetch();
       const html = await response.text();
       assert.match(html, /"apiUrl":""/);
       await route.fulfill({ response, body: html.replace('"apiUrl":""', '"apiUrl":"/api/thiep"').replace(/"slug":"[^"]*"/, '"slug":"thiep-thu"') });
     });
-    await page.goto(`${web.base}/demo/thiep-gap-doi/?k=${encodeURIComponent('Cô Hoa')}`);
+    await page.goto(`${web.base}/demo/hy-khoi/?k=${encodeURIComponent('Cô Hoa')}`);
     await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
     await page.evaluate(() => window.__sayhello.open());
     await page.locator('.sh-wishes .sh-wish', { hasText: wish.message }).first().waitFor({ state: 'attached' });

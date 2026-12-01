@@ -1,6 +1,6 @@
 // Tạo khung cho một mẫu mới: package.json, demo.json (dữ liệu giả), ảnh minh hoạ mặc định và test hợp đồng.
 //   node tests/new-theme.mjs <id> <bộ ảnh trong assets/anh-minh-hoa> <tên nhạc> [thư mục gốc]
-//   Ví dụ: node tests/new-theme.mjs so-tay-nien-lich khung-theu dao-buoc packages/themes-wip
+//   Ví dụ: node tests/new-theme.mjs vuon-trang khung-theu dao-buoc packages/themes-wip
 // theme.js và theme.css do người viết mẫu tự tạo.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -30,7 +30,7 @@ write(join(dir, 'package.json'), JSON.stringify({
   exports: { '.': './theme.js', './demo.json': './demo.json' }, dependencies: { '@sayhello/engine': '*' },
 }, null, 2) + '\n');
 
-const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'photobooth', 'demo.json'), 'utf8'));
+const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'hy-khoi', 'demo.json'), 'utf8'));
 Object.assign(demo, {
   slug: `demo-${id}`,
   music: `/assets/music/${track}.mp3`,
@@ -58,29 +58,16 @@ test('${id} contract: required features are placed in scenes, cover opens fast',
   assert.ok(theme.gateMs <= 900);
   assert.ok(theme.moment?.verbLabel);
   assert.ok(theme.tagline);
-  assert.ok(theme.topics.length >= 3);
+  assert.ok(theme.palettes.length >= 3);
 });
 
-test('every topic carries its own layout rules, not only colours', () => {
-  const [, ...others] = theme.topics;
-  for (const { id } of others) assert.ok(css.includes(\`html[data-topic="\${id}"]\`), \`no structural rules for \${id}\`);
-});
-
-test('renderDocument: every topic, stripped optional data, XSS and prototype keys', () => {
-  for (const { id } of theme.topics) {
-    const page = render(demo, { topic: id });
-    assert.ok(page.includes(\`data-topic="\${id}"\`));
-    assert.ok(page.includes(demo.groom.short));
-  }
+test('renderDocument: every palette, stripped optional data, XSS and prototype keys', () => {
+  for (const { id } of theme.palettes) assert.ok(render({ ...demo, palette: id }).includes(demo.groom.short));
   assert.ok(render({ ...demo, story: [], accounts: [], music: '', families: [], images: { album: [] } }).includes(demo.bride.short));
   const evil = render({ ...demo, groom: { short: '<script>alert(1)</script>', full: 'x' }, city: '<img src=x onerror=alert(1)>' });
   assert.ok(!evil.includes('<script>alert(1)</script>'));
   assert.ok(!evil.includes('<img src=x onerror'));
   assert.doesNotThrow(() => render(demo, { topic: '__proto__' }));
-});
-
-test('no endless animation', () => {
-  assert.ok(!/\\binfinite\\b/.test(css));
 });
 
 test('${id} images: 7 unique files, no duplicates', () => {

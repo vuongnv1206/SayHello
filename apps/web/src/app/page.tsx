@@ -12,18 +12,11 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["photobooth", "the-len-may-bay", "album-nhac", "chieu-sau", "thiep-gap-doi", "hop-ky-uc"];
+const FEATURED = ["hy-khoi", "thap-ly", "gio-lanh"];
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
 });
-
-// Giọng lời mời của mẫu, dùng cho bộ lọc (ẩn hiện bằng CSS trong globals.css)
-const TONES = [
-  { id: "tat-ca", label: "Tất cả" },
-  { id: "trang-trong", label: "Trang trọng, mời hai họ" },
-  { id: "than-mat", label: "Thân mật, mời bạn bè" },
-];
 
 const STEPS = [
   ["01", "Chọn mẫu", "Mỗi mẫu là một cách mở thiệp riêng, không phải cùng một khung đổi màu."],
@@ -48,8 +41,8 @@ export default function HomePage() {
               Mỗi tấm thiệp, <em className="text-[#D9A86C]">một câu chuyện</em>.
             </h1>
             <p className="mt-6 max-w-xl text-[17px] font-light leading-relaxed text-[#C9BCA6]">
-              Thiệp cưới online mở ra như một món quà: bảng giờ bay lật chữ mang tên khách, đĩa than rút khỏi bìa,
-              dải ảnh in ra từ góc chụp. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
+              Thiệp cưới online mở ra như một món quà: chữ Song Hỷ ghép đôi, rượu rót đầy tháp ly,
+              mặt trời chạy tới giờ lành. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
             </p>
             <a
               href="#mau"
@@ -82,25 +75,12 @@ export default function HomePage() {
           <h2 className="text-center font-[family-name:var(--font-serif)] text-[clamp(36px,6vw,58px)] font-medium leading-tight">
             Các mẫu thiệp
           </h2>
-          <fieldset className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <legend className="sr-only">Giọng lời mời</legend>
-            {TONES.map((tone, i) => (
-              <label
-                key={tone.id}
-                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/20 px-5 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] has-[:checked]:border-[#D9A86C] has-[:checked]:bg-[#D9A86C] has-[:checked]:text-[#1A140F] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#F4EDE1]"
-              >
-                <input type="radio" name="tone" id={`tone-${tone.id}`} defaultChecked={i === 0} className="sr-only" />
-                {tone.label}
-              </label>
-            ))}
-          </fieldset>
-
-          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
             {ORDERED.map((entry, index) => {
               const { theme, preview } = entry;
               const variants = getThemeVariants(entry);
               return (
-                <article key={entry.id} data-voice={theme.voice || "than-mat"} className="flex flex-col items-center">
+                <article key={entry.id} className="flex flex-col items-center">
                   <div className={`w-full max-w-[300px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 ${index % 2 ? "rotate-[1.6deg]" : "-rotate-[1.6deg]"}`}>
                     <Phone id={entry.id} name={theme.name} poster={posterOf(entry.id, preview)} />
                   </div>

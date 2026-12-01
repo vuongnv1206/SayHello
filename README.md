@@ -15,28 +15,13 @@ tests/               smoke.mjs và bộ kiểm thử Playwright e2e/
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (18)
+## Mẫu thiệp (3)
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Chủ đề / bảng màu |
 |---|---|---|
-| Album Nhạc `album-nhac` | Rút đĩa khỏi bìa | `ruou-vang`, `dia-sai-gon`, `vai-bo`, `bang-cassette` |
-| Ấn Bản Khổ Lớn `an-ban-kho-lon` | Căn lưới & hiện ảnh ấn bản | `thuc-vat-ep-kho`, `so-kien-truc`, `nha-hat-kich`, `an-ban-thu-vien` |
-| Bàn Soi Ánh Sáng `ban-soi-anh-sang` | Rọi sáng bàn soi mẫu | `ban-soi-5000k`, `xuong-kien-truc-sang`, `bang-mau-vai-atelier`, `goc-ban-tra-gom` |
-| Bảng Phim Tiếp Xúc `bang-phim-tiep-xuc` | Soi kính lúp & chuyển nét | `buong-toi-bac`, `nang-chieu-kodak`, `xuong-in-riso`, `ho-so-kien-truc` |
-| Bình Phong Tam Bội `binh-phong-tam-boi` | Duỗi mở ba cánh bình phong | `truc-chi-hue`, `phap-lam-co-do`, `moc-ban-giay-diep`, `gio-bien-quy-nhon` |
-| Chiều Sâu `chieu-sau` | Đẩy tiêu cự 2.5D trong khung hình | `suong-da-lat`, `dem-sai-gon`, `chang-vang-bien` |
-| Cuộn Phim `cuon-phim` | Kéo cần mở rèm & xé vé | `nhung-do`, `luc-bao`, `hai-quan` |
-| Giấy Can Xếp Lớp `giay-can-xep-lop` | Gạt lớp giấy can | `giay-can-muc-tau`, `suong-som-tam-dao`, `men-ngoc-thuy-tinh`, `lua-to-tam-bao-loc` |
-| Hành Lang Phẳng `hanh-lang-trien-lam-ngang` | Lướt ngang dọc tường tranh | `bao-tang-my-thuat`, `phong-tranh-duong-dai`, `gac-xep-go-am`, `nha-kinh-thuc-vat` |
-| Hộp Ký Ức `hop-ky-uc` | Chia thẻ & lật mặt sau | `hop-nhung`, `buu-thiep` |
-| Phòng Triển Lãm Đêm `phong-trien-lam` | Bật đèn rọi phòng tranh | `xam-luc`, `nhung-man`, `thach-cao`, `men-lam` |
-| Photobooth `photobooth` | Chụp ảnh và in thiệp | `dem-xanh`, `dem-ruou`, `rung-dem` |
-| Sổ Tay Niên Lịch `so-tay-nien-lich` | Lật tờ lịch ngày lành | `lich-boc-co-dien`, `so-gia-pha-bia-vai`, `nien-lich-thien-van`, `thuc-don-hen-gap` |
-| Song Gia `song-gia` | Hội tụ hai nhà & kết nút tơ | `gom-su`, `hai-thanh-pho` |
-| Thẻ Lên Máy Bay `the-len-may-bay` | Xé cuống vé xác nhận | `hang-khong-co-dien`, `tau-thong-nhat`, `the-thong-hanh`, `ve-le-hoi` |
-| Thiệp Bàn Tiệc & Sổ Lưu Bút `thiep-ban-tiec` | Đặt thẻ tên vào bàn tiệc | `tiec-toi-duoi-tan-cay`, `phong-tra-chieu`, `bistro-sai-gon`, `mam-com-gia-dinh` |
-| Thiệp Gấp Đôi `thiep-gap-doi` | Mở niêm phong & ánh nhũ | `son-mai`, `giay-do`, `lua-nga` |
-| Tơ Hồng `to-hong` | Gảy sợi tơ & thắt nút đồng tâm | `suong-som`, `dem-to-do` |
+| Hỷ Khối `hy-khoi` | Ghép chữ Song Hỷ | `son-nga`, `man-chin`, `ngoc-bich` |
+| Tháp Ly `thap-ly` | Rót đầy tháp ly | `xanh-coban`, `ngoc-luc-bao`, `man-chin` |
+| Giờ Lành `gio-lanh` | Kéo mặt trời tới giờ lành | `nang-hue`, `bien-lam`, `sen-hong` |
 
 ## Chạy và kiểm thử
 

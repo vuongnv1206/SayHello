@@ -13,7 +13,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 - Nhìn vào mẫu nào cũng phải nhận ra ngay là **thiệp cưới**: lời mời trang trọng, tên cô dâu chú rể là nhân vật chính.
 - **Topic = ý tưởng xuyên suốt** (Photobooth, Thẻ Lên Máy Bay, Album Nhạc…), không phải bảng màu. Mỗi topic một kiểu bố cục và tương tác riêng.
-- Tránh quê mùa, sến, chóng mặt. 3D (nếu có) chỉ để tạo chất liệu, camera không bay trong không gian.
+- Tránh quê mùa, sến. **Chuyển động được khuyến khích** ("có chuyển động mới hay"); các luật cấm chuyển động đã gỡ ngày 01/12/2026.
 - Dùng **ảnh minh hoạ mặc định** trong `assets/anh-minh-hoa/`, không tạo ảnh AI.
 - **Chỉ làm trên nhánh `main`, không chia phiên bản** (không còn site cũ, đường dẫn `/v2`, nhánh `redesign`). Chốt ngày 26/11/2026.
 - Thông tin ngày, giờ, nơi, trả lời phải dễ tìm. Kiểm tra ở khổ 390×844 và 1440×900.
@@ -25,9 +25,9 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 
-- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (18 mẫu).
+- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (3 mẫu).
 - Site tĩnh cũ (10 mẫu, studio, đặt thiệp, bán hàng, Apps Script) đã xoá; còn trong lịch sử git trước lần cấu trúc lại.
-- **Photobooth**: đã duyệt ("tạm ổn"), đã đạt chuẩn kiểm thử. Giữ đếm 3-2-1; nút "Xem thiệp ngay" mở trong `<= 900ms` (ngoại lệ chủ dự án đồng ý ngày 26/11/2026).
+- **Photobooth**: từng được duyệt, ngày 01/12/2026 chủ dự án bỏ ("chủ đề cringe, xấu, hiệu ứng chụp ảnh xấu").
 - **Thẻ Lên Máy Bay**, **Album Nhạc**: đã dựng thành mẫu, mỗi mẫu 4 chủ đề, đang chờ chủ dự án duyệt. Bản thử gốc còn ở `prototypes/` để đối chiếu.
 - **Trailer Phim**: chưa đạt, đã bỏ bản thử.
 - Vercel: triển khai từ thư mục gốc theo `vercel.json`. Trước đó trang trả 404 vì Vercel phục vụ cả repo như file tĩnh.
@@ -108,3 +108,14 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Sửa lỗi bộ máy: `splitText` bẻ đôi tên giữa chữ (ví dụ "Trung Kiê / n").
 - Chưa làm, cần chủ dự án quyết: xoá bớt mẫu; dựng bản thử nào thành mẫu; cánh hoa rơi liên tục; thiết kế lại khối dùng chung (form hồi âm nhiều trường, QR kèm logo).
 
+### 01/12/2026: chủ dự án quyết và Claude làm
+
+- Quyết: dựng Tháp Ly, Hỷ Khối, Giờ Lành thành mẫu; xoá 12 mẫu điểm thấp; bỏ luật cấm chuyển động, cho hạt rơi liên tục; đẩy lên GitHub. Bìa Photobooth "xấu lắm, không ưng"; dùng subagent để đẩy nhanh.
+- Xoá: `chieu-sau`, `giay-can-xep-lop`, `thiep-gap-doi`, `binh-phong-tam-boi`, `phong-trien-lam`, `song-gia`, `hop-ky-uc`, `cuon-phim`, `bang-phim-tiep-xuc`, `thiep-ban-tiec`, `ban-soi-anh-sang`, `hanh-lang-trien-lam-ngang` (còn trong lịch sử git).
+- Bìa Photobooth dựng lại: phông nhung, cửa chụp hình vòm viền đèn, tên lớn.
+- Bộ máy thêm `calendar()`, `ambient()`, nút chép số và QR mang tên khách.
+- Ba mẫu mới do ba subagent dựng từ bản thử: `hy-khoi`, `thap-ly`, `gio-lanh`. Còn lại chưa dựng: Khăn Voan, Đường Rước Dâu, Vườn Trắng.
+- Sửa lỗi CSS bộ máy (nút dùng `font ... inherit` không hợp lệ, nền ngăn Thông tin nhanh không tối) và bảng màu Photobooth không đổi màu.
+- Chủ dự án: "Các bản cũ xóa đi, xấu lắm, bản gốc của tôi còn đẹp hơn". Xoá tiếp `album-nhac`, `an-ban-kho-lon`, `so-tay-nien-lich`, `the-len-may-bay`, `to-hong` và hai bản thử cũ; còn `hy-khoi`, `thap-ly`, `gio-lanh`, `photobooth` (giữ vì vừa dựng lại bìa, chờ chủ dự án xem).
+- "Bản gốc" của dự án là thiệp tĩnh đầu tiên, còn trong lịch sử git ở commit `dc57ac7`.
+- Xoá `photobooth`. Còn ba mẫu: `hy-khoi`, `thap-ly`, `gio-lanh`. Bài học: tránh chủ đề đóng vai (góc chụp, vé, đĩa nhạc) và hiệu ứng làm màu như đếm 3-2-1, nháy flash.

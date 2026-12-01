@@ -1,5 +1,7 @@
 # Design Brief · SayHello 3.0 — Định Hướng Thiết Kế Thiệp Cưới Tinh Tế & Hệ Sinh Thái 11 Template Mới
 
+> **01/12/2026:** chủ dự án đã bỏ mọi điều cấm chuyển động và 12 mẫu cũ đã xoá. Các điều cấm chuyển động và đặc tả mẫu đã xoá trong tài liệu này không còn hiệu lực.
+
 > **Mục đích tài liệu:** Tài liệu định hướng kiến trúc, thẩm mỹ, chuyển động và triển khai kỹ thuật dành cho **Claude ở panel bên cạnh** trực tiếp viết code trên kho `D:\MyCode\SayHello` (nhánh `redesign`).
 > **Phạm vi đợt nghiên cứu:** Đánh giá hiện trạng các mẫu hiện hành (7 mẫu M1/M2 + gói `photobooth` tiền-M2 đã giữ lại trên đĩa) cùng trang trưng bày `/` (`apps/web/src/app/page.tsx`, trước đây là `/v2/` ở các commit trước) (**R1**), chuẩn hóa hệ quy chiếu chuyển động & kỹ năng thiết kế từ `motionsites.ai`, `higgsfield.ai`, `mcpservers.org/agent-skills` (**R3**), và đặc tả **11 Template mới cùng 44 Topic có cấu trúc khác biệt thực chất** (**R2**).
 

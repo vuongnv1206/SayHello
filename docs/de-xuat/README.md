@@ -16,5 +16,5 @@ Các báo cáo viết trước khi chủ dự án chốt hai luật mới (mỗi
 ## Đang chờ chủ dự án
 
 1. Chọn hướng nào trong sáu bản thử để dựng thành mẫu thật.
-2. Có xoá bớt mẫu cũ theo bảng chấm không. Chưa mẫu nào bị xoá.
+2. Có xoá bớt mẫu cũ theo bảng chấm không. Chủ dự án đã đồng ý ngày 01/12/2026; 12 mẫu đã xoá.
 3. Có cho cánh hoa rơi liên tục không (đang trái ràng buộc chuyển động).

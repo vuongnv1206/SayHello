@@ -72,18 +72,6 @@ export async function runTier4Journeys({ browser, webUrl, shotsDir, record }) {
             assert.ok(hasVisibleCanvas || hasStageFallback, `Journey ${theme.id} ${vp.name}: stage theme missing visible canvas or DOM fallback`);
           }
 
-          if (theme.id === 'cuon-phim') {
-            const stub = page.locator('#ve-moi .tk-stub').first();
-            if (await stub.count()) {
-              await instantScrollTo(stub);
-              await stub.click();
-              const actLink = page.locator('#ve-moi .ticket.torn .tk-actions a').first();
-              if (await actLink.count()) {
-                assert.equal(await actLink.isVisible(), true);
-              }
-            }
-          }
-
           // Map & Google Calendar links in #sh-quick
           const quickBtn = await ensureQuickOpenVisible(page);
           await quickBtn.click({ timeout: 5000 });
@@ -216,11 +204,7 @@ export async function runTier4Journeys({ browser, webUrl, shotsDir, record }) {
       await assertNoHorizontalOverflow(page, '/ mobile');
       const visibleCards = () => page.locator('main article:visible').count();
       const total = await visibleCards();
-      await page.getByText('Trang trọng, mời hai họ').click();
-      const formal = await visibleCards();
-      await page.getByText('Thân mật, mời bạn bè').click();
-      const casual = await visibleCards();
-      assert.ok(formal > 0 && casual > 0 && formal + casual === total, `tone filter: ${formal} + ${casual} != ${total}`);
+      assert.ok(total >= 1, 'showcase must list at least one theme');
       tracker.assertClean('Journey showcase');
     } catch (err) {
       await saveFailureShot(session.ctx, shotsDir, 'tier4-journey-showcase', err);

@@ -56,6 +56,10 @@ Chạy trước `npm run dev` và `npm run build`:
 3. Bìa hiện ngay từ HTML tĩnh; thư viện nặng chỉ nạp qua `ctx.lib()`.
 4. Mở bìa: `.sh-gate` được ẩn và phát sự kiện `open`.
 
+### Khối dùng chung
+
+`rsvpForm`, `wishForm`, `wishList`, `countdown`, `calendar` (lịch tháng đánh dấu ngày cưới) và `ambient` (hạt rơi liên tục, tự tắt ở bản nhẹ). Trình duyệt tự xử lý `data-sh="copy"` (chép số tài khoản) và `img[data-sh="qr"]` (ghi tên khách vào mã QR).
+
 ### 3.4 Hồi âm và lời chúc
 
 ```text
