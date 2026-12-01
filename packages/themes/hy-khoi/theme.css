@@ -317,3 +317,4 @@ html:not([data-motion="lite"]) .theme-hy-khoi .hk-anh.hk-cho.hk-hien img { trans
 @media (prefers-reduced-motion: reduce) {
   .theme-hy-khoi, .theme-hy-khoi * { animation: none !important; transition: none !important; }
 }
+.theme-hy-khoi .hk-tai[hidden] { display: none; }

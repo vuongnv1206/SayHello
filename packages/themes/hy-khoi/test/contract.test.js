@@ -107,3 +107,11 @@ test('music points at a track shipped with the app', () => {
   const file = path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music);
   assert.ok(fs.existsSync(file), demo.music);
 });
+
+test('cover carries every event so a guest group without the main event sees its own time', () => {
+  const page = render(demo);
+  const raw = /class="hk-bia"[^>]*data-buoi="([^"]*)"/.exec(page)[1];
+  const events = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+  assert.equal(events.length, demo.events.length);
+  assert.deepEqual(events.map(e => e.gio), demo.events.map(e => e.date.slice(11, 16)));
+});

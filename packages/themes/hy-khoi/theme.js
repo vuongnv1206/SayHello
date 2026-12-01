@@ -5,7 +5,7 @@
 //   xác nhận tham dự, mừng cưới, sổ lời chúc, lời cảm ơn.
 // Chuyển động chỉ bằng CSS (dựng nét, ghép chữ, khối trượt vào, giấy đỏ rơi). Bản nhẹ đứng yên.
 // Ảnh dùng: images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một lần).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, mapUrl, qrUrl, parts, fmt } from '@sayhello/engine';
+import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, mapUrl, qrUrl, parts, fmt } from '@sayhello/engine';
 
 const ngayDu = p => p ? `${p.d} tháng ${p.mo} năm ${p.y}` : '';
 const doDai = s => [...s.normalize('NFC')].length;
@@ -80,31 +80,61 @@ function cotNha(ctx, side) {
   </div>`;
 }
 
-// Trang bìa và cảnh đầu dùng chung một khung để hai lớp chồng khít khi bìa mờ đi
-function trangHy(ctx, { tach = false, nut }) {
-  const { names: n, main, date, city, texts: t } = ctx;
-  const when = main?.date || date;
+// Chữ trên bìa của một buổi lễ: ngày và giờ trong hai ô dưới, nơi tổ chức, dòng ngày ở chân
+function chuBuoi(ctx, buoi) {
+  const { city, date } = ctx;
+  const when = buoi?.date || date;
   const p = parts(when);
-  const venue = (main?.venue || '').trim();
+  const venue = (buoi?.venue || '').trim();
   const ngan = venue && doDai(venue) <= NOI_TOI_DA;
   const kemTp = ngan && city && !venue.includes(city) && doDai(`${venue}, ${city}`) <= NOI_TOI_DA;
-  const noi = ngan ? (kemTp ? `${venue}, ${city}` : venue) : city;
+  return {
+    so: p ? `${p.dd}.${p.mm}` : '',
+    thu: p ? `${p.weekday}, ${p.y}` : '',
+    gio: fmt.time(when),
+    noi: ngan ? (kemTp ? `${venue}, ${city}` : venue) : city,
+    ngay: ngayDu(p),
+    tai: venue && !ngan ? venue : '',
+  };
+}
+
+// Trang bìa và cảnh đầu dùng chung một khung để hai lớp chồng khít khi bìa mờ đi
+function trangHy(ctx, { tach = false, nut }) {
+  const { names: n, main, events, texts: t } = ctx;
+  const chu = chuBuoi(ctx, main);
+  // Mọi buổi, để trình duyệt đổi chữ trên bìa theo nhóm khách
+  const buoi = JSON.stringify(events.map(e => chuBuoi(ctx, e)));
   return html`
-  <div class="hk-bia">
+  <div class="hk-bia" data-chinh="${Math.max(0, events.indexOf(main))}" data-buoi="${buoi}">
     <p class="hk-moi">${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
     ${cotNha(ctx, 0)}
     <div class="hk-khung">
       <div class="hk-chu${tach ? ' tach' : ''}">
-        ${chuHy(oTen(n.first), html`<div class="hk-trong"><p class="hk-so">${p ? `${p.dd}.${p.mm}` : ''}</p><p class="hk-phu">${p ? `${p.weekday}, ${p.y}` : ''}</p></div>`)}
-        ${chuHy(oTen(n.second), html`<div class="hk-trong"><p class="hk-so">${fmt.time(when)}</p>${noi ? html`<p class="hk-phu">${noi}</p>` : ''}</div>`)}
+        ${chuHy(oTen(n.first), html`<div class="hk-trong"><p class="hk-so" data-o="so">${chu.so}</p><p class="hk-phu" data-o="thu">${chu.thu}</p></div>`)}
+        ${chuHy(oTen(n.second), html`<div class="hk-trong"><p class="hk-so" data-o="gio">${chu.gio}</p>${chu.noi ? html`<p class="hk-phu" data-o="noi">${chu.noi}</p>` : ''}</div>`)}
       </div>
     </div>
     ${cotNha(ctx, 1)}
     <div class="hk-chan">
-      <p>${t.ceremony}, ${ngayDu(p)}${venue && !ngan ? html`<span class="hk-tai">tại ${venue}</span>` : ''}</p>
+      <p>${t.ceremony}, <span data-o="ngay">${chu.ngay}</span><span class="hk-tai" data-o="tai" ${chu.tai ? '' : raw('hidden')}>tại ${chu.tai}</span></p>
       ${nut}
     </div>
   </div>`;
+}
+
+// Khách theo nhóm không được mời buổi chính: bìa ghi buổi đầu tiên họ được mời
+function theoNhom(root, ctx) {
+  const moi = ctx.group?.events || [];
+  const bia = root.querySelector('.hk-bia');
+  if (!bia || !moi.length || moi.includes(+bia.dataset.chinh)) return;
+  const chu = JSON.parse(bia.dataset.buoi || '[]')[moi[0]];
+  if (!chu) return;
+  for (const o of ['so', 'thu', 'gio', 'noi', 'ngay']) {
+    const el = bia.querySelector(`[data-o="${o}"]`);
+    if (el) el.textContent = chu[o];
+  }
+  const tai = bia.querySelector('[data-o="tai"]');
+  if (tai) { tai.textContent = `tại ${chu.tai}`; tai.hidden = !chu.tai; }
 }
 
 // Thu nhỏ chữ trong ô khẩu khi tên hoặc nơi chốn dài hơn ô (mọi phông, mọi khổ màn hình)
@@ -203,6 +233,7 @@ export default defineTheme({
       id: 'bia', kind: 'gate',
       render: ctx => trangHy(ctx, { tach: true, nut: html`<button type="button" class="hk-nut" data-open>Mở thiệp</button>` }),
       mount(el, ctx) {
+        theoNhom(el, ctx);
         vuaO(el);
         el.querySelector('[data-open]')?.addEventListener('click', () => {
           el.querySelector('.hk-chu').classList.remove('tach');
@@ -218,6 +249,7 @@ export default defineTheme({
         <h1 class="sh-sr">Lễ thành hôn của ${ctx.names.first} và ${ctx.names.second}</h1>
         ${trangHy(ctx, { nut: html`<a class="hk-nut" href="#xac-nhan">Xác nhận tham dự</a>` })}`,
       mount(el, ctx) {
+        theoNhom(el, ctx);
         vuaO(el);
         el.querySelector('a.hk-nut')?.addEventListener('click', e => {
           e.preventDefault();
