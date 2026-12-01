@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-vuon-trang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu vuon-trang",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

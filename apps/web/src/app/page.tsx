@@ -12,7 +12,7 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["hy-khoi", "thap-ly", "gio-lanh"];
+const FEATURED = ["hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh"];
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
@@ -41,8 +41,8 @@ export default function HomePage() {
               Mỗi tấm thiệp, <em className="text-[#D9A86C]">một câu chuyện</em>.
             </h1>
             <p className="mt-6 max-w-xl text-[17px] font-light leading-relaxed text-[#C9BCA6]">
-              Thiệp cưới online mở ra như một món quà: chữ Song Hỷ ghép đôi, rượu rót đầy tháp ly,
-              mặt trời chạy tới giờ lành. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
+              Thiệp cưới online mở ra như một món quà: chữ Song Hỷ ghép đôi, cổng hoa nở,
+              tấm voan vén lên, xe hoa chạy tới tiệc. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
             </p>
             <a
               href="#mau"

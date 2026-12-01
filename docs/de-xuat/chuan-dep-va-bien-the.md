@@ -28,7 +28,7 @@ Phần nội dung giữ cố định cho mọi mẫu (bìa, lời mời, chú r�
 
 ## 3. Bảng phân bổ (tám mẫu, không ô nào trùng)
 
-Sáu dòng đầu đã có bản thử trong `prototypes/huong-moi/`. Hai dòng cuối mới là ý, chưa dựng.
+Sáu dòng đầu đã thành mẫu thật trong `packages/themes/` (01/12/2026). Hai dòng cuối mới là ý, chưa dựng.
 
 | Mẫu | Hình bìa | Màu | Chữ | Ảnh | Mở và rơi | Ngày giờ | Nhịp |
 |---|---|---|---|---|---|---|---|

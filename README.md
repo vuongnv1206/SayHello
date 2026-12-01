@@ -15,12 +15,15 @@ tests/               smoke.mjs và bộ kiểm thử Playwright e2e/
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (3)
+## Mẫu thiệp (6)
 
-| Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Chủ đề / bảng màu |
+| Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu |
 |---|---|---|
 | Hỷ Khối `hy-khoi` | Ghép chữ Song Hỷ | `son-nga`, `man-chin`, `ngoc-bich` |
+| Vườn Trắng `vuon-trang` | Cổng hoa nở | `vuon-xanh`, `dem-lam`, `man-hong` |
 | Tháp Ly `thap-ly` | Rót đầy tháp ly | `xanh-coban`, `ngoc-luc-bao`, `man-chin` |
+| Khăn Voan `khan-voan` | Vén khăn voan | `reu-voan`, `man-chin`, `lam-dem` |
+| Đường Rước Dâu `duong-ruoc-dau` | Xe hoa chạy tới tiệc | `giay-cat`, `son-tham`, `dem-den` |
 | Giờ Lành `gio-lanh` | Kéo mặt trời tới giờ lành | `nang-hue`, `bien-lam`, `sen-hong` |
 
 ## Chạy và kiểm thử

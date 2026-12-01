@@ -25,7 +25,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 
-- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (3 mẫu).
+- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (6 mẫu).
 - Site tĩnh cũ (10 mẫu, studio, đặt thiệp, bán hàng, Apps Script) đã xoá; còn trong lịch sử git trước lần cấu trúc lại.
 - **Photobooth**: từng được duyệt, ngày 01/12/2026 chủ dự án bỏ ("chủ đề cringe, xấu, hiệu ứng chụp ảnh xấu").
 - **Thẻ Lên Máy Bay**, **Album Nhạc**: đã dựng thành mẫu, mỗi mẫu 4 chủ đề, đang chờ chủ dự án duyệt. Bản thử gốc còn ở `prototypes/` để đối chiếu.
@@ -119,3 +119,5 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án: "Các bản cũ xóa đi, xấu lắm, bản gốc của tôi còn đẹp hơn". Xoá tiếp `album-nhac`, `an-ban-kho-lon`, `so-tay-nien-lich`, `the-len-may-bay`, `to-hong` và hai bản thử cũ; còn `hy-khoi`, `thap-ly`, `gio-lanh`, `photobooth` (giữ vì vừa dựng lại bìa, chờ chủ dự án xem).
 - "Bản gốc" của dự án là thiệp tĩnh đầu tiên, còn trong lịch sử git ở commit `dc57ac7`.
 - Xoá `photobooth`. Còn ba mẫu: `hy-khoi`, `thap-ly`, `gio-lanh`. Bài học: tránh chủ đề đóng vai (góc chụp, vé, đĩa nhạc) và hiệu ứng làm màu như đếm 3-2-1, nháy flash.
+- Chủ dự án: "Push, tất cả mẫu". Đã đẩy, rồi ba subagent dựng nốt `khan-voan`, `duong-ruoc-dau`, `vuon-trang`; sáu bản thử đều đã thành mẫu.
+- Bộ máy: "Chỉ đường" trong Thông tin nhanh lọc theo nhóm khách.

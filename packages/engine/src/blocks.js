@@ -71,6 +71,11 @@ export function calendar(ctx, { date = ctx.date, cls = '' } = {}) {
   </figure>`;
 }
 
+// Chỉ số các buổi lễ diễn ra tại một địa điểm (khớp địa chỉ hoặc tên), để lọc theo nhóm khách
+const eventsAt = (events, place) => events
+  .map((e, i) => ((place.address && e.address === place.address) || (place.label && e.title === place.label) ? i : null))
+  .filter(i => i !== null).join(' ');
+
 // Ngăn kéo "Thông tin nhanh": luôn có trên mọi thiệp, kể cả mẫu lạ nhất. Người lớn tuổi, trình đọc màn hình
 // và người bật giảm chuyển động vẫn xem được giờ, đường đi và xác nhận ngay.
 export function quickInfo(ctx, { rsvpScene } = {}) {
@@ -91,7 +96,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
           <span class="sh-links">${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">${say('addCalendar')}</a>` : ''}</span>
         </li>`)}
       </ul>
-      ${places.length ? html`<p class="sh-links">${places.map(p => html`<a href="${p.url}" target="_blank" rel="noopener">${say('openMap')}: ${p.label}</a>`)}</p>` : ''}
+      ${places.length ? html`<p class="sh-links">${places.map(p => html`<a data-evs="${eventsAt(events, p)}" href="${p.url}" target="_blank" rel="noopener">${say('openMap')}: ${p.label}</a>`)}</p>` : ''}
       ${rsvpScene ? html`<a class="sh-btn" href="#${rsvpScene}" data-sh="quick-close">${say('submitRsvp')}</a>` : rsvpForm(ctx, { cls: 'sh-quick-rsvp' })}
     </div>
   </dialog>`;

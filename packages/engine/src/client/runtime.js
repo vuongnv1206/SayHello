@@ -26,6 +26,11 @@ function applyGroup(data, ctx) {
       el.hidden = true;
       el.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = false; });
     });
+    // Địa điểm chỉ dùng cho buổi khách không được mời thì ẩn đường đi
+    document.querySelectorAll('[data-evs]').forEach(el => {
+      const at = el.dataset.evs.split(' ').filter(Boolean).map(Number);
+      if (at.length && !at.some(i => keep.has(i))) el.hidden = true;
+    });
   }
   const text = [group.greeting, group.note].filter(Boolean).join(' · ');
   const note = document.querySelector('[data-sh=group-note]');
