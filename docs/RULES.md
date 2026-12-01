@@ -4,7 +4,7 @@
 
 - **Chỉ làm trên nhánh `main`.** Không tạo nhánh phát triển song song, không chia phiên bản trong mã (không `v2`, không thư mục bản cũ). Lịch sử cũ nằm trong git.
 - Thông điệp commit ngắn gọn bằng tiếng Việt, mỗi commit một mục tiêu.
-- Chạy `npm test`, `npm run build`, `npm run test:smoke` và `npm run test:api` trước khi đẩy. Chỉ đẩy khi chủ dự án đồng ý.
+- Chạy `npm test`, `npm run build`, `npm run test:smoke` và `npm run test:api` trước khi đẩy. Chức năng nào xong và đạt kiểm thử thì đẩy ngay (chủ dự án, 01/12/2026); phần dở hoặc còn lỗi để trên máy. Xoá và thao tác khó đảo ngược vẫn phải hỏi.
 - Phát triển trên máy chỉ dùng lệnh npm, **không cần Docker** (chủ dự án, 30/11/2026).
 - Không `push --force` lên `main`.
 - Đổi cấu trúc, mẫu hoặc lệnh thì cập nhật `README.md`, `CLAUDE.md` và `docs/` trong cùng commit. Tài liệu hết dùng thì xoá.
