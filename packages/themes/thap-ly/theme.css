@@ -588,3 +588,9 @@ html[data-motion="lite"] .theme-thap-ly :is(.khung img, .anh-cuoi img) { scale: 
 @media (prefers-reduced-motion: reduce) {
   .theme-thap-ly :is(.canh, .dai i, .cung-ly i, .chai, .ly-lop .day, .x-canh img) { transition: none !important; }
 }
+
+/* Màn thấp (điện thoại nhỏ): ảnh đầu thấp xuống để nút xác nhận hiện trọn trên màn đầu */
+@media (max-height: 640px) and (max-width: 599px) {
+  .theme-thap-ly .dau-anh { height: 38svh; min-height: 200px; }
+  .theme-thap-ly .dau-chu { margin-top: -96px; padding-bottom: 84px; }
+}

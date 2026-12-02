@@ -560,3 +560,9 @@ html[data-motion="lite"] .theme-gio-lanh :is(#bia, .gl-cua, .gl-canh, .gl-kim, .
   .theme-gio-lanh #cam-on .gl-doi { font-size: min(76px, calc(36vw / (var(--n) * .45))); }
   .theme-gio-lanh .gl-lan { grid-area: 2 / 2; align-self: end; height: 240px; }
 }
+
+/* Màn thấp (điện thoại nhỏ): khung ảnh thấp xuống để giờ lễ không bị cắt dưới nếp gập */
+@media (max-height: 640px) and (max-width: 899px) {
+  .theme-gio-lanh .gl-dau-khung { height: min(100vw, 36svh); }
+  .theme-gio-lanh .gl-dau-chu { padding-top: 40px; padding-bottom: 64px; }
+}
