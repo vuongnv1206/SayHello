@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { Cormorant_Garamond } from "next/font/google";
 import { NamesProvider, Phone, TryNames } from "@/components/showcase";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
+import Link from "next/link";
 
 const serif = Cormorant_Garamond({
   variable: "--font-serif",
@@ -51,12 +52,12 @@ export default function HomePage() {
               Xem {ORDERED.length} mẫu thiệp
               <span aria-hidden="true">↓</span>
             </a>
-            <a
+            <Link
               href="/quan-ly/"
               className="ml-3 mt-8 inline-flex min-h-[52px] items-center rounded-full border border-[#F4EDE1]/20 px-7 text-[16px] text-[#F4EDE1] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C]"
             >
               Tạo thiệp của bạn
-            </a>
+            </Link>
           </div>
           <div className="flex items-center justify-center">
             {hero.map((entry, index) => (

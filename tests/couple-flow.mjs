@@ -164,6 +164,87 @@ try {
     assert.equal(await ownerPage.getByText('Đã công khai').count(), 2);
   });
 
+  await step('chủ thiệp xem khách: số liệu, tìm và lọc, ẩn/hiện lời chúc, tải CSV', async () => {
+    const slug = 'nhat-minh-thanh-truc', pub = `${BASE}/api/thiep/${slug}/`;
+    const guest = await browser.newContext();
+    const send = data => guest.request.post(pub, { headers: json, data });
+    assert.equal((await send({ type: 'rsvp', gid: 'k-lan', name: '=HYPERLINK("http://x.vn")', attend: 'Có', guests: 3, side: 'Nhà gái', events: 'Tiệc cưới', note: '@nhóm, "ăn chay"\nbàn 2', wish: 'Mừng hai con' })).status(), 200);
+    assert.equal((await send({ type: 'rsvp', gid: 'k-binh', name: 'Anh Bình', attend: 'Không', guests: 0, side: '', events: '', note: '', wish: '' })).status(), 200);
+    assert.equal((await send({ type: 'wish', name: '<i>Bạn cũ</i>', message: 'Trăm năm hạnh phúc' })).status(), 200);
+
+    await ownerPage.goto(`${BASE}/quan-ly/`);
+    await ownerPage.getByText('3 xác nhận · 3 lời chúc').waitFor();
+    await ownerPage.locator(`a[href="/quan-ly/${slug}/"]`).click();
+    await ownerPage.waitForURL(`**/quan-ly/${slug}/`);
+    const stat = async name => Number(await ownerPage.locator('dt', { hasText: name }).locator('xpath=preceding-sibling::dd').innerText());
+    await ownerPage.getByText('Tổng khách dự kiến').waitFor();
+    assert.deepEqual([await stat('Người xác nhận đến'), await stat('Người từ chối'), await stat('Tổng khách dự kiến'), await stat('Lời chúc')], [2, 1, 4, 3]);
+    const tableVisible = await ownerPage.locator('[data-view=table]').isVisible();
+    assert.equal(tableVisible, width >= 768);
+    assert.equal(await ownerPage.locator('[data-view=cards]').isVisible(), width < 768);
+    const names = ownerPage.locator(tableVisible ? '[data-view=table] tbody th' : '[data-view=cards] b');
+    assert.equal(await names.count(), 3);
+    await shot(ownerPage, 'khach');
+    await ownerPage.getByRole('searchbox', { name: 'Tìm theo tên khách' }).fill('binh');
+    assert.deepEqual(await names.allInnerTexts(), ['Anh Bình']);
+    await ownerPage.getByRole('searchbox', { name: 'Tìm theo tên khách' }).fill('');
+    await ownerPage.getByRole('button', { name: 'Không đến', exact: true }).click();
+    assert.equal(await names.count(), 1);
+    await ownerPage.getByRole('button', { name: 'Đến', exact: true }).click();
+    assert.equal(await names.count(), 2);
+    assert.equal(await ownerPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    assert.equal(await ownerPage.locator('b', { hasText: '<i>Bạn cũ</i>' }).count(), 1); // HTML hiện nguyên chữ, không được dựng
+
+    // ẩn một lời chúc: khách không thấy nữa, chủ vẫn thấy và hiện lại được
+    const publicNames = async () => (await (await guest.request.get(pub)).json()).wishes.map(w => w.name);
+    assert.equal((await publicNames()).length, 3);
+    await ownerPage.getByRole('button', { name: 'Ẩn lời chúc của <i>Bạn cũ</i>' }).click();
+    await ownerPage.getByText('Đang ẩn').waitFor();
+    await shot(ownerPage, 'khach-an');
+    assert.deepEqual(await publicNames(), ['=HYPERLINK("http://x.vn")', 'Anh Nam']);
+    await ownerPage.reload();
+    await ownerPage.getByText('Đang ẩn').waitFor();
+    await ownerPage.getByRole('button', { name: 'Hiện lời chúc của <i>Bạn cũ</i>' }).click();
+    await ownerPage.getByText('Đang ẩn').waitFor({ state: 'detached' });
+    assert.equal((await publicNames()).length, 3);
+
+    // CSV
+    const csvResponse = await owner.request.get(`${BASE}/api/cua-toi/thiep/${slug}/hoi-am/`);
+    assert.equal(csvResponse.status(), 200);
+    assert.match(csvResponse.headers()['content-type'], /text\/csv; charset=utf-8/);
+    assert.match(csvResponse.headers()['content-disposition'], /attachment; filename="hoi-am-nhat-minh-thanh-truc\.csv"/);
+    const bytes = await csvResponse.body();
+    assert.deepEqual([...bytes.subarray(0, 3)], [0xEF, 0xBB, 0xBF]);
+    const csv = bytes.toString('utf8');
+    assert.ok(csv.startsWith('﻿Tên,Tham dự,Số người,Buổi dự,Nhóm khách,Ghi chú,Thời gian gửi\r\n'));
+    assert.ok(csv.includes(`"'=HYPERLINK(""http://x.vn"")",Đến,3,Tiệc cưới,Nhà gái,"'@nhóm, ""ăn chay"" bàn 2",`), csv);
+    assert.ok(csv.includes('Anh Bình,Không đến,0,,,,'), csv);
+    assert.equal((await ownerPage.request.get(`${BASE}/api/cua-toi/thiep/${slug}/hoi-am/`)).status(), 200);
+    await guest.close();
+  });
+
+  await step('người khác và người chưa đăng nhập không xem hay ẩn được khách của thiệp', async () => {
+    const slug = 'nhat-minh-thanh-truc', api = `${BASE}/api/cua-toi/thiep/${slug}`;
+    const [{ id }] = await rows(`select w.id from public.wishes w join public.invitations i on i.id = w.invitation_id where i.slug = '${slug}' limit 1`);
+    const other = await browser.newContext(mobile);
+    const otherPage = await login(other, 'nguoi-la@thu.vn');
+    for (const path of ['khach', 'hoi-am']) assert.equal((await other.request.get(`${api}/${path}/`)).status(), 404, path);
+    assert.equal((await other.request.post(`${api}/loi-chuc/`, { headers: json, data: { id, hidden: true } })).status(), 404);
+    await otherPage.goto(`${BASE}/quan-ly/${slug}/`);
+    await otherPage.getByRole('alert').getByText('Không có thiệp này').waitFor();
+    assert.equal((await rows(`select count(*)::int as n from public.wishes where hidden`))[0].n, 0);
+    const anon = await browser.newContext();
+    assert.equal((await anon.request.get(`${api}/khach/`)).status(), 401);
+    assert.equal((await anon.request.get(`${api}/hoi-am/`)).status(), 401);
+    assert.equal((await anon.request.post(`${api}/loi-chuc/`, { headers: json, data: { id, hidden: true } })).status(), 401);
+    // chủ thiệp: sai Origin, sai dữ liệu
+    assert.equal((await owner.request.post(`${api}/loi-chuc/`, { headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, data: { id, hidden: true } })).status(), 403);
+    for (const data of [{ id: 'x', hidden: true }, { id, hidden: 'có' }, { id: -1, hidden: true }, {}]) assert.equal((await owner.request.post(`${api}/loi-chuc/`, { headers: json, data })).status(), 400, JSON.stringify(data));
+    assert.equal((await owner.request.get(`${BASE}/api/cua-toi/thiep/khong-co-dau/khach/`)).status(), 404);
+    await other.close();
+    await anon.close();
+  });
+
   await step('sửa thiệp: đổi tên và ẩn thì khách thấy 404, chỉ chủ xem thử được', async () => {
     await ownerPage.goto(`${BASE}/tao-thiep/?sua=nhat-minh-thanh-truc`);
     await ownerPage.waitForFunction(() => document.querySelector('#groom')?.value === 'Nhật Minh');

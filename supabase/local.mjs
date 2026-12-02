@@ -57,6 +57,8 @@ const FUNCTIONS = {
   list_my_invitations: { args: ['p_owner'] },
   get_my_invitation: { args: ['p_owner', 'p_slug'] },
   get_public_invitation: { args: ['p_slug'] },
+  list_guests: { args: ['p_owner', 'p_slug'] },
+  set_wish_hidden: { args: ['p_owner', 'p_slug', 'p_wish_id', 'p_hidden'] },
 };
 
 export async function callAsServer(db, name, input) {

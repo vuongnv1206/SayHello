@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { card, field, ghost, label, primary } from "@/components/couple-styles";
+import Link from "next/link";
 
 export type ThemeChoice = { id: string; name: string; poster: string; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string };
@@ -250,7 +251,7 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
       {error && <p role="alert" className="text-[16px] text-[#F0A08A]">{error}</p>}
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={saving} className={primary}>{saving ? "Đang lưu..." : editing ? "Lưu thay đổi" : "Tạo thiệp"}</button>
-        <a href="/quan-ly/" className={ghost}>Quay lại</a>
+        <Link href="/quan-ly/" className={ghost}>Quay lại</Link>
       </div>
     </form>
   );

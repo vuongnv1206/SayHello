@@ -86,6 +86,7 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
                     <p className="mt-1 text-[14px] text-[#A89B86] [overflow-wrap:anywhere]">/t/{item.slug}/</p>
                     <div className="mt-4 flex flex-wrap gap-2.5">
                       <a href={`/t/${item.slug}/`} className={primary.replace("min-h-[52px]", "min-h-[44px]").replace("px-8", "px-6")}>{item.published ? "Mở thiệp" : "Xem thử"}</a>
+                      <a href={`/quan-ly/${encodeURIComponent(item.slug)}/`} className={ghost}>Xem khách ({item.rsvp_count} hồi âm, {item.wish_count} lời chúc)</a>
                       <a href={`/tao-thiep/?sua=${encodeURIComponent(item.slug)}`} className={ghost}>Sửa nội dung</a>
                       <button type="button" onClick={() => copy(item.slug)} className={ghost}>{copied === item.slug ? "Đã chép" : "Chép đường dẫn"}</button>
                     </div>

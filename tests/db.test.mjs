@@ -145,3 +145,40 @@ test('nội dung thiệp phải là object và không quá lớn', async () => {
   await assert.rejects(make(B, 'qua-lon', false, { x: 'y'.repeat(13000) }), /check constraint/);
   await assert.rejects(call('create_invitation', { p_owner: B, p_slug: 'khong-obj', p_theme: 'hy-khoi', p_palette: '', p_content: '[]', p_published: false }), /check constraint/);
 });
+
+// ---- Chủ thiệp xem khách ----
+test('chủ thiệp xem hồi âm và lời chúc (kể cả lời ẩn) của đúng thiệp mình', async () => {
+  const own = await call('list_guests', { p_owner: A, p_slug: 'minh-truc' });
+  assert.deepEqual(own.wishes.map(w => [w.name, w.message, w.hidden]), [['A', 'Đã mở', false]]);
+  assert.deepEqual(own.rsvps, []);
+  const rsvpSent = await callAsServer(db, 'submit_rsvp', { p_slug: 'minh-truc', p_guest_key: 'g1', p_name: 'Cô Hoa', p_attending: true, p_guests: 3, p_side: 'Nhà gái', p_events: 'Tiệc cưới', p_note: 'Ăn chay', p_wish: '' });
+  assert.equal(rsvpSent, 'ok');
+  const again = await call('list_guests', { p_owner: A, p_slug: 'minh-truc' });
+  assert.deepEqual(again.rsvps.map(r => [r.name, r.attending, r.guests, r.side, r.events, r.note]), [['Cô Hoa', true, 3, 'Nhà gái', 'Tiệc cưới', 'Ăn chay']]);
+  // thiệp của người khác, thiệp không có, chủ rỗng: đều null
+  assert.equal(await call('list_guests', { p_owner: B, p_slug: 'minh-truc' }), null);
+  assert.equal(await call('list_guests', { p_owner: A, p_slug: 'thiep-b-1' }), null);
+  assert.equal(await call('list_guests', { p_owner: A, p_slug: 'khong-co' }), null);
+  assert.equal(await call('list_guests', { p_owner: null, p_slug: 'cua-toi' }), null);
+});
+
+test('ẩn và hiện lời chúc: chỉ chủ thiệp, lời ẩn biến khỏi list_wishes công khai', async () => {
+  const [{ id }] = (await call('list_guests', { p_owner: A, p_slug: 'minh-truc' })).wishes;
+  assert.equal(await call('set_wish_hidden', { p_owner: B, p_slug: 'minh-truc', p_wish_id: id, p_hidden: true }), 'not_found');
+  assert.equal(await call('set_wish_hidden', { p_owner: B, p_slug: 'thiep-b-1', p_wish_id: id, p_hidden: true }), 'not_found'); // đổi slug cũng không qua được
+  assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'thiep-b-1', p_wish_id: id, p_hidden: true }), 'not_found');
+  assert.equal(await call('set_wish_hidden', { p_owner: null, p_slug: 'minh-truc', p_wish_id: id, p_hidden: true }), 'not_found');
+  assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: 999999, p_hidden: true }), 'not_found');
+  assert.equal((await list('minh-truc')).length, 1);
+  assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: id, p_hidden: true }), 'ok');
+  assert.deepEqual(await list('minh-truc'), []);
+  assert.equal((await call('list_guests', { p_owner: A, p_slug: 'minh-truc' })).wishes[0].hidden, true);
+  assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: id, p_hidden: false }), 'ok');
+  assert.equal((await list('minh-truc')).length, 1);
+});
+
+test('khách và chủ thiệp đăng nhập trực tiếp không gọi được hàm xem khách', async () => {
+  for (const role of ['anon', 'authenticated'])
+    for (const sql of [`select public.list_guests('${A}', 'minh-truc')`, `select public.set_wish_hidden('${A}', 'minh-truc', 1, true)`])
+      await assert.rejects(as(role, A, sql), /permission denied/, `${role}: ${sql}`);
+});

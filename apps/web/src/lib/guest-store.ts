@@ -11,7 +11,8 @@ export const guestStoreReady = () => config() !== null;
 
 type StoreFunction =
   | "submit_rsvp" | "submit_wish" | "list_wishes"
-  | "create_invitation" | "update_invitation" | "list_my_invitations" | "get_my_invitation" | "get_public_invitation";
+  | "create_invitation" | "update_invitation" | "list_my_invitations" | "get_my_invitation" | "get_public_invitation"
+  | "list_guests" | "set_wish_hidden";
 
 export async function callGuestFunction<T>(name: StoreFunction, args: Record<string, unknown>): Promise<T> {
   const env = config();
