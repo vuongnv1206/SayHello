@@ -9,7 +9,11 @@ function config() {
 
 export const guestStoreReady = () => config() !== null;
 
-export async function callGuestFunction<T>(name: "submit_rsvp" | "submit_wish" | "list_wishes", args: Record<string, unknown>): Promise<T> {
+type StoreFunction =
+  | "submit_rsvp" | "submit_wish" | "list_wishes"
+  | "create_invitation" | "update_invitation" | "list_my_invitations" | "get_my_invitation" | "get_public_invitation";
+
+export async function callGuestFunction<T>(name: StoreFunction, args: Record<string, unknown>): Promise<T> {
   const env = config();
   if (!env) throw new Error("Chưa cấu hình SUPABASE_URL và SUPABASE_SECRET_KEY");
   const headers: Record<string, string> = { apikey: env.key, "Content-Type": "application/json" };

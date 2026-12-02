@@ -1,8 +1,10 @@
 // Postgres chạy ngay trong Node (PGlite) thay cho dự án Supabase khi phát triển và kiểm thử, không cần Docker.
 //   npm run db:local            : mở cổng 54321, dữ liệu lưu ở supabase/.local-data/
 //   createLocalDb()             : database tạm trong bộ nhớ cho test
-// Chỉ giả lập đúng phần ứng dụng dùng: ba hàm gọi qua /rest/v1/rpc/. Dự án thật dùng Supabase.
+// Chỉ giả lập đúng phần ứng dụng dùng: các hàm gọi qua /rest/v1/rpc/ và đăng nhập bằng liên kết email
+// (/auth/v1/otp, /auth/v1/user, /auth/v1/token). Liên kết "gửi email" được ghi ra console và gateway.outbox. Dự án thật dùng Supabase.
 import { createServer } from 'node:http';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -50,6 +52,11 @@ const FUNCTIONS = {
   submit_wish: { args: ['p_slug', 'p_name', 'p_message'] },
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },
+  create_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published'] },
+  update_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published'] },
+  list_my_invitations: { args: ['p_owner'] },
+  get_my_invitation: { args: ['p_owner', 'p_slug'] },
+  get_public_invitation: { args: ['p_slug'] },
 };
 
 export async function callAsServer(db, name, input) {
@@ -58,25 +65,67 @@ export async function callAsServer(db, name, input) {
   const call = `public.${name}(${used.map((a, i) => `${a} => $${i + 1}`).join(', ')})`;
   return db.transaction(async tx => {
     await tx.exec('set local role service_role');
-    const result = await tx.query(rows ? `select * from ${call}` : `select ${call} as value`, used.map(a => input[a]));
+    const result = await tx.query(rows ? `select * from ${call}` : `select ${call} as value`, used.map(a => { const v = input[a]; return v !== null && typeof v === 'object' ? JSON.stringify(v) : v; }));
     return rows ? result.rows : result.rows[0].value;
   });
 }
 
-export function startGateway(db, port = 54321) {
+// Người dùng giả: id suy ra từ email nên dữ liệu trong .local-data vẫn khớp sau khi khởi động lại
+const userIdOf = email => {
+  const h = createHash('sha1').update(email).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+};
+
+export function startGateway(db, port = 54321, { log = false } = {}) {
+  const sessions = new Map(); // access_token -> { email, id, exp }
+  const refreshes = new Map(); // refresh_token -> email
+  const outbox = [];
+  const issue = email => {
+    const access = `local_at_${randomBytes(16).toString('hex')}`;
+    const refresh = `local_rt_${randomBytes(16).toString('hex')}`;
+    sessions.set(access, { email, id: userIdOf(email), exp: Date.now() + 3600e3 });
+    refreshes.set(refresh, email);
+    return { access, refresh };
+  };
   const server = createServer(async (req, res) => {
     const reply = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
-    const name = /^\/rest\/v1\/rpc\/(\w+)$/.exec(req.url || '')?.[1];
-    if (req.method !== 'POST' || !name || !Object.hasOwn(FUNCTIONS, name)) return reply(404, { message: 'not found' });
-    if (req.headers.apikey !== LOCAL_KEY) return reply(401, { message: 'invalid key' });
+    const url = new URL(req.url || '/', 'http://local');
+    const readJson = async () => { let text = ''; for await (const chunk of req.setEncoding('utf8')) text += chunk; return text ? JSON.parse(text) : {}; };
     try {
-      let text = '';
-      for await (const chunk of req.setEncoding('utf8')) text += chunk;
-      reply(200, await callAsServer(db, name, JSON.parse(text)));
+      if (url.pathname.startsWith('/auth/v1/')) {
+        if (req.headers.apikey !== LOCAL_KEY) return reply(401, { msg: 'invalid key' });
+        if (req.method === 'POST' && url.pathname === '/auth/v1/otp') {
+          const email = String((await readJson()).email || '').trim().toLowerCase();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(422, { msg: 'invalid email' });
+          await db.query('insert into auth.users (id) values ($1) on conflict do nothing', [userIdOf(email)]);
+          const { access, refresh } = issue(email);
+          const redirect = url.searchParams.get('redirect_to') || 'http://127.0.0.1:3000/';
+          const link = `${redirect}#access_token=${access}&refresh_token=${refresh}&expires_in=3600&token_type=bearer&type=magiclink`;
+          outbox.push({ email, link });
+          if (log) console.log(`[email giả] ${email}: ${link}`);
+          return reply(200, {});
+        }
+        if (req.method === 'GET' && url.pathname === '/auth/v1/user') {
+          const session = sessions.get(String(req.headers.authorization || '').replace(/^Bearer /, ''));
+          return session && session.exp > Date.now() ? reply(200, { id: session.id, email: session.email }) : reply(401, { msg: 'invalid JWT' });
+        }
+        if (req.method === 'POST' && url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'refresh_token') {
+          const email = refreshes.get((await readJson()).refresh_token);
+          if (!email) return reply(400, { msg: 'invalid refresh token' });
+          const { access, refresh } = issue(email);
+          return reply(200, { access_token: access, refresh_token: refresh, expires_in: 3600, token_type: 'bearer', user: { id: userIdOf(email), email } });
+        }
+        return reply(404, { msg: 'not found' });
+      }
+      const name = /^\/rest\/v1\/rpc\/(\w+)$/.exec(url.pathname)?.[1];
+      if (req.method !== 'POST' || !name || !Object.hasOwn(FUNCTIONS, name)) return reply(404, { message: 'not found' });
+      if (req.headers.apikey !== LOCAL_KEY) return reply(401, { message: 'invalid key' });
+      reply(200, await callAsServer(db, name, await readJson()));
     } catch (error) {
       reply(400, { message: error.message });
     }
   });
+  server.outbox = outbox;
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, '127.0.0.1', () => resolve(server));
@@ -86,7 +135,7 @@ export function startGateway(db, port = 54321) {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const db = await createLocalDb(join(HERE, '.local-data'));
   await db.exec(readFileSync(join(HERE, 'seed.sql'), 'utf8'));
-  await startGateway(db);
+  await startGateway(db, 54321, { log: true });
   console.log(`Database cục bộ ở http://127.0.0.1:54321 (khoá ${LOCAL_KEY}). Thiệp thử: thiep-thu. Ctrl+C để tắt.`);
   process.on('SIGINT', async () => { await db.close(); process.exit(0); });
 }

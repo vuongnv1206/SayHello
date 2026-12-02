@@ -16,6 +16,7 @@
     "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js && node --test tests/db.test.mjs",
     "test:smoke": "node tests/smoke.mjs http://localhost:3000",
     "test:api": "node tests/guest-api.mjs",
+    "test:couple": "node tests/couple-flow.mjs",
     "test:e2e": "node tests/e2e/run.mjs --tier=all",
     "db:local": "node supabase/local.mjs",
     "db:push": "supabase db push"

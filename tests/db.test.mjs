@@ -85,3 +85,63 @@ test('chủ thiệp chỉ ẩn hoặc xoá lời chúc của mình, không sửa
   assert.equal((await as('authenticated', OWNER, 'update public.wishes set hidden = true')).affectedRows, 1);
   assert.deepEqual(await list('cua-toi'), []);
 });
+
+// ---- Thiệp do cặp đôi tạo ----
+const A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const call = (name, args) => callAsServer(db, name, args);
+const make = (owner, slug, published = false, content = { groom: { short: 'Minh' } }) =>
+  call('create_invitation', { p_owner: owner, p_slug: slug, p_theme: 'hy-khoi', p_palette: '', p_content: content, p_published: published });
+
+test('tạo thiệp: slug trùng và slug sai bị từ chối', async () => {
+  await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}')`);
+  assert.equal(await make(A, 'minh-truc'), 'ok');
+  assert.equal(await make(B, 'minh-truc'), 'slug_taken');
+  assert.equal(await make(A, 'cua-toi'), 'slug_taken'); // trùng cả thiệp cũ
+  for (const bad of ['ab', 'Có-dấu', '-dau', 'cuoi-', 'a b', 'x'.repeat(65)]) assert.equal(await make(A, bad), 'invalid_slug', bad);
+  assert.equal(await make(null, 'khong-chu'), 'invalid');
+});
+
+test('mỗi người tạo tối đa 5 thiệp', async () => {
+  for (let i = 2; i <= 5; i++) assert.equal(await make(A, `thiep-a-${i}`), 'ok');
+  assert.equal(await make(A, 'thiep-a-6'), 'limit_reached');
+  assert.equal(await make(B, 'thiep-b-1'), 'ok');
+});
+
+test('chủ thiệp A không đọc hay sửa được thiệp của B', async () => {
+  assert.equal(await call('update_invitation', { p_owner: A, p_slug: 'thiep-b-1', p_theme: 'thap-ly', p_palette: '', p_content: { x: 1 }, p_published: true }), 'not_found');
+  assert.equal(await call('get_my_invitation', { p_owner: A, p_slug: 'thiep-b-1' }), null);
+  assert.equal(await call('get_my_invitation', { p_owner: A, p_slug: 'cua-toi' }), null);
+  assert.deepEqual((await call('list_my_invitations', { p_owner: B })).map(i => i.slug), ['thiep-b-1']);
+  assert.equal((await call('list_my_invitations', { p_owner: A })).length, 5);
+  assert.deepEqual(await call('list_my_invitations', { p_owner: null }), []);
+  assert.equal((await rows("select theme from public.invitations where slug = 'thiep-b-1'"))[0].theme, 'hy-khoi');
+});
+
+test('thiệp chưa công khai không lộ cho khách; sửa và công khai thì lộ đúng phần cần', async () => {
+  assert.equal(await call('get_public_invitation', { p_slug: 'minh-truc' }), null);
+  assert.equal(await wish('minh-truc', 'A', 'Chưa mở'), 'closed');
+  assert.equal(await call('update_invitation', { p_owner: A, p_slug: 'minh-truc', p_theme: 'thap-ly', p_palette: 'x', p_content: { groom: { short: 'Mới' } }, p_published: true }), 'ok');
+  assert.deepEqual(await call('get_public_invitation', { p_slug: 'minh-truc' }), { slug: 'minh-truc', theme: 'thap-ly', palette: 'x', content: { groom: { short: 'Mới' } } });
+  assert.equal(await wish('minh-truc', 'A', 'Đã mở'), 'ok');
+  assert.equal(await call('get_public_invitation', { p_slug: 'cua-toi' }), null); // thiệp cũ không có mẫu
+  const mine = await call('list_my_invitations', { p_owner: A });
+  assert.equal(mine.find(i => i.slug === 'minh-truc').wish_count, 1);
+});
+
+test('khách chưa đăng nhập và chủ thiệp không gọi được hàm tạo thiệp, không đọc nội dung thiệp người khác', async () => {
+  for (const sql of [
+    `select public.create_invitation('${A}', 'tu-tao', 'hy-khoi', '', '{}', true)`,
+    `select public.update_invitation('${A}', 'minh-truc', 'hy-khoi', '', '{}', true)`,
+    `select public.list_my_invitations('${A}')`, `select public.get_my_invitation('${A}', 'minh-truc')`,
+    "select public.get_public_invitation('minh-truc')", 'select content from public.invitations',
+  ]) await assert.rejects(as('anon', '', sql), /permission denied/, sql);
+  await assert.rejects(as('authenticated', A, `select public.list_my_invitations('${B}')`), /permission denied/);
+  assert.deepEqual((await as('authenticated', B, 'select slug from public.invitations')).rows, [{ slug: 'thiep-b-1' }]);
+  await assert.rejects(as('authenticated', A, "update public.invitations set published = true where slug = 'thiep-b-1'"), /permission denied/);
+});
+
+test('nội dung thiệp phải là object và không quá lớn', async () => {
+  await assert.rejects(make(B, 'qua-lon', false, { x: 'y'.repeat(13000) }), /check constraint/);
+  await assert.rejects(call('create_invitation', { p_owner: B, p_slug: 'khong-obj', p_theme: 'hy-khoi', p_palette: '', p_content: '[]', p_published: false }), /check constraint/);
+});

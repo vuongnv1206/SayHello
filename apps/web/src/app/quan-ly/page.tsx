@@ -1,0 +1,22 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { Metadata } from "next";
+import { CoupleShell, Heading } from "@/components/couple-ui";
+import { InviteList } from "@/components/invite-list";
+import { THEME_LIST } from "@/lib/themes";
+
+export const metadata: Metadata = { title: "Thiệp của tôi · SayHello", robots: { index: false } };
+
+export default function ManagePage() {
+  const themes = THEME_LIST.map((entry) => ({
+    id: entry.id,
+    name: entry.theme.name,
+    poster: existsSync(join(process.cwd(), "public", "posters", `${entry.id}.jpg`)) ? `/posters/${entry.id}.jpg` : entry.preview,
+  }));
+  return (
+    <CoupleShell wide>
+      <Heading>Thiệp của tôi</Heading>
+      <InviteList themes={themes} />
+    </CoupleShell>
+  );
+}
