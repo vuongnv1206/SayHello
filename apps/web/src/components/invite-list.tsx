@@ -46,21 +46,65 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
     }
   }
 
-  if (error) return <p role="alert" className="text-[17px] text-[#F0A08A]">{error}</p>;
-  if (!items) return <p role="status" className="text-[17px] text-[#C9BCA6]">Đang tải...</p>;
+  if (error) {
+    return (
+      <p role="alert" className="rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-3 text-[15px] text-[#F0A08A]">
+        {error}
+      </p>
+    );
+  }
+  if (!items) {
+    return (
+      <div role="status" className={`${card} flex items-center gap-3 text-[16px] text-[#C9BCA6]`}>
+        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#D9A86C]/30 border-t-[#D9A86C]" />
+        Đang tải danh sách thiệp...
+      </div>
+    );
+  }
+
+  const initial = (email.trim()[0] || "S").toUpperCase();
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-[15px] text-[#A89B86]">
-        <span>Đang đăng nhập: <b className="font-medium text-[#E9DFCD] [overflow-wrap:anywhere]">{email}</b></span>
-        <button type="button" onClick={logout} className="min-h-[44px] px-1 underline underline-offset-4 hover:text-[#F4EDE1]">Đăng xuất</button>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.025] px-4 py-3 sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#D9A86C]/40 bg-[#D9A86C]/15 text-[14px] font-semibold text-[#D9A86C]">
+            {initial}
+          </span>
+          <div className="min-w-0">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-[#8F8372]">Tài khoản</p>
+            <p className="truncate text-[14px] font-medium text-[#E9DFCD]">{email}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          {items.length > 0 && items.length < LIMIT && (
+            <a href="/tao-thiep/" className="inline-flex min-h-[40px] items-center rounded-full bg-[#D9A86C]/15 px-4 text-[13px] font-medium text-[#D9A86C] transition-colors hover:bg-[#D9A86C] hover:text-[#1A140F]">
+              + Tạo thiệp mới
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={logout}
+            className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/14 px-4 text-[13px] text-[#C9BCA6] transition-colors hover:border-[#F4EDE1]/35 hover:text-[#F4EDE1]"
+          >
+            Đăng xuất
+          </button>
+        </div>
       </div>
 
       {items.length === 0 ? (
-        <div className={`${card} text-center`}>
-          <p className="font-[family-name:var(--font-serif)] text-[30px] leading-tight">Bạn chưa có thiệp nào</p>
-          <p className="mx-auto mt-3 max-w-md text-[17px] text-[#C9BCA6]">Chọn mẫu, điền tên và ngày cưới là có ngay đường dẫn để gửi khách.</p>
-          <a href="/tao-thiep/" className={`${primary} mt-6`}>Tạo thiệp đầu tiên</a>
+        <div className={`${card} py-12 text-center`}>
+          <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-[#D9A86C]/30 bg-[#D9A86C]/10 text-[#D9A86C]">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+              <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M8 8.5H16M8 12.5H13M8 16.5H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </div>
+          <p className="font-[family-name:var(--font-serif)] text-[32px] leading-tight text-[#F4EDE1]">Bạn chưa có thiệp nào</p>
+          <p className="mx-auto mt-3 max-w-md text-[16px] leading-relaxed text-[#C9BCA6]">
+            Chọn mẫu, điền tên hai bạn và ngày cưới là có ngay đường dẫn riêng để gửi khách qua Zalo.
+          </p>
+          <a href="/tao-thiep/" className={`${primary} mt-7`}>Tạo thiệp đầu tiên</a>
         </div>
       ) : (
         <>
@@ -69,26 +113,65 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
               const theme = themes.find((t) => t.id === item.theme);
               const pair = `${item.content.groom?.short || ""} & ${item.content.bride?.short || ""}`;
               return (
-                <li key={item.slug} className={`${card} flex gap-4 sm:gap-6`}>
+                <li key={item.slug} className={`${card} flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6`}>
                   {theme && (
                     // eslint-disable-next-line @next/next/no-img-element -- ảnh chụp sẵn của mẫu
-                    <img src={theme.poster} alt="" width={600} height={1233} loading="lazy" className="aspect-[600/1233] w-[84px] shrink-0 self-start rounded-xl object-cover object-top sm:w-[112px]" />
+                    <img
+                      src={theme.poster}
+                      alt=""
+                      width={600}
+                      height={1233}
+                      loading="lazy"
+                      className="aspect-[600/1233] w-[96px] shrink-0 self-start rounded-xl border border-[#F4EDE1]/12 object-cover object-top shadow-[0_12px_28px_rgba(0,0,0,0.45)] sm:w-[116px]"
+                    />
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <h2 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight [overflow-wrap:anywhere]">{pair}</h2>
-                      <span className={`rounded-full px-3 py-0.5 text-[13px] ${item.published ? "bg-[#D9A86C]/15 text-[#D9A86C]" : "bg-white/10 text-[#C9BCA6]"}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-[#F4EDE1] [overflow-wrap:anywhere] sm:text-[32px]">
+                        {pair}
+                      </h2>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium ${
+                          item.published
+                            ? "border-[#D9A86C]/35 bg-[#D9A86C]/12 text-[#D9A86C]"
+                            : "border-[#F4EDE1]/15 bg-white/[0.05] text-[#C9BCA6]"
+                        }`}
+                      >
+                        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${item.published ? "bg-[#D9A86C]" : "bg-[#8F8372]"}`} />
                         {item.published ? "Đã công khai" : "Chưa công khai"}
                       </span>
                     </div>
-                    <p className="mt-1 text-[15px] text-[#A89B86]">Mẫu {theme?.name || item.theme} · {when(item.content.date)}</p>
-                    <p className="mt-1 text-[15px] text-[#C9BCA6]">{item.rsvp_count} xác nhận · {item.wish_count} lời chúc</p>
-                    <p className="mt-1 text-[14px] text-[#A89B86] [overflow-wrap:anywhere]">/t/{item.slug}/</p>
-                    <div className="mt-4 flex flex-wrap gap-2.5">
-                      <a href={`/t/${item.slug}/`} className={primary.replace("min-h-[52px]", "min-h-[44px]").replace("px-8", "px-6")}>{item.published ? "Mở thiệp" : "Xem thử"}</a>
-                      <a href={`/quan-ly/${encodeURIComponent(item.slug)}/`} className={ghost}>Xem khách ({item.rsvp_count} hồi âm, {item.wish_count} lời chúc)</a>
-                      <a href={`/tao-thiep/?sua=${encodeURIComponent(item.slug)}`} className={ghost}>Sửa nội dung</a>
-                      <button type="button" onClick={() => copy(item.slug)} className={ghost}>{copied === item.slug ? "Đã chép" : "Chép đường dẫn"}</button>
+
+                    <p className="mt-1.5 text-[14px] text-[#A89B86]">
+                      Mẫu <span className="text-[#D8CCB6]">{theme?.name || item.theme}</span>
+                      {item.content.date ? ` · ${when(item.content.date)}` : ""}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+                      <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/10 bg-[#120F0D]/70 px-3 py-1 text-[#E9DFCD]">
+                        {item.rsvp_count} xác nhận · {item.wish_count} lời chúc
+                      </span>
+                      <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/8 bg-white/[0.02] px-3 py-1 font-mono text-[12px] text-[#A89B86] [overflow-wrap:anywhere]">
+                        /t/{item.slug}/
+                      </span>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-2.5 border-t border-[#F4EDE1]/8 pt-4">
+                      <a
+                        href={`/t/${item.slug}/`}
+                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#E2B57B] to-[#D19E5E] px-5 text-[14px] font-semibold text-[#1A140F] shadow-[0_8px_20px_rgba(217,168,108,0.2)] transition-all hover:-translate-y-0.5 hover:from-[#EAC18B] hover:to-[#D9A86C]"
+                      >
+                        {item.published ? "Mở thiệp" : "Xem thử"}
+                      </a>
+                      <a href={`/quan-ly/${encodeURIComponent(item.slug)}/`} className={`${ghost} !min-h-[42px] !px-4`}>
+                        Xem khách ({item.rsvp_count} hồi âm, {item.wish_count} lời chúc)
+                      </a>
+                      <a href={`/tao-thiep/?sua=${encodeURIComponent(item.slug)}`} className={`${ghost} !min-h-[42px] !px-4`}>
+                        Sửa nội dung
+                      </a>
+                      <button type="button" onClick={() => copy(item.slug)} className={`${ghost} !min-h-[42px] !px-4`}>
+                        {copied === item.slug ? "✓ Đã chép" : "Chép đường dẫn"}
+                      </button>
                     </div>
                   </div>
                 </li>
@@ -98,7 +181,7 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
           {items.length < LIMIT ? (
             <a href="/tao-thiep/" className={`${ghost} mt-8`}>+ Tạo thêm thiệp</a>
           ) : (
-            <p className="mt-8 text-[15px] text-[#A89B86]">Bạn đã tạo đủ {LIMIT} thiệp, mức tối đa của mỗi tài khoản.</p>
+            <p className="mt-8 text-[14px] text-[#A89B86]">Bạn đã tạo đủ {LIMIT} thiệp, mức tối đa của mỗi tài khoản.</p>
           )}
         </>
       )}

@@ -306,7 +306,7 @@ function TextControl({
       <label htmlFor={inputId} className="text-[13px] font-medium tracking-wide text-[#D8CCB6]">
         {label}
       </label>
-      <div className="relative flex min-h-[52px] items-center rounded-2xl border border-[#F4EDE1]/16 bg-[#120F0D]/90 transition-all duration-200 hover:border-[#D9A86C]/50 focus-within:border-[#D9A86C] focus-within:ring-2 focus-within:ring-[#D9A86C]/25">
+      <div className="relative flex min-h-[52px] items-center rounded-2xl border border-[#F4EDE1]/16 bg-[#120F0D]/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-200 hover:border-[#D9A86C]/50 focus-within:border-[#D9A86C] focus-within:bg-[#171310] focus-within:ring-2 focus-within:ring-[#D9A86C]/25">
         <input
           id={inputId}
           type="text"

@@ -24,6 +24,16 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Tinh chỉnh ô chọn ngày giờ trên nền tối */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.15s ease;
+}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 /* Quầng sáng ấm trôi chậm một lượt sau lưng trang chủ */
 .trang-chu {
   position: relative;

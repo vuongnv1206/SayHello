@@ -35,9 +35,38 @@ export default function HomePage() {
   return (
     <NamesProvider>
       <div className={`${serif.variable} trang-chu min-h-screen w-full overflow-x-clip bg-[#14110F] text-[#F4EDE1]`}>
-        <header className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-20">
+        <nav aria-label="Điều hướng chính" className="sticky top-0 z-30 border-b border-[#F4EDE1]/8 bg-[#14110F]/85 backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+            <Link href="/" className="inline-flex min-h-[44px] items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.38em] text-[#D9A86C]">
+              <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#D9A86C] shadow-[0_0_10px_rgba(217,168,108,0.65)]" />
+              SayHello
+            </Link>
+            <div className="flex items-center gap-1 sm:gap-2">
+              <a
+                href="#mau"
+                className="inline-flex min-h-[40px] items-center rounded-full px-3.5 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1]"
+              >
+                Mẫu thiệp
+              </a>
+              <a
+                href="#quy-trinh"
+                className="hidden min-h-[40px] items-center rounded-full px-3.5 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1] sm:inline-flex"
+              >
+                Quy trình
+              </a>
+              <Link
+                href="/quan-ly/"
+                className="inline-flex min-h-[40px] items-center rounded-full border border-[#D9A86C]/40 bg-[#D9A86C]/10 px-4 text-[14px] font-medium text-[#D9A86C] transition-colors hover:border-[#D9A86C] hover:bg-[#D9A86C] hover:text-[#1A140F]"
+              >
+                Thiệp của tôi
+              </Link>
+            </div>
+          </div>
+        </nav>
+
+        <header className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-16">
           <div>
-            <p className="text-[13px] uppercase tracking-[0.42em] text-[#D9A86C]">SayHello</p>
+            <p className="text-[13px] uppercase tracking-[0.42em] text-[#D9A86C]">Thiệp cưới trực tuyến</p>
             <h1 className="mt-5 font-[family-name:var(--font-serif)] text-[clamp(46px,9vw,92px)] font-medium leading-[1.02] tracking-[-0.015em]">
               Mỗi tấm thiệp, <em className="text-[#D9A86C]">một câu chuyện</em>.
             </h1>
@@ -45,19 +74,21 @@ export default function HomePage() {
               Thiệp cưới online mở ra như một món quà: chữ Song Hỷ ghép đôi, cổng hoa nở,
               tấm voan vén lên, xe hoa chạy tới tiệc. Khách hồi âm và gửi lời chúc ngay trên điện thoại.
             </p>
-            <a
-              href="#mau"
-              className="mt-8 inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#D9A86C] px-8 text-[16px] font-medium text-[#1A140F] shadow-[0_14px_34px_rgba(217,168,108,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E4B87E]"
-            >
-              Xem {ORDERED.length} mẫu thiệp
-              <span aria-hidden="true">↓</span>
-            </a>
-            <Link
-              href="/quan-ly/"
-              className="ml-3 mt-8 inline-flex min-h-[52px] items-center rounded-full border border-[#F4EDE1]/20 px-7 text-[16px] text-[#F4EDE1] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C]"
-            >
-              Tạo thiệp của bạn
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#mau"
+                className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-gradient-to-b from-[#E2B57B] to-[#D19E5E] px-8 text-[16px] font-semibold text-[#1A140F] shadow-[0_14px_34px_rgba(217,168,108,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#EAC18B] hover:to-[#D9A86C]"
+              >
+                Xem {ORDERED.length} mẫu thiệp
+                <span aria-hidden="true">↓</span>
+              </a>
+              <Link
+                href="/quan-ly/"
+                className="inline-flex min-h-[52px] items-center rounded-full border border-[#F4EDE1]/18 bg-white/[0.02] px-7 text-[16px] font-medium text-[#F4EDE1] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C]"
+              >
+                Tạo thiệp của bạn
+              </Link>
+            </div>
           </div>
           <div className="flex items-center justify-center">
             {hero.map((entry, index) => (
@@ -148,7 +179,7 @@ export default function HomePage() {
           </div>
         </main>
 
-        <section className="mx-auto grid w-full max-w-6xl gap-10 border-t border-[#F4EDE1]/10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4" aria-label="Quy trình">
+        <section id="quy-trinh" className="mx-auto grid w-full max-w-6xl gap-10 border-t border-[#F4EDE1]/10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4" aria-label="Quy trình">
           {STEPS.map(([number, title, text]) => (
             <div key={number}>
               <b className="block font-[family-name:var(--font-serif)] text-[54px] font-medium italic leading-none text-[#D9A86C]">{number}</b>

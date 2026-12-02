@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Xác nhận đăng nhập · SayHell
 export default function ConfirmPage() {
   return (
     <CoupleShell>
-      <Heading>Xác nhận đăng nhập</Heading>
+      <Heading eyebrow="Bảo mật một lần">Xác nhận đăng nhập</Heading>
       <ConfirmLogin />
     </CoupleShell>
   );

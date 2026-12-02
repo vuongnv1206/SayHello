@@ -21,7 +21,7 @@ export default function CreatePage() {
     }));
   return (
     <CoupleShell wide>
-      <Heading note="Chọn mẫu, điền thông tin. Lưu xong, bạn có đường dẫn để gửi khách qua Zalo.">Tạo thiệp cưới</Heading>
+      <Heading eyebrow="Trình thiết kế thiệp" note="Chọn mẫu, điền thông tin. Lưu xong, bạn có đường dẫn để gửi khách qua Zalo.">Tạo thiệp cưới</Heading>
       <InviteEditor themes={themes} banks={[...BANKS]} />
     </CoupleShell>
   );

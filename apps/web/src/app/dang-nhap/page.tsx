@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Đăng nhập · SayHello", robots: 
 export default function LoginPage() {
   return (
     <CoupleShell>
-      <Heading note="Nhập email để vào trang tạo và quản lý thiệp cưới của bạn.">Đăng nhập</Heading>
+      <Heading eyebrow="Tài khoản cặp đôi" note="Nhập email để vào trang tạo và quản lý thiệp cưới của bạn.">Đăng nhập</Heading>
       <LoginForm />
     </CoupleShell>
   );

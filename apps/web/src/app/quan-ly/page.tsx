@@ -15,7 +15,7 @@ export default function ManagePage() {
   }));
   return (
     <CoupleShell wide>
-      <Heading>Thiệp của tôi</Heading>
+      <Heading eyebrow="Bảng điều khiển" note="Quản lý nội dung thiệp, theo dõi khách xác nhận tham dự và lời chúc.">Thiệp của tôi</Heading>
       <InviteList themes={themes} />
     </CoupleShell>
   );
