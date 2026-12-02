@@ -1,0 +1,94 @@
+{
+  "slug": "demo-song-hy",
+  "groom": {
+    "short": "Gia Bảo",
+    "full": "Phạm Gia Bảo"
+  },
+  "bride": {
+    "short": "Khánh Vy",
+    "full": "Nguyễn Khánh Vy"
+  },
+  "order": "groom-first",
+  "city": "Hải Dương",
+  "date": "2027-03-14T10:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Phạm Quang Huy",
+      "mother": "Vũ Thị Hạnh",
+      "address": "Thôn Đông, Xã Thanh Hà,\nTỉnh Hải Dương"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Nguyễn Văn Sơn",
+      "mother": "Đỗ Thị Lan",
+      "address": "Thôn Tây, Xã Nam Sách,\nTỉnh Hải Dương"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ vu quy",
+      "date": "2027-03-13T09:00:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Thôn Tây, Xã Nam Sách, Tỉnh Hải Dương",
+      "lunar": "Nhằm ngày 6 tháng 2 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-03-14T10:30:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "Thôn Đông, Xã Thanh Hà, Tỉnh Hải Dương",
+      "main": true,
+      "lunar": "Nhằm ngày 7 tháng 2 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Nhà trai",
+      "address": "Thôn Đông, Xã Thanh Hà, Tỉnh Hải Dương"
+    },
+    {
+      "label": "Nhà gái",
+      "address": "Thôn Tây, Xã Nam Sách, Tỉnh Hải Dương"
+    }
+  ],
+  "images": {
+    "hero": "images/anh5.jpg",
+    "invite": "images/anh2.jpg",
+    "couple": "images/anh4.jpg",
+    "thanks": "images/anh6.jpg",
+    "album": [
+      "images/anh1.jpg",
+      "images/anh3.jpg"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/binh-minh.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "PHAM GIA BAO"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "NGUYEN KHANH VY"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời họ nhà gái",
+      "events": [
+        0
+      ],
+      "note": "Xe đón họ nhà gái xuất phát lúc 7:00"
+    }
+  ]
+}

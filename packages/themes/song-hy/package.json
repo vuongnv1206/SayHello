@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-song-hy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu song-hy",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

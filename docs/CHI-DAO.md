@@ -25,7 +25,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (26/11/2026, sau khi cấu trúc lại)
 
-- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (6 mẫu).
+- Một bộ mã duy nhất trên `main`: `apps/web`, `packages/engine`, `packages/themes` (7 mẫu).
 - Site tĩnh cũ (10 mẫu, studio, đặt thiệp, bán hàng, Apps Script) đã xoá; còn trong lịch sử git trước lần cấu trúc lại.
 - **Photobooth**: từng được duyệt, ngày 01/12/2026 chủ dự án bỏ ("chủ đề cringe, xấu, hiệu ứng chụp ảnh xấu").
 - **Thẻ Lên Máy Bay**, **Album Nhạc**: đã dựng thành mẫu, mỗi mẫu 4 chủ đề, đang chờ chủ dự án duyệt. Bản thử gốc còn ở `prototypes/` để đối chiếu.
@@ -122,3 +122,4 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án: "Push, tất cả mẫu". Đã đẩy, rồi ba subagent dựng nốt `khan-voan`, `duong-ruoc-dau`, `vuon-trang`; sáu bản thử đều đã thành mẫu.
 - Bộ máy: "Chỉ đường" trong Thông tin nhanh lọc theo nhóm khách.
 - Đã tạo dự án Supabase `sayhello` và chạy migration; kiểm tra quyền đạt, không có cảnh báo bảo mật hay hiệu năng. Tên file migration đổi theo số phiên bản trên Supabase.
+- Chủ dự án: sáu mẫu "xấu", cần cảnh mở thiệp cho mọi mẫu, hiệu ứng lướt phải chạy lại mỗi lần. Đã làm lại Hỷ Khối, Tháp Ly, Khăn Voan, Giờ Lành; nâng Vườn Trắng, Đường Rước Dâu; bộ máy có `reveal()`. Thêm mẫu thứ 7 `song-hy` (Song Hỷ Gốc: thiệp gốc đầu dự án, ảnh và chữ tự tạo, lưu làm kỷ niệm và để bán).

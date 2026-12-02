@@ -9,6 +9,8 @@ import hyKhoiTheme from "../../../../packages/themes/hy-khoi/theme.js";
 import hyKhoiDemo from "../../../../packages/themes/hy-khoi/demo.json";
 import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
 import khanVoanDemo from "../../../../packages/themes/khan-voan/demo.json";
+import songHyTheme from "../../../../packages/themes/song-hy/theme.js";
+import songHyDemo from "../../../../packages/themes/song-hy/demo.json";
 import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
 import thapLyDemo from "../../../../packages/themes/thap-ly/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
@@ -42,6 +44,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: khanVoanDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/khan-voan/",
     preview: "/_e/themes/khan-voan/images/xem-truoc.jpg",
+  },
+  "song-hy": {
+    id: "song-hy",
+    theme: songHyTheme as unknown as ThemeSpec,
+    demo: songHyDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/song-hy/",
+    preview: "/_e/themes/song-hy/images/xem-truoc.jpg",
   },
   "thap-ly": {
     id: "thap-ly",

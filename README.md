@@ -15,16 +15,17 @@ tests/               smoke.mjs và bộ kiểm thử Playwright e2e/
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (6)
+## Mẫu thiệp (7)
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu |
 |---|---|---|
-| Hỷ Khối `hy-khoi` | Ghép chữ Song Hỷ | `son-nga`, `man-chin`, `ngoc-bich` |
-| Vườn Trắng `vuon-trang` | Cổng hoa nở | `vuon-xanh`, `dem-lam`, `man-hong` |
-| Tháp Ly `thap-ly` | Rót đầy tháp ly | `xanh-coban`, `ngoc-luc-bao`, `man-chin` |
-| Khăn Voan `khan-voan` | Vén khăn voan | `reu-voan`, `man-chin`, `lam-dem` |
-| Đường Rước Dâu `duong-ruoc-dau` | Xe hoa chạy tới tiệc | `giay-cat`, `son-tham`, `dem-den` |
-| Giờ Lành `gio-lanh` | Kéo mặt trời tới giờ lành | `nang-hue`, `bien-lam`, `sen-hong` |
+| Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
+| Vườn Trắng `vuon-trang` | Cổng vườn mở ra |  |
+| Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
+| Khăn Voan `khan-voan` | Vén voan cưới |  |
+| Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
+| Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
+| Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
 
 ## Chạy và kiểm thử
 
