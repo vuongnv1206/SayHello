@@ -215,12 +215,17 @@ async function checkVestibular(page, tier) {
       if (!isVis(el) || el.closest('.clap, .lever, .pop, .sh-music')) continue;
       const r = el.getBoundingClientRect();
       if (r.width < 40 || r.height < 20) continue;
-      const t = getComputedStyle(el).transform;
+      const cs = getComputedStyle(el);
+      const t = cs.transform;
       if (!t || t === 'none') continue;
+      // Hoạ tiết không chữ, không bấm được (hoa góc, kim chỉ giờ) xoay cố định thì không ảnh hưởng đọc
+      if (cs.pointerEvents === 'none' && !el.textContent.trim()) continue;
       try {
         const m = new DOMMatrix(t);
+        // Lật gương (scaleX(-1)) không phải nghiêng: bỏ phần lật trước khi đo góc xoay
+        const lat = m.a * m.d - m.b * m.c < 0;
         const deg = Math.max(
-          Math.abs(Math.atan2(m.b, m.a) * 180 / Math.PI),
+          Math.abs((lat ? Math.atan2(-m.b, -m.a) : Math.atan2(m.b, m.a)) * 180 / Math.PI),
           Math.abs(Math.asin(Math.max(-1, Math.min(1, m.m13))) * 180 / Math.PI),
           Math.abs(Math.asin(Math.max(-1, Math.min(1, m.m23))) * 180 / Math.PI)
         );

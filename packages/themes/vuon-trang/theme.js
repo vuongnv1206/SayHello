@@ -1,19 +1,21 @@
-// Mẫu "Vườn Trắng": cổng hoa trắng trên nền lá đậm, ảnh cưới trong khung bầu dục.
-//   Bìa: cổng hoa còn e ấp, tên cô dâu chú rể trong lòng cổng. Bấm "Mở thiệp": hoa nở trong lúc bìa mờ dần.
-//   Cảnh đầu giống hệt bìa đã mở. Sau đó: lời mời và lịch, chú rể, cô dâu, thời gian (thẻ treo trên dây),
-//   album, xác nhận tham dự, mừng cưới, sổ lời chúc, lời cảm ơn. Nhánh lá ngăn các phần.
-// Chuyển động: CSS và cánh hoa rơi (ambient), không nạp thư viện. Bản nhẹ đứng yên.
-// Ảnh dùng: images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một lần).
-import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, ambient, mapUrl, qrUrl, parts } from '@sayhello/engine';
-import { CONG_HOA, NHANH, CAI_HOA, DAY_LA } from './hoa.js';
+// Mẫu "Vườn Trắng": cổng vườn sắt trắng uốn hoa, mở vào khu vườn cưới.
+//   Bìa: bờ cây xanh rêu, hai cánh cổng đang khép, vòng hoa mang chữ lồng làm khoá.
+//   Bấm "Mở thiệp": vòng hoa bung, hai cánh cổng mở 3D, hoa nở, cánh bay, ảnh cưới trong vòm lớn dần ra cả màn hình.
+//   Thiệp: ảnh lớn đầu trang, lời mời và lịch, chú rể, cô dâu, thời gian và địa điểm, album, xác nhận,
+//   mừng cưới, sổ lời chúc, lời cảm ơn. Mỗi lần lướt tới (xuống hoặc lên) hoa và khối chữ diễn lại.
+// Hoa lá là ảnh trong art/ (vẽ bằng tools/ve-anh.mjs). Bản nhẹ đứng yên.
+// Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
+import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { CANH_CONG } from './cong.js';
 
-// SVG tĩnh do hoa.js tự sinh, không chứa dữ liệu thiệp
-const cong = raw(CONG_HOA), nhanh = raw(NHANH), caiHoa = raw(CAI_HOA), dayLa = raw(DAY_LA);
+// SVG tĩnh do cong.js tự sinh, không chứa dữ liệu thiệp
+const canhCong = raw(CANH_CONG);
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = p => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
 const gioCua = iso => { const p = parts(iso); return p && /T\d{2}:/.test(iso) ? `${p.h}:${p.mi}` : ''; };
+const chuDau = ten => (String(ten).trim().normalize('NFC').split(/\s+/).at(-1) || '').slice(0, 1).toUpperCase();
 
 // Thứ tự hai người theo thiệp (nhà trai hoặc nhà gái đứng trước)
 const thuTu = ctx => (ctx.data.order === 'bride-first' ? ['bride', 'groom'] : ['groom', 'bride']);
@@ -25,24 +27,41 @@ function giaDinh(ctx, vai) {
   return ctx.families[thuTu(ctx).indexOf(vai)] || null;
 }
 
-// Mỗi ảnh một chỗ: chú rể, cô dâu, lời cảm ơn lấy ảnh riêng; album chỉ gồm những ảnh còn lại
+// Mỗi ảnh một chỗ: đầu trang, chú rể, cô dâu, lời cảm ơn lấy ảnh riêng; album chỉ gồm những ảnh còn lại
 function chiaAnh(ctx) {
   const rieng = k => (ctx.data.images?.[k] ? ctx.img(k) : '');
-  let groom = rieng('groom'), bride = rieng('bride'), thanks = rieng('thanks');
-  if (bride === groom) bride = '';
-  if (thanks === groom || thanks === bride) thanks = '';
-  const kho = [...new Set(ctx.album)].filter(s => s !== groom && s !== bride && s !== thanks);
+  const dung = new Set();
+  const nhan = s => (s && !dung.has(s) ? (dung.add(s), s) : '');
+  let hero = nhan(rieng('hero'));
+  let groom = nhan(rieng('groom'));
+  let bride = nhan(rieng('bride'));
+  let thanks = nhan(rieng('thanks'));
+  const kho = [...new Set(ctx.album)].filter(s => !dung.has(s));
+  hero ||= kho.shift() || '';
   groom ||= kho.shift() || '';
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { groom, bride, thanks, album: kho };
+  return { hero, groom, bride, thanks, album: kho };
 }
 
-const khungAnh = (src, alt, cls = '') => html`
-  <figure class="vt-bau vt-troi ${cls}"><div class="vt-anh"><img src="${src}" alt="${alt}" loading="lazy"></div>${caiHoa}</figure>`;
+/* ---------- Mảnh hoa lá (ảnh nền CSS) ---------- */
+const hoa = cls => html`<span class="vt-hoa ${cls}" aria-hidden="true"></span>`;
+// Dải hoa ngăn phần: hai nửa bung ra mỗi lần lướt tới
+const giai = () => html`<div class="vt-giai vt-r r-no" aria-hidden="true"><span></span></div>`;
+const tieuDe = (chu, phu = '') => html`
+  <header class="vt-tieu vt-r r-to">
+    ${hoa('vt-nhanh-nho')}
+    <h2>${chu}</h2>
+    ${phu ? html`<p>${phu}</p>` : ''}
+  </header>`;
 
-/* ---------- Bìa và cảnh đầu ---------- */
-// Chữ trong lòng cổng của một buổi lễ: ngày, rồi giờ và nơi
+/* ---------- Tên, ngày, nơi ---------- */
+const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="vt-tu">${w}</span>`);
+const doiTen = ({ names: n }) => html`<span class="vt-ten-1">${tungTu(n.first)}</span> <i>và</i> <span class="vt-ten-2">${tungTu(n.second)}</span>`;
+// Cỡ chữ tên: tên ngắn to, tên dài nhỏ lại và xuống dòng theo từng chữ
+const coTen = ({ names: n }) => Math.max(9, ...[n.first, n.second].map(ten => Math.min(doDai(ten), Math.max(11, ...String(ten).split(/\s+/).map(doDai)))));
+
+// Chữ của một buổi lễ trên bìa và màn đầu
 function chuBuoi(ctx, e) {
   const when = e?.date || ctx.date;
   const p = parts(when);
@@ -50,102 +69,108 @@ function chuBuoi(ctx, e) {
   const tp = ctx.city && !noi.includes(ctx.city) ? ctx.city : '';
   const gio = gioCua(when);
   return {
-    ngay: p ? `${p.d} tháng ${p.mo}, ${p.y}` : '',
+    ngay: p ? `${p.weekday}, ${p.dd}.${p.mm}.${p.y}` : '',
+    thu: p?.weekday || '',
+    so: p ? String(p.d) : '',
+    thang: p ? `Tháng ${p.mo}` : '',
+    nam: p ? String(p.y) : '',
     gio: gio ? `Lúc ${gio}` : '',
     noi: noi && tp ? `${noi},` : noi,
     tp,
   };
 }
+const dienBuoi = ctx => JSON.stringify(ctx.events.map(e => chuBuoi(ctx, e)));
+const o = (chu, ten, tag = 'span') => (tag === 'b' ? html`<b data-o="${ten}">${chu[ten]}</b>` : html`<span data-o="${ten}">${chu[ten]}</span>`);
 
-const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="vt-tu">${w}</span>`);
-
-// Hai cảnh dùng chung một khung để hai lớp chồng khít khi bìa mờ đi
-function trangCong(ctx, { bia, nut }) {
-  const { names: n, main, events, texts: t } = ctx;
-  const chu = chuBuoi(ctx, main);
-  // Cỡ chữ tên: tên ngắn nằm một dòng, tên dài xuống dòng theo từng chữ
-  const dai = Math.max(10, ...[n.first, n.second].map(ten => Math.min(doDai(ten), Math.max(12, ...String(ten).split(/\s+/).map(doDai)))));
-  const doi = html`<span class="vt-ten-1">${tungTu(n.first)}</span> <i>và</i> <span class="vt-ten-2">${tungTu(n.second)}</span>`;
-  return html`
-  <div class="vt-bia" data-chinh="${events.indexOf(main)}" data-buoi="${JSON.stringify(events.map(e => chuBuoi(ctx, e)))}">
-    <div class="vt-moi">
-      <p>${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
-      <p class="vt-toi">${t.inviteLine}</p>
-      ${nhanh}
-    </div>
-    <div class="vt-cong">
-      <div class="vt-khung${bia ? ' vt-e' : ''}">
-        ${cong}
-        <div class="vt-ten" style="--dai:${dai}">
-          <div class="vt-ruot">
-            <p class="vt-le">${t.ceremony}</p>
-            ${bia ? html`<p class="vt-doi">${doi}</p>` : html`<h1 class="vt-doi">${doi}</h1>`}
-            <p class="vt-ngay" data-o="ngay">${chu.ngay}</p>
-            <p class="vt-noi"><span class="vt-gio-bia" data-o="gio">${chu.gio}</span> <span class="vt-cho-bia"><span data-o="noi">${chu.noi}</span> <span data-o="tp">${chu.tp}</span></span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    ${nut}
-  </div>`;
-}
-
-// Khách theo nhóm không được mời buổi chính: bìa ghi buổi đầu tiên họ được mời
+// Khách theo nhóm không được mời buổi chính: bìa và màn đầu ghi buổi đầu tiên họ được mời
 function theoNhom(root, ctx) {
-  const bia = root.querySelector('.vt-bia');
+  const khung = root.querySelector('[data-buoi]');
   const moi = ctx.group?.events || [];
-  if (!bia || !moi.length || moi.includes(+bia.dataset.chinh)) return;
-  const ds = JSON.parse(bia.dataset.buoi || '[]');
+  if (!khung || !moi.length || moi.includes(+khung.dataset.chinh)) return;
+  const ds = JSON.parse(khung.dataset.buoi || '[]');
   const chu = ds[[...moi].sort((a, b) => a - b).find(i => ds[i])];
   if (!chu) return;
-  for (const o of ['ngay', 'gio', 'noi', 'tp']) {
-    const el = bia.querySelector(`[data-o="${o}"]`);
-    if (el) el.textContent = chu[o];
+  khung.querySelectorAll('[data-o]').forEach(el => { el.textContent = chu[el.dataset.o] ?? ''; });
+}
+
+/* ---------- Cảnh mở cổng ---------- */
+const NGHI_THUC = 1850;
+function cuaVuon(el, ctx) {
+  const bia = el.querySelector('.vt-bia');
+  let hen = 0;
+  const vao = () => { clearTimeout(hen); ctx.open(); };
+  el.querySelector('[data-skip]')?.addEventListener('click', vao);
+  el.querySelector('[data-open]')?.addEventListener('click', () => {
+    if (ctx.reduced || !bia) return vao();
+    if (bia.classList.contains('vt-mo')) return;
+    // Khung ảnh toàn màn hình bắt đầu đúng bằng ô vòm trong cổng rồi lớn ra
+    const r = bia.querySelector('.vt-long')?.getBoundingClientRect();
+    const tran = bia.querySelector('.vt-tran')?.getBoundingClientRect();
+    const goc = bia.getBoundingClientRect();
+    if (r) {
+      const dat = (k, v) => bia.style.setProperty(k, `${Math.round(v)}px`);
+      const t = tran?.width ? tran : goc;
+      dat('--ct', r.top - t.top); dat('--cl', r.left - t.left); dat('--cr', t.right - r.right); dat('--cb', t.bottom - r.bottom); dat('--cv', r.width / 2);
+      dat('--tx', r.left - goc.left + r.width / 2); dat('--ty', r.top - goc.top + r.height / 2);
+    }
+    tungCanh(bia);
+    bia.classList.add('vt-mo');
+    hen = setTimeout(vao, NGHI_THUC);
+  });
+}
+
+// Cánh hoa và đốm sáng bung ra từ giữa cổng đúng lúc cổng mở
+function tungCanh(bia) {
+  const lop = bia.querySelector('.vt-bung');
+  if (!lop || lop.childElementCount) return;
+  for (let i = 0; i < 56; i++) {
+    const m = document.createElement('i');
+    const goc = i * 2.39996, xa = 100 + (i * 53) % 240;
+    m.style.setProperty('--dx', `${Math.round(Math.cos(goc) * xa)}px`);
+    m.style.setProperty('--dy', `${Math.round(Math.sin(goc) * xa * 1.35 + 40)}px`);
+    m.style.setProperty('--q', `${(i * 97) % 540 - 270}deg`);
+    m.style.setProperty('--co', `${11 + (i * 31) % 17}px`);
+    m.style.setProperty('--tr', `${(i * 37) % 260}ms`);
+    if (i % 5 === 0) m.className = 'sang';
+    else if (i % 3 === 0) m.className = 'phan';
+    lop.append(m);
   }
 }
 
-// Thu nhỏ chữ khi tên hoặc nơi chốn dài hơn lòng cổng (mọi phông, mọi khổ màn hình)
-function vuaCong(root) {
-  const o = root.querySelector('.vt-ten'), ruot = o?.firstElementChild;
-  if (!ruot) return;
-  const chinh = () => {
-    o.style.removeProperty('--thu');
-    if (!o.clientWidth) return;
-    const tran = () => ruot.offsetHeight > o.clientHeight + 1 || [...ruot.querySelectorAll('.vt-tu')].some(x => x.offsetWidth > ruot.clientWidth + 1);
-    for (let thu = .95; thu > .45 && tran(); thu -= .05) o.style.setProperty('--thu', thu.toFixed(2));
-    o.classList.toggle('vt-chat', tran());
+/* ---------- Chuyển động theo cuộn: ảnh lớn và hoa trôi chậm hơn trang (chỉ transform) ---------- */
+function troiTheoCuon(ctx) {
+  if (ctx.reduced || typeof requestAnimationFrame !== 'function') return;
+  const ds = [...document.querySelectorAll('.theme-vuon-trang .sh-scene .vt-cuon')];
+  let cho = false;
+  const ve = () => {
+    cho = false;
+    if (ctx.reduced) { ds.forEach(x => x.style.removeProperty('--p')); return; }
+    const cao = innerHeight || 1;
+    for (const x of ds) {
+      const r = x.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > cao + 80) continue;
+      // Màn đầu tính từ đỉnh trang, các khối khác tính từ giữa màn hình
+      const p = x.dataset.cuon === 'dau' ? -r.top / cao : (cao / 2 - (r.top + r.height / 2)) / cao;
+      x.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+    }
   };
-  chinh();
-  document.fonts?.ready.then(chinh);
-  document.fonts?.addEventListener?.('loadingdone', chinh);
-  addEventListener('resize', chinh, { passive: true });
+  const goi = () => { if (!cho) { cho = true; requestAnimationFrame(ve); } };
+  addEventListener('scroll', goi, { passive: true });
+  addEventListener('resize', goi, { passive: true });
+  ctx.on('open', goi);
+  ctx.on('motion', goi);
+  goi();
 }
 
-/* ---------- Chuyển động khi cuộn ---------- */
-// Khung ảnh, nhánh lá, thẻ treo nở ra khi cuộn tới (chỉ đổi vị trí và cỡ, chữ luôn rõ).
-// Cảnh nằm ngoài màn hình thì tạm dừng lá lay để đỡ tốn máy.
-function chuyenDong(ctx) {
-  if (ctx.reduced || !('IntersectionObserver' in window)) return;
-  // Cảnh đầu giữ nguyên để khớp với bìa đang mờ dần
-  const ds = [...document.querySelectorAll('.theme-vuon-trang .sh-scene:not(#thiep) .vt-troi')];
-  const hien = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.remove('vt-cho');
-    hien.unobserve(e.target);
-  }), { threshold: .12 });
-  ds.forEach(el => { el.classList.add('vt-cho'); hien.observe(el); });
-  const xem = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vt-khuat', !e.isIntersecting)));
-  document.querySelectorAll('.theme-vuon-trang :is(#thiep, #thoi-gian)').forEach(el => xem.observe(el));
-  ctx.on('motion', ({ motion }) => { if (motion === 'lite') ds.forEach(el => el.classList.remove('vt-cho')); });
-}
-
-// Thẻ treo so le: tính lại theo những thẻ khách nhìn thấy (nhóm khách có thể ẩn bớt buổi)
-function soLe(el) {
-  [...el.querySelectorAll('.vt-the')].filter(x => !x.hidden).forEach((x, i) => x.classList.toggle('vt-thap', i % 2 === 1));
+// Phần nằm ngoài màn hình thì tạm dừng hoa lay cho đỡ tốn máy
+function tamDung(ctx) {
+  if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
+  const xem = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vt-khuat', !e.isIntersecting)), { rootMargin: '60px 0px' });
+  document.querySelectorAll('.theme-vuon-trang .sh-scene').forEach(el => xem.observe(el));
 }
 
 /* ---------- Chú rể, cô dâu ---------- */
-function nguoi(ctx, vai, src) {
+function nguoi(ctx, vai, src, thu) {
   const groom = vai === 'groom';
   const p = ctx.data[vai] || {};
   const ten = p.full || p.short;
@@ -154,17 +179,23 @@ function nguoi(ctx, vai, src) {
   const nhan = groom ? 'Chú rể' : 'Cô dâu';
   return html`
   <article class="vt-nguoi ${groom ? 'vt-trai' : 'vt-gai'}">
-    ${src ? khungAnh(src, `${nhan} ${ten}`) : ''}
-    <h2>${nhan}</h2>
-    <p class="vt-ho-ten">${ten}</p>
-    ${cha || me ? html`<p class="vt-con">${cha ? html`<span>Con của ${cha}</span>` : ''} ${me ? html`<span>${cha ? 'và' : 'Con của'} ${me}</span>` : ''}</p>` : ''}
-    ${f?.address ? html`<p>${br(f.address)}</p>` : ''}
+    ${src ? html`
+    <figure class="vt-vom-anh vt-r ${thu ? 'r-phai' : 'r-trai'}">
+      <div class="vt-khung-anh vt-cuon"><img src="${src}" alt="${nhan} ${ten}" loading="lazy"></div>
+      ${hoa('vt-goc vt-goc-a')}${hoa('vt-goc vt-goc-b')}
+    </figure>` : ''}
+    <div class="vt-ly-lich vt-r r-len">
+      <h2>${nhan}</h2>
+      <p class="vt-ho-ten">${ten}</p>
+      ${cha || me ? html`<p class="vt-con">${cha ? html`<span>Con của ${cha}</span>` : ''} ${me ? html`<span>${cha ? 'và' : 'Con của'} ${me}</span>` : ''}</p>` : ''}
+      ${f?.address ? html`<p class="vt-que">${br(f.address)}</p>` : ''}
+    </div>
   </article>`;
 }
 
 /* ---------- Bảng màu ---------- */
 const bang = (id, name, m) => ({
-  id, name, swatch: [m.rung, m.phan, m.trang], themeColor: m.rung,
+  id, name, swatch: [m.reu, m.phan, m.kem], themeColor: m.reu,
   vars: Object.fromEntries(Object.entries(m).map(([k, v]) => [`--vt-${k}`, v])),
 });
 
@@ -175,35 +206,37 @@ export default defineTheme({
   tier: 'premium',
   layout: 'scroll',
   voice: 'trang-trong',
-  themeColor: '#123c2d',
-  fonts: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Lexend:wght@300;400;600&display=swap',
-  tagline: 'Cổng hoa trắng trên nền lá đậm, hoa nở rộ khi khách mở thiệp.',
-  gateMs: 880,
+  themeColor: '#33422e',
+  fonts: 'https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap',
+  tagline: 'Cổng vườn sắt trắng uốn hoa mở ra, ảnh cưới hiện giữa khu vườn.',
+  gateMs: 700,
   moment: {
-    id: 'no-cong-hoa',
-    verb: 'bloom',
-    verbLabel: 'Cổng hoa nở',
+    id: 'mo-cong-vuon',
+    verb: 'open',
+    verbLabel: 'Cổng vườn mở ra',
     trigger: 'click',
-    durationMs: 860,
-    easing: 'cubic-bezier(.2, 1.2, .3, 1)',
+    durationMs: NGHI_THUC,
+    easing: 'cubic-bezier(.55, .05, .2, 1)',
     reducedFallback: 'instant-fade',
   },
-  features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'off', story: 'off' },
+  features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },
   slots: {
     images: {
+      hero: { aspect: '3:4', label: 'Ảnh lớn đầu thiệp' },
       groom: { aspect: '3:4', label: 'Ảnh chú rể' },
       bride: { aspect: '3:4', label: 'Ảnh cô dâu' },
       thanks: { aspect: '3:4', label: 'Ảnh ở lời cảm ơn' },
-      album: { min: 0, ideal: 3, max: 16 },
+      album: { min: 0, ideal: 2, max: 16 },
     },
   },
   palettes: [
-    bang('vuon-xanh', 'Lá đậm', { rung: '#123c2d', trang: '#fbfcf8', phan: '#f0cfc4', la1: '#5d8a64', la2: '#79a47a', la3: '#3f6f50', la4: '#9dbd93', nhuy: '#e8b24f', vien: '#c9d6c4', nhat: '#e3eedf' }),
-    bang('dem-lam', 'Đêm lam', { rung: '#192c4b', trang: '#f9fbfe', phan: '#cfdaf6', la1: '#4f7f8e', la2: '#6d9da6', la3: '#376275', la4: '#9fc2c6', nhuy: '#efc062', vien: '#c3d1e3', nhat: '#e1ebf4' }),
-    bang('man-hong', 'Mận hồng', { rung: '#4d1e36', trang: '#fdf9f6', phan: '#f6c9c8', la1: '#6d8a61', la2: '#8ea67a', la3: '#55724f', la4: '#b3c49b', nhuy: '#e6a94b', vien: '#e3cdc9', nhat: '#f6e7e3' }),
+    bang('vuon-xanh', 'Vườn sớm', { reu: '#35452f', reu2: '#55684a', kem: '#f5efe2', giay: '#fffcf5', phan: '#f3ddd6', hoa: '#8c464b', vang: '#b8934f', chu: '#2f3d2a' }),
+    bang('chieu-hong', 'Chiều hồng', { reu: '#6a3743', reu2: '#9b6069', kem: '#f8eee7', giay: '#fffaf6', phan: '#efd5cc', hoa: '#8a3a44', vang: '#c0955a', chu: '#47282d' }),
+    bang('dem-lam', 'Đêm vườn', { reu: '#1e3036', reu2: '#3a5058', kem: '#f0ede1', giay: '#fcfaf2', phan: '#dde3d4', hoa: '#76465a', vang: '#c4a263', chu: '#1f3036' }),
   ],
   defaults: {
     texts: {
+      moiCuoi: 'Thiệp mời cưới',
       inviteKicker: 'Trân trọng kính mời',
       inviteLine: 'đến dự lễ thành hôn của chúng tôi',
       ceremony: 'Lễ thành hôn',
@@ -213,24 +246,77 @@ export default defineTheme({
   },
 
   scenes: [
-    /* ===== 1. Bìa: cổng hoa chờ nở ===== */
+    /* ===== 1. Bìa: cổng vườn đang khép ===== */
     {
       id: 'bia', kind: 'gate',
-      render: ctx => trangCong(ctx, { bia: true, nut: html`<button type="button" class="vt-nut" data-open>Mở thiệp</button>` }),
+      render: ctx => {
+        const { names: n, texts: t, main, events } = ctx;
+        const chu = chuBuoi(ctx, main);
+        const { hero } = chiaAnh(ctx);
+        const anh = hero ? html`<img src="${hero}" alt="">` : '';
+        return html`
+        <div class="vt-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
+          <header class="vt-dau">
+            <p class="vt-kicker">${t.moiCuoi}</p>
+            <p class="vt-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
+            <p class="vt-ngay-bia">${o(chu, 'ngay')}</p>
+          </header>
+          <div class="vt-khu" aria-hidden="true">
+            <div class="vt-cong">
+              <span class="vt-tru vt-tru-t"></span><span class="vt-tru vt-tru-p"></span>
+              <div class="vt-long${hero ? '' : ' khong-anh'}">${anh}<span class="vt-suong"></span></div>
+              <div class="vt-canh vt-canh-t">${canhCong}</div>
+              <div class="vt-canh vt-canh-p">${canhCong}</div>
+              <span class="vt-vom-hoa"></span>
+              <span class="vt-leo vt-leo-t"></span><span class="vt-leo vt-leo-p"></span>
+              <span class="vt-no n1"></span><span class="vt-no n2"></span><span class="vt-no n3"></span><span class="vt-no n4"></span><span class="vt-no n5"></span><span class="vt-no n6"></span>
+              <div class="vt-khoa"><span class="vt-khoa-vong"></span><span class="vt-khoa-chu"><b class="a">${chuDau(n.first)}</b><i>&amp;</i><b class="z">${chuDau(n.second)}</b></span></div>
+            </div>
+          </div>
+          <footer class="vt-chan">
+            <p class="vt-moi">${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
+            <p class="vt-buoi">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
+            <button type="button" class="vt-nut" data-open data-ritual>Mở thiệp</button>
+            <button type="button" class="vt-bo-qua" data-skip>Xem thiệp ngay</button>
+          </footer>
+          <div class="vt-tran" aria-hidden="true">${anh}</div>
+          <div class="vt-bung" aria-hidden="true"></div>
+          <span class="vt-loe" aria-hidden="true"></span>
+        </div>`;
+      },
       mount(el, ctx) {
         theoNhom(el, ctx);
-        vuaCong(el);
-        el.querySelector('[data-open]')?.addEventListener('click', () => ctx.open());
+        cuaVuon(el, ctx);
       },
     },
 
-    /* ===== 2. Thiệp đã mở ===== */
+    /* ===== 2. Đã vào vườn: ảnh lớn, tên, ngày giờ nơi ===== */
     {
       id: 'thiep', label: 'Thiệp mời', provides: ['when', 'where'],
-      render: ctx => trangCong(ctx, { bia: false, nut: html`<a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a>` }),
+      render: ctx => {
+        const { texts: t, main, events } = ctx;
+        const chu = chuBuoi(ctx, main);
+        const { hero } = chiaAnh(ctx);
+        return html`
+        <div class="vt-hero${hero ? '' : ' khong-anh'}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
+          <figure class="vt-hero-anh vt-cuon" data-cuon="dau">${hero ? html`<img src="${hero}" alt="Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}">` : ''}</figure>
+          <span class="vt-hero-hoa vt-cuon" data-cuon="dau" aria-hidden="true">${hoa('vt-hh-t vt-r r-hoa-t')}${hoa('vt-hh-p vt-r r-hoa-p')}</span>
+          <div class="vt-the-dau">
+            ${hoa('vt-cum-tren vt-r r-no')}
+            <p class="vt-le vt-r r-len">${t.ceremony}</p>
+            <h1 class="vt-doi vt-r r-to" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>
+            <div class="vt-lich-dau vt-r r-len">
+              <p class="vt-thu">${o(chu, 'thu')}</p>
+              <p class="vt-so">${o(chu, 'so', 'b')}</p>
+              <p class="vt-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
+            </div>
+            <p class="vt-noi-dau vt-r r-len">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
+            <p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>
+          </div>
+        </div>`;
+      },
       mount(el, ctx) {
         theoNhom(el, ctx);
-        vuaCong(el);
         el.querySelector('a.vt-nut')?.addEventListener('click', e => {
           const dich = ctx.scene('xac-nhan');
           if (!dich) return;
@@ -238,29 +324,40 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        ambient(ctx, { shape: 'canh', colors: ['var(--vt-trang)', 'var(--vt-phan)', 'var(--vt-trang)'], count: 12 });
-        ctx.on('open', () => chuyenDong(ctx));
+        ambient(ctx, { shape: 'canh', colors: ['var(--vt-giay)', 'var(--vt-phan)', '#e7b4b0'], count: 11 });
+        // Mọi khối trong thiệp diễn lại mỗi lần lướt tới
+        reveal(ctx, '.theme-vuon-trang .sh-scene .vt-r', { step: 110 });
+        troiTheoCuon(ctx);
+        tamDung(ctx);
       },
     },
 
     /* ===== 3. Lời mời và lịch ===== */
     {
-      id: 'loi-moi', label: 'Lễ thành hôn', provides: ['when'],
+      id: 'loi-moi', label: 'Lễ thành hôn', provides: ['when', 'countdown'],
       render: ctx => {
         const { names: n, date, events, main, families } = ctx;
         const p = parts(date);
         const cungNgay = e => e?.lunar && String(e.date).slice(0, 10) === String(date).slice(0, 10);
         const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
         return html`
+        ${giai()}
         <div class="vt-khoi">
-          <h2>${ctx.texts.ceremony}</h2>
-          <p class="vt-cap"><span>${n.firstFull}</span> <i>và</i> <span>${n.secondFull}</span></p>
-          ${p ? html`<p class="vt-ngay-lon">${ngayDu(p)}</p>` : ''}
-          ${am ? html`<p>${am}</p>` : ''}
-          <p class="vt-loi">Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.</p>
-          ${calendar(ctx, { cls: 'vt-troi' })}
-        </div>
-        ${nhanh}`;
+          <p class="vt-kinh vt-r r-len">${ctx.texts.inviteKicker}<b>${ctx.guest('Quý khách')}</b>${ctx.texts.inviteLine}</p>
+          ${tieuDe(ctx.texts.ceremony)}
+          <p class="vt-cap vt-r r-to"><span>${n.firstFull}</span> <i>và</i> <span>${n.secondFull}</span></p>
+          ${p ? html`<p class="vt-ngay-lon vt-r r-len">${ngayDu(p)}</p>` : ''}
+          ${am ? html`<p class="vt-am vt-r r-len">${am}</p>` : ''}
+          <p class="vt-loi vt-r r-len">Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.</p>
+          <div class="vt-lich vt-r r-xoay">
+            ${hoa('vt-lich-hoa')}
+            ${calendar(ctx)}
+          </div>
+          <div class="vt-dem vt-r r-len">
+            <p>Cùng đếm ngược đến ngày vui</p>
+            ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
+          </div>
+        </div>`;
       },
     },
 
@@ -269,27 +366,27 @@ export default defineTheme({
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
       render: ctx => {
         const anh = chiaAnh(ctx);
-        return html`<div class="vt-hai-nguoi">${thuTu(ctx).map(v => nguoi(ctx, v, anh[v]))}</div>`;
+        return html`<div class="vt-hai-nguoi">${thuTu(ctx).map((v, i) => nguoi(ctx, v, anh[v], i))}</div>`;
       },
     },
 
-    /* ===== 5. Thời gian và địa điểm: thẻ treo trên dây ===== */
+    /* ===== 5. Thời gian và địa điểm: biển hoa nối nhau bằng dây leo ===== */
     {
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
       render: ({ events, places, date, city }) => {
         const duong = e => places.find(p => p.address && p.address === e.address)?.url
           || (e.address || e.venue ? mapUrl({ address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') }) : '');
-        // Thiệp chưa khai buổi lễ nào: treo một thẻ ghi ngày cưới
+        // Thiệp chưa khai buổi lễ nào: một biển ghi ngày cưới
         const ds = events.length ? events : [{ title: 'Lễ thành hôn', date, venue: city }];
         return html`
-        <h2>Thời gian và địa điểm</h2>
+        ${tieuDe('Thời gian và địa điểm')}
         <div class="vt-day">
-          ${dayLa}
           ${ds.map((e, i) => {
             const p = parts(e.date), url = events.length ? duong(e) : '';
             return html`
-          <div class="vt-the${i % 2 ? ' vt-thap' : ''}" data-ev="${i}">
-            <article class="vt-bang vt-troi">
+          <div class="vt-the" data-ev="${i}">
+            <article class="vt-bang vt-r ${i % 2 ? 'r-phai' : 'r-trai'}">
+              ${hoa('vt-bang-hoa')}
               ${gioCua(e.date) ? html`<p class="vt-gio">${gioCua(e.date)}</p>` : ''}
               <h3>${e.title}</h3>
               ${p ? html`<p class="vt-ngay-buoi">${p.weekday}, ${p.dd}/${p.mm}/${p.y}</p>` : ''}
@@ -297,7 +394,7 @@ export default defineTheme({
               ${e.venue ? html`<p class="vt-noi-buoi">${e.venue}</p>` : ''}
               ${e.address ? html`<p>${br(e.address)}</p>` : ''}
               <p class="vt-lien">
-                ${url ? html`<a href="${url}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
+                ${url ? html`<a class="di" href="${url}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
                 ${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">Lưu vào lịch</a>` : ''}
               </p>
             </article>
@@ -305,16 +402,19 @@ export default defineTheme({
           })}
         </div>`;
       },
-      mount(el) { soLe(el); },
     },
 
     /* ===== 6. Album: mỗi khung nhìn một ảnh ===== */
     {
       id: 'album', label: 'Album ảnh cưới', provides: ['album'], when: ctx => chiaAnh(ctx).album.length > 0,
       render: ctx => html`
-        <h2>Album ảnh cưới</h2>
-        <div class="vt-album">${chiaAnh(ctx).album.map((src, i) => khungAnh(src, `Ảnh cưới ${i + 1}`, i % 2 ? 'vt-lat' : ''))}</div>
-        ${nhanh}`,
+        ${tieuDe('Album ảnh cưới')}
+        <div class="vt-album">${chiaAnh(ctx).album.map((src, i) => html`
+          <figure class="vt-tam k${i % 3} vt-r ${['r-mo', 'r-trai', 'r-phai'][i % 3]}">
+            <div class="vt-khung-anh vt-cuon"><img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy"></div>
+            ${hoa(i % 2 ? 'vt-goc vt-goc-b' : 'vt-goc vt-goc-a')}
+          </figure>`)}
+        </div>`,
     },
 
     /* ===== 7. Xác nhận tham dự ===== */
@@ -322,10 +422,9 @@ export default defineTheme({
       id: 'xac-nhan', label: 'Xác nhận tham dự', provides: ['rsvp'],
       render: ctx => html`
         <div class="vt-khoi">
-          <h2>Xác nhận tham dự</h2>
-          <p class="vt-loi">Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.</p>
-          <div class="vt-vom-the">
-            ${nhanh}
+          <div class="vt-the-form">
+            ${hoa('vt-form-hoa vt-r r-no')}
+            ${tieuDe('Xác nhận tham dự', `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
             ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
           </div>
         </div>`,
@@ -336,12 +435,13 @@ export default defineTheme({
       id: 'mung-cuoi', label: 'Mừng cưới', provides: ['gift'], when: ctx => ctx.has('gift'),
       render: ({ accounts, texts: t }) => html`
         <div class="vt-khoi vt-rong">
-          <h2>Mừng cưới</h2>
-          <p class="vt-loi">${t.giftLead}</p>
-          <div class="accounts">${accounts.map(a => {
+          ${tieuDe('Mừng cưới', t.giftLead)}
+          <div class="accounts">${accounts.map((a, i) => {
             const qr = qrUrl(a, 'Mung cuoi');
             return html`
-            <article class="vt-tk vt-troi">
+            <article class="vt-tk vt-r ${i % 2 ? 'r-phai' : 'r-trai'}">
+              <span class="vt-nap" aria-hidden="true"></span>
+              ${hoa(i % 2 ? 'vt-niem phan' : 'vt-niem')}
               ${a.who ? html`<h3>${a.who}</h3>` : ''}
               ${qr ? html`<img class="vt-qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" loading="lazy" width="200" height="200">` : ''}
               ${a.bank ? html`<p>${a.bank}</p>` : ''}
@@ -357,10 +457,10 @@ export default defineTheme({
     {
       id: 'loi-chuc', label: 'Sổ lời chúc', provides: ['guestbook'],
       render: ctx => html`
-        ${nhanh}
+        <span class="vt-leo-ben t" aria-hidden="true"></span><span class="vt-leo-ben p" aria-hidden="true"></span>
         <div class="vt-khoi">
-          <h2>Sổ lời chúc</h2>
-          ${wishForm(ctx, { submit: 'Gửi lời chúc' })}
+          ${tieuDe('Sổ lời chúc')}
+          <div class="vt-viet vt-r r-len">${wishForm(ctx, { submit: 'Gửi lời chúc' })}</div>
           ${wishList(ctx)}
         </div>`,
     },
@@ -372,12 +472,15 @@ export default defineTheme({
         const { names: n, date, texts: t, families } = ctx;
         const { thanks } = chiaAnh(ctx);
         return html`
-        <div class="vt-khoi">
-          ${thanks ? khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'vt-lat') : nhanh}
-          <h2>Lời cảm ơn</h2>
-          <p class="vt-loi">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.</p>
-          <p class="vt-ky"><span>${n.first}</span> <i>và</i> <span>${n.second}</span></p>
-          <p>${ngayDu(parts(date))}</p>
+        <div class="vt-ket${thanks ? '' : ' khong-anh'}">
+          ${thanks ? html`<figure class="vt-ket-anh vt-cuon"><img src="${thanks}" alt="Ảnh cưới của ${n.first} và ${n.second}" loading="lazy"></figure>` : ''}
+          <div class="vt-ket-the">
+            ${hoa('vt-ket-hoa vt-r r-no')}
+            <div class="vt-r r-to"><h2>Lời cảm ơn</h2></div>
+            <p class="vt-loi vt-r r-len">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.</p>
+            <p class="vt-ky vt-r r-to"><span>${n.first}</span> <i>và</i> <span>${n.second}</span></p>
+            <p class="vt-ngay-ket vt-r r-len">${ngayDu(parts(date))}</p>
+          </div>
         </div>`;
       },
     },

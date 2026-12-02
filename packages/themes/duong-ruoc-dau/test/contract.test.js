@@ -5,11 +5,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme, { loTrinh, tuyen, loaiNoi } from '../theme.js';
+import theme, { loaiNoi } from '../theme.js';
+import { TRAM, CHANG, choTram, duongToi } from '../duong.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+const read = file => fs.readFileSync(path.join(PKG_DIR, file), 'utf8');
+const css = read('theme.css');
+const js = read('theme.js');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/duong-ruoc-dau/', ...opts });
 // Chỉ phần thân thiệp: bỏ <head> và khối dữ liệu JSON cuối trang
 const body = html => html.slice(html.indexOf('<body'), html.indexOf('<script type="application/json"'));
@@ -18,16 +21,42 @@ const gate = html => html.slice(html.indexOf('id="bia"'), html.indexOf('<section
 const decode = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const stops = html => JSON.parse(decode(/data-tram="([^"]*)"/.exec(html)[1]));
 const buoi = (gio, title, extra = {}) => ({ title, date: `2027-10-24T${gio}:00+07:00`, venue: `Nơi ${title}`, address: 'Huế', ...extra });
+// Ảnh trong các phần của thiệp (bìa biến mất sau khi mở, ảnh trong bìa chính là ảnh đầu trang)
+const photos = html => [...body(html).replace(gate(body(html)), '').matchAll(/<img src="([^"]+\.jpg)"/g)].map(m => m[1]);
 
-test('duong-ruoc-dau contract: required features are placed in scenes, cover opens fast', () => {
+test('duong-ruoc-dau contract: required features are placed in scenes', () => {
   assert.equal(theme.id, 'duong-ruoc-dau');
   assert.deepEqual([...theme.fallback], []);
   assert.notEqual(theme.layout, 'stage');
-  assert.ok(theme.gateMs <= 900);
   assert.ok(theme.moment?.verbLabel);
   assert.ok(theme.tagline);
   assert.equal(theme.palettes.length, 3);
-  assert.match(render(demo), /<button[^>]*\bdata-open\b[^>]*>Mở thiệp</);
+  const page = render(demo);
+  assert.match(scene(page, 'thiep'), /<a class="dr-nut" href="#xac-nhan">Xác nhận tham dự</);
+  for (const title of ['Lễ thành hôn', 'Chú rể', 'Cô dâu', 'Thời gian và địa điểm', 'Album ảnh cưới', 'Xác nhận tham dự', 'Mừng cưới', 'Sổ lời chúc', 'Lời cảm ơn']) {
+    assert.match(body(page), new RegExp(`<h[23]>${title}</h[23]>`), title);
+  }
+});
+
+test('cover: a closed folded-map card with a long opening ritual and a skip button', () => {
+  const cover = gate(render(demo));
+  assert.match(cover, /<button[^>]*\bdata-open\b[^>]*\bdata-ritual\b[^>]*>Mở thiệp</);
+  assert.match(cover, /<button[^>]*\bdata-skip\b[^>]*>Xem thiệp ngay</);
+  assert.equal(cover.match(/class="dr-nep-ban"/g).length, 4);
+  assert.match(cover, /class="dr-soi t"[\s\S]*class="dr-soi p"/);
+  assert.ok(theme.moment.durationMs >= 1200 && theme.moment.durationMs <= 2000);
+  assert.ok(theme.gateMs <= 900);
+  assert.match(js, /if \(ctx\.reduced \|\| !bia\) return vao\(\);/);
+  assert.match(css, /#bia \{[^}]*transition: opacity \.55s/);
+});
+
+test('scenes replay on every scroll through the engine reveal, nothing is observed only once', () => {
+  assert.match(js, /reveal\(ctx, '\.theme-duong-ruoc-dau \.sh-scene \.dr-r'/);
+  assert.doesNotMatch(js, /unobserve/);
+  const page = render(demo);
+  for (const id of ['thiep', 'loi-moi', 'hanh-trinh', 'hai-nguoi', 'album-cuoi', 'xac-nhan', 'mung-cuoi', 'loi-chuc', 'cam-on']) {
+    assert.match(scene(page, id), /\bdr-r\b/, id);
+  }
 });
 
 test('palettes: AA contrast for the colour pairs the layout uses; the first one is the CSS default', () => {
@@ -36,12 +65,27 @@ test('palettes: AA contrast for the colour pairs the layout uses; the first one 
     .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-  const pairs = [['muc', 'giay'], ['muc', 'the'], ['son', 'giay'], ['son', 'the'], ['do-chu', 'do'], ['sau-chu', 'sau'], ['sau-nhan', 'sau']];
+  const pairs = [['muc', 'kem'], ['muc', 'giay'], ['hoa', 'kem'], ['hoa', 'giay'], ['sang', 'son'], ['giay', 'son'], ['giay', 'nen'], ['sang', 'nen'], ['vang', 'nen'], ['nen', 'vang'], ['giay', 'reu'], ['sang', 'reu']];
   for (const { id, vars } of theme.palettes) {
     for (const [ink, paper] of pairs) assert.ok(ratio(vars[`--dr-${ink}`], vars[`--dr-${paper}`]) >= 4.5, `${id}: ${ink} / ${paper}`);
   }
   const root = /:where\(:root\)\s*\{([\s\S]*?)\}/.exec(css)[1];
   for (const [name, value] of Object.entries(theme.palettes[0].vars)) assert.ok(root.includes(`${name}: ${value};`), name);
+});
+
+test('lite tier and reduced motion stop every looping animation', () => {
+  for (const line of css.split('\n').filter(l => /animation:[^;]*infinite/.test(l))) {
+    assert.ok(line.startsWith('html:not([data-motion="lite"])'), line);
+  }
+  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*animation: none !important/);
+});
+
+test('art used by the stylesheet ships with the theme; server renders the same page every time', () => {
+  const files = [...css.matchAll(/url\("(art\/[^"]+)"\)/g)].map(m => m[1]);
+  assert.ok(files.length >= 8);
+  for (const file of files) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
+  assert.doesNotMatch(js + read('duong.js'), /Math\.random/);
+  assert.equal(render(demo), render(demo));
 });
 
 test('renderDocument: every palette, XSS and prototype keys', () => {
@@ -71,15 +115,15 @@ test('the map draws one stop per event (at most four) and always keeps the main 
   for (let n = 1; n <= 6; n++) {
     const events = Array.from({ length: n }, (_, i) => buoi(`${String(8 + i).padStart(2, '0')}:00`, `Buổi ${i + 1}`, i === n - 1 ? { main: true } : {}));
     const page = body(render({ ...demo, events }));
-    for (const map of [gate(page), scene(page, 'thiep')]) {
+    const maps = [gate(page), scene(page, 'hanh-trinh')];
+    for (const map of maps) {
       assert.equal(map.match(/<li class="dr-diem /g).length, Math.min(n, 4), `${n} buổi`);
-      assert.match(map, new RegExp(`class="dr-diem [a-z]+ dich" data-ev="${n - 1}"`));
-      assert.ok(map.includes('Sơ đồ minh hoạ'));
+      assert.match(map, new RegExp(`class="dr-diem [a-z]+ dich da-toi" data-ev="${n - 1}"`));
     }
     assert.equal(stops(page).length, n);
-    // Danh sách hành trình luôn đủ mọi buổi, mỗi buổi có chỉ đường và lưu lịch
+    // Danh sách trạm luôn đủ mọi buổi, mỗi buổi có chỉ đường và lưu lịch
     const way = scene(page, 'hanh-trinh');
-    assert.equal(way.match(/<article class="dr-tram" data-ev="\d+"/g).length, n);
+    assert.equal(way.match(/<article class="dr-tram[^"]*" data-ev="\d+"/g).length, n);
     assert.equal(way.match(/>Chỉ đường</g).length, n);
     assert.equal(way.match(/>Lưu vào lịch</g).length, n);
     assert.match(way, /sơ đồ minh hoạ/);
@@ -90,43 +134,46 @@ test('stops follow the clock but keep their original event index; the car heads 
   const events = [buoi('17:30', 'Tiệc cưới', { main: true }), buoi('09:00', 'Lễ vu quy')];
   const page = body(render({ ...demo, events }));
   assert.deepEqual(stops(page).map(s => [s.i, s.gio, s.chinh]), [[1, '09:00', false], [0, '17:30', true]]);
-  const cover = gate(page);
-  assert.match(cover, /data-o="buoi">Tiệc cưới lúc 17:30 tại Nơi Tiệc cưới, Huế</);
+  assert.match(scene(page, 'thiep'), /Lúc 17:30[\s\S]*Nơi Tiệc cưới, Huế/);
   assert.match(scene(page, 'thiep'), /href="#xac-nhan">Xác nhận tham dự</);
 });
 
-test('road geometry: stops stay inside the map and the route ends on the destination', () => {
-  for (let n = 1; n <= 4; n++) {
-    const road = loTrinh(n);
-    assert.equal(road.p.length, n);
-    for (const { x, y } of road.p) assert.ok(x >= 15 && x <= 85 && y > 15 && y < 95, `${n}: ${x},${y}`);
-    for (let dest = 0; dest < n; dest++) {
-      const route = tuyen(road, dest);
-      const [x, y] = route.diem.at(-1);
-      assert.ok(Math.abs(x - road.p[dest].x) < .01 && Math.abs(y - road.p[dest].y) < .01, `${n}/${dest}`);
-      assert.ok(route.dau >= 0 && route.dau < route.diem.length);
-    }
-  }
+test('road geometry: stops stay inside the map and the route reaches its destination', () => {
+  for (const [x, y] of TRAM) assert.ok(x > 100 && x < 800 && y > 300 && y < 1400, `${x},${y}`);
+  assert.equal(CHANG.length, 5);
+  for (let j = 0; j < 4; j++) assert.deepEqual(CHANG[j].at(-1), TRAM[j]);
+  for (let n = 1; n <= 4; n++) assert.equal(choTram(n).length, n);
+  assert.match(duongToi(2), /^M-40 320C/);
+  assert.equal((duongToi(4).match(/C/g) || []).length, 5);
 });
 
 test('stop drawings are chosen from the venue and event name', () => {
-  assert.equal(loaiNoi({ venue: 'Tư gia nhà gái' }), 'gai');
-  assert.equal(loaiNoi({ venue: 'Tư gia nhà trai', title: 'Lễ thành hôn' }), 'trai');
+  assert.equal(loaiNoi({ venue: 'Tư gia nhà gái' }), 'nha');
   assert.equal(loaiNoi({ venue: 'Nhà hàng Bên Sông' }), 'sanh');
-  assert.equal(loaiNoi({ venue: 'Nhà thờ Phủ Cam' }), 'nhatho');
+  assert.equal(loaiNoi({ venue: 'Nhà thờ Phủ Cam' }), 'tho');
   assert.equal(loaiNoi({}), 'nha');
 });
 
-test('each photo appears once; the album keeps at least one photo when stations take theirs', () => {
+test('cover and first screen carry every event so a guest group sees its own time and place', () => {
+  const page = render(demo);
+  for (const part of [gate(page), scene(page, 'thiep')]) {
+    const events = JSON.parse(decode(/data-buoi="([^"]*)"/.exec(part)[1]));
+    assert.deepEqual(events.map(e => e.gio), demo.events.map(e => `Lúc ${e.date.slice(11, 16)}`));
+    assert.match(part, /data-chinh="2"/);
+    assert.match(part, /Lúc 17:30[\s\S]*Nhà hàng Bên Sông,[\s\S]*Huế/);
+  }
+});
+
+test('each photo appears once; the album keeps what the other places do not use', () => {
   const full = Array.from({ length: 6 }, (_, i) => `images/anh${i + 1}.jpg`);
-  for (const images of [demo.images, { album: full }, { album: full.slice(0, 1) }, { album: full.slice(0, 3), groom: full[0] }]) {
-    const shown = [...body(render({ ...demo, images })).matchAll(/<img src="([^"]+\.jpg)"/g)].map(m => m[1]);
+  for (const images of [demo.images, { album: full }, { album: full.slice(0, 1) }, { album: full.slice(0, 3), groom: full[0] }, { hero: full[0], groom: full[0], bride: full[0], thanks: full[0], album: full }]) {
+    const shown = photos(render({ ...demo, images }));
     assert.ok(shown.length);
     assert.equal(new Set(shown).size, shown.length, shown.join(' '));
   }
-  const page = body(render(demo));
-  assert.equal(scene(page, 'hanh-trinh').match(/<img /g).length, 2);
-  assert.equal(scene(page, 'album-cuoi').match(/<img /g).length, 1);
+  const page = render(demo);
+  assert.equal(photos(page).length, 6);
+  assert.equal(scene(page, 'album-cuoi').match(/<img /g).length, 2);
   assert.match(scene(page, 'hai-nguoi'), /anh4\.jpg[\s\S]*anh5\.jpg/);
 });
 
@@ -141,13 +188,6 @@ test('gift block uses the engine QR and copy services', () => {
   assert.match(gift, /class="[^"]*\baccounts\b/);
   assert.match(gift, /<img[^>]*data-sh="qr"/);
   assert.match(gift, /data-sh="copy" data-copy="0000000000"/);
-});
-
-test('lite tier and reduced motion stop every looping animation', () => {
-  for (const line of css.split('\n').filter(l => /animation:[^;]*infinite/.test(l))) {
-    assert.ok(line.startsWith('html:not([data-motion="lite"])'), line);
-  }
-  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*animation: none !important/);
 });
 
 test('duong-ruoc-dau images: 7 unique files, no duplicates', () => {

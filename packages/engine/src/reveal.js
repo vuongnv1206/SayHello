@@ -1,0 +1,57 @@
+// Khối trượt vào MỖI LẦN lướt tới, cả lướt xuống lẫn lướt ngược lên.
+// Chỉ chạy trong mount của mẫu (trình duyệt). Bản nhẹ hoặc giảm chuyển động: không đụng gì, mọi thứ hiện sẵn.
+// Lớp .sh-cho (đang chờ) và .sh-hien (đã vào); --tu = 1 là vào từ dưới, -1 là vào từ trên; --tre là độ trễ so le.
+// Kiểu mặc định ở base.css; mẫu viết đè trong .theme-<id> để mỗi khối vào một kiểu.
+
+export function reveal(ctx, targets, { step = 90, away = 80 } = {}) {
+  if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
+  const els = [...(typeof targets === 'string' ? document.querySelectorAll(targets) : targets)];
+  if (!els.length) return;
+
+  const show = list => {
+    let n = 0;
+    for (const el of list) {
+      if (el.classList.contains('sh-hien')) continue;
+      el.style.setProperty('--tre', `${Math.min(n++, 5) * step}ms`);
+      el.classList.add('sh-hien');
+    }
+  };
+  // Hai vùng khác nhau: vào khi đã ló lên màn hình, chỉ rút khi đã đi hẳn ra xa, nên mép màn hình không nhấp nháy
+  const enter = new IntersectionObserver(
+    entries => show(entries.filter(e => e.isIntersecting).map(e => e.target)),
+    { rootMargin: '0px 0px -32px 0px' });
+  const leave = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      // đang gõ trong khối thì giữ nguyên
+      if (e.isIntersecting || e.target.contains(document.activeElement)) continue;
+      e.target.style.setProperty('--tu', e.boundingClientRect.top < 0 ? '-1' : '1');
+      e.target.classList.remove('sh-hien');
+    }
+  }, { rootMargin: `${away}px 0px` });
+
+  // Cuộn kịch đáy thì khối cuối trang chắc chắn phải hiện
+  const bottom = () => {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 2) return;
+    show(els.filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight + away; }));
+  };
+
+  let started = false;
+  const start = () => {
+    if (started || ctx.reduced) return;
+    started = true;
+    for (const el of els) { enter.observe(el); leave.observe(el); }
+    addEventListener('scroll', bottom, { passive: true });
+  };
+  const stop = () => {
+    enter.disconnect();
+    leave.disconnect();
+    removeEventListener('scroll', bottom);
+    for (const el of els) el.classList.remove('sh-cho', 'sh-hien');
+  };
+
+  for (const el of els) el.classList.add('sh-cho');
+  // Chờ bìa mở xong mới quan sát, để màn đầu cũng được trượt vào
+  ctx.on('open', start);
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') stop(); });
+  if (ctx.opened) start();
+}

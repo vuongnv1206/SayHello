@@ -44,6 +44,10 @@
 :where(.sh-cal-grid .is-day i) { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--sh-accent); color: var(--sh-accent-ink); }
 
 /* Lớp rơi liên tục (ambient) */
+/* reveal(): khối trượt vào mỗi lần lướt tới. Mẫu muốn kiểu khác thì viết đè trong .theme-<id>. */
+.sh-cho { opacity: 0; translate: 0 calc(var(--tu, 1) * 36px); transition: opacity .45s ease, translate .6s cubic-bezier(.2, .7, .2, 1); }
+.sh-cho.sh-hien { opacity: 1; translate: 0 0; transition-delay: var(--tre, 0ms); }
+
 :where(.sh-roi) { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
 :where(.sh-roi i) { position: absolute; top: 0; left: var(--x); width: var(--co); height: var(--co); background: var(--c); opacity: .9; animation: sh-roi var(--t) linear var(--d) infinite; }
 :where(.sh-roi[data-shape=canh] i) { height: calc(var(--co) * 1.35); border-radius: 80% 0 80% 0; }

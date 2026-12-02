@@ -8,5 +8,6 @@ export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
 export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './blocks.js';
 export { ambient, AMBIENT_SHAPES } from './ambient.js';
+export { reveal } from './reveal.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';

@@ -58,9 +58,9 @@
     "bride": "images/anh3.jpg",
     "thanks": "images/anh6.jpg",
     "album": [
-      "images/anh1.jpg",
       "images/anh4.jpg",
-      "images/anh5.jpg"
+      "images/anh5.jpg",
+      "images/anh1.jpg"
     ],
     "preview": "images/xem-truoc.jpg"
   },
