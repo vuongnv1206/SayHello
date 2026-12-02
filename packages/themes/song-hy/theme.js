@@ -4,7 +4,7 @@
 //   ánh vàng ùa ra từ khe, cánh hoa và vụn vàng bung, rồi vào ảnh cưới.
 //   Bên trong theo thứ tự thiệp gốc: lời mời, Cô dâu và Chú rể, sự kiện, đếm ngược và lịch, album, hồi âm, lời chúc, mừng cưới.
 // Ảnh dùng: images.hero, images.invite, images.couple, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một lần).
-import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt } from '@sayhello/engine';
+import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt, hoverFx, burst } from '@sayhello/engine';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 
@@ -118,6 +118,33 @@ function giaDinh(ctx, vai) {
 const tieuDe = (chu, cls = '') => html`<header class="sy-td sy-vao ${cls}"><h2>${chu}</h2><div class="sy-gach" aria-hidden="true"><i class="sy-hy"></i></div></header>`;
 const hyVang = (cls = '') => html`<i class="sy-hy ${cls}" aria-hidden="true"></i>`;
 
+
+/* ---------- Màn đầu (dùng cả cho bản xem trước ngay sau tấm bìa trên máy tính) ---------- */
+// xem = true: bản trang trí đặt sau hai nửa thiệp, cùng bố cục với màn đầu để cảnh mở rơi đúng chỗ. Ảnh vẽ bằng nền, không thêm thẻ ảnh.
+function manDau(ctx, xem) {
+  const { names: n, texts: t } = ctx;
+  const { chinh, chu, tatCa } = theoBuoi(ctx);
+  const { hero } = chonAnh(ctx);
+  const vao = (cls = '') => (xem ? '' : `sy-vao ${cls}`);
+  return html`
+  <div class="sy-dau${hero ? '' : ' khong-anh'}${xem ? ' sy-xem' : ''}" data-chinh="${chinh}" data-buoi="${tatCa}">
+    <div class="sy-dau-chu">
+      <div class="sy-an ${vao('x-xoay')}" aria-hidden="true">${hyVang()}</div>
+      <p class="sy-nho ${vao('x-phong')}">${t.ceremony}</p>
+      <h1 class="sy-dau-ten"><span class="${vao('x-trai')}">${n.first}</span> <i class="${vao('x-xoay')}">&amp;</i> <span class="${vao('x-phai')}">${n.second}</span></h1>
+      <p class="sy-dau-ngay ${vao('x-phong')}">${o(chu, 'thu')} · ngày ${o(chu, 'ngay')} ${o(chu, 'thang')} năm ${o(chu, 'nam')}</p>
+      <div class="sy-noi-dau ${vao()}">
+        <p>Vào lúc ${o(chu, 'gio', 'b')}</p>
+        <p>${o(chu, 'noi')}</p>
+      </div>
+      <div class="${vao('x-phong')}">${xem ? html`<span class="sy-nut vang">Xác nhận tham dự</span>` : html`<a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a>`}</div>
+    </div>
+    ${hero ? (xem
+      ? html`<div class="sy-dau-anh" style="--anh: url('${hero}')"><div class="sy-xem-anh"></div></div>`
+      : html`<figure class="sy-dau-anh sy-vao"><img src="${hero}" alt="${n.first} và ${n.second}" fetchpriority="high"></figure>`) : ''}
+  </div>`;
+}
+
 /* ---------- Bìa: tấm thiệp đóng, thiệp tách hai theo đường cắt ---------- */
 const trangTri = ma => html`
   <div class="sy-in">
@@ -133,10 +160,11 @@ function bia(ctx) {
   const dai = Math.max(doDai(n.first), doDai(n.second), 6);
   return html`
   <div class="sy-bia" data-chinh="${chinh}" data-buoi="${tatCa}" style="--dai:${dai}">
-    <div class="sy-sau" aria-hidden="true"><i class="sy-hy"></i></div>
+    <div class="sy-sau" aria-hidden="true"><i class="sy-hy"></i>${manDau(ctx, true)}</div>
     <div class="sy-nua tren" aria-hidden="true">${trangTri('a')}</div>
     <div class="sy-nua duoi" aria-hidden="true">${trangTri('b')}</div>
     <i class="sy-khe" aria-hidden="true"></i>
+    <div class="sy-huy-nut" role="button" tabindex="0" aria-label="Mở thiệp"><i class="sy-vang-quanh"></i>${huyHieu('c')}</div>
     <div class="sy-bia-chu">
       <p class="sy-kinh-tren">${t.cover}</p>
       <div class="sy-cho-huy" aria-hidden="true"></div>
@@ -251,14 +279,26 @@ export default defineTheme({
       mount(el, ctx) {
         theoNhom(el, ctx);
         const bia = el.querySelector('.sy-bia');
+        const huy = el.querySelector('.sy-huy-nut');
         let hen = 0;
-        el.querySelector('[data-open]')?.addEventListener('click', () => {
+        // Bấm nút hoặc chính huy hiệu: hạt vàng bung từ điểm bấm, nút lún rồi loé, thiệp tách ngay
+        const mo = (x, y) => {
           if (ctx.reduced) return ctx.open();
           if (hen) return;
+          burst(ctx, x, y, { colors: ['#f8e3aa', '#e6c27a', '#ffd98a', '#e0525a', '#fff1c4'], count: 18, size: 9, spread: 150 });
           bia.classList.add('sy-mo');
           banPhao(el.querySelector('.sy-phao'));
           hen = setTimeout(() => ctx.open(), 1400);
+        };
+        const giua = n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+        el.querySelector('[data-open]')?.addEventListener('click', e => mo(e.clientX || giua(e.currentTarget)[0], e.clientY || giua(e.currentTarget)[1]));
+        huy?.addEventListener('click', e => mo(e.clientX || giua(huy)[0], e.clientY || giua(huy)[1]));
+        huy?.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          mo(...giua(huy));
         });
+        if (huy) hoverFx(ctx, [huy], { tilt: 9 });
         el.querySelector('[data-skip]')?.addEventListener('click', () => { clearTimeout(hen); ctx.open(); });
       },
     },
@@ -266,26 +306,7 @@ export default defineTheme({
     /* ===== 2. Màn đầu: tên to, ảnh cưới lớn ===== */
     {
       id: 'thiep', label: 'Thiệp mời', provides: ['when', 'where'],
-      render: ctx => {
-        const { names: n, texts: t } = ctx;
-        const { chinh, chu, tatCa } = theoBuoi(ctx);
-        const { hero } = chonAnh(ctx);
-        return html`
-        <div class="sy-dau${hero ? '' : ' khong-anh'}" data-chinh="${chinh}" data-buoi="${tatCa}">
-          <div class="sy-dau-chu">
-            <div class="sy-an sy-vao x-xoay" aria-hidden="true">${hyVang()}</div>
-            <p class="sy-nho sy-vao x-phong">${t.ceremony}</p>
-            <h1 class="sy-dau-ten"><span class="sy-vao x-trai">${n.first}</span> <i class="sy-vao x-xoay">&amp;</i> <span class="sy-vao x-phai">${n.second}</span></h1>
-            <p class="sy-dau-ngay sy-vao x-phong">${o(chu, 'thu')} · ngày ${o(chu, 'ngay')} ${o(chu, 'thang')} năm ${o(chu, 'nam')}</p>
-            <div class="sy-noi-dau sy-vao">
-              <p>Vào lúc ${o(chu, 'gio', 'b')}</p>
-              <p>${o(chu, 'noi')}</p>
-            </div>
-            <div class="sy-vao x-phong"><a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a></div>
-          </div>
-          ${hero ? html`<figure class="sy-dau-anh sy-vao"><img src="${hero}" alt="${n.first} và ${n.second}" fetchpriority="high"></figure>` : ''}
-        </div>`;
-      },
+      render: ctx => manDau(ctx, false),
       mount(el, ctx) {
         theoNhom(el, ctx);
         el.querySelector('a.sy-nut')?.addEventListener('click', e => {
@@ -293,6 +314,7 @@ export default defineTheme({
           ctx.scene('xac-nhan')?.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
         });
         reveal(ctx, '.theme-song-hy .sh-scene .sy-vao', { step: 70 });
+        hoverFx(ctx, el.querySelectorAll('.sy-dau-anh'), { tilt: 3 });
         ambient(ctx, { shape: 'canh', colors: ['#c9262f', '#e8c374', '#ee9d94', '#a30f1b'], count: 11 });
       },
     },

@@ -5,7 +5,7 @@
 //   mừng cưới, sổ lời chúc, lời cảm ơn. Mỗi lần lướt tới (xuống hoặc lên) hoa và khối chữ diễn lại.
 // Hoa lá là ảnh trong art/ (vẽ bằng tools/ve-anh.mjs). Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts, burst, hoverFx } from '@sayhello/engine';
 import { CANH_CONG } from './cong.js';
 
 // SVG tĩnh do cong.js tự sinh, không chứa dữ liệu thiệp
@@ -93,6 +93,31 @@ function theoNhom(root, ctx) {
   khung.querySelectorAll('[data-o]').forEach(el => { el.textContent = chu[el.dataset.o] ?? ''; });
 }
 
+/* ---------- Màn đầu: dùng cho màn đầu thật và cho bản sao đứng yên trong lớp cảnh mở (tinh) ---------- */
+function theHero(ctx, tinh) {
+  const { texts: t, main, events } = ctx;
+  const chu = chuBuoi(ctx, main);
+  const { hero } = chiaAnh(ctx);
+  const r = (c, k) => (tinh ? c : `${c} vt-r ${k}`);
+  return html`
+        <div class="vt-hero${hero ? '' : ' khong-anh'}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
+          <figure class="${tinh ? 'vt-hero-anh' : 'vt-hero-anh vt-cuon'}"${tinh ? '' : html` data-cuon="dau"`}>${hero ? html`<img src="${hero}" alt="${tinh ? '' : `Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}`}">` : ''}</figure>
+          <span class="${tinh ? 'vt-hero-hoa' : 'vt-hero-hoa vt-cuon'}"${tinh ? '' : html` data-cuon="dau"`} aria-hidden="true">${hoa(r('vt-hh-t', 'r-hoa-t'))}${hoa(r('vt-hh-p', 'r-hoa-p'))}</span>
+          <div class="vt-the-dau">
+            ${hoa(r('vt-cum-tren', 'r-no'))}
+            <p class="${r('vt-le', 'r-len')}">${t.ceremony}</p>
+            ${tinh ? html`<p class="vt-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>` : html`<h1 class="vt-doi vt-r r-to" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>`}
+            <div class="${r('vt-lich-dau', 'r-len')}">
+              <p class="vt-thu">${o(chu, 'thu')}</p>
+              <p class="vt-so">${o(chu, 'so', 'b')}</p>
+              <p class="vt-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
+            </div>
+            <p class="${r('vt-noi-dau', 'r-len')}">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
+            ${tinh ? html`<p><span class="vt-nut">Xác nhận tham dự</span></p>` : html`<p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
+          </div>
+        </div>`;
+}
+
 /* ---------- Cảnh mở cổng ---------- */
 const NGHI_THUC = 1850;
 function cuaVuon(el, ctx) {
@@ -100,9 +125,17 @@ function cuaVuon(el, ctx) {
   let hen = 0;
   const vao = () => { clearTimeout(hen); ctx.open(); };
   el.querySelector('[data-skip]')?.addEventListener('click', vao);
-  el.querySelector('[data-open]')?.addEventListener('click', () => {
+  const nutMo = el.querySelector('[data-open]'), khoa = el.querySelector('.vt-khoa');
+  // Bấm nút hoặc chính chữ lồng trên cổng đều mở: cánh hoa bung từ đúng điểm bấm, nút lún, cổng khẽ rung
+  const mo = e => {
     if (ctx.reduced || !bia) return vao();
     if (bia.classList.contains('vt-mo')) return;
+    const rb = (e?.currentTarget || khoa).getBoundingClientRect();
+    burst(ctx, e?.clientX || rb.left + rb.width / 2, e?.clientY || rb.top + rb.height / 2, { colors: ['#ffffff', '#f6ead8', '#fbe3de', '#e5a9a4', '#ffe6a6'], count: 20, size: 11, spread: 140 });
+    nutMo?.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.94)', offset: .3 }, { transform: 'scale(1.03)', offset: .7 }, { transform: 'scale(1)' }], { duration: 420 });
+    bia.querySelector('.vt-cong')?.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(3px) scale(.99)', offset: .3 }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out' });
+    // Màn đầu laptop đã dựng sẵn trong lớp cảnh mở: khi cổng mở xong không diễn lại các khối chữ ở màn đầu
+    if (typeof matchMedia === 'function' && matchMedia('(min-width: 900px)').matches) document.querySelectorAll('#thiep .vt-hero .vt-r').forEach(x => x.classList.add('sh-hien'));
     // Khung ảnh toàn màn hình bắt đầu đúng bằng ô vòm trong cổng rồi lớn ra
     const r = bia.querySelector('.vt-long')?.getBoundingClientRect();
     const tran = bia.querySelector('.vt-tran')?.getBoundingClientRect();
@@ -116,7 +149,11 @@ function cuaVuon(el, ctx) {
     tungCanh(bia);
     bia.classList.add('vt-mo');
     hen = setTimeout(vao, NGHI_THUC);
-  });
+  };
+  nutMo?.addEventListener('click', mo);
+  khoa?.addEventListener('click', mo);
+  khoa?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo(e); } });
+  hoverFx(ctx, '#bia .vt-khoa', { tilt: 12 });
 }
 
 // Cánh hoa và đốm sáng bung ra từ giữa cổng đúng lúc cổng mở
@@ -261,16 +298,16 @@ export default defineTheme({
             <p class="vt-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
             <p class="vt-ngay-bia">${o(chu, 'ngay')}</p>
           </header>
-          <div class="vt-khu" aria-hidden="true">
+          <div class="vt-khu">
             <div class="vt-cong">
-              <span class="vt-tru vt-tru-t"></span><span class="vt-tru vt-tru-p"></span>
-              <div class="vt-long${hero ? '' : ' khong-anh'}">${anh}<span class="vt-suong"></span></div>
-              <div class="vt-canh vt-canh-t">${canhCong}</div>
-              <div class="vt-canh vt-canh-p">${canhCong}</div>
-              <span class="vt-vom-hoa"></span>
-              <span class="vt-leo vt-leo-t"></span><span class="vt-leo vt-leo-p"></span>
-              <span class="vt-no n1"></span><span class="vt-no n2"></span><span class="vt-no n3"></span><span class="vt-no n4"></span><span class="vt-no n5"></span><span class="vt-no n6"></span>
-              <div class="vt-khoa"><span class="vt-khoa-vong"></span><span class="vt-khoa-chu"><b class="a">${chuDau(n.first)}</b><i>&amp;</i><b class="z">${chuDau(n.second)}</b></span></div>
+              <span class="vt-tru vt-tru-t" aria-hidden="true"></span><span class="vt-tru vt-tru-p" aria-hidden="true"></span>
+              <div class="vt-long${hero ? '' : ' khong-anh'}" aria-hidden="true">${anh}<span class="vt-suong"></span></div>
+              <div class="vt-canh vt-canh-t" aria-hidden="true">${canhCong}</div>
+              <div class="vt-canh vt-canh-p" aria-hidden="true">${canhCong}</div>
+              <span class="vt-vom-hoa" aria-hidden="true"></span>
+              <span class="vt-leo vt-leo-t" aria-hidden="true"></span><span class="vt-leo vt-leo-p" aria-hidden="true"></span>
+              <span class="vt-no n1" aria-hidden="true"></span><span class="vt-no n2" aria-hidden="true"></span><span class="vt-no n3" aria-hidden="true"></span><span class="vt-no n4" aria-hidden="true"></span><span class="vt-no n5" aria-hidden="true"></span><span class="vt-no n6" aria-hidden="true"></span>
+              <div class="vt-khoa" role="button" tabindex="0" aria-label="Mở thiệp"><span class="vt-khoa-vong" aria-hidden="true"></span><span class="vt-khoa-chu"><b class="a">${chuDau(n.first)}</b><i>&amp;</i><b class="z">${chuDau(n.second)}</b></span></div>
             </div>
           </div>
           <footer class="vt-chan">
@@ -279,7 +316,7 @@ export default defineTheme({
             <button type="button" class="vt-nut" data-open data-ritual>Mở thiệp</button>
             <button type="button" class="vt-bo-qua" data-skip>Xem thiệp ngay</button>
           </footer>
-          <div class="vt-tran" aria-hidden="true">${anh}</div>
+          <div class="vt-tran" aria-hidden="true">${anh}${theHero(ctx, true)}</div>
           <div class="vt-bung" aria-hidden="true"></div>
           <span class="vt-loe" aria-hidden="true"></span>
         </div>`;
@@ -293,28 +330,7 @@ export default defineTheme({
     /* ===== 2. Đã vào vườn: ảnh lớn, tên, ngày giờ nơi ===== */
     {
       id: 'thiep', label: 'Thiệp mời', provides: ['when', 'where'],
-      render: ctx => {
-        const { texts: t, main, events } = ctx;
-        const chu = chuBuoi(ctx, main);
-        const { hero } = chiaAnh(ctx);
-        return html`
-        <div class="vt-hero${hero ? '' : ' khong-anh'}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <figure class="vt-hero-anh vt-cuon" data-cuon="dau">${hero ? html`<img src="${hero}" alt="Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}">` : ''}</figure>
-          <span class="vt-hero-hoa vt-cuon" data-cuon="dau" aria-hidden="true">${hoa('vt-hh-t vt-r r-hoa-t')}${hoa('vt-hh-p vt-r r-hoa-p')}</span>
-          <div class="vt-the-dau">
-            ${hoa('vt-cum-tren vt-r r-no')}
-            <p class="vt-le vt-r r-len">${t.ceremony}</p>
-            <h1 class="vt-doi vt-r r-to" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>
-            <div class="vt-lich-dau vt-r r-len">
-              <p class="vt-thu">${o(chu, 'thu')}</p>
-              <p class="vt-so">${o(chu, 'so', 'b')}</p>
-              <p class="vt-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
-            </div>
-            <p class="vt-noi-dau vt-r r-len">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-            <p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>
-          </div>
-        </div>`;
-      },
+      render: ctx => theHero(ctx, false),
       mount(el, ctx) {
         theoNhom(el, ctx);
         el.querySelector('a.vt-nut')?.addEventListener('click', e => {

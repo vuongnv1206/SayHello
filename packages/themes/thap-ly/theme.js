@@ -8,7 +8,7 @@
 // Bản nhẹ hoặc giảm chuyển động: đứng yên, tháp đầy sẵn, bấm là mở ngay.
 // Tranh ly pha lê, nơ, hoa nằm trong art/ và được nạp bằng CSS (không tính là ảnh của cặp đôi).
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[]. Mỗi ảnh chỉ xuất hiện ở một chỗ.
-import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, parts, mapUrl, qrUrl } from '@sayhello/engine';
+import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, parts, mapUrl, qrUrl, burst, hoverFx } from '@sayhello/engine';
 
 /* ---------- Hoạ tiết vẽ tay (chuỗi tĩnh) ---------- */
 // Đường viền art deco có chiếc ly ở giữa, được "vẽ" ra mỗi lần lướt tới
@@ -191,7 +191,7 @@ function bia(ctx) {
             ${buoiDauThiep(ctx, veBia)}
             <p class="khach"><span>${t.coverInvite}</span><b>${guest('Quý khách')}</b></p>
           </div>
-          <div class="no" aria-hidden="true"><i class="duoi-trai"></i><i class="duoi-phai"></i><i class="vong-trai"></i><i class="vong-phai"></i><i class="nut-no"></i></div>
+          <div class="no" role="button" tabindex="0" aria-label="${t.open}"><i class="duoi-trai"></i><i class="duoi-phai"></i><i class="vong-trai"></i><i class="vong-phai"></i><i class="nut-no"></i></div>
         </div>
       </div>
       <div class="ben">
@@ -274,13 +274,30 @@ export default defineTheme({
         chonBuoi(el);
         const hen = [];
         const nghiThuc = el.querySelector('[data-ritual]');
-        nghiThuc?.addEventListener('click', () => {
+        // Bấm nút hoặc bấm chiếc nơ đều mở; hạt vàng bung ra từ đúng chỗ bấm
+        const mau = () => {
+          const v = getComputedStyle(el).getPropertyValue('--vang').trim() || '#e8c987';
+          return [v, '#fff2c4', '#d9a84a', '#b8283c'];
+        };
+        const mo = (e, goc) => {
+          const bam = goc || e.currentTarget;
+          const r = bam.getBoundingClientRect();
+          const phim = !e.detail && !e.clientX;
+          burst(ctx, phim ? r.left + r.width / 2 : e.clientX, phim ? r.top + r.height / 2 : e.clientY, { colors: mau(), count: 18, size: 9, spread: 140 });
           if (ctx.reduced) return ctx.open();
           if (el.classList.contains('dang-mo')) return;
+          bam.classList.add('bam');
+          setTimeout(() => bam.classList.remove('bam'), 520);
           el.classList.add('dang-mo');
           nghiThuc.setAttribute('aria-disabled', 'true');
           hen.push(setTimeout(() => ctx.open(), 1500));
-        });
+        };
+        nghiThuc?.addEventListener('click', e => mo(e));
+        const no = el.querySelector('.no');
+        no?.addEventListener('click', e => mo(e));
+        no?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo({ detail: 0, clientX: 0 }, no); } });
+        hoverFx(ctx, el.querySelectorAll('.no'), { tilt: 12 });
+        hoverFx(ctx, el.querySelectorAll('.nut-mo'), { tilt: 0 });
         el.querySelector('[data-skip]')?.addEventListener('click', () => {
           hen.forEach(clearTimeout);
           ctx.open();

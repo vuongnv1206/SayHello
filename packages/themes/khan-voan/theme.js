@@ -6,7 +6,7 @@
 //   xác nhận tham dự, mừng cưới, sổ lời chúc, lời cảm ơn. Các phần nối nhau bằng viền ren.
 // voan.js vẽ voan bằng WebGL2; trang-tri/ chứa ảnh voan tĩnh, dải ren, hoa, ngọc trai.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một chỗ).
-import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, mapUrl, qrUrl, parts, fmt, reveal, bindContextLoss } from '@sayhello/engine';
+import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, mapUrl, qrUrl, parts, fmt, reveal, bindContextLoss, burst, hoverFx } from '@sayhello/engine';
 import { dungVoan } from './voan.js';
 
 const MO_MS = 1700; // thời lượng cảnh vén voan trước khi vào thiệp
@@ -197,14 +197,32 @@ function gioiThieu(el, ctx) {
   addEventListener('resize', doiCo);
   ctx.on('topic', () => voan?.mau(mau()));
 
-  el.querySelector('[data-open]')?.addEventListener('click', () => {
-    if (ctx.reduced) return ctx.open();
+  // Bấm nút, bấm điểm nhấn (chữ cái đầu trong vòng ngọc) hay bấm lên thiệp đều mở; hạt bung ra từ đúng chỗ bấm
+  const moThiep = (e, goc) => {
     if (bia.classList.contains('dang-mo')) return;
+    const bam = goc || e.currentTarget;
+    const r = bam.getBoundingClientRect();
+    const phim = !e.detail && !e.clientX;
+    burst(ctx, phim ? r.left + r.width / 2 : e.clientX, phim ? r.top + r.height / 2 : e.clientY, { colors: ['#f5ddd8', '#fffaf7', '#e6b9b4', '#cdab74'], count: 16, size: 10, spread: 130 });
+    if (!bam.classList.contains('kv-the')) {
+      bam.classList.add('kv-bam');
+      setTimeout(() => bam.classList.remove('kv-bam'), 520);
+    }
+    if (ctx.reduced) return ctx.open();
     mocMo = performance.now();
     bia.classList.add('dang-mo');
     bungHoa(bia.querySelector('.kv-bung'));
     hen = setTimeout(() => ctx.open(), MO_MS);
-  });
+  };
+  const nutMo = el.querySelector('[data-open]');
+  const diem = el.querySelector('.kv-diem');
+  nutMo?.addEventListener('click', e => moThiep(e));
+  diem?.addEventListener('click', e => moThiep(e));
+  diem?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moThiep({ detail: 0, clientX: 0 }, diem); } });
+  // bấm vào mặt thiệp (ngoài nút và điểm nhấn) cũng mở
+  el.querySelector('.kv-the')?.addEventListener('click', e => { if (!e.target.closest('button, a, .kv-diem')) moThiep(e); });
+  hoverFx(ctx, el.querySelectorAll('.kv-the'), { tilt: 3.2 });
+  hoverFx(ctx, el.querySelectorAll('.kv-diem'), { tilt: 10 });
   el.querySelector('[data-skip]')?.addEventListener('click', () => ctx.open());
   ctx.on('open', () => {
     clearTimeout(hen);
@@ -229,7 +247,8 @@ function troiCham(ctx) {
       if (r.bottom < -60 || r.top > cao + 60) continue;
       // lệch tâm so với màn hình, trong khoảng -1..1
       const lech = o.dataset.cham === 'dau' ? Math.min(1, Math.max(0, -r.top / r.height)) : Math.max(-1, Math.min(1, (r.top + r.height / 2 - cao / 2) / (cao / 2 + r.height / 2)));
-      const px = o.dataset.cham === 'dau' ? lech * r.height * .16 : -lech * r.height * .055;
+      const ngang = matchMedia('(min-aspect-ratio: 1/1)').matches;
+      const px = o.dataset.cham === 'dau' ? lech * r.height * (ngang ? .04 : .16) : -lech * r.height * .055;
       anh.style.transform = `translate3d(0, ${px.toFixed(1)}px, 0)`;
     }
   };
@@ -357,7 +376,7 @@ export default defineTheme({
           <div class="kv-the">
             ${raw(KHUNG_DOC)}${raw(KHUNG_NGANG)}
             <div class="kv-the-trong">
-              ${monogram(n)}
+              <span class="kv-diem" role="button" tabindex="0" aria-label="${t.open}">${monogram(n)}</span>
               <p class="kv-moi">${t.kinhMoi} <b>${ctx.guest('Quý khách')}</b> <span>${t.toiDu}</span></p>
               <p class="kv-ten">${tenDoi(n)}</p>
               <p class="kv-ngay"><span data-o="thu">${chu.thu}</span> <b data-o="so">${chu.so}</b></p>

@@ -5,7 +5,7 @@
 //   Thiệp: ảnh lớn, lời mời, chú rể, cô dâu, mặt trời trên cung giờ, lịch, album, xác nhận, mừng cưới, lời chúc, cảm ơn.
 // Chuyển động: CSS, reveal() chạy lại mỗi lần lướt tới, vài phần đi theo cuộn. lite: đứng yên, đọc được ngay.
 // Ảnh dùng: images.hero, groom, bride, thanks, album[] (mỗi ảnh một chỗ).
-import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx } from '@sayhello/engine';
 
 /* ---------- Bảng màu: nâu đỏ sâu, đỏ san hô, cam đào, vàng mật, kem ---------- */
 const bang = m => Object.fromEntries(Object.entries(m).map(([k, v]) => [`--gl-${k}`, v]));
@@ -142,6 +142,31 @@ const khungDau = (ctx, src, alt) => html`
     ${src ? html`<img src="${src}" alt="${alt}">` : raw(`<span class="gl-ve-troi" aria-hidden="true">${SVG_HY}</span>`)}
   </figure>`;
 
+/* ---------- Chữ của màn đầu: dùng cho màn đầu thật và cho bản sao trong lớp nở ra (tinh = bản sao đứng yên) ---------- */
+const lop = (tinh, co, x) => (tinh ? co : `${co} ${x}`);
+function chuDau(ctx, ds, tinh) {
+  const hen = ds.map(m => {
+    const noi = [m.e.venue, ctx.city || String(m.e.address || '').split(/[,\n]/)[0]].map(s => (s || '').trim()).filter(Boolean);
+    return html`
+    <div class="${lop(tinh, 'gl-hen', 'gl-x')}" data-ev="${m.i}"${m.chinh ? html` data-chinh` : html` hidden`}>
+      <p class="gl-hen-le">${m.le}</p>
+      ${m.gio ? html`<p class="gl-hen-gio"><span>${m.gio}</span></p>` : ''}
+      <p class="gl-hen-ngay">${ngayDu(m.e.date)}</p>
+      ${noi.length ? html`<p class="gl-hen-noi">${[...new Set(noi)].join(', ')}</p>` : ''}
+    </div>`;
+  });
+  return html`
+    <i class="gl-vanh-lon"${tinh ? '' : html` data-cuon="xoay"`} aria-hidden="true"></i>
+    <span class="${lop(tinh, 'gl-an-nho', 'gl-x x-xoay')}" aria-hidden="true">${raw(SVG_HY)}</span>
+    <p class="${lop(tinh, 'gl-nhan', 'gl-x')}">${ctx.texts.inviteTitle}</p>
+    ${tinh ? html`<p class="gl-ten" style="${coTen(ctx)}">` : html`<h1 class="gl-ten" style="${coTen(ctx)}">`}
+      <span class="${lop(tinh, 'gl-t1', 'gl-x x-trai')}">${ctx.names.first}</span> <i class="${lop(tinh, 'gl-va', 'gl-x x-phong')}">&amp;</i> <span class="${lop(tinh, 'gl-t2', 'gl-x x-phai')}">${ctx.names.second}</span>
+    ${tinh ? html`</p>` : html`</h1>`}
+    ${hen}
+    ${tinh ? html`<span class="gl-nut">${ctx.texts.rsvpTitle}</span>` : html`<a class="gl-nut gl-x x-phong" href="#xac-nhan">${ctx.texts.rsvpTitle}</a>`}`;
+}
+const hoaKhung = raw(`<span class="gl-dau-hoa" aria-hidden="true">${SVG_NHANH('')}</span>`);
+
 /* ---------- Chuyển động theo cuộn (chỉ transform) ---------- */
 function theoCuon(ctx, ds) {
   if (ctx.reduced || typeof requestAnimationFrame === 'undefined' || !ds.length) return;
@@ -179,9 +204,14 @@ function theoCuon(ctx, ds) {
 const hien = (el, ctx, o) => reveal(ctx, el.querySelectorAll('.gl-x'), { step: 70, ...o });
 
 /* ---------- Nghi thức mở ---------- */
-// Phép dời và thu nhỏ để ảnh ở màn đầu bắt đầu trùng khít ảnh đang hiện trong cửa trăng
-function khopAnh(lo, cua, g) {
-  const khung = lo.querySelector('.gl-dau-khung'), anh = khung?.querySelector('img'), trong = cua.querySelector('img.gl-trong');
+// Phép dời và thu nhỏ để khung ảnh ở màn đầu bắt đầu trùng khít ảnh đang hiện trong cửa trăng.
+// Ảnh không phóng quá cỡ: ở trạng thái cuối khung nằm đúng chỗ, tỉ lệ 1:1 với màn đầu.
+const laMay = () => typeof matchMedia === 'function' && matchMedia('(min-width: 900px) and (min-height: 521px), (min-width: 1100px)').matches;
+function khopAnh(lo, cua) {
+  // Laptop: khung ảnh dọc nét, không phóng. Điện thoại: cả khung ảnh tròn đáy, phóng 1,1 như trước
+  const may = laMay();
+  const khungLo = lo.querySelector('.gl-dau-khung'), troi = may ? lo.querySelector('.gl-dau-troi') : khungLo, hop = may ? troi?.querySelector('.gl-dau-anh') : khungLo;
+  const anh = khungLo?.querySelector('img'), trong = cua.querySelector('img.gl-trong');
   if (!anh?.naturalWidth || !trong?.naturalWidth) return null;
   const tiLe = anh.naturalHeight / anh.naturalWidth;
   // Vị trí ảnh thật sự được vẽ trong một khung object-fit: cover, object-position 50% 38%, đã phóng quanh tâm khung
@@ -190,13 +220,13 @@ function khopAnh(lo, cua, g) {
     const tamX = r.left + r.width / 2, tamY = r.top + r.height / 2;
     return { x: tamX, y: tamY + ((r.height - cao) * .38 + cao / 2 - r.height / 2) * phong, rong: rong * phong };
   };
-  const k = khung.getBoundingClientRect(), c = cua.getBoundingClientRect(), t = trong.getBoundingClientRect();
+  const k = hop.getBoundingClientRect(), o = troi.getBoundingClientRect(), c = cua.getBoundingClientRect(), t = trong.getBoundingClientRect();
   const phong = t.width / c.width;
   const dich = ve({ left: t.left + t.width / 2 - c.width / 2, top: t.top + t.height / 2 - c.height / 2, width: c.width, height: c.height }, phong);
-  const nguon = ve(k, 1.1);
+  const nguon = ve(k, may ? 1 : 1.1);
   const s = Math.max(dich.rong / nguon.rong, c.width * 1.08 / k.width, c.width * 1.08 / k.height);
-  const dx = dich.x - k.left - s * (nguon.x - k.left), dy = dich.y - k.top - s * (nguon.y - k.top);
-  return { khung, tu: `translate(${so2(dx)}px, ${so2(dy)}px) scale(${s.toFixed(4)})` };
+  const dx = dich.x - o.left - s * (nguon.x - o.left), dy = dich.y - o.top - s * (nguon.y - o.top);
+  return { khung: troi, tu: `translate(${so2(dx)}px, ${so2(dy)}px) scale(${s.toFixed(4)})` };
 }
 function toaSang(el, ctx) {
   if (ctx.opened) return;
@@ -209,11 +239,14 @@ function toaSang(el, ctx) {
   el.style.setProperty('--tr', `${r0}px`);
   el.classList.add('dang-toa');
   const nhip = { duration: 680, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' };
-  const khop = khopAnh(lo, cua, g);
+  const khop = khopAnh(lo, cua);
   if (khop) {
     khop.khung.style.transformOrigin = '0 0';
     khop.khung.animate?.([{ transform: khop.tu }, { transform: 'translate(0px, 0px) scale(1)' }], nhip);
   }
+  // Màn đầu laptop đã có sẵn trong lớp nở ra: chữ hiện dần theo vòng, rồi màn đầu thật hiện tức thì ở dưới (không diễn lại)
+  lo.querySelector('.gl-dau-chu')?.animate?.([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], nhip);
+  if (laMay()) document.querySelectorAll('#mo-dau .gl-x').forEach(x => x.classList.add('sh-hien'));
   lo.animate?.([
     { clipPath: `circle(${r0 * .94}px at ${x}px ${y}px)`, opacity: 0 },
     { clipPath: `circle(${r0 * 1.1}px at ${x}px ${y}px)`, opacity: 1, offset: .2 },
@@ -354,7 +387,7 @@ export default defineTheme({
         ${raw(dinhMau('glb'))}
         <div class="gl-bia">
           <p class="gl-bia-tua">${t.coverTitle}</p>
-          <div class="gl-cua" aria-hidden="true">
+          <div class="gl-cua" role="button" tabindex="0" aria-label="${t.open}">
             ${raw(TIA)}
             <span class="gl-quang"></span>
             <div class="gl-long">
@@ -380,7 +413,7 @@ export default defineTheme({
             </div>
           </div>
         </div>
-        <div class="gl-lo" aria-hidden="true"><div class="gl-dau"><div class="gl-dau-khung"><div class="gl-dau-troi">${khungDau(ctx, chiaAnh(ctx).hero, '')}</div></div><div class="gl-dau-chu"></div></div></div>
+        <div class="gl-lo" aria-hidden="true"><div class="gl-dau"><div class="gl-dau-khung"><div class="gl-dau-troi">${khungDau(ctx, chiaAnh(ctx).hero, '')}</div>${hoaKhung}</div><div class="gl-dau-chu">${chuDau(ctx, theoGio(cacLe(ctx)), true)}</div></div></div>
         <i class="gl-vong-sang" aria-hidden="true"></i>
         <div class="gl-hat" aria-hidden="true"></div>`;
       },
@@ -393,17 +426,29 @@ export default defineTheme({
           el.querySelector('.gl-dau-gio')?.style.setProperty('--goc', `${duoc.dataset.goc}deg`);
           el.querySelector('.gl-vanh-xoay').style.setProperty('--ve-dinh', `${360 - duoc.dataset.goc}deg`);
         }
+        const loHen = [...el.querySelectorAll('.gl-lo .gl-hen')];
+        if (loHen.length) { const d = buoiMoi(ctx, loHen); loHen.forEach(x => { x.hidden = x !== d; }); }
+        const cua = el.querySelector('.gl-cua'), nut = el.querySelector('[data-open]');
+        const MAU = ['#fbdc96', '#e8aa42', '#f6b189', '#dd6544', '#fffaf0'];
         let dang = false;
-        const mo = () => {
+        // Bấm vào nút hoặc chính đĩa mặt trời: hạt vàng bung từ đúng điểm bấm, đĩa lún rồi bật, nút lún
+        const mo = e => {
           if (ctx.reduced) return ctx.open();
           if (dang || ctx.opened) return;
           dang = true;
+          const r = (e?.currentTarget || cua).getBoundingClientRect();
+          const x = e?.clientX || r.left + r.width / 2, y = e?.clientY || r.top + r.height / 2;
+          burst(ctx, x, y, { colors: MAU, count: 22, size: 10, spread: 150 });
+          cua.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.93)', offset: .3 }, { transform: 'scale(1.04)', offset: .7 }, { transform: 'scale(1)' }], { duration: 460, easing: 'cubic-bezier(.3,0,.3,1)' });
+          nut.animate?.([{ filter: 'brightness(1)' }, { filter: 'brightness(1.28)', offset: .35 }, { filter: 'brightness(1)' }], { duration: 520 });
           el.classList.add('dang-mo');
           setTimeout(() => toaSang(el, ctx), 1120);
           setTimeout(() => ctx.open(), 1800);
         };
-        el.querySelector('[data-open]').addEventListener('click', mo);
-        el.querySelector('.gl-cua').addEventListener('click', mo);
+        nut.addEventListener('click', mo);
+        cua.addEventListener('click', mo);
+        cua.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo(e); } });
+        hoverFx(ctx, '#bia .gl-cua', { tilt: 6 });
         el.querySelector('[data-skip]').addEventListener('click', () => ctx.open());
       },
     },
@@ -418,24 +463,9 @@ export default defineTheme({
         <div class="gl-dau">
           <div class="gl-dau-khung gl-x x-dau">
             <div class="gl-dau-troi" data-cuon="dau">${khungDau(ctx, hero, `Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}`)}</div>
+            ${hoaKhung}
           </div>
-          <div class="gl-dau-chu">
-            <i class="gl-vanh-lon" data-cuon="xoay" aria-hidden="true"></i>
-            <span class="gl-an-nho gl-x x-xoay" aria-hidden="true">${raw(SVG_HY)}</span>
-            <p class="gl-nhan gl-x">${ctx.texts.inviteTitle}</p>
-            <h1 class="gl-ten" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></h1>
-            ${ds.map(m => {
-              const noi = [m.e.venue, ctx.city || String(m.e.address || '').split(/[,\n]/)[0]].map(s => (s || '').trim()).filter(Boolean);
-              return html`
-              <div class="gl-hen gl-x" data-ev="${m.i}"${m.chinh ? html` data-chinh` : html` hidden`}>
-                <p class="gl-hen-le">${m.le}</p>
-                ${m.gio ? html`<p class="gl-hen-gio"><span>${m.gio}</span></p>` : ''}
-                <p class="gl-hen-ngay">${ngayDu(m.e.date)}</p>
-                ${noi.length ? html`<p class="gl-hen-noi">${[...new Set(noi)].join(', ')}</p>` : ''}
-              </div>`;
-            })}
-            <a class="gl-nut gl-x x-phong" href="#xac-nhan">${ctx.texts.rsvpTitle}</a>
-          </div>
+          <div class="gl-dau-chu">${chuDau(ctx, ds, false)}</div>
         </div>`;
       },
       mount(el, ctx) {

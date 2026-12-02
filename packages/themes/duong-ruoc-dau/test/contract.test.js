@@ -202,3 +202,18 @@ test('music points at a track shipped with the app', () => {
   const file = path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music);
   assert.ok(fs.existsSync(file), demo.music);
 });
+
+test('laptop cover: the knot is a second open button, taps burst, hover tilts; the open scene matches the first screen', () => {
+  const cover = gate(render(demo));
+  assert.match(cover, /<svg class="dr-nut-day"[^>]*role="button"[^>]*tabindex="0"[^>]*aria-label="Mở thiệp"/);
+  assert.equal(cover.match(/\bdata-open\b/g).length, 1);
+  assert.match(js, /burst\(ctx, x, y, \{ colors: MAU_BUNG/);
+  assert.match(js, /hoverFx\(ctx, el\.querySelectorAll\('\.dr-nut-day'\)/);
+  assert.match(js, /e\.key !== 'Enter' && e\.key !== ' '/);
+  assert.ok(theme.gateMs <= 900);
+  // thẻ giữ chỗ và khung ảnh của bìa dùng cùng luật CSS với màn đầu
+  assert.match(cover, /class="dr-the-dau dr-the-ma"/);
+  assert.match(css, /:is\(\.dr-hero-anh, \.dr-tran-anh\)/);
+  assert.match(css, /aspect-ratio: 3 \/ 4/);
+  assert.doesNotMatch(css, /\.dr-hero-anh img \{[^}]*scale\(1\.1\)[^}]*\}[^@]*@media \(min-width: 900px\)[^}]*\.dr-hero-anh img/);
+});

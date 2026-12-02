@@ -5,7 +5,7 @@
 // Số trạm lấy từ danh sách buổi lễ (bản đồ vẽ tối đa 4). Bản đồ chỉ là sơ đồ; "Chỉ đường" dùng địa chỉ thật.
 // Hình vẽ là ảnh trong art/ (vẽ bằng tools/ve-anh.mjs). Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, raw, toStr, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, raw, toStr, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx } from '@sayhello/engine';
 import { RONG, CAO, TRAM, choTram, duongToi, huongDen } from './duong.js';
 
 const cat = s => String(s || '').trim();
@@ -139,14 +139,17 @@ function boDaiHoi(ban, cao) {
     el.querySelector('b')?.animate(Array.from({ length: 12 }, (_, i) => ({ offset: i / 11, opacity: .62 * Math.sin(gocDau * (1 - em(i / 11)) * Math.PI / 180) * (k % 2 ? 1 : .55) })), { duration: 900, delay: 330, fill: 'both', easing: 'linear' });
   });
 }
+const MAU_BUNG = ['#f3dc9c', '#d6362b', '#fff1d0', '#c9a04e', '#f2564a'];
 function cuaBanDo(el, ctx) {
   const bia = el.querySelector('.dr-bia');
   let hen = 0;
-  const vao = () => { clearTimeout(hen); ctx.open(); };
+  const vao = () => { clearTimeout(hen); bia?.classList.add('dr-fin'); ctx.open(); };
   el.querySelector('[data-skip]')?.addEventListener('click', vao);
-  el.querySelector('[data-open]')?.addEventListener('click', () => {
+  const mo = (x, y) => {
     if (ctx.reduced || !bia) return vao();
     if (bia.classList.contains('dr-mo')) return;
+    // Hạt vàng đỏ bung ra từ đúng điểm bấm
+    burst(ctx, x, y, { colors: MAU_BUNG, count: 18, size: 9, spread: 130 });
     const ban = bia.querySelector('.dr-ban-gap');
     const d = ban && doDuong(ban);
     if (!d) return vao();
@@ -169,7 +172,27 @@ function cuaBanDo(el, ctx) {
     };
     requestAnimationFrame(buoc);
     hen = setTimeout(vao, NGHI_THUC);
+  };
+  // Điểm bấm: chuột thì đúng con trỏ, bàn phím thì giữa phần tử
+  const diem = (e, t) => {
+    if (e.detail || e.clientX || e.clientY) return [e.clientX, e.clientY];
+    const r = t.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+  const nut = el.querySelector('[data-open]');
+  nut?.addEventListener('click', e => mo(...diem(e, nut)));
+  // Nơ dây tơ cũng là nút mở thiệp
+  const no = el.querySelector('.dr-nut-day');
+  no?.addEventListener('click', e => mo(...diem(e, no)));
+  no?.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    mo(...diem({ detail: 0 }, no));
   });
+  // Rê chuột: nơ và tấm thiệp nghiêng theo con trỏ, nút sáng theo con trỏ
+  hoverFx(ctx, el.querySelectorAll('.dr-nut-day'), { tilt: 14 });
+  hoverFx(ctx, el.querySelectorAll('.dr-tap'), { tilt: 3.5 });
+  hoverFx(ctx, el.querySelectorAll('.dr-chan .dr-nut'), { tilt: 0 });
 }
 // Ánh vàng bung ra khi xe tới đích
 function tungVang(bia) {
@@ -281,6 +304,21 @@ export function chiaAnh(ctx) {
 
 /* ---------- Mảnh trang trí ---------- */
 const hinh = cls => html`<span class="dr-h ${cls}" aria-hidden="true"></span>`;
+// Thẻ giữ chỗ trên bìa (chỉ máy tính): cùng khung, cùng cỡ với thẻ ở màn đầu để cảnh mở khớp khít
+const theMa = (ctx, chu) => html`
+  <div class="dr-the-dau dr-the-ma" aria-hidden="true">
+    ${gocVang()}
+    <span class="dr-h dr-hy-the"></span>
+    <p class="dr-le-dau">${ctx.texts.ceremony}</p>
+    <p class="dr-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
+    <div class="dr-lich-dau">
+      <p class="dr-thu">${o(chu, 'thu')}</p>
+      <p class="dr-so-ngay">${o(chu, 'so', 'b')}</p>
+      <p class="dr-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
+    </div>
+    <p class="dr-noi-dau">${o(chu, 'gio')} <span class="dr-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
+    <p><span class="dr-nut">Xác nhận tham dự</span></p>
+  </div>`;
 const tieuDe = (chu, phu = '') => html`
   <header class="dr-tieu dr-r r-roi">
     ${hinh('dr-hy-nho')}
@@ -456,13 +494,12 @@ export default defineTheme({
         const chu = chuBuoi(ctx, main);
         const tr = cacTram(ctx);
         const { hero } = chiaAnh(ctx);
-        const anh = hero ? html`<img src="${hero}" alt="">` : '';
         return html`
         <div class="dr-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}" data-tram="${JSON.stringify(tr)}">
-          <div class="dr-khu" aria-hidden="true">
+          <div class="dr-khu">
             <div class="dr-tap">
-              <i class="dr-nep n3"></i><i class="dr-nep n2"></i><i class="dr-nep n1"></i>
-              <div class="dr-mat">
+              <i class="dr-nep n3" aria-hidden="true"></i><i class="dr-nep n2" aria-hidden="true"></i><i class="dr-nep n1" aria-hidden="true"></i>
+              <div class="dr-mat" aria-hidden="true">
                 ${gocVang()}
                 <span class="dr-h dr-hy"></span>
                 <p class="dr-kicker">${t.moiCuoi}</p>
@@ -470,8 +507,8 @@ export default defineTheme({
                 <p class="dr-ngay-bia">${o(chu, 'ngay')}</p>
               </div>
               <div class="dr-day">
-                <i class="dr-soi t"></i><i class="dr-soi p"></i>
-                <svg class="dr-nut-day" viewBox="0 0 120 240" focusable="false">
+                <i class="dr-soi t" aria-hidden="true"></i><i class="dr-soi p" aria-hidden="true"></i>
+                <svg class="dr-nut-day" viewBox="0 0 120 240" role="button" tabindex="0" aria-label="Mở thiệp" focusable="true">
                   <g fill="none" stroke-linecap="round">
                     <path d="M60 52C34 26 12 40 24 62C34 80 60 70 60 52C60 70 86 80 96 62C108 40 86 26 60 52Z" stroke="#5e0a0e" stroke-width="13"/>
                     <path d="M60 52C34 26 12 40 24 62C34 80 60 70 60 52C60 70 86 80 96 62C108 40 86 26 60 52Z" stroke="#d6362b" stroke-width="9"/>
@@ -485,13 +522,15 @@ export default defineTheme({
             </div>
           </div>
           <footer class="dr-chan">
+            ${gocVang()}
             <p class="dr-moi">${t.kinhMoi} <b>${ctx.guest('Quý khách')}</b></p>
             <p class="dr-buoi">${o(chu, 'gio')} <span class="dr-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
             <button type="button" class="dr-nut" data-open data-ritual>Mở thiệp</button>
             <button type="button" class="dr-bo-qua" data-skip>Xem thiệp ngay</button>
           </footer>
           <div class="dr-ban-bia" aria-hidden="true">${veBan(tr, { gap: true, tieu: t.ceremony })}</div>
-          <div class="dr-tran" aria-hidden="true">${anh}</div>
+          ${hero ? theMa(ctx, chu) : ''}
+          <div class="dr-tran" aria-hidden="true">${hero ? html`<figure class="dr-tran-anh"><img src="${hero}" alt=""></figure>` : ''}</div>
           <div class="dr-bung" aria-hidden="true"></div>
           <span class="dr-loe" aria-hidden="true"></span>
         </div>`;
@@ -542,6 +581,8 @@ export default defineTheme({
         reveal(ctx, '.theme-duong-ruoc-dau .sh-scene .dr-r', { step: 110 });
         troiTheoCuon(ctx);
         tamDung(ctx);
+        // Rê chuột: nút sáng theo con trỏ
+        hoverFx(ctx, '.theme-duong-ruoc-dau .sh-scene :is(.dr-nut, .dr-lien a, .sh-btn, .dr-chep)', { tilt: 0 });
       },
     },
 

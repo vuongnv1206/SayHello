@@ -3,7 +3,7 @@
 //   Bấm "Mở thiệp": khe cửa loé sáng, hai cánh mở 3D ra ngoài, ánh vàng ùa ra, cánh hoa và giấy đỏ bung, rồi vào ảnh cưới.
 //   Bên trong: các phần son và ngà xen kẽ, khối nào cũng diễn lại mỗi lần lướt tới (reveal của bộ máy), ảnh lớn trôi nhẹ.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một lần).
-import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt } from '@sayhello/engine';
+import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt, hoverFx, burst } from '@sayhello/engine';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 
@@ -37,7 +37,7 @@ const TIA = Array.from({ length: 64 }, (_, i) => { const a = i * 360 / 64; retur
 // Một nửa huy hiệu vàng: ben = 't' (cánh trái) hoặc 'p' (cánh phải). Hai nửa khép lại thành 囍 trọn vẹn.
 const huyHieu = ben => {
   const id = `hk-${ben}`;
-  return raw(`<svg viewBox="${ben === 't' ? 0 : 200} 0 200 400" aria-hidden="true" focusable="false">
+  return raw(`<svg viewBox="${ben === 'c' ? '0 0 400 400' : `${ben === 't' ? 0 : 200} 0 200 400`}" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="${id}-v" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="380" y2="380">
 <stop offset="0" style="stop-color:#8a5f1a"/><stop offset=".17" style="stop-color:var(--kim)"/><stop offset=".31" style="stop-color:#fff3c9"/><stop offset=".46" style="stop-color:var(--kim)"/><stop offset=".6" style="stop-color:#936a22"/><stop offset=".76" style="stop-color:var(--kim-sang)"/><stop offset=".88" style="stop-color:var(--kim)"/><stop offset="1" style="stop-color:#7a5214"/>
@@ -169,6 +169,7 @@ function bia(ctx) {
         <button type="button" class="hk-bo" data-skip>Xem thiệp ngay</button>
       </div>
     </div>
+    <div class="hk-huy-nut" role="button" tabindex="0" aria-label="Mở thiệp">${huyHieu('c')}</div>
     <div class="hk-phao" aria-hidden="true"></div>
   </div>`;
 }
@@ -295,14 +296,28 @@ export default defineTheme({
       mount(el, ctx) {
         theoNhom(el, ctx);
         const cong = el.querySelector('.hk-cong');
+        const huy = el.querySelector('.hk-huy-nut');
         let hen = 0;
-        el.querySelector('[data-open]')?.addEventListener('click', () => {
+        // Bấm nút hoặc chính huy hiệu: hạt vàng bung từ điểm bấm, cổng mở ngay
+        const mo = (x, y) => {
           if (ctx.reduced) return ctx.open();
           if (hen) return;
+          burst(ctx, x, y, { colors: ['#f8dfa0', '#dcae55', '#ffd98a', '#e0525a', '#fff3c9'], count: 18, size: 9, spread: 150 });
           cong.classList.add('hk-mo');
           banPhao(el.querySelector('.hk-phao'));
           hen = setTimeout(() => ctx.open(), 1450);
+        };
+        const giua = n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+        const diem = (e, n) => { const [cx, cy] = giua(n); return [e.clientX || cx, e.clientY || cy]; };
+        const nut = el.querySelector('[data-open]');
+        nut?.addEventListener('click', e => mo(...diem(e, nut)));
+        huy?.addEventListener('click', e => mo(...diem(e, huy)));
+        huy?.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          mo(...giua(huy));
         });
+        if (huy) hoverFx(ctx, [huy], { tilt: 9 });
         el.querySelector('[data-skip]')?.addEventListener('click', () => { clearTimeout(hen); ctx.open(); });
       },
     },
@@ -342,6 +357,7 @@ export default defineTheme({
         });
         reveal(ctx, '.theme-hy-khoi .sh-scene .hk-vao', { step: 70 });
         troiAnh(ctx);
+        hoverFx(ctx, el.querySelectorAll('.hk-dau-anh'), { tilt: 3 });
         ambient(ctx, { shape: 'canh', colors: ['#c9262f', '#e8c374', '#ee9d94', '#a30f1b'], count: 11 });
       },
     },
