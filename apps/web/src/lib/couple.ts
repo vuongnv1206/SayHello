@@ -40,6 +40,7 @@ export async function saveInvitation(body: unknown, user: SessionUser, existingS
   try {
     const outcome = await callGuestFunction<string>(existingSlug ? "update_invitation" : "create_invitation", {
       p_owner: user.id, p_slug: v.slug, p_theme: v.theme, p_palette: v.palette, p_content: v.content, p_published: v.published,
+      p_accepting: v.accepting,
     });
     if (outcome === "ok") return reply({ ok: true, slug: v.slug }, existingSlug ? 200 : 201);
     const [status, error] = FAILURES[outcome] || [400, FAILURES.invalid[1]];

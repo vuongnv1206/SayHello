@@ -46,6 +46,8 @@ npm run test:api                  # hồi âm: thiệp -> API -> database (sau k
 
 Đăng nhập bằng liên kết email, tạo thiệp ở `/tao-thiep/`, khách mở ở `/t/<slug>/`. Ngoài tên, buổi lễ và tài khoản mừng cưới, có các trường tuỳ chọn: họ tên đầy đủ, thứ tự nhà trai hoặc nhà gái trước, hai gia đình, ngày âm lịch, cách xưng hô, nhạc nền, lời mời xác nhận và lời cảm ơn.
 
+Ở `/quan-ly/`, cặp đôi xoá được thiệp (gõ lại địa chỉ để xác nhận) và xoá vĩnh viễn lời chúc. Khi sửa thiệp có thể khoá nhận hồi âm mà vẫn để thiệp công khai.
+
 ## Nhận hồi âm và lời chúc
 
 Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi dữ liệu thiệp khai `apiUrl: "/api/thiep"`; không khai thì chỉ lưu trên máy khách. Chỉ thiệp có trong bảng `invitations` mới được nhận.

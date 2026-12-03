@@ -2,6 +2,7 @@
 // giới hạn gửi dồn và quyền của từng vai.   node --test tests/db.test.mjs
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createLocalDb, callAsServer } from '../supabase/local.mjs';
 import { parseInvitationInput } from '../packages/engine/src/index.js';
 
@@ -123,7 +124,7 @@ test('thiệp chưa công khai không lộ cho khách; sửa và công khai thì
   assert.equal(await call('get_public_invitation', { p_slug: 'minh-truc' }), null);
   assert.equal(await wish('minh-truc', 'A', 'Chưa mở'), 'closed');
   assert.equal(await call('update_invitation', { p_owner: A, p_slug: 'minh-truc', p_theme: 'thap-ly', p_palette: 'x', p_content: { groom: { short: 'Mới' } }, p_published: true }), 'ok');
-  assert.deepEqual(await call('get_public_invitation', { p_slug: 'minh-truc' }), { slug: 'minh-truc', theme: 'thap-ly', palette: 'x', content: { groom: { short: 'Mới' } } });
+  assert.deepEqual(await call('get_public_invitation', { p_slug: 'minh-truc' }), { slug: 'minh-truc', theme: 'thap-ly', palette: 'x', content: { groom: { short: 'Mới' } }, accepting: true });
   assert.equal(await wish('minh-truc', 'A', 'Đã mở'), 'ok');
   assert.equal(await call('get_public_invitation', { p_slug: 'cua-toi' }), null); // thiệp cũ không có mẫu
   const mine = await call('list_my_invitations', { p_owner: A });
@@ -200,4 +201,84 @@ test('khách và chủ thiệp đăng nhập trực tiếp không gọi được
   for (const role of ['anon', 'authenticated'])
     for (const sql of [`select public.list_guests('${A}', 'minh-truc')`, `select public.set_wish_hidden('${A}', 'minh-truc', 1, true)`])
       await assert.rejects(as(role, A, sql), /permission denied/, `${role}: ${sql}`);
+});
+
+// ---- Tách nhận hồi âm khỏi công khai; xoá thiệp và lời chúc ----
+const C = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+const save = (name, slug, published, accepting) =>
+  call(name, { p_owner: C, p_slug: slug, p_theme: 'hy-khoi', p_palette: '', p_content: { x: 1 }, p_published: published, p_accepting: accepting });
+const accepting = async slug => (await call('get_my_invitation', { p_owner: C, p_slug: slug })).accepting;
+
+test('khoá nhận hồi âm mà thiệp vẫn công khai; không gửi p_accepting thì giữ lựa chọn đã lưu', async () => {
+  await db.exec(`insert into auth.users (id) values ('${C}')`);
+  assert.equal(await save('create_invitation', 'khoa-so', true, false), 'ok');
+  assert.equal((await call('get_public_invitation', { p_slug: 'khoa-so' })).accepting, false);
+  assert.equal(await wish('khoa-so', 'A', 'B'), 'closed');
+  assert.equal(await rsvp({ p_slug: 'khoa-so' }), 'closed');
+  assert.equal(await save('update_invitation', 'khoa-so', true, undefined), 'ok'); // mã cũ: 6 tham số
+  assert.equal(await accepting('khoa-so'), false);
+  assert.equal((await call('list_my_invitations', { p_owner: C }))[0].accepting, false);
+  assert.equal(await save('update_invitation', 'khoa-so', true, true), 'ok');
+  assert.equal(await rsvp({ p_slug: 'khoa-so', p_wish: 'Mừng' }), 'ok');
+});
+
+test('thiệp chưa công khai không nhận hồi âm dù đang bật nhận; công khai lên là nhận ngay', async () => {
+  assert.equal(await save('create_invitation', 'ban-nhap', false, undefined), 'ok');
+  assert.equal(await accepting('ban-nhap'), true);
+  assert.equal(await rsvp({ p_slug: 'ban-nhap' }), 'closed');
+  assert.equal(await wish('ban-nhap', 'A', 'B'), 'closed');
+  assert.equal(await save('update_invitation', 'ban-nhap', true, undefined), 'ok');
+  assert.equal(await wish('ban-nhap', 'A', 'B'), 'ok');
+});
+
+test('xoá vĩnh viễn lời chúc: chỉ chủ thiệp, đúng thiệp', async () => {
+  const [{ id }] = (await call('list_guests', { p_owner: C, p_slug: 'khoa-so' })).wishes;
+  for (const args of [{ p_owner: B, p_slug: 'khoa-so' }, { p_owner: B, p_slug: 'thiep-b-1' }, { p_owner: C, p_slug: 'ban-nhap' }, { p_owner: null, p_slug: 'khoa-so' }]) {
+    assert.equal(await call('delete_wish', { ...args, p_wish_id: id }), 'not_found', JSON.stringify(args));
+  }
+  assert.equal(await call('delete_wish', { p_owner: C, p_slug: 'khoa-so', p_wish_id: id }), 'ok');
+  assert.equal(await call('delete_wish', { p_owner: C, p_slug: 'khoa-so', p_wish_id: id }), 'not_found');
+  assert.deepEqual(await list('khoa-so'), []);
+});
+
+test('xoá thiệp: chỉ chủ, kéo theo hồi âm và lời chúc, trả lại một chỗ trong hạn mức', async () => {
+  for (let i = 3; i <= 5; i++) assert.equal(await save('create_invitation', `thiep-c-${i}`, false), 'ok');
+  assert.equal(await save('create_invitation', 'thiep-c-6', false), 'limit_reached');
+  await wish('ban-nhap', 'C', 'Sẽ bị xoá cùng thiệp');
+  const count = async table => (await rows(`select count(*)::int as n from public.${table} t join public.invitations i on i.id = t.invitation_id where i.slug = 'khoa-so'`))[0].n;
+  assert.ok(await count('rsvps'));
+  const total = async () => (await rows('select (select count(*) from public.rsvps)::int as r, (select count(*) from public.wishes)::int as w'))[0];
+  const before = await total();
+  assert.equal(await call('delete_invitation', { p_owner: B, p_slug: 'khoa-so' }), 'not_found');
+  assert.equal(await call('delete_invitation', { p_owner: null, p_slug: 'don-dap' }), 'not_found'); // thiệp không chủ
+  assert.equal(await call('delete_invitation', { p_owner: C, p_slug: 'khoa-so' }), 'ok');
+  assert.equal(await call('delete_invitation', { p_owner: C, p_slug: 'khoa-so' }), 'not_found');
+  assert.deepEqual(await total(), { r: before.r - 1, w: before.w });
+  assert.equal(await call('get_public_invitation', { p_slug: 'khoa-so' }), null);
+  assert.equal(await save('create_invitation', 'thiep-c-6', false), 'ok');
+});
+
+test('khách và chủ thiệp đăng nhập trực tiếp không gọi được hàm lưu mới và hàm xoá', async () => {
+  for (const role of ['anon', 'authenticated'])
+    for (const sql of [
+      `select public.create_invitation('${C}', 'tu-tao', 'hy-khoi', '', '{}', true, true)`,
+      `select public.update_invitation('${C}', 'ban-nhap', 'hy-khoi', '', '{}', true, false)`,
+      `select public.delete_invitation('${C}', 'ban-nhap')`, `select public.delete_wish('${C}', 'ban-nhap', 1)`,
+    ]) await assert.rejects(as(role, C, sql), /permission denied/, `${role}: ${sql}`);
+});
+
+test('nâng cấp database đang chạy: bản nháp được mở lại nhận hồi âm, thiệp cũ không mẫu giữ nguyên', async () => {
+  const old = await createLocalDb(undefined, { upTo: '20261203090000' });
+  try {
+    await old.exec(`
+      insert into public.invitations (slug, theme, published, accepting) values ('nhap', 'hy-khoi', false, false), ('mo', 'hy-khoi', true, true);
+      insert into public.invitations (slug, accepting) values ('cu-dong', false);
+    `);
+    const sql = readFileSync(new URL('../supabase/migrations/20261203090000_nhan_hoi_am_rieng_va_xoa.sql', import.meta.url), 'utf8');
+    await old.exec(sql);
+    assert.deepEqual((await old.query('select slug, accepting from public.invitations order by slug')).rows,
+      [{ slug: 'cu-dong', accepting: false }, { slug: 'mo', accepting: true }, { slug: 'nhap', accepting: true }]);
+  } finally {
+    await old.close();
+  }
 });

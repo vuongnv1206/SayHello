@@ -301,6 +301,7 @@ try {
     await ownerPage.waitForFunction(() => document.querySelector('#groom')?.value === 'Nhật Minh');
     assert.equal(await ownerPage.locator('#slug').isEditable(), false);
     await ownerPage.fill('#groom', 'Quốc Bảo');
+    assert.ok(await ownerPage.getByLabel('Nhận hồi âm và lời chúc từ khách').isChecked());
     // ô chọn thật bị ẩn dưới nút gạt: bấm vào chữ như người dùng
     await ownerPage.getByText('Công khai thiệp để khách mở được').click();
     assert.equal(await ownerPage.getByLabel('Công khai thiệp để khách mở được').isChecked(), false);
@@ -331,10 +332,101 @@ try {
     await other.close();
   });
 
+  await step('khoá nhận hồi âm: thiệp vẫn mở được, form báo đã ngừng, trang mở sẵn từ trước cũng biết', async () => {
+    const slug = 'thiep-moi', pub = `${BASE}/api/thiep/${slug}/`;
+    const guest = await browser.newContext(mobile);
+    const stale = await guest.newPage(); // mở trước khi chủ khoá
+    await stale.goto(`${BASE}/t/${slug}/?open=1`);
+    await stale.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
+
+    await ownerPage.goto(`${BASE}/tao-thiep/?sua=${slug}`);
+    await ownerPage.waitForFunction(() => document.querySelector('#slug')?.value === 'thiep-moi');
+    await ownerPage.getByText('Nhận hồi âm và lời chúc từ khách').click();
+    await ownerPage.getByRole('button', { name: 'Lưu thay đổi' }).click();
+    await ownerPage.waitForURL('**/quan-ly/');
+    await ownerPage.getByText('Đã khoá hồi âm').waitFor();
+    const [row] = await rows(`select published, accepting from public.invitations where slug = '${slug}'`);
+    assert.deepEqual(row, { published: true, accepting: false });
+    assert.equal((await guest.request.post(pub, { headers: json, data: { type: 'wish', name: 'A', message: 'B' } })).status(), 403);
+
+    const early = stale.locator('.sh-scene form[data-sh="rsvp"]').first();
+    await early.locator('[name="name"]').fill('Khách muộn');
+    await early.locator('[type="submit"]').click();
+    await early.locator('.sh-closed').waitFor();
+    assert.equal(await early.locator('[type="submit"]').isVisible(), false);
+
+    const page = await guest.newPage();
+    await page.goto(`${BASE}/t/${slug}/?open=1`);
+    await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
+    for (const kind of ['rsvp', 'wish']) {
+      const closed = page.locator(`.sh-scene form[data-sh="${kind}"]`).first();
+      await closed.locator('.sh-closed').scrollIntoViewIfNeeded();
+      assert.equal(await closed.locator('.sh-closed').innerText(), 'Thiệp đã ngừng nhận hồi âm mới.');
+      assert.equal(await closed.locator('input, select, textarea, button').filter({ visible: true }).count(), 0, kind);
+      if (SHOTS) await closed.screenshot({ path: join(SHOTS, `khoa-${kind}.png`) });
+    }
+    assert.ok(await page.locator('a', { hasText: 'Chỉ đường' }).count());
+    assert.ok(await page.locator('img[data-sh="qr"]').count());
+    await guest.close();
+  });
+
+  await step('xoá vĩnh viễn lời chúc cần xác nhận hai bước; người khác không xoá được', async () => {
+    const slug = 'nhat-minh-thanh-truc', api = `${BASE}/api/cua-toi/thiep/${slug}/loi-chuc/`;
+    const count = async () => (await rows(`select count(*)::int as n from public.wishes w join public.invitations i on i.id = w.invitation_id where i.slug = '${slug}'`))[0].n;
+    const [{ id }] = await rows(`select id from public.wishes where name = 'Anh Nam'`);
+    const before = await count();
+    const other = await browser.newContext();
+    await (await login(other, 'xoa-trom@thu.vn')).close();
+    assert.equal((await other.request.delete(api, { headers: json, data: { id } })).status(), 404);
+    assert.equal((await owner.request.delete(api, { headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, data: { id } })).status(), 403);
+    assert.equal((await owner.request.delete(api, { headers: json, data: { id: 'x' } })).status(), 400);
+    await other.close();
+
+    await ownerPage.goto(`${BASE}/quan-ly/${slug}/`);
+    await ownerPage.getByRole('button', { name: 'Xoá vĩnh viễn lời chúc của Anh Nam' }).click();
+    await shot(ownerPage, 'xoa-loi-chuc');
+    await ownerPage.getByRole('button', { name: 'Giữ lại' }).click();
+    assert.equal(await count(), before);
+    await ownerPage.getByRole('button', { name: 'Xoá vĩnh viễn lời chúc của Anh Nam' }).click();
+    await ownerPage.getByRole('button', { name: 'Xác nhận xoá lời chúc của Anh Nam' }).click();
+    await ownerPage.getByRole('button', { name: 'Xoá vĩnh viễn lời chúc của Anh Nam' }).waitFor({ state: 'detached' });
+    await ownerPage.getByRole('button', { name: 'Xác nhận xoá lời chúc của Anh Nam' }).waitFor({ state: 'detached' });
+    assert.equal(await count(), before - 1);
+  });
+
   await step('mỗi người tạo tối đa 5 thiệp', async () => {
     const results = [];
     for (let i = 0; i < 5; i++) results.push((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers: json, data: form(`them-${i}`, { published: false }) })).status());
     assert.deepEqual(results, [201, 201, 201, 403, 403]); // đã có 2 thiệp ở các bước trước
+  });
+
+  await step('xoá thiệp: gõ đúng địa chỉ mới xoá được, hạn mức được trả lại', async () => {
+    const slug = 'them-0', api = `${BASE}/api/cua-toi/thiep/${slug}/`;
+    const del = (context, data, headers = json) => context.request.delete(api, { headers, data });
+    assert.equal((await del(owner, { confirm: 'sai' })).status(), 400);
+    assert.equal((await del(owner, { confirm: slug }, { 'Content-Type': 'application/json', Origin: 'https://evil.example' })).status(), 403);
+    const other = await browser.newContext();
+    assert.equal((await del(other, { confirm: slug })).status(), 401);
+    await (await login(other, 'xoa-ho@thu.vn')).close();
+    assert.equal((await del(other, { confirm: slug })).status(), 404);
+    await other.close();
+
+    await ownerPage.goto(`${BASE}/quan-ly/`);
+    await ownerPage.getByText('Bạn đã tạo đủ 5 thiệp').waitFor();
+    const item = ownerPage.locator('li', { hasText: `/t/${slug}/` });
+    await item.getByRole('button', { name: 'Xoá thiệp' }).click();
+    const dialog = ownerPage.getByRole('dialog');
+    const confirm = dialog.getByRole('button', { name: 'Xoá vĩnh viễn' });
+    assert.ok(await confirm.isDisabled());
+    await dialog.getByRole('textbox').fill('them');
+    assert.ok(await confirm.isDisabled());
+    if (SHOTS) await ownerPage.screenshot({ path: join(SHOTS, `xoa-thiep-${width}.png`) });
+    await dialog.getByRole('textbox').fill(slug);
+    await confirm.click();
+    await item.waitFor({ state: 'detached' });
+    await ownerPage.getByText('+ Tạo thêm thiệp').waitFor();
+    assert.equal((await rows(`select count(*)::int as n from public.invitations where slug = '${slug}'`))[0].n, 0);
+    assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers: json, data: form('thay-the', { published: false }) })).status(), 201);
   });
 
   await step('đăng xuất xoá phiên, /quan-ly đưa về trang đăng nhập', async () => {

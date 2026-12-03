@@ -6,7 +6,7 @@ import { currentUser } from "@/lib/auth";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
 import { THEMES } from "@/lib/themes";
 
-type Stored = { slug: string; theme: string; palette: string; content: Record<string, unknown>; published?: boolean };
+type Stored = { slug: string; theme: string; palette: string; content: Record<string, unknown>; accepting?: boolean };
 
 const page = (status: number, title: string, text: string) =>
   new Response(
@@ -38,7 +38,7 @@ export async function GET(request: Request, { params }: RouteContext<"/t/[slug]"
     if (!stored || !entry) return page(404, "Không có thiệp này", "Thiệp chưa được công khai hoặc đường dẫn đã đổi.");
 
     const origin = new URL(request.url).origin;
-    const body = renderDocument(entry.theme, buildInviteData(entry.demo, stored.content, slug), {
+    const body = renderDocument(entry.theme, buildInviteData(entry.demo, stored.content, slug, { accepting: stored.accepting }), {
       assetBase: entry.assetBase, topic: stored.palette, url: preview ? "" : `${origin}/t/${slug}/`,
     });
     return new Response(preview ? body.replace("</body>", `${PREVIEW_BAR}</body>`) : body, {

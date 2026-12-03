@@ -18,3 +18,6 @@ export const card =
 
 export const subCard =
   "rounded-xl border border-[#F4EDE1]/10 bg-[#120F0D]/55 p-4 sm:p-5";
+
+export const danger =
+  "inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border border-[#F0A08A]/30 px-4 text-[13px] font-medium text-[#F0A08A] transition-colors hover:bg-[#F0A08A]/10 disabled:pointer-events-none disabled:opacity-50";

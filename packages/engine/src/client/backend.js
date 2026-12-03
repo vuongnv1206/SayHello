@@ -21,7 +21,8 @@ export function createBackend({ apiUrl = '', sheetUrl = '', slug = 'thiep' } = {
         ? await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         // text/plain để Apps Script không phải xử lý preflight CORS
         : await fetch(sheetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ invite: slug, ...data }) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      // API của ứng dụng web chỉ trả 403 khi thiệp đã ngừng nhận hồi âm
+      if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { closed: !!api && r.status === 403 });
     },
     async wishes() {
       if (!api && !sheetUrl) return localGet().filter(x => x.type === 'wish');

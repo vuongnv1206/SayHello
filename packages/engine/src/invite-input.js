@@ -62,7 +62,7 @@ const fail = error => /** @type {{ ok: false, error: string, value?: undefined }
  * @returns {{ ok: true, value: any, error?: undefined } | { ok: false, error: string, value?: undefined }}
  * @param {any} body  { slug, theme, palette, published, groom, bride, city, events: [{title,date,venue,address}], main, accounts: [{who,bankCode,number,name}] }
  *   tuỳ chọn: groomFull, brideFull, order ('bride-first'), families: [{side,father,mother,address}], events[].lunar,
- *   voice, music (mã nhạc hoặc 'off'), rsvpLead, thanks
+ *   voice, music (mã nhạc hoặc 'off'), rsvpLead, thanks, accepting (nhận hồi âm; không gửi thì giữ như đã lưu)
  * @param {{ slug?: string }} [opts]  khi sửa thiệp, slug lấy từ đường dẫn
  */
 export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
@@ -132,18 +132,19 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
       theme: clean(body.theme, 40),
       palette: clean(body.palette, 40),
       published: body.published === true,
+      accepting: typeof body.accepting === 'boolean' ? body.accepting : undefined,
       content,
     },
   };
 }
 
 /** Dữ liệu cho renderDocument: mặc định của mẫu, thay phần của cặp đôi; bỏ tên người thân và lời mẫu của thiệp demo */
-export function buildInviteData(demo, content, slug) {
+export function buildInviteData(demo, content, slug, { accepting = true } = {}) {
   const events = Array.isArray(content?.events) ? content.events : [];
   const { voice, music, texts } = content;
   return {
     ...demo,
-    slug, apiUrl: '/api/thiep', order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
+    slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,
     places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue })),

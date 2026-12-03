@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { MAX_INVITATIONS } from "@sayhello/engine";
 import { CoupleShell, Heading } from "@/components/couple-ui";
 import { InviteList } from "@/components/invite-list";
 import { THEME_LIST } from "@/lib/themes";
@@ -16,7 +17,7 @@ export default function ManagePage() {
   return (
     <CoupleShell wide>
       <Heading eyebrow="Bảng điều khiển" note="Quản lý nội dung thiệp, theo dõi khách xác nhận tham dự và lời chúc.">Thiệp của tôi</Heading>
-      <InviteList themes={themes} />
+      <InviteList themes={themes} limit={MAX_INVITATIONS} />
     </CoupleShell>
   );
 }

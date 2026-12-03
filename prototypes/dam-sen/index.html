@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d35">
+<title>Thiệp mời cưới Gia Khang và Ngọc Liên</title>
+<meta name="description" content="Trân trọng kính mời đến chung vui trong ngày thành hôn của Gia Khang và Ngọc Liên, Chủ Nhật 21.03.2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Ephesis&display=swap">
+<link rel="stylesheet" href="dam-sen.css">
+</head>
+<body class="khoa">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="vang" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#e9c470"/><stop offset=".46" stop-color="#9a682a"/><stop offset=".64" stop-color="#f8dd94"/><stop offset=".82" stop-color="#b98838"/><stop offset="1" stop-color="#fbeab0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Bìa: đầm sen dưới trăng, búp sen khép -->
+<section id="bia" aria-label="Bìa thiệp mời cưới">
+  <div class="canh-dem" aria-hidden="true">
+    <div class="troi" data-sau=".08"></div>
+    <div class="may" data-sau=".16"></div>
+    <div class="vung-trang" data-sau=".22"><i class="quang"></i><i class="tia"></i><i class="trang"></i></div>
+    <div class="bo" data-sau=".3"></div>
+    <div class="nuoc"></div>
+    <canvas class="gon"></canvas>
+    <div class="lop-la sau" data-sau=".42"></div>
+    <div class="hao"></div>
+    <canvas class="sen"></canvas>
+    <div class="loe-nhuy"></div>
+    <div class="lop-la truoc" data-sau=".75"></div>
+    <i class="lieu trai" data-sau="1"></i><i class="lieu phai" data-sau="1"></i>
+    <div class="toi"></div>
+  </div>
+  <div class="khung-vien" aria-hidden="true"></div>
+
+  <div class="bia-chu">
+    <header class="bia-dau">
+      <p class="kicker" data-moc="1">Thiệp mời cưới</p>
+      <h1 class="ten" data-moc="2"></h1>
+      <p class="ngay" data-moc="3"></p>
+    </header>
+    <div class="bia-san"></div>
+    <footer class="bia-chan">
+      <p class="moi" data-moc="4">Trân trọng kính mời<b data-khach>Quý khách</b></p>
+      <p class="buoi" data-moc="5"></p>
+      <button class="nut" id="mo" type="button" data-moc="6"><span>Mở thiệp</span></button>
+      <button class="nut-chu" id="xem-ngay" type="button" data-moc="7">Xem thiệp ngay</button>
+    </footer>
+  </div>
+</section>
+
+<div id="lan" aria-hidden="true"><i class="lan-tia"></i><i class="lan-vong"></i><img src="art/sen-no.webp" alt=""></div>
+
+<!-- Thân thiệp: các phần được sinh từ dữ liệu trong dam-sen.js -->
+<main id="than" inert></main>
+
+<canvas id="hat" aria-hidden="true"></canvas>
+
+<script src="sen3d.js"></script>
+<script src="hieu-ung.js"></script>
+<script src="dam-sen.js"></script>
+</body>
+</html>

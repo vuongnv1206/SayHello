@@ -149,3 +149,30 @@ test('mọi mẫu hiện đủ họ tên, hai gia đình, âm lịch, nhạc, l�
   }
   for (const [id] of MUSIC_TRACKS) assert.ok(readFileSync(new URL(`../../../apps/web/public/assets/music/${id}.mp3`, import.meta.url)).length, id);
 });
+
+test('accepting tách khỏi published: không gửi thì để trống, để database giữ lựa chọn cũ', () => {
+  const of = patch => parseInvitationInput({ ...body, ...patch }).value;
+  assert.equal(of({}).accepting, undefined);
+  assert.equal(of({ accepting: 'false' }).accepting, undefined);
+  assert.deepEqual([of({ accepting: false }).accepting, of({ accepting: false }).published, of({ accepting: true, published: false }).accepting], [false, true, true]);
+  assert.equal(of({ accepting: false }).content.accepting, undefined);
+});
+
+test('thiệp đã khoá hồi âm: form báo ngay trên trang, dữ liệu trình duyệt biết; địa điểm và mừng cưới còn nguyên', async () => {
+  const theme = (await import('../../themes/hy-khoi/theme.js')).default;
+  const demo = JSON.parse(readFileSync(new URL('../../themes/hy-khoi/demo.json', import.meta.url), 'utf8'));
+  const { content } = parseInvitationInput(body).value;
+  const page = options => renderDocument(theme, buildInviteData(demo, content, 'abc', options));
+  for (const open of [page(), page({ accepting: true })]) {
+    assert.match(open, /"accepting":true/);
+    assert.doesNotMatch(open, /is-closed|ngừng nhận hồi âm/);
+  }
+  const closed = page({ accepting: false });
+  assert.match(closed, /"accepting":false/);
+  const forms = closed.match(/<form class="sh-form [^"]*" data-sh="(rsvp|wish)"/g);
+  assert.ok(forms.length >= 2);
+  assert.ok(forms.every(f => f.includes('is-closed')), forms.join('\n'));
+  assert.equal(closed.match(/class="sh-closed"[^>]*>Thiệp đã ngừng nhận hồi âm mới\./g).length, forms.length + 1); // thêm một ở Thông tin nhanh
+  assert.doesNotMatch(closed, /class="sh-btn" href="#xac-nhan"/);
+  for (const kept of ['Chỉ đường', 'img.vietqr.io', 'Nhà hàng']) assert.ok(closed.includes(kept), kept);
+});

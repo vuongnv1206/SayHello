@@ -71,7 +71,8 @@ form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput
 - `client/backend.js` chọn nơi nhận: `apiUrl` (chỉ đường dẫn cùng nguồn), rồi `sheetUrl` (Google Apps Script), không có thì lưu trên máy khách.
 - API (`apps/web/src/app/api/thiep/[slug]/route.ts`) chỉ nhận JSON tối đa 4000 ký tự, kiểm tra bằng `packages/engine/src/guest-input.js`, gọi Supabase bằng khoá bí mật (`src/lib/guest-store.ts`). Thiếu cấu hình thì trả 503.
 - Database: khách không có quyền nào; chủ thiệp đăng nhập chỉ đọc thiệp của mình và ẩn hoặc xoá lời chúc. Hạn mức mỗi thiệp: 20 lời chúc và 60 khách mới mỗi phút, tối đa 2000 lời chúc và 3000 hồi âm.
-- Chưa có: giao diện đăng nhập cho chủ thiệp, trang xem danh sách khách.
+- Chủ thiệp đăng nhập ở `/dang-nhap/`; `/quan-ly/` liệt kê và xoá thiệp (`DELETE /api/cua-toi/thiep/<slug>/` kèm `{ confirm: slug }` -> rpc `delete_invitation`, hồi âm và lời chúc xoá theo); `/quan-ly/<slug>/` xem khách, ẩn hoặc xoá vĩnh viễn lời chúc (`set_wish_hidden`, `delete_wish`). Mỗi tài khoản tối đa `MAX_INVITATIONS` thiệp.
+- Công khai (`published`) tách khỏi nhận hồi âm (`accepting`): thiệp cặp đôi chỉ nhận khi bật cả hai. `accepting = false` thì thiệp vẫn mở, `rsvpForm` / `wishForm` chỉ còn lời báo đã ngừng nhận (`data.accepting`, class `is-closed`); trang cũ trong cache gặp 403 cũng chuyển sang lời báo đó.
 
 ## 4. Định tuyến và CI
 

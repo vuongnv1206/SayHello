@@ -118,6 +118,9 @@ html[data-motion="lite"] .sh-roi { display: none; }
   html:has(.sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) :is(.sh-quick-btn, .sh-music) { opacity: 0; pointer-events: none; }
 }
 :where(.sh-msg) { margin: 0; min-height: 1.4em; font-size: 15px; }
+:where(.sh-closed) { margin: 0; padding-inline: 16px; font-size: 16px; line-height: 1.6; text-align: center; }
+/* thiệp đã khoá hồi âm: ẩn các ô, kể cả khi mẫu tự đặt display */
+.sh-form.is-closed > :not(.sh-closed) { display: none !important; }
 :where(.sh-wishes) { display: grid; gap: 10px; }
 :where(.sh-wish b) { display: block; font-size: 14px; }
 :where(.sh-wish p) { margin: 2px 0 0; }

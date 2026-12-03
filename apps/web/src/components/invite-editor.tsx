@@ -7,7 +7,7 @@ export type ThemeChoice = { id: string; name: string; poster: string; topics: { 
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
-  slug: string; theme: string; palette: string; published: boolean;
+  slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
     order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; texts?: { rsvpLead?: string; thanks?: string };
@@ -38,6 +38,22 @@ function Select({ id, value, onChange, children }: { id: string; value: string; 
         </svg>
       </span>
     </div>
+  );
+}
+
+function Toggle({ title, note, checked, onChange, className }: { title: string; note: string; checked: boolean; onChange: (value: boolean) => void; className: string }) {
+  return (
+    <label className={`${subCard} ${className} flex cursor-pointer items-center justify-between gap-4 transition-colors hover:border-[#F4EDE1]/20`}>
+      <div>
+        <span className="block text-[15px] font-medium text-[#F4EDE1]">{title}</span>
+        <span className="mt-0.5 block text-[13px] text-[#A89B86]">{note}</span>
+      </div>
+      <span className="relative inline-flex shrink-0 items-center">
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+        <span className="h-7 w-12 rounded-full border border-[#F4EDE1]/20 bg-white/[0.08] transition-colors peer-checked:border-[#D9A86C] peer-checked:bg-[#D9A86C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D9A86C]/50" />
+        <span className="pointer-events-none absolute left-1 h-5 w-5 rounded-full bg-[#F4EDE1] shadow transition-transform peer-checked:translate-x-5 peer-checked:bg-[#1A140F]" />
+      </span>
+    </label>
   );
 }
 
@@ -80,6 +96,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [published, setPublished] = useState(true);
+  const [accepting, setAccepting] = useState(true);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const current = themes.find((t) => t.id === theme);
@@ -104,6 +121,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         setTheme(item.theme);
         setPalette(item.palette);
         setPublished(item.published);
+        setAccepting(item.accepting !== false);
         setGroom(item.content.groom?.short || "");
         setBride(item.content.bride?.short || "");
         // họ tên trùng tên ngắn nghĩa là chưa điền riêng
@@ -152,7 +170,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         method: editing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          slug: address, theme, palette, published, groom, bride, city, events, main,
+          slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
           groomFull, brideFull, order, voice, music, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
@@ -573,17 +591,8 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
           {editing ? "Địa chỉ không đổi được sau khi tạo, vì khách đã nhận liên kết." : "Chữ không dấu, số và dấu gạch ngang, từ 3 ký tự."}
         </p>
 
-        <label className={`${subCard} mt-6 flex cursor-pointer items-center justify-between gap-4 transition-colors hover:border-[#F4EDE1]/20`}>
-          <div>
-            <span className="block text-[15px] font-medium text-[#F4EDE1]">Công khai thiệp để khách mở được</span>
-            <span className="mt-0.5 block text-[13px] text-[#A89B86]">Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm.</span>
-          </div>
-          <span className="relative inline-flex shrink-0 items-center">
-            <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="peer sr-only" />
-            <span className="h-7 w-12 rounded-full border border-[#F4EDE1]/20 bg-white/[0.08] transition-colors peer-checked:border-[#D9A86C] peer-checked:bg-[#D9A86C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D9A86C]/50" />
-            <span className="pointer-events-none absolute left-1 h-5 w-5 rounded-full bg-[#F4EDE1] shadow transition-transform peer-checked:translate-x-5 peer-checked:bg-[#1A140F]" />
-          </span>
-        </label>
+        <Toggle className="mt-6" title="Công khai thiệp để khách mở được" note="Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm." checked={published} onChange={setPublished} />
+        <Toggle className="mt-3" title="Nhận hồi âm và lời chúc từ khách" note="Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới." checked={accepting} onChange={setAccepting} />
       </section>
 
       {error && (

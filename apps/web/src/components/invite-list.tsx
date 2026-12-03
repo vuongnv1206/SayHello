@@ -1,22 +1,71 @@
 "use client";
-import { useEffect, useState } from "react";
-import { card, ghost, primary } from "@/components/couple-styles";
+import { useEffect, useRef, useState } from "react";
+import { card, danger, field, ghost, label, primary } from "@/components/couple-styles";
 
 type Item = {
-  slug: string; theme: string; palette: string; published: boolean; rsvp_count: number; wish_count: number;
+  slug: string; theme: string; palette: string; published: boolean; accepting?: boolean; rsvp_count: number; wish_count: number;
   content: { groom?: { short?: string }; bride?: { short?: string }; date?: string; events?: { title: string; date: string; venue: string }[] };
 };
 export type ThemeLabel = { id: string; name: string; poster: string };
 
-const LIMIT = 5;
 const when = (iso?: string) =>
   iso ? new Date(iso).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", weekday: "long", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
 
-export function InviteList({ themes }: { themes: ThemeLabel[] }) {
+// Hộp thoại xoá thiệp: gõ lại đúng địa chỉ mới bấm được, để không xoá nhầm
+function DeleteDialog({ item, onClose, onDeleted }: { item: Item; onClose: () => void; onDeleted: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [typed, setTyped] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { ref.current?.showModal(); }, []);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (typed.trim() !== item.slug) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/cua-toi/thiep/${encodeURIComponent(item.slug)}/`, {
+        method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: item.slug }),
+      });
+      if (response.status === 401) return window.location.replace("/dang-nhap/");
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error);
+      onDeleted();
+    } catch (e) {
+      setError(e instanceof Error && e.message ? e.message : "Chưa xoá được, bạn thử lại");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="h-xoa" className="m-auto w-[min(92vw,460px)] rounded-2xl border border-[#F4EDE1]/14 bg-[#1B1714] p-6 text-[#F4EDE1] backdrop:bg-black/70">
+      <form onSubmit={submit}>
+        <h2 id="h-xoa" className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight">Xoá thiệp</h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-[#C9BCA6]">
+          Thiệp cùng {item.rsvp_count} hồi âm và {item.wish_count} lời chúc sẽ bị xoá hẳn, không khôi phục được. Đường dẫn đã gửi khách sẽ ngừng hoạt động.
+        </p>
+        <label htmlFor="xoa-slug" className={`${label} mt-5`}>
+          Gõ <span className="font-mono text-[#D9A86C] [overflow-wrap:anywhere]">{item.slug}</span> để xác nhận
+        </label>
+        <input id="xoa-slug" value={typed} onChange={(e) => setTyped(e.target.value.toLowerCase())} autoComplete="off" autoCapitalize="off" spellCheck={false} className={`${field} font-mono`} />
+        {error && <p role="alert" className="mt-3 text-[14px] text-[#F0A08A]">{error}</p>}
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <button type="submit" disabled={busy || typed.trim() !== item.slug} className={`${danger} !min-h-[44px] !px-5`}>
+            {busy ? "Đang xoá..." : "Xoá vĩnh viễn"}
+          </button>
+          <button type="button" onClick={() => ref.current?.close()} className={ghost}>Giữ lại</button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
+export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: number }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
+  const [doomed, setDoomed] = useState<Item | null>(null);
 
   useEffect(() => {
     fetch("/api/cua-toi/thiep/")
@@ -77,7 +126,7 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {items.length > 0 && items.length < LIMIT && (
+          {items.length > 0 && items.length < limit && (
             <a href="/tao-thiep/" className="inline-flex min-h-[40px] items-center rounded-full bg-[#D9A86C]/15 px-4 text-[13px] font-medium text-[#D9A86C] transition-colors hover:bg-[#D9A86C] hover:text-[#1A140F]">
               + Tạo thiệp mới
             </a>
@@ -130,6 +179,11 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
                       <h2 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-[#F4EDE1] [overflow-wrap:anywhere] sm:text-[32px]">
                         {pair}
                       </h2>
+                      {item.published && item.accepting === false && (
+                        <span className="inline-flex items-center rounded-full border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-3 py-1 text-[12px] font-medium text-[#F0A08A]">
+                          Đã khoá hồi âm
+                        </span>
+                      )}
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium ${
                           item.published
@@ -172,18 +226,28 @@ export function InviteList({ themes }: { themes: ThemeLabel[] }) {
                       <button type="button" onClick={() => copy(item.slug)} className={`${ghost} !min-h-[42px] !px-4`}>
                         {copied === item.slug ? "✓ Đã chép" : "Chép đường dẫn"}
                       </button>
+                      <button type="button" onClick={() => setDoomed(item)} className={`${danger} !min-h-[42px] sm:ml-auto`}>
+                        Xoá thiệp
+                      </button>
                     </div>
                   </div>
                 </li>
               );
             })}
           </ul>
-          {items.length < LIMIT ? (
+          {items.length < limit ? (
             <a href="/tao-thiep/" className={`${ghost} mt-8`}>+ Tạo thêm thiệp</a>
           ) : (
-            <p className="mt-8 text-[14px] text-[#A89B86]">Bạn đã tạo đủ {LIMIT} thiệp, mức tối đa của mỗi tài khoản.</p>
+            <p className="mt-8 text-[14px] text-[#A89B86]">Bạn đã tạo đủ {limit} thiệp, mức tối đa của mỗi tài khoản.</p>
           )}
         </>
+      )}
+      {doomed && (
+        <DeleteDialog
+          item={doomed}
+          onClose={() => setDoomed(null)}
+          onDeleted={() => { setItems((list) => list && list.filter((i) => i.slug !== doomed.slug)); setDoomed(null); }}
+        />
       )}
     </>
   );

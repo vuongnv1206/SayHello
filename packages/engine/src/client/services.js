@@ -14,11 +14,20 @@ export function bindServices(root, ctx) {
     catch { return Math.random().toString(36).slice(2, 10); }
   };
 
+  // Thiệp đã khoá hồi âm: chỉ còn lời báo. rsvpForm/wishForm dựng sẵn từ máy chủ; form mẫu tự vẽ thì thêm ở đây
+  function closeForm(form) {
+    form.classList.add('is-closed');
+    if (form.querySelector('.sh-closed')) return;
+    const p = document.createElement('p'); p.className = 'sh-closed'; p.setAttribute('role', 'status'); p.textContent = say('closed');
+    form.append(p);
+  }
+
   function bindForm(form, build, done) {
+    if (ctx.data.accepting === false) closeForm(form);
     const msg = form.querySelector('.sh-msg'), btn = form.querySelector('[type=submit]');
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.reportValidity()) return;
+      if (form.classList.contains('is-closed') || !form.reportValidity()) return;
       const payload = build(new FormData(form));
       btn && (btn.disabled = true);
       if (msg) msg.textContent = say('sending');
@@ -27,7 +36,11 @@ export function bindServices(root, ctx) {
         if (msg) msg.textContent = done(payload);
         form.classList.add('is-sent');
         ctx.emit(payload.type === 'rsvp' ? 'rsvp' : 'wish', payload);
-      } catch { if (msg) msg.textContent = say('sendFail'); }
+      } catch (error) {
+        // chủ thiệp vừa khoá mà khách còn mở trang cũ (hoặc bản cache)
+        if (error?.closed) root.querySelectorAll('form[data-sh=rsvp], form[data-sh=wish]').forEach(closeForm);
+        else if (msg) msg.textContent = say('sendFail');
+      }
       btn && (btn.disabled = false);
     });
   }

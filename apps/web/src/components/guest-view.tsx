@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { card, fieldGroup, ghost } from "@/components/couple-styles";
+import { card, danger, fieldGroup, ghost } from "@/components/couple-styles";
 import { formatTime, summarize, type GuestData, type Rsvp } from "@/lib/guests";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -32,6 +32,7 @@ export function GuestView() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
+  const [doomed, setDoomed] = useState<number | null>(null); // lời chúc đang chờ xác nhận xoá
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -62,6 +63,21 @@ export function GuestView() {
       setData((current) => current && { ...current, wishes: current.wishes.map((w) => (w.id === id ? { ...w, hidden } : w)) });
     } catch (e) {
       setNotice(e instanceof Error && e.message ? e.message : "Chưa lưu được, bạn thử lại");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function remove(id: number) {
+    setBusy(id);
+    setNotice("");
+    try {
+      const response = await fetch(`${api}/loi-chuc/`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error);
+      setData((current) => current && { ...current, wishes: current.wishes.filter((w) => w.id !== id) });
+      setDoomed(null);
+    } catch (e) {
+      setNotice(e instanceof Error && e.message ? e.message : "Chưa xoá được, bạn thử lại");
     } finally {
       setBusy(null);
     }
@@ -248,7 +264,7 @@ export function GuestView() {
           Sổ lời chúc
         </h2>
         <p className="mt-2 max-w-xl text-[15px] text-[#C9BCA6]">
-          Lời chúc bị ẩn sẽ không hiện trên thiệp của bạn, và bạn có thể hiện lại bất cứ lúc nào.
+          Lời chúc bị ẩn sẽ không hiện trên thiệp của bạn, và bạn có thể hiện lại bất cứ lúc nào. Xoá vĩnh viễn thì không khôi phục được.
         </p>
         {notice && (
           <p role="alert" className="mt-3 rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-2.5 text-[14px] text-[#F0A08A]">
@@ -273,15 +289,33 @@ export function GuestView() {
                   </div>
                   <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-[#E9DFCD] [overflow-wrap:anywhere]">{w.message}</p>
                 </div>
-                <button
-                  type="button"
-                  disabled={busy === w.id}
-                  onClick={() => toggle(w.id, !w.hidden)}
-                  className={`${ghost} !min-h-[38px] shrink-0 !px-4 text-[13px] disabled:opacity-60`}
-                  aria-label={`${w.hidden ? "Hiện" : "Ẩn"} lời chúc của ${w.name}`}
-                >
-                  {w.hidden ? "Hiện" : "Ẩn"}
-                </button>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  {doomed === w.id ? (
+                    <>
+                      <button type="button" disabled={busy === w.id} onClick={() => remove(w.id)} className={danger} aria-label={`Xác nhận xoá lời chúc của ${w.name}`}>
+                        Xác nhận xoá
+                      </button>
+                      <button type="button" autoFocus onClick={() => setDoomed(null)} className={`${ghost} !min-h-[38px] !px-4 text-[13px]`}>
+                        Giữ lại
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        disabled={busy === w.id}
+                        onClick={() => toggle(w.id, !w.hidden)}
+                        className={`${ghost} !min-h-[38px] !px-4 text-[13px] disabled:opacity-60`}
+                        aria-label={`${w.hidden ? "Hiện" : "Ẩn"} lời chúc của ${w.name}`}
+                      >
+                        {w.hidden ? "Hiện" : "Ẩn"}
+                      </button>
+                      <button type="button" onClick={() => setDoomed(w.id)} className={danger} aria-label={`Xoá vĩnh viễn lời chúc của ${w.name}`}>
+                        Xoá vĩnh viễn
+                      </button>
+                    </>
+                  )}
+                </div>
               </li>
             ))}
           </ul>

@@ -31,7 +31,8 @@ const PLATFORM = `
   revoke all on table public._local_migrations from anon, authenticated;
 `;
 
-export async function createLocalDb(dataDir) {
+// upTo (cho test nâng cấp): chỉ áp các migration có tên đứng trước chuỗi này
+export async function createLocalDb(dataDir, { upTo = '' } = {}) {
   const fresh = !dataDir || !existsSync(join(dataDir, 'PG_VERSION'));
   const db = new PGlite(dataDir);
   await db.waitReady;
@@ -39,7 +40,7 @@ export async function createLocalDb(dataDir) {
   const applied = new Set((await db.query('select name from public._local_migrations')).rows.map(r => r.name));
   const dir = join(HERE, 'migrations');
   for (const name of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) {
-    if (applied.has(name)) continue;
+    if (applied.has(name) || (upTo && name >= upTo)) continue;
     await db.transaction(async tx => {
       await tx.exec(readFileSync(join(dir, name), 'utf8'));
       await tx.query('insert into public._local_migrations (name) values ($1)', [name]);
@@ -52,13 +53,15 @@ const FUNCTIONS = {
   submit_wish: { args: ['p_slug', 'p_name', 'p_message'] },
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },
-  create_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published'] },
-  update_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published'] },
+  create_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },
+  update_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },
+  delete_invitation: { args: ['p_owner', 'p_slug'] },
   list_my_invitations: { args: ['p_owner'] },
   get_my_invitation: { args: ['p_owner', 'p_slug'] },
   get_public_invitation: { args: ['p_slug'] },
   list_guests: { args: ['p_owner', 'p_slug'] },
   set_wish_hidden: { args: ['p_owner', 'p_slug', 'p_wish_id', 'p_hidden'] },
+  delete_wish: { args: ['p_owner', 'p_slug', 'p_wish_id'] },
 };
 
 export async function callAsServer(db, name, input) {

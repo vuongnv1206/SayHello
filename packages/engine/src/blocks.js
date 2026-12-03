@@ -11,13 +11,19 @@ function noteField(label, placeholder) {
   return label ? field : html`<details class="sh-more"><summary>Thêm ghi chú (không bắt buộc)</summary>${field}</details>`;
 }
 
+// Thiệp đã khoá hồi âm (data.accepting === false): form vẫn dựng đủ để cảnh của mẫu không gãy,
+// base.css ẩn các ô và chỉ còn lời báo
+const isClosed = ctx => ctx.data?.accepting === false;
+const closedNote = ctx => (isClosed(ctx) ? html`<p class="sh-closed" role="status">${ctx.say('closed')}</p>` : '');
+
 // note/wish: false để bỏ ô ghi chú, ô lời chúc (mẫu có chỗ viết lời chúc riêng, form gọn còn ≤ 3 ô chính)
 export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
   const { say, data: d, events } = ctx, r = d.rsvp || {};
   const max = maxGuests || r.maxGuests || 5;
   const sideList = sides || r.sides || ['Khách nhà trai', 'Khách nhà gái'];
   return html`
-  <form class="sh-form ${cls}" data-sh="rsvp" novalidate>
+  <form class="sh-form ${cls}${isClosed(ctx) ? ' is-closed' : ''}" data-sh="rsvp" novalidate>
+    ${closedNote(ctx)}
     <label class="sh-field"><span>${say('namePh')}</span><input name="name" required maxlength="60" autocomplete="name" data-guest-value></label>
     <fieldset class="sh-choice"><legend class="sh-sr">${say('submitRsvp')}</legend>
       <label><input type="radio" name="attend" value="Có" checked><span>${yes || say('attendYes')}</span></label>
@@ -41,7 +47,8 @@ export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, not
 export function wishForm(ctx, { submit, placeholder, cls = '' } = {}) {
   const { say } = ctx;
   return html`
-  <form class="sh-form ${cls}" data-sh="wish" novalidate>
+  <form class="sh-form ${cls}${isClosed(ctx) ? ' is-closed' : ''}" data-sh="wish" novalidate>
+    ${closedNote(ctx)}
     <label class="sh-field"><span>${say('namePh')}</span><input name="name" required maxlength="60" autocomplete="name" data-guest-value></label>
     <label class="sh-field"><span>Lời chúc</span><textarea name="message" required maxlength="500" rows="3" placeholder="${placeholder || say('wishPh')}"></textarea></label>
     <button class="sh-btn" type="submit">${submit || say('submitWish')}</button>
@@ -103,7 +110,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
         </li>`)}
       </ul>
       ${places.length ? html`<p class="sh-links">${places.map(p => html`<a data-evs="${eventsAt(events, p)}" href="${p.url}" target="_blank" rel="noopener">${say('openMap')}: ${p.label}</a>`)}</p>` : ''}
-      ${rsvpScene ? html`<a class="sh-btn" href="#${rsvpScene}" data-sh="quick-close">${say('submitRsvp')}</a>` : rsvpForm(ctx, { cls: 'sh-quick-rsvp' })}
+      ${rsvpScene ? closedNote(ctx) || html`<a class="sh-btn" href="#${rsvpScene}" data-sh="quick-close">${say('submitRsvp')}</a>` : rsvpForm(ctx, { cls: 'sh-quick-rsvp' })}
     </div>
   </dialog>`;
 }
