@@ -50,6 +50,7 @@ test('scroll effects replay through the engine reveal; lite tier stops everythin
 
 test('living lotus: software WebGL and lost contexts fall back to the drawn flower', () => {
   assert.match(read('theme.js'), /failIfMajorPerformanceCaveat: true/);
+  assert.match(read('theme.js'), /swiftshader\|llvmpipe/);
   assert.match(read('theme.js'), /bindContextLoss\(cv, veTranh\)/);
   assert.doesNotMatch(read('sen3d.js'), /window\./);
 });

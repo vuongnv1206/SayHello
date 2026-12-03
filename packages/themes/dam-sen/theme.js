@@ -1,11 +1,11 @@
-// Mẫu "Đầm Sen": đầm sen dưới trăng, chàm đêm, hồng sen và vàng kim.
+// Mẫu "Đầm Sen": xanh ngọc sớm mai, hồng sen và vàng kim.
 //   Bìa: đoá sen khép giữa lá, trăng mọc, đom đóm bay.
 //   Bấm "Mở thiệp": sen nở từng lớp cánh (WebGL), ánh nhụy lan kín màn hình rồi tan vào thiệp.
 //   Thiệp: tấm thiệp khung thếp vàng, chú rể và cô dâu, các buổi lễ trên đèn sen, nơi tổ chức, album,
 //   xác nhận, mừng cưới, sổ lời chúc, lời cảm ơn giữa đầm sen nở theo đà cuộn.
 // Tranh trong art/ vẽ bằng prototypes/dam-sen/tools/. Bản nhẹ đứng yên, thay đoá sen sống bằng tranh.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, stir, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
 import { taoNhip, taoHat, matNuoc, veKhiThay, kep, lerp, em, doan, ngau } from './hat.js';
 import { taoSen } from './sen3d.js';
 
@@ -61,10 +61,10 @@ const coTen = ({ names: n }) => Math.max(10, ...[n.first, n.second].map(t => Mat
 
 /* Các dáng khung ảnh thếp vàng; toạ độ trong ô 300 x 400 (tròn: 300 x 300) */
 const DANG = {
-  vom: { w: 300, h: 400, sao: [[150, 10], [288, 210], [34, 388]], d: 'M150 10C170 52 214 60 248 92C276 118 288 150 288 190V372Q288 388 272 388H28Q12 388 12 372V190C12 150 24 118 52 92C86 60 130 52 150 10Z' },
-  trang: { w: 300, h: 300, sao: [[52, 52], [276, 192]], d: 'M150 12A138 138 0 1 1 149.9 12Z' },
-  ngang: { w: 400, h: 300, sao: [[356, 12], [12, 200], [250, 288]], d: 'M44 12H356C356 30 370 44 388 44V256C370 256 356 270 356 288H44C44 270 30 256 12 256V44C30 44 44 30 44 12Z' },
-  canh: { w: 300, h: 400, sao: [[150, 10], [286, 266]], d: 'M150 10C234 70 290 150 290 244C290 334 226 388 150 388C74 388 10 334 10 244C10 150 66 70 150 10Z' },
+  vom: { w: 300, h: 400, sao: [[262, 52]], d: 'M12 150C12 74 74 12 150 12S288 74 288 150V376Q288 388 276 388H24Q12 388 12 376Z' },
+  trang: { w: 300, h: 300, sao: [[248, 48]], d: 'M150 12A138 138 0 1 1 149.9 12Z' },
+  ngang: { w: 400, h: 300, sao: [[386, 14]], d: 'M26 12H374Q388 12 388 26V274Q388 288 374 288H26Q12 288 12 274V26Q12 12 26 12Z' },
+  dung: { w: 300, h: 400, sao: [[286, 14]], d: 'M26 12H274Q288 12 288 26V374Q288 388 274 388H26Q12 388 12 374V26Q12 12 26 12Z' },
 };
 function khungAnh(src, dang, nhan, khoa) {
   const { w, h, d, sao } = DANG[dang], id = `ds-k-${khoa}`;
@@ -74,8 +74,8 @@ function khungAnh(src, dang, nhan, khoa) {
     <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
       <clipPath id="${id}" clipPathUnits="objectBoundingBox"><path d="${d}" transform="scale(${1 / w} ${1 / h})"/></clipPath>
       <clipPath id="${id}-t"><path d="${d}"/></clipPath>
-      <g clip-path="url(#${id}-t)">${net(30, 'rgba(24,8,48,.35)')}</g>
-      ${net(13, '#3a2150')}${net(10, 'url(#ds-vang)')}${net(1.4, '#fff8dc', 1.022)}${net(2.6, 'url(#ds-vang)', .925)}${net(3.4, '#fff0be', 1, true)}
+      <g clip-path="url(#${id}-t)">${net(30, 'rgba(10,46,37,.35)')}</g>
+      ${net(13, '#244d43')}${net(10, 'url(#ds-vang)')}${net(1.4, '#fff8dc', 1.022)}${net(2.6, 'url(#ds-vang)', .925)}
     </svg>${sao.map(([x, y], i) => html`<i class="lap-lanh" style="left:${x / w * 100}%;top:${y / h * 100}%;--i:${i}" aria-hidden="true"></i>`)}</figure>`;
 }
 const netVang = () => html`<svg class="ds-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="ds-vang" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">${[['0', '#fff3c4'], ['.22', '#e9c470'], ['.46', '#9a682a'], ['.64', '#f8dd94'], ['.82', '#b98838'], ['1', '#fbeab0']].map(([o, c]) => html`<stop offset="${o}" stop-color="${c}"/>`)}</linearGradient></defs></svg>`;
@@ -103,14 +103,26 @@ function theoNhom(root, ctx) {
 }
 
 /* ---------- Đoá sen sống: thay tranh bằng canvas WebGL; không dựng được thì giữ tranh ---------- */
+// WebGL vẽ bằng phần mềm làm đứng trang vài trăm ms mỗi khung; cờ failIfMajorPerformanceCaveat không bắt được hết
+let veMem;
+function veBangPhanMem() {
+  if (veMem === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    veMem = !gl || /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return veMem;
+}
 function senSong(ctx, tranh) {
-  if (ctx.reduced || !tranh) return null;
+  if (ctx.reduced || !tranh || veBangPhanMem()) return null;
   const cv = document.createElement('canvas');
   cv.className = 'sen';
   cv.setAttribute('aria-hidden', 'true');
   let sen = null;
   // Máy chỉ vẽ WebGL bằng phần mềm thì giữ tranh, để nút bấm không bị chậm
-  try { sen = taoSen(cv, { failIfMajorPerformanceCaveat: true }); } catch { sen = null; }
+  const nuoc = { 'giay-nga': 'vec3(0.80, 0.72, 0.60)', 'dem-luc': 'vec3(0.03, 0.22, 0.26)' }[document.documentElement.dataset.palette];
+  try { sen = taoSen(cv, { failIfMajorPerformanceCaveat: true, nuoc }); } catch { sen = null; }
   if (!sen) return null;
   tranh.before(cv);
   tranh.hidden = true;
@@ -164,6 +176,8 @@ function bia(el, ctx, nhip, hat) {
     G.W = khung.clientWidth; G.H = khung.clientHeight;
     const ngang = G.W >= 900 && G.W / G.H >= 1.2;
     G.don = Math.max(130, Math.min(r.height * .95, r.width * .9, G.H * (ngang ? .6 : .64)));
+    /* tranh tĩnh cao hơn đoá sen sống: thu lại để búp không chạm ngày cưới */
+    if (!sen) G.don = Math.min(G.don, r.height * .8);
     G.bx = r.left - b.left + r.width / 2;
     G.by = r.top - b.top + r.height / 2 + G.don * (ngang ? .46 : .40);
     const trang = Math.min(G.don * 1.22, G.W * (ngang ? .5 : .98));
@@ -183,8 +197,17 @@ function bia(el, ctx, nhip, hat) {
   const canvasGon = khung && !ctx.reduced ? taoCanvas(khung.querySelector('.canh-dem .nuoc-gon'), 'gon') : null;
   const gon = canvasGon ? matNuoc(nhip, canvasGon, { trang: () => G.bx / (G.W || 1), tuGon: 1.3, diem: () => [G.bx + ngau(-.6, .6) * G.don, ngau(.22, .57) * G.don] }) : { gon() {} };
   const nhoRong = innerWidth < 700;
-  hat.them('dom', nhoRong ? 28 : 54);
-  hat.them('canh', nhoRong ? 7 : 14);
+  const thua = sen ? 1 : .5;
+  // máy yếu: bỏ lớp lọc và hoà màu trên bìa cho mỗi khung hình nhẹ đi
+  if (!sen && !ctx.reduced) khung?.classList.add('may-yeu');
+  hat.them('dom', Math.round((nhoRong ? 12 : 24) * thua));
+  hat.them('canh', Math.round((nhoRong ? 3 : 6) * thua));
+  khung?.addEventListener('pointerdown', e => {
+    if (ctx.reduced || MO.chay || e.target.closest('button')) return;
+    const r = canvasGon.getBoundingClientRect();
+    if (e.clientY > r.top) gon.gon(e.clientX - r.left, e.clientY - r.top, 1.1);
+    hat.them('tia', 5, { x: e.clientX, y: e.clientY, luc: 80 });
+  });
   if (!ctx.reduced) [900, 1500, 2100].forEach((ms, i) => setTimeout(() => gon.gon(G.bx, G.don * .32, 1.2 + i * .3), ms));
 
   /* Cảnh mở: nở từng lớp, ánh nhụy lan ra kín màn hình rồi vào thiệp */
@@ -224,8 +247,8 @@ function bia(el, ctx, nhip, hat) {
     if (MO.chay) tienMo();
     /* khi đứng yên chỉ cần vẽ cách khung */
     if (MO.chay || MO.sinh < 3 || ++dem % 2 === 0) veBia(gio);
-    if ((cho -= dt) < 0 && !MO.chay) { cho = ngau(.14, .4); hat.them('tia', 1, { x: G.bx + ngau(-.2, .2) * G.don, y: G.by - ngau(.15, .85) * G.don, luc: 22, nang: -26 }); }
-    if ((choSao -= dt) < 0) { choSao = ngau(5, 11); hat.them('sao', 1); }
+    if ((cho -= dt) < 0 && !MO.chay) { cho = ngau(.7, 1.5); hat.them('tia', 1, { x: G.bx + ngau(-.2, .2) * G.don, y: G.by - ngau(.15, .85) * G.don, luc: 22, nang: -26 }); }
+    if ((choSao -= dt) < 0) { choSao = ngau(12, 22); hat.them('sao', 1); }
   });
 
   /* Rê hay chạm vào nút thì búp hé thêm */
@@ -282,8 +305,10 @@ function damCuoi(ctx, nhip) {
   const dam = document.querySelector('.theme-dam-sen .dam-cuoi');
   if (!dam || ctx.reduced) return;
   const sen = senSong(ctx, dam.querySelector('.sen-thay'));
-  matNuoc(nhip, taoCanvas(dam, 'gon'), { trang: () => .5, tuGon: 1.1, diem: () => [dam.clientWidth / 2 + ngau(-120, 120), dam.clientHeight * ngau(.1, .45)] });
-  if (!sen) return;
+  const cvGon = taoCanvas(dam, 'gon');
+  const nuoc = matNuoc(nhip, cvGon, { trang: () => .5, tuGon: 1.1, diem: () => [dam.clientWidth / 2 + ngau(-120, 120), dam.clientHeight * ngau(.1, .45)] });
+  const cham = (x, y) => { const r = cvGon.getBoundingClientRect(); if (x > r.left && x < r.right && y > r.top && y < r.bottom) nuoc.gon(x - r.left, y - r.top, .7); };
+  if (!sen) return cham;
   let no = 0;
   veKhiThay(nhip, dam, (gio, dt) => {
     const r = dam.getBoundingClientRect();
@@ -291,6 +316,13 @@ function damCuoi(ctx, nhip) {
     const w = sen.canvas.clientWidth, h = sen.canvas.clientHeight, don = Math.min(w / 2.25, h / 1.72);
     sen.ve({ no: .06 + no * .94, co: [w, h], dpr: Math.min(1.6, devicePixelRatio || 1), tam: [w / 2, h * .63], don, nghieng: .2 + no * .55, xoay: gio * .09, sang: no * .85 + .08 * Math.sin(gio * 1.6), gio, guong: -.08 });
   });
+  return cham;
+}
+
+// Lướt trúng lá hay sen thì khẽ đung đưa và loé vài đốm sáng; chạm mặt đầm cuối thiệp thì nước gợn
+function chamVat(ctx, hat, nuoc) {
+  stir(ctx, '.theme-dam-sen .sh-scene:not(.sh-gate) :is(.troi-vat > .ds-a, .den, .cum, .dam-cuoi .bui)', { onTouch: (x, y) => hat.them('tia', 4, { x, y, luc: 60, nang: -25 }) });
+  if (nuoc) document.querySelector('.theme-dam-sen .dam-cuoi')?.closest('.sh-scene').addEventListener('pointerdown', e => nuoc(e.clientX, e.clientY));
 }
 
 /* ---------- Chú rể, cô dâu: chân dung tròn như trăng ---------- */
@@ -303,7 +335,6 @@ function nguoi(ctx, vai, src, i) {
     ${src ? html`
     <div class="chan-dung" data-nghieng${vao(i ? 'quay-phai' : 'quay-trai')}>
       <i class="vong-quay" aria-hidden="true"></i>${khungAnh(src, 'trang', `Ảnh ${nhan.toLowerCase()} ${p.full || p.short}`, vai)}
-      ${art('sen-nghieng', 'dinh-sen a')}${art('sen-bup', 'dinh-sen b')}
     </div>` : ''}
     <div class="ly-lich">
       <p class="kicker"${vao('len')}>${nhan}${f?.side ? ` · ${f.side}` : ''}</p>
@@ -340,7 +371,7 @@ function buoi(ctx, e, i, chinh, duong) {
 
 /* ---------- Chủ đề: đổi sắc đêm, trăng, lá và sen giữ nguyên ---------- */
 const bang = (id, name, m) => ({
-  id, name, swatch: [m.dem, m.tim, '#e9c474'], themeColor: m.dem,
+  id, name, swatch: [m.dem, m.nhan, '#e9c474'], themeColor: m.dem,
   vars: Object.fromEntries(Object.entries(m).map(([k, v]) => [`--ds-${k}`, v])),
 });
 
@@ -351,9 +382,9 @@ export default defineTheme({
   tier: 'premium',
   layout: 'scroll',
   voice: 'trang-trong',
-  themeColor: '#0b0926',
+  themeColor: '#eef6ef',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Ephesis&display=swap',
-  tagline: 'Đầm sen dưới trăng; chạm mở, đoá sen nở từng lớp cánh và ánh nhụy lan thành thiệp.',
+  tagline: 'Đầm sen sớm mai; chạm mở, đoá sen nở từng lớp cánh và ánh nhụy lan thành thiệp.',
   gateMs: 450,
   moment: {
     id: 'sen-no',
@@ -376,9 +407,9 @@ export default defineTheme({
     },
   },
   palettes: [
-    bang('cham-dem', 'Chàm đêm', { dem: '#0b0926', cham: '#1d1450', tim: '#3d2570' }),
-    bang('luc-bao', 'Lục bảo', { dem: '#041a1d', cham: '#0a3338', tim: '#155258' }),
-    bang('man-khuya', 'Mận khuya', { dem: '#1d0720', cham: '#3a1040', tim: '#5f2062' }),
+    bang('som-mai', 'Sen sớm mai', { dem: '#eef6ef', cham: '#e2f0e8', tim: '#f8f1ea', muc: '#1f3d35', nhan: '#8d2150', bang: '#fdfefc' }),
+    bang('giay-nga', 'Giấy ngà', { dem: '#fbf5ea', cham: '#f7ecdc', tim: '#fdf7ee', muc: '#4a3426', nhan: '#8f2a47', bang: '#fffdf8' }),
+    bang('dem-luc', 'Đêm trăng xanh', { dem: '#031a1e', cham: '#08333a', tim: '#12545a', muc: '#fff7ec', nhan: '#ffefc2', bang: '#0d3f45' }),
   ],
   defaults: {
     texts: {
@@ -387,7 +418,7 @@ export default defineTheme({
       inviteLine: 'đến dự tiệc chung vui trong ngày thành hôn của chúng tôi',
       ceremony: 'Lễ thành hôn',
       giftLead: 'Sự hiện diện của quý khách là món quà quý nhất. Nếu muốn gửi quà mừng, xin dùng thông tin dưới đây.',
-      thanks: 'đã dành thời gian đến chung vui. Hẹn gặp nhau dưới đêm trăng.',
+      thanks: 'đã dành thời gian đến chung vui. Hẹn gặp quý khách trong ngày vui.',
     },
   },
 
@@ -462,7 +493,7 @@ export default defineTheme({
             <p class="loi"${vao('len')}>${t.inviteKicker}</p>
             <p class="khach"${vao('no')}>${ctx.guest('Quý khách')}</p>
             <p class="loi"${vao('len', 1)}>${t.inviteLine}</p>
-            ${hero ? html`<div class="anh-dau" data-nghieng${vao('troi-len')}>${khungAnh(hero, 'vom', `${n.first} và ${n.second}`, 'dau')}${art('sen-ho', 'dinh-sen a')}${art('sen-no', 'dinh-sen b')}</div>` : ''}
+            ${hero ? html`<div class="anh-dau" data-nghieng${vao('troi-len')}>${khungAnh(hero, 'vom', `${n.first} và ${n.second}`, 'dau')}</div>` : ''}
             ${p ? html`
             <div class="ngay-lon">
               <p><span>${o(chu, 'thu')}</span><span>${o(chu, 'gio')}</span></p>
@@ -490,17 +521,17 @@ export default defineTheme({
         nghiNgoi(ctx);
         const nhip = ctx.dsNhip || taoNhip();
         const hat = ctx.dsHat || taoHat(ctx, nhip);
-        damCuoi(ctx, nhip);
+        chamVat(ctx, hat, damCuoi(ctx, nhip));
         ctx.on('open', () => {
           hat.bo(h => h.loai === 'tia');
-          if (!ctx.reduced) hat.them('tia', 50, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });
+          if (!ctx.reduced) hat.them('tia', 18, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });
         });
         ctx.on('rsvp', () => {
           const nut = document.querySelector('.theme-dam-sen #xac-nhan [type=submit]');
           if (!nut) return;
           const r = nut.getBoundingClientRect();
-          hat.them('tia', 70, { x: r.left + r.width / 2, y: r.top + r.height / 2, luc: 400 });
-          hat.them('canh', 24, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+          hat.them('tia', 30, { x: r.left + r.width / 2, y: r.top + r.height / 2, luc: 260 });
+          hat.them('canh', 8, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
         });
       },
     },
@@ -540,7 +571,7 @@ export default defineTheme({
             <div class="lich bang"${vao('len')}>${calendar(ctx)}</div>
             <div class="dem"${vao('len', 1)}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>
           </div>
-          ${venue ? html`<div class="noi-anh" data-nghieng${vao('gon')}>${khungAnh(venue, 'ngang', `Nơi tổ chức ${main?.venue || city}`, 'noi')}${art('sen-nghieng', 'dinh-sen a')}</div>` : ''}
+          ${venue ? html`<div class="noi-anh" data-nghieng${vao('gon')}>${khungAnh(venue, 'ngang', `Nơi tổ chức ${main?.venue || city}`, 'noi')}</div>` : ''}
         </div>`;
       },
     },
@@ -554,7 +585,7 @@ export default defineTheme({
         ${dauPhan('Kỷ niệm của chúng tôi', 'Album ảnh cưới')}
         <div class="album">${chiaAnh(ctx).album.map((src, i) => {
           const chu = ctx.captions[ctx.album.indexOf(src)];
-          return html`<div class="tam" data-nghieng${vao(i % 2 ? 'xoe-phai' : 'xoe-trai')}>${khungAnh(src, 'canh', chu || `Ảnh cưới ${i + 1}`, `album-${i}`)}${chu ? html`<p>${chu}</p>` : ''}</div>`;
+          return html`<div class="tam" data-nghieng${vao(i % 2 ? 'xoe-phai' : 'xoe-trai')}>${khungAnh(src, 'dung', chu || `Ảnh cưới ${i + 1}`, `album-${i}`)}${chu ? html`<p>${chu}</p>` : ''}</div>`;
         })}</div>
       </div>`,
     },

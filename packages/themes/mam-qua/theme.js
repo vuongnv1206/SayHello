@@ -5,7 +5,7 @@
 //   xác nhận (thiệp rút lên từ tráp), mừng cưới, sổ lời chúc, lời cảm ơn (đậy tráp, phủ khăn).
 // Tranh trong art/ vẽ bằng prototypes/mam-qua/tools/. Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, stir, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
@@ -330,7 +330,7 @@ export default defineTheme({
   palettes: [
     bang('ngoc-son', 'Ngọc và son', { 'ngoc-dem': '#051f21', ngoc: '#0b3a3b', 'ngoc-sang': '#17605c', son: '#86091a', 'son-dam': '#4a030d', 'son-sang': '#b81a28' }),
     bang('lam-trieu', 'Lam triều', { 'ngoc-dem': '#080c26', ngoc: '#141d4d', 'ngoc-sang': '#2b3b80', son: '#86091a', 'son-dam': '#4a030d', 'son-sang': '#b81a28' }),
-    bang('tim-man', 'Tím mận', { 'ngoc-dem': '#1c0719', ngoc: '#3a1134', 'ngoc-sang': '#642757', son: '#8a0c2c', 'son-dam': '#4f0518', 'son-sang': '#b01c43' }),
+    bang('luc-tram', 'Lục trầm', { 'ngoc-dem': '#06170f', ngoc: '#0f3322', 'ngoc-sang': '#215a3e', son: '#8a0c2c', 'son-dam': '#4f0518', 'son-sang': '#b01c43' }),
   ],
   defaults: {
     texts: {
@@ -406,6 +406,8 @@ export default defineTheme({
         nghiNgoi(ctx);
         const hat = ctx.mqHat || taoHat(ctx);
         bungKhiVao(ctx, hat);
+        // Lướt trúng hoạ tiết thì khẽ đung đưa, loé vài đốm
+        stir(ctx, '.theme-mam-qua .sh-scene:not(.sh-gate) .gau, .theme-mam-qua .sh-scene:not(.sh-gate) .day-tua span, .theme-mam-qua .sh-scene:not(.sh-gate) .vien-mam', { onTouch: (x, y) => hat.bung(x, y, { so: 3, loai: ['vang'], luc: 60 }) });
         ctx.on('rsvp', () => {
           const nut = document.querySelector('.theme-mam-qua #xac-nhan [type=submit]');
           if (nut) hat.bung(...tam(nut), { so: 50, loai: ['giay', 'vang', 'canh'], luc: 330 });

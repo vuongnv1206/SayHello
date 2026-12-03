@@ -77,7 +77,7 @@
       col += vec3(1.0, 0.92, 0.94) * exp(-v * v * 160.0) * 0.12 * manh;
       float d = max(dot(N, L), 0.0);
       float bao = dot(N, L) * 0.5 + 0.5;
-      vec3 sang = vec3(0.40, 0.31, 0.54) + vec3(0.70, 0.66, 0.62) * (bao * bao * 0.66 + d * 0.28);
+      vec3 sang = vec3(0.54, 0.33, 0.34) + vec3(0.70, 0.66, 0.62) * (bao * bao * 0.66 + d * 0.28);
       float oi = mix(0.56, 1.0, smoothstep(0.0, 0.46, u + abs(v) * 0.12));
       if (trong > 0.5) oi *= mix(0.82, 1.0, smoothstep(0.1, 0.8, u));
       col *= sang * mix(vec3(0.82, 0.62, 0.82), vec3(1.0), (oi - 0.5) * 2.0);
@@ -85,7 +85,7 @@
       float xuyen = pow(max(dot(-N, Ls), 0.0), 1.4);
       col += vec3(0.95, 0.40, 0.52) * xuyen * 0.20 * u;
       float vien = pow(1.0 - max(dot(N, V), 0.0), 2.6);
-      col += vec3(0.80, 0.72, 1.0) * vien * 0.30;
+      col += vec3(1.0, 0.76, 0.62) * vien * 0.30;
       vec3 H = normalize(L + V);
       col += vec3(1.0, 0.96, 0.98) * pow(max(dot(N, H), 0.0), 34.0) * 0.20;
       float mep = smoothstep(0.875, 0.985, abs(v));
@@ -143,7 +143,7 @@
       /* cuống */
       float d = max(dot(N, L), 0.0);
       col = mix(vec3(0.07, 0.19, 0.17), vec3(0.25, 0.46, 0.30), u) * (0.55 + 0.75 * d);
-      col += vec3(0.7, 0.6, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.28;
+      col += vec3(1.0, 0.72, 0.5) * pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.28;
       col *= 1.0 - 0.35 * step(0.86, bam(floor(vec2(u * 44.0, v * 11.0))));
     } else {
       /* lá đài */
@@ -152,13 +152,13 @@
       col = mix(col, vec3(0.62, 0.22, 0.38), smoothstep(0.45, 0.95, u + abs(v) * 0.18));
       col *= 0.42 + 0.78 * d * d;
       col += vec3(1.0, 0.88, 0.7) * pow(1.0 - abs(sin(v * 12.0 + hat)), 7.0) * 0.12;
-      col += vec3(0.75, 0.65, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 2.5) * 0.3;
+      col += vec3(1.0, 0.76, 0.56) * pow(1.0 - max(dot(N, V), 0.0), 2.5) * 0.3;
       col = mix(col, vec3(0.95, 0.76, 0.42), smoothstep(0.94, 1.0, abs(v)) * 0.6);
     }
     if (uGuong > 0.5) {
       a = 0.34 * (1.0 - smoothstep(0.0, 0.85, vSau));
       a *= 0.72 + 0.28 * sin(vSau * 90.0 - uGio * 3.0);
-      col = mix(col, vec3(0.28, 0.16, 0.50), 0.34);
+      col = mix(col, MAU_NUOC, 0.34);
     }
     gl_FragColor = vec4(min(col, 1.0) * a, a);
   }`;
@@ -272,13 +272,14 @@
   }
 
   function tao(canvas, tuyChonGL) {
-    const gl = canvas.getContext('webgl', Object.assign({ alpha: true, antialias: true, premultipliedAlpha: true }, tuyChonGL || {}));
+    const { nuoc, ...tuyChon } = tuyChonGL || {};
+    const gl = canvas.getContext('webgl', Object.assign({ alpha: true, antialias: true, premultipliedAlpha: true }, tuyChon));
     if (!gl) return null;
     let pr, loc, uni, bv, bi, khoa = '', so = 0;
     function dung() {
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
       pr = gl.createProgram();
-      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS.replace('MAU_NUOC', tuyChonGL?.nuoc || 'vec3(0.55, 0.74, 0.68)')));
       gl.linkProgram(pr);
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
       gl.useProgram(pr);

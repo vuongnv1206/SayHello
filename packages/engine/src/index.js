@@ -10,6 +10,7 @@ export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './
 export { ambient, AMBIENT_SHAPES } from './ambient.js';
 export { reveal } from './reveal.js';
 export { hoverFx, burst } from './hover.js';
+export { stir } from './stir.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';
 export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, MAX_CONTENT_BYTES } from './invite-input.js';

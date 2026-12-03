@@ -129,3 +129,10 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án chọn "Dựng 3 bản thử thành mẫu". Đã xong `mam-qua` (Mâm Quả) và `phong-thu` (Phong Thư, thêm mừng cưới và sổ lời chúc theo cùng phong cách). Bản thử vẫn giữ trong `prototypes/`.
 - Đã xong nốt `dam-sen` (Đầm Sen, thêm mừng cưới và sổ lời chúc); tiêu đề đổi sang lời thiệp thường. Đoá sen WebGL chỉ chạy trên máy có card đồ hoạ; máy vẽ bằng phần mềm hoặc mất ngữ cảnh thì hiện tranh sen.
 - Migration nhận hồi âm riêng và xoá thiệp đã áp lên Supabase (chủ dự án duyệt).
+
+### 03/12/2026: đổi tông Đầm Sen, thêm tương tác lướt
+
+- Chủ dự án: hoa sen đẹp nhưng không thích tông tím (thiệp cưới Việt ít dùng) và không thích khung bo kiểu bông sen. Đầm Sen bỏ tông tím; khung ảnh còn vòm tròn, tròn và chữ nhật, bỏ hoa đính ở khung.
+- Chủ dự án: mẫu mới rất ổn; muốn thêm chuyển động tương tác khi lướt qua vật thể. Bộ máy có `stir()`; đã gắn cho `dam-sen`, `mam-qua`, `phong-thu`.
+- Chủ dự án chê bản đầu rối: "hiệu ứng lướt qua tinh tế thôi, cái nào cần thiết, chứ không phải spam". Đã giảm biên độ, bỏ hạt theo đường lướt và rung khi cuộn, bớt hạt nền ở Đầm Sen. Bản màu đỏ của Đầm Sen cũng bị chê ("nhìn như sông máu"). Chốt: mặc định `som-mai` (trời nước xanh ngọc nhạt), phụ `giay-nga`, `dem-luc`; không dùng đỏ làm nền cảnh. Thay luôn bảng tím: Mâm Quả `luc-tram`, Phong Thư `nau-tram`.
+- Đoá sen 3D không chạy trên WebGL phần mềm (SwiftShader, llvmpipe) vì mỗi khung mất vài trăm ms.

@@ -19,9 +19,9 @@ docs/                Tài liệu hiện hành
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu |
 |---|---|---|
-| Mâm Quả `mam-qua` | Kéo khăn mở tráp ăn hỏi | `ngoc-son`, `lam-trieu`, `tim-man` |
-| Phong Thư `phong-thu` | Bẻ dấu sáp, rút thiệp khỏi phong bì | `lam-khoi`, `reu-sau`, `man-chin` |
-| Đầm Sen `dam-sen` | Chạm mở, đoá sen nở từng lớp cánh dưới trăng | `cham-dem`, `luc-bao`, `man-khuya` |
+| Mâm Quả `mam-qua` | Kéo khăn mở tráp ăn hỏi | `ngoc-son`, `lam-trieu`, `luc-tram` |
+| Phong Thư `phong-thu` | Bẻ dấu sáp, rút thiệp khỏi phong bì | `lam-khoi`, `reu-sau`, `nau-tram` |
+| Đầm Sen `dam-sen` | Chạm mở, đoá sen nở từng lớp cánh giữa đầm | `som-mai`, `giay-nga`, `dem-luc` |
 | Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
 | Vườn Trắng `vuon-trang` | Cổng vườn mở ra |  |
 | Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
