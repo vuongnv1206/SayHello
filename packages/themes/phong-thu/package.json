@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-phong-thu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu phong-thu",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

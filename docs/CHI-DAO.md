@@ -123,3 +123,9 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Bộ máy: "Chỉ đường" trong Thông tin nhanh lọc theo nhóm khách.
 - Đã tạo dự án Supabase `sayhello` và chạy migration; kiểm tra quyền đạt, không có cảnh báo bảo mật hay hiệu năng. Tên file migration đổi theo số phiên bản trên Supabase.
 - Chủ dự án: sáu mẫu "xấu", cần cảnh mở thiệp cho mọi mẫu, hiệu ứng lướt phải chạy lại mỗi lần. Đã làm lại Hỷ Khối, Tháp Ly, Khăn Voan, Giờ Lành; nâng Vườn Trắng, Đường Rước Dâu; bộ máy có `reveal()`. Thêm mẫu thứ 7 `song-hy` (Song Hỷ Gốc: thiệp gốc đầu dự án, ảnh và chữ tự tạo, lưu làm kỷ niệm và để bán).
+
+### 03/12/2026: hai bản thử thành mẫu
+
+- Chủ dự án chọn "Dựng 3 bản thử thành mẫu". Đã xong `mam-qua` (Mâm Quả) và `phong-thu` (Phong Thư, thêm mừng cưới và sổ lời chúc theo cùng phong cách). Bản thử vẫn giữ trong `prototypes/`.
+- Còn lại: `dam-sen`.
+- Migration nhận hồi âm riêng và xoá thiệp đã áp lên Supabase (chủ dự án duyệt).
