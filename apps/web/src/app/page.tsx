@@ -13,7 +13,7 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["mam-qua", "phong-thu", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const FEATURED = ["mam-qua", "phong-thu", "dam-sen", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);

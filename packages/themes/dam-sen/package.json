@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-dam-sen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu dam-sen",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

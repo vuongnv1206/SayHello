@@ -1,0 +1,112 @@
+{
+  "slug": "demo-dam-sen",
+  "groom": {
+    "short": "Nhật Minh",
+    "full": "Đoàn Nhật Minh"
+  },
+  "bride": {
+    "short": "Thanh Trúc",
+    "full": "Huỳnh Thanh Trúc"
+  },
+  "order": "groom-first",
+  "city": "Huế",
+  "date": "2027-10-24T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Đoàn Quang Hải",
+      "mother": "Tôn Nữ Minh Tâm",
+      "address": "Phường Thuận Hóa,\nThành phố Huế"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Huỳnh Văn Phước",
+      "mother": "Lê Thị Ngọc Lan",
+      "address": "Phường Kim Long,\nThành phố Huế"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ vu quy",
+      "date": "2027-10-24T07:00:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Phường Kim Long, Thành phố Huế",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-10-24T09:30:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "Phường Thuận Hóa, Thành phố Huế",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc cưới",
+      "date": "2027-10-24T17:30:00+07:00",
+      "venue": "Nhà hàng Bên Sông",
+      "address": "12 Lê Lợi, Thành phố Huế",
+      "main": true,
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc cưới",
+      "address": "12 Lê Lợi, Thành phố Huế"
+    },
+    {
+      "label": "Lễ vu quy",
+      "address": "Phường Kim Long, Thành phố Huế"
+    },
+    {
+      "label": "Lễ thành hôn",
+      "address": "Phường Thuận Hóa, Thành phố Huế"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh2.jpg",
+    "bride": "images/anh3.jpg",
+    "venue": "images/anh4.jpg",
+    "thanks": "images/anh5.jpg",
+    "album": [
+      "images/anh6.jpg",
+      "images/anh7.jpg",
+      "images/anh8.jpg"
+    ],
+    "captions": [
+      "Ngày đầu quen",
+      "Đêm trăng hẹn ước",
+      "Chuyến đi chung"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/hop-nhac.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "DOAN NHAT MINH"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "HUYNH THANH TRUC"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời họ nhà gái",
+      "events": [
+        0
+      ],
+      "note": "Xe đón họ nhà gái xuất phát lúc 7:00"
+    }
+  ]
+}

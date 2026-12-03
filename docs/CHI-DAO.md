@@ -127,5 +127,5 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 ### 03/12/2026: hai bản thử thành mẫu
 
 - Chủ dự án chọn "Dựng 3 bản thử thành mẫu". Đã xong `mam-qua` (Mâm Quả) và `phong-thu` (Phong Thư, thêm mừng cưới và sổ lời chúc theo cùng phong cách). Bản thử vẫn giữ trong `prototypes/`.
-- Còn lại: `dam-sen`.
+- Đã xong nốt `dam-sen` (Đầm Sen, thêm mừng cưới và sổ lời chúc); tiêu đề đổi sang lời thiệp thường. Đoá sen WebGL chỉ chạy trên máy có card đồ hoạ; máy vẽ bằng phần mềm hoặc mất ngữ cảnh thì hiện tranh sen.
 - Migration nhận hồi âm riêng và xoá thiệp đã áp lên Supabase (chủ dự án duyệt).
