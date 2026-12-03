@@ -136,3 +136,10 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án: mẫu mới rất ổn; muốn thêm chuyển động tương tác khi lướt qua vật thể. Bộ máy có `stir()`; đã gắn cho `dam-sen`, `mam-qua`, `phong-thu`.
 - Chủ dự án chê bản đầu rối: "hiệu ứng lướt qua tinh tế thôi, cái nào cần thiết, chứ không phải spam". Đã giảm biên độ, bỏ hạt theo đường lướt và rung khi cuộn, bớt hạt nền ở Đầm Sen. Bản màu đỏ của Đầm Sen cũng bị chê ("nhìn như sông máu"). Chốt: mặc định `som-mai` (trời nước xanh ngọc nhạt), phụ `giay-nga`, `dem-luc`; không dùng đỏ làm nền cảnh. Thay luôn bảng tím: Mâm Quả `luc-tram`, Phong Thư `nau-tram`.
 - Đoá sen 3D không chạy trên WebGL phần mềm (SwiftShader, llvmpipe) vì mỗi khung mất vài trăm ms.
+
+### 03/12/2026: gửi thiệp cho khách
+
+- Chủ dự án giao mục tiêu "ok triển khai" sau đề xuất làm link riêng, QR và ảnh xem trước Zalo.
+- Trang `/quan-ly/<slug>/` có mục "Gửi thiệp cho khách": link chung, link riêng theo tên (`?k=`), mã QR dựng tại trình duyệt (`qrcode-generator`), chép lời mời. Danh sách tên chỉ lưu ở `localStorage`.
+- Thiệp công khai có `og:image` tại `/t/<slug>/anh/` (1200×630, tên cặp đôi, ngày, nơi tổ chức), phông Be Vietnam Pro (OFL) ở `apps/web/assets/fonts/`. Chưa thử xem trước trên Zalo thật.
+- Còn đề xuất chưa làm: kéo tay để mở thiệp ở mẫu cũ, thêm bảng sáng cho Giờ Lành và Đường Rước Dâu, cặp đôi tự tải ảnh, thiệp báo hỷ, mẫu tông sáng mới. Ảnh bìa trang chủ của ba mẫu mới và `test:e2e` chưa chạy.

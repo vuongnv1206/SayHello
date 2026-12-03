@@ -193,6 +193,15 @@ try {
     assert.match(html, /"apiUrl":"\/api\/thiep"/);
     assert.match(html, /"slug":"nhat-minh-thanh-truc"/);
     assert.doesNotMatch(html, /<b>x/); // HTML người dùng nhập được escape
+    // ảnh xem trước khi gửi link: PNG dựng riêng cho thiệp, thiệp không có thì 404
+    assert.match(html, /<meta property="og:image" content="[^"]+\/t\/nhat-minh-thanh-truc\/anh\/">/);
+    const anh = await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/anh/`);
+    assert.equal(anh.status(), 200);
+    assert.equal(anh.headers()['content-type'], 'image/png');
+    const png = await anh.body();
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+    if (SHOTS) (await import('node:fs')).writeFileSync(join(SHOTS, 'anh-xem-truoc.png'), png);
+    assert.equal((await guest.request.get(`${BASE}/t/khong-co-thiep/anh/`)).status(), 404);
     const page = await guest.newPage();
     await page.goto(`${BASE}/t/nhat-minh-thanh-truc/?k=${encodeURIComponent('Cô Hoa')}`);
     await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
@@ -245,6 +254,20 @@ try {
     assert.equal(await names.count(), 2);
     assert.equal(await ownerPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     assert.equal(await ownerPage.locator('b', { hasText: '<i>Bạn cũ</i>' }).count(), 1); // HTML hiện nguyên chữ, không được dựng
+
+    // link riêng và mã QR cho từng khách: bỏ dòng trống và tên trùng, tải lại vẫn còn danh sách
+    await ownerPage.fill('#share-names', ['Cô Hoa', '', '  Gia đình   anh Nam ', 'Cô Hoa'].join(String.fromCharCode(10)));
+    const links = ownerPage.getByRole('list', { name: 'Link riêng từng khách' }).getByRole('listitem');
+    assert.equal(await links.count(), 2);
+    assert.equal(await links.nth(1).getByRole('link', { name: 'Xem thử' }).getAttribute('href'), `${BASE}/t/${slug}/?k=${encodeURIComponent('Gia đình anh Nam')}`);
+    await links.nth(0).getByRole('button', { name: 'Mã QR' }).click();
+    const qr = ownerPage.getByRole('img', { name: 'Mã QR thiệp gửi Cô Hoa' });
+    await qr.waitFor();
+    assert.ok(await qr.evaluate(img => img.decode().then(() => img.naturalWidth > 0)));
+    assert.equal(await ownerPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    await shot(ownerPage, 'gui-thiep');
+    await ownerPage.reload();
+    await links.nth(1).waitFor();
 
     // ẩn một lời chúc: khách không thấy nữa, chủ vẫn thấy và hiện lại được
     const publicNames = async () => (await (await guest.request.get(pub)).json()).wishes.map(w => w.name);

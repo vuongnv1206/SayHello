@@ -39,7 +39,7 @@ export async function GET(request: Request, { params }: RouteContext<"/t/[slug]"
 
     const origin = new URL(request.url).origin;
     const body = renderDocument(entry.theme, buildInviteData(entry.demo, stored.content, slug, { accepting: stored.accepting }), {
-      assetBase: entry.assetBase, topic: stored.palette, url: preview ? "" : `${origin}/t/${slug}/`,
+      assetBase: entry.assetBase, topic: stored.palette, url: preview ? "" : `${origin}/t/${slug}/`, ogImage: preview ? "" : `${origin}/t/${slug}/anh/`,
     });
     return new Response(preview ? body.replace("</body>", `${PREVIEW_BAR}</body>`) : body, {
       headers: preview

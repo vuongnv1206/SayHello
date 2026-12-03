@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { card, danger, fieldGroup, ghost } from "@/components/couple-styles";
+import { ShareLinks } from "@/components/share-links";
 import { formatTime, summarize, type GuestData, type Rsvp } from "@/lib/guests";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -136,6 +137,8 @@ export function GuestView() {
           </div>
         ))}
       </dl>
+
+      <ShareLinks slug={slug} />
 
       <section className="mt-12" aria-labelledby="h-rsvp">
         <div className="flex flex-wrap items-end justify-between gap-3">
