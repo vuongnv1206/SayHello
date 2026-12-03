@@ -143,3 +143,9 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Trang `/quan-ly/<slug>/` có mục "Gửi thiệp cho khách": link chung, link riêng theo tên (`?k=`), mã QR dựng tại trình duyệt (`qrcode-generator`), chép lời mời. Danh sách tên chỉ lưu ở `localStorage`.
 - Thiệp công khai có `og:image` tại `/t/<slug>/anh/` (1200×630, tên cặp đôi, ngày, nơi tổ chức), phông Be Vietnam Pro (OFL) ở `apps/web/assets/fonts/`. Chưa thử xem trước trên Zalo thật.
 - Còn đề xuất chưa làm: kéo tay để mở thiệp ở mẫu cũ, thêm bảng sáng cho Giờ Lành và Đường Rước Dâu, cặp đôi tự tải ảnh, thiệp báo hỷ, mẫu tông sáng mới. Ảnh bìa trang chủ của ba mẫu mới và `test:e2e` chưa chạy.
+
+### 04/12/2026: hiệu ứng chạm cho mọi thiệp, làm lại Đầm Sen
+
+- Chủ dự án: thiệp nào cũng cần hiệu ứng lướt theo chuột và click; để bật tắt được, có thể coi là tuỳ chọn tính giá.
+- Chủ dự án chê hiệu ứng đung đưa là "phèn" (đã gỡ `stir`), chê màn mở và mảng sen của Đầm Sen; tông xanh ngọc được chấp nhận; muốn giữ cánh sen bay theo chuột và click.
+- Bộ máy có `touchFx` chạy cho mọi mẫu; cặp đôi tắt ở trình sửa thiệp (`content.effects: false`). Chưa có gói giá hay thanh toán.

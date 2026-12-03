@@ -62,7 +62,7 @@ const fail = error => /** @type {{ ok: false, error: string, value?: undefined }
  * @returns {{ ok: true, value: any, error?: undefined } | { ok: false, error: string, value?: undefined }}
  * @param {any} body  { slug, theme, palette, published, groom, bride, city, events: [{title,date,venue,address}], main, accounts: [{who,bankCode,number,name}] }
  *   tuỳ chọn: groomFull, brideFull, order ('bride-first'), families: [{side,father,mother,address}], events[].lunar,
- *   voice, music (mã nhạc hoặc 'off'), rsvpLead, thanks, accepting (nhận hồi âm; không gửi thì giữ như đã lưu)
+ *   voice, music (mã nhạc hoặc 'off'), effects (false: tắt hiệu ứng theo chuột và chạm), rsvpLead, thanks, accepting (nhận hồi âm; không gửi thì giữ như đã lưu)
  * @param {{ slug?: string }} [opts]  khi sửa thiệp, slug lấy từ đường dẫn
  */
 export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
@@ -121,6 +121,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
     ...(music ? { music } : {}),
+    ...(body.effects === false ? { effects: false } : {}),
     ...(rsvpLead || thanks ? { texts: { ...(rsvpLead ? { rsvpLead } : {}), ...(thanks ? { thanks } : {}) } } : {}),
   };
   if (!fitsContent(content)) return fail('Nội dung thiệp quá dài, bạn rút gọn bớt lời văn hoặc địa chỉ');
@@ -151,6 +152,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     accounts: Array.isArray(content.accounts) ? content.accounts : [],
     families: Array.isArray(content.families) ? content.families : [], guestGroups: [],
     ...(voice ? { voice } : {}),
+    effects: content.effects !== false,
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
     ...(texts ? { texts: { ...demo.texts, ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),

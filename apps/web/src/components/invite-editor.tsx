@@ -10,7 +10,7 @@ type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
-    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; texts?: { rsvpLead?: string; thanks?: string };
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; texts?: { rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
@@ -87,6 +87,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   const [hasFamilies, setHasFamilies] = useState(false); // thiệp đang sửa đã có gia đình thì mở sẵn ngăn
   const [voice, setVoice] = useState("");
   const [music, setMusic] = useState("");
+  const [effects, setEffects] = useState(true);
   const [rsvpLead, setRsvpLead] = useState("");
   const [thanks, setThanks] = useState("");
   const [city, setCity] = useState("");
@@ -136,6 +137,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         setHasFamilies(!!item.content.families?.length);
         setVoice(item.content.voice || "");
         setMusic(item.content.music || "");
+        setEffects(item.content.effects !== false);
         setRsvpLead(item.content.texts?.rsvpLead || "");
         setThanks(item.content.texts?.thanks || "");
         setCity(item.content.city || "");
@@ -171,7 +173,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, effects, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -592,6 +594,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         </p>
 
         <Toggle className="mt-6" title="Công khai thiệp để khách mở được" note="Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm." checked={published} onChange={setPublished} />
+        <Toggle className="mt-3" title="Hiệu ứng theo chuột và chạm" note="Khách lướt hay chạm vào thiệp thì cánh hoa, tia sáng bay theo." checked={effects} onChange={setEffects} />
         <Toggle className="mt-3" title="Nhận hồi âm và lời chúc từ khách" note="Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới." checked={accepting} onChange={setAccepting} />
       </section>
 

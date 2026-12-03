@@ -5,7 +5,7 @@
 //   xác nhận (thiệp rút lên từ tráp), mừng cưới, sổ lời chúc, lời cảm ơn (đậy tráp, phủ khăn).
 // Tranh trong art/ vẽ bằng prototypes/mam-qua/tools/. Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, stir, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
@@ -298,6 +298,7 @@ const bang = (id, name, m) => ({
 });
 
 export default defineTheme({
+  touch: { shape: 'sao', colors: ['#f0cd7a', '#fff0c4', '#e8584a'] },
   id: 'mam-qua',
   name: 'Mâm Quả',
   version: '1.0.0',
@@ -406,8 +407,6 @@ export default defineTheme({
         nghiNgoi(ctx);
         const hat = ctx.mqHat || taoHat(ctx);
         bungKhiVao(ctx, hat);
-        // Lướt trúng hoạ tiết thì khẽ đung đưa, loé vài đốm
-        stir(ctx, '.theme-mam-qua .sh-scene:not(.sh-gate) .gau, .theme-mam-qua .sh-scene:not(.sh-gate) .day-tua span, .theme-mam-qua .sh-scene:not(.sh-gate) .vien-mam', { onTouch: (x, y) => hat.bung(x, y, { so: 3, loai: ['vang'], luc: 60 }) });
         ctx.on('rsvp', () => {
           const nut = document.querySelector('.theme-mam-qua #xac-nhan [type=submit]');
           if (nut) hat.bung(...tam(nut), { so: 50, loai: ['giay', 'vang', 'canh'], luc: 330 });

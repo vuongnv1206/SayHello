@@ -237,6 +237,7 @@ const bang = (id, name, m) => ({
 });
 
 export default defineTheme({
+  touch: { shape: 'canh', colors: ['#d9868a', '#f0b9b4', '#9db87c'] },
   id: 'vuon-trang',
   name: 'Vườn Trắng',
   version: '1.0.0',

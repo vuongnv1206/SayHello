@@ -110,7 +110,7 @@ export default composeInvitation({
 3. **Lớp cắt ảnh 2.5D (`ctx.imgPair`):** Nếu mẫu tách tiền cảnh nhân vật, dùng `ctx.imgPair(slot, i)` trong `packages/engine/src/model.js` và đặt overscan đối xứng (như `--cs-bleed: 10px` trong `packages/themes/chieu-sau/theme.css`) kèm fallback `.no-fg` khi thiếu tệp cutout.
 4. **Sàn chữ & Không tràn ngang:** Mọi nhãn tiếng Việt `>= 13px`, đoạn văn bản `<p>` `>= 16px`, `.sh-scene { overflow-x: clip; }`, không dùng `loading="lazy"` ở ảnh bìa/ảnh đầu.
 5. **Hiệu ứng khi lướt chạy lại mỗi lần** (cả lướt xuống lẫn lướt ngược lên), không dùng `IntersectionObserver` một lần rồi `unobserve`. Trong `mount` gọi `reveal(ctx, '.theme-<id> .sh-scene .ten-lop')` từ `@sayhello/engine`: khối chờ có `.sh-cho`, đã vào có thêm `.sh-hien`, `--tu` là `1` (vào từ dưới) hoặc `-1` (từ trên), `--tre` là độ trễ so le. Viết đè trong `.theme-<id>` để mỗi khối vào một kiểu. Bản nhẹ tự bỏ qua.
-   Tương tác khi lướt phải tinh tế, chỉ ở chỗ cần: `stir(ctx, '.theme-<id> .sh-scene:not(.sh-gate) .hoa', { onTouch: (x, y) => … })` làm vài hoạ tiết lớn khẽ đung đưa khi bị lướt trúng. Không rắc hạt theo đường lướt, không rung cả trang khi cuộn, không đưa chữ, ảnh, nút bấm hay ô nhập vào danh sách.
+   Hiệu ứng theo chuột và chạm do bộ máy lo cho mọi thiệp (`touchFx`): mẫu chỉ khai `touch: { shape: 'canh'|'tim'|'sao'|'tron'|'giay', colors }`, hoặc `touch: false` nếu tự làm hiệu ứng riêng (khi đó phải tôn trọng `ctx.data.effects === false`). Không làm hoạ tiết đung đưa khi bị lướt trúng.
 
 ---
 

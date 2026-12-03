@@ -440,6 +440,7 @@ const REU_CO = bien({ nen: '#1c2f25', son: '#8f2a1f', reu: '#3b5646', kem: '#f2e
 const MAN_DO = bien({ nen: '#2e0c1a', son: '#7e1730', reu: '#3c4a38', kem: '#f6e9dc', giay: '#fff8f0', vang: '#cfa55a', sang: '#f4dc9e', muc: '#3a1a22', hoa: '#7e1730' });
 
 export default defineTheme({
+  touch: { shape: 'giay', colors: ['#e86b57', '#f6d98f', '#fff1d0'] },
   id: 'duong-ruoc-dau',
   name: 'Đường Rước Dâu',
   version: '1.0.0',

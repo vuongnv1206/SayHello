@@ -5,7 +5,7 @@
 //   bưu thiếp, album dạng tem thư, xác nhận (phiếu rút từ túi thư), mừng cưới, sổ lời chúc, lời cảm ơn (niêm phong lại).
 // Tranh trong art/ vẽ bằng prototypes/phong-thu/tools/. Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, stir, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
@@ -284,6 +284,7 @@ const bang = (id, name, m) => ({
 });
 
 export default defineTheme({
+  touch: { shape: 'tim', colors: ['#ecd394', '#d9707a', '#fff6e0'] },
   id: 'phong-thu',
   name: 'Phong Thư',
   version: '1.0.0',
@@ -397,8 +398,6 @@ export default defineTheme({
         document.querySelectorAll('.theme-phong-thu .sh-scene :is(.con-tem, .buoi-o .buu-thiep)').forEach(x => nghieng(ctx, x));
         const hat = ctx.ptHat || taoHat(ctx);
         bungKhiVao(ctx, hat);
-        // Lướt trúng hoạ tiết thì khẽ đung đưa, loé vài đốm
-        stir(ctx, '.theme-phong-thu .sh-scene:not(.sh-gate) .hoa, .theme-phong-thu .sh-scene:not(.sh-gate) .tem, .theme-phong-thu .sh-scene:not(.sh-gate) .dau-buu', { onTouch: (x, y) => hat.bung(x, y, { so: 3, loai: ['sang'], luc: 50, roi: 100, co: [5, 9], doi: [0.6, 1] }) });
         ctx.on('rsvp', () => {
           const nut = document.querySelector('.theme-phong-thu #xac-nhan [type=submit]');
           if (nut) hat.bung(...tam(nut), { so: 46, luc: 340, loai: ['nga', 'lam', 'sang', 'manh'] });

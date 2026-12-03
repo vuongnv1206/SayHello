@@ -227,6 +227,7 @@ const nhaMoi = (f, cls) => html`
 const vom = (src, alt, cls = '', loading = 'lazy') => src ? html`<figure class="sy-vom sy-vao x-vom ${cls}"><img src="${src}" alt="${alt}" loading="${loading}"></figure>` : '';
 
 export default defineTheme({
+  touch: { shape: 'giay', colors: ['#e6c27a', '#d8352c', '#fff2d6'] },
   id: 'song-hy',
   name: 'Song Hỷ Gốc',
   version: '1.0.0',

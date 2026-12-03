@@ -245,6 +245,7 @@ function nguoi(ctx, vai, src) {
 }
 
 export default defineTheme({
+  touch: { shape: 'tim', colors: ['#e8c374', '#c9262f', '#fff0cf'] },
   id: 'hy-khoi',
   name: 'Hỷ Khối',
   version: '2.0.0',

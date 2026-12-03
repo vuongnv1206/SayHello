@@ -303,6 +303,7 @@ const bang = (id, name, themeColor, swatch, [ngoc, nga, phan, hong, dam, muc, va
 });
 
 export default defineTheme({
+  touch: { shape: 'tim', colors: ['#d98a94', '#f3c6c6', '#c9a04e'] },
   id: 'khan-voan',
   name: 'Khăn Voan',
   version: '2.0.0',

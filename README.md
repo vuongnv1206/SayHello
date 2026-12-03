@@ -53,6 +53,8 @@ npm run test:api                  # hồi âm: thiệp -> API -> database (sau k
 
 Trang khách mời của mỗi thiệp có mục **Gửi thiệp cho khách**: link chung, link riêng theo tên từng khách, mã QR tải về được và nút chép lời mời. Danh sách tên chỉ lưu trên máy của cặp đôi. Link thiệp đã công khai kèm ảnh xem trước (`/t/<slug>/anh/`) mang tên hai người và ngày cưới khi gửi qua Zalo, Messenger.
 
+Mọi thiệp có hiệu ứng theo chuột và chạm (lướt qua rắc hạt, hoa đang rơi né ra, click bung một nắm); cặp đôi tắt được trong trình sửa thiệp. Bản nhẹ và chế độ giảm chuyển động không chạy hiệu ứng.
+
 ## Nhận hồi âm và lời chúc
 
 Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi dữ liệu thiệp khai `apiUrl: "/api/thiep"`; không khai thì chỉ lưu trên máy khách. Chỉ thiệp có trong bảng `invitations` mới được nhận.

@@ -24,7 +24,7 @@
 :where(.theme-dam-sen .ds-a) { display: block; background: center / contain no-repeat; }
 :where(.theme-dam-sen .a-bo) { aspect-ratio: 1800/300; background-image: url("art/bo.webp"); }
 :where(.theme-dam-sen .a-canh) { aspect-ratio: 120/164; background-image: url("art/canh.webp"); }
-:where(.theme-dam-sen .a-cum) { aspect-ratio: 1400/750; background-image: url("art/cum.webp"); }
+:where(.theme-dam-sen .a-cum) { aspect-ratio: 1600/640; background-image: url("art/canh-dam.webp"); }
 :where(.theme-dam-sen .a-goc-sen) { aspect-ratio: 760/900; background-image: url("art/goc-sen.webp"); }
 :where(.theme-dam-sen .a-la-dung-2) { aspect-ratio: 800/1000; background-image: url("art/la-dung-2.webp"); }
 :where(.theme-dam-sen .a-la-dung) { aspect-ratio: 800/1000; background-image: url("art/la-dung.webp"); }
@@ -129,11 +129,6 @@
 .theme-dam-sen .ds-bia .khung-vien { position: absolute; transition: opacity .8s ease 1.4s, scale 1.6s ease 1.2s; }
 .theme-dam-sen .ds-bia.dang-mo .khung-vien { opacity: 0; scale: 1.08; }
 
-.theme-dam-sen .ds-lan { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; clip-path: circle(0); background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fffef6 0, #fff3cd 16%, #fbdc98 40%, #b3ebdd 70%, #7fc3b2 100%); }
-.theme-dam-sen .ds-lan > * { position: absolute; left: var(--x, 50%); top: var(--y, 50%); translate: -50% -50%; }
-.theme-dam-sen .lan-tia { width: 240vmax; aspect-ratio: 1; background: repeating-conic-gradient(rgb(255 255 245 / .75) 0 1.4deg, transparent 4deg 9deg, rgb(226 160 70 / .22) 11deg, transparent 14deg 18deg); -webkit-mask: radial-gradient(closest-side, #000, transparent 70%); mask: radial-gradient(closest-side, #000, transparent 70%); animation: ds-quay 30s linear infinite; }
-.theme-dam-sen .lan-vong { width: 90vmin; aspect-ratio: 1; border-radius: 50%; scale: calc(.2 + var(--q, 0) * 2.2); opacity: calc(1 - var(--q, 0)); box-shadow: 0 0 0 3px #fff6d2, 0 0 0 16px rgb(214 158 70 / .45), 0 0 0 19px #fff3c8, 0 0 60px 30px rgb(255 240 190 / .7), inset 0 0 50px 10px rgb(255 240 190 / .8); }
-.theme-dam-sen .ds-lan .ds-a { width: min(96vw, 760px); max-width: none; scale: calc(.55 + var(--q, 0) * .9); rotate: calc(var(--q, 0) * 24deg); opacity: calc(.78 - var(--q, 0) * .8); filter: sepia(1) saturate(2.4) hue-rotate(-6deg) brightness(1.12); }
 .theme-dam-sen .ds-hat { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; }
 
 /* ====================================================================
@@ -397,8 +392,6 @@
 .theme-dam-sen .sh-gate.is-open { opacity: 0; transition: opacity .65s ease; }
 .theme-dam-sen .ds-bia { position: absolute; inset: 0; height: auto; overflow: hidden; background: var(--dem); --no: 0; --bx: 50%; --by: 68%; --don: 260px; --trang: 300px; --tx: 50%; --ty: 48%; --chan: 62%; }
 .theme-dam-sen canvas.ds-hat { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; pointer-events: none; }
-.theme-dam-sen .ds-lan { position: absolute; inset: 0; z-index: 9; }
-.theme-dam-sen .ds-lan > .ds-a { aspect-ratio: 900 / 640; }
 .theme-dam-sen .ds-phan { background-color: var(--cham); background-image: linear-gradient(var(--dem), var(--cham) 55%, var(--tim)); overflow: hidden; }
 .theme-dam-sen .ds-phan::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("art/troi.webp") center top / 900px auto; opacity: .22; mix-blend-mode: screen; }
 .theme-dam-sen .ds-defs { position: absolute; }
@@ -514,7 +507,7 @@
 /* Phần khuất: tạm dừng chuyển động lặp */
 .theme-dam-sen .ngoai *, .theme-dam-sen .ngoai *::before, .theme-dam-sen .ngoai *::after { animation-play-state: paused !important; }
 /* Hoạ tiết xoay không chữ: không bắt chạm */
-.theme-dam-sen :is(.ds-a, .goc, .troi-vat, .dinh-sen, .vong-quay, .canh-dem, .ds-lan, .khung svg, .lap-lanh, .den) { pointer-events: none; }
+.theme-dam-sen :is(.ds-a, .goc, .troi-vat, .dinh-sen, .vong-quay, .canh-dem, .ds-man, .khung svg, .lap-lanh, .den) { pointer-events: none; }
 
 @media (min-width: 900px) and (min-aspect-ratio: 6/5) {
   .theme-dam-sen .bia-chu .ten { flex-direction: column; font-size: calc(min(7.4vw, 11.6svh, 108px) * min(1, 12 / var(--dai, 12))); }
@@ -535,8 +528,8 @@
 
 /* Bản nhẹ và giảm chuyển động: đứng yên */
 html[data-motion="lite"] .theme-dam-sen *, html[data-motion="lite"] .theme-dam-sen *::before, html[data-motion="lite"] .theme-dam-sen *::after { animation: none !important; transition: none !important; }
-html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-lan, canvas) { display: none; }
-@media (prefers-reduced-motion: reduce) { .theme-dam-sen *, .theme-dam-sen *::before, .theme-dam-sen *::after { animation: none !important; transition: none !important; } .theme-dam-sen :is(.lap-lanh, .ds-lan) { display: none; } }
+html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-man, canvas) { display: none; }
+@media (prefers-reduced-motion: reduce) { .theme-dam-sen *, .theme-dam-sen *::before, .theme-dam-sen *::after { animation: none !important; transition: none !important; } .theme-dam-sen :is(.lap-lanh, .ds-man) { display: none; } }
 .theme-dam-sen .ky > :is(.ten-1, .ten-2), .theme-dam-sen .bia-chu .ten > :is(.ten-1, .ten-2) { color: #ffe9b8; }
 .theme-dam-sen .ds-tu { color: inherit; }
 .theme-dam-sen .ds-phan > .tam-thiep { background-color: #fdf1e8; padding-bottom: 0; }
@@ -558,7 +551,6 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-lan, canvas) { displa
 [data-palette="giay-nga"] .theme-dam-sen .nen-than .troi { background-image: url("art/troi-nga.webp"); }
 [data-palette="giay-nga"] .theme-dam-sen .ds-le::after { background-image: url("art/nuoc-nga.webp"); }
 [data-palette="giay-nga"] .theme-dam-sen .dam-cuoi::before { background-image: url("art/nuoc-nga.webp"); }
-[data-palette="giay-nga"] .theme-dam-sen .ds-phan::before { background-image: url("art/troi-nga.webp"); }
 [data-palette="dem-luc"] :where(.theme-dam-sen .a-bo) { background-image: url("art/bo-dem.webp"); }
 [data-palette="dem-luc"] .theme-dam-sen .canh-dem .troi { background-image: url("art/troi-dem.webp"); }
 [data-palette="dem-luc"] .theme-dam-sen .canh-dem .bo { background-image: url("art/bo-dem.webp"); }
@@ -566,7 +558,6 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-lan, canvas) { displa
 [data-palette="dem-luc"] .theme-dam-sen .nen-than .troi { background-image: url("art/troi-dem.webp"); }
 [data-palette="dem-luc"] .theme-dam-sen .ds-le::after { background-image: url("art/nuoc-dem.webp"); }
 [data-palette="dem-luc"] .theme-dam-sen .dam-cuoi::before { background-image: url("art/nuoc-dem.webp"); }
-[data-palette="dem-luc"] .theme-dam-sen .ds-phan::before { background-image: url("art/troi-dem.webp"); }
 
 /* ============================================================
    TÔNG SÁNG (mặc định): chữ sẫm trên trời nước nhạt. Bảng "Đêm trăng xanh" giữ chữ sáng.
@@ -602,3 +593,114 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-lan, canvas) { displa
 .theme-dam-sen .co-ngay { color: var(--kem); font-weight: 400; }
 [data-palette="giay-nga"] .theme-dam-sen .ds-cam .co-ngay { color: #2e1f14; }
 .theme-dam-sen .don .sh-form :is(input, textarea)::placeholder { color: #3f524e; }
+
+/* ============================================================
+   BÌA: vầng trăng mang tên cặp đôi, sen vươn lên trước trăng; cánh sen che chuyển cảnh
+   ============================================================ */
+.theme-dam-sen .ds-bia { --vong: min(94vw, 43svh, 390px); }
+.theme-dam-sen .bia-chu { grid-template: "dau" auto "san" minmax(0, 1fr) "chan" auto / minmax(0, 1fr); padding-top: max(12px, 1.6svh); }
+.theme-dam-sen .bia-dau { justify-self: center; width: var(--vong); height: var(--vong); display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: normal; padding: 0 calc(var(--vong) * .07) calc(var(--vong) * .04); text-shadow: none; }
+.theme-dam-sen .bia-dau .kicker { font-size: 13px; }
+.theme-dam-sen .bia-chu .bia-dau .ten { flex-direction: column; gap: 0; margin: calc(var(--vong) * .02) 0 calc(var(--vong) * .035); line-height: 1.06; font-size: calc(var(--vong) * .152 * min(1, 11 / var(--dai, 11))); }
+.theme-dam-sen .bia-chu .ten .va, .theme-dam-sen .bia-chu .ten > :not(.ten-1, .ten-2) { font-size: .62em; line-height: .95; }
+.theme-dam-sen .bia-chu .ten > :is(.ten-1, .ten-2) { text-shadow: none; }
+.theme-dam-sen .bia-dau .ngay { font-size: clamp(13px, calc(var(--vong) * .043), 19px); letter-spacing: .14em; text-shadow: none; }
+.theme-dam-sen .bia-san { margin-top: calc(var(--vong) * -.13); }
+.theme-dam-sen .bia-chan { z-index: 1; width: min(100%, 400px); justify-self: center; border: 1px solid rgb(178 134 66 / .6); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ds-bang) 90%, transparent), inset 0 0 0 4px rgb(178 134 66 / .35), 0 12px 34px rgb(24 70 58 / .2); }
+
+/* vầng trăng: mặt giấy ngà, hai vòng chỉ vàng, quầng sáng sớm */
+.theme-dam-sen .vung-trang .trang { background: radial-gradient(circle at 50% 38%, #fffefa 0 40%, #fff7e6 70%, #fbe7c8 100%); border: 1.5px solid rgb(184 138 62 / .85); box-shadow: 0 0 0 5px rgb(255 249 232 / .75), 0 0 0 6px rgb(184 138 62 / .55), 0 0 46px 16px rgb(255 240 205 / .75), inset 0 0 34px rgb(226 178 104 / .3); }
+.theme-dam-sen .vung-trang .quang { background: radial-gradient(circle, rgb(255 244 214 / .8) 20%, rgb(255 214 190 / .36) 33%, rgb(190 238 218 / .2) 50%, transparent 68%); }
+.theme-dam-sen .ds-bia.dang-mo .vung-trang .trang { scale: 1; animation: none; }
+
+/* lá sen non, cảnh thoáng; liễu nép hai mép */
+.theme-dam-sen .canh-dem .a-la-noi { background-image: url("art/mo-la-noi.webp"); }
+.theme-dam-sen .canh-dem .a-la-noi-2 { background-image: url("art/mo-la-noi-2.webp"); }
+.theme-dam-sen .canh-dem .a-la-dung { background-image: url("art/mo-la-dung.webp"); }
+.theme-dam-sen .canh-dem .a-la-dung-2 { background-image: url("art/mo-la-dung-2.webp"); }
+.theme-dam-sen .canh-dem .lieu { width: clamp(78px, 17vmax, 300px); opacity: .75; }
+.theme-dam-sen .canh-dem .lieu.trai { left: -7vmax; }
+.theme-dam-sen .canh-dem .lieu.phai { right: -7vmax; }
+/* ánh nhụy khi nở: quầng ấm mềm, không tia quạt */
+.theme-dam-sen .canh-dem .loe-nhuy { width: 110vmin; opacity: calc(var(--sang, 0) * .7); }
+.theme-dam-sen .canh-dem .loe-nhuy::after { display: none; }
+
+/* màn cánh sen che lúc đổi từ bìa sang thiệp */
+.theme-dam-sen .ds-man { position: fixed; inset: 0; z-index: 54; pointer-events: none; overflow: hidden; }
+.theme-dam-sen .ds-man > i { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at var(--x) var(--y), #fffdf6 0, color-mix(in srgb, var(--ds-dem) 55%, #fff6ea) calc(var(--q, 0) * 42vmax), var(--ds-dem) calc(var(--q, 0) * 110vmax)); }
+.theme-dam-sen .ds-man > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* bảng giấy ngà và đêm trăng giữ lá gốc hoặc đổi mặt trăng theo tông */
+[data-palette="dem-luc"] .theme-dam-sen .canh-dem .a-la-noi { background-image: url("art/la-noi.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .canh-dem .a-la-noi-2 { background-image: url("art/la-noi-2.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .canh-dem .a-la-dung { background-image: url("art/la-dung.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .canh-dem .a-la-dung-2 { background-image: url("art/la-dung-2.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .vung-trang .trang { background: radial-gradient(circle at 50% 38%, #16545a 0 40%, #0d3f45 70%, #082f36 100%); box-shadow: 0 0 0 5px rgb(10 52 58 / .8), 0 0 0 6px rgb(233 196 116 / .6), 0 0 46px 16px rgb(255 232 180 / .35), inset 0 0 34px rgb(233 196 116 / .28); border-color: #e9c474; }
+[data-palette="dem-luc"] .theme-dam-sen .vung-trang .quang { background: radial-gradient(circle, rgb(255 232 180 / .45) 20%, rgb(120 200 190 / .22) 42%, transparent 68%); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) {
+  .theme-dam-sen .ds-bia { --vong: min(41vw, 60svh, 600px); }
+  .theme-dam-sen .bia-chu { grid-template: "dau san" auto "chan san" auto / minmax(0, 46%) minmax(0, 1fr); align-content: center; row-gap: 18px; padding: 24px 40px 24px 3vw; }
+  .theme-dam-sen .bia-dau { align-self: end; padding-bottom: calc(var(--vong) * .04); }
+  .theme-dam-sen .bia-dau .kicker { font-size: 15px; }
+  .theme-dam-sen .bia-chu .bia-dau .ten { font-size: calc(var(--vong) * .152 * min(1, 11 / var(--dai, 11))); }
+  .theme-dam-sen .bia-san { margin: 0; align-self: stretch; }
+  .theme-dam-sen .bia-chan { padding-top: 12px; }
+  .theme-dam-sen .moi b { font-size: 30px; } .theme-dam-sen .buoi { margin-bottom: 12px; }
+  .theme-dam-sen .bia-chu .nut { min-height: 54px; min-width: 280px; }
+}
+@media (max-height: 620px) and (max-width: 899px) {
+  .theme-dam-sen .ds-bia { --vong: min(86vw, 44svh); }
+  .theme-dam-sen .bia-chu { padding-top: 12px; padding-bottom: 8px; }
+  .theme-dam-sen .bia-dau .kicker { font-size: 13px; letter-spacing: .12em; }
+  .theme-dam-sen .bia-san { margin-top: calc(var(--vong) * -.1); }
+  .theme-dam-sen .bia-chan { padding-top: 7px; }
+}
+
+/* chỉ vàng trong lòng trăng; mặt nước trên bìa dịu bèo sẫm */
+.theme-dam-sen .vung-trang .trang::before { content: ""; position: absolute; inset: 3.4%; border-radius: 50%; border: 1px solid rgb(184 138 62 / .38); }
+.theme-dam-sen .vung-trang .trang::after { content: ""; position: absolute; inset: 5.2%; border-radius: 50%; border: 1px dashed rgb(184 138 62 / .26); }
+.theme-dam-sen .canh-dem .nuoc { background-image: url("art/mo-nuoc.webp"); }
+[data-palette="giay-nga"] .theme-dam-sen .canh-dem .nuoc { background-image: url("art/nuoc-nga.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .canh-dem .nuoc { background-image: url("art/nuoc-dem.webp"); }
+[data-palette="dem-luc"] .theme-dam-sen .vung-trang .trang::before { border-color: rgb(233 196 116 / .45); }
+[data-palette="dem-luc"] .theme-dam-sen .vung-trang .trang::after { border-color: rgb(233 196 116 / .3); }
+
+/* ====================================================================
+   THÂN THIỆP: một mặt hồ liền mạch. Chân thiệp là đầm sen tràn hết khung,
+   dưới thiệp là mặt hồ nối sang cảnh sau; các cảnh nối màu không có ranh.
+   ==================================================================== */
+.theme-dam-sen .ds-phan { background-image: linear-gradient(var(--dem), var(--cham) 30%, var(--tim) 58%, var(--cham) 82%, var(--dem)); }
+/* ánh mây mềm thay cho tranh trời lặp ô (mép ô từng thành đường kẻ ngang) */
+.theme-dam-sen .ds-phan::before { opacity: 1; mix-blend-mode: normal; background: radial-gradient(ellipse 46% 20% at 12% 38%, rgb(255 255 255 / .6), transparent), radial-gradient(ellipse 52% 22% at 90% 66%, rgb(255 255 255 / .45), transparent), radial-gradient(ellipse 34% 14% at 62% 14%, rgb(255 255 255 / .35), transparent); }
+[data-palette="dem-luc"] .theme-dam-sen .ds-phan::before { opacity: 1; mix-blend-mode: normal; background: radial-gradient(ellipse 46% 20% at 12% 38%, rgb(120 220 200 / .14), transparent), radial-gradient(ellipse 52% 22% at 90% 66%, rgb(255 232 180 / .1), transparent); }
+
+.theme-dam-sen .ds-phan > .tam-thiep { --le: 24px; --ho-1: rgb(221 240 230 / .9); --ho-2: #b9ded0; --ho-3: #96c9b8; background: radial-gradient(ellipse 80% 22% at 50% 0, #fffefa, transparent), linear-gradient(#fffaf0, #fdf4ea); background-color: #fdf1e8; }
+.theme-dam-sen .ds-phan > .tam-thiep > .cum.ds-a { align-self: stretch; justify-self: stretch; width: auto; max-width: none; aspect-ratio: 100 / 58; margin: -18px calc(-1 * var(--le)) 0; border-radius: 0 0 23px 23px; background: url("art/canh-dam.webp") center bottom / 128% auto no-repeat, linear-gradient(transparent 8%, var(--ho-1) 40%, var(--ho-2) 68%, var(--ho-3)); }
+[data-palette="giay-nga"] .theme-dam-sen .ds-phan > .tam-thiep { --ho-1: rgb(244 234 210 / .9); --ho-2: #e8d6ae; --ho-3: #d6bd8b; }
+[data-palette="dem-luc"] .theme-dam-sen .ds-phan > .tam-thiep { --ho-1: rgb(168 214 200 / .85); --ho-2: #5fa293; --ho-3: #2d6e62; }
+
+/* mặt hồ dưới tấm thiệp, tan dần vào cảnh Chú rể và cô dâu */
+.theme-dam-sen .ds-phan.ds-dau { padding-bottom: clamp(120px, 15vw, 250px); }
+.theme-dam-sen .ds-phan.ds-dau::after { content: ""; position: absolute; inset: auto 0 0; height: clamp(190px, 27vw, 470px); z-index: -1; pointer-events: none; background: url("art/canh-ho.webp") center bottom / max(100%, 820px) auto no-repeat, linear-gradient(transparent, rgb(168 214 198 / .62) 52%, rgb(168 214 198 / .3) 78%, transparent); }
+[data-palette="giay-nga"] .theme-dam-sen .ds-phan.ds-dau::after { background: url("art/canh-ho.webp") center bottom / max(100%, 820px) auto no-repeat, linear-gradient(transparent, rgb(224 204 160 / .55) 52%, rgb(224 204 160 / .28) 78%, transparent); }
+[data-palette="dem-luc"] .theme-dam-sen .ds-phan.ds-dau::after { background: url("art/canh-ho.webp") center bottom / max(100%, 820px) auto no-repeat, linear-gradient(transparent, rgb(58 128 118 / .6) 52%, rgb(58 128 118 / .3) 78%, transparent); }
+
+/* lá và bụi sen trong thân thiệp: xanh ngọc mềm, không viền cắt dán */
+.theme-dam-sen .ds-phan .a-la-noi { background-image: url("art/canh-la-noi.webp"); }
+.theme-dam-sen .ds-phan .a-la-noi-2 { background-image: url("art/canh-la-noi-2.webp"); }
+.theme-dam-sen .ds-phan .a-la-dung { background-image: url("art/canh-la-dung.webp"); }
+.theme-dam-sen .ds-phan .a-la-dung-2 { background-image: url("art/canh-la-dung-2.webp"); }
+.theme-dam-sen .ds-phan .a-goc-sen { background-image: url("art/canh-bui.webp"); }
+.theme-dam-sen .ds-phan > .dam-cuoi .bui { filter: none; }
+
+@media (max-width: 360px) { .theme-dam-sen .ds-phan > .tam-thiep { --le: 18px; } }
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) {
+  .theme-dam-sen .ds-phan > .tam-thiep { --le: 52px; }
+  .theme-dam-sen .ds-phan > .tam-thiep > .cum.ds-a { grid-column: 1 / -1; aspect-ratio: 1600 / 560; margin-top: -40px; background-size: 100% auto, auto; }
+}
+/* khung vàng của thiệp vẽ đè lên đầm sen */
+.theme-dam-sen .ds-phan > .tam-thiep::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px var(--vang), inset 0 0 0 7px #fff6e4, inset 0 0 0 9px #c99a4c, inset 0 0 0 13px rgb(255 246 228 / .55), inset 0 0 0 14px rgb(201 154 76 / .6); }
+.theme-dam-sen .ds-phan > .tam-thiep > .goc { z-index: 3; }
+/* đường chân trời của đầm cuối thiệp tan mềm hơn */
+.theme-dam-sen .ds-phan > .dam-cuoi::before { inset: 32% 0 0; -webkit-mask: linear-gradient(transparent, #000 48%, #000 74%, transparent); mask: linear-gradient(transparent, #000 48%, #000 74%, transparent); }

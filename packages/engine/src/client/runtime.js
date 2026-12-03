@@ -1,6 +1,7 @@
 // Khởi động thiệp trong trình duyệt. HTML đã được máy chủ dựng sẵn (render.js); ở đây chỉ gắn hành vi:
 // điền tên khách, chọn mức chuyển động, gắn dịch vụ, gọi mount của từng cảnh, xử lý bìa (gate).
 import { pickMotion, detectSignals, measureFps } from '../tier.js';
+import { touchFx } from '../touch.js';
 import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
@@ -160,6 +161,8 @@ export async function boot(theme) {
   for (const { def, el } of scenes) {
     try { def.mount?.(el, ctx); } catch (e) { console.error(`[thiệp] cảnh ${def.id}:`, e); }
   }
+
+  if (theme.touch !== false) touchFx(ctx, theme.touch);
 
   const gate = scenes.find(x => x.def.kind === 'gate');
   // Đo sức máy trong lúc khách nhìn bìa; chỉ được hạ mức, không nâng (tránh nhảy giao diện)

@@ -322,6 +322,7 @@ function cungGio(ds) {
 }
 
 export default defineTheme({
+  touch: { shape: 'canh', colors: ['#f6a58f', '#ffd37a', '#ffe9e0'] },
   id: 'gio-lanh',
   name: 'Giờ Lành',
   version: '2.0.0',

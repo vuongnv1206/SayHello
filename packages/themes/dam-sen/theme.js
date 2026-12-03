@@ -5,8 +5,9 @@
 //   xác nhận, mừng cưới, sổ lời chúc, lời cảm ơn giữa đầm sen nở theo đà cuộn.
 // Tranh trong art/ vẽ bằng prototypes/dam-sen/tools/. Bản nhẹ đứng yên, thay đoá sen sống bằng tranh.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, stir, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
 import { taoNhip, taoHat, matNuoc, veKhiThay, kep, lerp, em, doan, ngau } from './hat.js';
+import { manCanh } from './mo.js';
 import { taoSen } from './sen3d.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
@@ -135,16 +136,17 @@ function senSong(ctx, tranh) {
 const taoCanvas = (cha, cls) => { const c = document.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true'); cha.append(c); return c; };
 
 /* ---------- Bìa: bày cảnh theo vị trí búp sen, bấm mở thì sen nở ---------- */
-const NGHI_THUC = 3900;
+const NGHI_THUC = 4600; // chốt chặn khi nhịp vẽ bị hoãn; bình thường màn cánh sen đưa vào thiệp ở khoảng giây thứ 3
+const NO_XONG = 2.3;    // đoá sen nở xong thì cánh bung ra che màn hình
 /* [ảnh, lệch x, lệch y, rộng (đơn vị theo búp), góc, lật] */
 const LA = {
-  sau: [['la-dung', -.50, -.10, .60, -10, 1], ['la-dung-2', .52, -.16, .56, 11, 1], ['sen-bup', -.60, -.30, .20, -17, 1], ['sen-chum', .57, -.34, .21, 19, -1], ['la-noi-2', -.36, -.02, .72, -3, 1], ['la-noi', .40, .00, .68, 4, -1]],
-  truoc: [['la-noi', -.47, .17, .82, 5, 1], ['la-noi-2', .50, .19, .80, -6, 1], ['sen-nghieng', .56, .10, .42, 8, 1], ['sen-ho', -.55, .08, .31, -10, 1], ['la-noi-2', .02, .34, .92, 1, -1]],
+  sau: [['la-dung', -.66, -.04, .52, -12, 1], ['la-dung-2', .70, -.10, .46, 12, 1], ['la-noi-2', -.42, .07, .66, -3, 1], ['la-noi', .48, .08, .60, 4, -1]],
+  truoc: [['la-noi', -.62, .26, .74, 5, 1], ['la-noi-2', .66, .30, .70, -6, 1], ['sen-ho', .54, .17, .25, 9, 1]],
 };
 const lopLa = k => html`<div class="lop-la ${k}"${sau(k === 'sau' ? .42 : .75)}>${LA[k].map(([a, dx, dy, w, g, l], i) => html`<span class="vat v-${a}" style="--dx:${dx};--dy:${dy};--w:${w};--g:${g}deg;--l:${l};--i:${i};--huong:${dx < 0 ? -1 : 1}">${art(a)}</span>`)}</div>`;
 
 function bia(el, ctx, nhip, hat) {
-  const khung = el.querySelector('.ds-bia'), san = el.querySelector('.bia-san'), lan = el.querySelector('.ds-lan');
+  const khung = el.querySelector('.ds-bia'), san = el.querySelector('.bia-san');
   const nutMo = el.querySelector('[data-open]');
   const tranh = el.querySelector('.sen-thay');
   const sen = khung ? senSong(ctx, tranh) : null;
@@ -155,16 +157,16 @@ function bia(el, ctx, nhip, hat) {
   function veBia(gio) {
     if (!sen || !G.W) return;
     const t = MO.chay ? MO.t : 0;
-    const no = doan(t, .15, 3.1), may = doan(t, .2, 3.0), moc = ctx.reduced ? 1 : em(kep((MO.sinh - .5) / 1.9, 0, 1));
+    const no = doan(t, .12, 2.55), may = doan(t, .2, 2.6), moc = ctx.reduced ? 1 : em(kep((MO.sinh - .5) / 1.9, 0, 1));
     const tho = Math.sin(gio * 1.25);
-    const don = lerp(G.don, Math.min(G.W / 1.72, G.H / 1.75), may) * (1 + tho * .006 * (1 - no));
+    const don = lerp(G.don, Math.min(G.W / 1.9, G.H / 1.9), may) * (1 + tho * .006 * (1 - no));
     const x = lerp(G.bx, G.W / 2, may), y = lerp(G.by + (1 - moc) * G.don * .55 + tho * 2.2, G.H * .62, may);
-    const nghieng = lerp(.09, .86, may);
-    const nghi = (.012 + .012 * Math.sin(gio * .9) + MO.gan * .075) * (1 - may);
+    const nghieng = lerp(.16, .86, may);
+    const nghi = (.13 + .018 * Math.sin(gio * .9) + MO.gan * .09) * (1 - may);
     sen.ve({
       no: Math.max(nghi * moc, no), co: [G.W, G.H], dpr: Math.min(MO.net, devicePixelRatio || 1), tam: [x, y], don, nghieng,
       xoay: .22 + Math.sin(gio * .42) * .17 * (1 - may) + may * .75,
-      sang: doan(t, .9, 3.2) * 1.05 + (1 - no) * (.1 + .08 * tho + MO.gan * .3), gio, cuong: .2, guong: lerp(-.17, -.09, may),
+      sang: doan(t, .9, 3.2) * .62 + (1 - no) * (.12 + .08 * tho + MO.gan * .3), gio, cuong: .2, guong: lerp(-.17, -.09, may),
     });
     khung.style.setProperty('--nhuy-x', `${x.toFixed(1)}px`);
     khung.style.setProperty('--nhuy-y', `${(y - don * .18 * Math.cos(nghieng)).toFixed(1)}px`);
@@ -175,14 +177,16 @@ function bia(el, ctx, nhip, hat) {
     if (!r.width || !b.width) return;
     G.W = khung.clientWidth; G.H = khung.clientHeight;
     const ngang = G.W >= 900 && G.W / G.H >= 1.2;
-    G.don = Math.max(130, Math.min(r.height * .95, r.width * .9, G.H * (ngang ? .6 : .64)));
+    G.don = Math.max(112, Math.min(r.height * (ngang ? .8 : 1.02), r.width * (ngang ? .62 : .6), G.H * (ngang ? .62 : .42)));
     /* tranh tĩnh cao hơn đoá sen sống: thu lại để búp không chạm ngày cưới */
-    if (!sen) G.don = Math.min(G.don, r.height * .8);
+    if (!sen) G.don = Math.min(G.don, r.height * .86);
     G.bx = r.left - b.left + r.width / 2;
-    G.by = r.top - b.top + r.height / 2 + G.don * (ngang ? .46 : .40);
-    const trang = Math.min(G.don * 1.22, G.W * (ngang ? .5 : .98));
-    /* máy dọc: trăng không leo lên sau tên; máy ngang: trăng lệch phải để búp nổi rõ */
-    const tx = G.bx + (ngang ? G.don * .24 : 0), ty = Math.max(G.by - G.don * (ngang ? .6 : .53), (ngang ? 24 : r.top - b.top + 2) + trang / 2);
+    G.by = r.top - b.top + r.height / 2 + G.don * (ngang ? .46 : .42);
+    /* vầng trăng chính là khung mang tên cặp đôi: đo theo khối chữ đầu bìa */
+    const dau = khung.querySelector('.bia-dau')?.getBoundingClientRect();
+    const trang = dau?.width || G.don * 1.2, tx = dau ? dau.left - b.left + dau.width / 2 : G.bx, ty = dau ? dau.top - b.top + dau.height / 2 : G.by - G.don * .5;
+    G.trang = { d: trang, x: tx, y: ty };
+    if (MO.chay) return;
     const bien = { '--bx': G.bx, '--by': G.by, '--don': G.don, '--trang': trang, '--tx': tx, '--ty': ty, '--chan': G.by - G.don * .27 };
     for (const [k, v] of Object.entries(bien)) khung.style.setProperty(k, `${v.toFixed(1)}px`);
     veBia(0);
@@ -201,21 +205,30 @@ function bia(el, ctx, nhip, hat) {
   // máy yếu: bỏ lớp lọc và hoà màu trên bìa cho mỗi khung hình nhẹ đi
   if (!sen && !ctx.reduced) khung?.classList.add('may-yeu');
   hat.them('dom', Math.round((nhoRong ? 12 : 24) * thua));
-  hat.them('canh', Math.round((nhoRong ? 3 : 6) * thua));
+  hat.them('canh', Math.round((nhoRong ? 9 : 18) * thua));
   khung?.addEventListener('pointerdown', e => {
     if (ctx.reduced || MO.chay || e.target.closest('button')) return;
     const r = canvasGon.getBoundingClientRect();
     if (e.clientY > r.top) gon.gon(e.clientX - r.left, e.clientY - r.top, 1.1);
     hat.them('tia', 5, { x: e.clientX, y: e.clientY, luc: 80 });
+    hat.them('canh', 5, { x: e.clientX, y: e.clientY });
   });
   if (!ctx.reduced) [900, 1500, 2100].forEach((ms, i) => setTimeout(() => gon.gon(G.bx, G.don * .32, 1.2 + i * .3), ms));
 
-  /* Cảnh mở: nở từng lớp, ánh nhụy lan ra kín màn hình rồi vào thiệp */
+  /* Cảnh mở: trăng trôi về sau đoá sen, sen nở từng lớp, cánh bung ra phủ kín rồi tản đi để lộ thiệp */
   const MOC = [
-    [0, () => { hat.them('tia', 46, { x: G.bx, y: G.by, luc: 320 }); hat.huong((h, t) => [G.bx + Math.cos(t * 2.4 + h.pha) * G.don * .62, G.by - G.don * .35 + Math.sin(t * 2.4 + h.pha) * G.don * .3, 1.6]); gon.gon(G.bx, G.don * .3, 1.8); }],
+    [0, () => { hat.them('tia', 26, { x: G.bx, y: G.by - G.don * .4, luc: 240 }); hat.huong((h, t) => [G.bx + Math.cos(t * 2.4 + h.pha) * G.don * .62, G.by - G.don * .35 + Math.sin(t * 2.4 + h.pha) * G.don * .3, 1.6]); gon.gon(G.bx, G.don * .3, 1.8); }],
     [.55, () => gon.gon(G.bx, G.don * .32, 2.2, .1)],
-    [1.35, () => { gon.gon(G.bx, G.don * .34, 2.8); hat.them('tia', 60, { x: G.W / 2, y: G.H * .5, luc: 340, goc: -1.57, xoe: 1.5, nang: 90 }); hat.them('canh', 8, { x: G.W / 2, y: G.H * .55 }); }],
-    [2.35, () => hat.them('tia', 90, { x: G.W / 2, y: G.H * .52, luc: 520 })],
+    [1.35, () => { gon.gon(G.bx, G.don * .34, 2.8); hat.them('tia', 34, { x: G.W / 2, y: G.H * .5, luc: 300, goc: -1.57, xoe: 1.5, nang: 90 }); hat.them('canh', 12, { x: G.W / 2, y: G.H * .55 }); }],
+    [NO_XONG, () => {
+      const b = khung.getBoundingClientRect();
+      hat.huong(null);
+      MO.man = manCanh({
+        x: b.left + (parseFloat(khung.style.getPropertyValue('--nhuy-x')) || b.width / 2),
+        y: b.top + (parseFloat(khung.style.getPropertyValue('--nhuy-y')) || b.height * .55),
+        khiKin: () => { const gate = khung.closest('.sh-gate'); if (gate) gate.style.transition = 'none'; vaoThiep(); },
+      });
+    }],
   ];
   const vaoThiep = () => {
     clearTimeout(hen); MO.chay = false;
@@ -223,18 +236,19 @@ function bia(el, ctx, nhip, hat) {
     hat.huong(null);
     ctx.open();
   };
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') MO.man?.tat(); });
   function tienMo() {
     const bayGio = performance.now();
     MO.t += Math.min(.12, (bayGio - MO.luc) / 1000);
     MO.luc = bayGio;
     while (MO.buoc < MOC.length && MO.t >= MOC[MO.buoc][0]) MOC[MO.buoc++][1]();
-    khung.style.setProperty('--no', doan(MO.t, .9, 3).toFixed(3));
-    khung.style.setProperty('--sang', doan(MO.t, 1.1, 3.1).toFixed(3));
-    if (lan && MO.t >= 2.85) {
-      const p = doan(MO.t, 2.85, 3.75);
-      lan.style.opacity = Math.min(1, p * 2.4);
-      lan.style.setProperty('--q', kep((MO.t - 2.85) / 2, 0, 1).toFixed(3));
-      lan.style.clipPath = `circle(${(p * p * 150).toFixed(2)}% at ${khung.style.getPropertyValue('--nhuy-x') || '50%'} ${khung.style.getPropertyValue('--nhuy-y') || '60%'})`;
+    khung.style.setProperty('--no', doan(MO.t, .6, 2.4).toFixed(3));
+    khung.style.setProperty('--sang', doan(MO.t, .9, 2.8).toFixed(3));
+    if (G.trang) {
+      const p = doan(MO.t, .15, 2.1);
+      khung.style.setProperty('--tx', `${lerp(G.trang.x, G.W / 2, p).toFixed(1)}px`);
+      khung.style.setProperty('--ty', `${lerp(G.trang.y, G.H * .47, p).toFixed(1)}px`);
+      khung.style.setProperty('--trang', `${lerp(G.trang.d, Math.min(G.W * 1.04, G.H * .78), p).toFixed(1)}px`);
     }
   }
   if (!ctx.reduced) boBia = nhip.them((gio, dt) => {
@@ -319,10 +333,18 @@ function damCuoi(ctx, nhip) {
   return cham;
 }
 
-// Lướt trúng lá hay sen thì khẽ đung đưa và loé vài đốm sáng; chạm mặt đầm cuối thiệp thì nước gợn
-function chamVat(ctx, hat, nuoc) {
-  stir(ctx, '.theme-dam-sen .sh-scene:not(.sh-gate) :is(.troi-vat > .ds-a, .den, .cum, .dam-cuoi .bui)', { onTouch: (x, y) => hat.them('tia', 4, { x, y, luc: 60, nang: -25 }) });
-  if (nuoc) document.querySelector('.theme-dam-sen .dam-cuoi')?.closest('.sh-scene').addEventListener('pointerdown', e => nuoc(e.clientX, e.clientY));
+// Cánh sen và đom đóm dạt theo con trỏ hay ngón tay; chạm hay click thì một nắm cánh sen tung lên, đầm cuối gợn sóng
+function chamCanh(ctx, hat, nuoc) {
+  if (ctx.reduced || ctx.data.effects === false || typeof document === 'undefined') return;
+  addEventListener('pointermove', e => hat.day(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) hat.day(t.clientX, t.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => {
+    if (e.target.closest?.('input, textarea, select, label, .sh-gate')) return;
+    hat.day(e.clientX, e.clientY, 170);
+    hat.them('canh', 7, { x: e.clientX, y: e.clientY });
+    hat.them('tia', 10, { x: e.clientX, y: e.clientY, luc: 170 });
+    nuoc?.(e.clientX, e.clientY);
+  }, { passive: true });
 }
 
 /* ---------- Chú rể, cô dâu: chân dung tròn như trăng ---------- */
@@ -376,6 +398,7 @@ const bang = (id, name, m) => ({
 });
 
 export default defineTheme({
+  touch: false, // Đầm Sen có cánh sen riêng, xem chamCanh
   id: 'dam-sen',
   name: 'Đầm Sen',
   version: '1.0.0',
@@ -461,7 +484,6 @@ export default defineTheme({
               <button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button>
             </footer>
           </div>
-          <div class="ds-lan" aria-hidden="true"><i class="lan-tia"></i><i class="lan-vong"></i>${art('sen-no')}</div>
         </div>`;
       },
       mount(el, ctx) {
@@ -503,7 +525,7 @@ export default defineTheme({
             ${am ? html`<p class="am-lich"${vao('len', 2)}>${am}</p>` : ''}
             <p class="noi-dau"${vao('len', 3)}>${o(chu, 'noi')}</p>
             <p class="di-hoi-am"${vao('len', 4)}><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>
-            ${art('cum', 'cum', vao('moc-len'))}
+            ${art('cum', 'cum', vao('len'))}
           </div>
         </div>`;
       },
@@ -521,7 +543,7 @@ export default defineTheme({
         nghiNgoi(ctx);
         const nhip = ctx.dsNhip || taoNhip();
         const hat = ctx.dsHat || taoHat(ctx, nhip);
-        chamVat(ctx, hat, damCuoi(ctx, nhip));
+        chamCanh(ctx, hat, damCuoi(ctx, nhip));
         ctx.on('open', () => {
           hat.bo(h => h.loai === 'tia');
           if (!ctx.reduced) hat.them('tia', 18, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });

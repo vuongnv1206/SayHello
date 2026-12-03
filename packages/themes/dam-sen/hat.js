@@ -56,7 +56,7 @@ function quang(mau, loi) {
 }
 
 export function taoHat(ctx, nhip) {
-  const rong = { them() {}, bo() {}, huong() {} };
+  const rong = { them() {}, bo() {}, huong() {}, day() {} };
   if (ctx.reduced || typeof document === 'undefined') return rong;
   const cv = document.createElement('canvas');
   cv.className = 'ds-hat';
@@ -133,6 +133,17 @@ export function taoHat(ctx, nhip) {
     },
     bo(dk) { for (let i = hat.length - 1; i >= 0; i--) if (dk(hat[i])) hat.splice(i, 1); },
     huong(fn) { dich = fn; },
+    // Con trỏ hay ngón tay lướt qua: cánh sen và đom đóm gần đó dạt theo hướng ra xa
+    day(x, y, tam = 130) {
+      if (tat) return;
+      for (const h of hat) {
+        if (h.loai !== 'canh' && h.loai !== 'dom') continue;
+        const dx = h.x - x, dy = h.y - y, xa = Math.hypot(dx, dy);
+        if (xa >= tam) continue;
+        const luc = (1 - xa / tam) * (h.loai === 'canh' ? 190 : 120);
+        h.vx += dx / (xa || 1) * luc; h.vy += dy / (xa || 1) * luc - (h.loai === 'canh' ? luc * .5 : 0);
+      }
+    },
   };
 }
 

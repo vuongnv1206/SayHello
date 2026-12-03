@@ -209,6 +209,7 @@ function bia(ctx) {
 }
 
 export default defineTheme({
+  touch: { shape: 'sao', colors: ['#f4d9a0', '#fff4d8', '#e8a9a0'] },
   id: 'thap-ly',
   name: 'Tháp Ly',
   version: '2.0.0',
