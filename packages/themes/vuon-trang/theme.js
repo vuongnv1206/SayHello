@@ -441,7 +441,7 @@ export default defineTheme({
           <div class="vt-the-form">
             ${hoa('vt-form-hoa vt-r r-no')}
             ${tieuDe('Xác nhận tham dự', `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
-            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
+            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div>
         </div>`,
     },

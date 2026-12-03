@@ -466,7 +466,7 @@ export default defineTheme({
           </div>
           <div class="hk-phieu hk-vao x-the">
             <div class="hk-dau-an" aria-hidden="true">${hyVang('son')}</div>
-            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
+            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div>
         </div>`,
       // Gửi xong: triện Song Hỷ đóng xuống phiếu

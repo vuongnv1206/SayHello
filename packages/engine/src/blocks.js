@@ -5,6 +5,12 @@
 import { html, br } from './html.js';
 import { fmt, parts } from './date.js';
 
+// Ô ghi chú mặc định gập lại cho form gọn; mẫu đặt nhãn riêng (vd. xin bài hát) thì để mở
+function noteField(label, placeholder) {
+  const field = html`<label class="sh-field"><span>${label || 'Ghi chú'}</span><input name="note" maxlength="160" placeholder="${placeholder || 'Ăn chay, đi cùng em bé, cần xe đưa đón…'}"></label>`;
+  return label ? field : html`<details class="sh-more"><summary>Thêm ghi chú (không bắt buộc)</summary>${field}</details>`;
+}
+
 // note/wish: false để bỏ ô ghi chú, ô lời chúc (mẫu có chỗ viết lời chúc riêng, form gọn còn ≤ 3 ô chính)
 export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
   const { say, data: d, events } = ctx, r = d.rsvp || {};
@@ -25,7 +31,7 @@ export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, not
     <fieldset class="sh-pick" data-when-attend><legend>${say('pickEvents')}</legend>
       ${events.map((e, i) => html`<label data-ev="${i}"><input type="checkbox" name="ev" value="${i}" checked><span>${e.title}</span></label>`)}
     </fieldset>` : ''}
-    ${r.note !== false && note ? html`<label class="sh-field"><span>${noteLabel || 'Ghi chú'}</span><input name="note" maxlength="160" placeholder="${notePlaceholder || 'Ăn chay, đi cùng em bé, cần xe đưa đón…'}"></label>` : ''}
+    ${r.note !== false && note ? noteField(noteLabel, notePlaceholder) : ''}
     ${wish ? html`<label class="sh-field"><span>Lời chúc (không bắt buộc)</span><textarea name="wish" maxlength="500" rows="2" placeholder="${say('wishPh')}"></textarea></label>` : ''}
     <button class="sh-btn" type="submit">${submit || say('submitRsvp')}</button>
     <p class="sh-msg" role="status" aria-live="polite"></p>
@@ -93,7 +99,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
           ${e.lunar ? html`<span class="sh-dim">${e.lunar}</span>` : ''}
           ${e.venue ? html`<span>${e.venue}</span>` : ''}
           ${e.address ? html`<span class="sh-dim">${br(e.address)}</span>` : ''}
-          <span class="sh-links">${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">${say('addCalendar')}</a>` : ''}</span>
+          <span class="sh-links">${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">${say('addCalendar')}</a>` : ''}${e.ics ? html`<a href="${e.ics}" download="le-cuoi-${i + 1}.ics" data-sh="ics">${say('saveIcs')}</a>` : ''}</span>
         </li>`)}
       </ul>
       ${places.length ? html`<p class="sh-links">${places.map(p => html`<a data-evs="${eventsAt(events, p)}" href="${p.url}" target="_blank" rel="noopener">${say('openMap')}: ${p.label}</a>`)}</p>` : ''}

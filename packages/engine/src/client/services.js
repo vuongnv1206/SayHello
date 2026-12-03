@@ -66,12 +66,25 @@ export function bindServices(root, ctx) {
   // Nút chép số tài khoản: <button data-sh="copy" data-copy="0123">
   root.querySelectorAll('[data-sh=copy]').forEach(button => {
     const label = button.textContent;
+    let timer;
     button.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(button.dataset.copy || ''); button.textContent = 'Đã chép'; }
-      catch { button.textContent = button.dataset.copy || label; }
-      setTimeout(() => { button.textContent = label; }, 2000);
+      let ok = true;
+      try { await navigator.clipboard.writeText(button.dataset.copy || ''); } catch { ok = false; }
+      // Trình duyệt trong Zalo có khi chặn chép: hiện nguyên số, bôi đen sẵn để khách chạm giữ
+      button.textContent = ok ? say('copied') : button.dataset.copy || label;
+      if (!ok) { button.title = say('copyManual'); button.style.userSelect = 'all'; getSelection()?.selectAllChildren(button); }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = label; }, ok ? 2000 : 12000);
     });
   });
+  // Trình duyệt trong Zalo thường chặn tải tệp lịch: chỉ cách mở bằng trình duyệt ngoài
+  if (/Zalo/i.test(globalThis.navigator?.userAgent || '')) {
+    root.querySelectorAll('a[data-sh=ics]').forEach(a => a.addEventListener('click', () => {
+      if (a.parentElement.nextElementSibling?.matches('.sh-hint')) return;
+      const p = document.createElement('p'); p.className = 'sh-hint sh-dim'; p.textContent = say('icsZalo');
+      a.parentElement.after(p);
+    }));
+  }
   // Mã QR mừng cưới ghi tên khách mời trong nội dung chuyển khoản: <img data-sh="qr">
   if (ctx.guest) {
     const note = encodeURIComponent(`Mung cuoi ${plain(ctx.guest)}`.slice(0, 50));

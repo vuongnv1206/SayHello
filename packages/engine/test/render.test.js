@@ -155,7 +155,7 @@ test('qrUrl: ưu tiên qr sẵn có, dựng VietQR khi đủ bankCode/number, r�
   assert.equal(qrUrl({ bankCode: 'VCB' }, 'note'), '');
   assert.equal(
     qrUrl({ bankCode: 'VCB', number: '0123456789', name: 'TRAN GIA HUY' }, 'Mung cuoi'),
-    'https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=TRAN%20GIA%20HUY&addInfo=Mung%20cuoi'
+    'https://img.vietqr.io/image/VCB-0123456789-qr_only.png?accountName=TRAN%20GIA%20HUY&addInfo=Mung%20cuoi'
   );
 });
 
@@ -181,4 +181,13 @@ test('rsvpForm: hỗ trợ noteLabel và notePlaceholder tuỳ chỉnh và giữ
   const fallback = toStr(rsvpForm(ctx));
   assert.match(fallback, /<span>Ghi chú<\/span>/);
   assert.match(fallback, /placeholder="Ăn chay, đi cùng em bé, cần xe đưa đón…"/);
+});
+
+test('icsUrl() dựng tệp lịch đúng giờ, thoát dấu phẩy và bỏ qua ngày sai', async () => {
+  const { icsUrl } = await import('../src/date.js');
+  const ics = decodeURIComponent(icsUrl({ title: 'Lễ thành hôn · An & Bình', date: '2027-01-10T17:30:00+07:00', place: 'Nhà hàng A, Quận 1; TP' }));
+  assert.ok(ics.startsWith('data:text/calendar;charset=utf-8,BEGIN:VCALENDAR\r\n'));
+  assert.match(ics, /DTSTART:20270110T103000Z\r\nDTEND:20270110T133000Z/);
+  assert.ok(ics.includes('LOCATION:Nhà hàng A\\, Quận 1\\; TP'));
+  assert.equal(icsUrl({ title: 'x', date: 'sai' }), '');
 });

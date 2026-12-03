@@ -1,7 +1,7 @@
 // Biến dữ liệu thiệp (invite.json hoặc bản ghi Supabase) thành ctx mà các cảnh dùng để dựng HTML.
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
 import { html, br, splitText } from './html.js';
-import { fmt, gcalUrl } from './date.js';
+import { fmt, gcalUrl, icsUrl } from './date.js';
 import { createVoice } from './voice.js';
 
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -31,7 +31,7 @@ export const qrUrl = (a, note = '') => {
   const customQr = typeof a.qr === 'string' ? a.qr.trim() : '';
   if (customQr) return safeQrUrl(customQr);
   return a.bankCode && a.number
-    ? `https://img.vietqr.io/image/${encodeURIComponent(a.bankCode)}-${encodeURIComponent(a.number)}-compact2.png?accountName=${encodeURIComponent(a.name || '')}&addInfo=${encodeURIComponent(note || '')}`
+    ? `https://img.vietqr.io/image/${encodeURIComponent(a.bankCode)}-${encodeURIComponent(a.number)}-qr_only.png?accountName=${encodeURIComponent(a.name || '')}&addInfo=${encodeURIComponent(note || '')}`
     : '';
 };
 
@@ -45,7 +45,10 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const say = createVoice(theme.voice, theme.voiceText);
   const images = d.images || {};
   const album = (images.album || []).map(s => absolutize(s, assetBase)).filter(Boolean);
-  const events = (d.events || []).map(e => ({ ...e, gcal: gcalUrl({ title: `${e.title} · ${first.short} & ${second.short}`, date: e.date, place: [e.venue, e.address].filter(Boolean).join(', ') }) }));
+  const events = (d.events || []).map(e => {
+    const cal = { title: `${e.title} · ${first.short} & ${second.short}`, date: e.date, place: [e.venue, e.address].filter(Boolean).join(', ') };
+    return { ...e, gcal: gcalUrl(cal), ics: icsUrl(cal) };
+  });
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {

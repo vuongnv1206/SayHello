@@ -22,6 +22,10 @@ export const VOICES = {
     quickTitle: 'Thông tin & xác nhận',
     openMap: 'Chỉ đường',
     addCalendar: 'Lưu vào lịch',
+    saveIcs: 'Tải tệp lịch (iPhone, Outlook)',
+    icsZalo: 'Nếu chưa tải được trong Zalo: bấm ⋯ góc trên rồi chọn mở bằng trình duyệt.',
+    copied: 'Đã chép',
+    copyManual: 'Chạm giữ để chép',
     close: 'Đóng',
   },
   'trang-trong': {
@@ -45,6 +49,10 @@ export const VOICES = {
     quickTitle: 'Thông tin & xác nhận',
     openMap: 'Chỉ đường',
     addCalendar: 'Lưu vào lịch',
+    saveIcs: 'Tải tệp lịch (iPhone, Outlook)',
+    icsZalo: 'Nếu chưa tải được trong Zalo: bấm ⋯ góc trên rồi chọn mở bằng trình duyệt.',
+    copied: 'Đã chép',
+    copyManual: 'Chạm giữ để chép',
     close: 'Đóng',
   },
 };

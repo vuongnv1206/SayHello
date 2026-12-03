@@ -2,7 +2,7 @@
 // Phần trình duyệt nằm ở client/ (runtime.js) và được nạp qua import map trong trang thiệp.
 export { defineTheme, composeInvitation, composeTheme, LAYOUTS, TIERS, SCENE_KINDS, FEATURES } from './define-theme.js';
 export { html, raw, esc, br, toStr, graphemes, splitText, plain } from './html.js';
-export { parts, fmt, gcalUrl } from './date.js';
+export { parts, fmt, gcalUrl, icsUrl } from './date.js';
 export { buildContext, merge, mapUrl, qrUrl } from './model.js';
 export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';

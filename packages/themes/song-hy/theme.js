@@ -363,7 +363,7 @@ export default defineTheme({
             <div class="sy-an sy-vao x-xoay" aria-hidden="true">${hyVang()}</div>
             ${nguoi(ctx, b)}
           </div>
-          <p class="sy-dan sy-vao">“Hạnh phúc là khi đi cùng nhau thật lâu,<br>và hôm nay là ngày đầu tiên của mãi mãi.”</p>
+          <p class="sy-dan sy-vao">“Hạnh phúc là khi đi cùng nhau thật lâu.”</p>
         </div>`;
       },
     },
@@ -434,7 +434,7 @@ export default defineTheme({
           </div>
           <div class="sy-phieu sy-vao x-the">
             <div class="sy-dau-an" aria-hidden="true">${hyVang('son')}</div>
-            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận' })}
+            ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div>
         </div>`,
       // Gửi xong: triện Song Hỷ đóng xuống phiếu

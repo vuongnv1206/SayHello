@@ -18,6 +18,19 @@ export const fmt = {
   full: iso => { const p = parts(iso); return p ? `${p.h}:${p.mi} · ${p.weekday}, ${p.dd}/${p.mm}/${p.y}` : ''; },
 };
 
+// Tệp lịch .ics cho iPhone, Outlook và máy không đăng nhập Google, nhúng thẳng vào đường dẫn tải
+export function icsUrl({ title, date, place = '' }) {
+  const start = new Date(date);
+  if (Number.isNaN(+start)) return '';
+  const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = s => String(s).replace(/[\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SayHello//Thiep cuoi//VI', 'BEGIN:VEVENT',
+    `UID:${z(start)}-${encodeURIComponent(title)}@sayhello`, `DTSTAMP:${z(start)}`,
+    `DTSTART:${z(start)}`, `DTEND:${z(new Date(+start + 3 * 3600e3))}`,
+    `SUMMARY:${esc(title)}`, `LOCATION:${esc(place)}`, 'END:VEVENT', 'END:VCALENDAR'];
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
+}
+
 // Link "Thêm vào Google Calendar" cho một buổi lễ (mặc định dài 3 giờ)
 export function gcalUrl({ title, date, place = '', details = '' }) {
   const start = new Date(date);
