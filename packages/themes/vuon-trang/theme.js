@@ -440,7 +440,7 @@ export default defineTheme({
         <div class="vt-khoi">
           <div class="vt-the-form">
             ${hoa('vt-form-hoa vt-r r-no')}
-            ${tieuDe('Xác nhận tham dự', `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
+            ${tieuDe('Xác nhận tham dự', ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
             ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div>
         </div>`,
@@ -493,7 +493,7 @@ export default defineTheme({
           <div class="vt-ket-the">
             ${hoa('vt-ket-hoa vt-r r-no')}
             <div class="vt-r r-to"><h2>Lời cảm ơn</h2></div>
-            <p class="vt-loi vt-r r-len">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.</p>
+            <p class="vt-loi vt-r r-len">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
             <p class="vt-ky vt-r r-to"><span>${n.first}</span> <i>và</i> <span>${n.second}</span></p>
             <p class="vt-ngay-ket vt-r r-len">${ngayDu(parts(date))}</p>
           </div>

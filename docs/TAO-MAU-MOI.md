@@ -31,6 +31,8 @@ packages/themes/<id>/
 
 *(Tham khảo `packages/themes/hy-khoi/`, `thap-ly/` và `gio-lanh/`, các mẫu chủ dự án đã chọn. Về giao diện, đừng chép khung "thẻ nhỏ giữa màn hình" của các mẫu cũ; xem `docs/de-xuat/`.)*
 
+**Dữ liệu cặp đôi mẫu phải đọc được** (`/tao-thiep/`): `groom.full` / `bride.full` (tới 60 ký tự), `order`, `families` (có thể chỉ một bên, thiếu ông hoặc bà), `events[].lunar`, `texts.rsvpLead` (câu dẫn trên form hồi âm) và `texts.thanksCustom` (câu cảm ơn trọn vẹn, có thì thay nguyên câu cảm ơn của mẫu). Test `invite-input.test.js` trong engine kiểm tra mọi mẫu.
+
 **Trước khi viết mã:** dựng bản thử tĩnh trong `prototypes/` (bìa, màn đã mở, hồi âm; 390×844 và 1440×900) và chờ chủ dự án duyệt. Ảnh và tiêu đề theo luật 7 và 8 trong `docs/RULES.md`.
 
 ---

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseInvitationInput, buildInviteData } from '../src/index.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
+import { fitsContent } from '../src/invite-input.js';
 
 const body = {
   slug: 'Minh-Truc', theme: 'hy-khoi', palette: '', published: true, groom: '  Nhật   Minh ', bride: 'Thanh Trúc', city: 'Huế',
@@ -39,4 +41,111 @@ test('ghép lên mẫu: bỏ người thân và lời của thiệp demo, trỏ 
   assert.equal(data.slug, 'minh-truc');
   assert.equal(data.apiUrl, '/api/thiep');
   assert.equal(data.places.length, 2);
+});
+
+const full = {
+  ...body, order: 'bride-first', groomFull: 'Đoàn Nhật Minh', brideFull: 'Huỳnh Thị Thanh Trúc',
+  events: [{ ...body.events[0], lunar: 'Nhằm ngày 25 tháng 9 năm Đinh Mùi' }, body.events[1]],
+  families: [{ side: 'Nhà trai', father: 'Ông Đoàn Quang Hải', mother: 'Bà Tôn Nữ Minh Tâm', address: 'Phường Vỹ Dạ' }, { side: 'Nhà gái', father: 'Huỳnh Văn Phước', mother: '', address: '' }],
+  voice: 'than-mat', music: 'dao-buoc', rsvpLead: 'Bạn báo sớm giúp hai đứa nhé.', thanks: 'Cảm ơn cả nhà đã thương hai đứa.',
+};
+
+test('trường tuỳ chọn: họ tên, thứ tự, hai gia đình, âm lịch, giọng, nhạc và lời riêng', () => {
+  const { ok, value, error } = parseInvitationInput(full);
+  assert.ok(ok, error);
+  const c = value.content;
+  assert.deepEqual([c.groom, c.bride], [{ short: 'Nhật Minh', full: 'Đoàn Nhật Minh' }, { short: 'Thanh Trúc', full: 'Huỳnh Thị Thanh Trúc' }]);
+  assert.equal(c.order, 'bride-first');
+  // nhà gái đứng trước khi cô dâu đứng trước; danh xưng gõ thừa được bỏ vì mẫu tự thêm
+  assert.deepEqual(c.families, [{ side: 'Nhà gái', father: 'Huỳnh Văn Phước', mother: '', address: '' }, { side: 'Nhà trai', father: 'Đoàn Quang Hải', mother: 'Tôn Nữ Minh Tâm', address: 'Phường Vỹ Dạ' }]);
+  assert.deepEqual(c.events.map(e => e.lunar), ['Nhằm ngày 25 tháng 9 năm Đinh Mùi', undefined]);
+  assert.deepEqual([c.voice, c.music, c.texts], ['than-mat', 'dao-buoc', { rsvpLead: full.rsvpLead, thanks: full.thanks }]);
+});
+
+test('bỏ trống trường tuỳ chọn thì nội dung lưu như trước', () => {
+  const { value } = parseInvitationInput({ ...body, order: 'groom-first', groomFull: ' ', families: [{ side: 'Nhà trai', father: '' }], voice: '', music: '', rsvpLead: '', thanks: '' });
+  assert.deepEqual(Object.keys(value.content).sort(), ['accounts', 'bride', 'city', 'date', 'events', 'groom']);
+  assert.deepEqual(value.content.groom, { short: 'Nhật Minh', full: 'Nhật Minh' });
+});
+
+test('trường tuỳ chọn: cắt theo giới hạn, từ chối giá trị lạ, không dính __proto__', () => {
+  const { value } = parseInvitationInput({
+    ...body, groomFull: 'a'.repeat(99), rsvpLead: 'b'.repeat(999), thanks: 'c'.repeat(999), order: '__proto__',
+    events: [{ ...body.events[0], lunar: 'd'.repeat(99) }],
+    families: [{ side: '__proto__', father: 'x' }, { side: 'Nhà trai', father: 'e'.repeat(99), mother: 'f'.repeat(99), address: 'g'.repeat(999) }, { side: 'Nhà trai', father: 'trùng' }, null],
+  });
+  const c = value.content;
+  assert.deepEqual([c.groom.full.length, c.texts.rsvpLead.length, c.texts.thanks.length, c.events[0].lunar.length], [60, 200, 200, 40]);
+  assert.equal(c.order, undefined);
+  assert.equal(c.families.length, 1);
+  assert.equal(c.families[0].father.length + c.families[0].mother.length + c.families[0].address.length, 160);
+  for (const patch of [{ voice: '__proto__' }, { voice: 'suong-sa' }, { music: '__proto__' }, { music: 'https://x.vn/a.mp3' }]) {
+    assert.equal(parseInvitationInput({ ...body, ...patch }).ok, false, JSON.stringify(patch));
+  }
+  const evil = parseInvitationInput(JSON.parse('{"__proto__":{"voice":"x"},"slug":"abc","groom":"A","bride":"B","events":[{"title":"L","date":"2027-10-24T09:00","venue":"V"}]}'));
+  assert.ok(evil.ok);
+  assert.equal(evil.value.content.voice, undefined);
+  assert.equal(parseInvitationInput({ ...body, groomFull: 'A\ud800B' }).value.content.groom.full, 'AB'); // nửa cặp thay thế làm Postgres từ chối
+});
+
+// Mọi trường đầy tối đa, mỗi ký tự chiếm `unit` byte trong JSON
+const maxBody = c => {
+  const s = n => c.repeat(n);
+  return {
+    ...body, groom: s(30), bride: s(30), groomFull: s(60), brideFull: s(60), city: s(40), order: 'bride-first',
+    events: Array(4).fill({ title: s(40), date: '2027-10-24T09:00', venue: s(80), address: s(120), lunar: s(40) }),
+    families: ['Nhà trai', 'Nhà gái'].map(side => ({ side, father: s(40), mother: s(40), address: s(80) })),
+    accounts: Array(2).fill({ bankCode: 'VCB', number: '0'.repeat(20), name: s(40) }),
+    voice: 'trang-trong', music: 'binh-minh', rsvpLead: s(200), thanks: s(200),
+  };
+};
+const bytes = value => new TextEncoder().encode(JSON.stringify(value)).length;
+
+test('trần dung lượng: mọi ô đầy tối đa vẫn dưới 9800 byte UTF-8; nội dung vượt trần bị chặn', () => {
+  for (const c of ['ệ', '💍']) {
+    const result = parseInvitationInput(maxBody(c));
+    assert.ok(result.ok, result.error);
+    assert.ok(bytes(result.value.content) <= MAX_CONTENT_BYTES, `${c}: ${bytes(result.value.content)}`);
+  }
+  // đo theo byte, không theo số ký tự: {"x":"…"} chiếm 8 byte cộng phần chữ
+  assert.equal(fitsContent({ x: 'a'.repeat(MAX_CONTENT_BYTES - 8) }), true);
+  assert.equal(fitsContent({ x: 'a'.repeat(MAX_CONTENT_BYTES - 7) }), false);
+  assert.equal(fitsContent({ x: 'ệ'.repeat(3300) }), false);
+});
+
+test('ghép lên mẫu: giọng, nhạc, lời riêng; thiệp lưu trước đây giữ nguyên mặc định của mẫu', () => {
+  const demo = { music: '/assets/music/hop-nhac.mp3', texts: { thanks: 'mẫu' }, order: 'bride-first' };
+  const old = buildInviteData(demo, parseInvitationInput(body).value.content, 'abc');
+  assert.deepEqual([old.music, old.texts, old.order, old.voice, old.families], [demo.music, demo.texts, 'groom-first', undefined, []]);
+  const { content } = parseInvitationInput(full).value;
+  const data = buildInviteData(demo, content, 'abc');
+  assert.deepEqual([data.order, data.voice, data.music, data.families.length], ['bride-first', 'than-mat', '/assets/music/dao-buoc.mp3', 2]);
+  assert.deepEqual(data.texts, { thanks: 'mẫu', rsvpLead: full.rsvpLead, thanksCustom: full.thanks });
+  assert.equal(buildInviteData(demo, { ...content, music: 'off' }, 'abc').music, '');
+});
+
+test('invite.voice hợp lệ ghi đè theme.voice cả khi dựng HTML lẫn trong dữ liệu gửi trình duyệt', () => {
+  const theme = { id: 't', voice: 'trang-trong', scenes: [], defaults: {} };
+  const invite = { groom: { short: 'A' }, bride: { short: 'B' }, date: '2027-10-24T09:00:00+07:00' };
+  assert.equal(buildContext(theme, { ...invite, voice: 'than-mat' }).say('guest'), 'bạn');
+  for (const voice of [undefined, '__proto__', 'la']) assert.equal(buildContext(theme, { ...invite, voice }).say('guest'), 'quý khách');
+  assert.match(renderDocument(theme, { ...invite, voice: 'than-mat' }), /"voice":"than-mat"/);
+  assert.match(renderDocument(theme, invite), /"voice":"trang-trong"/);
+});
+
+test('mọi mẫu hiện đủ họ tên, hai gia đình, âm lịch, nhạc, lời riêng và thứ tự nhà gái trước', async () => {
+  const root = new URL('../../themes/', import.meta.url);
+  const { content } = parseInvitationInput(full).value;
+  for (const id of readdirSync(root)) {
+    const theme = (await import(new URL(`${id}/theme.js`, root))).default;
+    const demo = JSON.parse(readFileSync(new URL(`${id}/demo.json`, root), 'utf8'));
+    const page = renderDocument(theme, buildInviteData(demo, content, 'abc'), { assetBase: `/_e/themes/${id}/` });
+    const text = page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
+    for (const part of ['Đoàn Nhật Minh', 'Huỳnh Thị Thanh Trúc', 'Đoàn Quang Hải', 'Tôn Nữ Minh Tâm', 'Huỳnh Văn Phước', 'Nhằm ngày 25 tháng 9 năm Đinh Mùi', '/assets/music/dao-buoc.mp3', full.rsvpLead, full.thanks]) {
+      assert.ok(text.includes(part), `${id}: thiếu ${part}`);
+    }
+    assert.ok(text.indexOf('Huỳnh Văn Phước') < text.indexOf('Đoàn Quang Hải'), `${id}: nhà gái đứng trước`);
+    assert.doesNotMatch(text, /Ông (<b>)?Ông|ông ông|bà bà|undefined/i, id);
+  }
+  for (const [id] of MUSIC_TRACKS) assert.ok(readFileSync(new URL(`../../../apps/web/public/assets/music/${id}.mp3`, import.meta.url)).length, id);
 });

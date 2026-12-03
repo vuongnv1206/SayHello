@@ -47,6 +47,7 @@ Chạy trước `npm run dev` và `npm run build`:
 ### 3.2 Dựng HTML (`packages/engine/src/render.js`)
 1. Route gọi `renderDocument(theme, demo, { assetBase, topic })`.
 2. `defineTheme()` / `composeInvitation()` chuẩn hoá `layoutSpec`, `moment`, `topics`, kiểm tra cảnh `gate` đứng đầu và `motion.lite` đi kèm `motion.cinematic`.
+   Thiệp của cặp đôi (`/t/<slug>/`): `parseInvitationInput()` kiểm tra dữ liệu nhập (trường tuỳ chọn: họ tên đầy đủ, `order`, `families`, `events[].lunar`, `voice`, `music`, `texts.rsvpLead`, `texts.thanks`; `content` tối đa 9800 byte UTF-8 vì database chặn `pg_column_size(content) <= 12000`), `buildInviteData()` ghép lên dữ liệu mẫu. `invite.voice` hợp lệ ghi đè `theme.voice` ở cả HTML và `#sh-data`.
 3. Chủ đề chọn theo thứ tự `opts.topic` -> `invite.topic` -> `invite.palette` -> `theme.defaultTopic` -> `topics[0]`; kiểm tra tên biến CSS và URL font; gắn `data-layout`, `data-moment`, `data-topic`, import map và `<script id="sh-data">`.
 4. Script sớm đọc `?topic=` / `?p=` trước khung hình đầu, chặn prototype pollution.
 

@@ -489,7 +489,7 @@ export default defineTheme({
           <div class="sy-ket-chu">
             <div class="sy-an sy-vao x-xoay" aria-hidden="true">${hyVang()}</div>
             <h2 class="sy-vao x-phong">Lời cảm ơn</h2>
-            <p class="sy-vao">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}</p>
+            <p class="sy-vao">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}`}</p>
             <p class="sy-ky sy-vao x-phong">${n.first} <i>&amp;</i> ${n.second}</p>
             <p class="sy-ngay-ket sy-vao">${o(chu, 'cham')}</p>
           </div>

@@ -523,7 +523,7 @@ export default defineTheme({
         <div class="khoi${anh ? '' : ' khong-anh'}">
           <div class="cung-ly troi x-cham" aria-hidden="true"><i class="ly-t"></i><i class="ly-p"></i><span class="no-sang">${chuoi(8, 'tia')}</span></div>
           <h2 class="troi x-phong">Lời cảm ơn</h2>
-          <p class="loi troi">${coTenKhach(ctx.texts.thanks, ctx)}</p>
+          <p class="loi troi">${ctx.texts.thanksCustom || coTenKhach(ctx.texts.thanks, ctx)}</p>
           <p class="ky troi x-viet" style="--dai:${doDai(n)}">${n.first} &amp; ${n.second}</p>
           ${p ? html`<p class="ngay-ky troi">${p.d} tháng ${p.mo}, ${p.y}</p>` : ''}
         </div>`;

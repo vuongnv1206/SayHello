@@ -1,6 +1,7 @@
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
 // Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
 import { isInviteSlug } from './guest-input.js';
+import { VOICES } from './voice.js';
 
 // Mã ngân hàng theo VietQR (img.vietqr.io)
 /** @type {[string, string][]} */
@@ -11,10 +12,19 @@ export const BANKS = [
 ];
 export const MAX_EVENTS = 4;
 export const MAX_INVITATIONS = 5;
+// Nhạc nền đi kèm ứng dụng web (apps/web/public/assets/music/<id>.mp3)
+/** @type {[string, string][]} */
+export const MUSIC_TRACKS = [['binh-minh', 'Bình minh'], ['dao-buoc', 'Dạo bước'], ['hop-nhac', 'Hộp nhạc']];
+// Database chặn pg_column_size(content) > 12000; jsonb nặng hơn JSON UTF-8 chừng 6-10% nên chặn sớm hơn ở đây
+export const MAX_CONTENT_BYTES = 9800;
+const SIDES = ['Nhà trai', 'Nhà gái'];
+// TextEncoder chứ không dùng Buffer: bộ máy còn chạy trên trình duyệt
+export const fitsContent = content => new TextEncoder().encode(JSON.stringify(content)).length <= MAX_CONTENT_BYTES;
 
 const clean = (v, max) => {
   if (typeof v !== 'string' && typeof v !== 'number') return '';
-  const s = String(v).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim();
+  // nửa cặp thay thế đứng lẻ (\p{Surrogate}) không lưu được vào jsonb
+  const s = String(v).normalize('NFC').replace(/\p{Surrogate}/gu, '').replace(/[\u0000-\u001f\u007f-\u009f‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim();
   return [...s].slice(0, max).join('').trim();
 };
 
@@ -31,12 +41,28 @@ const parseLocal = v => {
 // Tên chủ tài khoản VietQR viết hoa không dấu
 const accountName = v => clean(v, 40).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();
 
+// Nhà trai, nhà gái: mỗi bên một mục, bỏ mục trống; mẫu tự thêm "Ông", "Bà" nên bỏ danh xưng gõ thừa
+const parseFamilies = list => {
+  const out = [];
+  for (const side of SIDES) {
+    const f = (Array.isArray(list) ? list : []).find(x => x && typeof x === 'object' && x.side === side);
+    if (!f) continue;
+    const father = clean(f.father, 40).replace(/^ông\s+/i, '');
+    const mother = clean(f.mother, 40).replace(/^bà\s+/i, '');
+    const address = clean(f.address, 80);
+    if (father || mother || address) out.push({ side, father, mother, address });
+  }
+  return out;
+};
+
 /** @param {string} error */
 const fail = error => /** @type {{ ok: false, error: string, value?: undefined }} */ ({ ok: false, error });
 
 /**
  * @returns {{ ok: true, value: any, error?: undefined } | { ok: false, error: string, value?: undefined }}
  * @param {any} body  { slug, theme, palette, published, groom, bride, city, events: [{title,date,venue,address}], main, accounts: [{who,bankCode,number,name}] }
+ *   tuỳ chọn: groomFull, brideFull, order ('bride-first'), families: [{side,father,mother,address}], events[].lunar,
+ *   voice, music (mã nhạc hoặc 'off'), rsvpLead, thanks
  * @param {{ slug?: string }} [opts]  khi sửa thiệp, slug lấy từ đường dẫn
  */
 export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
@@ -60,7 +86,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     if (!title) return fail(`Buổi ${i + 1} thiếu tên buổi lễ`);
     if (!date) return fail(`Buổi ${i + 1} có ngày giờ không hợp lệ`);
     if (!venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
-    events.push({ title, date, venue, address: clean(e.address, 120), ...(i === main ? { main: true } : {}) });
+    const lunar = clean(e.lunar, 40);
+    events.push({ title, date, venue, address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];
@@ -76,6 +103,28 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     accounts.push({ who: a.who === 'Cô dâu' ? 'Cô dâu' : 'Chú rể', bank: bank[1], bankCode: bank[0], number, name });
   }
 
+  const voice = clean(body.voice, 20);
+  if (voice && !Object.hasOwn(VOICES, voice)) return fail('Giọng lời mời không hợp lệ');
+  const music = clean(body.music, 20);
+  if (music && music !== 'off' && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
+  const brideFirst = body.order === 'bride-first';
+  const families = parseFamilies(body.families);
+  if (brideFirst) families.reverse();
+  const rsvpLead = clean(body.rsvpLead, 200);
+  const thanks = clean(body.thanks, 200);
+
+  // Trường tuỳ chọn chỉ lưu khi có điền
+  const content = {
+    groom: { short: groom, full: clean(body.groomFull, 60) || groom }, bride: { short: bride, full: clean(body.brideFull, 60) || bride },
+    city: clean(body.city, 40), date: events[main].date, events, accounts,
+    ...(brideFirst ? { order: 'bride-first' } : {}),
+    ...(families.length ? { families } : {}),
+    ...(voice ? { voice } : {}),
+    ...(music ? { music } : {}),
+    ...(rsvpLead || thanks ? { texts: { ...(rsvpLead ? { rsvpLead } : {}), ...(thanks ? { thanks } : {}) } } : {}),
+  };
+  if (!fitsContent(content)) return fail('Nội dung thiệp quá dài, bạn rút gọn bớt lời văn hoặc địa chỉ');
+
   return {
     ok: /** @type {const} */ (true),
     value: {
@@ -83,10 +132,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
       theme: clean(body.theme, 40),
       palette: clean(body.palette, 40),
       published: body.published === true,
-      content: {
-        groom: { short: groom, full: groom }, bride: { short: bride, full: bride },
-        city: clean(body.city, 40), date: events[main].date, events, accounts,
-      },
+      content,
     },
   };
 }
@@ -94,13 +140,18 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
 /** Dữ liệu cho renderDocument: mặc định của mẫu, thay phần của cặp đôi; bỏ tên người thân và lời mẫu của thiệp demo */
 export function buildInviteData(demo, content, slug) {
   const events = Array.isArray(content?.events) ? content.events : [];
+  const { voice, music, texts } = content;
   return {
     ...demo,
-    slug, apiUrl: '/api/thiep', order: 'groom-first',
+    slug, apiUrl: '/api/thiep', order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,
     places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue })),
     accounts: Array.isArray(content.accounts) ? content.accounts : [],
-    families: [], guestGroups: [],
+    families: Array.isArray(content.families) ? content.families : [], guestGroups: [],
+    ...(voice ? { voice } : {}),
+    ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
+    // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
+    ...(texts ? { texts: { ...demo.texts, ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
   };
 }

@@ -2,7 +2,7 @@
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
 import { html, br, splitText } from './html.js';
 import { fmt, gcalUrl, icsUrl } from './date.js';
-import { createVoice } from './voice.js';
+import { createVoice, VOICES } from './voice.js';
 
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -42,7 +42,9 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const d = merge(theme.defaults || {}, invite || {});
   if (!d.groom?.short || !d.bride?.short) throw new TypeError('Thiếu tên cô dâu hoặc chú rể (groom.short, bride.short)');
   const [first, second] = d.order === 'bride-first' ? [d.bride, d.groom] : [d.groom, d.bride];
-  const say = createVoice(theme.voice, theme.voiceText);
+  // Thiệp được chọn giọng riêng (invite.voice); giá trị lạ thì theo mẫu
+  const voice = Object.hasOwn(VOICES, d.voice) ? d.voice : theme.voice;
+  const say = createVoice(voice, theme.voiceText);
   const images = d.images || {};
   const album = (images.album || []).map(s => absolutize(s, assetBase)).filter(Boolean);
   const events = (d.events || []).map(e => {
@@ -52,7 +54,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {
-    theme, data: d, say, html, br, fmt, splitText,
+    theme, data: d, voice, say, html, br, fmt, splitText,
     texts: d.texts || {},
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
     date: d.date, city: d.city || '',

@@ -521,7 +521,7 @@ export default defineTheme({
           <div class="hk-ket-chu">
             <div class="hk-an hk-vao x-xoay" aria-hidden="true">${hyVang()}</div>
             <h2 class="hk-vao x-phong">Lời cảm ơn</h2>
-            <p class="hk-vao">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}</p>
+            <p class="hk-vao">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}`}</p>
             <p class="hk-ky hk-vao x-phong">${n.first} <i>&amp;</i> ${n.second}</p>
             <p class="hk-ngay-ket hk-vao">${o(chu, 'cham')}</p>
           </div>

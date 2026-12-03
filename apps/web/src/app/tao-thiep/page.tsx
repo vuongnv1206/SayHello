@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { BANKS } from "@sayhello/engine";
+import { BANKS, MUSIC_TRACKS } from "@sayhello/engine";
 import { CoupleShell, Heading } from "@/components/couple-ui";
 import { InviteEditor, type ThemeChoice } from "@/components/invite-editor";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
@@ -22,7 +22,7 @@ export default function CreatePage() {
   return (
     <CoupleShell wide>
       <Heading eyebrow="Trình thiết kế thiệp" note="Chọn mẫu, điền thông tin. Lưu xong, bạn có đường dẫn để gửi khách qua Zalo.">Tạo thiệp cưới</Heading>
-      <InviteEditor themes={themes} banks={[...BANKS]} />
+      <InviteEditor themes={themes} banks={[...BANKS]} tracks={[...MUSIC_TRACKS]} />
     </CoupleShell>
   );
 }

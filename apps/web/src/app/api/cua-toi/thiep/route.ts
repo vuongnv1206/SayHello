@@ -1,7 +1,7 @@
 // Thiệp của người đang đăng nhập: GET liệt kê, POST tạo mới.
 import { readJson, reply } from "@/lib/api";
 import { callGuestFunction } from "@/lib/guest-store";
-import { requireUser, saveInvitation } from "@/lib/couple";
+import { MAX_BODY, requireUser, saveInvitation } from "@/lib/couple";
 
 export async function GET(request: Request) {
   const auth = await requireUser(request);
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const parsed = await readJson(request);
+  const parsed = await readJson(request, MAX_BODY);
   if ("error" in parsed) return parsed.error;
   const auth = await requireUser(request);
   if ("error" in auth) return auth.error;

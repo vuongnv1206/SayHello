@@ -74,7 +74,7 @@ export function renderDocument(theme, invite, opts = {}) {
     theme: theme.id, version: theme.version, slug: d.slug || '', sheetUrl: d.sheetUrl || '',
     // Chỉ nhận đường dẫn cùng nguồn, để dữ liệu thiệp không chuyển được hồi âm sang máy chủ lạ
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',
-    voice: theme.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
+    voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
     topics: clientTopics,
     defaultTopic: activeVar?.id || '',

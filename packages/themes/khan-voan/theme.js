@@ -584,7 +584,7 @@ export default defineTheme({
           <i class="kv-ngoc" aria-hidden="true"></i>
           <div class="kv-loi-cuoi">
             <h2 class="kv-troi x-viet">${ctx.texts.thanksTitle}</h2>
-            <p class="kv-loi kv-troi">Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.</p>
+            <p class="kv-loi kv-troi">${ctx.texts.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
             <p class="kv-ky kv-troi x-phong"><span>${n.first}</span> <i>&amp;</i> <span>${n.second}</span></p>
             <p class="kv-ngay-cuoi kv-troi">${fmt.dots(main?.date || date)}</p>
           </div>

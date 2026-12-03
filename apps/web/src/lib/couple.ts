@@ -1,6 +1,6 @@
 // Việc chung của các đường API cặp đôi: bắt buộc đăng nhập, kiểm tra mẫu và chủ đề, gọi hàm tạo/sửa thiệp.
 import "server-only";
-import { isInviteSlug, parseInvitationInput } from "@sayhello/engine";
+import { isInviteSlug, MAX_INVITATIONS, parseInvitationInput } from "@sayhello/engine";
 import { currentUser, type SessionUser } from "@/lib/auth";
 import { isSecure, reply } from "@/lib/api";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
@@ -17,9 +17,12 @@ export async function requireUser(request: Request): Promise<{ user: SessionUser
   }
 }
 
+// Thân yêu cầu tạo/sửa thiệp lớn hơn content (còn slug, mẫu, ô bỏ trống); content bị chặn riêng trong parseInvitationInput
+export const MAX_BODY = 16000;
+
 const FAILURES: Record<string, [number, string]> = {
   slug_taken: [409, "Địa chỉ này đã có người dùng, bạn chọn địa chỉ khác"],
-  limit_reached: [403, "Mỗi tài khoản tạo tối đa 5 thiệp"],
+  limit_reached: [403, `Mỗi tài khoản tạo tối đa ${MAX_INVITATIONS} thiệp`],
   invalid_slug: [400, "Địa chỉ thiệp chưa hợp lệ"],
   not_found: [404, "Không có thiệp này"],
   invalid: [400, "Dữ liệu chưa hợp lệ"],

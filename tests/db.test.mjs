@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createLocalDb, callAsServer } from '../supabase/local.mjs';
+import { parseInvitationInput } from '../packages/engine/src/index.js';
 
 const OWNER = '11111111-1111-1111-1111-111111111111';
 const OTHER = '22222222-2222-2222-2222-222222222222';
@@ -144,6 +145,24 @@ test('khách chưa đăng nhập và chủ thiệp không gọi được hàm t�
 test('nội dung thiệp phải là object và không quá lớn', async () => {
   await assert.rejects(make(B, 'qua-lon', false, { x: 'y'.repeat(13000) }), /check constraint/);
   await assert.rejects(call('create_invitation', { p_owner: B, p_slug: 'khong-obj', p_theme: 'hy-khoi', p_palette: '', p_content: '[]', p_published: false }), /check constraint/);
+});
+
+test('thiệp đầy mọi ô qua được kiểm tra thì database cũng nhận (jsonb nặng hơn JSON)', async () => {
+  for (const [slug, c] of [['day-chu-viet', 'ệ'], ['day-emoji', '💍']]) {
+    const s = n => c.repeat(n);
+    const input = parseInvitationInput({
+      slug, theme: 'hy-khoi', published: false, groom: s(30), bride: s(30), groomFull: s(60), brideFull: s(60), city: s(40), order: 'bride-first',
+      events: Array(4).fill({ title: s(40), date: '2027-10-24T09:00', venue: s(80), address: s(120), lunar: s(40) }),
+      families: ['Nhà trai', 'Nhà gái'].map(side => ({ side, father: s(40), mother: s(40), address: s(80) })),
+      accounts: Array(2).fill({ bankCode: 'VCB', number: '0'.repeat(20), name: s(40) }),
+      voice: 'trang-trong', music: 'binh-minh', rsvpLead: s(200), thanks: s(200),
+    });
+    assert.ok(input.ok, input.error);
+    assert.equal(await make(B, slug, false, input.value.content), 'ok');
+    const [{ n }] = await rows(`select pg_column_size(content) as n from public.invitations where slug = '${slug}'`);
+    assert.ok(n <= 12000, String(n));
+  }
+  await db.exec("delete from public.invitations where slug in ('day-chu-viet', 'day-emoji')");
 });
 
 // ---- Chủ thiệp xem khách ----

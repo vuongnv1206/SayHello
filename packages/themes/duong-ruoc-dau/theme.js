@@ -710,7 +710,7 @@ export default defineTheme({
             ${gocVang()}
             <span class="dr-h dr-hy-the dr-r r-no" aria-hidden="true"></span>
             <div class="dr-r r-to"><h2>Lời cảm ơn</h2></div>
-            <p class="dr-loi dr-r r-len">Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}</p>
+            <p class="dr-loi dr-r r-len">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks}`}</p>
             <p class="dr-ky dr-r r-to"><span>${n.first}</span> <i>và</i> <span>${n.second}</span></p>
             <p class="dr-ngay-ket dr-r r-len" data-o="ngay-cuoi">${ngayDu(main?.date || date)}</p>
           </div>

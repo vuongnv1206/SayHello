@@ -134,6 +134,57 @@ try {
     assert.equal((await post(form('thiep-moi', { groom: '<b>x</b>'.padEnd(40, 'x') }))).status(), 201); // cắt còn 30 ký tự, được escape khi dựng
   });
 
+  await step('trường tuỳ chọn nhập qua giao diện hiện đủ trên thiệp; mọi mẫu không tràn ngang ở 320px', async () => {
+    await ownerPage.goto(`${BASE}/tao-thiep/?sua=thiep-moi`);
+    await ownerPage.waitForFunction(() => document.querySelector('#slug')?.value === 'thiep-moi');
+    await ownerPage.fill('#groom', 'Gia Bảo');
+    await ownerPage.fill('#bride', 'Khánh Vy');
+    await ownerPage.fill('#groom-full', 'Phạm Nguyễn Hoàng Gia Bảo');
+    await ownerPage.fill('#bride-full', 'Nguyễn Thị Ngọc Khánh Vy');
+    await ownerPage.selectOption('#order', 'bride-first');
+    await ownerPage.getByText('Hai gia đình (không bắt buộc)').click();
+    await ownerPage.fill('#f0-father', 'Phạm Quang Huy');
+    await ownerPage.fill('#f1-mother', 'Đỗ Thị Lan');
+    await ownerPage.fill('#f1-address', 'Thôn Tây, Xã Nam Sách, Tỉnh Hải Dương');
+    await ownerPage.fill('#l0', 'Nhằm ngày 6 tháng 2 năm Đinh Mùi');
+    await ownerPage.selectOption('#voice', 'than-mat');
+    await ownerPage.selectOption('#music', 'hop-nhac');
+    await ownerPage.fill('#rsvp-lead', 'Bạn báo sớm giúp hai đứa mình nhé.');
+    await ownerPage.fill('#thanks', 'Cảm ơn cả nhà đã thương hai đứa mình.');
+    await shot(ownerPage, 'tao-thiep-day-du');
+    assert.equal(await ownerPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    await ownerPage.getByRole('button', { name: 'Lưu thay đổi' }).click();
+    await ownerPage.waitForURL('**/quan-ly/');
+
+    // mở lại để sửa: giá trị đã lưu quay về đúng ô
+    await ownerPage.goto(`${BASE}/tao-thiep/?sua=thiep-moi`);
+    await ownerPage.waitForFunction(() => document.querySelector('#groom-full')?.value === 'Phạm Nguyễn Hoàng Gia Bảo');
+    for (const [id, value] of [['#order', 'bride-first'], ['#f1-mother', 'Đỗ Thị Lan'], ['#l0', 'Nhằm ngày 6 tháng 2 năm Đinh Mùi'], ['#voice', 'than-mat'], ['#music', 'hop-nhac'], ['#thanks', 'Cảm ơn cả nhà đã thương hai đứa mình.']]) {
+      assert.equal(await ownerPage.inputValue(id), value, id);
+    }
+    assert.ok(await ownerPage.locator('#f1-mother').isVisible());
+
+    const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
+    const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+    const page = await guest.newPage();
+    for (const theme of ['hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy']) {
+      const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
+        headers: json,
+        data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },
+      });
+      assert.equal(saved.status(), 200, await saved.text());
+      await page.goto(`${BASE}/t/thiep-moi/?open=1`);
+      await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
+      const text = await page.evaluate(() => document.body.textContent);
+      for (const part of ['Phạm Nguyễn Hoàng Gia Bảo', 'Nguyễn Thị Ngọc Khánh Vy', 'Đỗ Thị Lan', 'Nhằm ngày 6 tháng 2 năm Đinh Mùi', 'Cảm ơn cả nhà đã thương hai đứa mình.', 'Tên của bạn']) assert.ok(text.includes(part), `${theme}: thiếu ${part}`);
+      assert.equal(await page.getAttribute('#sh-audio', 'src'), '/assets/music/hop-nhac.mp3', theme);
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); } });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 320, `${theme}: tràn ngang`);
+      if (SHOTS) await page.screenshot({ path: join(SHOTS, `day-du-${theme}.png`), fullPage: true });
+    }
+    await guest.close();
+  });
+
   await step('khách mở /t/<slug>/, thiệp mang tên cặp đôi và nhận hồi âm vào đúng thiệp', async () => {
     const guest = await browser.newContext(mobile);
     const html = await (await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/`)).text();
@@ -250,7 +301,9 @@ try {
     await ownerPage.waitForFunction(() => document.querySelector('#groom')?.value === 'Nhật Minh');
     assert.equal(await ownerPage.locator('#slug').isEditable(), false);
     await ownerPage.fill('#groom', 'Quốc Bảo');
-    await ownerPage.getByLabel('Công khai thiệp để khách mở được').uncheck();
+    // ô chọn thật bị ẩn dưới nút gạt: bấm vào chữ như người dùng
+    await ownerPage.getByText('Công khai thiệp để khách mở được').click();
+    assert.equal(await ownerPage.getByLabel('Công khai thiệp để khách mở được').isChecked(), false);
     await ownerPage.getByRole('button', { name: 'Lưu thay đổi' }).click();
     await ownerPage.waitForURL('**/quan-ly/');
     await ownerPage.getByText('Chưa công khai').waitFor();

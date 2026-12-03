@@ -4,22 +4,42 @@ import { card, field, fieldGroup, ghost, label, primary, subCard } from "@/compo
 import Link from "next/link";
 
 export type ThemeChoice = { id: string; name: string; poster: string; topics: { id: string; name: string; swatch: string[] }[] };
-type EventForm = { title: string; date: string; venue: string; address: string };
+type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
+type Family = { father: string; mother: string; address: string };
 type Stored = {
   slug: string; theme: string; palette: string; published: boolean;
   content: {
-    groom?: { short?: string }; bride?: { short?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
+    groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; texts?: { rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
 
 const TITLES = ["Lễ thành hôn", "Lễ vu quy", "Lễ đính hôn", "Tiệc cưới", "Tiệc mừng nhà trai", "Tiệc mừng nhà gái"];
-const blankEvent = (): EventForm => ({ title: "", date: "", venue: "", address: "" });
+const blankEvent = (): EventForm => ({ title: "", date: "", venue: "", address: "", lunar: "" });
+const SIDES = ["Nhà trai", "Nhà gái"] as const;
+const FAMILY_FIELDS: [keyof Family, string, number, string][] = [["father", "Tên ông", 40, "Đoàn Quang Hải"], ["mother", "Tên bà", 40, "Tôn Nữ Minh Tâm"], ["address", "Địa chỉ gia đình", 80, "Phường Vỹ Dạ, Thành phố Huế"]];
+const blankFamilies = (): Family[] => SIDES.map(() => ({ father: "", mother: "", address: "" }));
 const WHO = ["Chú rể", "Cô dâu"] as const;
 
 // "Nhật Minh" + "Thanh Trúc" -> "nhat-minh-thanh-truc"
 const slugOf = (a: string, b: string) =>
   `${a} ${b}`.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+
+function Select({ id, value, onChange, children }: { id: string; value: string; onChange: (value: string) => void; children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${field} appearance-none pr-10 [color-scheme:dark]`}>
+        {children}
+      </select>
+      <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A89B86]">
+        <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </div>
+  );
+}
 
 function SectionHeader({ step, id, title, note }: { step: string; id: string; title: string; note?: string }) {
   return (
@@ -37,13 +57,22 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   );
 }
 
-export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: [string, string][] }) {
+export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][] }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [theme, setTheme] = useState(themes[0]?.id || "");
   const [palette, setPalette] = useState("");
   const [groom, setGroom] = useState("");
   const [bride, setBride] = useState("");
+  const [groomFull, setGroomFull] = useState("");
+  const [brideFull, setBrideFull] = useState("");
+  const [order, setOrder] = useState("groom-first");
+  const [families, setFamilies] = useState(blankFamilies);
+  const [hasFamilies, setHasFamilies] = useState(false); // thiệp đang sửa đã có gia đình thì mở sẵn ngăn
+  const [voice, setVoice] = useState("");
+  const [music, setMusic] = useState("");
+  const [rsvpLead, setRsvpLead] = useState("");
+  const [thanks, setThanks] = useState("");
   const [city, setCity] = useState("");
   const [events, setEvents] = useState<EventForm[]>([blankEvent()]);
   const [main, setMain] = useState(0);
@@ -77,9 +106,23 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
         setPublished(item.published);
         setGroom(item.content.groom?.short || "");
         setBride(item.content.bride?.short || "");
+        // họ tên trùng tên ngắn nghĩa là chưa điền riêng
+        const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
+        setGroomFull(fullOf(item.content.groom));
+        setBrideFull(fullOf(item.content.bride));
+        setOrder(item.content.order || "groom-first");
+        setFamilies(SIDES.map((side) => {
+          const f = item.content.families?.find((x) => x.side === side);
+          return { father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
+        }));
+        setHasFamilies(!!item.content.families?.length);
+        setVoice(item.content.voice || "");
+        setMusic(item.content.music || "");
+        setRsvpLead(item.content.texts?.rsvpLead || "");
+        setThanks(item.content.texts?.thanks || "");
         setCity(item.content.city || "");
         const list = item.content.events || [];
-        setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, address: e.address || "" })) : [blankEvent()]);
+        setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
         setMain(Math.max(0, list.findIndex((e) => e.main)));
         setAccounts(WHO.map((who) => {
           const a = item.content.accounts?.find((x) => x.who === who);
@@ -97,6 +140,7 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
   const address = slugTouched ? slug : suggested;
 
   const patchEvent = (i: number, patch: Partial<EventForm>) => setEvents((list) => list.map((e, j) => (j === i ? { ...e, ...patch } : e)));
+  const patchFamily = (i: number, patch: Partial<Family>) => setFamilies((list) => list.map((f, j) => (j === i ? { ...f, ...patch } : f)));
   const patchAccount = (i: number, patch: Partial<(typeof accounts)[number]>) => setAccounts((list) => list.map((a, j) => (j === i ? { ...a, ...patch } : a)));
 
   async function submit(event: React.FormEvent) {
@@ -109,6 +153,8 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, groom, bride, city, events, main,
+          groomFull, brideFull, order, voice, music, rsvpLead, thanks,
+          families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
       });
@@ -242,7 +288,40 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
               className={field}
             />
           </div>
+          <div>
+            <label htmlFor="groom-full" className={label}>Họ tên đầy đủ chú rể (không bắt buộc)</label>
+            <input id="groom-full" maxLength={60} value={groomFull} onChange={(e) => setGroomFull(e.target.value)} placeholder="Đoàn Nhật Minh" autoComplete="off" className={field} />
+          </div>
+          <div>
+            <label htmlFor="bride-full" className={label}>Họ tên đầy đủ cô dâu (không bắt buộc)</label>
+            <input id="bride-full" maxLength={60} value={brideFull} onChange={(e) => setBrideFull(e.target.value)} placeholder="Huỳnh Thanh Trúc" autoComplete="off" className={field} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="order" className={label}>Thứ tự trên thiệp</label>
+            <Select id="order" value={order} onChange={setOrder}>
+              <option value="groom-first">Chú rể đứng trước (thiệp nhà trai)</option>
+              <option value="bride-first">Cô dâu đứng trước (thiệp nhà gái, lễ vu quy)</option>
+            </Select>
+          </div>
         </div>
+
+        <details open={hasFamilies || undefined} className={`${subCard} mt-5`}>
+          <summary className="cursor-pointer text-[15px] font-medium text-[#F4EDE1]">Hai gia đình (không bắt buộc)</summary>
+          <p className="mt-2 text-[13px] text-[#A89B86]">Chỉ ghi tên, thiệp tự thêm “Ông”, “Bà”. Ô nào bỏ trống thì thiệp không hiện.</p>
+          <div className="mt-4 flex flex-col gap-5">
+            {SIDES.map((side, i) => (
+              <fieldset key={side} className="grid gap-4 sm:grid-cols-2">
+                <legend className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9A86C]">{side}</legend>
+                {FAMILY_FIELDS.map(([key, text, max, hint]) => (
+                  <div key={key} className={key === "address" ? "sm:col-span-2" : ""}>
+                    <label htmlFor={`f${i}-${key}`} className={label}>{text} ({side.toLowerCase()})</label>
+                    <input id={`f${i}-${key}`} maxLength={max} value={families[i][key]} onChange={(e) => patchFamily(i, { [key]: e.target.value })} placeholder={i === 0 ? hint : ""} autoComplete="off" className={field} />
+                  </div>
+                ))}
+              </fieldset>
+            ))}
+          </div>
+        </details>
       </section>
 
       <section aria-labelledby="h-le" className="flex flex-col gap-4">
@@ -332,6 +411,11 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
                   placeholder="Nhà hàng Bên Sông"
                   className={field}
                 />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor={`l${i}`} className={label}>Ngày âm lịch (không bắt buộc)</label>
+                <input id={`l${i}`} maxLength={40} value={e.lunar} onChange={(ev) => patchEvent(i, { lunar: ev.target.value })} placeholder="Nhằm ngày 25 tháng 9 năm Đinh Mùi" className={field} />
               </div>
 
               <div className="sm:col-span-2">
@@ -431,8 +515,39 @@ export function InviteEditor({ themes, banks }: { themes: ThemeChoice[]; banks: 
         </div>
       </section>
 
+      <section className={card} aria-labelledby="h-loi">
+        <SectionHeader step="05" id="h-loi" title="Lời văn và âm nhạc" note="Không bắt buộc. Bỏ trống thì thiệp dùng lời và nhạc của mẫu." />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="voice" className={label}>Cách xưng hô</label>
+            <Select id="voice" value={voice} onChange={setVoice}>
+              <option value="">Theo mẫu</option>
+              <option value="trang-trong">Trang trọng (quý khách, chúng tôi)</option>
+              <option value="than-mat">Thân mật (bạn, chúng mình)</option>
+            </Select>
+            <p className="mt-2 text-[13px] text-[#A89B86]">Đổi lời ở biểu mẫu hồi âm, lời chúc và Thông tin nhanh; lời in sẵn của mẫu giữ nguyên.</p>
+          </div>
+          <div>
+            <label htmlFor="music" className={label}>Nhạc nền</label>
+            <Select id="music" value={music} onChange={setMusic}>
+              <option value="">Theo mẫu</option>
+              {tracks.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+              <option value="off">Không dùng nhạc</option>
+            </Select>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>
+            <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => setRsvpLead(e.target.value)} placeholder="Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." className={`${field} py-3`} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="thanks" className={label}>Lời cảm ơn cuối thiệp (viết trọn câu)</label>
+            <textarea id="thanks" rows={2} maxLength={200} value={thanks} onChange={(e) => setThanks(e.target.value)} placeholder="Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi." className={`${field} py-3`} />
+          </div>
+        </div>
+      </section>
+
       <section className={card} aria-labelledby="h-dc">
-        <SectionHeader step="05" id="h-dc" title="Địa chỉ thiệp và hiển thị" />
+        <SectionHeader step="06" id="h-dc" title="Địa chỉ thiệp và hiển thị" />
         <label htmlFor="slug" className={label}>Khách mở thiệp bằng đường dẫn này</label>
         <div className={`${fieldGroup} overflow-hidden`}>
           <span className="flex min-h-[48px] items-center border-r border-[#F4EDE1]/10 bg-white/[0.03] px-3.5 font-mono text-[14px] text-[#A89B86]">
