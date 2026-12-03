@@ -268,13 +268,13 @@ test('khách và chủ thiệp đăng nhập trực tiếp không gọi được
 });
 
 test('nâng cấp database đang chạy: bản nháp được mở lại nhận hồi âm, thiệp cũ không mẫu giữ nguyên', async () => {
-  const old = await createLocalDb(undefined, { upTo: '20261203090000' });
+  const old = await createLocalDb(undefined, { upTo: '20261203130820' });
   try {
     await old.exec(`
       insert into public.invitations (slug, theme, published, accepting) values ('nhap', 'hy-khoi', false, false), ('mo', 'hy-khoi', true, true);
       insert into public.invitations (slug, accepting) values ('cu-dong', false);
     `);
-    const sql = readFileSync(new URL('../supabase/migrations/20261203090000_nhan_hoi_am_rieng_va_xoa.sql', import.meta.url), 'utf8');
+    const sql = readFileSync(new URL('../supabase/migrations/20261203130820_nhan_hoi_am_rieng_va_xoa.sql', import.meta.url), 'utf8');
     await old.exec(sql);
     assert.deepEqual((await old.query('select slug, accepting from public.invitations order by slug')).rows,
       [{ slug: 'cu-dong', accepting: false }, { slug: 'mo', accepting: true }, { slug: 'nhap', accepting: true }]);
