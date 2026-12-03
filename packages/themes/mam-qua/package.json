@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-mam-qua",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu mam-qua",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

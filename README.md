@@ -15,10 +15,11 @@ tests/               smoke.mjs và bộ kiểm thử Playwright e2e/
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (7)
+## Mẫu thiệp (8)
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu |
 |---|---|---|
+| Mâm Quả `mam-qua` | Kéo khăn mở tráp ăn hỏi | `ngoc-son`, `lam-trieu`, `tim-man` |
 | Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
 | Vườn Trắng `vuon-trang` | Cổng vườn mở ra |  |
 | Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
