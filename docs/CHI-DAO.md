@@ -163,3 +163,9 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Bộ máy có `perform()`, `dragOpen()`, `parallax()`. Bảy mẫu cũ mỗi mẫu một bộ chuyển động riêng cho tiêu đề, lịch, đếm ngược, phiếu hồi âm, lúc gửi xong và bìa.
 - Nút ✦ trên thiệp cho khách bật tắt hạt rơi và hiệu ứng chạm; công tắc của cặp đôi nay tắt cả hạt rơi (trước chỉ tắt hiệu ứng chạm).
 - Chờ chủ dự án chọn: mẫu mới hoặc thiệp báo hỷ, và cách tính giá.
+
+### 04/12/2026: thiệp báo hỷ, chốt cách tính giá
+
+- Chủ dự án: "tiếp tục triển khai"; giá tính theo từng thiệp, không chia gói, bật tắt hiệu ứng chỉ là tuỳ chọn; cho dùng subagent để đẩy nhanh.
+- Mười mẫu có thiệp báo hỷ (`/demo/<mẫu>/bao-hy/`, `/t/<slug>/bao-hy/`): giữ bìa, cảnh mở và hình của mẫu, đổi lời mời thành lời báo tin, chỉ ghi lễ thành hôn, còn sổ lời chúc. Trang quản lý có link và nút chép lời báo hỷ.
+- Chờ chủ dự án: con số giá mỗi thiệp, cách thu tiền; mẫu tông sáng mới.

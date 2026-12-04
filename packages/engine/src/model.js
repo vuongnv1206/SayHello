@@ -38,8 +38,28 @@ export const qrUrl = (a, note = '') => {
 // Ảnh trong dữ liệu ghi tương đối ("images/anh1.jpg"): gắn vào gốc ảnh của thiệp
 const absolutize = (src, base) => !src || /^(https?:|data:|\/)/.test(src) ? src || '' : base.replace(/\/?$/, '/') + src.replace(/^\.\//, '');
 
+// Buổi lễ được báo tin: thành hôn (tân hôn) trước, rồi vu quy và các tên lễ khác. Buổi tiệc, lễ đính hôn không tính
+export function announceEvent(events) {
+  const ten = e => String(e?.title || '').normalize('NFC').trim().toLocaleLowerCase('vi');
+  const le = (events || []).filter(e => !ten(e).startsWith('tiệc'));
+  return le.find(e => /thành hôn|tân hôn/.test(ten(e))) || le.find(e => /vu quy|hằng thuận|hôn phối|hôn lễ|lễ cưới/.test(ten(e))) || null;
+}
+
 export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const d = merge(theme.defaults || {}, invite || {});
+  // Thiệp báo hỷ (kind: 'bao-hy'): báo tin cho người không mời tiệc. Cùng mẫu, đổi lời; không hồi âm, mừng cưới, đếm ngược
+  // Thiệp chỉ có buổi tiệc thì không có gì để báo: không dựng thiệp báo hỷ, để giờ tiệc không lộ ra
+  const le = announceEvent(d.events);
+  const announce = d.kind === 'bao-hy' && !!theme.announce && (!!le || !d.events?.length);
+  if (announce) {
+    d.texts = { ...d.texts, ...theme.announce.texts };
+    // Lời riêng cặp đôi viết cho thiệp mời không dùng lại ở thiệp báo tin
+    delete d.texts.rsvpLead; delete d.texts.thanksCustom;
+    d.accounts = []; d.guestGroups = [];
+    delete d.title; delete d.description;
+    // Người không mời tiệc chỉ được báo một mốc: lễ thành hôn (hoặc vu quy), không ghi giờ tiệc
+    if (le) { d.events = [{ ...le, main: true }]; d.date = le.date || d.date; d.places = (d.places || []).filter(p => p.address && p.address === le.address); }
+  }
   if (!d.groom?.short || !d.bride?.short) throw new TypeError('Thiếu tên cô dâu hoặc chú rể (groom.short, bride.short)');
   const [first, second] = d.order === 'bride-first' ? [d.bride, d.groom] : [d.groom, d.bride];
   // Thiệp được chọn giọng riêng (invite.voice); giá trị lạ thì theo mẫu
@@ -54,7 +74,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {
-    theme, data: d, voice, say, html, br, fmt, splitText,
+    theme, data: d, voice, say, html, br, fmt, splitText, announce,
     texts: d.texts || {},
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
     date: d.date, city: d.city || '',
@@ -76,6 +96,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     guest(fallback = say('guest')) { return html`<span data-guest data-fallback="${fallback}">${fallback}</span>`; },
     has(feature) {
       if (theme.features?.[feature] === 'off') return false;
+      if (announce && ['rsvp', 'gift', 'countdown'].includes(feature)) return false;
       if (feature === 'gift') return !!(d.accounts || []).length;
       if (feature === 'map') return !!(d.places || []).length;
       if (feature === 'story') return !!(d.story || []).length;

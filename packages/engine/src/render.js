@@ -30,8 +30,10 @@ export function renderDocument(theme, invite, opts = {}) {
   const { engineUrl = '/_e/engine/', themeUrl = `/_e/themes/${theme.id}/`, assetBase = '', topic: optTopic = '', url = '', ogImage = '' } = opts;
   const ctx = buildContext(theme, invite, { assetBase });
   const { names, data: d } = ctx;
-  const title = d.title || `${names.pair} | ${fmt.short(d.date)}`;
-  const desc = d.description || `Trân trọng mời bạn tới dự lễ cưới của ${names.pair}, ${fmt.long(d.date)}${d.city ? ' tại ' + d.city : ''}.`;
+  const { announce } = ctx;
+  const title = d.title || `${announce ? 'Báo hỷ ' : ''}${names.pair} | ${fmt.short(d.date)}`;
+  const when = `${fmt.long(d.date)}${d.city ? ' tại ' + d.city : ''}`;
+  const desc = d.description || `${announce ? 'Trân trọng báo tin lễ thành hôn' : 'Trân trọng mời bạn tới dự lễ cưới'} của ${names.pair}, ${when}.`;
   const rsvpScene = theme.scenes.find(s => s.provides.includes('rsvp'))?.id;
 
   const topics = Array.isArray(theme.topics) ? theme.topics : [];
@@ -55,8 +57,9 @@ export function renderDocument(theme, invite, opts = {}) {
   const palStyle = Object.entries(cleanVars).map(([k, v]) => `${k}:${v}`).join(';');
   const music = d.music ? (/^(https?:|\/)/.test(d.music) ? d.music : assetBase.replace(/\/?$/, '/') + d.music.replace(/^\.\//, '')) : '';
 
+  const bo = s => announce && (theme.announce.drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
   const scenes = theme.scenes.map(s => {
-    if (s.when && !s.when(ctx)) return '';
+    if (bo(s) || (s.when && !s.when(ctx))) return '';
     const body = s.render(ctx);
     if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp">${body}</div>`;
     return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}" tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
@@ -76,6 +79,7 @@ export function renderDocument(theme, invite, opts = {}) {
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',
     accepting: d.accepting !== false,
     effects: d.effects !== false,
+    ...(announce ? { announce: true } : {}),
     voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
     topics: clientTopics,
@@ -97,14 +101,14 @@ export function renderDocument(theme, invite, opts = {}) {
   const earlyTopicsMap = Object.fromEntries(clientTopics.map(t => [t.id, t]));
   const earlyScript = buildEarlyScript(earlyTopicsMap);
 
-  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}" class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
+  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${announce ? raw(' data-loai="bao-hy"') : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${'Thiệp cưới ' + names.pair}">
+<meta property="og:title" content="${(announce ? 'Thiệp báo hỷ ' : 'Thiệp cưới ') + names.pair}">
 <meta property="og:description" content="${desc}">
 ${url ? html`<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">` : ''}
 ${ogImage ? html`<meta property="og:image" content="${ogImage}"><meta name="twitter:card" content="summary_large_image">` : ''}
@@ -122,7 +126,7 @@ ${extraFont && extraFont !== themeFont ? html`<link rel="preload" as="style" hre
 </head>
 <body class="sh theme-${theme.id}">
 ${scenes}
-${quickInfo(ctx, { rsvpScene })}
+${announce ? '' : quickInfo(ctx, { rsvpScene })}
 <aside class="sh-group-note" data-sh="group-note" role="note" hidden><p></p><button type="button" class="sh-x" aria-label="${ctx.say('close')}">×</button></aside>
 ${music ? html`<button class="sh-music" type="button" data-sh="music" aria-pressed="false" aria-label="Bật nhạc nền"><i aria-hidden="true">♪</i></button><audio id="sh-audio" src="${music}" preload="none" loop></audio>` : ''}
 ${d.effects !== false ? html`<button class="sh-fx-btn" type="button" data-sh="fx" aria-pressed="true" aria-label="Tắt hoa rơi và hiệu ứng chạm"><i aria-hidden="true">✦</i></button>` : ''}

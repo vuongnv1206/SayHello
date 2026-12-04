@@ -1,6 +1,8 @@
-// Thiệp mẫu theo từng chủ đề (?topic= hoặc /demo/<theme>/<topic>/).
+// Thiệp mẫu theo từng chủ đề (?topic= hoặc /demo/<theme>/<topic>/) và thiệp báo hỷ mẫu (/demo/<theme>/bao-hy/).
 import { renderDocument } from "@sayhello/engine";
 import { THEMES, getThemeVariants } from "@/lib/themes";
+
+const ANNOUNCE = "bao-hy";
 
 export function generateStaticParams() {
   const params: Array<{ theme: string; topic: string }> = [];
@@ -8,6 +10,7 @@ export function generateStaticParams() {
     for (const variant of getThemeVariants(entry)) {
       if (variant?.id) params.push({ theme: themeId, topic: variant.id });
     }
+    if (entry.theme.announce) params.push({ theme: themeId, topic: ANNOUNCE });
   }
   return params;
 }
@@ -25,15 +28,16 @@ export async function GET(
     });
   }
   const variants = getThemeVariants(entry);
-  if (!variants.some((v) => v.id === topic)) {
+  const announce = topic === ANNOUNCE && !!entry.theme.announce;
+  if (!announce && !variants.some((v) => v.id === topic)) {
     return new Response("Không có chủ đề này", {
       status: 404,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
   }
-  const body = renderDocument(entry.theme, entry.demo, {
+  const body = renderDocument(entry.theme, announce ? { ...entry.demo, kind: ANNOUNCE } : entry.demo, {
     assetBase: entry.assetBase,
-    topic,
+    topic: announce ? "" : topic,
   });
   return new Response(body, {
     headers: {

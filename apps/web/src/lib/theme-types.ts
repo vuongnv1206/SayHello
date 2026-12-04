@@ -31,6 +31,7 @@ export type ThemeSpec = {
   topics?: readonly ThemeTopic[];
   palettes?: readonly ThemeTopic[];
   features?: Readonly<Record<string, string>>;
+  announce?: { texts: Readonly<Record<string, string>>; drop: readonly string[] };
 };
 
 export type ThemeDemoData = Record<string, unknown> & {

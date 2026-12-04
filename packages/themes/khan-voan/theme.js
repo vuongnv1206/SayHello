@@ -111,7 +111,8 @@ function chuBuoi(ctx, buoi) {
   return {
     thu: p?.weekday || '',
     so: fmt.dots(when),
-    gio: coGio ? `${buoi.title || ctx.texts.ceremony} lúc ${fmt.time(buoi.date)}` : (buoi?.title || ''),
+    gio: ctx.announce && buoi?.title === ctx.texts.ceremony ? (coGio ? `Lúc ${fmt.time(buoi.date)}` : '')
+      : coGio ? `${buoi.title || ctx.texts.ceremony} lúc ${fmt.time(buoi.date)}` : (buoi?.title || ''),
     noi: [noi, kemTp ? tp : ''].filter(Boolean).join(', '),
   };
 }
@@ -360,6 +361,15 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      kinhMoi: 'Trân trọng báo tin tới',
+      toiDu: 'lễ thành hôn của',
+    },
+    drop: ['thoi-gian', 'lich'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: voan còn khép ===== */
     {
@@ -420,7 +430,7 @@ export default defineTheme({
             <h1 class="kv-ten kv-troi x-viet">${tenDoi(n)}</h1>
             <p class="kv-ngay kv-troi x-phong"><span data-o="thu">${chu.thu}</span> <b data-o="so">${chu.so}</b></p>
             <p class="kv-buoi kv-troi"><span data-o="gio">${chu.gio}</span> <span data-o="noi">${chu.noi}</span></p>
-            <p class="kv-troi"><a class="kv-nut" href="#xac-nhan">${t.rsvpTitle}</a></p>
+            ${ctx.announce ? '' : html`<p class="kv-troi"><a class="kv-nut" href="#xac-nhan">${t.rsvpTitle}</a></p>`}
           </div>
         </div>`;
       },
@@ -449,7 +459,7 @@ export default defineTheme({
         ${hoaGoc('t')}${hoaGoc('p')}
         <div class="kv-khoi">
           ${tieuDe(t.ceremony)}
-          <p class="kv-loi kv-troi">Trân trọng kính mời ${ctx.guest('Quý khách')} đến chung vui cùng ${families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'} trong ngày trọng đại của</p>
+          <p class="kv-loi kv-troi">${ctx.announce ? html`${t.kinhMoi} ${ctx.guest('Quý khách')} ${t.toiDu}` : html`Trân trọng kính mời ${ctx.guest('Quý khách')} đến chung vui cùng ${families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'} trong ngày trọng đại của`}</p>
           <p class="kv-ten-day">
             <span class="kv-troi x-trai">${n.firstFull}</span>
             <i class="kv-troi x-phong">&amp;</i>
@@ -462,7 +472,7 @@ export default defineTheme({
             <p class="kv-troi x-phai">Tháng ${p.mo}<br>${p.y}</p>
           </div>
           <p class="kv-am kv-troi">${/T\d{2}/.test(when) ? `Vào lúc ${fmt.time(when)}` : ''}${am ? html`<span>${am}</span>` : ''}</p>` : ''}
-          <p class="kv-loi kv-nho kv-troi">Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.</p>
+          <p class="kv-loi kv-nho kv-troi">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.`}</p>
         </div>`;
       },
     },
@@ -588,7 +598,7 @@ export default defineTheme({
           <i class="kv-ngoc" aria-hidden="true"></i>
           <div class="kv-loi-cuoi">
             <h2 class="kv-troi x-viet">${ctx.texts.thanksTitle}</h2>
-            <p class="kv-loi kv-troi">${ctx.texts.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+            <p class="kv-loi kv-troi">${ctx.texts.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
             <p class="kv-ky kv-troi x-phong"><span>${n.first}</span> <i>&amp;</i> <span>${n.second}</span></p>
             <p class="kv-ngay-cuoi kv-troi">${fmt.dots(main?.date || date)}</p>
           </div>

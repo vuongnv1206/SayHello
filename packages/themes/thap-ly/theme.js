@@ -186,7 +186,7 @@ function bia(ctx) {
           <div class="dai" aria-hidden="true"><i></i><i></i></div>
           <div class="bien">
             ${LY_NHO}
-            <p class="nhan">Thiệp mời cưới</p>
+            <p class="nhan">${ctx.announce ? 'Thiệp báo hỷ' : 'Thiệp mời cưới'}</p>
             <p class="ten"><span>${n.first}</span> <i>&amp;</i> <span>${n.second}</span></p>
             ${buoiDauThiep(ctx, veBia)}
             <p class="khach"><span>${t.coverInvite}</span><b>${guest('Quý khách')}</b></p>
@@ -266,6 +266,17 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      coverInvite: 'Trân trọng báo tin tới',
+      coverLine: 'lễ thành hôn của con chúng tôi',
+      inviteLine: 'Hai gia đình xin chia sẻ niềm vui cùng {k}.',
+      thanks: 'Cảm ơn {k} đã chung niềm vui cùng gia đình chúng tôi.',
+    },
+    drop: ['dem-nguoc', 'thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: thiệp ép kim thắt nơ lụa ===== */
     {
@@ -321,8 +332,8 @@ export default defineTheme({
           <p class="nhan troi">Lễ thành hôn</p>
           <h1><span class="troi x-viet">${n.first}</span> <i class="troi x-phong">&amp;</i> <span class="troi x-viet">${n.second}</span></h1>
           <div class="troi">${buoiDauThiep(ctx, veDau)}</div>
-          <p class="moi-ngan troi">Thân mời <b>${ctx.guest('quý khách')}</b></p>
-          <a class="nut-vang troi x-phong" href="#hoi-am">Xác nhận tham dự</a>
+          <p class="moi-ngan troi">${ctx.announce ? 'Báo tin vui tới' : 'Thân mời'} <b>${ctx.guest('quý khách')}</b></p>
+          ${ctx.announce ? '' : html`<a class="nut-vang troi x-phong" href="#hoi-am">Xác nhận tham dự</a>`}
         </div>`;
       },
       mount(el, ctx) {

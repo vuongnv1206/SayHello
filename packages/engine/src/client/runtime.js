@@ -147,6 +147,7 @@ export async function boot(theme) {
   const listeners = {};
   const ctx = {
     theme, data, say, guest, lib, root,
+    announce: !!data.announce,
     get motion() { return motion; },
     get reduced() { return motion === 'lite'; },
     get topic() { return activeTopic; },

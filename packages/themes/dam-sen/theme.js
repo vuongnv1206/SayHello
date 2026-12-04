@@ -445,6 +445,17 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      moiCuoi: 'Thiệp báo hỷ',
+      inviteKicker: 'Trân trọng báo tin tới',
+      inviteLine: 'lễ thành hôn của chúng tôi',
+      thanks: 'đã chung niềm vui cùng chúng tôi.',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: đầm sen dưới trăng, búp sen khép ===== */
     {
@@ -524,7 +535,7 @@ export default defineTheme({
             </div>` : ''}
             ${am ? html`<p class="am-lich"${vao('len', 2)}>${am}</p>` : ''}
             <p class="noi-dau"${vao('len', 3)}>${o(chu, 'noi')}</p>
-            <p class="di-hoi-am"${vao('len', 4)}><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>
+            ${ctx.announce ? '' : html`<p class="di-hoi-am"${vao('len', 4)}><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
             ${art('cum', 'cum', vao('len'))}
           </div>
         </div>`;
@@ -670,7 +681,7 @@ export default defineTheme({
         const { thanks } = chiaAnh(ctx);
         return html`
         <div class="ds-phan ds-cam">
-          ${dauPhan('Hẹn gặp quý khách', 'Lời cảm ơn')}
+          ${dauPhan(ctx.announce ? 'Chung niềm vui' : 'Hẹn gặp quý khách', 'Lời cảm ơn')}
           ${thanks ? html`<div class="ket"><i class="trang-ket" aria-hidden="true"${vao('trang-moc')}></i><div${vao('troi-len')}>${khungAnh(thanks, 'vom', `${n.first} và ${n.second} gửi lời cảm ơn`, 'cam')}</div></div>` : ''}
           <p class="loi"${vao('len')}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
           <div${vao('viet', 1)}><p class="ky" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</p></div>

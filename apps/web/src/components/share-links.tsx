@@ -2,7 +2,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import qrcode from "qrcode-generator";
 import { card, field, ghost, label, primary, subCard } from "@/components/couple-styles";
-import { guestLink, inviteMessage, parseNames } from "@/lib/share";
+import { announceLink, announceMessage, guestLink, inviteMessage, parseNames } from "@/lib/share";
 
 const never = () => () => {};
 
@@ -54,6 +54,7 @@ export function ShareLinks({ slug }: { slug: string }) {
   };
 
   const general = guestLink(origin, slug, "");
+  const announce = announceLink(origin, slug, "");
   return (
     <section className={`${card} mt-12`} aria-labelledby="h-share">
       <h2 id="h-share" className="font-[family-name:var(--font-serif)] text-[28px] font-medium text-[#F4EDE1]">Gửi thiệp cho khách</h2>
@@ -67,6 +68,16 @@ export function ShareLinks({ slug }: { slug: string }) {
           <button type="button" className={ghost} aria-expanded={shown === ""} onClick={() => setShown(shown === "" ? null : "")}>Mã QR</button>
         </div>
         {shown === "" && origin && qr("")}
+      </div>
+
+      <div className={`${subCard} mt-3`}>
+        <p className="text-[13px] font-medium text-[#D8CCB6]">Thiệp báo hỷ</p>
+        <p className="mt-1 text-[14px] text-[#C9BCA6]">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
+        <p className="mt-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{announce}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className={ghost} onClick={() => copy("bao-hy", announce)}>{said("bao-hy", "Chép link báo hỷ")}</button>
+          <a className={ghost} href={announce} target="_blank" rel="noopener">Xem thiệp báo hỷ</a>
+        </div>
       </div>
 
       <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình</label>
@@ -89,6 +100,7 @@ export function ShareLinks({ slug }: { slug: string }) {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>
                     <button type="button" className={ghost} onClick={() => copy(`link:${name}`, link)}>{said(`link:${name}`, "Chép link")}</button>
+                    <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>
                     <button type="button" className={ghost} aria-expanded={shown === name} onClick={() => setShown(shown === name ? null : name)}>Mã QR</button>
                     <a className={ghost} href={link} target="_blank" rel="noopener">Xem thử</a>
                   </div>

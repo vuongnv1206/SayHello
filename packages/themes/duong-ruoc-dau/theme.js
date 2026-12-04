@@ -317,7 +317,7 @@ const theMa = (ctx, chu) => html`
       <p class="dr-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
     </div>
     <p class="dr-noi-dau">${o(chu, 'gio')} <span class="dr-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-    <p><span class="dr-nut">Xác nhận tham dự</span></p>
+    ${ctx.announce ? '' : html`<p><span class="dr-nut">Xác nhận tham dự</span></p>`}
   </div>`;
 const tieuDe = (chu, phu = '') => html`
   <header class="dr-tieu dr-r r-roi">
@@ -486,6 +486,16 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      moiCuoi: 'Thiệp báo hỷ',
+      kinhMoi: 'Trân trọng báo tin tới',
+      thanks: 'đã chung niềm vui cùng gia đình chúng tôi.',
+    },
+    drop: ['hanh-trinh'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: thiệp bản đồ đang đóng ===== */
     {
@@ -566,7 +576,7 @@ export default defineTheme({
               <p class="dr-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
             </div>
             <p class="dr-noi-dau dr-r r-len">${o(chu, 'gio')} <span class="dr-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-            <p class="dr-r r-to"><a class="dr-nut" href="#xac-nhan">Xác nhận tham dự</a></p>
+            ${ctx.announce ? '' : html`<p class="dr-r r-to"><a class="dr-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
           </div>
         </div>`;
       },
@@ -600,18 +610,18 @@ export default defineTheme({
         <div class="dr-vom" data-chinh="${ctx.events.indexOf(main)}" data-ngay="${JSON.stringify(ctx.events.map(e => ({ date: e.date || '', lunar: e.lunar || '' })))}">
           ${gocVang()}
           ${hinh('dr-hy-to dr-r r-no')}
-          <p class="dr-kinh dr-r r-len">${t.kinhMoi}<b>${ctx.guest('Quý khách')}</b>đến dự lễ thành hôn của</p>
+          <p class="dr-kinh dr-r r-len">${t.kinhMoi}<b>${ctx.guest('Quý khách')}</b>${ctx.announce ? '' : 'đến dự lễ thành hôn của'}</p>
           <h2 class="dr-r r-to">${t.ceremony}</h2>
           <p class="dr-cap dr-r r-len"><span>${n.firstFull}</span> <i>và</i> <span>${n.secondFull}</span></p>
           <p class="dr-ngay-moi dr-r r-len" data-o="ngay-moi">${ngayDu(when)}</p>
           <p class="dr-am dr-r r-len" data-o="am" ${main?.lunar ? '' : raw('hidden')}>${main?.lunar || ''}</p>
-          <p class="dr-mong dr-r r-len">${families.length ? 'Hai gia đình' : 'Chúng tôi'} rất mong được đón tiếp.</p>
+          <p class="dr-mong dr-r r-len">${families.length ? 'Hai gia đình' : 'Chúng tôi'} ${ctx.announce ? 'xin chia sẻ niềm vui cùng quý khách.' : 'rất mong được đón tiếp.'}</p>
           <div class="dr-lich dr-r r-gap" data-o="lich">${calendar(ctx, { date: when })}</div>
         </div>
-        <div class="dr-dem dr-r r-len">
+        ${ctx.announce ? '' : html`<div class="dr-dem dr-r r-len">
           <p>Đếm ngược đến ngày cưới</p>
           ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
-        </div>`;
+        </div>`}`;
       },
       mount: lichTheoNhom,
     },

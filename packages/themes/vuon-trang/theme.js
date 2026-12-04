@@ -113,7 +113,7 @@ function theHero(ctx, tinh) {
               <p class="vt-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
             </div>
             <p class="${r('vt-noi-dau', 'r-len')}">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-            ${tinh ? html`<p><span class="vt-nut">Xác nhận tham dự</span></p>` : html`<p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
+            ${ctx.announce ? '' : tinh ? html`<p><span class="vt-nut">Xác nhận tham dự</span></p>` : html`<p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
           </div>
         </div>`;
 }
@@ -283,6 +283,17 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      moiCuoi: 'Thiệp báo hỷ',
+      inviteKicker: 'Trân trọng báo tin tới',
+      inviteLine: '',
+      thanks: 'đã chung niềm vui cùng',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: cổng vườn đang khép ===== */
     {
@@ -368,15 +379,15 @@ export default defineTheme({
           <p class="vt-cap vt-r r-to"><span>${n.firstFull}</span> <i>và</i> <span>${n.secondFull}</span></p>
           ${p ? html`<p class="vt-ngay-lon vt-r r-len">${ngayDu(p)}</p>` : ''}
           ${am ? html`<p class="vt-am vt-r r-len">${am}</p>` : ''}
-          <p class="vt-loi vt-r r-len">Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.</p>
+          <p class="vt-loi vt-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           <div class="vt-lich vt-r r-xoay">
             ${hoa('vt-lich-hoa')}
             ${calendar(ctx)}
           </div>
-          <div class="vt-dem vt-r r-len">
+          ${ctx.announce ? '' : html`<div class="vt-dem vt-r r-len">
             <p>Cùng đếm ngược đến ngày vui</p>
             ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
-          </div>
+          </div>`}
         </div>`;
       },
     },

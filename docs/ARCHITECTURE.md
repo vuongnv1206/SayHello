@@ -76,6 +76,7 @@ form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput
 
 ## 4. Định tuyến và CI
 
+- Thiệp báo hỷ: `invite.kind = 'bao-hy'` với mẫu có khai `announce`. Đường dẫn `/demo/<mẫu>/bao-hy/`, `/t/<slug>/bao-hy/`, ảnh xem trước `/t/<slug>/anh/?loai=bao-hy`.
 - `/` — bộ sưu tập; `/demo/<mẫu>/` và `/demo/<mẫu>/<chủ đề>/` — thiệp mẫu (`?k=`, `?n=`, `?tier=`, `?topic=`).
 - Triển khai Vercel từ thư mục gốc theo `vercel.json`: `npm ci`, `npm run build`, chép `apps/web/public` ra `public/`, đầu ra `apps/web/.next`. `next` khai thêm ở `package.json` gốc để Vercel nhận ra khung Next.js; giữ cùng phiên bản với `apps/web`.
 - `.github/workflows/check.yml` (push và pull request vào `main`, Node 22): `npm test`, build, lint, typecheck, smoke test.

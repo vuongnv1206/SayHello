@@ -92,8 +92,21 @@ export function defineTheme(def) {
     : (topics ? topics : undefined);
   const moment = normalizeMoment(def.moment, id);
 
+  // Thiệp báo hỷ: lời thay cho lời mời (texts) và các cảnh không dùng (drop)
+  let announce = null;
+  if (def.announce) {
+    const drop = def.announce.drop ?? [];
+    for (const s of drop) {
+      const found = scenes.find(x => x.id === s);
+      if (!found) fail(id, `announce.drop: không có cảnh "${s}"`);
+      if (found.kind === 'gate') fail(id, 'announce.drop không được bỏ bìa');
+    }
+    announce = Object.freeze({ texts: Object.freeze({ ...(def.announce.texts || {}) }), drop: Object.freeze([...drop]) });
+  }
+
   return Object.freeze({
     ...def,
+    ...(announce ? { announce } : {}),
     layout,
     layoutSpec,
     tier,

@@ -474,6 +474,8 @@
   .theme-mam-qua .b-moi { display: none; }
   .theme-mam-qua .b-khach { font-size: 19px; -webkit-line-clamp: 1; }
   .theme-mam-qua .b-khach::before { content: "Kính mời "; font: 400 13px var(--f); color: var(--nga-sam); }
+  html[data-loai="bao-hy"] .theme-mam-qua .b-khach::before { content: "Báo tin tới "; }
+  html[data-loai="bao-hy"] .theme-mam-qua .b-dau .nho { display: block; }
   .theme-mam-qua .b-nut { margin-top: 5px; gap: 0; }
 }
 

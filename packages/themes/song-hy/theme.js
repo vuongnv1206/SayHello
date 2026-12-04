@@ -137,7 +137,7 @@ function manDau(ctx, xem) {
         <p>Vào lúc ${o(chu, 'gio', 'b')}</p>
         <p>${o(chu, 'noi')}</p>
       </div>
-      <div class="${vao('x-phong')}">${xem ? html`<span class="sy-nut vang">Xác nhận tham dự</span>` : html`<a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a>`}</div>
+      ${ctx.announce ? '' : html`<div class="${vao('x-phong')}">${xem ? html`<span class="sy-nut vang">Xác nhận tham dự</span>` : html`<a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a>`}</div>`}
     </div>
     ${hero ? (xem
       ? html`<div class="sy-dau-anh" style="--anh: url('${hero}')"><div class="sy-xem-anh"></div></div>`
@@ -272,6 +272,16 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      cover: 'Thiệp báo hỷ',
+      inviteKicker: 'Trân trọng báo tin tới',
+      thanks: 'đã chung niềm vui cùng gia đình chúng tôi.',
+    },
+    drop: ['thoi-gian', 'lich'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: tấm thiệp đỏ đóng kín ===== */
     {
@@ -336,7 +346,7 @@ export default defineTheme({
         <div class="sy-moi" data-chinh="${chinh}" data-buoi="${tatCa}">
           <div class="sy-an sy-vao x-xoay son" aria-hidden="true">${hyVang('son')}</div>
           ${hai.length ? html`<div class="sy-hai-ho${hai.length > 1 ? '' : ' mot'}">${hai.map((f, i) => nhaMoi(f, i ? 'x-phai' : 'x-trai'))}</div>` : ''}
-          <p class="sy-loi sy-vao">${t.inviteKicker} <b>${ctx.guest('quý khách')}</b><br>đến dự ${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}</p>
+          <p class="sy-loi sy-vao">${t.inviteKicker} <b>${ctx.guest('quý khách')}</b><br>${ctx.announce ? '' : 'đến dự '}${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}</p>
           <p class="sy-doi">
             <span class="sy-vao x-trai">${n.firstFull}</span>
             <i class="sy-vao x-xoay" aria-hidden="true"></i>
@@ -345,7 +355,7 @@ export default defineTheme({
           ${vom(invite, `${n.first} và ${n.second}`, 'moi')}
           <p class="sy-hon-le sy-vao">${o(chu, 'dai')}</p>
           <p class="sy-am sy-vao">${o(chu, 'am')}</p>
-          <p class="sy-mong sy-vao">Rất hân hạnh được đón tiếp!</p>
+          <p class="sy-mong sy-vao">${ctx.announce ? 'Xin được chia sẻ niềm vui!' : 'Rất hân hạnh được đón tiếp!'}</p>
         </div>`;
       },
       mount: theoNhom,

@@ -224,7 +224,7 @@ function manDau(ctx) {
       <p class="kicker">${t.announce}</p>
       <h1 class="dau-ten" style="--dai:${coTen(ctx)}">${tenDoi(ctx, 'doi')}</h1>
       <p class="dau-noi">${o(chu, 'gio')} ${o(chu, 'du')}<br>${o(chu, 'noi')}</p>
-      <p><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>
+      ${ctx.announce ? '' : html`<p><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
     </div>
     <span class="moi-luot" aria-hidden="true"></span>
   </div>`;
@@ -332,6 +332,17 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      moiCuoi: 'Thiệp báo hỷ',
+      inviteKicker: 'Trân trọng báo tin tới',
+      inviteLine: 'lễ thành hôn của con chúng tôi',
+      thanks: 'đã chung niềm vui cùng chúng tôi.',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: phong bì niêm sáp ===== */
     {
@@ -356,7 +367,7 @@ export default defineTheme({
                 ${phongBi({
                   cls: 'pb-bia',
                   thu: html`<div class="the" aria-hidden="true">${hoa('nhanh', 'the-hoa')}${tenDoi(ctx, 'the-ten')}</div>`,
-                  mat: html`<p class="moi"><span>${t.inviteKicker}</span><b>${khach}</b></p>`,
+                  mat: html`<p class="moi"><span>${ctx.announce ? 'Báo tin vui tới' : t.inviteKicker}</span><b>${khach}</b></p>`,
                   phu: html`${lua()}<span class="no" aria-hidden="true"></span><span class="chan-dong" aria-hidden="true"></span>${dauSap(ctx, 'sap-bia', { tach: true, nut: true })}`,
                 })}
               </div>
@@ -422,10 +433,10 @@ export default defineTheme({
               <p>${t.inviteLine}</p>
               <h2 class="ho-ten"><span>${ho[0]}</span><i>cùng</i><span>${ho[1]}</span></h2>
               ${p ? html`<div class="khoi-ngay" data-so-le><span>${p.weekday}</span><b>${p.d}</b><span>Tháng ${p.mo}<br>${p.y}</span></div>` : ''}
-              <p>Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.</p>
+              <p>${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
             </article>
           </div>
-          <div class="dem pt-r"${vao('dem')}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>
+          ${ctx.announce ? '' : html`<div class="dem pt-r"${vao('dem')}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>`}
         </div>`;
       },
     },

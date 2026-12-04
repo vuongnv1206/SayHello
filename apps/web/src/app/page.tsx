@@ -171,6 +171,14 @@ export default function HomePage() {
                       >
                         Bản nhẹ cho máy yếu
                       </a>
+                      {theme.announce && (
+                        <a
+                          href={`/demo/${entry.id}/bao-hy/`}
+                          className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
+                        >
+                          Thiệp báo hỷ
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>

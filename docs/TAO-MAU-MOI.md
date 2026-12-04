@@ -169,6 +169,10 @@ Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không s�
 - Mỗi mẫu một **bố cục và tương tác riêng**, không chỉ đổi màu. Mỗi chủ đề đổi cả khung, chất liệu hoặc nhịp đọc bằng `html[data-topic="..."]`.
 - Đẹp, hiện đại, tinh tế, **có chuyển động**. Tránh quê mùa, sến; không vẽ đồ vật kiểu clip-art bằng CSS.
 
+### Thiệp báo hỷ
+
+Mỗi mẫu khai `announce: { texts, drop }`: `texts` là lời báo tin thay lời mời, `drop` là các cảnh không dùng (thường là thời gian và địa điểm, đếm ngược). Bộ máy tự bỏ cảnh hồi âm, mừng cưới, ngăn Thông tin nhanh và chỉ giữ lễ thành hôn. Câu mời viết thẳng trong `render` phải rẽ theo `ctx.announce`, kể cả nút "Xác nhận tham dự". `packages/engine/test/announce.test.js` quét lời mời còn sót trên mọi mẫu.
+
 ### Lỗi hay gặp
 
 - Bộ chọn `h2` theo mẫu phải giới hạn trong cảnh, nếu không sẽ tràn sang ngăn "Thông tin nhanh" (`#sh-quick`) hoặc đè màu tên trên nền tối.

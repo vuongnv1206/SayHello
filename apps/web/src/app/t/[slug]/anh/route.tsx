@@ -12,15 +12,18 @@ type Stored = { theme: string; content: Record<string, unknown> };
 const missing = () => new Response("Không có ảnh này", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 const font = (name: string) => readFile(join(process.cwd(), "assets/fonts", name));
 
-export async function GET(_request: Request, { params }: RouteContext<"/t/[slug]/anh">) {
+export async function GET(request: Request, { params }: RouteContext<"/t/[slug]/anh">) {
   const { slug } = await params;
+  const announce = new URL(request.url).searchParams.get("loai") === "bao-hy";
   if (!isInviteSlug(slug) || !guestStoreReady()) return missing();
   try {
     const stored = await callGuestFunction<Stored | null>("get_public_invitation", { p_slug: slug });
     const entry = stored && Object.hasOwn(THEMES, stored.theme) ? THEMES[stored.theme] : undefined;
     if (!stored || !entry) return missing();
 
-    const ctx = buildContext(entry.theme, buildInviteData(entry.demo, stored.content, slug), { assetBase: entry.assetBase });
+    const data = buildInviteData(entry.demo, stored.content, slug);
+    const ctx = buildContext(entry.theme, announce ? { ...data, kind: "bao-hy" } : data, { assetBase: entry.assetBase });
+    if (announce && !ctx.announce) return missing();
     const names: string[] = [ctx.names.first, ctx.names.second];
     const long = Math.max(...names.map((n) => n.length));
     const size = long > 18 ? 58 : long > 12 ? 74 : 96;
@@ -32,7 +35,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/t/[slug]
         <div style={{ width: "100%", height: "100%", display: "flex", padding: 28, background: "#f7efe2" }}>
           <div style={{ flex: 1, display: "flex", padding: 10, border: "3px solid #b98a3e", borderRadius: 28 }}>
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1px solid #b98a3e", borderRadius: 18, background: "#fffaf2", color: "#3d2a1e", textAlign: "center", padding: "0 48px" }}>
-              <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#8a642a" }}>THIỆP MỜI CƯỚI</div>
+              <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#8a642a" }}>{announce ? "THIỆP BÁO HỶ" : "THIỆP MỜI CƯỚI"}</div>
               <div style={{ display: "flex", marginTop: 22, fontSize: size, fontWeight: 600, color: "#8f1f2f", lineHeight: 1.25 }}>{names[0]}</div>
               <div style={{ display: "flex", fontSize: 40, color: "#b98a3e", lineHeight: 1.2 }}>&amp;</div>
               <div style={{ display: "flex", fontSize: size, fontWeight: 600, color: "#8f1f2f", lineHeight: 1.25 }}>{names[1]}</div>

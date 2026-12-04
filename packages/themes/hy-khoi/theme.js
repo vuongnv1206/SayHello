@@ -156,7 +156,7 @@ function bia(ctx) {
     <div class="hk-long p" aria-hidden="true"><div>${denLong('p')}</div></div>
     <div class="hk-tren-cong">
       <div class="hk-hoanh" style="--dai:${dai};--doi:${doDai(n.first) + doDai(n.second) + 3}">
-        <p class="hk-nho-chu">${t.ceremony}</p>
+        <p class="hk-nho-chu">${ctx.announce ? 'Thiệp báo hỷ' : t.ceremony}</p>
         <p class="hk-bia-ten"><span>${n.first}</span> <i>&amp;</i> <span>${n.second}</span></p>
         <p class="hk-bia-ngay">${o(chu, 'gio')} ${o(chu, 'thu')} ${o(chu, 'cham', 'b')}</p>
       </div>
@@ -289,6 +289,15 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      inviteKicker: 'Trân trọng báo tin tới',
+      thanks: 'đã chung niềm vui cùng gia đình chúng tôi.',
+    },
+    drop: ['thoi-gian', 'lich'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: cổng son đóng kín ===== */
     {
@@ -348,7 +357,7 @@ export default defineTheme({
               <p>Vào lúc ${o(chu, 'gio', 'b')}</p>
               <p>${o(chu, 'noi')}</p>
             </div>
-            <div class="hk-vao x-phong"><a class="hk-nut vang" href="#xac-nhan">Xác nhận tham dự</a></div>
+            ${ctx.announce ? '' : html`<div class="hk-vao x-phong"><a class="hk-nut vang" href="#xac-nhan">Xác nhận tham dự</a></div>`}
           </div>
         </div>`;
       },
@@ -378,7 +387,7 @@ export default defineTheme({
             <div class="hk-an hk-vao x-xoay" aria-hidden="true">${hyVang('son')}</div>
             <h2 class="hk-vao">${t.inviteKicker}</h2>
             <p class="hk-khach hk-vao x-phong">${ctx.guest('Quý khách')}</p>
-            <p class="hk-vao">đến dự ${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}</p>
+            <p class="hk-vao">${ctx.announce ? '' : 'đến dự '}${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}</p>
             <p class="hk-doi">
               <span class="hk-vao x-trai">${n.firstFull}</span>
               <i class="hk-vao x-phong">cùng</i>
@@ -386,7 +395,7 @@ export default defineTheme({
             </p>
             <p class="hk-hon-le hk-vao">${o(chu, 'dai')}</p>
             <p class="hk-am hk-vao">${o(chu, 'am')}</p>
-            <p class="hk-mong hk-vao">Rất hân hạnh được đón tiếp!</p>
+            <p class="hk-mong hk-vao">${ctx.announce ? 'Xin được chia sẻ niềm vui!' : 'Rất hân hạnh được đón tiếp!'}</p>
           </div>
         </div>`;
       },

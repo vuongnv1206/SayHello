@@ -181,6 +181,18 @@ try {
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); } });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 320, `${theme}: tràn ngang`);
       if (SHOTS) await page.screenshot({ path: join(SHOTS, `day-du-${theme}.png`), fullPage: true });
+      // thiệp báo hỷ của cặp đôi: cùng mẫu và tên, chỉ ghi lễ thành hôn, không hồi âm và mừng cưới
+      const baoHy = await guest.request.get(`${BASE}/t/thiep-moi/bao-hy/`);
+      assert.equal(baoHy.status(), 200, theme);
+      const trang = await baoHy.text();
+      assert.match(trang, /Nguyễn Thị Ngọc Khánh Vy/, theme);
+      const lo = /data-sh="(rsvp|qr|copy)"|Xác nhận tham dự|Nhà hàng Bên Sông/.exec(trang);
+      assert.equal(lo, null, `${theme}: ${lo && trang.slice(lo.index - 300, lo.index + 100)}`);
+      assert.match(trang, /\/t\/thiep-moi\/anh\/\?loai=bao-hy/, theme);
+      assert.equal((await guest.request.get(`${BASE}/t/thiep-moi/anh/?loai=bao-hy`)).status(), 200, theme);
+      await page.goto(`${BASE}/t/thiep-moi/bao-hy/?open=1`);
+      await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 320, `${theme}: thiệp báo hỷ tràn ngang`);
     }
     await guest.close();
   });
@@ -215,6 +227,12 @@ try {
     const wish = await guest.request.post(`${BASE}/api/thiep/nhat-minh-thanh-truc/`, { headers: json, data: { type: 'wish', name: 'Anh Nam', message: 'Chúc hai bạn hạnh phúc' } });
     assert.equal(wish.status(), 200);
     assert.deepEqual((await (await guest.request.get(`${BASE}/api/thiep/nhat-minh-thanh-truc/`)).json()).wishes.map(w => w.name), ['Anh Nam']);
+    // thiệp này mới có buổi tiệc nên chưa có thiệp báo hỷ; giờ tiệc không lộ ra
+    const chiTiec = await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/bao-hy/`);
+    assert.equal(chiTiec.status(), 404);
+    assert.match(await chiTiec.text(), /cần một buổi lễ thành hôn/);
+    assert.equal((await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/anh/?loai=bao-hy`)).status(), 404);
+    assert.equal((await guest.request.get(`${BASE}/t/khong-co-thiep/bao-hy/`)).status(), 404);
     await guest.close();
   });
 

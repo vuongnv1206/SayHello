@@ -232,7 +232,7 @@ function manDau(ctx) {
         <p class="md-ngay mq-r"${vao('dong-dau', 3)}><span>${o(chu, 'thu')}</span>${o(chu, 'so', 'b')}<span>${o(chu, 'thang')}</span></p>
         ${am ? html`<p class="md-am mq-r"${vao('noi-len', 4)}>${am}</p>` : ''}
         <p class="md-moi mq-r"${vao('noi-len', 5)}>${t.inviteKicker} <b>${ctx.guest('quý khách')}</b> ${t.inviteLine}</p>
-        <p class="mq-r"${vao('noi-len', 6)}><a class="nut vang" href="#xac-nhan">Xác nhận tham dự</a></p>
+        ${ctx.announce ? '' : html`<p class="mq-r"${vao('noi-len', 6)}><a class="nut vang" href="#xac-nhan">Xác nhận tham dự</a></p>`}
       </div>
     </div>
   </div>`;
@@ -344,6 +344,17 @@ export default defineTheme({
     },
   },
 
+  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
+  announce: {
+    texts: {
+      moiCuoi: 'Thiệp báo hỷ',
+      inviteKicker: 'Trân trọng báo tin tới',
+      inviteLine: 'lễ thành hôn của chúng tôi',
+      thanks: 'đã chung niềm vui cùng hai gia đình.',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: tráp còn đậy khăn ===== */
     {
@@ -424,7 +435,7 @@ export default defineTheme({
         <div class="nha-luoi${ctx.families.length > 1 ? '' : ' mot'}">
           ${ctx.families.slice(0, 2).map((f, i) => html`${i ? html`<div class="hy mq-r" aria-hidden="true"${vao('xoay-an', 1)}>${vienMam()}${art('hy')}</div>` : ''}${bangNha(ctx, f, i)}`)}
         </div>
-        <p class="loi mq-r"${vao('noi-len', 1)}>Sự hiện diện của <b>${ctx.guest('quý khách')}</b> là niềm vinh hạnh của hai gia đình.</p>
+        <p class="loi mq-r"${vao('noi-len', 1)}>${ctx.announce ? html`Hai gia đình xin chia sẻ niềm vui cùng <b>${ctx.guest('quý khách')}</b>.` : html`Sự hiện diện của <b>${ctx.guest('quý khách')}</b> là niềm vinh hạnh của hai gia đình.`}</p>
       </div>`,
     },
 
