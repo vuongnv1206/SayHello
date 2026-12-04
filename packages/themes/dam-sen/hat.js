@@ -59,7 +59,7 @@ export function taoHat(ctx, nhip) {
   const rong = { them() {}, bo() {}, huong() {}, day() {} };
   if (ctx.reduced || typeof document === 'undefined') return rong;
   const cv = document.createElement('canvas');
-  cv.className = 'ds-hat';
+  cv.className = 'ds-hat sh-lop-hat';
   cv.setAttribute('aria-hidden', 'true');
   if (!cv.getContext('2d')) return rong;
   document.body.append(cv);

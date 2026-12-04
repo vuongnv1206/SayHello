@@ -13,7 +13,7 @@ export function taoHat(ctx) {
   const rong = { nen() {}, bung() {} };
   if (ctx.reduced || typeof document === 'undefined') return rong;
   const c = document.createElement('canvas');
-  c.className = 'mq-hat';
+  c.className = 'mq-hat sh-lop-hat';
   c.setAttribute('aria-hidden', 'true');
   const x = c.getContext('2d');
   if (!x) return rong;

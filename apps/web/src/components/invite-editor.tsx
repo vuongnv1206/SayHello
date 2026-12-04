@@ -594,7 +594,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         </p>
 
         <Toggle className="mt-6" title="Công khai thiệp để khách mở được" note="Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm." checked={published} onChange={setPublished} />
-        <Toggle className="mt-3" title="Hiệu ứng theo chuột và chạm" note="Khách lướt hay chạm vào thiệp thì cánh hoa, tia sáng bay theo." checked={effects} onChange={setEffects} />
+        <Toggle className="mt-3" title="Hoa rơi và hiệu ứng chạm" note="Cánh hoa, tia sáng rơi và bay theo tay khách. Khi bật, khách vẫn tự tắt được bằng nút ✦ trên thiệp." checked={effects} onChange={setEffects} />
         <Toggle className="mt-3" title="Nhận hồi âm và lời chúc từ khách" note="Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới." checked={accepting} onChange={setAccepting} />
       </section>
 

@@ -62,7 +62,7 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
     }
   };
 
-  const quiet = e => off || ctx.reduced || !ctx.opened || e.target?.closest?.('input, textarea, select, .sh-gate');
+  const quiet = e => off || ctx.reduced || !ctx.opened || ctx.root?.dataset?.fx === 'off' || e.target?.closest?.('input, textarea, select, .sh-gate');
   const move = (x, y, e) => {
     if (quiet(e)) return;
     const now = performance.now();

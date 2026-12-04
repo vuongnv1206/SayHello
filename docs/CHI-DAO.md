@@ -156,3 +156,10 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Bộ E2E đợi hiệu ứng vào xong (tối đa 5 giây) rồi mới chấm nút. Nút "Gửi xác nhận" ở ba mẫu này cần 1–2,5 giây để đứng đúng chỗ.
 - Chụp ảnh bìa trang chủ còn thiếu cho ba mẫu. Kết quả: E2E 205/205, smoke 10/10 mẫu.
 - Máy cần Node 20 trở lên (nvm đang chọn 14.21.3 thì mọi lệnh npm đều lỗi).
+
+### 04/12/2026: đồng bộ chuyển động mẫu cũ, bật tắt hiệu ứng
+
+- Chủ dự án: web mẫu nên cứ dùng ảnh minh hoạ (không làm tải ảnh); bảy mẫu cũ cần chuyển động đồng bộ với Đầm Sen, Mâm Quả, Phong Thư; đồng ý kéo tay mở thiệp; đề nghị hạt rơi và hiệu ứng chạm bật tắt được.
+- Bộ máy có `perform()`, `dragOpen()`, `parallax()`. Bảy mẫu cũ mỗi mẫu một bộ chuyển động riêng cho tiêu đề, lịch, đếm ngược, phiếu hồi âm, lúc gửi xong và bìa.
+- Nút ✦ trên thiệp cho khách bật tắt hạt rơi và hiệu ứng chạm; công tắc của cặp đôi nay tắt cả hạt rơi (trước chỉ tắt hiệu ứng chạm).
+- Chờ chủ dự án chọn: mẫu mới hoặc thiệp báo hỷ, và cách tính giá.

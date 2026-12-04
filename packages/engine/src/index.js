@@ -9,6 +9,8 @@ export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
 export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './blocks.js';
 export { ambient, AMBIENT_SHAPES } from './ambient.js';
 export { reveal } from './reveal.js';
+export { perform } from './perform.js';
+export { dragOpen, parallax } from './gesture.js';
 export { hoverFx, burst } from './hover.js';
 export { touchFx, TOUCH_SHAPES } from './touch.js';
 export { renderDocument } from './render.js';

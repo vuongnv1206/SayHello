@@ -5,7 +5,7 @@
 //   mừng cưới, sổ lời chúc, lời cảm ơn. Mỗi lần lướt tới (xuống hoặc lên) hoa và khối chữ diễn lại.
 // Hoa lá là ảnh trong art/ (vẽ bằng tools/ve-anh.mjs). Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts, burst, hoverFx } from '@sayhello/engine';
+import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 import { CANH_CONG } from './cong.js';
 
 // SVG tĩnh do cong.js tự sinh, không chứa dữ liệu thiệp
@@ -325,6 +325,8 @@ export default defineTheme({
       mount(el, ctx) {
         theoNhom(el, ctx);
         cuaVuon(el, ctx);
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.vt-cong', direction: 'side' });
       },
     },
 
@@ -344,6 +346,7 @@ export default defineTheme({
         ambient(ctx, { shape: 'canh', colors: ['var(--vt-giay)', 'var(--vt-phan)', '#e7b4b0'], count: 11 });
         // Mọi khối trong thiệp diễn lại mỗi lần lướt tới
         reveal(ctx, '.theme-vuon-trang .sh-scene .vt-r', { step: 110 });
+        perform(ctx, '.theme-vuon-trang', { colors: ['#fffaf0', '#f0b9b4', '#d9868a', '#9db87c'] });
         troiTheoCuon(ctx);
         tamDung(ctx);
       },

@@ -447,7 +447,7 @@ html.sh-open:not([data-motion="lite"]) .theme-thap-ly .to-lich .is-day i::after 
 
 /* ---------- Bọt champagne bay, nút nổi, ngăn kéo ---------- */
 .theme-thap-ly .sh-roi i { border-width: 1.5px; opacity: .7; background: radial-gradient(circle at 34% 32%, #fff 0 11%, transparent 18%); }
-.theme-thap-ly :is(.sh-quick-btn, .sh-music) { border-color: var(--kim); background-color: var(--nga); color: var(--muc); box-shadow: 0 8px 18px -8px rgba(0,0,0,.55); }
+.theme-thap-ly :is(.sh-quick-btn, .sh-music, .sh-fx-btn) { border-color: var(--kim); background-color: var(--nga); color: var(--muc); box-shadow: 0 8px 18px -8px rgba(0,0,0,.55); }
 .theme-thap-ly :is(.sh-quick, .sh-group-note) { background-color: var(--nga); color: var(--muc); }
 .theme-thap-ly .sh-group-note { border-color: var(--kim); }
 .theme-thap-ly .sh-quick h2 { font: 700 28px/1.3 var(--co); color: var(--lua); }
@@ -629,3 +629,31 @@ html:not([data-motion="lite"]) #bia.dang-mo .nut-mo.bam { animation: tl-lun2 .5s
   .theme-thap-ly .dau-anh { height: 38svh; min-height: 200px; }
   .theme-thap-ly .dau-chu { margin-top: -96px; padding-bottom: 84px; }
 }
+
+/* ============================================================
+   KÉO TAY MỞ BÌA, BÌA NGHIÊNG THEO CHUỘT (dragOpen, parallax)
+   ============================================================ */
+html:not([data-motion="lite"]) .theme-thap-ly .no .duoi-trai { translate: calc(var(--keo, 0) * -16px) calc(var(--keo, 0) * 34px); transition: translate .55s cubic-bezier(.2, 1.5, .4, 1); }
+html:not([data-motion="lite"]) .theme-thap-ly .no .duoi-phai { translate: calc(var(--keo, 0) * 16px) calc(var(--keo, 0) * 34px); transition: translate .55s cubic-bezier(.2, 1.5, .4, 1); }
+html:not([data-motion="lite"]) .theme-thap-ly .no .vong-trai { translate: calc(var(--keo, 0) * 16px) 0; scale: calc(1 - var(--keo, 0) * .22); transition: translate .55s cubic-bezier(.2, 1.5, .4, 1), scale .55s cubic-bezier(.2, 1.5, .4, 1); }
+html:not([data-motion="lite"]) .theme-thap-ly .no .vong-phai { translate: calc(var(--keo, 0) * -16px) 0; scale: calc(1 - var(--keo, 0) * .22); transition: translate .55s cubic-bezier(.2, 1.5, .4, 1), scale .55s cubic-bezier(.2, 1.5, .4, 1); }
+html:not([data-motion="lite"]) .theme-thap-ly .no .nut-no { translate: 0 calc(var(--keo, 0) * 14px); }
+html:not([data-motion="lite"]) .theme-thap-ly .sh-dang-keo .no i { transition: none; }
+html:not([data-motion="lite"]) .theme-thap-ly .khung-the { translate: calc(var(--nx, 0) * 12px) calc(var(--ny, 0) * 8px); }
+html:not([data-motion="lite"]) .theme-thap-ly .hoa-a { translate: calc(var(--nx, 0) * -24px) calc(var(--ny, 0) * -16px); }
+html:not([data-motion="lite"]) .theme-thap-ly .hoa-b { translate: calc(var(--nx, 0) * 26px) calc(var(--ny, 0) * 18px); }
+html:not([data-motion="lite"]) .theme-thap-ly .phong { translate: calc(var(--nx, 0) * -10px) 0; }
+
+/* ============================================================
+   LỚP DIỄN THỨ HAI: tiêu đề, lịch, đếm ngược, phiếu (perform)
+   ============================================================ */
+html:not([data-motion="lite"]) .theme-thap-ly h2.sh-dien { animation: tl2-dang 1.25s cubic-bezier(.35, 0, .2, 1) .1s backwards; }
+@keyframes tl2-dang { from { clip-path: inset(110% -10% -30% -10%); filter: brightness(1.9); } 60% { filter: brightness(1.35); } to { clip-path: inset(-30% -10% -30% -10%); } }
+html:not([data-motion="lite"]) .theme-thap-ly .sh-cal.sh-dien .sh-cal-grid > * { animation: tl2-bot .9s cubic-bezier(.2, 1.5, .4, 1) calc(var(--i, 0) * 24ms + .15s) backwards; }
+@keyframes tl2-bot { 0% { opacity: 0; translate: 0 46px; scale: .15; } 65% { opacity: 1; translate: 0 -7px; scale: 1.14; } }
+html:not([data-motion="lite"]) .theme-thap-ly .sh-cd.sh-dien > .u { animation: tl2-rot 1.2s cubic-bezier(.4, 0, .25, 1) calc(var(--i, 0) * .2s + .15s) backwards; }
+@keyframes tl2-rot { from { opacity: .25; clip-path: inset(100% 0 0 0); filter: brightness(1.8); } to { clip-path: inset(0 0 0 0); } }
+html:not([data-motion="lite"]) .theme-thap-ly form.sh-dien > * { animation: tl2-nut .7s cubic-bezier(.2, 1.5, .4, 1) calc(var(--i, 0) * .1s + .1s) backwards; }
+@keyframes tl2-nut { from { opacity: 0; translate: 0 44px; scale: .82 1.12; } }
+html:not([data-motion="lite"]) .theme-thap-ly form.sh-xong { animation: tl2-mung .9s ease; }
+@keyframes tl2-mung { 20% { translate: 0 6px; scale: 1.02 .97; } 50% { translate: 0 -16px; scale: .98 1.03; } 78% { translate: 0 3px; } }

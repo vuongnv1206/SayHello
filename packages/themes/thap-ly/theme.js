@@ -8,7 +8,7 @@
 // Bản nhẹ hoặc giảm chuyển động: đứng yên, tháp đầy sẵn, bấm là mở ngay.
 // Tranh ly pha lê, nơ, hoa nằm trong art/ và được nạp bằng CSS (không tính là ảnh của cặp đôi).
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[]. Mỗi ảnh chỉ xuất hiện ở một chỗ.
-import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, parts, mapUrl, qrUrl, burst, hoverFx } from '@sayhello/engine';
+import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, parts, mapUrl, qrUrl, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 
 /* ---------- Hoạ tiết vẽ tay (chuỗi tĩnh) ---------- */
 // Đường viền art deco có chiếc ly ở giữa, được "vẽ" ra mỗi lần lướt tới
@@ -299,6 +299,8 @@ export default defineTheme({
         no?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo({ detail: 0, clientX: 0 }, no); } });
         hoverFx(ctx, el.querySelectorAll('.no'), { tilt: 12 });
         hoverFx(ctx, el.querySelectorAll('.nut-mo'), { tilt: 0 });
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.no', direction: 'down', distance: 90 });
         el.querySelector('[data-skip]')?.addEventListener('click', () => {
           hen.forEach(clearTimeout);
           ctx.open();
@@ -334,6 +336,7 @@ export default defineTheme({
           dich.focus({ preventScroll: true });
         });
         ambient(ctx, { shape: 'bot', direction: 'up', colors: ['var(--vang)', 'var(--vang)', 'var(--dao)'], count: 9 });
+        perform(ctx, '.theme-thap-ly', { colors: ['#f4d9a0', '#fff4d8', '#e8a9a0', '#b8283c'] });
       },
     },
 

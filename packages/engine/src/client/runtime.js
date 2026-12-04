@@ -66,6 +66,27 @@ function bindMusic(ctx) {
   ctx.music = { play, pause: () => audio.pause(), get playing() { return !audio.paused; } };
 }
 
+// Hoa rơi và hiệu ứng chạm: khách bật tắt bằng nút ✦, máy nhớ lựa chọn. Cặp đôi tắt hẳn (data.effects = false)
+// thì không có nút. Mọi lớp hạt ẩn theo html[data-fx="off"] ở base.css.
+function bindEffects(data, ctx) {
+  const root = document.documentElement, btn = document.querySelector('[data-sh=fx]');
+  const KEY = 'sayhello:fx-off';
+  let saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch {}
+  const set = off => {
+    if (off) root.dataset.fx = 'off'; else delete root.dataset.fx;
+    btn?.setAttribute('aria-pressed', String(!off));
+    btn?.setAttribute('aria-label', off ? 'Bật hoa rơi và hiệu ứng chạm' : 'Tắt hoa rơi và hiệu ứng chạm');
+  };
+  set(data.effects === false || saved);
+  btn?.addEventListener('click', () => {
+    const off = root.dataset.fx !== 'off';
+    set(off);
+    try { off ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch {}
+    ctx.emit('effects', { on: !off });
+  });
+}
+
 export async function boot(theme) {
   const root = document.documentElement;
   const data = JSON.parse(document.getElementById('sh-data')?.textContent || '{}');
@@ -153,6 +174,7 @@ export async function boot(theme) {
 
   applyGroup(data, ctx);
   bindMusic(ctx);
+  bindEffects(data, ctx);
   bindServices(document, ctx);
   ctx.backend.wishes().then(list => { ctx.wishes.splice(0, ctx.wishes.length, ...list); ctx.emit('wishes', ctx.wishes); });
 

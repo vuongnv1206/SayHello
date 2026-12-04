@@ -5,7 +5,7 @@
 //   Thiệp: ảnh lớn, lời mời, chú rể, cô dâu, mặt trời trên cung giờ, lịch, album, xác nhận, mừng cưới, lời chúc, cảm ơn.
 // Chuyển động: CSS, reveal() chạy lại mỗi lần lướt tới, vài phần đi theo cuộn. lite: đứng yên, đọc được ngay.
 // Ảnh dùng: images.hero, groom, bride, thanks, album[] (mỗi ảnh một chỗ).
-import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx } from '@sayhello/engine';
+import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 
 /* ---------- Bảng màu: nâu đỏ sâu, đỏ san hô, cam đào, vàng mật, kem ---------- */
 const bang = m => Object.fromEntries(Object.entries(m).map(([k, v]) => [`--gl-${k}`, v]));
@@ -451,6 +451,8 @@ export default defineTheme({
         cua.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo(e); } });
         hoverFx(ctx, '#bia .gl-cua', { tilt: 6 });
         el.querySelector('[data-skip]').addEventListener('click', () => ctx.open());
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.gl-cua', direction: 'up' });
       },
     },
 
@@ -476,6 +478,7 @@ export default defineTheme({
         hien(el, ctx, { step: 130 });
         theoCuon(ctx, [...document.querySelectorAll('.theme-gio-lanh .sh-scene [data-cuon]')]);
         ambient(ctx, { shape: 'canh', colors: ['var(--gl-dao)', 'var(--gl-san)', 'var(--gl-mat-sang)', 'var(--gl-dao-nhat)'], direction: 'down', count: 13 });
+        perform(ctx, '.theme-gio-lanh', { colors: ['#fbdc96', '#e8aa42', '#f6b189', '#dd6544'] });
       },
     },
 

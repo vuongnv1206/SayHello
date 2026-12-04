@@ -403,7 +403,7 @@ html .theme-duong-ruoc-dau .sh-scene.dr-khuat :is(.dr-den, .dr-day-den i)::befor
 .theme-duong-ruoc-dau .sh-roi i { border-radius: 70% 0 70% 0; box-shadow: 0 1px 4px rgb(60 20 10 / .25); opacity: .9; }
 
 /* ---------- Phần dùng chung: Thông tin nhanh, nhạc, lời nhắn nhóm ---------- */
-.theme-duong-ruoc-dau .sh-quick-btn, .theme-duong-ruoc-dau .sh-music { border: 1.5px solid var(--dr-vang); background-color: var(--dr-giay); color: var(--dr-muc); box-shadow: 0 8px 20px -10px rgb(0 0 0 / .7); }
+.theme-duong-ruoc-dau .sh-quick-btn, .theme-duong-ruoc-dau .sh-music, .theme-duong-ruoc-dau .sh-fx-btn { border: 1.5px solid var(--dr-vang); background-color: var(--dr-giay); color: var(--dr-muc); box-shadow: 0 8px 20px -10px rgb(0 0 0 / .7); }
 .theme-duong-ruoc-dau .sh-quick-btn { border-radius: 6px; font: 600 15px/1 var(--f); }
 .theme-duong-ruoc-dau .sh-quick { border-top: 7px solid var(--dr-son); border-radius: 10px 10px 0 0; background-color: var(--dr-giay); font-family: var(--f); }
 .theme-duong-ruoc-dau .sh-quick h2 { font: 700 26px/1.2 var(--f-to); }
@@ -605,3 +605,25 @@ html .theme-duong-ruoc-dau .sh-scene.dr-khuat :is(.dr-den, .dr-day-den i)::befor
 @media (prefers-reduced-motion: reduce) {
   .theme-duong-ruoc-dau, .theme-duong-ruoc-dau *, .theme-duong-ruoc-dau *::before, .theme-duong-ruoc-dau *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================
+   KÉO TAY MỞ BÌA, BÌA NGHIÊNG THEO CHUỘT (dragOpen, parallax)
+   ============================================================ */
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-nut-day { translate: -50% var(--keo-y, 0px); transition: translate .5s cubic-bezier(.2, 1.5, .4, 1); }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-tap { translate: calc(var(--nx, 0) * 12px) calc(var(--ny, 0) * 8px + var(--keo, 0) * 8px); transition: translate .35s ease-out, transform .3s ease-out; }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .sh-dang-keo :is(.dr-nut-day, .dr-tap) { transition: none; }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-chan { translate: calc(var(--nx, 0) * -7px) 0; }
+
+/* ============================================================
+   LỚP DIỄN THỨ HAI: tiêu đề, lịch, đếm ngược, phiếu (perform)
+   ============================================================ */
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau h2.sh-dien { animation: dr2-trai 1.1s cubic-bezier(.55, 0, .2, 1) .1s backwards; }
+@keyframes dr2-trai { from { clip-path: inset(-30% 105% -30% -5%); translate: -26px 0; } to { clip-path: inset(-30% -5% -30% -5%); } }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .sh-cal.sh-dien .sh-cal-grid > * { animation: dr2-phao .6s cubic-bezier(.2, 1.5, .4, 1) calc(var(--i, 0) * 24ms + .2s) backwards; }
+@keyframes dr2-phao { from { opacity: 0; translate: -6px -26px; rotate: -80deg; scale: .5; } }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau .sh-cd.sh-dien > .u { transform-origin: 50% -30%; animation: dr2-den 1.5s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * .14s + .15s) backwards; }
+@keyframes dr2-den { 0% { opacity: 0; rotate: -34deg; translate: 0 -18px; } 30% { opacity: 1; rotate: 20deg; } 55% { rotate: -11deg; } 78% { rotate: 5deg; } 100% { rotate: 0deg; } }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau form.sh-dien > * { animation: dr2-ruoc .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * .11s + .1s) backwards; }
+@keyframes dr2-ruoc { from { opacity: 0; translate: -70px 0; } 70% { translate: 6px -4px; } to { opacity: 1; } }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau form.sh-xong { animation: dr2-mung .8s ease; }
+@keyframes dr2-mung { 25% { scale: 1.035; rotate: -1deg; } 55% { scale: .985; rotate: .8deg; } }

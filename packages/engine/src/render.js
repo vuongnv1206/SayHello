@@ -125,6 +125,7 @@ ${scenes}
 ${quickInfo(ctx, { rsvpScene })}
 <aside class="sh-group-note" data-sh="group-note" role="note" hidden><p></p><button type="button" class="sh-x" aria-label="${ctx.say('close')}">×</button></aside>
 ${music ? html`<button class="sh-music" type="button" data-sh="music" aria-pressed="false" aria-label="Bật nhạc nền"><i aria-hidden="true">♪</i></button><audio id="sh-audio" src="${music}" preload="none" loop></audio>` : ''}
+${d.effects !== false ? html`<button class="sh-fx-btn" type="button" data-sh="fx" aria-pressed="true" aria-label="Tắt hoa rơi và hiệu ứng chạm"><i aria-hidden="true">✦</i></button>` : ''}
 <script type="application/json" id="sh-data">${jsonScript(client)}</script>
 <script type="module">import { boot } from '@sayhello/engine/client/runtime.js'; import theme from ${jsonScript(themeUrl + 'theme.js')}; boot(theme);</script>
 </body>

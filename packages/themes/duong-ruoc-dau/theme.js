@@ -5,7 +5,7 @@
 // Số trạm lấy từ danh sách buổi lễ (bản đồ vẽ tối đa 4). Bản đồ chỉ là sơ đồ; "Chỉ đường" dùng địa chỉ thật.
 // Hình vẽ là ảnh trong art/ (vẽ bằng tools/ve-anh.mjs). Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, raw, toStr, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx } from '@sayhello/engine';
+import { defineTheme, html, br, raw, toStr, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 import { RONG, CAO, TRAM, choTram, duongToi, huongDen } from './duong.js';
 
 const cat = s => String(s || '').trim();
@@ -539,6 +539,8 @@ export default defineTheme({
       mount(el, ctx) {
         theoNhom(el, ctx);
         cuaBanDo(el, ctx);
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.dr-tap', direction: 'down' });
       },
     },
 
@@ -580,6 +582,7 @@ export default defineTheme({
         ambient(ctx, { shape: 'canh', colors: ['#e86b57', '#f6d98f', '#fff1d0', '#d8433c'], count: 11 });
         // Mọi khối trong thiệp diễn lại mỗi lần lướt tới, cả xuống lẫn lên
         reveal(ctx, '.theme-duong-ruoc-dau .sh-scene .dr-r', { step: 110 });
+        perform(ctx, '.theme-duong-ruoc-dau', { colors: ['#e86b57', '#f6d98f', '#fff1d0', '#d8433c'] });
         troiTheoCuon(ctx);
         tamDung(ctx);
         // Rê chuột: nút sáng theo con trỏ

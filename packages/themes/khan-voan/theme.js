@@ -6,7 +6,7 @@
 //   xác nhận tham dự, mừng cưới, sổ lời chúc, lời cảm ơn. Các phần nối nhau bằng viền ren.
 // voan.js vẽ voan bằng WebGL2; trang-tri/ chứa ảnh voan tĩnh, dải ren, hoa, ngọc trai.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một chỗ).
-import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, mapUrl, qrUrl, parts, fmt, reveal, bindContextLoss, burst, hoverFx } from '@sayhello/engine';
+import { defineTheme, html, raw, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, mapUrl, qrUrl, parts, fmt, reveal, bindContextLoss, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 import { dungVoan } from './voan.js';
 
 const MO_MS = 1700; // thời lượng cảnh vén voan trước khi vào thiệp
@@ -394,6 +394,8 @@ export default defineTheme({
       mount(el, ctx) {
         theoNhom(el, ctx);
         gioiThieu(el, ctx);
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.kv-the', direction: 'up' });
       },
     },
 
@@ -430,6 +432,7 @@ export default defineTheme({
         });
         ambient(ctx, { shape: 'canh', colors: ['var(--kv-phan)'], direction: 'down', count: 10 });
         reveal(ctx, '.theme-khan-voan .sh-scene .kv-troi', { step: 70 });
+        perform(ctx, '.theme-khan-voan', { colors: ['#d98a94', '#f3c6c6', '#c9a04e', '#fffaf7'] });
         troiCham(ctx);
       },
     },

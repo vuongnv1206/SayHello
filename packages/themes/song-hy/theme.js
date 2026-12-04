@@ -4,7 +4,7 @@
 //   ánh vàng ùa ra từ khe, cánh hoa và vụn vàng bung, rồi vào ảnh cưới.
 //   Bên trong theo thứ tự thiệp gốc: lời mời, Cô dâu và Chú rể, sự kiện, đếm ngược và lịch, album, hồi âm, lời chúc, mừng cưới.
 // Ảnh dùng: images.hero, images.invite, images.couple, images.thanks, album[] (mỗi ảnh chỉ xuất hiện một lần).
-import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt, hoverFx, burst } from '@sayhello/engine';
+import { defineTheme, raw, html, br, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, mapUrl, qrUrl, parts, fmt, hoverFx, burst, perform, dragOpen, parallax } from '@sayhello/engine';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 
@@ -300,6 +300,8 @@ export default defineTheme({
           mo(...giua(huy));
         });
         if (huy) hoverFx(ctx, [huy], { tilt: 9 });
+        parallax(ctx, el);
+        dragOpen(ctx, el, { handle: '.sy-huy-nut', direction: 'down', distance: 90 });
         el.querySelector('[data-skip]')?.addEventListener('click', () => { clearTimeout(hen); ctx.open(); });
       },
     },
@@ -315,6 +317,7 @@ export default defineTheme({
           ctx.scene('xac-nhan')?.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
         });
         reveal(ctx, '.theme-song-hy .sh-scene .sy-vao', { step: 70 });
+        perform(ctx, '.theme-song-hy', { colors: ['#f8e3aa', '#e6c27a', '#d8352c', '#fff1c4'] });
         hoverFx(ctx, el.querySelectorAll('.sy-dau-anh'), { tilt: 3 });
         ambient(ctx, { shape: 'canh', colors: ['#c9262f', '#e8c374', '#ee9d94', '#a30f1b'], count: 11 });
       },

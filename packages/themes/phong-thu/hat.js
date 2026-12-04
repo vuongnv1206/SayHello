@@ -28,7 +28,7 @@ export function taoHat(ctx) {
   const rong = { nen() {}, bung() {} };
   if (ctx.reduced || typeof document === 'undefined') return rong;
   const cv = document.createElement('canvas');
-  cv.className = 'pt-hat';
+  cv.className = 'pt-hat sh-lop-hat';
   cv.setAttribute('aria-hidden', 'true');
   const g = cv.getContext('2d');
   if (!g) return rong;

@@ -3,7 +3,7 @@
 // Lớp .sh-cho (đang chờ) và .sh-hien (đã vào); --tu = 1 là vào từ dưới, -1 là vào từ trên; --tre là độ trễ so le.
 // Kiểu mặc định ở base.css; mẫu viết đè trong .theme-<id> để mỗi khối vào một kiểu.
 
-export function reveal(ctx, targets, { step = 90, away = 80 } = {}) {
+export function reveal(ctx, targets, { step = 90, away = 80, classes: [WAIT, SHOW] = ['sh-cho', 'sh-hien'] } = {}) {
   if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
   const els = [...(typeof targets === 'string' ? document.querySelectorAll(targets) : targets)];
   if (!els.length) return;
@@ -11,9 +11,9 @@ export function reveal(ctx, targets, { step = 90, away = 80 } = {}) {
   const show = list => {
     let n = 0;
     for (const el of list) {
-      if (el.classList.contains('sh-hien')) continue;
+      if (el.classList.contains(SHOW)) continue;
       el.style.setProperty('--tre', `${Math.min(n++, 5) * step}ms`);
-      el.classList.add('sh-hien');
+      el.classList.add(SHOW);
     }
   };
   // Hai vùng khác nhau: vào khi đã ló lên màn hình, chỉ rút khi đã đi hẳn ra xa, nên mép màn hình không nhấp nháy
@@ -25,7 +25,7 @@ export function reveal(ctx, targets, { step = 90, away = 80 } = {}) {
       // đang gõ trong khối thì giữ nguyên
       if (e.isIntersecting || e.target.contains(document.activeElement)) continue;
       e.target.style.setProperty('--tu', e.boundingClientRect.top < 0 ? '-1' : '1');
-      e.target.classList.remove('sh-hien');
+      e.target.classList.remove(SHOW);
     }
   }, { rootMargin: `${away}px 0px` });
 
@@ -46,10 +46,10 @@ export function reveal(ctx, targets, { step = 90, away = 80 } = {}) {
     enter.disconnect();
     leave.disconnect();
     removeEventListener('scroll', bottom);
-    for (const el of els) el.classList.remove('sh-cho', 'sh-hien');
+    for (const el of els) el.classList.remove(WAIT, SHOW);
   };
 
-  for (const el of els) el.classList.add('sh-cho');
+  for (const el of els) el.classList.add(WAIT);
   // Chờ bìa mở xong mới quan sát, để màn đầu cũng được trượt vào
   ctx.on('open', start);
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') stop(); });
