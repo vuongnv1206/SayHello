@@ -3,6 +3,10 @@
 // Lớp .sh-cho (đang chờ) và .sh-hien (đã vào); --tu = 1 là vào từ dưới, -1 là vào từ trên; --tre là độ trễ so le.
 // Kiểu mặc định ở base.css; mẫu viết đè trong .theme-<id> để mỗi khối vào một kiểu.
 
+// Chuyển động vào bắt đầu bằng clip-path che kín khối thì trình duyệt báo khối "đã đi khỏi màn hình" dù nó vẫn ở đó.
+// Rút lúc ấy sẽ làm hiệu ứng chạy lại mãi và chữ không bao giờ hiện, nên xét thêm vị trí thật của khối.
+const stillNear = (r, away) => r.height > 0 && r.bottom > -away && r.top < innerHeight + away && r.right > 0 && r.left < innerWidth;
+
 export function reveal(ctx, targets, { step = 90, away = 80, classes: [WAIT, SHOW] = ['sh-cho', 'sh-hien'] } = {}) {
   if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
   const els = [...(typeof targets === 'string' ? document.querySelectorAll(targets) : targets)];
@@ -23,7 +27,7 @@ export function reveal(ctx, targets, { step = 90, away = 80, classes: [WAIT, SHO
   const leave = new IntersectionObserver(entries => {
     for (const e of entries) {
       // đang gõ trong khối thì giữ nguyên
-      if (e.isIntersecting || e.target.contains(document.activeElement)) continue;
+      if (e.isIntersecting || e.target.contains(document.activeElement) || stillNear(e.boundingClientRect, away)) continue;
       e.target.style.setProperty('--tu', e.boundingClientRect.top < 0 ? '-1' : '1');
       e.target.classList.remove(SHOW);
     }

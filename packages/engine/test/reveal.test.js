@@ -71,3 +71,16 @@ test('reveal: bản nhẹ hoặc giảm chuyển động thì không đụng và
   assert.equal(observers.length, 0);
   assert.ok(!a.classList.contains('sh-cho'));
 });
+
+test('reveal: khối còn trên màn hình nhưng bị clip-path che thì không rút', () => {
+  const { observers, el, ctx } = fake();
+  globalThis.innerWidth = 1440;
+  const a = el(); ctx.opened = true;
+  reveal(ctx, [a]);
+  const [enter, leave] = observers;
+  enter.cb([{ isIntersecting: true, target: a }]);
+  leave.cb([{ isIntersecting: false, target: a, boundingClientRect: { top: 150, bottom: 230, left: 470, right: 970, height: 80 } }]);
+  assert.ok(a.classList.contains('sh-hien'));
+  leave.cb([{ isIntersecting: false, target: a, boundingClientRect: { top: 1200, bottom: 1280, left: 470, right: 970, height: 80 } }]);
+  assert.ok(!a.classList.contains('sh-hien'));
+});
