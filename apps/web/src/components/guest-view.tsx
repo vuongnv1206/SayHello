@@ -138,7 +138,7 @@ export function GuestView() {
         ))}
       </dl>
 
-      <ShareLinks slug={slug} />
+      <ShareLinks slug={slug} replied={data.rsvps.map((r) => r.name)} />
 
       <section className="mt-12" aria-labelledby="h-rsvp">
         <div className="flex flex-wrap items-end justify-between gap-3">

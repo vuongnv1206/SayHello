@@ -2,7 +2,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import qrcode from "qrcode-generator";
 import { card, field, ghost, label, primary, subCard } from "@/components/couple-styles";
-import { announceLink, announceMessage, guestLink, inviteMessage, parseNames } from "@/lib/share";
+import { announceLink, announceMessage, guestLink, inviteMessage, parseNames, qrSheet, remindMessage, repliedNames } from "@/lib/share";
 
 const never = () => () => {};
 
@@ -17,7 +17,7 @@ const read = (key: string) => {
   try { return window.localStorage.getItem(key) || ""; } catch { return ""; }
 };
 
-export function ShareLinks({ slug }: { slug: string }) {
+export function ShareLinks({ slug, replied }: { slug: string; replied: string[] }) {
   const key = `sayhello:khach-moi:${slug}`;
   const origin = useSyncExternalStore(never, () => window.location.origin, () => "");
   const saved = useSyncExternalStore(never, () => read(key), () => "");
@@ -26,6 +26,18 @@ export function ShareLinks({ slug }: { slug: string }) {
   const [shown, setShown] = useState<string | null>(null); // khách đang xem mã QR; "" là link chung
   const text = typed ?? saved;
   const names = useMemo(() => parseNames(text), [text]);
+  const done = useMemo(() => repliedNames(names, replied), [names, replied]);
+  const [onlyWaiting, setOnlyWaiting] = useState(false);
+  const listed = onlyWaiting ? names.filter((n) => !done.has(n)) : names;
+
+  function printSheet() {
+    const sheet = window.open("", "_blank");
+    if (!sheet) return setCopied("loi:in");
+    sheet.document.write(qrSheet(listed.map((name) => ({ name, image: qrImage(guestLink(origin, slug, name)) }))));
+    sheet.document.close();
+    // chờ ảnh QR dựng xong rồi mới mở hộp thoại in
+    Promise.all([...sheet.document.images].map((img) => img.decode().catch(() => {}))).then(() => sheet.print());
+  }
 
   function change(value: string) {
     setTyped(value);
@@ -86,19 +98,28 @@ export function ShareLinks({ slug }: { slug: string }) {
       {names.length > 0 && (
         <>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[14px] text-[#C9BCA6]">{names.length} khách</p>
+            <p className="text-[14px] text-[#C9BCA6]">{names.length} khách · {done.size} đã hồi âm</p>
             <button type="button" className={primary} onClick={() => copy("tat-ca", names.map((n) => `${n}\t${guestLink(origin, slug, n)}`).join("\n"))}>
               {said("tat-ca", "Chép cả danh sách")}
             </button>
           </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className={ghost} aria-pressed={onlyWaiting} onClick={() => setOnlyWaiting(!onlyWaiting)}>
+              {onlyWaiting ? "Xem tất cả khách" : "Chỉ khách chưa hồi âm"}
+            </button>
+            <button type="button" className={ghost} disabled={!listed.length} onClick={printSheet}>{said("in", "In tờ mã QR")}</button>
+          </div>
+          <p className="mt-2 text-[13px] text-[#A89B86]">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm.</p>
           <ul className="mt-4 grid gap-3" aria-label="Link riêng từng khách">
-            {names.map((name) => {
+            {listed.map((name) => {
               const link = guestLink(origin, slug, name);
               return (
                 <li key={name} className={subCard}>
                   <p className="text-[16px] font-medium text-[#F4EDE1] [overflow-wrap:anywhere]">{name}</p>
+                  {done.has(name) && <p className="mt-1 text-[13px] text-[#D9A86C]">Đã hồi âm</p>}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>
+                    {!done.has(name) && <button type="button" className={ghost} onClick={() => copy(`nhac:${name}`, remindMessage(name, link))}>{said(`nhac:${name}`, "Chép lời nhắc")}</button>}
                     <button type="button" className={ghost} onClick={() => copy(`link:${name}`, link)}>{said(`link:${name}`, "Chép link")}</button>
                     <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>
                     <button type="button" className={ghost} aria-expanded={shown === name} onClick={() => setShown(shown === name ? null : name)}>Mã QR</button>

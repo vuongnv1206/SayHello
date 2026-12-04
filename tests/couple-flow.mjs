@@ -288,6 +288,19 @@ try {
     await ownerPage.reload();
     await links.nth(1).waitFor();
 
+    // khách chưa hồi âm: ghép theo tên, lọc được, in tờ mã QR cho đúng nhóm đang xem
+    await ownerPage.fill('#share-names', ['Cô Hoa', 'anh  bình', 'Bác Tư'].join(String.fromCharCode(10)));
+    await ownerPage.getByText('3 khách · 2 đã hồi âm').waitFor();
+    await ownerPage.getByRole('button', { name: 'Chỉ khách chưa hồi âm' }).click();
+    assert.equal(await links.count(), 1);
+    assert.equal(await links.nth(0).getByRole('button', { name: 'Chép lời nhắc' }).count(), 1);
+    const [sheet] = await Promise.all([ownerPage.waitForEvent('popup'), ownerPage.getByRole('button', { name: 'In tờ mã QR' }).click()]);
+    await sheet.locator('figure').first().waitFor();
+    assert.deepEqual(await sheet.locator('figure b').allTextContents(), ['Bác Tư']);
+    assert.ok(await sheet.locator('img').first().evaluate(img => img.decode().then(() => img.naturalWidth > 0)));
+    await sheet.close();
+    await ownerPage.getByRole('button', { name: 'Xem tất cả khách' }).click();
+
     // ẩn một lời chúc: khách không thấy nữa, chủ vẫn thấy và hiện lại được
     const publicNames = async () => (await (await guest.request.get(pub)).json()).wishes.map(w => w.name);
     assert.equal((await publicNames()).length, 3);

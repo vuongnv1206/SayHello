@@ -187,3 +187,4 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Mẫu mới `thiep-noi` (`nang-mai`, `hong-gach`, `troi-trong`): tông sáng, kéo mép bìa để mở cuốn sách giấy nổi; có nút bỏ qua, có thiệp báo hỷ.
 - Ba mẫu mới (Đèn Kéo Quân, Sơn Mài, Thiệp Nổi) đã vào bộ chính; chưa thử trên điện thoại thật. Chờ chủ dự án xem và góp ý.
 - Form tạo thiệp tự điền ngày âm lịch theo ngày dương (`packages/engine/src/lunar.js`); dòng người dùng tự gõ thì giữ nguyên.
+- Trang khách của thiệp: đánh dấu khách đã hồi âm (ghép theo tên), lọc khách chưa hồi âm kèm nút chép lời nhắc, in tờ mã QR theo danh sách đang xem.
