@@ -114,6 +114,7 @@ try {
     await ownerPage.fill('#d0', '2027-10-24T17:30');
     await ownerPage.fill('#v0', 'Nhà hàng Bên Sông');
     assert.equal(await ownerPage.inputValue('#slug'), 'nhat-minh-thanh-truc');
+    assert.equal(await ownerPage.inputValue('#l0'), 'Nhằm ngày 25 tháng 9 năm Đinh Mùi');
     await shot(ownerPage, 'tao-thiep');
     await ownerPage.getByRole('button', { name: 'Tạo thiệp' }).click();
     await ownerPage.waitForURL('**/quan-ly/');
@@ -167,7 +168,7 @@ try {
     const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
     const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
     const page = await guest.newPage();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'den-keo-quan', 'son-mai']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'den-keo-quan', 'son-mai', 'thiep-noi']) {
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
         headers: json,
         data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },

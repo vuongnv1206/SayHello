@@ -5,7 +5,8 @@
   "description": "Bộ máy thiệp: mẫu khai báo cảnh, khe nội dung, hạng chuyển động; dựng HTML được cả trên máy chủ.",
   "type": "module",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./lunar": "./src/lunar.js"
   },
   "scripts": {
     "test": "node --test"

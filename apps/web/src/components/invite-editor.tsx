@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { card, field, fieldGroup, ghost, label, primary, subCard } from "@/components/couple-styles";
 import Link from "next/link";
+import { lunarText } from "@sayhello/engine/lunar";
 
 export type ThemeChoice = { id: string; name: string; poster: string; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
@@ -160,6 +161,9 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   const address = slugTouched ? slug : suggested;
 
   const patchEvent = (i: number, patch: Partial<EventForm>) => setEvents((list) => list.map((e, j) => (j === i ? { ...e, ...patch } : e)));
+  // Ngày âm tự điền theo ngày dương; dòng người dùng tự gõ thì giữ nguyên
+  const patchDate = (i: number, date: string) =>
+    setEvents((list) => list.map((e, j) => (j === i ? { ...e, date, lunar: !e.lunar || e.lunar === lunarText(e.date) ? lunarText(date) : e.lunar } : e)));
   const patchFamily = (i: number, patch: Partial<Family>) => setFamilies((list) => list.map((f, j) => (j === i ? { ...f, ...patch } : f)));
   const patchAccount = (i: number, patch: Partial<(typeof accounts)[number]>) => setAccounts((list) => list.map((a, j) => (j === i ? { ...a, ...patch } : a)));
 
@@ -415,7 +419,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
                   type="datetime-local"
                   required
                   value={e.date}
-                  onChange={(ev) => patchEvent(i, { date: ev.target.value })}
+                  onChange={(ev) => patchDate(i, ev.target.value)}
                   className={`${field} [color-scheme:dark]`}
                 />
               </div>
