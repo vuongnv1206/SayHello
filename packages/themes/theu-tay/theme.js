@@ -5,7 +5,7 @@
 //   lịch khoanh ngày bằng chỉ, album (mỗi khung một ảnh), hồi âm, túi vải mừng cưới, sổ lời chúc, lời cảm ơn.
 // Hình thêu trong art/ vẽ bằng tools/ve-anh.mjs. Bản nhẹ: vòng hoa đủ sẵn, không chuyển động.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, dragOpen, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, dragOpen, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -100,8 +100,9 @@ const NGHI_THUC = 2200;
 function theuBia(el, ctx) {
   const bia = el.querySelector('.tt-bia');
   let hen = [];
+  let huyNoi = () => {};
   const vao = () => { hen.forEach(clearTimeout); hen = []; ctx.open(); };
-  el.querySelector('[data-skip]')?.addEventListener('click', vao);
+  el.querySelector('[data-skip]')?.addEventListener('click', () => { huyNoi(); vao(); });
   const kim = el.querySelector('.tt-keo');
   const mo = () => {
     if (ctx.reduced || !bia) return vao();
@@ -115,6 +116,8 @@ function theuBia(el, ctx) {
         burst(ctx, r.left + r.width / 2 + Math.cos(a) * r.width * .41, r.top + r.height * .53 + Math.sin(a) * r.width * .41, { colors: CHI, count: 9, size: 9, spread: 70 });
       }, i * 270));
     }
+    // khung thêu xong thì trượt về đúng chỗ ở màn đầu, ảnh cưới hiện trong lòng khung
+    huyNoi = noiCanh(bia, el.querySelector('.tt-khung'), document.querySelector('.theme-theu-tay #thiep .tt-dau-khung .tt-khung'), { tre: NGHI_THUC - 1000, lau: 950, an: [...bia.querySelectorAll('.tt-bia-dau, .tt-bia-ngay, .tt-chan, .tt-keo')] });
     hen.push(setTimeout(vao, NGHI_THUC));
   };
   el.querySelector('[data-open]')?.addEventListener('click', mo);
@@ -175,6 +178,7 @@ const chuDe = (id, name, desc, m) => ({
     '--sh-foil': '#b8914e', '--sh-soft': 'rgba(92, 66, 40, .26)', '--sh-panel': m.surface,
     '--sh-font-display': "'Cormorant Garamond', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--tt-la': m.la, '--tt-vai2': m.vai2, '--tt-nhan': m.nhan,
+    '--tt-dam': m.dam, '--tt-muc': m.accent, '--tt-muc-chu': m.ink, '--tt-muc-la': m.la, '--tt-muc-nhan': m.nhan,
   },
 });
 
@@ -200,9 +204,9 @@ export default defineTheme({
     reducedFallback: 'instant-fade',
   },
   topics: [
-    chuDe('lua-nga', 'Chỉ đỏ gạch', 'Vải lanh ngà, chỉ đỏ gạch và hồng đào, lá xanh rêu.', { bg: '#ede3d2', surface: '#fbf6ec', ink: '#46362c', accent: '#963833', la: '#47603f', vai2: '#e3d6bf', nhan: '#6b4c2a' }),
-    chuDe('lua-dao', 'Chỉ hồng đào', 'Vải hồng phấn, chỉ hồng đậm và cam đào.', { bg: '#f6e4de', surface: '#fff8f4', ink: '#4a2f31', accent: '#973652', la: '#4d6547', vai2: '#efd3cb', nhan: '#8a4f4a' }),
-    chuDe('lua-xanh', 'Chỉ lam', 'Vải xám xanh nhạt, chỉ lam và trắng, điểm vàng.', { bg: '#e3e8e1', surface: '#f9faf4', ink: '#24363f', accent: '#27496e', la: '#3b5d4f', vai2: '#d3ddd8', nhan: '#5f5b36' }),
+    chuDe('lua-nga', 'Chỉ đỏ gạch', 'Vải lanh ngà, chỉ đỏ gạch và hồng đào, lá xanh rêu.', { dam: '#17433a', bg: '#ede3d2', surface: '#fbf6ec', ink: '#46362c', accent: '#963833', la: '#47603f', vai2: '#e3d6bf', nhan: '#6b4c2a' }),
+    chuDe('lua-dao', 'Chỉ hồng đào', 'Vải hồng phấn, chỉ hồng đậm và cam đào.', { dam: '#4d2c33', bg: '#f6e4de', surface: '#fff8f4', ink: '#4a2f31', accent: '#973652', la: '#4d6547', vai2: '#efd3cb', nhan: '#8a4f4a' }),
+    chuDe('lua-xanh', 'Chỉ lam', 'Vải xám xanh nhạt, chỉ lam và trắng, điểm vàng.', { dam: '#1d3453', bg: '#e3e8e1', surface: '#f9faf4', ink: '#24363f', accent: '#27496e', la: '#3b5d4f', vai2: '#d3ddd8', nhan: '#5f5b36' }),
   ],
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },
   slots: {
@@ -300,9 +304,9 @@ export default defineTheme({
         const am = amCua(ctx);
         const { hero } = chiaAnh(ctx);
         return html`
-        ${hinh('goc', 'tt-goc g3')}${hinh('goc', 'tt-goc g4')}
+        ${hinh('goc', 'tt-goc g1')}${hinh('goc', 'tt-goc g2')}
         <div class="tt-dau${hero ? '' : ' khong-anh'}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <div class="tt-dau-khung tt-r r-xoay">
+          <div class="tt-dau-khung">
             ${hero ? khungAnh(hero, `Ảnh cưới của ${n.first} và ${n.second}`, 'lon') : khung(hinh('hy'), 'lon')}
           </div>
           <div class="tt-dau-chu">

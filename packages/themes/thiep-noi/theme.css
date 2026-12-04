@@ -426,3 +426,9 @@ html[data-motion="lite"] .theme-thiep-noi .tn-nen { display: none; }
 @media (orientation: portrait) and (max-height: 600px) {
   .theme-thiep-noi .tn-sach { width: min(70vw, (100svh - 292px) * .72); }
 }
+
+/* Máy tính: tranh chú rể, cô dâu lớn hơn để thấy rõ gương mặt */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-thiep-noi .tn-nguoi .tn-anh { width: min(100%, 580px, 80svh); }
+  .theme-thiep-noi .tn-nguoi .tn-the p:not(.tn-ho-ten):not(.tn-vai) { font-size: 18px; }
+}

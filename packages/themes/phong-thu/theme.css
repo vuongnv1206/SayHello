@@ -710,3 +710,9 @@ html[data-motion="lite"] .theme-phong-thu :is([data-troi], .lop) { translate: no
   .theme-phong-thu .bo { width: min(80cqw, 80cqh); }
 }
 .theme-phong-thu .dau-chu .kicker { font-size: 13px; letter-spacing: .16em; padding-left: .16em; }
+
+/* Máy tính: chân dung chú rể, cô dâu lớn hơn để thấy rõ gương mặt */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-phong-thu .chan-dung { width: min(30vw, 420px, 54svh); }
+  .theme-phong-thu .nguoi .ly-lich p { font-size: 18px; }
+}

@@ -15,6 +15,8 @@ import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
 import khanVoanDemo from "../../../../packages/themes/khan-voan/demo.json";
 import mamQuaTheme from "../../../../packages/themes/mam-qua/theme.js";
 import mamQuaDemo from "../../../../packages/themes/mam-qua/demo.json";
+import menLamTheme from "../../../../packages/themes/men-lam/theme.js";
+import menLamDemo from "../../../../packages/themes/men-lam/demo.json";
 import phongThuTheme from "../../../../packages/themes/phong-thu/theme.js";
 import phongThuDemo from "../../../../packages/themes/phong-thu/demo.json";
 import sonMaiTheme from "../../../../packages/themes/son-mai/theme.js";
@@ -79,6 +81,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: mamQuaDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/mam-qua/",
     preview: "/_e/themes/mam-qua/images/xem-truoc.jpg",
+  },
+  "men-lam": {
+    id: "men-lam",
+    theme: menLamTheme as unknown as ThemeSpec,
+    demo: menLamDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/men-lam/",
+    preview: "/_e/themes/men-lam/images/xem-truoc.jpg",
   },
   "phong-thu": {
     id: "phong-thu",

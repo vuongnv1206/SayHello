@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-men-lam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu men-lam",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

@@ -55,10 +55,11 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
     for (const el of document.querySelectorAll('.sh-roi i')) {
       const r = el.getBoundingClientRect();
       const dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y, far = Math.hypot(dx, dy);
-      if (far > 90 || performance.now() - (dodged.get(el) ?? -Infinity) < 900) continue;
+      if (far > 135 || performance.now() - (dodged.get(el) ?? -Infinity) < 650) continue;
       dodged.set(el, performance.now());
-      const k = 70 / (far || 1);
-      el.animate([{ translate: '0 0' }, { translate: `${(dx * k).toFixed(0)}px ${(dy * k - 20).toFixed(0)}px`, offset: .3 }, { translate: '0 0' }], { duration: 1300, easing: 'ease-out' });
+      // càng sát con trỏ càng văng xa, kèm xoay một vòng cho thấy rõ là vừa bị chạm
+      const k = (70 + (1 - far / 135) * 80) / (far || 1);
+      el.animate([{ translate: '0 0', scale: 1 }, { translate: `${(dx * k).toFixed(0)}px ${(dy * k - 28).toFixed(0)}px`, scale: 1.35, offset: .26 }, { translate: '0 0', scale: 1 }], { duration: 1500, easing: 'cubic-bezier(.2, .75, .3, 1)' });
     }
   };
 

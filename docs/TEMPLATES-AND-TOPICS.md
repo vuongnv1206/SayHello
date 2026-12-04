@@ -1,12 +1,12 @@
-# Danh mục 14 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
+# Danh mục 15 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, luôn lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*), tránh trùng lặp khuôn mẫu và tránh sến.
 
 ---
 
-## 1. Danh mục 14 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 15 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 14 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 15 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -28,8 +28,9 @@ Toàn bộ 14 mẫu dưới đây đều được đồng bộ tự động qua 
 | 12 | **Sơn Mài** `son-mai` | `custom` · `700ms` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` | Mài lớp sơn then bằng chạm/lướt để tranh đôi hạc vỏ trứng và tên hai người hiện dần trên nền trăng thếp vàng. |
 | 13 | **Thiệp Nổi** `thiep-noi` | `folio` · `600ms` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` | Tông sáng kiểu sách giấy cắt nổi (pop-up): kéo mép lật bìa, phố cổ và đôi uyên ương áo dài dựng lên từng lớp. |
 | 14 | **Thêu Tay** `theu-tay` | `scroll` · `600ms` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh và khung thêu gỗ: cầm kim kéo xuống, vòng hoa thêu đắp hiện dần quanh tên, chữ hỷ thêu chỉ, nhãn vải khâu viền cho từng buổi lễ. |
+| 15 | **Men Lam** `men-lam` | `scroll` · `600ms` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam: vuốt ngang cho đĩa xoay, nét men loang từ lòng đĩa ra quanh chữ hỷ; ảnh trong đĩa sứ và tấm vòm, mỗi buổi lễ một viên gạch men. |
 
-*(Tất cả 14 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 15 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 

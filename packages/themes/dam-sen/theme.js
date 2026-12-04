@@ -159,12 +159,13 @@ function bia(el, ctx, nhip, hat) {
     const t = MO.chay ? MO.t : 0;
     const no = doan(t, .12, 2.55), may = doan(t, .2, 2.6), moc = ctx.reduced ? 1 : em(kep((MO.sinh - .5) / 1.9, 0, 1));
     const tho = Math.sin(gio * 1.25);
-    const don = lerp(G.don, Math.min(G.W / 1.9, G.H / 1.9), may) * (1 + tho * .006 * (1 - no));
+    const don = lerp(G.don * .72, Math.min(G.W / 1.9, G.H / 1.9), may) * (1 + tho * .006 * (1 - no));
     const x = lerp(G.bx, G.W / 2, may), y = lerp(G.by + (1 - moc) * G.don * .55 + tho * 2.2, G.H * .62, may);
-    const nghieng = lerp(.16, .86, may);
-    const nghi = (.13 + .018 * Math.sin(gio * .9) + MO.gan * .09) * (1 - may);
+    const nghieng = lerp(.46, .86, may);
+    // Trên bìa sen đã hé nở (chủ dự án không thích búp đóng kín); mở thiệp thì nở trọn
+    const nghi = .6 + .015 * Math.sin(gio * .9) + MO.gan * .08;
     sen.ve({
-      no: Math.max(nghi * moc, no), co: [G.W, G.H], dpr: Math.min(MO.net, devicePixelRatio || 1), tam: [x, y], don, nghieng,
+      no: nghi * moc + (1 - nghi * moc) * no, co: [G.W, G.H], dpr: Math.min(MO.net, devicePixelRatio || 1), tam: [x, y], don, nghieng,
       xoay: .22 + Math.sin(gio * .42) * .17 * (1 - may) + may * .75,
       sang: doan(t, .9, 3.2) * .62 + (1 - no) * (.12 + .08 * tho + MO.gan * .3), gio, cuong: .2, guong: lerp(-.17, -.09, may),
     });
@@ -496,7 +497,7 @@ export default defineTheme({
             <div class="nuoc-gon"></div>
             ${lopLa('sau')}
             <div class="hao"></div>
-            <div class="bia-sen">${art('sen-bup', 'sen-thay')}</div>
+            <div class="bia-sen">${art('sen-no', 'sen-thay')}</div>
             <div class="loe-nhuy"></div>
             ${lopLa('truoc')}
             <i class="lieu trai"></i><i class="lieu phai"></i>
@@ -540,6 +541,7 @@ export default defineTheme({
         return html`
         <div class="ds-phan ds-dau" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
           ${netVang()}
+          <div class="dau-dam" aria-hidden="true">${art('sen-no', 'sen-dau')}</div>
           <div class="tam-thiep${hero ? '' : ' khong-anh'}">
             ${bonGoc()}
             <p class="kicker">${t.dauTrang || t.ceremony}</p>

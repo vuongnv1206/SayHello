@@ -16,6 +16,16 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: rgba(217, 168, 108, 0.35) #14110f;
+  scrollbar-width: thin;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 body {

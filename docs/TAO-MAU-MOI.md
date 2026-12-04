@@ -157,6 +157,10 @@ export default composeInvitation({
 
 ---
 
+**Sau khi chuyển mẫu vào `packages/themes/`:** chạy `npm install --package-lock-only` và commit `package-lock.json`; thiếu bước này `npm ci` trên CI và Vercel sẽ hỏng.
+
+**Bìa và màn đầu phải là một tấm thiệp:** cùng nền, cùng vật chính; vật trên bìa nên chuyển tiếp vào màn đầu (`noiCanh`). Ảnh cô dâu, chú rể trên máy tính rộng từ khoảng 380px.
+
 ## 7. Làm mẫu song song (nhiều người, nhiều tác tử)
 
 Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không sửa `packages/engine/`, `apps/`, `tests/`, tài liệu chung hay mẫu của người khác; cần đổi phần chung thì ghi yêu cầu vào báo cáo.

@@ -14,6 +14,7 @@ export { perform } from './perform.js';
 export { dragOpen, parallax } from './gesture.js';
 export { hoverFx, burst } from './hover.js';
 export { touchFx, TOUCH_SHAPES } from './touch.js';
+export { noiCanh } from './handoff.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';
 export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, MAX_CONTENT_BYTES } from './invite-input.js';

@@ -61,13 +61,12 @@
   ],
   "images": {
     "hero": "images/anh1.jpg",
+    "groom": "images/anh4.jpg",
+    "bride": "images/anh5.jpg",
     "thanks": "images/anh6.jpg",
     "album": [
-      "images/anh1.jpg",
       "images/anh2.jpg",
-      "images/anh3.jpg",
-      "images/anh4.jpg",
-      "images/anh5.jpg"
+      "images/anh3.jpg"
     ],
     "preview": "images/xem-truoc.jpg"
   },

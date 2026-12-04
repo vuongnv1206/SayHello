@@ -271,3 +271,65 @@ html:not([data-motion="lite"]) .theme-theu-tay form.sh-xong { animation: tt-xong
 /* Chỉ chuyển mượt lúc vào; lúc rời màn hình thì ẩn ngay */
 .theme-theu-tay .sh-scene form.sh-san:not(.sh-dien) > * { transition: none; }
 html:not([data-motion="lite"]) .theme-theu-tay .sh-scene .tt-r.sh-cho:not(.sh-hien) { transition: none; }
+
+/* ============ Tấm nền đậm: nền men / lụa thẫm xen nền sáng, chữ nhũ vàng, hoa góc ============ */
+.theme-theu-tay { --tt-url-goc: url("art/goc-lua-nga.webp"); --tt-url-bong: url("art/bong-lua-nga.webp"); }
+html[data-topic="lua-dao"] .theme-theu-tay { --tt-url-goc: url("art/goc-lua-dao.webp"); --tt-url-bong: url("art/bong-lua-dao.webp"); }
+html[data-topic="lua-xanh"] .theme-theu-tay { --tt-url-goc: url("art/goc-lua-xanh.webp"); --tt-url-bong: url("art/bong-lua-xanh.webp"); }
+.theme-theu-tay :is(.tt-bia, #thiep, #hai-nguoi, #lich, #album, #mung-cuoi, #cam-on) { --sh-bg: var(--tt-dam); --sh-ink: #f6f0e0; --sh-accent: #f3d894; --sh-accent-ink: #2a1d08; --sh-soft: rgba(255, 236, 190, .34); --tt-nhan: #ebcd86; --tt-la: #f0ddab; color: var(--sh-ink); }
+.theme-theu-tay :is(.tt-bia, .sh-scene:is(.tt-bia, #thiep, #hai-nguoi, #lich, #album, #mung-cuoi, #cam-on)) { background-color: var(--tt-dam); background-image: radial-gradient(90% 60% at 50% 34%, rgba(255, 232, 176, .2), transparent 68%), url("art/vai.webp"); background-size: 100% 100%, 200px; background-blend-mode: normal, multiply; isolation: isolate; box-shadow: inset 0 0 0 9px var(--tt-dam), inset 0 0 0 10px rgba(226, 190, 108, .75), inset 0 0 0 14px var(--tt-dam), inset 0 0 0 15px rgba(226, 190, 108, .34); }
+.theme-theu-tay .sh-scene:is(.tt-bia, #thiep, #hai-nguoi, #lich, #album, #mung-cuoi, #cam-on)::after, .theme-theu-tay .tt-bia::after { content: ""; position: absolute; inset: 14px; z-index: -1; pointer-events: none; background: var(--tt-url-bong) no-repeat right -34px top -26px / clamp(120px, 20vw, 300px), var(--tt-url-bong) no-repeat left -52px bottom -40px / clamp(130px, 22vw, 330px); opacity: .9; }
+.theme-theu-tay #hai-nguoi::after { opacity: .75; }
+/* thẻ sáng đặt trên nền đậm giữ lại mực màu của chủ đề */
+.theme-theu-tay :is(.tt-long, .tt-nhan-vai, .tt-vien, .sh-wish, .sh-cd .u) { --sh-ink: var(--tt-muc-chu); --sh-accent: var(--tt-muc); --sh-accent-ink: #fbfaf3; --sh-soft: rgba(70, 60, 50, .26); --tt-nhan: var(--tt-muc-nhan); --tt-la: var(--tt-muc-la); color: var(--sh-ink); }
+.theme-theu-tay :is(.tt-bia, #thiep, #hai-nguoi, #lich, #album, #mung-cuoi, #cam-on) :is(.tt-doi, h2, .tt-ho-ten) { text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.theme-theu-tay :is(.tt-bia, #thiep, #hai-nguoi, #lich, #album, #mung-cuoi, #cam-on) :is(.tt-long, .tt-nhan-vai, .tt-vien, .sh-wish, .sh-cd .u) :is(.tt-doi, h2, .tt-ho-ten) { text-shadow: none; }
+
+/* ============ Máy tính: chữ, ảnh và thẻ lớn cho vừa màn rộng ============ */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-theu-tay .sh-scene p { font-size: 18px; }
+  .theme-theu-tay .sh-scene p.tt-kicker { font-size: 15px; }
+  .theme-theu-tay .tt-tieu { max-width: 780px; margin-bottom: 36px; }
+  .theme-theu-tay .sh-scene .tt-tieu h2 { font-size: clamp(54px, 5vw, 76px); }
+  .theme-theu-tay .tt-khoi { max-width: 820px; gap: 18px; }
+  .theme-theu-tay .tt-khoi .tt-cap { font-size: 62px; }
+  .theme-theu-tay .tt-hai-ho { gap: 34px; }
+  .theme-theu-tay .tt-hai-ho .tt-nhan-vai { max-width: none; }
+  .theme-theu-tay .tt-hai-nguoi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 110px; max-width: 1140px; }
+  .theme-theu-tay .tt-nguoi > .tt-r:first-child { width: min(40vw, 500px, 66svh); }
+  .theme-theu-tay .sh-scene .tt-nguoi-chu .tt-ho-ten { font-size: clamp(50px, 4.4vw, 68px); }
+  .theme-theu-tay .tt-ds-le { max-width: 1140px; gap: 40px; }
+  .theme-theu-tay .tt-buoi-le { width: min(100%, 500px); }
+  .theme-theu-tay .tt-le p.tt-gio { font-size: 60px; }
+  .theme-theu-tay .sh-scene .tt-le h3 { font-size: 32px; }
+  .theme-theu-tay .tt-lich { width: min(100%, 520px); }
+  .theme-theu-tay .sh-scene .sh-cal-grid { font-size: 19px; }
+  .theme-theu-tay .sh-scene .sh-cd .u { width: 104px; height: 110px; }
+  .theme-theu-tay .sh-scene .sh-cd b { font-size: 44px; }
+  .theme-theu-tay .sh-scene .sh-cd span { font-size: 15px; }
+  .theme-theu-tay .tt-tam { width: min(100%, 580px, 74svh); }
+  .theme-theu-tay .tt-giay { max-width: 600px; }
+  .theme-theu-tay .tt-tui { width: min(100%, 400px); }
+  .theme-theu-tay .tt-qr { width: 240px; height: 240px; }
+  .theme-theu-tay .sh-scene .sh-wishes { width: min(100%, 640px); }
+  .theme-theu-tay .tt-cuoi { width: min(86%, 460px, 62svh); }
+  .theme-theu-tay .sh-scene .tt-ky { font-size: min(900px / var(--dai), 76px); }
+}
+
+/* tấm nền sáng cũng viền nhũ và có hoa góc để không trống */
+.theme-theu-tay .sh-scene:is(#loi-moi, #thoi-gian, #xac-nhan, #loi-chuc) { isolation: isolate; box-shadow: inset 0 0 0 9px transparent, inset 0 0 0 10px rgba(168, 128, 52, .55); }
+.theme-theu-tay .sh-scene:is(#loi-moi, #thoi-gian, #xac-nhan, #loi-chuc)::after { content: ""; position: absolute; inset: 14px; z-index: -1; pointer-events: none; background: var(--tt-url-goc) no-repeat left -14px top -14px / clamp(120px, 22vw, 330px), var(--tt-url-bong) no-repeat right -40px bottom -34px / clamp(110px, 19vw, 290px); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-theu-tay .tt-bia .tt-chan { width: min(100%, 520px); gap: 8px; }
+  .theme-theu-tay .tt-bia .tt-chan p { font-size: 20px; }
+  .theme-theu-tay .tt-bia .tt-moi b { font-size: 40px; }
+  .theme-theu-tay .tt-bia .tt-nut { min-height: 58px; padding: 0 52px; font-size: 19px; }
+  .theme-theu-tay .tt-bia .tt-kicker { font-size: 17px; }
+  .theme-theu-tay .tt-bia .tt-bia-ngay { font-size: 32px; }
+  .theme-theu-tay .tt-bia .tt-bia-ten .tt-doi { flex-direction: column; align-items: center; font-size: min(880px / var(--dai), 10.4svh); line-height: 1.2; }
+}
+.theme-theu-tay #thiep .tt-goc { z-index: 0; pointer-events: none; }
+.theme-theu-tay #thiep .tt-dau { z-index: 1; }
+/* lòng khung là tấm vải ngà: chữ trong khung luôn đứng trên nền sáng */
+.theme-theu-tay .tt-long { background-color: rgb(250 244 232 / .92); }

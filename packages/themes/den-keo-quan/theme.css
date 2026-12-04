@@ -423,3 +423,11 @@ html[data-topic="giay-nga"] .theme-den-keo-quan .dk-chan-lang i { filter: none; 
   .theme-den-keo-quan .dk-bia-dau::before { content: ""; position: absolute; inset: 0 -50vw -26px; z-index: -1; background: linear-gradient(180deg, var(--sh-bg) 72%, transparent); opacity: .9; pointer-events: none; }
 }
 .theme-den-keo-quan .dk-goi { color: var(--sh-ink); }
+
+/* Máy tính: ảnh chú rể, cô dâu lớn hơn để thấy rõ gương mặt */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-den-keo-quan .dk-hai-nha { max-width: 1120px; gap: 96px; }
+  .theme-den-keo-quan .dk-treo .dk-khung { width: min(30vw, 420px, 56svh); }
+  .theme-den-keo-quan .dk-nguoi, .theme-den-keo-quan .dk-nguoi.phai .dk-the p { font-size: 18px; }
+  .theme-den-keo-quan .dk-nguoi .dk-the p { font-size: 18px; }
+}

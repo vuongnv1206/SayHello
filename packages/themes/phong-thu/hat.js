@@ -56,6 +56,7 @@ export function taoHat(ctx) {
       const h = ds[i];
       h.tuoi += dt; h.vy += h.g * dt; h.vx *= h.can ** (dt * 60); h.vy *= h.can ** (dt * 60);
       h.x += (h.vx + Math.sin(h.tuoi * 1.3 + h.pha) * 16) * dt; h.y += h.vy * dt; h.quay += h.vq * dt; h.lat += h.vl * dt;
+      if (h.dax || h.day) { h.x += h.dax * dt; h.y += h.day * dt; const m = Math.exp(-dt * 4); h.dax *= m; h.day *= m; if (Math.abs(h.dax) + Math.abs(h.day) < 2) h.dax = h.day = 0; }
       if (h.tuoi > h.song || h.y > H + 40 || h.y < -80 || h.x < -60 || h.x > W + 60) { ds.splice(i, 1); continue; }
       const con = Math.max(0, Math.min(1, (h.song - h.tuoi) * 1.8, h.tuoi * (h.nen ? 1.4 : 12)));
       const sang = h.loai === 'sang';
@@ -69,6 +70,22 @@ export function taoHat(ctx) {
     else chay = false;
   }
   const bat = () => { if (!chay && !tat) { chay = true; truoc = performance.now(); requestAnimationFrame(khung); } };
+
+  // Con trỏ hay ngón tay lướt qua: hạt gần đó văng ra xa rồi rơi tiếp, giống hạt rơi của bộ máy
+  const day = (px, py, tam = 135) => {
+    if (tat || ctx.data?.effects === false || ctx.root?.dataset?.fx === 'off') return;
+    for (const h of ds) {
+      if (h.loai === 'sang') continue;
+      const dx = h.x - px, dy = h.y - py, xa = Math.hypot(dx, dy);
+      if (xa >= tam) continue;
+      const luc = (1 - xa / tam) * 520;
+      h.dax = dx / (xa || 1) * luc; h.day = dy / (xa || 1) * luc - luc * .35;
+    }
+  };
+  addEventListener('pointermove', e => day(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchmove', e => { const c = e.touches?.[0]; if (c) day(c.clientX, c.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => day(e.clientX, e.clientY, 180), { passive: true });
+
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') { tat = true; removeEventListener('resize', coLai); cv.remove(); } });
 
   return {

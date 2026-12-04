@@ -152,7 +152,7 @@
 .theme-mam-qua .b-ngay span { text-transform: uppercase; font-size: .86em; letter-spacing: .2em; }
 .theme-mam-qua .b-ngay b { font: 700 1.35em/1.3 var(--co); color: var(--vang); font-variant-numeric: lining-nums; padding-left: 12px; border-left: 1px solid rgb(240 205 122 / .6); }
 .theme-mam-qua .b-san { grid-area: san; position: relative; z-index: 1; min-height: 0; container-type: size; display: grid; place-content: center; }
-.theme-mam-qua .b-san .san { --r: min(106cqw, 110cqh, 900px); width: var(--r); margin-inline: calc((100cqw - var(--r)) / 2); }
+.theme-mam-qua .b-san .san { --r: min(84cqw, 88cqh, 700px); width: var(--r); margin-inline: calc((100cqw - var(--r)) / 2); }
 .theme-mam-qua .b-chan { grid-area: chan; position: relative; z-index: 3; background: linear-gradient(transparent, rgb(4 26 28 / .88) 22px); padding: 0 14px max(10px, env(safe-area-inset-bottom)); min-width: 0; }
 .theme-mam-qua .b-moi { font-size: 13px; line-height: 1.4; color: var(--nga-sam); }
 .theme-mam-qua .b-khach { font: 700 clamp(21px, 3.4svh, 28px)/1.25 var(--co); color: var(--vang-sang); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -424,7 +424,7 @@
   .theme-mam-qua .b-nut { margin-top: 2.4svh; gap: 8px; }
   .theme-mam-qua .b-san { z-index: 1; }
   .theme-mam-qua .mq-bia .canh.trai { opacity: .95; }
-  .theme-mam-qua .b-san .san { --r: min(90cqw, 94cqh, 980px); --nap-x: -40%; --nap-y: -31%; --phong: .98; --ha: 10%; }
+  .theme-mam-qua .b-san .san { --r: min(66cqw, 70cqh, 700px); --nap-x: -40%; --nap-y: -31%; --phong: .98; --ha: 10%; }
   .theme-mam-qua .mq-bia.mo .b-san { translate: -18vw 0; transition: translate 1.4s var(--em) .9s; }
 
   .theme-mam-qua .mq-phan { padding: 116px 5vw 110px; }
@@ -470,7 +470,7 @@
   .theme-mam-qua .b-dau h2 { font-size: 31px; }
   .theme-mam-qua .b-dau h2 .ten { flex-direction: row; flex-wrap: wrap; }
   .theme-mam-qua .b-dau h2 .ten i { margin: 0; }
-  .theme-mam-qua .b-san .san { --r: min(100cqw, 104cqh); translate: 0 -3%; }
+  .theme-mam-qua .b-san .san { --r: min(82cqw, 86cqh); translate: 0 -3%; }
   .theme-mam-qua .b-moi { display: none; }
   .theme-mam-qua .b-khach { font-size: 19px; -webkit-line-clamp: 1; }
   .theme-mam-qua .b-khach::before { content: "Kính mời "; font: 400 13px var(--f); color: var(--nga-sam); }

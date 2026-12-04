@@ -11,6 +11,7 @@ Thư mục này lưu lại các đợt nghiên cứu, brainstorm thẩm mỹ và
 | `y-tuong-cuoi-duong-dai.md` | 30/11/2026 | **Lịch sử (đã triển khai phần chọn):** Hỷ Khối, Giờ Lành, Khăn Voan đã thành mẫu chính trong `packages/themes/`. |
 | `y-tuong-tuong-tac.md` | 30/11/2026 | **Lịch sử (đã triển khai phần chọn):** Tháp Ly, Đường Rước Dâu, Vườn Trắng đã thành mẫu chính trong `packages/themes/`. |
 | `de-xuat-mo-rong-san-pham.md` | 02/12/2026 | **Đã triển khai phần lớn tính năng sản phẩm** (xem tóm tắt bên dưới); còn một số ý tưởng mẫu mới & nâng cấp UX để ngỏ. |
+| `y-tuong-thiep-moi.md` | 04/12/2026 | **Kho ý tưởng làm dần:** 8 chủ đề thiệp cưới mới (không trùng 15 mẫu cũ) và hiệu ứng **Lời chúc bay** cho bộ máy. |
 
 ## Tình trạng triển khai
 

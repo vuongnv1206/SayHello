@@ -102,6 +102,7 @@ export default composeInvitation({
   - `perform` — lớp diễn thứ hai cho tiêu đề, lịch, đếm ngược, form hồi âm và trạng thái gửi xong.
   - `dragOpen`, `parallax` — kéo tay mở thiệp và hiệu ứng chiều sâu theo con trỏ trên bìa.
   - `hoverFx`, `burst`, `touchFx`, `TOUCH_SHAPES` — hiệu ứng theo chuột và chạm cho mọi thiệp.
+  - `noiCanh(bia, nguon, dich, { tre, lau, an })` (`handoff.js`) — cuối nghi thức mở, vật chính trên bìa bay vào đúng chỗ ở màn đầu để hai cảnh liền mạch; trả về hàm huỷ cho nút bỏ qua. Phần tử đích không được gắn `reveal()`.
 - **Kiểm tra dữ liệu đầu vào (`guest-input.js`, `invite-input.js`):** `parseGuestInput`, `isInviteSlug`, `parseInvitationInput`, `buildInviteData`, `BANKS`, `MAX_EVENTS`, `MAX_INVITATIONS`, `MUSIC_TRACKS`, `MAX_CONTENT_BYTES`.
 - **Mức chuyển động & WebGL (`tier.js`, `client/stage3d.js`):** `pickMotion`, `MOTION`, `measureFps`, `bindContextLoss`. Các cảnh 3D dùng chung hạ tầng tại `@sayhello/engine/client/stage3d.js` (`loadThree`, `createLife`, `makeRenderer`, `createPost`, `createPhotoLoader`, `clonePlate`, `scrollStops`, `fpsGuard`, `barOnly`, `recoverContext`, `startLoop`, `disposeScene`).
 

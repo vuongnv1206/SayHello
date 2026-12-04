@@ -25,8 +25,8 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (04/12/2026)
 
-- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**14 mẫu**), `supabase/`, `tests/`.
-- **14 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 14 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
+- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**15 mẫu**), `supabase/`, `tests/`.
+- **15 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 15 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
 - **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
 - **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (17 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
 
@@ -35,7 +35,20 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 - `theu-tay`: bìa là khung thêu gỗ mang tên hai người, cầm kim kéo xuống thì vòng hoa thêu hiện dần; ba màu chỉ `lua-nga`, `lua-dao`, `lua-xanh`. Có đủ thiệp báo hỷ, ăn hỏi, cảm ơn. Xếp tạm vào nhóm mẫu cao cấp (chờ chủ dự án xác nhận).
 - Hình thêu vẽ bằng `packages/themes/theu-tay/tools/ve-anh.mjs`; ảnh bìa xem trước chụp bằng `tools/chup-bia.mjs`.
 - Đã chạy đạt: `npm test`, lint, typecheck, build, `test:api`, `test:couple`, `preview-theme` 14/14, smoke 14 mẫu, E2E 285/285.
-- Tiếp theo: mẫu Men Lam.
+- Tiếp theo là Men Lam (mục trên).
+
+## 04/12/2026: mẫu thứ 15, Men Lam
+
+- `men-lam`: bìa là đĩa men trắng, vuốt ngang cho đĩa xoay, nét lam loang dần; ba lò men `lam-co`, `men-ngoc`, `men-nau`. Đủ thiệp báo hỷ, ăn hỏi, cảm ơn. Xếp tạm vào nhóm mẫu cao cấp (chờ chủ dự án xác nhận).
+- Hình gốm vẽ bằng `packages/themes/men-lam/tools/ve-anh.mjs`.
+
+## 04/12/2026: sửa theo góp ý của chủ dự án
+
+- Men Lam, Thêu Tay: thêm tấm nền đậm (men lam thẫm, lụa xanh thẫm) xen nền sáng, chữ nhũ vàng, hoa góc; đĩa / khung thêu trên bìa bay thẳng vào màn đầu và hiện ảnh trong lòng.
+- Ảnh chú rể, cô dâu trên máy tính lớn hơn (Men Lam, Thêu Tay, Đèn Kéo Quân, Phong Thư, Đầm Sen, Thiệp Nổi).
+- Đầm Sen: bìa là đoá sen hé nở thay cho búp đóng; màn đầu giữ đầm sen. Mâm Quả: thu nhỏ tráp.
+- Cánh hoa dạt theo chuột mạnh và rõ hơn; Mâm Quả, Phong Thư (hạt canvas) cũng dạt.
+- Ý kiến cho agy: `quat-lua` đang làm dở, chưa nằm trong lần commit này.
 
 ## Việc đang mở & Chờ chủ dự án
 

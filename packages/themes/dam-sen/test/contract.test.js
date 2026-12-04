@@ -32,11 +32,11 @@ test('dam-sen contract: required features sit in scenes, headings are plain wedd
   assert.match(scene(page, 'thiep'), /href="#xac-nhan"><span>Xác nhận tham dự</);
 });
 
-test('cover: a closed lotus with a long opening ritual and a skip button', () => {
+test('cover: a half-open lotus with a long opening ritual and a skip button', () => {
   const cover = gate(render(demo));
   assert.match(cover, /<button[^>]*\bdata-open\b[^>]*\bdata-ritual\b[^>]*><span>Mở thiệp</);
   assert.match(cover, /<button[^>]*\bdata-skip\b[^>]*>Xem thiệp ngay</);
-  assert.match(cover, /class="ds-a a-sen-bup sen-thay"/);
+  assert.match(cover, /class="ds-a a-sen-no sen-thay"/);
   assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
 });
 

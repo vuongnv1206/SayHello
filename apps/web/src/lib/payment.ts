@@ -2,7 +2,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 // Mỗi tấm thiệp là một sản phẩm, tính năng như nhau; chỉ giá khác theo mẫu. Mẫu nằm trong danh sách này tính giá cao cấp.
-export const PREMIUM_THEMES: readonly string[] = ["mam-qua", "phong-thu", "dam-sen", "den-keo-quan", "son-mai", "thiep-noi", "theu-tay"];
+export const PREMIUM_THEMES: readonly string[] = ["mam-qua", "phong-thu", "dam-sen", "den-keo-quan", "son-mai", "thiep-noi", "theu-tay", "men-lam"];
 
 export const priceOf = (cfg: PaymentConfig, theme: string) => (PREMIUM_THEMES.includes(theme) ? cfg.premiumPrice : cfg.price);
 

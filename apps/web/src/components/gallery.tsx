@@ -122,9 +122,13 @@ function CompareDialog({
   );
 }
 
+const PAGE_SIZE = 12;
+
 export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const { names } = useNames();
   const [filter, setFilter] = useState<FilterId>("all");
+  const [page, setPage] = useState(1);
+  const [showAll, setShowAll] = useState(false);
   const [announceMode, setAnnounceMode] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
@@ -133,6 +137,19 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
     () => (filter === "all" ? themes : themes.filter((t) => t.tags.includes(filter))),
     [themes, filter]
   );
+
+  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const displayed = useMemo(
+    () => (showAll ? visible : visible.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)),
+    [visible, showAll, safePage]
+  );
+
+  function goToPage(next: number) {
+    setShowAll(false);
+    setPage(next);
+    document.getElementById("mau")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   const togglePick = (id: string) => {
     setPicked((current) => {
@@ -151,8 +168,8 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
   return (
     <>
-      <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5 sm:flex-row sm:px-5">
-        <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Lọc mẫu thiệp">
+      <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Lọc mẫu thiệp">
           {FILTERS.map(([id, label]) => {
             const count = id === "all" ? themes.length : themes.filter((t) => t.tags.includes(id)).length;
             const active = filter === id;
@@ -161,8 +178,8 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                 key={id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(id)}
-                className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-all ${
+                onClick={() => { setFilter(id); setPage(1); setShowAll(false); }}
+                className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition-all ${
                   active
                     ? "bg-[#D9A86C] text-[#1A140F] shadow-sm"
                     : "border border-[#F4EDE1]/12 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
@@ -175,7 +192,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
           })}
         </div>
 
-        <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-full border border-[#F4EDE1]/14 bg-[#120F0D]/80 px-4 text-[13px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C]/50">
+        <label className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center gap-2.5 self-start rounded-full border border-[#F4EDE1]/14 bg-[#120F0D]/80 px-4 text-[13px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C]/50 sm:self-auto">
           <input
             type="checkbox"
             checked={announceMode}
@@ -186,15 +203,18 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         </label>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((entry, index) => {
+      <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-3">
+        {displayed.map((entry, index) => {
           const isPicked = picked.includes(entry.id);
           const demoHref = announceMode && entry.hasAnnounce ? `/demo/${entry.id}/bao-hy/` : `/demo/${entry.id}/`;
           return (
-            <article key={entry.id} className="flex flex-col items-center">
+            <article
+              key={entry.id}
+              className="flex flex-col items-center rounded-3xl border border-[#F4EDE1]/10 bg-white/[0.025] p-5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+            >
               <div
-                className={`w-full max-w-[300px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 ${
-                  index % 2 ? "rotate-[1.4deg]" : "-rotate-[1.4deg]"
+                className={`w-full max-w-[244px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 sm:max-w-[290px] ${
+                  index % 2 ? "sm:rotate-[1.2deg]" : "sm:-rotate-[1.2deg]"
                 }`}
               >
                 <Phone
@@ -281,6 +301,53 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
           );
         })}
       </div>
+
+      {totalPages > 1 && (
+        <nav aria-label="Phân trang mẫu thiệp" className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:mt-14">
+          {!showAll && (
+            <>
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => goToPage(safePage - 1)}
+                className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-4 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                ‹ Trước
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                <button
+                  key={num}
+                  type="button"
+                  aria-current={num === safePage ? "page" : undefined}
+                  onClick={() => goToPage(num)}
+                  className={`inline-flex h-[42px] min-w-[42px] cursor-pointer items-center justify-center rounded-full px-3 text-[14px] font-medium transition-all ${
+                    num === safePage
+                      ? "bg-[#D9A86C] text-[#1A140F] shadow-sm"
+                      : "border border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/60 hover:text-[#F4EDE1]"
+                  }`}
+                >
+                  {num}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => goToPage(safePage + 1)}
+                className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-4 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Sau ›
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/14 bg-white/[0.02] px-4 text-[13px] text-[#A89B86] transition-colors hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+          >
+            {showAll ? "Thu gọn theo trang" : `Xem tất cả (${visible.length})`}
+          </button>
+        </nav>
+      )}
 
       {picked.length > 0 && (
         <div
