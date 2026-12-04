@@ -100,12 +100,22 @@ export async function assertVisibleClickableCta(page, selector, { minWidth = 36,
     }
   }
   if (!loc) loc = all.first();
-  await loc.evaluate(el => {
-    if (getComputedStyle(el).position !== 'fixed') {
-      el.scrollIntoView({ block: 'center', behavior: 'instant' });
-    }
-  });
-  await page.waitForTimeout(80);
+  // Khối có thể còn đang trượt, lật hay mở nắp lúc vừa lướt tới: đợi tối đa 5 giây cho nút đứng đúng chỗ rồi mới chấm
+  const deadline = Date.now() + 5000;
+  for (;;) {
+    await loc.evaluate(el => {
+      if (getComputedStyle(el).position !== 'fixed') {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+    await page.waitForTimeout(80);
+    const b = await loc.boundingBox();
+    const size = page.viewportSize();
+    const settled = b && b.width >= minWidth && b.height >= minHeight
+      && b.x >= -2 && b.y >= -2 && b.x + b.width <= size.width + 2 && b.y + b.height <= size.height + 2;
+    if (settled || Date.now() > deadline) break;
+    await page.waitForTimeout(200);
+  }
   const visible = await loc.isVisible();
   assert.ok(visible, `${label}: CTA not visible`);
   const box = await loc.boundingBox();

@@ -149,3 +149,10 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án: thiệp nào cũng cần hiệu ứng lướt theo chuột và click; để bật tắt được, có thể coi là tuỳ chọn tính giá.
 - Chủ dự án chê hiệu ứng đung đưa là "phèn" (đã gỡ `stir`), chê màn mở và mảng sen của Đầm Sen; tông xanh ngọc được chấp nhận; muốn giữ cánh sen bay theo chuột và click.
 - Bộ máy có `touchFx` chạy cho mọi mẫu; cặp đôi tắt ở trình sửa thiệp (`content.effects: false`). Chưa có gói giá hay thanh toán.
+
+### 04/12/2026: soát lại ba mẫu mới
+
+- Chạy đủ E2E lần đầu cho Đầm Sen, Mâm Quả, Phong Thư. Sửa hai lỗi thật: tên buổi "Tiệc cưới" ở Đầm Sen (bảng sáng) gần như vô hình, chữ "cùng" ở Phong Thư tương phản thấp.
+- Bộ E2E đợi hiệu ứng vào xong (tối đa 5 giây) rồi mới chấm nút. Nút "Gửi xác nhận" ở ba mẫu này cần 1–2,5 giây để đứng đúng chỗ.
+- Chụp ảnh bìa trang chủ còn thiếu cho ba mẫu. Kết quả: E2E 205/205, smoke 10/10 mẫu.
+- Máy cần Node 20 trở lên (nvm đang chọn 14.21.3 thì mọi lệnh npm đều lỗi).

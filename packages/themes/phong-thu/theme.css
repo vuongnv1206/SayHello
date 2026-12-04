@@ -265,7 +265,7 @@
 .theme-phong-thu .p-moi .g2 { right: -32px; bottom: -42px; rotate: 168deg; --nhip: 8s; }
 .theme-phong-thu .ten-khach { font: 400 clamp(36px, 10vw, 48px)/1.35 var(--f-tay); color: var(--ngoc); overflow-wrap: anywhere; }
 .theme-phong-thu .ho-ten { display: flex; flex-direction: column; margin: 16px 0; font: 700 clamp(23px, 6.8vw, 32px)/1.4 var(--f-to); color: var(--lam); }
-.theme-phong-thu .ho-ten i { font: 400 30px/1.2 var(--f-tay); color: var(--vang); }
+.theme-phong-thu .ho-ten i { font: 400 30px/1.2 var(--f-tay); color: var(--vang-muc); }
 .theme-phong-thu .khoi-ngay { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 0 6px 20px; font: 600 14px/1.5 var(--f); letter-spacing: .06em; text-transform: uppercase; }
 .theme-phong-thu .khoi-ngay span { display: grid; place-content: center; height: 62px; white-space: nowrap; border-block: 1px solid var(--vang); }
 .theme-phong-thu .khoi-ngay b { font: 700 62px/1 var(--f-to); color: var(--ngoc); }
