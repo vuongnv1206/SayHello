@@ -16,7 +16,7 @@ export const inviteMessage = (name: string, link: string) => `Trân trọng kín
 export const announceLink = (origin: string, slug: string, name: string) =>
   `${origin}/t/${slug}/bao-hy/${name ? `?k=${encodeURIComponent(name)}` : ""}`;
 
-export const announceMessage = (name: string, link: string) => `Trân trọng báo tin vui tới ${name}: chúng tôi tổ chức lễ thành hôn. Thiệp báo hỷ: ${link}`;
+export const announceMessage = (name: string, link: string) => `Trân trọng báo tin vui tới ${name}: chúng tôi tổ chức lễ cưới. Thiệp báo hỷ: ${link}`;
 
 export const remindMessage = (name: string, link: string) => `Chúng tôi chưa nhận được hồi âm của ${name}. Mong ${name} xác nhận giúp tại thiệp mời: ${link}`;
 

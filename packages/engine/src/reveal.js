@@ -41,7 +41,8 @@ export function reveal(ctx, targets, { step = 90, away = 80, classes: [WAIT, SHO
 
   let started = false;
   const start = () => {
-    if (started || ctx.reduced) return;
+    if (ctx.reduced) return stop();
+    if (started) return;
     started = true;
     for (const el of els) { enter.observe(el); leave.observe(el); }
     addEventListener('scroll', bottom, { passive: true });

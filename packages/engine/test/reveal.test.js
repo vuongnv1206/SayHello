@@ -84,3 +84,14 @@ test('reveal: khối còn trên màn hình nhưng bị clip-path che thì không
   leave.cb([{ isIntersecting: false, target: a, boundingClientRect: { top: 1200, bottom: 1280, left: 470, right: 970, height: 80 } }]);
   assert.ok(!a.classList.contains('sh-hien'));
 });
+
+test('reveal: lúc mở bìa đã là bản nhẹ thì gỡ lớp chờ, không để nội dung bị ẩn', () => {
+  const { observers, el, events, ctx } = fake();
+  const a = el();
+  reveal(ctx, [a]);
+  assert.ok(a.classList.contains('sh-cho'));
+  ctx.reduced = true;
+  events.open();
+  assert.ok(!a.classList.contains('sh-cho'));
+  assert.equal(observers[0].seen.length, 0);
+});

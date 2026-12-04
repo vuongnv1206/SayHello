@@ -3,8 +3,9 @@
 
 const SLOP = 8; // nhích dưới mức này vẫn tính là một cú chạm
 
-// direction: 'up' | 'down' | 'side'. Đặt trên bìa: --keo (0..1), --keo-x, --keo-y (px) và lớp .sh-dang-keo.
-export function dragOpen(ctx, gate, { handle, direction = 'up', distance = 110 } = {}) {
+// direction: 'up' | 'down' | 'side'. only: -1 hoặc 1 thì 'side' chỉ nhận kéo sang trái hoặc sang phải.
+// Đặt trên bìa: --keo (0..1), --keo-x, --keo-y (px) và lớp .sh-dang-keo.
+export function dragOpen(ctx, gate, { handle, direction = 'up', only = 0, distance = 110 } = {}) {
   const grip = typeof handle === 'string' ? gate.querySelector(handle) : handle;
   if (!grip || ctx.reduced) return;
   grip.style.touchAction = 'none';
@@ -25,7 +26,7 @@ export function dragOpen(ctx, gate, { handle, direction = 'up', distance = 110 }
   const move = e => {
     if (!start || e.pointerId !== start.id) return;
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    const along = direction === 'side' ? Math.abs(dx) : direction === 'down' ? dy : -dy;
+    const along = direction === 'side' ? (only ? dx * only : Math.abs(dx)) : direction === 'down' ? dy : -dy;
     if (!moved && Math.hypot(dx, dy) < SLOP) return;
     moved = true;
     gate.classList.add('sh-dang-keo');

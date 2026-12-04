@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import qrcode from "qrcode-generator";
 import { card, field, ghost, label, primary, subCard } from "@/components/couple-styles";
 import { announceLink, announceMessage, guestLink, inviteMessage, parseNames, qrSheet, remindMessage, repliedNames } from "@/lib/share";
@@ -30,9 +30,15 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   const [onlyWaiting, setOnlyWaiting] = useState(false);
   const listed = onlyWaiting ? names.filter((n) => !done.has(n)) : names;
 
+  // thiệp chưa có buổi lễ thành hôn hay vu quy thì trang báo hỷ trả 404: không mời chép link
+  const [canAnnounce, setCanAnnounce] = useState(true);
+  useEffect(() => {
+    fetch(`/t/${slug}/bao-hy/`).then((r) => setCanAnnounce(r.status !== 404)).catch(() => {});
+  }, [slug]);
+
   function printSheet() {
     const sheet = window.open("", "_blank");
-    if (!sheet) return setCopied("loi:in");
+    if (!sheet) return setCopied("chan:in");
     sheet.document.write(qrSheet(listed.map((name) => ({ name, image: qrImage(guestLink(origin, slug, name)) }))));
     sheet.document.close();
     // chờ ảnh QR dựng xong rồi mới mở hộp thoại in
@@ -85,11 +91,13 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
       <div className={`${subCard} mt-3`}>
         <p className="text-[13px] font-medium text-[#D8CCB6]">Thiệp báo hỷ</p>
         <p className="mt-1 text-[14px] text-[#C9BCA6]">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
+        {canAnnounce ? <>
         <p className="mt-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{announce}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className={ghost} onClick={() => copy("bao-hy", announce)}>{said("bao-hy", "Chép link báo hỷ")}</button>
           <a className={ghost} href={announce} target="_blank" rel="noopener">Xem thiệp báo hỷ</a>
         </div>
+        </> : <p className="mt-2 text-[14px] text-[#D9A86C]">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
       </div>
 
       <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình</label>
@@ -107,7 +115,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
             <button type="button" className={ghost} aria-pressed={onlyWaiting} onClick={() => setOnlyWaiting(!onlyWaiting)}>
               {onlyWaiting ? "Xem tất cả khách" : "Chỉ khách chưa hồi âm"}
             </button>
-            <button type="button" className={ghost} disabled={!listed.length} onClick={printSheet}>{said("in", "In tờ mã QR")}</button>
+            <button type="button" className={ghost} disabled={!listed.length} onClick={printSheet}>{copied === "chan:in" ? "Trình duyệt chặn cửa sổ in" : "In tờ mã QR"}</button>
           </div>
           <p className="mt-2 text-[13px] text-[#A89B86]">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm.</p>
           <ul className="mt-4 grid gap-3" aria-label="Link riêng từng khách">
@@ -121,7 +129,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
                     <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>
                     {!done.has(name) && <button type="button" className={ghost} onClick={() => copy(`nhac:${name}`, remindMessage(name, link))}>{said(`nhac:${name}`, "Chép lời nhắc")}</button>}
                     <button type="button" className={ghost} onClick={() => copy(`link:${name}`, link)}>{said(`link:${name}`, "Chép link")}</button>
-                    <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>
+                    {canAnnounce && <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>}
                     <button type="button" className={ghost} aria-expanded={shown === name} onClick={() => setShown(shown === name ? null : name)}>Mã QR</button>
                     <a className={ghost} href={link} target="_blank" rel="noopener">Xem thử</a>
                   </div>

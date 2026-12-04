@@ -189,7 +189,7 @@ function latBia(el, ctx) {
   if (ctx.reduced) return;
   sach?.addEventListener('pointerdown', canTrang);
   parallax(ctx, el);
-  dragOpen(ctx, el, { handle: sach, direction: 'side', distance: 130 });
+  dragOpen(ctx, el, { handle: sach, direction: 'side', only: -1, distance: 130 });
   hoverFx(ctx, '#bia .tn-sach', { tilt: 5 });
 }
 
@@ -338,7 +338,7 @@ export default defineTheme({
   },
   topics: [
     chuDe('nang-mai', 'Nắng mai', 'Giấy kem, lá non, nhà vàng mái ngói đỏ gạch; mép trang cắt vỏ sò.', { bg: '#fbf4e4', surface: '#fffbf2', ink: '#3c2c1f', accent: '#a4432b', la: '#4a6b38', trang2: '#e6edd5', trang3: '#f6e3d2', ban: '#dde6cd', gay: '#587c4d', bia: '#f7ecd4' }),
-    chuDe('hong-gach', 'Hồng gạch', 'Giấy hồng phấn, nhà hồng đất, cô dâu áo dài trắng ngà; trang mở vòm cong.', { bg: '#fcefe8', surface: '#fff9f5', ink: '#48292a', accent: '#a23a49', la: '#546a42', trang2: '#f7dcd3', trang3: '#ebe8d6', ban: '#f2d5cb', gay: '#a95a50', bia: '#f8dfd5' }),
+    chuDe('hong-gach', 'Hồng gạch', 'Giấy hồng phấn, nhà hồng đất, cô dâu áo dài trắng ngà; trang mở vòm cong.', { bg: '#fcefe8', surface: '#fff9f5', ink: '#48292a', accent: '#a23a49', la: '#475a37', trang2: '#f7dcd3', trang3: '#ebe8d6', ban: '#f2d5cb', gay: '#a95a50', bia: '#f8dfd5' }),
     chuDe('troi-trong', 'Trời trong', 'Giấy trắng ngà, trời xanh ngọc, cửa chớp xanh biển; gáy khâu chỉ.', { bg: '#f5f6ec', surface: '#fffdf6', ink: '#1f363a', accent: '#a8462d', la: '#2d6169', trang2: '#dcebe6', trang3: '#f6ead4', ban: '#cfe4e2', gay: '#3b7b82', bia: '#e7efe2' }),
   ],
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },

@@ -33,7 +33,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const { announce } = ctx;
   const title = d.title || `${announce ? 'Báo hỷ ' : ''}${names.pair} | ${fmt.short(d.date)}`;
   const when = `${fmt.long(d.date)}${d.city ? ' tại ' + d.city : ''}`;
-  const desc = d.description || `${announce ? 'Trân trọng báo tin lễ thành hôn' : 'Trân trọng mời bạn tới dự lễ cưới'} của ${names.pair}, ${when}.`;
+  const desc = d.description || `${announce ? `Trân trọng báo tin ${/vu quy/i.test(ctx.main?.title || '') ? 'lễ vu quy' : 'lễ thành hôn'}` : 'Trân trọng mời bạn tới dự lễ cưới'} của ${names.pair}, ${when}.`;
   const rsvpScene = theme.scenes.find(s => s.provides.includes('rsvp'))?.id;
 
   const topics = Array.isArray(theme.topics) ? theme.topics : [];

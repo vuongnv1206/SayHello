@@ -41,7 +41,9 @@ const absolutize = (src, base) => !src || /^(https?:|data:|\/)/.test(src) ? src 
 // Buổi lễ được báo tin: thành hôn (tân hôn) trước, rồi vu quy và các tên lễ khác. Buổi tiệc, lễ đính hôn không tính
 export function announceEvent(events) {
   const ten = e => String(e?.title || '').normalize('NFC').trim().toLocaleLowerCase('vi');
-  const le = (events || []).filter(e => !ten(e).startsWith('tiệc'));
+  // tên có chữ "tiệc" chỉ được nhận khi mở đầu bằng "lễ", và xếp sau buổi thuần lễ
+  const coTiec = e => ten(e).includes('tiệc');
+  const le = (events || []).filter(e => !coTiec(e) || ten(e).startsWith('lễ')).sort((a, b) => coTiec(a) - coTiec(b));
   return le.find(e => /thành hôn|tân hôn/.test(ten(e))) || le.find(e => /vu quy|hằng thuận|hôn phối|hôn lễ|lễ cưới/.test(ten(e))) || null;
 }
 
@@ -59,6 +61,9 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     delete d.title; delete d.description;
     // Người không mời tiệc chỉ được báo một mốc: lễ thành hôn (hoặc vu quy), không ghi giờ tiệc
     if (le) { d.events = [{ ...le, main: true }]; d.date = le.date || d.date; d.places = (d.places || []).filter(p => p.address && p.address === le.address); }
+    if (/vu quy/i.test(le?.title || '')) {
+      for (const [k, v] of Object.entries(d.texts || {})) if (typeof v === 'string') d.texts[k] = v.replace(/lễ thành hôn/g, 'lễ vu quy').replace(/Lễ thành hôn/g, 'Lễ vu quy');
+    }
   }
   if (!d.groom?.short || !d.bride?.short) throw new TypeError('Thiếu tên cô dâu hoặc chú rể (groom.short, bride.short)');
   const [first, second] = d.order === 'bride-first' ? [d.bride, d.groom] : [d.groom, d.bride];

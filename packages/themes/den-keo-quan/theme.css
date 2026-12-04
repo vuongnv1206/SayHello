@@ -417,3 +417,9 @@ html[data-topic="giay-nga"] .theme-den-keo-quan .dk-moc button { background-colo
 html[data-topic="giay-nga"] .theme-den-keo-quan .dk-moc button[aria-current="true"] { background-color: #8c3511; color: #fff6e4; }
 html[data-topic="giay-nga"] .theme-den-keo-quan .is-vong .dk-tram::after { background: #b89462; opacity: calc(var(--xa, 0) * .4); }
 html[data-topic="giay-nga"] .theme-den-keo-quan .dk-chan-lang i { filter: none; opacity: .0; }
+
+/* màn hẹp hoặc thấp: trăng nằm sau chữ nên đầu bìa có nền chuyển dần */
+@media (max-width: 899px), (max-height: 619px) {
+  .theme-den-keo-quan .dk-bia-dau::before { content: ""; position: absolute; inset: 0 -50vw -26px; z-index: -1; background: linear-gradient(180deg, var(--sh-bg) 72%, transparent); opacity: .9; pointer-events: none; }
+}
+.theme-den-keo-quan .dk-goi { color: var(--sh-ink); }

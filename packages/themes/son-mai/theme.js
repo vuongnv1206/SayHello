@@ -168,10 +168,12 @@ function maiNgay(ctx) {
     await mai.phuLai();
     if (!trong) return;
     clearTimeout(hen);
-    hen = setTimeout(() => mai.tuDong(850, { vong: 3 }).then(xong), 700);
+    tuMai(700);
   };
+  const tuMai = cho => { clearTimeout(hen); hen = setTimeout(() => mai.tuDong(850, { vong: 3 }).then(xong), cho); };
   const dung = () => {
-    mai = taoMai(cv, { nen: lopSon(ctx), banKinh: .3, nguong: .42, khiDu: xong, khiMai: () => clearTimeout(hen) });
+    mai = taoMai(cv, { nen: lopSon(ctx), banKinh: .3, nguong: .42, khiDu: xong, khiMai: () => tuMai(1200) });
+    cv.style.touchAction = 'pan-y';
     new IntersectionObserver(ds => {
       const e = ds[ds.length - 1];
       if (e.isIntersecting && e.intersectionRatio >= .6 && !trong) { trong = true; phu(); }

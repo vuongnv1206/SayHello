@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { defineTheme, renderDocument, buildContext, rsvpForm } from '../src/index.js';
+import { defineTheme, renderDocument, buildContext, rsvpForm, announceEvent } from '../src/index.js';
 
 const scenes = [
   { id: 'bia', kind: 'gate', render: ctx => ctx.texts.kicker },
@@ -77,3 +77,15 @@ for (const id of readdirSync(root)) {
     assert.doesNotMatch(body, /data-sh="(rsvp|countdown)"|href="#(xac-nhan|hoi-am)"|sh-quick/);
   });
 }
+
+test('báo hỷ: tên buổi tiệc không mở đầu bằng "Tiệc" cũng không bị coi là lễ', () => {
+  assert.equal(announceEvent([{ title: 'Mời tiệc thành hôn' }]), null);
+  assert.equal(announceEvent([{ title: 'Lễ thành hôn và tiệc cưới' }, { title: 'Lễ thành hôn' }]).title, 'Lễ thành hôn');
+});
+
+test('báo hỷ chỉ có lễ vu quy thì lời ghi vu quy', () => {
+  const theme = defineTheme({ id: 'thu', name: 'Thử', version: '1.0.0', announce: { texts: { kicker: 'Lễ thành hôn', inviteLine: 'lễ thành hôn của chúng tôi' } }, scenes });
+  const invite = { kind: 'bao-hy', groom: { short: 'A' }, bride: { short: 'B' }, date: '2027-01-03T09:00:00+07:00', events: [{ title: 'Lễ vu quy', date: '2027-01-03T09:00:00+07:00' }] };
+  assert.equal(buildContext(theme, invite).texts.inviteLine, 'lễ vu quy của chúng tôi');
+  assert.match(renderDocument(theme, invite), /Trân trọng báo tin lễ vu quy/);
+});

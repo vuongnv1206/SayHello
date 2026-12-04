@@ -188,3 +188,4 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Ba mẫu mới (Đèn Kéo Quân, Sơn Mài, Thiệp Nổi) đã vào bộ chính; chưa thử trên điện thoại thật. Chờ chủ dự án xem và góp ý.
 - Form tạo thiệp tự điền ngày âm lịch theo ngày dương (`packages/engine/src/lunar.js`); dòng người dùng tự gõ thì giữ nguyên.
 - Trang khách của thiệp: đánh dấu khách đã hồi âm (ghép theo tên), lọc khách chưa hồi âm kèm nút chép lời nhắc, in tờ mã QR theo danh sách đang xem.
+- Sửa lỗi do soát mã và soát hình: máy yếu không còn bị ẩn nội dung; bìa ba mẫu mới dùng được khi xoay ngang; mảng sơn che ngày không chặn cuộn; thiệp chỉ có lễ vu quy thì ghi "lễ vu quy"; trang khách không mời chép link báo hỷ khi thiệp chưa có buổi lễ.

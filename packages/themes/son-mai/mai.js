@@ -45,7 +45,7 @@ function dauMai(r) {
 export function taoMai(cv, { nen, huy = '', moi = [], nguong = .45, banKinh = .09, khiMai, khiDu, khiVe } = {}) {
   const g = cv.getContext('2d');
   const da = new Uint8Array(COT * HANG);
-  let w = 0, h = 0, r = 0, dau = null, soO = 0, dung = false, khoa = false, daVe = false, raf = 0, hen = 0, lanVe = 0;
+  let w = 0, h = 0, r = 0, dau = null, soO = 0, dung = false, khoa = false, daVe = false, raf = 0, hen = 0, lanVe = 0, daPhu = false;
   const anhCo = {};
 
   async function ve() {
@@ -65,6 +65,7 @@ export function taoMai(cv, { nen, huy = '', moi = [], nguong = .45, banKinh = .0
     da.fill(0);
     soO = 0;
     daVe = false;
+    daPhu = false;
     const lop = (nenAnh, huyAnh) => {
       g.globalCompositeOperation = 'source-over';
       g.clearRect(0, 0, w, h);
@@ -99,11 +100,12 @@ export function taoMai(cv, { nen, huy = '', moi = [], nguong = .45, banKinh = .0
     const [a, b] = await Promise.all([ten ? anhCo[ten] : null, huy ? anhCo[huy] : null]);
     if (lan !== lanVe || daVe || dung) return;
     lop(a, b);
+    daPhu = true;
     khiVe?.();
   }
 
   function dap(x, y, k = 1, dem = true) {
-    if (!dau) return;
+    if (!dau || (dem && !daPhu)) return;
     g.globalCompositeOperation = 'destination-out';
     g.globalAlpha = Math.min(1, k);
     const s = dau.width * (.7 + k * .3);

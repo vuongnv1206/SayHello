@@ -546,3 +546,17 @@ html[data-motion="lite"] .theme-son-mai *, html[data-motion="lite"] .theme-son-m
 @media (prefers-reduced-motion: reduce) {
   .theme-son-mai *, .theme-son-mai *::before, .theme-son-mai *::after { animation: none !important; transition: none !important; }
 }
+
+/* điện thoại nằm ngang: tranh bên phải, chữ và nút bên trái */
+@media (orientation: landscape) and (max-height: 500px) {
+  .theme-son-mai .sm-bia { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 400px); grid-template-rows: auto auto; grid-template-areas: "dau tam" "chan tam"; justify-content: center; align-content: center; column-gap: 26px; row-gap: 8px; padding: 12px 16px; }
+  .theme-son-mai .bia-dau { grid-area: dau; }
+  .theme-son-mai .bia-doi { font-size: 19px; }
+  .theme-son-mai .bia-tam { grid-area: tam; width: 100%; height: calc(100svh - 26px); min-height: 0; }
+  .theme-son-mai .bia-chan { grid-area: chan; }
+}
+/* tiêu đề và chú thích album không bị hạc, sen đè lên */
+.theme-son-mai .tam-hac { top: -22px; right: -18px; width: 30%; }
+.theme-son-mai .tam-anh.chan .tam-hac { left: -34px; right: auto; top: auto; bottom: 94px; width: 38%; }
+/* tên hai chữ không dính nhau */
+.theme-son-mai :is(.bien h3, .co-chu .ky) { word-spacing: .14em; }

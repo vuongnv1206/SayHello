@@ -193,7 +193,11 @@ export async function boot(theme) {
   if (gate && motion !== 'lite' && !signals.override) {
     const probe = () => !ctx.opened && measureFps(600, window).then(fps => {
       const m = pickMotion({ ...signals, fps });
-      if (!ctx.opened && ['cinematic', 'standard', 'lite'].indexOf(m) > ['cinematic', 'standard', 'lite'].indexOf(motion)) { motion = m; root.dataset.motion = m; }
+      if (ctx.opened || ['cinematic', 'standard', 'lite'].indexOf(m) <= ['cinematic', 'standard', 'lite'].indexOf(motion)) return;
+      // xuống bản nhẹ thì phải báo cho các cảnh: khối đang chờ hiệu ứng vào được hiện lại
+      if (m === 'lite') return ctx.downgrade('fps');
+      motion = m;
+      root.dataset.motion = m;
     });
     document.readyState === 'complete' ? probe() : addEventListener('load', probe, { once: true });
   }

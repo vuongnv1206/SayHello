@@ -155,6 +155,11 @@ function bia(el, ctx) {
   }
 
   nut?.addEventListener('click', () => mo(true));
+  // chạm vào đèn (hoặc trình đọc màn hình bấm) cũng mở; cú click sinh ra sau khi vuốt thì bỏ qua
+  const gia = el.querySelector('.dk-gia');
+  let xuongX = null;
+  gia.addEventListener('pointerdown', e => { xuongX = e.clientX; });
+  gia.addEventListener('click', e => { if (xuongX === null || Math.abs(e.clientX - xuongX) < 10) mo(true); xuongX = null; });
   boQua?.addEventListener('click', xong);
   el.querySelector('.dk-gia').addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); quay.day(e.key === 'ArrowRight' ? 330 : -330); quay.chay(); }
@@ -266,7 +271,7 @@ export default defineTheme({
       giftLead: 'Sự hiện diện của quý khách là món quà quý nhất. Nếu muốn gửi quà mừng, xin dùng thông tin dưới đây.',
       wishTitle: 'Sổ lời chúc',
       thanksTitle: 'Lời cảm ơn',
-      thanks: 'đã dành thời gian đến chung vui. Hẹn gặp quý khách trong ngày vui.',
+      thanks: 'đã dành tình cảm cho chúng tôi. Hẹn gặp quý khách trong ngày vui.',
     },
   },
 

@@ -417,3 +417,12 @@ html[data-topic="troi-trong"] .theme-thiep-noi .a-binh { background-image: url("
 /* bản nhẹ: sách nổi trải phẳng, không nghiêng 3D */
 html[data-motion="lite"] .theme-thiep-noi .tn-hop { transform: none; }
 html[data-motion="lite"] .theme-thiep-noi .tn-nen { display: none; }
+
+/* điện thoại nằm ngang: sách bên trái, lời mời và nút bên phải */
+@media (orientation: landscape) and (max-height: 500px) {
+  .theme-thiep-noi .tn-bia { display: grid; grid-template-columns: auto minmax(0, 340px); justify-content: center; align-content: center; align-items: center; column-gap: 52px; padding: 10px 16px; }
+  .theme-thiep-noi .tn-sach { width: calc((100svh - 56px) * .72); }
+}
+@media (orientation: portrait) and (max-height: 600px) {
+  .theme-thiep-noi .tn-sach { width: min(70vw, (100svh - 292px) * .72); }
+}
