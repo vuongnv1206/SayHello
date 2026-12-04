@@ -113,7 +113,8 @@ export default composeInvitation({
    - **Lớp diễn thứ hai** (chủ dự án, 04/12/2026: mẫu cũ phải sống động bằng mẫu mới): gọi `perform(ctx, '.theme-<id>', { colors })`, rồi viết chuyển động riêng cho `h2.sh-dien`, `.sh-cal.sh-dien .sh-cal-grid > *`, `.sh-cd.sh-dien > .u`, `form.sh-dien > *` (theo `--i`) và `form.sh-xong` (vừa gửi hồi âm). Mọi `animation` đặt sau `html:not([data-motion="lite"])`.
    - **Bìa:** `dragOpen(ctx, el, { handle, direction: 'up' | 'down' | 'side' })` cho kéo tay mở thiệp (vẫn giữ nút `data-open`), dùng `--keo`, `--keo-x`, `--keo-y`; `parallax(ctx, el)` đặt `--nx`, `--ny` theo con trỏ. Vật kéo không được để lộ bản sao nằm bên dưới.
    - **Hạt rơi:** khách tắt được bằng nút ✦, cặp đôi tắt ở trình sửa thiệp. Mẫu tự vẽ canvas hạt thì thêm lớp `sh-lop-hat`; tô nút `.sh-fx-btn` cùng kiểu `.sh-music`.
-   Hiệu ứng theo chuột và chạm do bộ máy lo cho mọi thiệp (`touchFx`): mẫu chỉ khai `touch: { shape: 'canh'|'tim'|'sao'|'tron'|'giay', colors }`, hoặc `touch: false` nếu tự làm hiệu ứng riêng (khi đó phải tôn trọng `ctx.data.effects === false`). Không làm hoạ tiết đung đưa khi bị lướt trúng.
+   Hạt rơi phải thấy rõ trên nền của mẫu (cỡ, viền, bóng): chỉnh cỡ bằng `ambient(ctx, { count, size })`, màn rộng bộ máy tự thêm hạt.
+   Hiệu ứng theo chuột và chạm (chạm ở đâu cũng bung, cả trên bìa) do bộ máy lo cho mọi thiệp (`touchFx`): mẫu chỉ khai `touch: { shape: 'canh'|'tim'|'sao'|'tron'|'giay', colors }`, hoặc `touch: false` nếu tự làm hiệu ứng riêng (khi đó phải tôn trọng `ctx.data.effects === false`). Không làm hoạ tiết đung đưa khi bị lướt trúng.
 
 ---
 

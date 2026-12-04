@@ -33,7 +33,7 @@ export function taoHat(ctx) {
   const g = cv.getContext('2d');
   if (!g) return rong;
   document.body.append(cv);
-  const HINH = { nga: canhHoa(['#fffdf6', '#f3e5cb', '#d9bd93']), lam: canhHoa(['#eaf3f6', '#a7c2d3', '#5f809e']), cau: bonCanh(['#e4f0f4', '#8fb0c6', '#5b7f9c']), sang: loe(), manh: manh() };
+  const HINH = { nga: canhHoa(['#fffdf6', '#f0dbb2', '#bf9a62']), lam: canhHoa(['#dcebf1', '#86abc4', '#3f6486']), cau: bonCanh(['#d6e8ef', '#739bb8', '#416584']), sang: loe(), manh: manh() };
 
   let W = 0, H = 0, chay = false, truoc = 0, nen = 0, tat = false;
   const ds = [];
@@ -43,9 +43,9 @@ export function taoHat(ctx) {
 
   const them = o => ds.push({ x: 0, y: 0, vx: 0, vy: 0, g: 0, can: 1, co: 14, quay: ngau(0, 6.3), vq: ngau(-1.6, 1.6), lat: ngau(0, 6.3), vl: ngau(1.2, 3.4), pha: ngau(0, 6.3), song: 40, tuoi: 0, nen: false, loai: 'nga', ...o });
   function hatNen(batKy) {
-    const loai = chon(['nga', 'nga', 'lam', 'lam', 'cau', 'sang', 'sang', 'sang']);
+    const loai = chon(['nga', 'nga', 'lam', 'lam', 'lam', 'cau', 'manh', 'sang', 'sang']);
     const sang = loai === 'sang';
-    them({ nen: true, loai, x: ngau(0, W), y: batKy ? ngau(0, H) : sang ? ngau(H * .2, H) : -30, vy: sang ? ngau(-14, 8) : ngau(26, 54), vx: ngau(-14, 14), co: sang ? ngau(7, 18) : loai === 'cau' ? ngau(9, 15) : ngau(10, 19), song: sang ? ngau(2.5, 6) : 40 });
+    them({ nen: true, loai, x: ngau(0, W), y: batKy ? ngau(0, H) : sang ? ngau(H * .2, H) : -30, vy: sang ? ngau(-14, 8) : ngau(36, 68), vx: ngau(-14, 14), co: sang ? ngau(9, 20) : loai === 'cau' ? ngau(17, 25) : loai === 'manh' ? ngau(13, 20) : ngau(21, 33), song: sang ? ngau(2.5, 6) : 40 });
   }
   function khung(t) {
     if (tat) return;
@@ -72,7 +72,7 @@ export function taoHat(ctx) {
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') { tat = true; removeEventListener('resize', coLai); cv.remove(); } });
 
   return {
-    nen(n) { if (tat) return; const dau = !nen; nen = n; if (dau) for (let i = 0; i < n; i++) hatNen(true); bat(); },
+    nen(n) { if (tat) return; nen = n; for (let i = ds.reduce((s, h) => s + h.nen, 0); i < n; i++) hatNen(true); bat(); },
     /** Bung hạt tại (x, y). loai: danh sách hình; luc: tốc độ; roi: gia tốc rơi. */
     bung(x, y, { so = 24, loai = ['nga', 'lam', 'cau', 'sang'], luc = 260, roi = 210, co = [9, 20], doi = [1.1, 2.4], goc0 = 0, quet = 6.283 } = {}) {
       if (tat) return;

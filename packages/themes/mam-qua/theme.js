@@ -128,7 +128,7 @@ function bia(el, ctx) {
   const sauKhi = (ms, f) => hen.push(setTimeout(f, ms));
   const hat = taoHat(ctx);
   hat.nen(10);
-  ctx.on('open', () => hat.nen(innerWidth > 900 ? 26 : 11));
+  ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
   el.querySelector('[data-skip]')?.addEventListener('click', vaoThiep);
   const mo = e => {
     if (ctx.reduced || !khung) return vaoThiep();

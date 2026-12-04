@@ -703,3 +703,7 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-man, canvas) { displa
 .theme-dam-sen .ds-phan > .tam-thiep > .goc { z-index: 3; }
 /* đường chân trời của đầm cuối thiệp tan mềm hơn */
 .theme-dam-sen .ds-phan > .dam-cuoi::before { inset: 32% 0 0; -webkit-mask: linear-gradient(transparent, #000 48%, #000 74%, transparent); mask: linear-gradient(transparent, #000 48%, #000 74%, transparent); }
+
+/* Cánh sen rơi suốt thiệp (ambient): hồng đậm vành, có bóng để nổi trên nền ngọc nhạt */
+.theme-dam-sen .sh-roi i { width: var(--co); height: calc(var(--co) * 1.36); border-radius: 0; background: url("art/canh.webp") center / contain no-repeat; opacity: .94; filter: saturate(1.3) drop-shadow(0 2px 2px rgb(110 30 70 / .35)); }
+.theme-dam-sen .sh-roi i:nth-child(3n) { rotate: 55deg; }

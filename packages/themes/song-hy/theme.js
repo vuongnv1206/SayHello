@@ -329,7 +329,7 @@ export default defineTheme({
         reveal(ctx, '.theme-song-hy .sh-scene .sy-vao', { step: 70 });
         perform(ctx, '.theme-song-hy', { colors: ['#f8e3aa', '#e6c27a', '#d8352c', '#fff1c4'] });
         hoverFx(ctx, el.querySelectorAll('.sy-dau-anh'), { tilt: 3 });
-        ambient(ctx, { shape: 'canh', colors: ['#c9262f', '#e8c374', '#ee9d94', '#a30f1b'], count: 11 });
+        ambient(ctx, { shape: 'canh', colors: ['#e5383b', '#f4cf78', '#f7aca2', '#fff0cf'], count: 15, size: 1.7 });
       },
     },
 

@@ -113,7 +113,7 @@ function bia(el, ctx) {
   const xoaHen = () => { hen.forEach(clearTimeout); hen = []; };
   const vaoThiep = () => { xoaHen(); ctx.open(); };
   hat.nen(10);
-  ctx.on('open', () => hat.nen(innerWidth > 900 ? 24 : 12));
+  ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
   const sap = el.querySelector('.sap-bia');
   // dấu sáp đóng xuống: hạt vàng bắn ra đúng lúc chạm giấy
   if (!ctx.reduced) sau(1750, () => bungTai(sap, { so: 22, loai: ['sang', 'sang', 'manh'], luc: 230, roi: 90, co: [6, 15], doi: [.5, 1.2] }));

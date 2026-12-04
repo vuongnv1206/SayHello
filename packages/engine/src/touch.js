@@ -1,4 +1,4 @@
-// Hiệu ứng theo con trỏ và ngón tay, có ở mọi thiệp: lướt qua thì rắc hạt thưa, hạt đang rơi né ra; chạm hay click thì bung một nắm.
+// Hiệu ứng theo con trỏ và ngón tay, có ở mọi thiệp: lướt qua thì rắc hạt thưa, hạt đang rơi né ra; chạm hay click ở đâu (cả trên bìa) cũng bung một nắm.
 // Bộ máy tự gọi sau khi mount mọi cảnh. Cặp đôi tắt được (data.effects = false). Bản nhẹ hoặc giảm chuyển động: không làm gì.
 // Mẫu chỉnh bằng `touch: { shape, colors }` trong defineTheme, hoặc `touch: false` khi mẫu tự làm hiệu ứng riêng.
 
@@ -62,9 +62,10 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
     }
   };
 
-  const quiet = e => off || ctx.reduced || !ctx.opened || ctx.root?.dataset?.fx === 'off' || e.target?.closest?.('input, textarea, select, .sh-gate');
+  const quiet = e => off || ctx.reduced || ctx.root?.dataset?.fx === 'off' || e.target?.closest?.('input, textarea, select');
+  // Trên bìa chỉ bung khi chạm, không rắc vệt theo tay kéo để không rối cử chỉ mở thiệp
   const move = (x, y, e) => {
-    if (quiet(e)) return;
+    if (quiet(e) || !ctx.opened || e.target?.closest?.('.sh-gate')) return;
     const now = performance.now();
     if (now - last.t < 70) return;
     dodge(x, y);

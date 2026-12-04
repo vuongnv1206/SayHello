@@ -486,7 +486,7 @@ export default defineTheme({
         hen.forEach(x => { x.hidden = x !== duoc; });
         hien(el, ctx, { step: 130 });
         theoCuon(ctx, [...document.querySelectorAll('.theme-gio-lanh .sh-scene [data-cuon]')]);
-        ambient(ctx, { shape: 'canh', colors: ['var(--gl-dao)', 'var(--gl-san)', 'var(--gl-mat-sang)', 'var(--gl-dao-nhat)'], direction: 'down', count: 13 });
+        ambient(ctx, { shape: 'canh', colors: ['var(--gl-san)', 'var(--gl-mat)', '#e9785a', 'var(--gl-dao)'], direction: 'down', count: 15, size: 1.6 });
         perform(ctx, '.theme-gio-lanh', { colors: ['#fbdc96', '#e8aa42', '#f6b189', '#dd6544'] });
       },
     },

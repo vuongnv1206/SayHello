@@ -25,16 +25,18 @@ export function taoHat(ctx) {
   addEventListener('resize', co);
   co();
 
-  const them = (loai, o) => { const l = LOAI[loai]; ds.push({ l, mau: l.mau[Math.random() * l.mau.length | 0], x: 0, y: 0, vx: 0, vy: 0, t: 0, song: 99, goc: R(0, 6.3), quay: R(-2, 2), pha: R(0, 6.3), a: 1, ...o, r: R(...l.r) }); bat(); };
+  const them = (loai, o) => { const l = LOAI[loai]; ds.push({ l, mau: l.mau[Math.random() * l.mau.length | 0], x: 0, y: 0, vx: 0, vy: 0, t: 0, song: 99, goc: R(0, 6.3), quay: R(-2, 2), pha: R(0, 6.3), a: 1, ...o, r: R(...l.r) * (o.nen ? 1.55 : 1) }); bat(); };
+  // Hạt nền: batKy = rải sẵn khắp màn hình, không thì rơi vào từ mép trên (bụi vàng bay lên từ nửa dưới)
+  const themNen = batKy => {
+    const k = Math.random(), loai = k < .62 ? 'canh' : k < .76 ? 'la' : 'vang', v = loai === 'vang';
+    them(loai, { nen: true, x: R(0, W), y: v ? R(H * .3, H) : batKy ? R(0, H) : -16, vx: R(-14, 14), vy: v ? R(-26, -8) : R(40, 74), song: v ? R(3, 6) : 30, a: .96 });
+  };
   function buoc(t) {
     if (tat) return;
     const dt = Math.min(.04, (t - truoc) / 1000 || .016);
     truoc = t;
     x.clearRect(0, 0, W, H);
-    if (nen && Math.random() < .12 && ds.filter(p => p.nen).length < nen) {
-      const k = Math.random(), loai = k < .52 ? 'canh' : k < .62 ? 'la' : 'vang';
-      them(loai, { nen: true, x: R(0, W), y: loai === 'vang' ? R(H * .3, H) : -16, vx: R(-14, 14), vy: loai === 'vang' ? R(-26, -8) : R(28, 60), song: loai === 'vang' ? R(3, 6) : 30, a: .85 });
-    }
+    if (nen && Math.random() < .2 && ds.filter(p => p.nen).length < nen) themNen(false);
     for (let i = ds.length - 1; i >= 0; i--) {
       const p = ds[i];
       p.t += dt;
@@ -51,6 +53,8 @@ export function taoHat(ctx) {
       if (p.l !== LOAI.vang) x.scale(1, .35 + .65 * Math.abs(Math.cos(p.t * 2.4 + p.pha)));
       x.fillStyle = p.mau;
       p.l.ve(x, p);
+      // viền kem cho cánh và lá rơi để nổi cả trên nền son
+      if (p.nen && p.l !== LOAI.vang) { x.lineWidth = 1; x.strokeStyle = 'rgba(255,232,190,.8)'; x.stroke(); }
       x.restore();
     }
     if (ds.length || nen) requestAnimationFrame(buoc);
@@ -61,7 +65,7 @@ export function taoHat(ctx) {
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') { tat = true; removeEventListener('resize', co); c.remove(); } });
 
   return {
-    nen(n) { if (tat) return; nen = n; bat(); },
+    nen(n) { if (tat) return; nen = n; for (let i = ds.filter(p => p.nen).length; i < n; i++) themNen(true); bat(); },
     bung(px, py, { so = 40, loai = ['vang', 'canh'], luc = 360 } = {}) {
       if (tat) return;
       for (let i = 0; i < so; i++) {

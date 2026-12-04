@@ -371,7 +371,7 @@ export default defineTheme({
         perform(ctx, '.theme-hy-khoi', { colors: ['#f8dfa0', '#dcae55', '#ffd98a', '#e0525a'] });
         troiAnh(ctx);
         hoverFx(ctx, el.querySelectorAll('.hk-dau-anh'), { tilt: 3 });
-        ambient(ctx, { shape: 'canh', colors: ['#c9262f', '#e8c374', '#ee9d94', '#a30f1b'], count: 11 });
+        ambient(ctx, { shape: 'canh', colors: ['#e5383b', '#f4cf78', '#f7aca2', '#fff0cf'], count: 15, size: 1.7 });
       },
     },
 

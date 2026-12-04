@@ -7,22 +7,26 @@ export const AMBIENT_SHAPES = ['canh', 'giay', 'bot'];
 // Dãy số giả ngẫu nhiên cố định để mỗi lần mở trông như nhau
 const spread = (i, k) => ((i * k) % 97) / 97;
 
-export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction = 'down', count = 16 } = {}) {
+// size nhân cỡ hạt. Màn rộng (>= 900px) tự thêm hạt và phóng nhẹ để không bị loãng.
+export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction = 'down', count = 16, size = 1 } = {}) {
   let layer = null;
   const stop = () => { layer?.remove(); layer = null; };
   const start = () => {
     if (ctx.reduced || layer || typeof document === 'undefined') return;
+    const wide = globalThis.innerWidth >= 900;
+    const total = wide ? Math.round(count * 1.8) : count;
+    const scale = wide ? size * 1.2 : size;
     layer = document.createElement('div');
     layer.className = 'sh-roi';
     layer.setAttribute('aria-hidden', 'true');
     layer.dataset.shape = AMBIENT_SHAPES.includes(shape) ? shape : 'canh';
     layer.dataset.direction = direction === 'up' ? 'up' : 'down';
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < total; i++) {
       const piece = document.createElement('i');
       const time = 7 + spread(i + 1, 53) * 7;
       const vars = {
-        '--x': `${((i + spread(i, 31)) / count) * 100}%`,
-        '--co': `${7 + spread(i + 3, 41) * 9}px`,
+        '--x': `${((i + spread(i, 31)) / total) * 100}%`,
+        '--co': `${((7 + spread(i + 3, 41) * 9) * scale).toFixed(1)}px`,
         '--c': colors[i % colors.length],
         '--t': `${time.toFixed(2)}s`,
         // trễ âm để vừa mở đã có hạt rải khắp chiều cao

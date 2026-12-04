@@ -226,6 +226,14 @@ html[data-motion="lite"] .theme-khan-voan .kv-bia.co-vai .kv-man-lop { visibilit
 .theme-khan-voan .kv-ho-ten { margin-bottom: 6px !important; font: 700 27px/1.3 var(--f-so); text-wrap: balance; }
 .theme-khan-voan .kv-con span { display: block; }
 .theme-khan-voan .kv-que { font-size: 16px; margin-top: 4px !important; }
+/* Nhà trai: cùng khung vòm, nhưng xanh than, xám đá, hoa ngà và lá xanh. Đổi biến ngay trong khối nên cô dâu giữ nguyên */
+.theme-khan-voan .kv-trai { --kv-dam: #25375a; --kv-muc: #2a344b; --kv-nga: #eef0f1; --kv-hong: #bdc7d3; --tieu: var(--kv-dam); isolation: isolate; color: var(--kv-muc); }
+html[data-palette="hong-dat"] .theme-khan-voan .kv-trai { --kv-dam: #273f55; --kv-muc: #293842; --kv-hong: #bccacf; }
+html[data-palette="sam-panh"] .theme-khan-voan .kv-trai { --kv-dam: #242e45; --kv-muc: #2f3444; --kv-hong: #c6c8cc; }
+.theme-khan-voan .kv-trai::before { content: ""; position: absolute; z-index: -1; inset: -46px -16px -24px; background: radial-gradient(closest-side, rgba(238, 242, 245, .95), rgba(238, 242, 245, .7) 58%, transparent); pointer-events: none; }
+.theme-khan-voan .kv-trai :is(.kv-anh-vom, .kv-trong) { box-shadow: 0 0 0 5px var(--kv-ngoc), 0 0 0 10px var(--kv-dam), 0 0 0 13px var(--kv-ngoc), 0 0 0 14px var(--kv-vang), 0 28px 42px -14px rgba(24, 34, 58, .55); }
+.theme-khan-voan .kv-trai .kv-che { filter: grayscale(1) brightness(1.03); }
+.theme-khan-voan .kv-trai .kv-canh-hoa { bottom: -44px; background-image: url("trang-tri/hoa-ngang-trai.webp"); filter: drop-shadow(0 6px 7px rgba(24, 34, 58, .28)); }
 
 /* 5. Thời gian và địa điểm */
 .theme-khan-voan .kv-chuoi { position: absolute; left: 0; right: 0; top: -4px; height: 56px; background: url("trang-tri/ngoc.webp") repeat-x 50% 0 / auto 100%; filter: drop-shadow(0 5px 5px rgba(40, 10, 16, .24)); pointer-events: none; }

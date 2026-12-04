@@ -346,7 +346,8 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth', block: 'start' });
           dich.focus({ preventScroll: true });
         });
-        ambient(ctx, { shape: 'bot', direction: 'up', colors: ['var(--vang)', 'var(--vang)', 'var(--dao)'], count: 9 });
+        ambient(ctx, { shape: 'bot', direction: 'up', colors: ['var(--vang)', 'var(--vang)', 'var(--dao)'], count: 10, size: 1.7 });
+        ambient(ctx, { shape: 'canh', colors: ['#f4c4b4', '#e7c274', '#d9606a', '#fbe6cf'], count: 9, size: 1.55 });
         perform(ctx, '.theme-thap-ly', { colors: ['#f4d9a0', '#fff4d8', '#e8a9a0', '#b8283c'] });
       },
     },

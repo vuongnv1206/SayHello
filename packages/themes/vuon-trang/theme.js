@@ -354,7 +354,7 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        ambient(ctx, { shape: 'canh', colors: ['var(--vt-giay)', 'var(--vt-phan)', '#e7b4b0'], count: 11 });
+        ambient(ctx, { shape: 'canh', colors: ['var(--vt-phan)', '#e08a93', '#fff6ea', '#a9c386', '#f0aeb0'], count: 15, size: 1.65 });
         // Mọi khối trong thiệp diễn lại mỗi lần lướt tới
         reveal(ctx, '.theme-vuon-trang .sh-scene .vt-r', { step: 110 });
         perform(ctx, '.theme-vuon-trang', { colors: ['#fffaf0', '#f0b9b4', '#d9868a', '#9db87c'] });

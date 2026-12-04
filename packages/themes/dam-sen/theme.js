@@ -5,7 +5,7 @@
 //   xác nhận, mừng cưới, sổ lời chúc, lời cảm ơn giữa đầm sen nở theo đà cuộn.
 // Tranh trong art/ vẽ bằng prototypes/dam-sen/tools/. Bản nhẹ đứng yên, thay đoá sen sống bằng tranh.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, ambient, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
 import { taoNhip, taoHat, matNuoc, veKhiThay, kep, lerp, em, doan, ngau } from './hat.js';
 import { manCanh } from './mo.js';
 import { taoSen } from './sen3d.js';
@@ -333,7 +333,7 @@ function damCuoi(ctx, nhip) {
   return cham;
 }
 
-// Cánh sen và đom đóm dạt theo con trỏ hay ngón tay; chạm hay click thì một nắm cánh sen tung lên, đầm cuối gợn sóng
+// Cánh sen và đom đóm dạt theo con trỏ hay ngón tay; chạm đầm cuối thì mặt nước gợn (nắm cánh bung ra do bộ máy lo)
 function chamCanh(ctx, hat, nuoc) {
   if (ctx.reduced || ctx.data.effects === false || typeof document === 'undefined') return;
   addEventListener('pointermove', e => hat.day(e.clientX, e.clientY), { passive: true });
@@ -341,8 +341,6 @@ function chamCanh(ctx, hat, nuoc) {
   addEventListener('pointerdown', e => {
     if (e.target.closest?.('input, textarea, select, label, .sh-gate')) return;
     hat.day(e.clientX, e.clientY, 170);
-    hat.them('canh', 7, { x: e.clientX, y: e.clientY });
-    hat.them('tia', 10, { x: e.clientX, y: e.clientY, luc: 170 });
     nuoc?.(e.clientX, e.clientY);
   }, { passive: true });
 }
@@ -398,7 +396,7 @@ const bang = (id, name, m) => ({
 });
 
 export default defineTheme({
-  touch: false, // Đầm Sen có cánh sen riêng, xem chamCanh
+  touch: { shape: 'canh', colors: ['#d9567f', '#f290b2', '#e3ab3c'] },
   id: 'dam-sen',
   name: 'Đầm Sen',
   version: '1.0.0',
@@ -555,8 +553,9 @@ export default defineTheme({
         const nhip = ctx.dsNhip || taoNhip();
         const hat = ctx.dsHat || taoHat(ctx, nhip);
         chamCanh(ctx, hat, damCuoi(ctx, nhip));
+        ambient(ctx, { shape: 'canh', count: 12, size: 1.7 }); // cánh sen rơi suốt thiệp, hình ở theme.css
         ctx.on('open', () => {
-          hat.bo(h => h.loai === 'tia');
+          hat.bo(h => h.loai === 'tia' || h.mai); // cánh rơi của bìa nhường chỗ cho lớp ambient
           if (!ctx.reduced) hat.them('tia', 18, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });
         });
         ctx.on('rsvp', () => {

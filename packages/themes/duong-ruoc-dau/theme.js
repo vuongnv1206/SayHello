@@ -589,7 +589,7 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        ambient(ctx, { shape: 'canh', colors: ['#e86b57', '#f6d98f', '#fff1d0', '#d8433c'], count: 11 });
+        ambient(ctx, { shape: 'canh', colors: ['#e86b57', '#f2c65a', '#fff1d0', '#d8433c'], count: 15, size: 1.65 });
         // Mọi khối trong thiệp diễn lại mỗi lần lướt tới, cả xuống lẫn lên
         reveal(ctx, '.theme-duong-ruoc-dau .sh-scene .dr-r', { step: 110 });
         perform(ctx, '.theme-duong-ruoc-dau', { colors: ['#e86b57', '#f6d98f', '#fff1d0', '#d8433c'] });
