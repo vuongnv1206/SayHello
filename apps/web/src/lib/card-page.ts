@@ -1,8 +1,10 @@
 // Thiệp của cặp đôi: mặc định của mẫu gộp với nội dung đã lưu, hồi âm gửi về chính thiệp này.
-// /t/<slug>/ là thiệp mời, /t/<slug>/bao-hy/ là thiệp báo hỷ. Thiệp chưa công khai chỉ chủ xem được (kèm dải báo "bản xem thử"); khách thấy 404.
-import { announceEvent, buildInviteData, isInviteSlug, renderDocument } from "@sayhello/engine";
+// /t/<slug>/ là thiệp mời; /bao-hy/, /an-hoi/, /cam-on/ là thiệp báo hỷ, ăn hỏi, cảm ơn. Thiệp chưa công khai chỉ chủ xem được (kèm dải báo "bản xem thử"); khách thấy 404.
+import { buildInviteData, isInviteSlug, kindReady, renderDocument } from "@sayhello/engine";
+import { after } from "next/server";
 import { isSecure } from "@/lib/api";
 import { currentUser } from "@/lib/auth";
+import { CARD_KIND_PAGES, type CardKind } from "@/lib/card-kinds";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
 import { THEMES } from "@/lib/themes";
 
@@ -21,7 +23,7 @@ const PREVIEW_BAR =
   `<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px 16px;background:#14110f;color:#f4ede1;font:14px/1.4 system-ui,sans-serif;text-align:center;border-top:1px solid #d9a86c">` +
   `Bản xem thử: thiệp chưa công khai nên chỉ bạn thấy. <a href="/quan-ly/" style="color:#d9a86c">Về trang quản lý</a></div>`;
 
-export async function cardPage(request: Request, slug: string, { announce = false } = {}) {
+export async function cardPage(request: Request, slug: string, { kind }: { kind?: CardKind } = {}) {
   if (!isInviteSlug(slug)) return page(404, "Không có thiệp này", "Đường dẫn thiệp chưa đúng, bạn kiểm tra lại giúp nhé.");
   if (!guestStoreReady()) return page(503, "Thiệp chưa mở được", "Nơi lưu thiệp chưa được bật.");
 
@@ -36,16 +38,20 @@ export async function cardPage(request: Request, slug: string, { announce = fals
     const entry = stored && Object.hasOwn(THEMES, stored.theme) ? THEMES[stored.theme] : undefined;
     if (!stored || !entry) return page(404, "Không có thiệp này", "Thiệp chưa được công khai hoặc đường dẫn đã đổi.");
 
-    if (announce && !entry.theme.announce) return page(404, "Không có thiệp này", "Mẫu này chưa có thiệp báo hỷ.");
+    const spec = kind ? CARD_KIND_PAGES[kind] : null;
+    if (spec && !entry.theme[spec.themeKey]) return page(404, "Không có thiệp này", `Mẫu này chưa có ${spec.name}.`);
 
     const origin = new URL(request.url).origin;
     const data = buildInviteData(entry.demo, stored.content, slug, { accepting: stored.accepting });
-    if (announce && !announceEvent(data.events)) return page(404, "Chưa có thiệp báo hỷ", "Thiệp báo hỷ cần một buổi lễ thành hôn hoặc vu quy; thiệp này mới có buổi tiệc.");
-    const body = renderDocument(entry.theme, announce ? { ...data, kind: "bao-hy" } : data, {
+    // thiệp chưa khai đúng buổi lễ thì không có gì để mời hay báo
+    if (spec && (!kindReady(kind!, data.events))) return page(404, `Chưa có ${spec.name}`, spec.needs);
+    const body = renderDocument(entry.theme, kind ? { ...data, kind } : data, {
       assetBase: entry.assetBase, topic: stored.palette,
-      url: preview ? "" : `${origin}/t/${slug}/${announce ? "bao-hy/" : ""}`,
-      ogImage: preview ? "" : `${origin}/t/${slug}/anh/${announce ? "?loai=bao-hy" : ""}`,
+      url: preview ? "" : `${origin}/t/${slug}/${kind ? `${kind}/` : ""}`,
+      ogImage: preview ? "" : `${origin}/t/${slug}/anh/${kind ? `?loai=${kind}` : ""}`,
     });
+    // đếm lượt mở ẩn danh sau khi trả trang; lỗi (kể cả database chưa có hàm đếm) không được ảnh hưởng thiệp
+    if (!preview && !kind) after(() => callGuestFunction("increment_invitation_view", { p_slug: slug }).catch(() => {}));
     return new Response(preview ? body.replace("</body>", `${PREVIEW_BAR}</body>`) : body, {
       headers: preview
         ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }

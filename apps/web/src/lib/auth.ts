@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 
 export const ACCESS_COOKIE = "sh_at";
 export const REFRESH_COOKIE = "sh_rt";
-export type SessionUser = { id: string; email: string };
+export type SessionUser = { id: string; email: string; emailVerified: boolean };
 type Tokens = { access_token: string; refresh_token: string; expires_in: number };
 
 function config() {
@@ -44,16 +44,16 @@ export async function userOf(accessToken: string): Promise<SessionUser | null> {
   if (!accessToken || accessToken.length > 4096) return null;
   const response = await authFetch("/user", { token: accessToken });
   if (!response.ok) return null;
-  const user = (await response.json()) as { id?: string; email?: string };
-  return user.id && user.email ? { id: user.id, email: user.email } : null;
+  const user = (await response.json()) as { id?: string; email?: string; email_confirmed_at?: string | null; confirmed_at?: string | null };
+  return user.id && user.email ? { id: user.id, email: user.email, emailVerified: Boolean(user.email_confirmed_at || user.confirmed_at) } : null;
 }
 
 async function refreshTokens(refreshToken: string): Promise<(Tokens & { user: SessionUser }) | null> {
   const response = await authFetch("/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: refreshToken }) });
   if (!response.ok) return null;
-  const data = (await response.json()) as Tokens & { user?: { id?: string; email?: string } };
+  const data = (await response.json()) as Tokens & { user?: { id?: string; email?: string; email_confirmed_at?: string | null; confirmed_at?: string | null } };
   if (!data.access_token || !data.user?.id || !data.user.email) return null;
-  return { ...data, user: { id: data.user.id, email: data.user.email } };
+  return { ...data, user: { id: data.user.id, email: data.user.email, emailVerified: Boolean(data.user.email_confirmed_at || data.user.confirmed_at) } };
 }
 
 export async function setSession(tokens: Tokens, secure: boolean) {

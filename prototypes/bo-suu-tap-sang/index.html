@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ sưu tập 3 bản thử tông sáng · SayHello</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 80px; background: #14110F; color: #F4EDE1; font: 400 16px/1.6 "Be Vietnam Pro", system-ui, sans-serif; }
+  header { max-width: 1120px; margin: 0 auto 36px; text-align: center; }
+  h1 { font: 500 clamp(34px, 6vw, 54px)/1.08 "Cormorant Garamond", serif; margin: 8px 0; }
+  p { color: #C9BCA6; margin: 0; }
+  .grid { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card { border: 1px solid rgba(244,237,225,.12); border-radius: 24px; background: rgba(255,255,255,.03); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  iframe { width: 100%; height: 640px; border: 1px solid rgba(244,237,225,.16); border-radius: 20px; background: #fff; }
+  .card h2 { font: 500 28px/1.1 "Cormorant Garamond", serif; margin: 0; color: #D9A86C; }
+  .card a { align-self: flex-start; color: #1A140F; background: #D9A86C; text-decoration: none; font: 600 14px/1 "Be Vietnam Pro", sans-serif; padding: 12px 20px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <header>
+    <p style="font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#D9A86C">SayHello · Bản thử chờ duyệt</p>
+    <h1>3 mẫu thủ công tông sáng mới</h1>
+    <p>Mở thử trực tiếp từng khung hoặc bấm mở toàn màn hình để kiểm tra chất liệu, 3 bảng màu và cử chỉ mở bìa.</p>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <h2>01 · Gốm Men Lam</h2>
+      <p>Trắng sứ ngà, chàm lam Bát Tràng, chỉ vàng mảnh. Xoay mở nắp hộp men sứ.</p>
+      <iframe src="../gom-men-lam/index.html" title="Bản thử Gốm Men Lam"></iframe>
+      <a href="../gom-men-lam/index.html" target="_blank">Mở toàn màn hình →</a>
+    </article>
+    <article class="card">
+      <h2>02 · Lụa Thêu Tay</h2>
+      <p>Vải lụa tơ tằm căng trên khung thêu gỗ, mũi chỉ vàng tự chạy nét monogram.</p>
+      <iframe src="../lua-theu/index.html" title="Bản thử Lụa Thêu Tay"></iframe>
+      <a href="../lua-theu/index.html" target="_blank">Mở toàn màn hình →</a>
+    </article>
+    <article class="card">
+      <h2>03 · Giấy Dó &amp; Triện Son</h2>
+      <p>Biên tập tối giản không chữ script, mặc định giọng thân mật, ấn triện son mở nhanh.</p>
+      <iframe src="../giay-do-trien/index.html" title="Bản thử Giấy Dó và Triện Son"></iframe>
+      <a href="../giay-do-trien/index.html" target="_blank">Mở toàn màn hình →</a>
+    </article>
+  </main>
+</body>
+</html>

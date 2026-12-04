@@ -3,20 +3,25 @@
 // Phần tương tác của trang chủ: thanh thử tên + lịch chọn ngày cưới tuỳ chỉnh và khung điện thoại xem thử thiệp thật.
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-type Names = { chu: string; dau: string; ngay: string };
-const EMPTY: Names = { chu: "", dau: "", ngay: "" };
+export type TryNamesState = { chu: string; dau: string; ngay: string };
+const EMPTY: TryNamesState = { chu: "", dau: "", ngay: "" };
 
-const NamesContext = createContext<{ names: Names; set: (next: Names) => void }>({ names: EMPTY, set: () => {} });
+const NamesContext = createContext<{ names: TryNamesState; set: (next: TryNamesState) => void }>({ names: EMPTY, set: () => {} });
+
+export function useNames() {
+  return useContext(NamesContext);
+}
 
 export function NamesProvider({ children }: { children: ReactNode }) {
-  const [names, set] = useState<Names>(EMPTY);
+  const [names, set] = useState<TryNamesState>(EMPTY);
   return <NamesContext.Provider value={{ names, set }}>{children}</NamesContext.Provider>;
 }
 
-const hasNames = (n: Names) => Boolean(n.chu.trim() || n.dau.trim() || n.ngay);
+const hasNames = (n: TryNamesState) => Boolean(n.chu.trim() || n.dau.trim() || n.ngay);
 
 // Đường dẫn thiệp xem thử: có tên/ngày khách nhập thì dựng riêng ở /thu/, không thì dùng thiệp mẫu dựng sẵn
-function previewUrl(id: string, names: Names) {
+function previewUrl(id: string, names: TryNamesState, announce = false) {
+  if (announce) return `/demo/${id}/bao-hy/?k=${encodeURIComponent("Khách mời")}`;
   if (!hasNames(names)) return `/demo/${id}/?k=${encodeURIComponent("Khách mời")}`;
   const query = new URLSearchParams({ k: "Khách mời" });
   for (const [key, value] of Object.entries(names)) if (value.trim()) query.set(key, value.trim());
@@ -410,12 +415,14 @@ export function Phone({
   poster,
   className = "",
   compact = false,
+  announce = false,
 }: {
   id: string;
   name: string;
   poster: string;
   className?: string;
   compact?: boolean;
+  announce?: boolean;
 }) {
   const { names } = useContext(NamesContext);
   const [live, setLive] = useState("");
@@ -430,7 +437,7 @@ export function Phone({
     return () => watch.disconnect();
   }, []);
 
-  const targetUrl = previewUrl(id, names);
+  const targetUrl = previewUrl(id, names, announce);
   const needsRefresh = Boolean(live && live !== targetUrl);
 
   return (
@@ -498,7 +505,7 @@ export function Phone({
               onClick={() => setLive(targetUrl)}
               className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#F4EDE1]/16 bg-white/[0.04] px-4 text-[13px] font-medium text-[#E9DFCD] transition-all duration-200 hover:border-[#D9A86C]/60 hover:bg-[#D9A86C] hover:text-[#1A140F]"
             >
-              <span aria-hidden="true" className="text-[11px]">▶</span>
+              <span aria-hidden="true" className="text-[13px]">▶</span>
               Chạm để xem thử
             </button>
           </div>

@@ -286,6 +286,31 @@ export default defineTheme({
     drop: ['thoi-gian', 'lich-cuoi'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      tuaBia: 'Thiệp ăn hỏi',
+      loiMoi: 'đến chung vui lễ ăn hỏi cùng hai gia đình',
+      inviteTitle: 'Lễ ăn hỏi',
+      dateTitle: 'Ngày ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành tình cảm cho hai gia đình chúng tôi.',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      tuaBia: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      kinhMoi: 'Trân trọng cảm ơn',
+      loiMoi: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và dành tình cảm cho chúng tôi.',
+    },
+    drop: ['thoi-gian', 'lich-cuoi'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: đèn kéo quân trước trăng rằm ===== */
     {
@@ -344,7 +369,7 @@ export default defineTheme({
         <div class="dk-dau">
           <header class="dk-dau-ten">
             <i class="dk-trang" aria-hidden="true"></i>
-            <p class="dk-nhan">${ctx.announce ? t.tuaBia : t.inviteTitle}</p>
+            <p class="dk-nhan">${ctx.announce ? t.tuaBia : t.dauTrang || t.inviteTitle}</p>
             <h1 class="dk-ten" style="${coTen(ctx.names.first, ctx.names.second)}">${tenDoi(ctx)}</h1>
             ${p ? html`<p class="dk-dau-ngay">${p.weekday} · ${ngayCham(date)}</p>` : ''}
           </header>
@@ -365,7 +390,7 @@ export default defineTheme({
               ${events.map((e, i) => html`<li data-ev="${i}"><b>${gioCua(e.date)}</b><span><strong>${e.title}</strong>${!cungNgay(e.date, date) ? html` · ${ngayCham(e.date)}` : ''}${e.venue ? html`<br>${e.venue}` : ''}${ctx.announce && e.address ? html`<br>${motDong(e.address)}` : ''}</span></li>`)}
             </ul>
             ${!events.length && ctx.city ? html`<p class="dk-loi">${ctx.city}</p>` : ''}
-            ${ctx.announce ? '' : html`<a class="dk-nut" href="#xac-nhan">${t.rsvpTitle}</a>`}
+            ${!ctx.has('rsvp') ? '' : html`<a class="dk-nut" href="#xac-nhan">${t.rsvpTitle}</a>`}
           </div>
         </div>`;
       },
@@ -423,7 +448,7 @@ export default defineTheme({
         <div class="dk-giay dk-lich dk-vao">
           ${calendar(ctx)}
           <p class="dk-ngay-du">${ngayDu(ctx.date)}</p>
-          ${countdown(ctx)}
+          ${countdown(ctx, { done: ctx.texts.cdDone })}
         </div>`,
     },
 

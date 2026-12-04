@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi" data-topic="lua-nga">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản thử: Lụa Thêu Tay · SayHello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root, html[data-topic="lua-nga"] {
+    --bg: #FAF6EE; --surface: #FFFDF8; --ink: #2A211B; --muted: #6C5D50;
+    --accent: #9E2A2B; --accent-ink: #FFFDF8; --thread: #B88A3E; --hoop: #A57C52; --soft: rgba(42,33,27,.14);
+  }
+  html[data-topic="lua-dao"] {
+    --bg: #FBF2F0; --surface: #FFF9F8; --ink: #332022; --muted: #76585B;
+    --accent: #A63C4A; --accent-ink: #FFF9F8; --thread: #C19452; --hoop: #9D7155; --soft: rgba(166,60,74,.16);
+  }
+  html[data-topic="lua-xanh"] {
+    --bg: #F1F5F2; --surface: #FAFDFB; --ink: #1F2E27; --muted: #526A5F;
+    --accent: #2E5E4E; --accent-ink: #FAFDFB; --thread: #B68F4C; --hoop: #8D6E4C; --soft: rgba(46,94,78,.16);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0,0,0,.012) 0 1px, transparent 1px 4px);
+    font: 400 max(16px,1rem)/1.65 "Be Vietnam Pro", system-ui, sans-serif; overflow-x: clip;
+  }
+  .bar { position: fixed; top: 12px; right: 12px; z-index: 40; display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.88); border: 1px solid var(--soft); backdrop-filter: blur(8px); }
+  .bar button { border: 0; background: transparent; color: var(--ink); font: 500 13px/1 "Be Vietnam Pro", sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .gate { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: var(--bg); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+  .gate.is-open { opacity: 0; pointer-events: none; transform: translateY(-24px); }
+  .gate-inner { text-align: center; max-width: 390px; width: 100%; }
+  .eyebrow { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0; line-height: 1.08; }
+  .hoop { position: relative; width: 236px; height: 236px; margin: 18px auto 22px; border-radius: 50%; border: 11px solid var(--hoop); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 18px 40px rgba(42,33,27,.16); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+  .hoop::before { content: ""; position: absolute; top: -18px; width: 28px; height: 12px; border-radius: 4px; background: var(--thread); }
+  .stitch { stroke-dasharray: 420; stroke-dashoffset: 0; animation: sew 2.4s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes sew { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .stitch { animation: none; } }
+  .names { font-size: clamp(36px, 8vw, 52px); }
+  .date-line { margin: 8px 0 4px; font-weight: 500; font-size: 15px; letter-spacing: .12em; color: var(--accent); }
+  .lunar { margin: 0 0 18px; font-size: 14px; font-style: italic; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 500 15px/1 "Be Vietnam Pro", sans-serif; cursor: pointer; }
+  .skip { display: block; margin: 12px auto 0; background: none; border: 0; color: var(--muted); font: 400 14px/1.4 "Be Vietnam Pro", sans-serif; text-decoration: underline; cursor: pointer; min-height: 40px; }
+  main { max-width: 780px; margin: 0 auto; padding: 72px 20px 96px; display: flex; flex-direction: column; gap: 48px; }
+  .silk { background: var(--surface); border: 1px solid var(--soft); border-radius: 22px; padding: 34px 24px; box-shadow: 0 16px 36px rgba(42,33,27,.06); }
+  .sec-title { font-size: clamp(30px, 6vw, 42px); color: var(--accent); text-align: center; margin-bottom: 12px; }
+  .lead { text-align: center; color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
+  .photo { display: block; width: 100%; max-width: 440px; aspect-ratio: 4/5; object-fit: cover; margin: 0 auto; border-radius: 18px; outline: 2px dashed var(--thread); outline-offset: 6px; }
+  .grid2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .box { border: 1px dashed var(--thread); border-radius: 16px; padding: 18px; background: var(--bg); text-align: center; }
+  .box h3 { font-family: "Cormorant Garamond", serif; font-size: 24px; margin: 0 0 6px; color: var(--accent); }
+  .field { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--soft); background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 12px; }
+  .done { display: none; text-align: center; color: var(--accent); font-weight: 500; padding: 14px; border-radius: 12px; background: var(--bg); }
+  form.is-sent .done { display: block; }
+  form.is-sent .inputs { display: none; }
+</style>
+</head>
+<body>
+  <div class="bar" role="group" aria-label="Đổi màu lụa">
+    <button type="button" aria-pressed="true" data-set="lua-nga">Lụa Ngà</button>
+    <button type="button" aria-pressed="false" data-set="lua-dao">Lụa Đào</button>
+    <button type="button" aria-pressed="false" data-set="lua-xanh">Lụa Xanh</button>
+  </div>
+
+  <section class="gate" id="gate" aria-label="Bìa thiệp">
+    <div class="gate-inner">
+      <p class="eyebrow">Thiệp mời cưới · Lụa Thêu Tay</p>
+      <h1 class="names">Nhật Minh &amp; Thanh Trúc</h1>
+      <div class="hoop" id="hoop" role="button" tabindex="0" aria-label="Chạm khung thêu để mở thiệp">
+        <svg viewBox="0 0 180 180" width="180" height="180" fill="none" aria-hidden="true">
+          <circle cx="90" cy="90" r="76" stroke="var(--thread)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path class="stitch" d="M44 112 C56 62, 74 62, 90 92 C106 122, 124 122, 136 70" stroke="var(--thread)" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="90" y="96" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="38" fill="var(--accent)">M &amp; T</text>
+          <text x="90" y="132" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" letter-spacing="3" fill="var(--muted)">TRĂM NĂM</text>
+        </svg>
+      </div>
+      <p class="date-line">CHỦ NHẬT · 24.10.2027</p>
+      <p class="lunar">Nhằm ngày 25 tháng 9 năm Đinh Mùi</p>
+      <button type="button" class="btn" id="openBtn">Mở thiệp</button>
+      <button type="button" class="skip" id="skipBtn">Xem thiệp ngay</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="silk">
+      <p class="eyebrow" style="text-align:center">Trân trọng kính mời Quý khách</p>
+      <h2 class="sec-title">Lễ Thành Hôn</h2>
+      <p class="lead">Từng mũi chỉ vàng dệt nên lời mời trân trọng, kính mong Quý khách tới chung vui cùng hai gia đình.</p>
+      <img class="photo" src="../../assets/anh-minh-hoa/song-hy/anh1.jpg" alt="Ảnh cưới Nhật Minh và Thanh Trúc">
+    </section>
+
+    <section class="silk">
+      <h2 class="sec-title">Thời gian và địa điểm</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Lễ Vu Quy</h3>
+          <p><strong>09:00 · Chủ Nhật, 24/10/2027</strong><br>Tư gia nhà gái · 24 Nguyễn Huệ, Huế</p>
+        </div>
+        <div class="box">
+          <h3>Tiệc Cưới</h3>
+          <p><strong>17:30 · Chủ Nhật, 24/10/2027</strong><br>Nhà hàng Bên Sông · 12 Lê Lợi, Huế</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="silk">
+      <h2 class="sec-title">Xác nhận tham dự</h2>
+      <form id="rsvpForm" style="max-width:440px;margin:0 auto">
+        <div class="inputs">
+          <input class="field" required placeholder="Tên của Quý khách" aria-label="Tên của Quý khách">
+          <select class="field" aria-label="Tham dự">
+            <option>Sẽ tham dự</option>
+            <option>Rất tiếc không thể tham dự</option>
+          </select>
+          <button type="submit" class="btn" style="width:100%">Gửi xác nhận</button>
+        </div>
+        <p class="done">Cảm ơn Quý khách đã gửi xác nhận tham dự.</p>
+      </form>
+    </section>
+  </main>
+
+<script>
+  const gate = document.getElementById('gate');
+  const open = () => gate.classList.add('is-open');
+  document.getElementById('openBtn').onclick = open;
+  document.getElementById('skipBtn').onclick = open;
+  document.getElementById('hoop').onclick = open;
+  document.querySelectorAll('[data-set]').forEach(btn => {
+    btn.onclick = () => {
+      document.documentElement.dataset.topic = btn.dataset.set;
+      document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    };
+  });
+  document.getElementById('rsvpForm').onsubmit = e => { e.preventDefault(); e.currentTarget.classList.add('is-sent'); };
+</script>
+</body>
+</html>

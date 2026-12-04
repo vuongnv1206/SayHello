@@ -223,8 +223,8 @@ function manDau(ctx) {
     <div class="dau-chu pt-r"${vao('ten')}>
       <p class="kicker">${t.announce}</p>
       <h1 class="dau-ten" style="--dai:${coTen(ctx)}">${tenDoi(ctx, 'doi')}</h1>
-      <p class="dau-noi">${o(chu, 'gio')} ${o(chu, 'du')}<br>${o(chu, 'noi')}</p>
-      ${ctx.announce ? '' : html`<p><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
+      <p class="dau-noi">${ctx.kind === 'cam-on' ? o(chu, 'du') : html`${o(chu, 'gio')} ${o(chu, 'du')}<br>${o(chu, 'noi')}`}</p>
+      ${!ctx.has('rsvp') ? '' : html`<p><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
     </div>
     <span class="moi-luot" aria-hidden="true"></span>
   </div>`;
@@ -343,6 +343,31 @@ export default defineTheme({
     drop: ['thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      moiCuoi: 'Thiệp ăn hỏi',
+      inviteKicker: 'Trân trọng kính mời',
+      inviteLine: 'đến dự lễ ăn hỏi của con chúng tôi',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành thời gian đến chung vui cùng chúng tôi.',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      moiCuoi: 'Thiệp cảm ơn',
+      announce: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      inviteLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và chung vui cùng chúng tôi.',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: phong bì niêm sáp ===== */
     {
@@ -375,7 +400,7 @@ export default defineTheme({
             </div>
           </div>
           <footer class="b-chan">
-            <p class="b-noi">${o(chu, 'buoi')} <b>${o(chu, 'gio')}</b><span>${o(chu, 'noi')}</span></p>
+            ${ctx.kind === 'cam-on' ? '' : html`<p class="b-noi">${o(chu, 'buoi')} <b>${o(chu, 'gio')}</b><span>${o(chu, 'noi')}</span></p>`}
             <button type="button" class="nut" data-open data-ritual><span>Mở thiệp</span></button>
             <button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button>
           </footer>
@@ -433,10 +458,10 @@ export default defineTheme({
               <p>${t.inviteLine}</p>
               <h2 class="ho-ten"><span>${ho[0]}</span><i>cùng</i><span>${ho[1]}</span></h2>
               ${p ? html`<div class="khoi-ngay" data-so-le><span>${p.weekday}</span><b>${p.d}</b><span>Tháng ${p.mo}<br>${p.y}</span></div>` : ''}
-              <p>${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
+              <p>${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
             </article>
           </div>
-          ${ctx.announce ? '' : html`<div class="dem pt-r"${vao('dem')}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>`}
+          ${!ctx.has('countdown') ? '' : html`<div class="dem pt-r"${vao('dem')}>${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>`}
         </div>`;
       },
     },

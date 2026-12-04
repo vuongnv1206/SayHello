@@ -3,10 +3,140 @@ import { useEffect, useRef, useState } from "react";
 import { card, danger, field, ghost, label, primary } from "@/components/couple-styles";
 
 type Item = {
-  slug: string; theme: string; palette: string; published: boolean; accepting?: boolean; rsvp_count: number; wish_count: number;
+  slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
+  rsvp_count: number; wish_count: number; views_count?: number; activated_at?: string | null;
   content: { groom?: { short?: string }; bride?: { short?: string }; date?: string; events?: { title: string; date: string; venue: string }[] };
 };
+type OrderInfo = { code: string; amount: number; promo?: string; discountPct?: number; bankCode: string; accountNumber: string; accountName: string; qrUrl: string };
 export type ThemeLabel = { id: string; name: string; poster: string };
+
+const vnd = (amount: number) => `${amount.toLocaleString("vi-VN")}đ`;
+
+function ActivateDialog({ item, onClose }: { item: Item; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [order, setOrder] = useState<OrderInfo | null>(null);
+  const [promo, setPromo] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState("");
+
+  async function requestOrder(promoCode = "") {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/cua-toi/don-hang/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: item.slug, promo: promoCode }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Chưa tạo được đơn thanh toán");
+      if (data.activated) return window.location.reload();
+      setOrder(data as OrderInfo);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Chưa tạo được đơn thanh toán");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    ref.current?.showModal();
+    let alive = true;
+    fetch("/api/cua-toi/don-hang/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: item.slug }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!alive) return;
+        if (!res.ok) throw new Error(data.error || "Chưa tạo được đơn thanh toán");
+        if (data.activated) return window.location.reload();
+        setOrder(data as OrderInfo);
+      })
+      .catch((e) => {
+        if (alive) setError(e instanceof Error ? e.message : "Chưa tạo được đơn thanh toán");
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => { alive = false; };
+  }, [item.slug]);
+
+  async function copy(id: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(id);
+      setTimeout(() => setCopied(""), 2000);
+    } catch { /* bỏ qua */ }
+  }
+
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="h-kich-hoat" className="m-auto w-[min(94vw,460px)] rounded-2xl border border-[#F4EDE1]/14 bg-[#1B1714] p-6 text-[#F4EDE1] backdrop:bg-black/70">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[13px] uppercase tracking-[0.2em] text-[#D9A86C]">Thanh toán từng thiệp</p>
+          <h2 id="h-kich-hoat" className="mt-1 font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight">Kích hoạt thiệp</h2>
+        </div>
+        <button type="button" onClick={() => ref.current?.close()} className={`${ghost} !min-h-[36px] !px-3.5 text-[13px]`}>Đóng</button>
+      </div>
+      {error && <p role="alert" className="mt-4 rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-3 text-[14px] text-[#F0A08A]">{error}</p>}
+      {loading && !order && (
+        <div className="mt-6 flex items-center gap-3 text-[15px] text-[#C9BCA6]">
+          <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#D9A86C]/30 border-t-[#D9A86C]" />
+          Đang tạo mã VietQR...
+        </div>
+      )}
+      {order && (
+        <div className="mt-4 flex flex-col items-center text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- mã VietQR chuyển khoản */}
+          <img src={order.qrUrl} alt={`Mã VietQR đơn ${order.code}`} width={260} height={320} className="w-[240px] rounded-2xl bg-white p-2 shadow-lg" />
+          <dl className="mt-4 grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-[#F4EDE1]/10 bg-[#120F0D]/70 p-4 text-left text-[14px]">
+            <dt className="text-[#A89B86]">Số tiền</dt>
+            <dd className="font-semibold text-[#D9A86C]">
+              {vnd(order.amount)}
+              {order.discountPct ? ` (đã giảm ${order.discountPct}%)` : ""}
+            </dd>
+            <dt className="text-[#A89B86]">Ngân hàng</dt><dd>{order.bankCode} · {order.accountNumber}</dd>
+            <dt className="text-[#A89B86]">Chủ TK</dt><dd>{order.accountName}</dd>
+            <dt className="text-[#A89B86]">Nội dung CK</dt><dd className="font-mono font-semibold text-[#F4EDE1]">{order.code}</dd>
+          </dl>
+          <form
+            className="mt-3 flex w-full gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void requestOrder(promo);
+            }}
+          >
+            <input
+              value={promo}
+              onChange={(e) => setPromo(e.target.value.toUpperCase())}
+              maxLength={32}
+              placeholder="Mã ưu đãi (nếu có)"
+              aria-label="Mã ưu đãi"
+              className={`${field} !min-h-[42px] font-mono text-[14px]`}
+            />
+            <button type="submit" disabled={loading || !promo.trim()} className={`${ghost} !min-h-[42px] shrink-0 !px-4 text-[13px]`}>
+              Áp dụng
+            </button>
+          </form>
+          <p className="mt-3 text-[13px] leading-relaxed text-[#A89B86]">
+            Giữ nguyên nội dung chuyển khoản <strong className="font-mono text-[#E9DFCD]">{order.code}</strong> để hệ thống tự động kích hoạt thiệp sau ít giây.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <button type="button" onClick={() => copy("code", order.code)} className={primary}>
+              {copied === "code" ? "✓ Đã chép mã" : "Chép nội dung CK"}
+            </button>
+            <button type="button" onClick={() => copy("stk", order.accountNumber)} className={ghost}>
+              {copied === "stk" ? "✓ Đã chép STK" : "Chép số tài khoản"}
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
 
 const when = (iso?: string) =>
   iso ? new Date(iso).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", weekday: "long", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
@@ -60,12 +190,13 @@ function DeleteDialog({ item, onClose, onDeleted }: { item: Item; onClose: () =>
   );
 }
 
-export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: number }) {
+export function InviteList({ themes, limit, paymentEnabled = false }: { themes: ThemeLabel[]; limit: number; paymentEnabled?: boolean }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
   const [doomed, setDoomed] = useState<Item | null>(null);
+  const [activating, setActivating] = useState<Item | null>(null);
 
   useEffect(() => {
     fetch("/api/cua-toi/thiep/")
@@ -121,7 +252,7 @@ export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: num
             {initial}
           </span>
           <div className="min-w-0">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-[#8F8372]">Tài khoản</p>
+            <p className="text-[13px] uppercase tracking-[0.14em] text-[#8F8372]">Tài khoản</p>
             <p className="truncate text-[14px] font-medium text-[#E9DFCD]">{email}</p>
           </div>
         </div>
@@ -180,12 +311,12 @@ export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: num
                         {pair}
                       </h2>
                       {item.published && item.accepting === false && (
-                        <span className="inline-flex items-center rounded-full border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-3 py-1 text-[12px] font-medium text-[#F0A08A]">
+                        <span className="inline-flex items-center rounded-full border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-3 py-1 text-[13px] font-medium text-[#F0A08A]">
                           Đã khoá hồi âm
                         </span>
                       )}
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium ${
                           item.published
                             ? "border-[#D9A86C]/35 bg-[#D9A86C]/12 text-[#D9A86C]"
                             : "border-[#F4EDE1]/15 bg-white/[0.05] text-[#C9BCA6]"
@@ -205,7 +336,12 @@ export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: num
                       <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/10 bg-[#120F0D]/70 px-3 py-1 text-[#E9DFCD]">
                         {item.rsvp_count} xác nhận · {item.wish_count} lời chúc
                       </span>
-                      <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/8 bg-white/[0.02] px-3 py-1 font-mono text-[12px] text-[#A89B86] [overflow-wrap:anywhere]">
+                      {typeof item.views_count === "number" && item.views_count > 0 && (
+                        <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/10 bg-[#120F0D]/70 px-3 py-1 tabular-nums text-[#C9BCA6]">
+                          {item.views_count.toLocaleString("vi-VN")} lượt mở
+                        </span>
+                      )}
+                      <span className="inline-flex items-center rounded-lg border border-[#F4EDE1]/8 bg-white/[0.02] px-3 py-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">
                         /t/{item.slug}/
                       </span>
                     </div>
@@ -223,9 +359,19 @@ export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: num
                       <a href={`/tao-thiep/?sua=${encodeURIComponent(item.slug)}`} className={`${ghost} !min-h-[42px] !px-4`}>
                         Sửa nội dung
                       </a>
+                      {items.length < limit && (
+                        <a href={`/tao-thiep/?nhan-ban=${encodeURIComponent(item.slug)}`} className={`${ghost} !min-h-[42px] !px-4`}>
+                          Nhân bản
+                        </a>
+                      )}
                       <button type="button" onClick={() => copy(item.slug)} className={`${ghost} !min-h-[42px] !px-4`}>
                         {copied === item.slug ? "✓ Đã chép" : "Chép đường dẫn"}
                       </button>
+                      {paymentEnabled && !item.activated_at && (
+                        <button type="button" onClick={() => setActivating(item)} className={`${ghost} !min-h-[42px] !border-[#D9A86C]/50 !px-4 !text-[#D9A86C]`}>
+                          Kích hoạt thiệp
+                        </button>
+                      )}
                       <button type="button" onClick={() => setDoomed(item)} className={`${danger} !min-h-[42px] sm:ml-auto`}>
                         Xoá thiệp
                       </button>
@@ -242,6 +388,7 @@ export function InviteList({ themes, limit }: { themes: ThemeLabel[]; limit: num
           )}
         </>
       )}
+      {activating && <ActivateDialog item={activating} onClose={() => setActivating(null)} />}
       {doomed && (
         <DeleteDialog
           item={doomed}

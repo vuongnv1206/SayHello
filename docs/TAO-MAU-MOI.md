@@ -29,7 +29,7 @@ packages/themes/<id>/
     └── contract.test.js    # Kiểm tra hợp đồng, renderDocument, XSS, prototype pollution & ảnh
 ```
 
-*(Tham khảo `packages/themes/hy-khoi/`, `thap-ly/` và `gio-lanh/`, các mẫu chủ dự án đã chọn. Về giao diện, đừng chép khung "thẻ nhỏ giữa màn hình" của các mẫu cũ; xem `docs/de-xuat/`.)*
+*(Tham khảo các mẫu chuẩn hiện hành trong `packages/themes/`: `mam-qua/`, `phong-thu/`, `dam-sen/`, `den-keo-quan/`, `son-mai/`, `thiep-noi/`, `hy-khoi/`, `thap-ly/`, `gio-lanh/`. Về giao diện, tránh lặp khung "thẻ nhỏ giữa màn hình"; xem thêm `docs/TEMPLATES-AND-TOPICS.md` và `docs/de-xuat/chuan-dep-va-bien-the.md`.)*
 
 **Dữ liệu cặp đôi mẫu phải đọc được** (`/tao-thiep/`): `groom.full` / `bride.full` (tới 60 ký tự), `order`, `families` (có thể chỉ một bên, thiếu ông hoặc bà), `events[].lunar`, `texts.rsvpLead` (câu dẫn trên form hồi âm) và `texts.thanksCustom` (câu cảm ơn trọn vẹn, có thì thay nguyên câu cảm ơn của mẫu). Test `invite-input.test.js` trong engine kiểm tra mọi mẫu.
 
@@ -107,7 +107,7 @@ export default composeInvitation({
 ### Quy tắc kỹ thuật bắt buộc trong `theme.js` & `theme.css`
 1. **Không đọc `window`/`document` trong `render(ctx)`:** `renderDocument()` chạy trên server Next.js (`apps/web/src/app/demo/[theme]/route.ts`). Mọi tương tác DOM chỉ viết trong `mount(el, ctx)` hoặc `motion.standard/cinematic(el, ctx)`.
 2. **Bảo mật HTML & chữ tiếng Việt:** Luôn dùng `` html`...` `` để tự động escape; chỉ dùng `raw()` cho SVG tĩnh do bạn tự viết. Tách chữ bằng `splitText()` từ `@sayhello/engine`, dùng `plain()` và `qrUrl(account, 'Mung cuoi ' + plain(ctx.guest))` (giữ mã hóa `%20`, không dùng `+`).
-3. **Lớp cắt ảnh 2.5D (`ctx.imgPair`):** Nếu mẫu tách tiền cảnh nhân vật, dùng `ctx.imgPair(slot, i)` trong `packages/engine/src/model.js` và đặt overscan đối xứng (như `--cs-bleed: 10px` trong `packages/themes/chieu-sau/theme.css`) kèm fallback `.no-fg` khi thiếu tệp cutout.
+3. **Lớp cắt ảnh 2.5D (`ctx.imgPair`):** Nếu mẫu tách tiền cảnh nhân vật, dùng `ctx.imgPair(slot, i)` trong `packages/engine/src/model.js` và đặt overscan đối xứng (ví dụ `10px`) kèm fallback `.no-fg` khi thiếu tệp cutout.
 4. **Sàn chữ & Không tràn ngang:** Mọi nhãn tiếng Việt `>= 13px`, đoạn văn bản `<p>` `>= 16px`, `.sh-scene { overflow-x: clip; }`, không dùng `loading="lazy"` ở ảnh bìa/ảnh đầu.
 5. **Hiệu ứng khi lướt chạy lại mỗi lần** (cả lướt xuống lẫn lướt ngược lên), không dùng `IntersectionObserver` một lần rồi `unobserve`. Trong `mount` gọi `reveal(ctx, '.theme-<id> .sh-scene .ten-lop')` từ `@sayhello/engine`: khối chờ có `.sh-cho`, đã vào có thêm `.sh-hien`, `--tu` là `1` (vào từ dưới) hoặc `-1` (từ trên), `--tre` là độ trễ so le. Viết đè trong `.theme-<id>` để mỗi khối vào một kiểu. Bản nhẹ tự bỏ qua.
    - **Lớp diễn thứ hai** (chủ dự án, 04/12/2026: mẫu cũ phải sống động bằng mẫu mới): gọi `perform(ctx, '.theme-<id>', { colors })`, rồi viết chuyển động riêng cho `h2.sh-dien`, `.sh-cal.sh-dien .sh-cal-grid > *`, `.sh-cd.sh-dien > .u`, `form.sh-dien > *` (theo `--i`) và `form.sh-xong` (vừa gửi hồi âm). Mọi `animation` đặt sau `html:not([data-motion="lite"])`.
@@ -143,11 +143,15 @@ export default composeInvitation({
    - Đủ ảnh, trong mẫu không có hai tệp trùng nhau.
 2. Chạy đầy đủ bộ lệnh kiểm tra:
    ```powershell
-   npm test -w @sayhello/engine
+   npm test -w @sayhello/engine            # gồm announce.test.js và invite-input.test.js cho mọi mẫu
    node --test packages/themes/<id>/test/contract.test.js
+   npm run lint
+   npm run typecheck
    npm run build
-   npm run test:smoke      # cần `npm run dev` đang chạy
+   npm run test:smoke                      # cần `npm run dev` đang chạy
    npm run test:e2e
+   npm run test:api                        # khi có sửa engine / dữ liệu thiệp
+   npm run test:couple                     # khi có sửa dữ liệu cặp đôi
    ```
 3. Kiểm tra bằng mắt ảnh chụp Playwright ở `320×568`, `390×844` và `1440×900` dựa trên **Rubric nhị phân 4 tiêu chí** trong `docs/TEMPLATES-AND-TOPICS.md`.
 
@@ -160,7 +164,7 @@ Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không s�
 1. Tạo khung: `node tests/new-theme.mjs <id> <bộ ảnh> <tên nhạc>`. Thư mục nằm ở `packages/themes-wip/<id>/` (git bỏ qua) nên mẫu dở không làm hỏng build.
    - Bộ ảnh trong `assets/anh-minh-hoa/`: `ca-phe-phin`, `cuon-phim`, `den-long`, `khoa-tinh`, `khung-theu`, `song-hy`, `thiep-gap`, `thu-tay`, `tin-nhan`, `ve-may-bay`.
    - Nhạc: `binh-minh`, `dao-buoc`, `hop-nhac`.
-2. Viết `theme.js` và `theme.css`. Mẫu tham khảo gần nhất: `packages/themes/the-len-may-bay/`, `packages/themes/album-nhac/`.
+2. Viết `theme.js` và `theme.css`. Mẫu tham khảo gần nhất: `packages/themes/mam-qua/`, `packages/themes/phong-thu/`, `packages/themes/thiep-noi/`.
 3. Soát đến khi đạt hết: `node tests/preview-theme.mjs packages/themes-wip/<id> --shots <thư mục ảnh>` và `node --test packages/themes-wip/<id>/test/contract.test.js`. Xem ảnh chụp bằng mắt.
 4. Báo người tích hợp. Người tích hợp chuyển thư mục sang `packages/themes/`, chạy `npm test`, `npm run build`, smoke và E2E, rồi commit.
 
@@ -173,6 +177,10 @@ Mỗi mẫu một người, chỉ viết trong thư mục của mình. Không s�
 ### Thiệp báo hỷ
 
 Mỗi mẫu khai `announce: { texts, drop }`: `texts` là lời báo tin thay lời mời, `drop` là các cảnh không dùng (thường là thời gian và địa điểm, đếm ngược). Bộ máy tự bỏ cảnh hồi âm, mừng cưới, ngăn Thông tin nhanh và chỉ giữ lễ thành hôn. Câu mời viết thẳng trong `render` phải rẽ theo `ctx.announce`, kể cả nút "Xác nhận tham dự". `packages/engine/test/announce.test.js` quét lời mời còn sót trên mọi mẫu.
+
+### Thiệp ăn hỏi và thiệp cảm ơn
+
+Khai thêm `engagement: { texts, drop }` (ăn hỏi) và `thankyou: { texts, drop }` (cảm ơn), và `engagementEvent` trong `demo.json`. Bộ máy bỏ hồi âm và mừng cưới; thiệp cảm ơn bỏ thêm đếm ngược, bản đồ, nơi và giờ. Trong `render`, dùng `ctx.has('rsvp')`, `ctx.has('countdown')`, `ctx.kind` cho câu viết thẳng; thiệp cảm ơn chỉ còn ngày, nên chỗ ghi giờ phải ẩn được. `packages/engine/test/kinds.test.js` quét lời còn sót.
 
 ### Lỗi hay gặp
 

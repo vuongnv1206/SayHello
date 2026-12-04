@@ -148,6 +148,7 @@ export async function boot(theme) {
   const ctx = {
     theme, data, say, guest, lib, root,
     announce: !!data.announce,
+    kind: data.kind || '',
     get motion() { return motion; },
     get reduced() { return motion === 'lite'; },
     get topic() { return activeTopic; },

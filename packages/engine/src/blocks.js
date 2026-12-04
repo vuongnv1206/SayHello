@@ -78,7 +78,7 @@ export function calendar(ctx, { date = ctx.date, cls = '' } = {}) {
       ${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => html`<b>${d}</b>`)}
       ${Array.from({ length: lead }, () => html`<span></span>`)}
       ${Array.from({ length: total }, (_, i) => i + 1 === p.d
-        ? html`<span class="is-day" aria-label="Ngày cưới, ${p.d} tháng ${p.mo}"><i>${i + 1}</i></span>`
+        ? html`<span class="is-day" aria-label="${ctx.kind === 'an-hoi' ? 'Ngày ăn hỏi' : 'Ngày cưới'}, ${p.d} tháng ${p.mo}"><i>${i + 1}</i></span>`
         : html`<span>${i + 1}</span>`)}
     </div>
   </figure>`;
@@ -97,7 +97,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
   <button class="sh-quick-btn" type="button" data-sh="quick-open" aria-haspopup="dialog" aria-controls="sh-quick">${say('quickInfo')}</button>
   <dialog class="sh-quick" id="sh-quick" aria-labelledby="sh-quick-t">
     <div class="sh-quick-in">
-      <header><h2 id="sh-quick-t">${say('quickTitle')}</h2><button type="button" class="sh-x" data-sh="quick-close" aria-label="${say('close')}">×</button></header>
+      <header><h2 id="sh-quick-t">${say(ctx.has('rsvp') ? 'quickTitle' : 'quickInfo')}</h2><button type="button" class="sh-x" data-sh="quick-close" aria-label="${say('close')}">×</button></header>
       <p class="sh-quick-names">${names.pair}</p>
       <ul class="sh-quick-events">
         ${events.map((e, i) => html`<li data-ev="${i}">
@@ -110,7 +110,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
         </li>`)}
       </ul>
       ${places.length ? html`<p class="sh-links">${places.map(p => html`<a data-evs="${eventsAt(events, p)}" href="${p.url}" target="_blank" rel="noopener">${say('openMap')}: ${p.label}</a>`)}</p>` : ''}
-      ${rsvpScene ? closedNote(ctx) || html`<a class="sh-btn" href="#${rsvpScene}" data-sh="quick-close">${say('submitRsvp')}</a>` : rsvpForm(ctx, { cls: 'sh-quick-rsvp' })}
+      ${!ctx.has('rsvp') ? '' : rsvpScene ? closedNote(ctx) || html`<a class="sh-btn" href="#${rsvpScene}" data-sh="quick-close">${say('submitRsvp')}</a>` : rsvpForm(ctx, { cls: 'sh-quick-rsvp' })}
     </div>
   </dialog>`;
 }

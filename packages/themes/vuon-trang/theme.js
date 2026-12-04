@@ -105,7 +105,7 @@ function theHero(ctx, tinh) {
           <span class="${tinh ? 'vt-hero-hoa' : 'vt-hero-hoa vt-cuon'}"${tinh ? '' : html` data-cuon="dau"`} aria-hidden="true">${hoa(r('vt-hh-t', 'r-hoa-t'))}${hoa(r('vt-hh-p', 'r-hoa-p'))}</span>
           <div class="vt-the-dau">
             ${hoa(r('vt-cum-tren', 'r-no'))}
-            <p class="${r('vt-le', 'r-len')}">${t.ceremony}</p>
+            <p class="${r('vt-le', 'r-len')}">${t.dauTrang || t.ceremony}</p>
             ${tinh ? html`<p class="vt-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>` : html`<h1 class="vt-doi vt-r r-to" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>`}
             <div class="${r('vt-lich-dau', 'r-len')}">
               <p class="vt-thu">${o(chu, 'thu')}</p>
@@ -113,7 +113,7 @@ function theHero(ctx, tinh) {
               <p class="vt-thang">${o(chu, 'thang')} ${o(chu, 'nam')}</p>
             </div>
             <p class="${r('vt-noi-dau', 'r-len')}">${o(chu, 'gio')} <span class="vt-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-            ${ctx.announce ? '' : tinh ? html`<p><span class="vt-nut">Xác nhận tham dự</span></p>` : html`<p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
+            ${!ctx.has('rsvp') ? '' : tinh ? html`<p><span class="vt-nut">Xác nhận tham dự</span></p>` : html`<p class="vt-r r-to"><a class="vt-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
           </div>
         </div>`;
 }
@@ -294,6 +294,29 @@ export default defineTheme({
     drop: ['thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      moiCuoi: 'Thiệp ăn hỏi',
+      inviteLine: 'đến chung vui lễ ăn hỏi cùng hai gia đình',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      moiCuoi: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      inviteLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và chung vui cùng',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: cổng vườn đang khép ===== */
     {
@@ -379,14 +402,14 @@ export default defineTheme({
           <p class="vt-cap vt-r r-to"><span>${n.firstFull}</span> <i>và</i> <span>${n.secondFull}</span></p>
           ${p ? html`<p class="vt-ngay-lon vt-r r-len">${ngayDu(p)}</p>` : ''}
           ${am ? html`<p class="vt-am vt-r r-len">${am}</p>` : ''}
-          <p class="vt-loi vt-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
+          <p class="vt-loi vt-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           <div class="vt-lich vt-r r-xoay">
             ${hoa('vt-lich-hoa')}
             ${calendar(ctx)}
           </div>
-          ${ctx.announce ? '' : html`<div class="vt-dem vt-r r-len">
+          ${!ctx.has('countdown') ? '' : html`<div class="vt-dem vt-r r-len">
             <p>Cùng đếm ngược đến ngày vui</p>
-            ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
+            ${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}
           </div>`}
         </div>`;
       },

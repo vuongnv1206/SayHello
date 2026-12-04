@@ -62,6 +62,10 @@ const FUNCTIONS = {
   list_guests: { args: ['p_owner', 'p_slug'] },
   set_wish_hidden: { args: ['p_owner', 'p_slug', 'p_wish_id', 'p_hidden'] },
   delete_wish: { args: ['p_owner', 'p_slug', 'p_wish_id'] },
+  increment_invitation_view: { args: ['p_slug'] },
+  create_order: { args: ['p_owner', 'p_slug', 'p_amount', 'p_promo'] },
+  activate_order: { args: ['p_code', 'p_paid_amount'] },
+  list_pending_orders: { args: [] },
 };
 
 export async function callAsServer(db, name, input) {
@@ -112,13 +116,13 @@ export function startGateway(db, port = 54321, { log = false } = {}) {
         }
         if (req.method === 'GET' && url.pathname === '/auth/v1/user') {
           const session = sessions.get(String(req.headers.authorization || '').replace(/^Bearer /, ''));
-          return session && session.exp > Date.now() ? reply(200, { id: session.id, email: session.email }) : reply(401, { msg: 'invalid JWT' });
+          return session && session.exp > Date.now() ? reply(200, { id: session.id, email: session.email, email_confirmed_at: new Date().toISOString() }) : reply(401, { msg: 'invalid JWT' });
         }
         if (req.method === 'POST' && url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'refresh_token') {
           const email = refreshes.get((await readJson()).refresh_token);
           if (!email) return reply(400, { msg: 'invalid refresh token' });
           const { access, refresh } = issue(email);
-          return reply(200, { access_token: access, refresh_token: refresh, expires_in: 3600, token_type: 'bearer', user: { id: userIdOf(email), email } });
+          return reply(200, { access_token: access, refresh_token: refresh, expires_in: 3600, token_type: 'bearer', user: { id: userIdOf(email), email, email_confirmed_at: new Date().toISOString() } });
         }
         return reply(404, { msg: 'not found' });
       }

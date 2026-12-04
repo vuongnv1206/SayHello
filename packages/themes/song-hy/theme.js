@@ -74,7 +74,7 @@ function chuBuoi(ctx, buoi) {
   const p = parts(when);
   const venue = (buoi?.venue || '').trim();
   return {
-    gio: fmt.time(when),
+    gio: /T[0-9]{2}/.test(when || '') ? fmt.time(when) : '',
     thu: p?.weekday || '',
     ngay: p?.dd || '',
     thang: p ? `Tháng ${p.mo}` : '',
@@ -130,14 +130,14 @@ function manDau(ctx, xem) {
   <div class="sy-dau${hero ? '' : ' khong-anh'}${xem ? ' sy-xem' : ''}" data-chinh="${chinh}" data-buoi="${tatCa}">
     <div class="sy-dau-chu">
       <div class="sy-an ${vao('x-xoay')}" aria-hidden="true">${hyVang()}</div>
-      <p class="sy-nho ${vao('x-phong')}">${t.ceremony}</p>
+      <p class="sy-nho ${vao('x-phong')}">${t.dauTrang || t.ceremony}</p>
       <h1 class="sy-dau-ten"><span class="${vao('x-trai')}">${n.first}</span> <i class="${vao('x-xoay')}">&amp;</i> <span class="${vao('x-phai')}">${n.second}</span></h1>
       <p class="sy-dau-ngay ${vao('x-phong')}">${o(chu, 'thu')} · ngày ${o(chu, 'ngay')} ${o(chu, 'thang')} năm ${o(chu, 'nam')}</p>
       <div class="sy-noi-dau ${vao()}">
-        <p>Vào lúc ${o(chu, 'gio', 'b')}</p>
+        ${ctx.kind === 'cam-on' ? '' : html`<p>Vào lúc ${o(chu, 'gio', 'b')}</p>`}
         <p>${o(chu, 'noi')}</p>
       </div>
-      ${ctx.announce ? '' : html`<div class="${vao('x-phong')}">${xem ? html`<span class="sy-nut vang">Xác nhận tham dự</span>` : html`<a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a>`}</div>`}
+      ${!ctx.has('rsvp') ? '' : html`<div class="${vao('x-phong')}">${xem ? html`<span class="sy-nut vang">Xác nhận tham dự</span>` : html`<a class="sy-nut vang" href="#xac-nhan">Xác nhận tham dự</a>`}</div>`}
     </div>
     ${hero ? (xem
       ? html`<div class="sy-dau-anh" style="--anh: url('${hero}')"><div class="sy-xem-anh"></div></div>`
@@ -282,6 +282,29 @@ export default defineTheme({
     drop: ['thoi-gian', 'lich'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      cover: 'Thiệp ăn hỏi',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành thời gian chung vui cùng hai gia đình.',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      cover: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      dongMoi: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và chung vui cùng gia đình chúng tôi.',
+    },
+    drop: ['thoi-gian', 'lich'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: tấm thiệp đỏ đóng kín ===== */
     {
@@ -346,7 +369,7 @@ export default defineTheme({
         <div class="sy-moi" data-chinh="${chinh}" data-buoi="${tatCa}">
           <div class="sy-an sy-vao x-xoay son" aria-hidden="true">${hyVang('son')}</div>
           ${hai.length ? html`<div class="sy-hai-ho${hai.length > 1 ? '' : ' mot'}">${hai.map((f, i) => nhaMoi(f, i ? 'x-phai' : 'x-trai'))}</div>` : ''}
-          <p class="sy-loi sy-vao">${t.inviteKicker} <b>${ctx.guest('quý khách')}</b><br>${ctx.announce ? '' : 'đến dự '}${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}</p>
+          <p class="sy-loi sy-vao">${t.inviteKicker} <b>${ctx.guest('quý khách')}</b><br>${t.dongMoi || html`${ctx.announce ? '' : 'đến dự '}${t.ceremony.toLocaleLowerCase('vi')} của ${families.length ? 'con chúng tôi' : 'chúng tôi'}`}</p>
           <p class="sy-doi">
             <span class="sy-vao x-trai">${n.firstFull}</span>
             <i class="sy-vao x-xoay" aria-hidden="true"></i>
@@ -355,7 +378,7 @@ export default defineTheme({
           ${vom(invite, `${n.first} và ${n.second}`, 'moi')}
           <p class="sy-hon-le sy-vao">${o(chu, 'dai')}</p>
           <p class="sy-am sy-vao">${o(chu, 'am')}</p>
-          <p class="sy-mong sy-vao">${ctx.announce ? 'Xin được chia sẻ niềm vui!' : 'Rất hân hạnh được đón tiếp!'}</p>
+          <p class="sy-mong sy-vao">${ctx.announce ? 'Xin được chia sẻ niềm vui!' : ctx.kind === 'cam-on' ? 'Xin trân trọng cảm ơn!' : 'Rất hân hạnh được đón tiếp!'}</p>
         </div>`;
       },
       mount: theoNhom,
@@ -417,10 +440,10 @@ export default defineTheme({
     {
       id: 'lich', label: 'Đếm ngược đến ngày cưới', provides: ['countdown'],
       render: ctx => html`
-        ${tieuDe('Đếm ngược đến ngày cưới')}
+        ${tieuDe(ctx.kind === 'an-hoi' ? 'Đếm ngược đến ngày ăn hỏi' : 'Đếm ngược đến ngày cưới')}
         <div class="sy-hai-cot">
           <div class="sy-dem sy-vao x-phong">
-            ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
+            ${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}
             <p>Hẹn gặp quý khách trong ngày vui của chúng tôi.</p>
           </div>
           <div class="sy-khung-lich sy-vao x-the">${calendar(ctx, { date: ctx.main?.date || ctx.date })}</div>

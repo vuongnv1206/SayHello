@@ -454,6 +454,30 @@ export default defineTheme({
     drop: ['thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      moiCuoi: 'Thiệp ăn hỏi',
+      inviteLine: 'đến chung vui lễ ăn hỏi cùng hai gia đình',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành thời gian đến chung vui cùng hai gia đình.',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      moiCuoi: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      inviteLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và chung vui cùng chúng tôi.',
+    },
+    drop: ['thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: đầm sen dưới trăng, búp sen khép ===== */
     {
@@ -488,7 +512,7 @@ export default defineTheme({
             <div class="bia-san"></div>
             <footer class="bia-chan">
               <p class="moi" data-moc="4">${t.inviteKicker}<b>${ctx.guest('Quý khách')}</b></p>
-              <p class="buoi" data-moc="5">${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')}</p>
+              <p class="buoi" data-moc="5">${ctx.kind === 'cam-on' ? '' : html`${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')}`}</p>
               <button type="button" class="nut" data-open data-ritual><span>Mở thiệp</span></button>
               <button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button>
             </footer>
@@ -518,7 +542,7 @@ export default defineTheme({
           ${netVang()}
           <div class="tam-thiep${hero ? '' : ' khong-anh'}">
             ${bonGoc()}
-            <p class="kicker">${t.ceremony}</p>
+            <p class="kicker">${t.dauTrang || t.ceremony}</p>
             <div class="dau-ten"><h1 class="ten" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</h1></div>
             ${hoaVan()}
             <p class="loi"${vao('len')}>${t.inviteKicker}</p>
@@ -533,7 +557,7 @@ export default defineTheme({
             </div>` : ''}
             ${am ? html`<p class="am-lich"${vao('len', 2)}>${am}</p>` : ''}
             <p class="noi-dau"${vao('len', 3)}>${o(chu, 'noi')}</p>
-            ${ctx.announce ? '' : html`<p class="di-hoi-am"${vao('len', 4)}><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
+            ${!ctx.has('rsvp') ? '' : html`<p class="di-hoi-am"${vao('len', 4)}><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
             ${art('cum', 'cum', vao('len'))}
           </div>
         </div>`;
@@ -601,7 +625,7 @@ export default defineTheme({
           <ol class="le">${ds.map((e, i) => buoi(ctx, e, i, i === chinh, events.length ? duong(e) : ''))}</ol>
           <div class="lich-dem">
             <div class="lich bang"${vao('len')}>${calendar(ctx)}</div>
-            <div class="dem"${vao('len', 1)}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>
+            <div class="dem"${vao('len', 1)}>${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>
           </div>
           ${venue ? html`<div class="noi-anh" data-nghieng${vao('gon')}>${khungAnh(venue, 'ngang', `Nơi tổ chức ${main?.venue || city}`, 'noi')}</div>` : ''}
         </div>`;
@@ -680,7 +704,7 @@ export default defineTheme({
         const { thanks } = chiaAnh(ctx);
         return html`
         <div class="ds-phan ds-cam">
-          ${dauPhan(ctx.announce ? 'Chung niềm vui' : 'Hẹn gặp quý khách', 'Lời cảm ơn')}
+          ${dauPhan(ctx.announce || ctx.kind === 'cam-on' ? 'Chung niềm vui' : 'Hẹn gặp quý khách', 'Lời cảm ơn')}
           ${thanks ? html`<div class="ket"><i class="trang-ket" aria-hidden="true"${vao('trang-moc')}></i><div${vao('troi-len')}>${khungAnh(thanks, 'vom', `${n.first} và ${n.second} gửi lời cảm ơn`, 'cam')}</div></div>` : ''}
           <p class="loi"${vao('len')}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
           <div${vao('viet', 1)}><p class="ky" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</p></div>

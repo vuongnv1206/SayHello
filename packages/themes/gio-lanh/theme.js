@@ -163,7 +163,7 @@ function chuDau(ctx, ds, tinh) {
       <span class="${lop(tinh, 'gl-t1', 'gl-x x-trai')}">${ctx.names.first}</span> <i class="${lop(tinh, 'gl-va', 'gl-x x-phong')}">&amp;</i> <span class="${lop(tinh, 'gl-t2', 'gl-x x-phai')}">${ctx.names.second}</span>
     ${tinh ? html`</p>` : html`</h1>`}
     ${hen}
-    ${ctx.announce ? '' : tinh ? html`<span class="gl-nut">${ctx.texts.rsvpTitle}</span>` : html`<a class="gl-nut gl-x x-phong" href="#xac-nhan">${ctx.texts.rsvpTitle}</a>`}`;
+    ${!ctx.has('rsvp') ? '' : tinh ? html`<span class="gl-nut">${ctx.texts.rsvpTitle}</span>` : html`<a class="gl-nut gl-x x-phong" href="#xac-nhan">${ctx.texts.rsvpTitle}</a>`}`;
 }
 const hoaKhung = raw(`<span class="gl-dau-hoa" aria-hidden="true">${SVG_NHANH('')}</span>`);
 
@@ -386,6 +386,26 @@ export default defineTheme({
     drop: ['thoi-gian', 'lich-cuoi'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      coverTitle: 'Thiệp ăn hỏi',
+      inviteTitle: 'Lễ ăn hỏi',
+      dateTitle: 'Ngày ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      coverTitle: 'Thiệp cảm ơn',
+      kinhMoi: 'Trân trọng cảm ơn',
+    },
+    drop: ['thoi-gian', 'lich-cuoi'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: cửa trăng khép kín ===== */
     {
@@ -500,10 +520,10 @@ export default defineTheme({
         ${raw(SVG_NHANH('goc tren-trai gl-x x-hoa trai') + SVG_NHANH('goc tren-phai gl-x x-hoa phai'))}
         <div class="gl-khoi">
           <span class="gl-hy-lon gl-x x-xoay" aria-hidden="true">${raw(SVG_HY)}</span>
-          <p class="gl-nhan gl-x">Trân trọng báo tin</p>
+          <p class="gl-nhan gl-x">${ctx.kind === 'cam-on' ? 'Trân trọng cảm ơn' : 'Trân trọng báo tin'}</p>
           <h2 class="gl-x x-phong">${ctx.texts.inviteTitle}</h2>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
-          <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+          <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           ${p ? html`
           <div class="gl-to-ngay gl-x x-phong">
             <span>${p.weekday}</span>
@@ -605,7 +625,7 @@ export default defineTheme({
           <h2 class="gl-x">${ctx.texts.dateTitle}</h2>
           <p class="gl-loi gl-x">${ngayDu(ctx.date)}</p>
           <div class="gl-to-lich gl-x x-lich">${calendar(ctx)}</div>
-          <div class="gl-dem gl-x x-phong">${countdown(ctx)}</div>
+          <div class="gl-dem gl-x x-phong">${countdown(ctx, { done: ctx.texts.cdDone })}</div>
           ${ctx.main?.gcal ? html`<a class="gl-nut gl-x" data-ev="${i}" href="${ctx.main.gcal}" target="_blank" rel="noopener">${ctx.say('addCalendar')}</a>` : ''}
         </div>`;
       },
@@ -689,7 +709,7 @@ export default defineTheme({
           : raw(`<div class="gl-cuoi-anh gl-ve" aria-hidden="true"><span class="gl-ve-troi">${SVG_HY}</span></div>`)}
         <div class="gl-khoi">
           <h2 class="gl-x">${ctx.texts.thanksTitle}</h2>
-          <p class="gl-loi gl-x">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+          <p class="gl-loi gl-x">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce || ctx.kind === 'cam-on' ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
           <p class="gl-ngay-cuoi gl-x">${ngayDu(ctx.date)}</p>
         </div>

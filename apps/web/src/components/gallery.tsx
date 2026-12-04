@@ -1,0 +1,328 @@
+"use client";
+
+// Bộ sưu tập 13 mẫu trên trang chủ: lọc nhanh theo phong cách, bật xem bản Báo Hỷ, so sánh 2 mẫu cạnh nhau và nối mạch sang /tao-thiep/.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Phone, useNames, type TryNamesState } from "@/components/showcase";
+
+export type GalleryTag = "sang" | "truyen-thong" | "tuong-tac";
+
+export type GalleryItem = {
+  id: string;
+  name: string;
+  tagline: string;
+  verbLabel: string;
+  poster: string;
+  hasAnnounce: boolean;
+  tags: GalleryTag[];
+  variants: { id: string; name: string; swatch: string[] }[];
+};
+
+type FilterId = "all" | GalleryTag;
+
+const FILTERS: [FilterId, string][] = [
+  ["all", "Tất cả"],
+  ["sang", "Tông sáng & Thanh lịch"],
+  ["truyen-thong", "Nghi lễ truyền thống"],
+  ["tuong-tac", "Kéo · Mài · Xoay"],
+];
+
+export const HANDOFF_STORAGE_KEY = "sayhello:chon-mau";
+
+function buildCreateHref(themeId: string, names: TryNamesState) {
+  const query = new URLSearchParams({ mau: themeId });
+  if (names.chu.trim()) query.set("chu", names.chu.trim());
+  if (names.dau.trim()) query.set("dau", names.dau.trim());
+  if (names.ngay) query.set("ngay", names.ngay);
+  return `/tao-thiep/?${query}`;
+}
+
+function saveHandoff(themeId: string, names: TryNamesState) {
+  try {
+    window.sessionStorage.setItem(
+      HANDOFF_STORAGE_KEY,
+      JSON.stringify({
+        mau: themeId,
+        chu: names.chu.trim(),
+        dau: names.dau.trim(),
+        ngay: names.ngay,
+      })
+    );
+  } catch {
+    /* trình duyệt chặn lưu thì vẫn truyền qua query string */
+  }
+}
+
+function CompareDialog({
+  pair,
+  announce,
+  names,
+  onClose,
+}: {
+  pair: [GalleryItem, GalleryItem];
+  announce: boolean;
+  names: TryNamesState;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      aria-labelledby="h-so-sanh"
+      className="m-auto max-h-[92vh] w-[min(96vw,880px)] overflow-y-auto rounded-3xl border border-[#F4EDE1]/14 bg-[#181411] p-5 text-[#F4EDE1] shadow-[0_32px_90px_rgba(0,0,0,0.8)] backdrop:bg-black/75 sm:p-8"
+    >
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4EDE1]/10 pb-4">
+        <div>
+          <p className="text-[13px] uppercase tracking-[0.26em] text-[#D9A86C]">So sánh trực tiếp</p>
+          <h2 id="h-so-sanh" className="mt-1 font-[family-name:var(--font-serif)] text-[30px] leading-tight">
+            {pair[0].name} <span className="text-[#D9A86C]">&amp;</span> {pair[1].name}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={() => ref.current?.close()}
+          className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-4 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C]"
+        >
+          Đóng
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {pair.map((item) => (
+          <div key={item.id} className="flex flex-col items-center rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-5">
+            <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} />
+            <h3 className="mt-5 font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight">{item.name}</h3>
+            {item.verbLabel && (
+              <p className="mt-1 text-[13px] uppercase tracking-[0.14em] text-[#D9A86C]">{item.verbLabel}</p>
+            )}
+            <p className="mt-2 text-center text-[14px] font-light leading-relaxed text-[#C9BCA6]">{item.tagline}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+              <a
+                href={buildCreateHref(item.id, names)}
+                onClick={() => saveHandoff(item.id, names)}
+                className="inline-flex min-h-[42px] items-center rounded-full bg-gradient-to-b from-[#E2B57B] to-[#D19E5E] px-5 text-[14px] font-semibold text-[#1A140F] transition-all hover:from-[#EAC18B] hover:to-[#D9A86C]"
+              >
+                Dùng mẫu này
+              </a>
+              <a
+                href={announce && item.hasAnnounce ? `/demo/${item.id}/bao-hy/` : `/demo/${item.id}/`}
+                className="inline-flex min-h-[42px] items-center rounded-full border border-[#F4EDE1]/18 px-4 text-[14px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C] hover:text-[#D9A86C]"
+              >
+                Mở toàn màn hình
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </dialog>
+  );
+}
+
+export function Gallery({ themes }: { themes: GalleryItem[] }) {
+  const { names } = useNames();
+  const [filter, setFilter] = useState<FilterId>("all");
+  const [announceMode, setAnnounceMode] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [comparing, setComparing] = useState(false);
+
+  const visible = useMemo(
+    () => (filter === "all" ? themes : themes.filter((t) => t.tags.includes(filter))),
+    [themes, filter]
+  );
+
+  const togglePick = (id: string) => {
+    setPicked((current) => {
+      if (current.includes(id)) return current.filter((x) => x !== id);
+      if (current.length >= 2) return [current[1], id];
+      return [...current, id];
+    });
+  };
+
+  const comparePair = useMemo<[GalleryItem, GalleryItem] | null>(() => {
+    if (picked.length !== 2) return null;
+    const a = themes.find((t) => t.id === picked[0]);
+    const b = themes.find((t) => t.id === picked[1]);
+    return a && b ? [a, b] : null;
+  }, [picked, themes]);
+
+  return (
+    <>
+      <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5 sm:flex-row sm:px-5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Lọc mẫu thiệp">
+          {FILTERS.map(([id, label]) => {
+            const count = id === "all" ? themes.length : themes.filter((t) => t.tags.includes(id)).length;
+            const active = filter === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(id)}
+                className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition-all ${
+                  active
+                    ? "bg-[#D9A86C] text-[#1A140F] shadow-sm"
+                    : "border border-[#F4EDE1]/12 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                }`}
+              >
+                <span>{label}</span>
+                <span className={`text-[13px] ${active ? "text-[#1A140F]/75" : "text-[#8F8372]"}`}>({count})</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-full border border-[#F4EDE1]/14 bg-[#120F0D]/80 px-4 text-[13px] text-[#E9DFCD] transition-colors hover:border-[#D9A86C]/50">
+          <input
+            type="checkbox"
+            checked={announceMode}
+            onChange={(e) => setAnnounceMode(e.target.checked)}
+            className="h-4 w-4 accent-[#D9A86C]"
+          />
+          <span>Xem bản Thiệp Báo Hỷ</span>
+        </label>
+      </div>
+
+      <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((entry, index) => {
+          const isPicked = picked.includes(entry.id);
+          const demoHref = announceMode && entry.hasAnnounce ? `/demo/${entry.id}/bao-hy/` : `/demo/${entry.id}/`;
+          return (
+            <article key={entry.id} className="flex flex-col items-center">
+              <div
+                className={`w-full max-w-[300px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 ${
+                  index % 2 ? "rotate-[1.4deg]" : "-rotate-[1.4deg]"
+                }`}
+              >
+                <Phone
+                  id={entry.id}
+                  name={entry.name}
+                  poster={entry.poster}
+                  announce={announceMode && entry.hasAnnounce}
+                />
+              </div>
+              <div className="mt-6 flex w-full max-w-[320px] flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-[family-name:var(--font-serif)] text-[15px] tracking-[0.28em] text-[#D9A86C]">
+                    MẪU {String(themes.findIndex((t) => t.id === entry.id) + 1).padStart(2, "0")}
+                  </p>
+                  <button
+                    type="button"
+                    aria-pressed={isPicked}
+                    onClick={() => togglePick(entry.id)}
+                    className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors ${
+                      isPicked
+                        ? "border-[#D9A86C] bg-[#D9A86C]/18 text-[#D9A86C]"
+                        : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#A89B86] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                    }`}
+                  >
+                    {isPicked ? "✓ Đã chọn so sánh" : "+ So sánh"}
+                  </button>
+                </div>
+                <h3 className="font-[family-name:var(--font-serif)] text-[38px] font-medium leading-[1.05]">{entry.name}</h3>
+                {entry.verbLabel && (
+                  <p className="text-[13px] uppercase tracking-[0.14em] text-[#E9DFCD]">{entry.verbLabel}</p>
+                )}
+                <p className="text-[15px] font-light leading-relaxed text-[#C9BCA6]">{entry.tagline}</p>
+                {entry.variants.length > 0 && (
+                  <ul className="flex flex-wrap gap-2" aria-label={`Chủ đề của mẫu ${entry.name}`}>
+                    {entry.variants.map((variant) => (
+                      <li key={variant.id}>
+                        <a
+                          href={`/demo/${entry.id}/${encodeURIComponent(variant.id)}/`}
+                          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#F4EDE1]/14 bg-white/[0.03] px-3 text-[13px] text-[#D8CCB6] transition-all duration-200 hover:border-[#D9A86C]/60 hover:bg-[#D9A86C]/10 hover:text-[#F4EDE1]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-white/25"
+                            style={{ background: `linear-gradient(135deg, ${variant.swatch[0] || "#D9A86C"} 50%, ${variant.swatch[1] || "#8E1B2C"} 50%)` }}
+                          />
+                          {variant.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-1 flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildCreateHref(entry.id, names)}
+                    onClick={() => saveHandoff(entry.id, names)}
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-gradient-to-b from-[#E2B57B] to-[#D19E5E] px-5 text-[14px] font-semibold text-[#1A140F] shadow-[0_8px_20px_rgba(217,168,108,0.18)] transition-all hover:-translate-y-0.5 hover:from-[#EAC18B] hover:to-[#D9A86C]"
+                  >
+                    Dùng mẫu này
+                  </a>
+                  <a
+                    href={demoHref}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 border-b border-[#D9A86C] text-[14px] font-medium tracking-wide text-[#F4EDE1] transition-colors hover:text-[#D9A86C]"
+                  >
+                    {announceMode && entry.hasAnnounce ? "Xem báo hỷ" : "Xem thiệp mẫu"}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href={`/demo/${entry.id}/?tier=lite`}
+                    className="inline-flex min-h-[40px] items-center text-[13px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
+                  >
+                    Bản nhẹ
+                  </a>
+                  {entry.hasAnnounce && (
+                    <a
+                      href={`/demo/${entry.id}/bao-hy/`}
+                      className="inline-flex min-h-[40px] items-center text-[13px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
+                    >
+                      Thiệp báo hỷ
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {picked.length > 0 && (
+        <div
+          role="region"
+          aria-label="Thanh so sánh mẫu"
+          className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,540px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D9A86C]/40 bg-[#1B1613]/95 px-4 py-3 text-[14px] text-[#F4EDE1] shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-md"
+        >
+          <span className="text-[#E9DFCD]">
+            So sánh:{" "}
+            <strong className="font-medium text-[#D9A86C]">
+              {picked.map((id) => themes.find((t) => t.id === id)?.name || id).join(" & ")}
+            </strong>{" "}
+            ({picked.length}/2)
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={!comparePair}
+              onClick={() => setComparing(true)}
+              className="inline-flex min-h-[38px] cursor-pointer items-center rounded-full bg-[#D9A86C] px-4 text-[13px] font-semibold text-[#1A140F] transition-colors hover:bg-[#E4B87E] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              So sánh ngay
+            </button>
+            <button
+              type="button"
+              onClick={() => { setPicked([]); setComparing(false); }}
+              className="inline-flex min-h-[38px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-3.5 text-[13px] text-[#C9BCA6] hover:text-[#F4EDE1]"
+            >
+              Bỏ chọn
+            </button>
+          </div>
+        </div>
+      )}
+
+      {comparing && comparePair && (
+        <CompareDialog
+          pair={comparePair}
+          announce={announceMode}
+          names={names}
+          onClose={() => setComparing(false)}
+        />
+      )}
+    </>
+  );
+}

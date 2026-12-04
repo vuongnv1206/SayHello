@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Cormorant_Garamond } from "next/font/google";
 import { NamesProvider, Phone, TryNames } from "@/components/showcase";
+import { Gallery, type GalleryItem, type GalleryTag } from "@/components/gallery";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
 import Link from "next/link";
 
@@ -13,7 +14,22 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["mam-qua", "phong-thu", "dam-sen", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const FEATURED = ["mam-qua", "phong-thu", "dam-sen", "den-keo-quan", "son-mai", "thiep-noi", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const THEME_TAGS: Record<string, GalleryTag[]> = {
+  "mam-qua": ["truyen-thong", "tuong-tac"],
+  "phong-thu": ["sang", "tuong-tac"],
+  "dam-sen": ["sang", "truyen-thong"],
+  "den-keo-quan": ["truyen-thong", "tuong-tac"],
+  "son-mai": ["truyen-thong", "tuong-tac"],
+  "thiep-noi": ["sang", "tuong-tac"],
+  "hy-khoi": ["truyen-thong"],
+  "vuon-trang": ["sang"],
+  "thap-ly": ["tuong-tac"],
+  "khan-voan": ["sang", "tuong-tac"],
+  "duong-ruoc-dau": ["truyen-thong", "tuong-tac"],
+  "gio-lanh": ["truyen-thong", "tuong-tac"],
+  "song-hy": ["truyen-thong"],
+};
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
@@ -32,19 +48,33 @@ const posterOf = (id: string, preview: string) =>
 
 export default function HomePage() {
   const hero = ORDERED.slice(0, 3);
+  const items: GalleryItem[] = ORDERED.map((entry) => ({
+    id: entry.id,
+    name: entry.theme.name,
+    tagline: entry.theme.tagline || `Mẫu thiệp ${entry.theme.name}.`,
+    verbLabel: entry.theme.moment?.verbLabel || "",
+    poster: posterOf(entry.id, entry.preview),
+    hasAnnounce: Boolean(entry.theme.announce),
+    tags: THEME_TAGS[entry.id] || ["truyen-thong"],
+    variants: getThemeVariants(entry).map((v) => ({
+      id: v.id,
+      name: v.name || v.id,
+      swatch: [...(v.swatch || [])],
+    })),
+  }));
   return (
     <NamesProvider>
       <div className={`${serif.variable} trang-chu min-h-screen w-full overflow-x-clip bg-[#14110F] text-[#F4EDE1]`}>
         <nav aria-label="Điều hướng chính" className="sticky top-0 z-30 border-b border-[#F4EDE1]/8 bg-[#14110F]/85 backdrop-blur-md">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-            <Link href="/" className="inline-flex min-h-[44px] items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.38em] text-[#D9A86C]">
+            <Link href="/" className="inline-flex min-h-[44px] items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.18em] text-[#D9A86C] sm:tracking-[0.38em]">
               <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#D9A86C] shadow-[0_0_10px_rgba(217,168,108,0.65)]" />
               SayHello
             </Link>
             <div className="flex items-center gap-1 sm:gap-2">
               <a
                 href="#mau"
-                className="inline-flex min-h-[40px] items-center rounded-full px-3.5 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1]"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-2 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1] sm:px-3.5"
               >
                 Mẫu thiệp
               </a>
@@ -56,7 +86,7 @@ export default function HomePage() {
               </a>
               <Link
                 href="/quan-ly/"
-                className="inline-flex min-h-[40px] items-center rounded-full border border-[#D9A86C]/40 bg-[#D9A86C]/10 px-4 text-[14px] font-medium text-[#D9A86C] transition-colors hover:border-[#D9A86C] hover:bg-[#D9A86C] hover:text-[#1A140F]"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border border-[#D9A86C]/40 bg-[#D9A86C]/10 px-3 sm:px-4 text-[14px] font-medium text-[#D9A86C] transition-colors hover:border-[#D9A86C] hover:bg-[#D9A86C] hover:text-[#1A140F]"
               >
                 Thiệp của tôi
               </Link>
@@ -120,71 +150,7 @@ export default function HomePage() {
           <h2 className="text-center font-[family-name:var(--font-serif)] text-[clamp(36px,6vw,58px)] font-medium leading-tight">
             Các mẫu thiệp
           </h2>
-          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
-            {ORDERED.map((entry, index) => {
-              const { theme, preview } = entry;
-              const variants = getThemeVariants(entry);
-              return (
-                <article key={entry.id} className="flex flex-col items-center">
-                  <div className={`w-full max-w-[300px] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0 ${index % 2 ? "rotate-[1.6deg]" : "-rotate-[1.6deg]"}`}>
-                    <Phone id={entry.id} name={theme.name} poster={posterOf(entry.id, preview)} />
-                  </div>
-                  <div className="mt-6 flex w-full max-w-[320px] flex-col gap-3">
-                    <p className="font-[family-name:var(--font-serif)] text-[15px] tracking-[0.28em] text-[#D9A86C]">
-                      MẪU {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="font-[family-name:var(--font-serif)] text-[38px] font-medium leading-[1.05]">{theme.name}</h3>
-                    {theme.moment?.verbLabel && (
-                      <p className="text-[13px] uppercase tracking-[0.14em] text-[#E9DFCD]">{theme.moment.verbLabel}</p>
-                    )}
-                    <p className="text-[15px] font-light leading-relaxed text-[#C9BCA6]">{theme.tagline || `Mẫu thiệp ${theme.name}.`}</p>
-                    {variants.length > 0 && (
-                      <ul className="flex flex-wrap gap-2" aria-label={`Chủ đề của mẫu ${theme.name}`}>
-                        {variants.map((variant) => (
-                          <li key={variant.id}>
-                            <a
-                              href={`/demo/${entry.id}/${encodeURIComponent(variant.id)}/`}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#F4EDE1]/14 bg-white/[0.03] px-3.5 text-[13px] text-[#D8CCB6] transition-all duration-200 hover:border-[#D9A86C]/60 hover:bg-[#D9A86C]/10 hover:text-[#F4EDE1]"
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-white/25"
-                                style={{ background: `linear-gradient(135deg, ${variant.swatch?.[0] || "#D9A86C"} 50%, ${variant.swatch?.[1] || "#8E1B2C"} 50%)` }}
-                              />
-                              {variant.name || variant.id}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <div className="mt-1 flex flex-wrap items-center gap-5">
-                      <a
-                        href={`/demo/${entry.id}/`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#D9A86C] text-[15px] font-medium tracking-wide text-[#F4EDE1] transition-colors hover:text-[#D9A86C]"
-                      >
-                        Xem thiệp mẫu
-                        <span aria-hidden="true">→</span>
-                      </a>
-                      <a
-                        href={`/demo/${entry.id}/?tier=lite`}
-                        className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
-                      >
-                        Bản nhẹ cho máy yếu
-                      </a>
-                      {theme.announce && (
-                        <a
-                          href={`/demo/${entry.id}/bao-hy/`}
-                          className="inline-flex min-h-[44px] items-center text-[14px] text-[#A89B86] underline decoration-[#A89B86]/40 underline-offset-4 transition-colors hover:text-[#F4EDE1]"
-                        >
-                          Thiệp báo hỷ
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <Gallery themes={items} />
         </main>
 
         <section id="quy-trinh" className="mx-auto grid w-full max-w-6xl gap-10 border-t border-[#F4EDE1]/10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4" aria-label="Quy trình">

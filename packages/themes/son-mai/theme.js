@@ -256,7 +256,7 @@ function tranhDau(ctx) {
         <span class="dau-sen" aria-hidden="true"${troi(0.05)}>${art('sen')}</span>
       </div>` : ''}
       <div class="dau-chu">
-        <p class="nho sm-r"${vao('gian', 1)}>${t.ceremony}</p>
+        <p class="nho sm-r"${vao('gian', 1)}>${t.dauTrang || t.ceremony}</p>
         <div class="sm-r"${vao('mai-chu', 2)}><h1 style="--dai:${coTen(ctx)}">${haiTen(ctx)}</h1></div>
         <div class="sm-r"${vao('an-xuong', 3)}>
           <div class="sm-ngay">
@@ -266,9 +266,9 @@ function tranhDau(ctx) {
           </div>
         </div>
         ${am ? html`<p class="am sm-r"${vao('noi', 4)}>${am}</p>` : ''}
-        <p class="noi-chinh sm-r"${vao('noi', 4)}>${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}</p>
+        <p class="noi-chinh sm-r"${vao('noi', 4)}>${ctx.kind === 'cam-on' ? '' : html`${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}`}</p>
         <p class="moi sm-r"${vao('noi', 5)}>${t.inviteKicker} <b>${ctx.guest('quý khách')}</b> ${t.inviteLine}</p>
-        ${ctx.announce ? '' : html`<p class="sm-r"${vao('noi', 6)}><a class="sm-nut vang" href="#xac-nhan">Xác nhận tham dự</a></p>`}
+        ${!ctx.has('rsvp') ? '' : html`<p class="sm-r"${vao('noi', 6)}><a class="sm-nut vang" href="#xac-nhan">Xác nhận tham dự</a></p>`}
       </div>
     </div>
   </div>`;
@@ -399,6 +399,30 @@ export default defineTheme({
     drop: ['thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      moiCuoi: 'Thiệp ăn hỏi',
+      inviteLine: 'đến chung vui lễ ăn hỏi cùng hai gia đình',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành tình cảm cho hai gia đình chúng tôi.',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      moiCuoi: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      inviteLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và dành tình cảm cho chúng tôi.',
+    },
+    drop: ['hai-nha', 'thoi-gian'],
+  },
+
   scenes: [
     /* ===== Bìa: tấm sơn chờ mài ===== */
     {
@@ -431,7 +455,7 @@ export default defineTheme({
           </div>
           <div class="bia-chan">
             <p class="kinh">${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
-            <p class="bia-noi">${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}</p>
+            <p class="bia-noi">${ctx.kind === 'cam-on' ? '' : html`${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}`}</p>
             <div class="bia-nut">
               <button type="button" class="sm-nut vang to" data-open data-ritual>Mở thiệp</button>
               <button type="button" class="sm-nut vien" data-skip>Xem thiệp ngay</button>
@@ -518,7 +542,7 @@ export default defineTheme({
           <div class="tg">
             <div class="tg-lich">
               <div class="la-vang sm-r"${vao('lat')}>${calendar(ctx)}</div>
-              <div class="dem sm-r"${vao('noi', 1)}>${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}</div>
+              <div class="dem sm-r"${vao('noi', 1)}>${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>
             </div>
             <div class="cac-buoi">${ds.map((e, i) => buoi(ctx, e, i, i === chinh, events.length ? duong(e) : ''))}</div>
           </div>

@@ -24,7 +24,13 @@ export function ConfirmLogin() {
       body: JSON.stringify({ access_token: access, refresh_token: refresh, expires_in: Number(params.get("expires_in")) || 3600 }),
     })
       .then(async (response) => {
-        if (response.ok) return window.location.replace("/quan-ly/");
+        if (response.ok) {
+          let next = "/quan-ly/";
+          try {
+            if (window.sessionStorage.getItem("sayhello:chon-mau")) next = "/tao-thiep/";
+          } catch { /* bỏ qua nếu trình duyệt chặn storage */ }
+          return window.location.replace(next);
+        }
         setError((await response.json().catch(() => ({}))).error || "Chưa xác nhận được, bạn thử lại");
       })
       .catch(() => setError("Chưa xác nhận được, bạn kiểm tra mạng rồi thử lại"));

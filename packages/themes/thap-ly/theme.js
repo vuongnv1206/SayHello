@@ -74,7 +74,7 @@ function buoiDauThiep({ events, main, date, city }, ve) {
     const p = parts(e?.date || date);
     const dau = motDong(e?.venue || e?.address);
     const noi = [dau, city && !dau.includes(city) ? city : ''].filter(Boolean).join(', ');
-    return html`<div class="buoi-bia${cls}"${ev === undefined ? '' : html` data-ev="${ev}"`}>${ve(p, p && e?.date ? gio(p) : '', noi)}</div>`;
+    return html`<div class="buoi-bia${cls}"${ev === undefined ? '' : html` data-ev="${ev}"`}>${ve(p, p && /T[0-9]{2}/.test(e?.date || '') ? gio(p) : '', noi)}</div>`;
   };
   return events.length ? events.map((e, i) => khoi(e, i === chinh ? '' : ' phu', i)) : khoi(null, '');
 }
@@ -186,7 +186,7 @@ function bia(ctx) {
           <div class="dai" aria-hidden="true"><i></i><i></i></div>
           <div class="bien">
             ${LY_NHO}
-            <p class="nhan">${ctx.announce ? 'Thiệp báo hỷ' : 'Thiệp mời cưới'}</p>
+            <p class="nhan">${ctx.announce ? 'Thiệp báo hỷ' : ctx.texts.bia || 'Thiệp mời cưới'}</p>
             <p class="ten"><span>${n.first}</span> <i>&amp;</i> <span>${n.second}</span></p>
             ${buoiDauThiep(ctx, veBia)}
             <p class="khach"><span>${t.coverInvite}</span><b>${guest('Quý khách')}</b></p>
@@ -277,6 +277,32 @@ export default defineTheme({
     drop: ['dem-nguoc', 'thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      bia: 'Thiệp ăn hỏi',
+      le: 'Lễ ăn hỏi',
+      coverLine: 'đến chung vui lễ ăn hỏi của con chúng tôi',
+      announce: 'Trân trọng báo tin vui',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      bia: 'Thiệp cảm ơn',
+      le: 'Cảm ơn đã chung vui',
+      coverInvite: 'Trân trọng cảm ơn',
+      coverLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      announce: 'Trân trọng cảm ơn',
+      inviteLine: 'Tình cảm của {k} là niềm hạnh phúc của hai gia đình.',
+      thanks: 'Cảm ơn {k} đã gửi lời chúc và chung vui cùng gia đình chúng tôi.',
+    },
+    drop: ['dem-nguoc', 'thoi-gian'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: thiệp ép kim thắt nơ lụa ===== */
     {
@@ -329,11 +355,11 @@ export default defineTheme({
           <div class="troi-anh" data-troi="0.28" data-goc="dau">${anh ? html`<img src="${anh}" alt="Ảnh cưới của ${n.first} và ${n.second}" fetchpriority="high">` : thapLy()}</div>
         </div>
         <div class="dau-chu" style="--dai:${doDai(n)}">
-          <p class="nhan troi">Lễ thành hôn</p>
+          <p class="nhan troi">${ctx.texts.le || 'Lễ thành hôn'}</p>
           <h1><span class="troi x-viet">${n.first}</span> <i class="troi x-phong">&amp;</i> <span class="troi x-viet">${n.second}</span></h1>
           <div class="troi">${buoiDauThiep(ctx, veDau)}</div>
-          <p class="moi-ngan troi">${ctx.announce ? 'Báo tin vui tới' : 'Thân mời'} <b>${ctx.guest('quý khách')}</b></p>
-          ${ctx.announce ? '' : html`<a class="nut-vang troi x-phong" href="#hoi-am">Xác nhận tham dự</a>`}
+          <p class="moi-ngan troi">${ctx.announce ? 'Báo tin vui tới' : ctx.kind === 'cam-on' ? 'Gửi tới' : 'Thân mời'} <b>${ctx.guest('quý khách')}</b></p>
+          ${!ctx.has('rsvp') ? '' : html`<a class="nut-vang troi x-phong" href="#hoi-am">Xác nhận tham dự</a>`}
         </div>`;
       },
       mount(el, ctx) {
@@ -364,7 +390,7 @@ export default defineTheme({
         ${mep('vom')}
         <i class="hoa hoa-a goc-tren troi x-hoa" aria-hidden="true"></i>
         <div class="khoi">
-          ${dauMuc('Lễ thành hôn')}
+          ${dauMuc(ctx.texts.le || 'Lễ thành hôn')}
           ${nha.length ? html`<div class="gia-dinh">${nha.map((f, i) => html`
             <div class="nha troi ${i % 2 ? 'x-phai' : 'x-trai'}">
               <h3>${f.side || ''}</h3>
@@ -416,7 +442,7 @@ export default defineTheme({
         <div class="khoi">
           <div class="cot-dem">
             ${dauMuc('Cùng đếm ngược', p ? `Hẹn nâng ly ngày ${p.d} tháng ${p.mo} năm ${p.y}` : '')}
-            <div class="dem troi x-phong">${countdown(ctx)}</div>
+            <div class="dem troi x-phong">${countdown(ctx, { done: ctx.texts.cdDone })}</div>
           </div>
           <div class="san-thap troi x-rot">${thapLy()}</div>
         </div>`;

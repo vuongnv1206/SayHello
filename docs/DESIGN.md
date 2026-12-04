@@ -1,21 +1,25 @@
 # Hệ Thiết kế · SayHello (Card-as-Centerpiece)
 
-Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`packages/engine/`) và trang bộ sưu tập (`apps/web/src/app/page.tsx`).
+Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`packages/engine/`) và giao diện web (`apps/web/`).
 
 ---
 
 ## 1. Luận điểm thiết kế cốt lõi: `Layout × Topic × Moment`
 
-1. **Tấm thiệp là nhân vật chính (Card-as-Centerpiece):** Mọi trải nghiệm bắt đầu và xoay quanh một tấm thiệp cưới có chất liệu rõ ràng (giấy Dó, sơn mài, hộp nhung, men sứ, lookbook biên tập). Ảnh cặp đôi và thông tin lễ là trọng tâm; kỹ thuật 3D/CSS chỉ phục vụ **chất liệu bề mặt** và **chiều sâu 2.5D bên trong khung ảnh**, không dựng thế giới 3D bay camera xa rời tấm thiệp.
+1. **Tấm thiệp là nhân vật chính (Card-as-Centerpiece):** Mọi trải nghiệm bắt đầu và xoay quanh một tấm thiệp cưới có chất liệu rõ ràng (cổng son thếp vàng, khăn voan ren, tráp ăn hỏi, phong bì niêm sáp, đầm sen, sơn mài, đèn kéo quân, sách giấy cắt nổi...). Ảnh cặp đôi và thông tin lễ là trọng tâm; kỹ thuật CSS/Canvas/WebGL chỉ phục vụ chất liệu bề mặt, chiều sâu và nghi thức mở thiệp, không làm mờ hay che mất thông tin cưới.
 2. **Ba trục tách bạch:**
-   - **Layout (`layoutSpec`):** Khung kiến trúc và cách khách đi qua thiệp (`folio`, `lookbook`, `deck`, `split`, `scroll`, `stage`, `pager`, `hub`, `chat`, `custom` trong `packages/engine/src/define-theme.js`).
-   - **Topic (`topics[]`):** Bộ không khí thẩm mỹ hoàn chỉnh gồm bảng màu CSS `--sh-*`, cặp font hỗ trợ `vietnamese`, chất liệu và `swatch`. Một mẫu có 2–3 topic đặc trưng, chuyển đổi qua `/demo/[theme]/[topic]/` hoặc `?topic=<id>`.
-   - **Signature Moment (`moment`):** Đúng **1 động tác chữ ký có tên** (`unseal-gleam`, `optical-push`, `deal-flip`, `seam-converge`), gắn với vật lý mở thiệp hoặc tương tác trọng tâm.
-3. **Trang bộ sưu tập `/` (`apps/web/src/app/page.tsx`):** Thoát khỏi khuôn mẫu landing page nền tối điểm vàng cũ; dùng nền giấy sáng `#FAF8F4`, chữ mực `#1C1917`, nhấn son `#8E1B2C`, trình bày minh bạch thẻ *Layout*, *Signature Moment*, các *Topic* kèm vòng màu và nút mở thẳng bản tĩnh `?tier=lite`.
+   - **Layout (`layoutSpec`):** Khung kiến trúc và cách khách đi qua thiệp (`scroll`, `folio`, `split`, `custom`, `lookbook`, `deck`, `pager`, `stage`, `hub`, `chat` trong `packages/engine/src/define-theme.js`).
+   - **Topic / Palette (`topics[]` / `palettes[]`):** Bộ không khí thẩm mỹ gồm bảng màu CSS `--sh-*`, cặp font hỗ trợ `vietnamese`, chất liệu và `swatch`. Mỗi mẫu hiện có **3 bảng màu/chủ đề** đặc trưng, chuyển đổi qua `/demo/[theme]/[topic]/` hoặc `?topic=<id>`.
+   - **Signature Moment (`moment`):** Đúng **1 khoảnh khắc mở thiệp chữ ký có tên** gắn với vật lý thật (ví dụ: kéo khăn mở tráp, bẻ dấu sáp mở thư, đánh thức đoá sen, mở cổng son thếp vàng, tháo nơ rót tháp ly, vén voan cưới, vuốt đèn kéo quân, mài sơn mài, lật sách giấy nổi...).
+3. **Giao diện Web & Cổng cặp đôi (`apps/web/`):**
+   - Dùng bảng màu tối ấm đồng nhất trên trang chủ `/` và toàn bộ trang cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`, `/quan-ly/[slug]/`): nền `#14110F`, chữ kem ngà `#F4EDE1`, chữ phụ `#C9BCA6` / `#A89B86`, nhấn vàng champagne `#D9A86C`, điểm quầng ánh sáng ấm `.trang-chu`.
+   - Font chữ web: `Cormorant Garamond` cho tiêu đề lớn + `Be Vietnam Pro` cho điều khiển và biểu mẫu (đều nạp subset `vietnamese`).
+   - Hệ thành phần dùng chung ở `apps/web/src/components/couple-styles.ts` và `couple-ui.tsx`: thanh điều hướng cố định `sticky` kính mờ, thẻ có chiều sâu nhẹ, nhóm ô nhập `field` / `fieldGroup` có focus ring vàng, công tắc gạt tuỳ chỉnh và nút chọn nhanh.
+   - Trang chủ `/` đặt khung điện thoại chạy thiệp thật kèm thanh thử tên + lịch chọn ngày cưới tuỳ chỉnh (`showcase.tsx`), liên kết trực tiếp từng chủ đề và bản nhẹ `?tier=lite`.
 
 ---
 
-## 2. Hợp đồng Token CSS (`packages/engine/src/base.css`)
+## 2. Hợp đồng Token CSS của Thiệp (`packages/engine/src/base.css`)
 
 Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm trong `:where()` (độ ưu tiên `0`) để từng mẫu và từng `topic` ghi đè sạch sẽ mà không cần `!important` (ngoại trừ `.sh-gate[hidden]` và `[data-ev][hidden]` để bảo đảm trạng thái ẩn DOM tuyệt đối).
 
@@ -29,12 +33,12 @@ Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm 
 | `--sh-accent-ink` | `#1a1208` | Màu chữ trên nút `--sh-accent` |
 | `--sh-foil` | `#d4b06a` | Ánh nhũ kim / đường chỉ son / viền trang trí |
 | `--sh-soft` | `rgba(255,255,255,.18)` | Đường kẻ `hairline`, viền ô nhập liệu |
-| `--sh-panel` | `var(--sh-surface)` | Nền hộp nổi `#sh-quick`, `.sh-group-note`, nút nhạc |
+| `--sh-panel` | `var(--sh-surface)` | Nền hộp nổi `#sh-quick`, `.sh-group-note`, nút nhạc, nút ✦ |
 | `--sh-font-display` | `'Cormorant Garamond', Georgia, serif` | Font tiêu đề / tên cặp đôi |
 | `--sh-font-body` | `'Be Vietnam Pro', system-ui, sans-serif` | Font thân bài & biểu mẫu |
 | `--sh-font-mono` | `'Space Mono', ui-monospace, monospace` | Font mã / giờ `tabular-nums` (luôn `>= 13px`) |
 | `--sh-radius` | `14px` | Bo góc cơ sở cho thành phần UI |
-| `--sh-ease-tactile` | `cubic-bezier(0.22, 1, 0.36, 1)` | Đường cong gia tốc xúc giác chuẩn (`emil-design-eng`) |
+| `--sh-ease-tactile` | `cubic-bezier(0.22, 1, 0.36, 1)` | Đường cong gia tốc xúc giác chuẩn |
 | `--sh-ease` | `var(--sh-ease-tactile)` | Alias đường cong chuẩn |
 | `--sh-dur-ui` | `240ms` | Thời lượng phản hồi điều khiển (`<= 280ms`) |
 
@@ -42,25 +46,28 @@ Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm 
 
 ## 3. Chuẩn Chữ tiếng Việt & Giọng văn Hai Thanh điệu
 
-1. **Sàn kích thước chữ bắt buộc (`packages/engine/src/base.css:18-19`):**
+1. **Sàn kích thước chữ bắt buộc (`packages/engine/src/base.css`):**
    - Thân văn bản (`body.sh`, `<p>`, `<input>`): **`font-size: max(16px, 1rem)`** (đồng thời ngăn iOS Safari tự zoom khi chạm ô nhập).
-   - Chữ nhỏ / nhãn UI / đơn vị đếm ngược (`small`, nhãn phụ): **`>= 13px`** (`font-size: max(13px, 1em)`). Tuyệt đối cấm nhãn `10px–12px` có dấu chồng tiếng Việt.
-2. **Bắt buộc bộ ký tự `vietnamese` trên Google Fonts:** Chỉ dùng các font hỗ trợ đầy đủ dấu tiếng Việt (ví dụ: `Be Vietnam Pro`, `Cormorant Garamond`, `Newsreader`, `Playfair Display`, `Bricolage Grotesque`, `Lora`, `Fraunces`, `Spectral`, `Space Mono`, `Dancing Script`, `Ephesis`). Kiểm tra kỹ trước khi thêm font mới.
+   - Chữ nhỏ / nhãn UI / đơn vị đếm ngược (`small`, nhãn phụ): **`>= 13px`** (`font-size: max(13px, 1em)`). Không dùng nhãn `10px–12px` có dấu chồng tiếng Việt.
+2. **Bắt buộc bộ ký tự `vietnamese` trên Google Fonts:** Chỉ dùng các font hỗ trợ đầy đủ dấu tiếng Việt (ví dụ: `Be Vietnam Pro`, `Cormorant Garamond`, `Newsreader`, `Playfair Display`, `Bricolage Grotesque`, `Lora`, `Fraunces`, `Spectral`, `Space Mono`, `Dancing Script`, `Great Vibes`, `Charm`, `Alex Brush`, `Ephesis`). Kiểm tra kỹ trước khi thêm font mới.
 3. **Tách chữ an toàn:** Luôn tách ký tự qua `splitText()` (`Intl.Segmenter`) trong `packages/engine/src/html.js`, không dùng `[...str]` kẻo vỡ dấu thanh.
 4. **Hai thanh điệu (`packages/engine/src/voice.js`):**
-   - `trang-trong`: Xưng hô lễ nghi với hai họ, người lớn tuổi (*"Trân trọng kính mời"*, *"Ông/Bà"*, *"Lễ Vu Quy & Lễ Thành Hôn"*) — dùng ở `thiep-gap-doi`, `song-gia`.
-   - `than-mat`: Ấm áp, tự nhiên với bạn bè (*"Mời [Tên] tới chung vui"*) — dùng ở `chieu-sau`, `hop-ky-uc`.
+   - `trang-trong`: Xưng hô lễ nghi với hai họ, người lớn tuổi (*"Trân trọng kính mời"*, *"Quý khách / chúng tôi"*) — mặc định của 13 mẫu hiện hành.
+   - `than-mat`: Ấm áp, tự nhiên với bạn bè (*"Mời [Tên] tới chung vui"*, *"bạn / chúng mình"*) — cặp đôi có thể chọn khi tạo/sửa thiệp (`invite.voice` ghi đè `theme.voice`).
 
 ---
 
 ## 4. SLA Mở Bìa, Chuyển động & Khả năng Tiếp cận
 
-1. **Thời gian mở bìa (`gateMs`):** Hạn mức tối đa **`<= 900ms`**, mục tiêu chuẩn **`<= 450ms`** (đa số mẫu dùng `gateMs: 450` với tự mở/bỏ qua `280ms` ở chế độ thường và `80ms` ở `reduced`). Không khóa khách bằng đếm ngược thụ động. Nghi thức mở dài chỉ được dùng khi khách tự bấm (`data-ritual`) và luôn có nút `data-skip` thấy ngay trên màn đầu, mở trong `<= 900ms`.
-2. **Chuyển động:** được khuyến khích khi làm thiệp sống động (chủ dự án bỏ các luật cấm ngày 01/12/2026). Khách bật giảm chuyển động hoặc máy yếu (`?tier=lite`) thì thiệp đứng yên.
+1. **Thời gian mở bìa (`gateMs`):** Hạn mức tối đa **`<= 900ms`**, mục tiêu **`450–700ms`**. Nghi thức mở dài chỉ được dùng khi khách tự kích hoạt (`data-ritual`) và bắt buộc có nút `data-skip` thấy ngay trên màn đầu, mở trong `<= 900ms`. Bìa hỗ trợ mở bằng chạm/bấm (`data-open`) và kéo tay (`dragOpen`).
+2. **Chuyển động:** Được khuyến khích khi làm thiệp sống động (chủ dự án gỡ các luật cấm ngày 01/12/2026): hoa/hạt rơi (`ambient()`), hiệu ứng theo chuột và chạm (`touchFx()`), hiệu ứng vào cảnh lặp lại mỗi lần cuộn (`reveal()`) và lớp diễn thứ hai (`perform()`).
+   - Khách có nút **✦** bật/tắt hoa rơi và hiệu ứng chạm ngay trên thiệp.
+   - Cặp đôi có công tắc tắt hiệu ứng mặc định (`content.effects = false`) trong `/tao-thiep/`.
+   - Máy yếu (`?tier=lite`) và người dùng bật `prefers-reduced-motion` nhận bản đứng yên hoàn toàn, vẫn đọc và thao tác đủ 100% nội dung.
 3. **Tương tác & Bố cục đáp ứng (`320×568`, `390×844`, `1440×900`):**
    - Vùng chạm tối thiểu `44×44px` (`48px` cho nút `.sh-btn` và ô nhập), hỗ trợ `:focus-visible`, `touch-action: manipulation`.
-   - Không tràn ngang (`overflow-x: clip`, `docOverflow === 0` ngay cả ở `320px`, như `.sh-cd` tự xuống dòng dưới `380px`).
-   - Hỗ trợ đầy đủ **`?tier=lite`** và **`@media (prefers-reduced-motion: reduce)`**: hiển thị nguyên vẹn toàn bộ nội dung, ảnh, bản đồ, RSVP và QR mừng cưới không cần WebGL hay animation.
+   - Không tràn ngang (`overflow-x: clip`, `docOverflow === 0` ngay cả ở `320px`).
+   - Hỗ trợ đầy đủ cả chế độ xoay ngang trên điện thoại (không bị cắt bìa hoặc kẹt cuộn).
 
 ---
 
@@ -69,12 +76,12 @@ Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm 
 Mọi mẫu thiệp mới phải vượt qua **cổng hiệu quả H1–H7** trước khi chấm điểm sáng tạo, và vượt qua **hai phép thử tổng**:
 
 - **H1 — Năm giây đầu:** Tên hai người, ngày dương (và âm), địa điểm và đường dẫn xác nhận RSVP phải tiếp cận được trong `<= 5s`.
-- **H2 — Tôn trọng ảnh cưới:** Ảnh hiển thị rõ nét, không phủ lớp làm bệt màu da/váy cưới, xem hết được chỉ bằng thao tác quen thuộc (cuộn/chạm).
-- **H3 — Không phải học cách dùng:** Cử chỉ chữ ký phải tự giải thích bằng hình và luôn có nút bấm/chạm thay thế chuẩn.
-- **H4 — Trả lời thuận tiện:** Nút xác nhận RSVP tới được từ bất cứ đâu (qua nút trực tiếp hoặc `#sh-quick`); form gọn tối đa 3 trường chính.
+- **H2 — Tôn trọng ảnh cưới:** Ảnh hiển thị rõ nét, mỗi ảnh một chỗ (không ghép lưới, không dải ảnh nhỏ), không phủ lớp làm bệt màu da/váy cưới, xem hết được bằng thao tác quen thuộc.
+- **H3 — Không phải học cách dùng:** Cử chỉ chữ ký (kéo khăn, bẻ sáp, vuốt đèn, mài sơn, lật bìa) phải tự giải thích bằng hình và luôn có nút bấm/chạm mở hoặc bỏ qua chuẩn.
+- **H4 — Trả lời thuận tiện:** Nút xác nhận RSVP tới được từ bất cứ đâu (qua nút trực tiếp hoặc `#sh-quick`); form gọn, rõ ràng.
 - **H5 — Chữ đọc rõ:** Thân `>= 16px`, nhãn `>= 13px`, tương phản `>= 4.5:1` trên nền đặc hoặc có lớp lót. Thông tin bắt buộc nằm trong DOM HTML, không giấu độc quyền trong `<canvas>`.
-- **H6 — Nhẹ trên Zalo WebView:** Ảnh tối ưu bằng `sharp`, thư viện nặng nạp sau khi mở bìa qua `ctx.lib()`, hoạt động mượt ở `390×844` và có phương án dự phòng `webglcontextlost`.
-- **H7 — Khác biệt cấu trúc:** Mỗi mẫu mới phải khác các mẫu còn lại ở ít nhất 3 trục (cách đi qua thiệp, bố cục desktop/mobile, vị trí đặt thông tin, ẩn dụ vật liệu, khoảnh khắc chữ ký).
-- **Phép thử Bịt logo & Hai giây:** Khi đặt 3 mẫu cạnh nhau ở chế độ đen trắng làm mờ nhẹ, phải phân biệt được từng mẫu chỉ bằng **bộ khung bố cục** chứ không dựa vào đồ trang trí.
+- **H6 — Nhẹ trên Zalo WebView:** Ảnh JPEG/WebP nén nhẹ, thư viện nặng nạp sau khi mở bìa qua `ctx.lib()`, hoạt động mượt ở `390×844` và có phương án dự phòng `webglcontextlost` / không có WebGL phần cứng.
+- **H7 — Khác biệt cấu trúc:** Mỗi mẫu mới phải khác các mẫu còn lại ở chất liệu, khoảnh khắc chữ ký và nhịp trình bày.
+- **Phép thử Bịt logo & Hai giây:** Đặt 3 mẫu cạnh nhau ở chế độ đen trắng làm mờ nhẹ vẫn phân biệt được nhờ bố cục và chất liệu chứ không chỉ đổi màu.
 
-*(Danh sách chi tiết 5 kiến trúc template, các topic và rubric nhị phân 4 tiêu chí xem tại `docs/TEMPLATES-AND-TOPICS.md`.)*
+*(Danh mục chi tiết 13 mẫu hiện hành, bộ lọc chống sến và rubric nhị phân 4 tiêu chí xem tại `docs/TEMPLATES-AND-TOPICS.md`.)*

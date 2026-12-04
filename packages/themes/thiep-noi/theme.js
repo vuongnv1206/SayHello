@@ -127,15 +127,15 @@ function trangDau(ctx, tinh) {
   return html`
   <div class="tn-dau" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
     <header class="tn-dau-ten">
-      <p class="tn-kicker">${t.ceremony}</p>
+      <p class="tn-kicker">${t.dauTrang || t.ceremony}</p>
       ${tinh ? html`<p class="tn-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>` : html`<h1 class="tn-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>`}
     </header>
     <div class="tn-khu">${phoCuoi(tinh ? 'tn-cho-mo' : 'tn-dang-dung')}</div>
     <div class="tn-dau-chan">
       <p class="${r('tn-lich-dau')}">${o(chu, 'thu')}${o(chu, 'so', 'b')}<span>${o(chu, 'thang')} <br>${o(chu, 'nam')}</span></p>
       ${am ? html`<p class="${r('tn-am')}">${am}</p>` : ''}
-      <p class="${r('tn-noi-dau')}">${o(chu, 'buoi')} ${o(chu, 'gio')} <span class="tn-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
-      ${ctx.announce ? '' : tinh ? html`<p><span class="tn-nut">Xác nhận tham dự</span></p>` : html`<p class="tn-r r-len"><a class="tn-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
+      ${ctx.kind === 'cam-on' ? '' : html`<p class="${r('tn-noi-dau')}">${o(chu, 'buoi')} ${o(chu, 'gio')} <span class="tn-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>`}
+      ${!ctx.has('rsvp') ? '' : tinh ? html`<p><span class="tn-nut">Xác nhận tham dự</span></p>` : html`<p class="tn-r r-len"><a class="tn-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
     </div>
   </div>`;
 }
@@ -373,6 +373,31 @@ export default defineTheme({
     drop: ['thoi-gian'],
   },
 
+  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
+  engagement: {
+    texts: {
+      moiCuoi: 'Thiệp ăn hỏi',
+      inviteKicker: 'Trân trọng kính mời',
+      inviteLine: 'đến chung vui lễ ăn hỏi cùng hai gia đình',
+      ceremony: 'Lễ ăn hỏi',
+      cdDone: 'Hai họ đã trao lễ ăn hỏi',
+      thanks: 'đã dành thời gian chung vui cùng',
+    },
+    drop: [],
+  },
+
+  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
+  thankyou: {
+    texts: {
+      moiCuoi: 'Thiệp cảm ơn',
+      dauTrang: 'Cảm ơn đã chung vui',
+      inviteKicker: 'Trân trọng cảm ơn',
+      inviteLine: 'đã chung vui trong ngày cưới của chúng tôi',
+      thanks: 'đã gửi lời chúc và chung vui cùng',
+    },
+    drop: ['thoi-gian', 'lich'],
+  },
+
   scenes: [
     /* ===== 1. Bìa: cuốn sách đang đóng ===== */
     {
@@ -402,7 +427,7 @@ export default defineTheme({
           </div>
           <footer class="tn-chan" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
             <p class="tn-moi">${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
-            <p class="tn-buoi">${o(chu, 'buoi')} ${o(chu, 'gio')} <span class="tn-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>
+            ${ctx.kind === 'cam-on' ? '' : html`<p class="tn-buoi">${o(chu, 'buoi')} ${o(chu, 'gio')} <span class="tn-cho">${o(chu, 'noi')} ${o(chu, 'tp')}</span></p>`}
             <div class="tn-hai-nut">
               <button type="button" class="tn-nut" data-open data-ritual>Mở thiệp</button>
               <button type="button" class="tn-bo-qua" data-skip>Xem thiệp ngay</button>
@@ -470,7 +495,7 @@ export default defineTheme({
             <p class="tn-cap tn-r r-mo"><span>${n.firstFull}</span> <i>&amp;</i> <span>${n.secondFull}</span></p>
             ${p ? html`<p class="tn-ngay-lon tn-r r-len">${ngayDu(p)}</p>` : ''}
             ${am ? html`<p class="tn-am tn-r r-len">${am}</p>` : ''}
-            <p class="tn-loi tn-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
+            <p class="tn-loi tn-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           </div>
         </div>`;
       },
@@ -550,9 +575,9 @@ export default defineTheme({
           ${hinh('goc', 'tn-lich-hoa')}
           ${calendar(ctx)}
         </div>
-        ${ctx.announce ? '' : html`<div class="tn-dem">
+        ${!ctx.has('countdown') ? '' : html`<div class="tn-dem">
           <p class="tn-r r-len">Cùng đếm ngược đến ngày vui</p>
-          ${countdown(ctx, { done: 'Chúng tôi đã về chung một nhà' })}
+          ${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}
         </div>`}`;
       },
     },

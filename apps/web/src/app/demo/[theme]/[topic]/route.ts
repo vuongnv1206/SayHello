@@ -1,8 +1,15 @@
-// Thiệp mẫu theo từng chủ đề (?topic= hoặc /demo/<theme>/<topic>/) và thiệp báo hỷ mẫu (/demo/<theme>/bao-hy/).
+// Thiệp mẫu theo từng chủ đề (?topic= hoặc /demo/<theme>/<topic>/) và theo loại thiệp (/demo/<theme>/bao-hy|an-hoi|cam-on/).
 import { renderDocument } from "@sayhello/engine";
+import { CARD_KIND_PAGES, isCardKind, type CardKind } from "@/lib/card-kinds";
 import { THEMES, getThemeVariants } from "@/lib/themes";
+import type { ThemeRegistryEntry } from "@/lib/theme-types";
 
-const ANNOUNCE = "bao-hy";
+// Thiệp mẫu theo loại. Dữ liệu mẫu của thiệp mời không có lễ ăn hỏi: mẫu để riêng trong demo.engagementEvent
+function demoOfKind({ demo }: ThemeRegistryEntry, kind: CardKind) {
+  const hoi = demo.engagementEvent as { title: string; address?: string; date: string } | undefined;
+  if (kind !== "an-hoi" || !hoi) return { ...demo, kind };
+  return { ...demo, kind, events: [hoi], date: hoi.date, places: [{ label: hoi.title, address: hoi.address }] };
+}
 
 export function generateStaticParams() {
   const params: Array<{ theme: string; topic: string }> = [];
@@ -10,7 +17,9 @@ export function generateStaticParams() {
     for (const variant of getThemeVariants(entry)) {
       if (variant?.id) params.push({ theme: themeId, topic: variant.id });
     }
-    if (entry.theme.announce) params.push({ theme: themeId, topic: ANNOUNCE });
+    for (const [kind, spec] of Object.entries(CARD_KIND_PAGES)) {
+      if (entry.theme[spec.themeKey]) params.push({ theme: themeId, topic: kind });
+    }
   }
   return params;
 }
@@ -28,16 +37,16 @@ export async function GET(
     });
   }
   const variants = getThemeVariants(entry);
-  const announce = topic === ANNOUNCE && !!entry.theme.announce;
-  if (!announce && !variants.some((v) => v.id === topic)) {
+  const kind = isCardKind(topic) && entry.theme[CARD_KIND_PAGES[topic].themeKey] ? topic : undefined;
+  if (!kind && !variants.some((v) => v.id === topic)) {
     return new Response("Không có chủ đề này", {
       status: 404,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
   }
-  const body = renderDocument(entry.theme, announce ? { ...entry.demo, kind: ANNOUNCE } : entry.demo, {
+  const body = renderDocument(entry.theme, kind ? demoOfKind(entry, kind) : entry.demo, {
     assetBase: entry.assetBase,
-    topic: announce ? "" : topic,
+    topic: kind ? "" : topic,
   });
   return new Response(body, {
     headers: {

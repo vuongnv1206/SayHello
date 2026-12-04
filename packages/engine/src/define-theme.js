@@ -92,21 +92,22 @@ export function defineTheme(def) {
     : (topics ? topics : undefined);
   const moment = normalizeMoment(def.moment, id);
 
-  // Thiệp báo hỷ: lời thay cho lời mời (texts) và các cảnh không dùng (drop)
-  let announce = null;
-  if (def.announce) {
-    const drop = def.announce.drop ?? [];
+  // Thiệp báo hỷ (announce), ăn hỏi (engagement), cảm ơn (thankyou): lời thay cho lời mời (texts) và các cảnh không dùng (drop)
+  const kinds = {};
+  for (const key of ['announce', 'engagement', 'thankyou']) {
+    if (!def[key]) continue;
+    const drop = def[key].drop ?? [];
     for (const s of drop) {
       const found = scenes.find(x => x.id === s);
-      if (!found) fail(id, `announce.drop: không có cảnh "${s}"`);
-      if (found.kind === 'gate') fail(id, 'announce.drop không được bỏ bìa');
+      if (!found) fail(id, `${key}.drop: không có cảnh "${s}"`);
+      if (found.kind === 'gate') fail(id, `${key}.drop không được bỏ bìa`);
     }
-    announce = Object.freeze({ texts: Object.freeze({ ...(def.announce.texts || {}) }), drop: Object.freeze([...drop]) });
+    kinds[key] = Object.freeze({ texts: Object.freeze({ ...(def[key].texts || {}) }), drop: Object.freeze([...drop]) });
   }
 
   return Object.freeze({
     ...def,
-    ...(announce ? { announce } : {}),
+    ...kinds,
     layout,
     layoutSpec,
     tier,

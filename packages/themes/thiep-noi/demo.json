@@ -1,5 +1,6 @@
 {
   "slug": "demo-thiep-noi",
+  "engagementEvent": {"title":"Lễ ăn hỏi","date":"2027-09-19T09:00:00+07:00","venue":"Tư gia nhà gái","address":"Phường Cẩm Phô, Thành phố Hội An","lunar":"Nhằm ngày 19 tháng 8 năm Đinh Mùi"},
   "groom": {
     "short": "Nhật Minh",
     "full": "Đoàn Nhật Minh"

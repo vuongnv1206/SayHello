@@ -9,11 +9,12 @@ const serif = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-export function CoupleShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+export function CoupleShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean | "full" }) {
+  const maxWidth = wide === "full" ? "max-w-6xl" : wide ? "max-w-5xl" : "max-w-xl";
   return (
     <div className={`${serif.variable} trang-chu min-h-screen w-full overflow-x-clip bg-[#14110F] text-[#F4EDE1]`}>
       <header className="sticky top-0 z-30 border-b border-[#F4EDE1]/8 bg-[#14110F]/85 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <div className={`mx-auto flex w-full ${wide === "full" ? "max-w-6xl" : "max-w-5xl"} items-center justify-between gap-4 px-5 py-3.5 sm:px-8`}>
           <Link
             href="/"
             className="inline-flex min-h-[44px] items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.38em] text-[#D9A86C] transition-opacity hover:opacity-85"
@@ -37,7 +38,7 @@ export function CoupleShell({ children, wide = false }: { children: React.ReactN
           </nav>
         </div>
       </header>
-      <main className={`mx-auto w-full px-5 pb-24 pt-6 sm:px-8 sm:pt-10 ${wide ? "max-w-5xl" : "max-w-xl"}`}>{children}</main>
+      <main className={`mx-auto w-full px-5 pb-24 pt-6 sm:px-8 sm:pt-10 ${maxWidth}`}>{children}</main>
     </div>
   );
 }
@@ -54,7 +55,7 @@ export function Heading({
   return (
     <div className="mb-8">
       {eyebrow && (
-        <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.28em] text-[#D9A86C]">{eyebrow}</p>
+        <p className="mb-2 text-[13px] font-medium uppercase tracking-[0.28em] text-[#D9A86C]">{eyebrow}</p>
       )}
       <h1 className="font-[family-name:var(--font-serif)] text-[clamp(34px,6.5vw,52px)] font-medium leading-[1.06] tracking-[-0.01em] text-[#F4EDE1]">
         {children}

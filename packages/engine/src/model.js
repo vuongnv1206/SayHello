@@ -47,22 +47,63 @@ export function announceEvent(events) {
   return le.find(e => /thành hôn|tân hôn/.test(ten(e))) || le.find(e => /vu quy|hằng thuận|hôn phối|hôn lễ|lễ cưới/.test(ten(e))) || null;
 }
 
+// Buổi của nhà gái trước ngày cưới: chỉ thiệp ăn hỏi dùng
+export function engagementEvents(events) {
+  return (events || []).filter(e => /ăn hỏi|đính hôn|dạm ngõ|nạp tài/.test(String(e?.title || '').normalize('NFC').toLocaleLowerCase('vi')));
+}
+
+// Loại thiệp ngoài thiệp mời: invite.kind -> khối mẫu phải khai và những tính năng không dùng
+export const CARD_KINDS = {
+  'bao-hy': { key: 'announce', off: ['rsvp', 'gift', 'countdown'] },
+  'an-hoi': { key: 'engagement', off: ['rsvp', 'gift'] },
+  'cam-on': { key: 'thankyou', off: ['rsvp', 'gift', 'countdown', 'map'] },
+};
+
+// Dữ liệu dựng được loại thiệp này không: báo hỷ cần buổi lễ (thiệp chưa khai buổi nào thì cho qua), ăn hỏi cần buổi ăn hỏi
+export function kindReady(kind, events) {
+  if (kind === 'bao-hy') return !!announceEvent(events) || !events?.length;
+  if (kind === 'an-hoi') return engagementEvents(events).length > 0;
+  return Object.hasOwn(CARD_KINDS, kind);
+}
+
+const placesAt = (places, events) => (places || []).filter(p => events.some(e => (p.address && p.address === e.address) || (p.label && p.label === e.title)));
+
 export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const d = merge(theme.defaults || {}, invite || {});
-  // Thiệp báo hỷ (kind: 'bao-hy'): báo tin cho người không mời tiệc. Cùng mẫu, đổi lời; không hồi âm, mừng cưới, đếm ngược
-  // Thiệp chỉ có buổi tiệc thì không có gì để báo: không dựng thiệp báo hỷ, để giờ tiệc không lộ ra
-  const le = announceEvent(d.events);
-  const announce = d.kind === 'bao-hy' && !!theme.announce && (!!le || !d.events?.length);
-  if (announce) {
-    d.texts = { ...d.texts, ...theme.announce.texts };
-    // Lời riêng cặp đôi viết cho thiệp mời không dùng lại ở thiệp báo tin
+  // Thiệp theo loại (kind): báo hỷ, ăn hỏi, cảm ơn. Cùng mẫu, đổi lời, bỏ phần không dùng.
+  // Mẫu chưa khai hoặc dữ liệu chưa đủ thì dựng như thiệp mời (báo hỷ chỉ có buổi tiệc thì không dựng, để giờ tiệc không lộ ra)
+  const spec = Object.hasOwn(CARD_KINDS, d.kind) ? CARD_KINDS[d.kind] : null;
+  const kind = spec && theme[spec.key] && kindReady(d.kind, d.events) ? d.kind : '';
+  const announce = kind === 'bao-hy';
+  if (kind) {
+    d.texts = { ...d.texts, ...theme[spec.key].texts };
+    // Lời riêng cặp đôi viết cho thiệp mời không dùng lại ở thiệp khác
     delete d.texts.rsvpLead; delete d.texts.thanksCustom;
     d.accounts = []; d.guestGroups = [];
     delete d.title; delete d.description;
-    // Người không mời tiệc chỉ được báo một mốc: lễ thành hôn (hoặc vu quy), không ghi giờ tiệc
-    if (le) { d.events = [{ ...le, main: true }]; d.date = le.date || d.date; d.places = (d.places || []).filter(p => p.address && p.address === le.address); }
-    if (/vu quy/i.test(le?.title || '')) {
-      for (const [k, v] of Object.entries(d.texts || {})) if (typeof v === 'string') d.texts[k] = v.replace(/lễ thành hôn/g, 'lễ vu quy').replace(/Lễ thành hôn/g, 'Lễ vu quy');
+    const le = announceEvent(d.events);
+    if (kind === 'an-hoi') {
+      const hoi = engagementEvents(d.events);
+      d.events = hoi.map((e, i) => ({ ...e, main: i === 0 }));
+      d.date = hoi[0].date || d.date;
+      d.places = placesAt(d.places, hoi);
+    } else {
+      // Báo hỷ và cảm ơn chỉ giữ một mốc: lễ thành hôn (hoặc vu quy), không ghi giờ tiệc.
+      // Thiệp cảm ơn gửi người đã dự nên khi không có buổi lễ thì lấy buổi chính
+      const moc = le || (announce ? null : (d.events || []).find(e => e.main) || (d.events || []).at(-1));
+      if (moc) {
+        d.events = [{ ...moc, main: true }]; d.date = moc.date || d.date;
+        d.places = announce ? (d.places || []).filter(p => p.address && p.address === moc.address) : [];
+        // thiệp cảm ơn không mời ai tới đâu nữa: bỏ nơi tổ chức
+        if (!announce) {
+          delete d.events[0].venue; delete d.events[0].address; d.city = '';
+          // chỉ giữ ngày: giờ làm lễ không còn ý nghĩa sau ngày cưới
+          d.date = String(d.date || '').slice(0, 10); d.events[0].date = d.date;
+        }
+      }
+      if (/vu quy/i.test(moc?.title || '')) {
+        for (const [k, v] of Object.entries(d.texts || {})) if (typeof v === 'string') d.texts[k] = v.replace(/lễ thành hôn/g, 'lễ vu quy').replace(/Lễ thành hôn/g, 'Lễ vu quy');
+      }
     }
   }
   if (!d.groom?.short || !d.bride?.short) throw new TypeError('Thiếu tên cô dâu hoặc chú rể (groom.short, bride.short)');
@@ -79,7 +120,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {
-    theme, data: d, voice, say, html, br, fmt, splitText, announce,
+    theme, data: d, voice, say, html, br, fmt, splitText, announce, kind,
     texts: d.texts || {},
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
     date: d.date, city: d.city || '',
@@ -101,7 +142,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     guest(fallback = say('guest')) { return html`<span data-guest data-fallback="${fallback}">${fallback}</span>`; },
     has(feature) {
       if (theme.features?.[feature] === 'off') return false;
-      if (announce && ['rsvp', 'gift', 'countdown'].includes(feature)) return false;
+      if (kind && spec.off.includes(feature)) return false;
       if (feature === 'gift') return !!(d.accounts || []).length;
       if (feature === 'map') return !!(d.places || []).length;
       if (feature === 'story') return !!(d.story || []).length;

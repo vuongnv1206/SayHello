@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { card, danger, fieldGroup, ghost } from "@/components/couple-styles";
+import { card, danger, fieldGroup, ghost, subCard } from "@/components/couple-styles";
 import { ShareLinks } from "@/components/share-links";
-import { formatTime, summarize, type GuestData, type Rsvp } from "@/lib/guests";
+import { breakdown, formatTime, summarize, type GuestData, type Rsvp } from "@/lib/guests";
+import { guestbookSheet } from "@/lib/share";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -14,7 +15,7 @@ const fold = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 function Status({ yes }: { yes: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[12px] font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[13px] font-medium ${
         yes
           ? "border-[#D9A86C]/35 bg-[#D9A86C]/12 text-[#D9A86C]"
           : "border-[#F4EDE1]/15 bg-white/[0.05] text-[#C9BCA6]"
@@ -36,6 +37,7 @@ export function GuestView() {
   const [doomed, setDoomed] = useState<number | null>(null); // lời chúc đang chờ xác nhận xoá
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [tableSize, setTableSize] = useState<6 | 10>(10);
 
   useEffect(() => {
     fetch(`${api}/khach/`)
@@ -49,6 +51,22 @@ export function GuestView() {
   }, [api]);
 
   const stats = useMemo(() => (data ? summarize(data) : null), [data]);
+  const tables = useMemo(() => (data ? breakdown(data.rsvps) : null), [data]);
+  const visibleWishes = useMemo(() => (data ? data.wishes.filter((w) => !w.hidden) : []), [data]);
+
+  function printGuestbook() {
+    if (!visibleWishes.length) return;
+    const win = window.open("", "_blank");
+    if (!win) return setNotice("Trình duyệt đang chặn cửa sổ in, bạn cho phép mở popup rồi thử lại.");
+    win.document.write(
+      guestbookSheet(
+        slug,
+        visibleWishes.map((w) => ({ name: w.name, message: w.message, time: formatTime(w.created_at) }))
+      )
+    );
+    win.document.close();
+    win.print();
+  }
   const shown = useMemo<Rsvp[]>(() => {
     if (!data) return [];
     const needle = fold(query.trim());
@@ -137,6 +155,64 @@ export function GuestView() {
           </div>
         ))}
       </dl>
+
+      {tables && stats.people > 0 && (
+        <section className={`${card} mt-6`} aria-labelledby="h-mam">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="h-mam" className="font-[family-name:var(--font-serif)] text-[26px] font-medium leading-tight text-[#F4EDE1]">
+                Ước tính đặt mâm cỗ
+              </h2>
+              <p className="mt-1 text-[14px] text-[#A89B86]">Tính từ các khách đã xác nhận tham dự.</p>
+            </div>
+            <div className="inline-flex rounded-full border border-[#F4EDE1]/12 bg-[#120F0D]/80 p-1 text-[13px]" role="group" aria-label="Số người mỗi mâm">
+              {([6, 10] as const).map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  aria-pressed={tableSize === size}
+                  onClick={() => setTableSize(size)}
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-medium transition-colors ${
+                    tableSize === size ? "bg-[#D9A86C] text-[#1A140F]" : "text-[#C9BCA6] hover:text-[#F4EDE1]"
+                  }`}
+                >
+                  {size} người / mâm
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className={subCard}>
+              <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D9A86C]">Theo buổi lễ</p>
+              <ul className="flex flex-col gap-2 text-[14px]">
+                {tables.byEvent.map(([label, count]) => (
+                  <li key={label} className="flex items-center justify-between gap-3 border-b border-[#F4EDE1]/8 pb-2 last:border-b-0 last:pb-0">
+                    <span className="text-[#E9DFCD] [overflow-wrap:anywhere]">{label}</span>
+                    <span className="shrink-0 tabular-nums text-[#C9BCA6]">
+                      <strong className="font-semibold text-[#F4EDE1]">{count}</strong> khách ·{" "}
+                      <strong className="font-semibold text-[#D9A86C]">{Math.ceil(count / tableSize)}</strong> mâm
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={subCard}>
+              <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D9A86C]">Theo nhóm khách</p>
+              <ul className="flex flex-col gap-2 text-[14px]">
+                {tables.bySide.map(([label, count]) => (
+                  <li key={label} className="flex items-center justify-between gap-3 border-b border-[#F4EDE1]/8 pb-2 last:border-b-0 last:pb-0">
+                    <span className="text-[#E9DFCD] [overflow-wrap:anywhere]">{label}</span>
+                    <span className="shrink-0 tabular-nums text-[#C9BCA6]">
+                      <strong className="font-semibold text-[#F4EDE1]">{count}</strong> khách ·{" "}
+                      <strong className="font-semibold text-[#D9A86C]">{Math.ceil(count / tableSize)}</strong> mâm
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <ShareLinks slug={slug} replied={data.rsvps.map((r) => r.name)} />
 
@@ -235,7 +311,7 @@ export function GuestView() {
                 <div className={`${card} mt-5 hidden overflow-x-auto !p-0 md:block`} data-view="table">
                   <table className="w-full border-collapse text-left text-[15px]">
                     <thead>
-                      <tr className="border-b border-[#F4EDE1]/10 bg-white/[0.02] text-[12px] uppercase tracking-[0.12em] text-[#A89B86]">
+                      <tr className="border-b border-[#F4EDE1]/10 bg-white/[0.02] text-[13px] uppercase tracking-[0.12em] text-[#A89B86]">
                         {["Tên", "Tham dự", "Số người", "Buổi dự", "Nhóm khách", "Ghi chú", "Gửi lúc"].map((h) => (
                           <th key={h} scope="col" className="px-4 py-3.5 font-medium">{h}</th>
                         ))}
@@ -263,12 +339,21 @@ export function GuestView() {
       </section>
 
       <section className="mt-14" aria-labelledby="h-wish">
-        <h2 id="h-wish" className="font-[family-name:var(--font-serif)] text-[30px] font-medium leading-tight sm:text-[34px]">
-          Sổ lời chúc
-        </h2>
-        <p className="mt-2 max-w-xl text-[15px] text-[#C9BCA6]">
-          Lời chúc bị ẩn sẽ không hiện trên thiệp của bạn, và bạn có thể hiện lại bất cứ lúc nào. Xoá vĩnh viễn thì không khôi phục được.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="h-wish" className="font-[family-name:var(--font-serif)] text-[30px] font-medium leading-tight sm:text-[34px]">
+              Sổ lời chúc
+            </h2>
+            <p className="mt-2 max-w-xl text-[15px] text-[#C9BCA6]">
+              Lời chúc bị ẩn sẽ không hiện trên thiệp của bạn, và bạn có thể hiện lại bất cứ lúc nào. Xoá vĩnh viễn thì không khôi phục được.
+            </p>
+          </div>
+          {visibleWishes.length > 0 && (
+            <button type="button" onClick={printGuestbook} className={ghost}>
+              In sổ lưu bút ({visibleWishes.length})
+            </button>
+          )}
+        </div>
         {notice && (
           <p role="alert" className="mt-3 rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-2.5 text-[14px] text-[#F0A08A]">
             {notice}
@@ -284,7 +369,7 @@ export function GuestView() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <b className="text-[16px] font-medium text-[#F4EDE1] [overflow-wrap:anywhere]">{w.name}</b>
                     {w.hidden && (
-                      <span className="rounded-full border border-[#F4EDE1]/15 bg-white/[0.06] px-2.5 py-0.5 text-[12px] text-[#C9BCA6]">
+                      <span className="rounded-full border border-[#F4EDE1]/15 bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-[#C9BCA6]">
                         Đang ẩn
                       </span>
                     )}

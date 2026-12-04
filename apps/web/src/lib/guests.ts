@@ -16,6 +16,26 @@ export function summarize(data: GuestData) {
   };
 }
 
+/** Thống kê số khách dự kiến theo từng buổi lễ và theo nhóm khách (Nhà trai / Nhà gái / Khác) để ước tính mâm cỗ. */
+export function breakdown(rsvps: Rsvp[]): { byEvent: [string, number][]; bySide: [string, number][] } {
+  const events = new Map<string, number>();
+  const sides = new Map<string, number>();
+  for (const r of rsvps) {
+    if (!r.attending || r.guests <= 0) continue;
+    const evList = r.events
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const ev of evList.length ? evList : ["Chưa chọn buổi"]) {
+      events.set(ev, (events.get(ev) || 0) + r.guests);
+    }
+    const side = r.side.trim() || "Chưa phân nhóm";
+    sides.set(side, (sides.get(side) || 0) + r.guests);
+  }
+  const sortDesc = (map: Map<string, number>) => [...map.entries()].sort((a, b) => b[1] - a[1]);
+  return { byEvent: sortDesc(events), bySide: sortDesc(sides) };
+}
+
 export const formatTime = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime())

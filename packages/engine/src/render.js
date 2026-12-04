@@ -2,7 +2,7 @@
 // Trình duyệt nhận HTML đầy đủ ngay (bìa hiện không cần chờ JS), rồi client/runtime.js gắn hành vi.
 import { html, raw, toStr, jsonScript } from './html.js';
 import { fmt } from './date.js';
-import { buildContext } from './model.js';
+import { buildContext, CARD_KINDS } from './model.js';
 import { quickInfo } from './blocks.js';
 
 const isSafeVarKey = k => /^--[\w-]+$/.test(k);
@@ -17,6 +17,13 @@ const sanitizeVars = vars => {
 const sanitizeThemeColor = c => (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim()) ? c.trim() : '');
 const sanitizeFontUrl = u => (typeof u === 'string' && /^https:\/\/fonts\.googleapis\.com\/css2\?[^\s"'<>\\]+$/.test(u) ? u : '');
 
+// Tiêu đề trang và thẻ xem trước của từng loại thiệp (thiệp mời thì để trống)
+const KIND_HEAD = {
+  'bao-hy': { title: 'Báo hỷ ', og: 'Thiệp báo hỷ ' },
+  'an-hoi': { title: 'Lễ ăn hỏi ', og: 'Thiệp ăn hỏi ' },
+  'cam-on': { title: 'Cảm ơn · ', og: 'Thiệp cảm ơn ' },
+};
+
 /**
  * @param theme   mẫu đã qua defineTheme
  * @param invite  dữ liệu thiệp
@@ -30,10 +37,14 @@ export function renderDocument(theme, invite, opts = {}) {
   const { engineUrl = '/_e/engine/', themeUrl = `/_e/themes/${theme.id}/`, assetBase = '', topic: optTopic = '', url = '', ogImage = '' } = opts;
   const ctx = buildContext(theme, invite, { assetBase });
   const { names, data: d } = ctx;
-  const { announce } = ctx;
-  const title = d.title || `${announce ? 'Báo hỷ ' : ''}${names.pair} | ${fmt.short(d.date)}`;
+  const { announce, kind } = ctx;
+  const head = KIND_HEAD[kind];
+  const title = d.title || `${head ? head.title : ''}${names.pair} | ${fmt.short(d.date)}`;
   const when = `${fmt.long(d.date)}${d.city ? ' tại ' + d.city : ''}`;
-  const desc = d.description || `${announce ? `Trân trọng báo tin ${/vu quy/i.test(ctx.main?.title || '') ? 'lễ vu quy' : 'lễ thành hôn'}` : 'Trân trọng mời bạn tới dự lễ cưới'} của ${names.pair}, ${when}.`;
+  const le = /vu quy/i.test(ctx.main?.title || '') ? 'lễ vu quy' : 'lễ thành hôn';
+  const desc = d.description || (kind === 'cam-on'
+    ? `${names.pair} trân trọng cảm ơn bạn đã chung vui trong ngày cưới.`
+    : `${announce ? `Trân trọng báo tin ${le}` : kind === 'an-hoi' ? 'Trân trọng mời bạn tới dự lễ ăn hỏi' : 'Trân trọng mời bạn tới dự lễ cưới'} của ${names.pair}, ${when}.`);
   const rsvpScene = theme.scenes.find(s => s.provides.includes('rsvp'))?.id;
 
   const topics = Array.isArray(theme.topics) ? theme.topics : [];
@@ -57,7 +68,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const palStyle = Object.entries(cleanVars).map(([k, v]) => `${k}:${v}`).join(';');
   const music = d.music ? (/^(https?:|\/)/.test(d.music) ? d.music : assetBase.replace(/\/?$/, '/') + d.music.replace(/^\.\//, '')) : '';
 
-  const bo = s => announce && (theme.announce.drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
+  const bo = s => kind && (theme[CARD_KINDS[kind].key].drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
   const scenes = theme.scenes.map(s => {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
     const body = s.render(ctx);
@@ -80,6 +91,7 @@ export function renderDocument(theme, invite, opts = {}) {
     accepting: d.accepting !== false,
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),
+    ...(kind ? { kind } : {}),
     voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
     topics: clientTopics,
@@ -101,14 +113,14 @@ export function renderDocument(theme, invite, opts = {}) {
   const earlyTopicsMap = Object.fromEntries(clientTopics.map(t => [t.id, t]));
   const earlyScript = buildEarlyScript(earlyTopicsMap);
 
-  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${announce ? raw(' data-loai="bao-hy"') : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
+  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${kind ? raw(` data-loai="${kind}"`) : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${(announce ? 'Thiệp báo hỷ ' : 'Thiệp cưới ') + names.pair}">
+<meta property="og:title" content="${(head ? head.og : 'Thiệp cưới ') + names.pair}">
 <meta property="og:description" content="${desc}">
 ${url ? html`<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">` : ''}
 ${ogImage ? html`<meta property="og:image" content="${ogImage}"><meta name="twitter:card" content="summary_large_image">` : ''}
@@ -126,7 +138,7 @@ ${extraFont && extraFont !== themeFont ? html`<link rel="preload" as="style" hre
 </head>
 <body class="sh theme-${theme.id}">
 ${scenes}
-${announce ? '' : quickInfo(ctx, { rsvpScene })}
+${kind && kind !== 'an-hoi' ? '' : quickInfo(ctx, { rsvpScene })}
 <aside class="sh-group-note" data-sh="group-note" role="note" hidden><p></p><button type="button" class="sh-x" aria-label="${ctx.say('close')}">×</button></aside>
 ${music ? html`<button class="sh-music" type="button" data-sh="music" aria-pressed="false" aria-label="Bật nhạc nền"><i aria-hidden="true">♪</i></button><audio id="sh-audio" src="${music}" preload="none" loop></audio>` : ''}
 ${d.effects !== false ? html`<button class="sh-fx-btn" type="button" data-sh="fx" aria-pressed="true" aria-label="Tắt hoa rơi và hiệu ứng chạm"><i aria-hidden="true">✦</i></button>` : ''}

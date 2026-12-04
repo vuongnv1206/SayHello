@@ -1,37 +1,39 @@
 # SayHello · Thiệp cưới online
 
-Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Card-as-Centerpiece*): mỗi mẫu là một kiến trúc bố cục riêng (`Layout × Topic × Moment`), mở nhanh trên điện thoại qua Zalo, hiện ngay tên cô dâu chú rể, ngày dương và âm lịch, địa điểm và nút xác nhận tham dự.
+Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Card-as-Centerpiece*): mỗi mẫu có bố cục, chất liệu và nghi thức mở thiệp riêng (`Layout × Topic × Moment`), mở nhanh trên điện thoại qua Zalo, hiện ngay tên cô dâu chú rể, ngày dương và âm lịch, địa điểm và nút xác nhận tham dự.
 
 ## Cấu trúc
 
 ```text
-apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>/], xem thử theo tên /thu/<mẫu>/
+apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/)
 packages/engine/     Bộ máy thiệp (JS thuần, không React)
-packages/themes/     Các mẫu thiệp, tự đồng bộ vào apps/web khi dev và build
+packages/themes/     13 mẫu thiệp, tự đồng bộ vào apps/web khi dev và build
 assets/anh-minh-hoa/ Ảnh minh hoạ mặc định để dựng mẫu và bản thử
-prototypes/          Bản thử topic đang chờ duyệt (mở thẳng index.html)
-supabase/            Migration (hồi âm, lời chúc) và database chạy thử trên máy (local.mjs)
-tests/               smoke.mjs và bộ kiểm thử Playwright e2e/
+prototypes/          Bản thử tĩnh gốc của các mẫu và thử nghiệm mới (mở thẳng index.html)
+supabase/            4 migration PostgreSQL (hồi âm, lời chúc, thiệp cặp đôi, xem khách) và database chạy thử trên máy (local.mjs)
+tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và bộ kiểm thử Playwright e2e/
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (10)
+## Mẫu thiệp (13)
 
-| Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu |
+Cả 13 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
+
+| Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
-| Mâm Quả `mam-qua` | Kéo khăn mở tráp ăn hỏi | `ngoc-son`, `lam-trieu`, `luc-tram` |
-| Phong Thư `phong-thu` | Bẻ dấu sáp, rút thiệp khỏi phong bì | `lam-khoi`, `reu-sau`, `nau-tram` |
-| Đầm Sen `dam-sen` | Chạm mở, đoá sen nở từng lớp cánh giữa đầm | `som-mai`, `giay-nga`, `dem-luc` |
+| Mâm Quả `mam-qua` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
+| Phong Thư `phong-thu` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
+| Đầm Sen `dam-sen` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
 | Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
-| Vườn Trắng `vuon-trang` | Cổng vườn mở ra |  |
+| Vườn Trắng `vuon-trang` | Cổng vườn mở ra | `vuon-xanh`, `chieu-hong`, `dem-lam` |
 | Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
-| Khăn Voan `khan-voan` | Vén voan cưới |  |
+| Khăn Voan `khan-voan` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
 | Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
-| Đèn Kéo Quân `den-keo-quan` | Vuốt cho đèn quay, nến sáng, thiệp hiện | `dem-ram`, `son-then`, `giay-nga` |
-| Sơn Mài `son-mai` | Mài mặt sơn, tranh vàng quỳ hiện dần | `then-vang`, `son-do`, `canh-gian` |
-| Thiệp Nổi `thiep-noi` | Kéo mép bìa, sách giấy nổi mở ra | `nang-mai`, `hong-gach`, `troi-trong` |
+| Đèn Kéo Quân `den-keo-quan` | Vuốt xoay đèn kéo quân thắp nến | `dem-ram`, `son-then`, `giay-nga` |
+| Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
+| Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
 
 ## Chạy và kiểm thử
 
@@ -40,29 +42,30 @@ npm install                       # cài phụ thuộc toàn repo
 npx playwright install chromium   # trình duyệt cho kiểm thử (một lần)
 
 npm run dev                       # http://localhost:3000
-npm test                          # unit test engine + hợp đồng các mẫu
+npm test                          # unit test engine + hợp đồng 13 mẫu + db test
 npm run lint && npm run typecheck
 npm run build
 npm run test:smoke                # mở thử mọi mẫu ở :3000
 npm run test:e2e                  # bộ Playwright đầy đủ
 npm run test:api                  # hồi âm: thiệp -> API -> database (sau khi build)
+npm run test:couple               # luồng cặp đôi đầy đủ: đăng nhập -> tạo/sửa/xoá thiệp -> xem khách (sau khi build)
 ```
 
 ## Thiệp của cặp đôi
 
-Đăng nhập bằng liên kết email, tạo thiệp ở `/tao-thiep/`, khách mở ở `/t/<slug>/`. Ngoài tên, buổi lễ và tài khoản mừng cưới, có các trường tuỳ chọn: họ tên đầy đủ, thứ tự nhà trai hoặc nhà gái trước, hai gia đình, ngày âm lịch, cách xưng hô, nhạc nền, lời mời xác nhận và lời cảm ơn.
+Đăng nhập bằng liên kết email (`/dang-nhap/`), tạo và sửa thiệp ở `/tao-thiep/`, khách mở ở `/t/<slug>/`. Ngoài tên, buổi lễ (tự điền ngày âm lịch theo ngày dương) và tài khoản mừng cưới, có các trường tuỳ chọn: họ tên đầy đủ, thứ tự nhà trai hoặc nhà gái trước, hai gia đình, cách xưng hô (`trang-trong` / `than-mat`), nhạc nền, lời mời xác nhận và lời cảm ơn.
 
-Ở `/quan-ly/`, cặp đôi xoá được thiệp (gõ lại địa chỉ để xác nhận) và xoá vĩnh viễn lời chúc. Khi sửa thiệp có thể khoá nhận hồi âm mà vẫn để thiệp công khai.
+Ở `/quan-ly/`, cặp đôi xoá được thiệp (gõ lại địa chỉ để xác nhận), **nhân bản thiệp** (tạo nhanh bản riêng cho nhà trai/nhà gái), ẩn hoặc xoá vĩnh viễn lời chúc, và tải bảng hồi âm CSV. Khi sửa thiệp có thể khoá nhận hồi âm (`accepting`) mà vẫn để thiệp công khai (`published`). Trong `/tao-thiep/` có khung **xem trước trực tiếp** (chuyển nhanh Thiệp mời / Báo hỷ), tự lưu bản nháp cục bộ, nghe thử nhạc nền và gợi ý lời văn 1 chạm.
 
-Trang khách mời của mỗi thiệp có mục **Gửi thiệp cho khách**: link chung, link riêng theo tên từng khách, mã QR tải về được và nút chép lời mời. Danh sách tên chỉ lưu trên máy của cặp đôi. Link thiệp đã công khai kèm ảnh xem trước (`/t/<slug>/anh/`) mang tên hai người và ngày cưới khi gửi qua Zalo, Messenger.
+Trang khách mời (`/quan-ly/<slug>/`) có **ước tính đặt mâm cỗ** theo từng buổi lễ và nhóm khách (6/10 người mỗi mâm), **in sổ lưu bút kỷ niệm** (lưu PDF), và mục **Gửi thiệp cho khách**: link chung, link riêng theo tên và nhóm (`?k=&n=`, hỗ trợ dán từ Excel/Google Sheets), mã QR tải về được, in tờ mã QR, nút chép lời mời, đánh dấu khách đã hồi âm và lọc khách chưa hồi âm kèm nút chép lời nhắc. Danh sách tên chỉ lưu trên máy của cặp đôi (`localStorage`). Link thiệp đã công khai kèm ảnh xem trước (`/t/<slug>/anh/`) mang tên hai người và ngày cưới khi gửi qua Zalo, Messenger.
 
-**Thiệp báo hỷ** (`/t/<slug>/bao-hy/`, mẫu xem ở `/demo/<mẫu>/bao-hy/`) dành cho người được báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn, có sổ lời chúc, không có phiếu hồi âm và mừng cưới.
+**Thiệp báo hỷ** (`/t/<slug>/bao-hy/`, mẫu xem ở `/demo/<mẫu>/bao-hy/`) dành cho người được báo tin nhưng không mời tiệc: cùng mẫu, giữ bìa và hình, chỉ ghi lễ thành hôn (hoặc lễ vu quy), có sổ lời chúc, không có phiếu hồi âm và mừng cưới.
 
-Mọi thiệp có hiệu ứng theo chuột và chạm (lướt qua rắc hạt, hoa đang rơi né ra, click bung một nắm); cặp đôi tắt được trong trình sửa thiệp. Bản nhẹ và chế độ giảm chuyển động không chạy hiệu ứng.
+Mọi thiệp có hiệu ứng theo chuột và chạm (lướt qua rắc hạt, hoa đang rơi né ra, click bung một nắm) và nút ✦ để khách bật/tắt; cặp đôi cũng tắt được trong trình sửa thiệp. Bản nhẹ (`?tier=lite`) và chế độ giảm chuyển động không chạy hiệu ứng.
 
 ## Nhận hồi âm và lời chúc
 
-Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi dữ liệu thiệp khai `apiUrl: "/api/thiep"`; không khai thì chỉ lưu trên máy khách. Chỉ thiệp có trong bảng `invitations` mới được nhận.
+Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi dữ liệu thiệp khai `apiUrl: "/api/thiep"`; không khai thì chỉ lưu trên máy khách. Chỉ thiệp có trong bảng `invitations` (và bật công khai + nhận hồi âm) mới được nhận.
 
 **Thử trên máy (không cần Docker):**
 
@@ -72,16 +75,17 @@ npm run db:local                  # Postgres chạy trong Node, cổng 54321, c�
 npm run dev                       # ở cửa sổ khác
 ```
 
-**Dự án thật:** tạo dự án Supabase, chạy `npx supabase link` rồi `npm run db:push`; đặt `SUPABASE_URL` và `SUPABASE_SECRET_KEY` trong Vercel; thêm dòng vào `invitations` (cột `slug`, `owner_id`). Khoá bí mật chỉ nằm ở máy chủ.
+**Dự án thật:** tạo dự án Supabase, chạy `npx supabase link` rồi `npm run db:push`; đặt `SUPABASE_URL` và `SUPABASE_SECRET_KEY` trong Vercel. Khoá bí mật chỉ nằm ở máy chủ.
 
 Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để **Root Directory** là thư mục gốc.
 
 ## Tài liệu (`docs/`)
 
-- `CHI-DAO.md` — Bảng chỉ đạo và hiện trạng.
+- `CHI-DAO.md` — Bảng chỉ đạo, hiện trạng và nhật ký dự án.
 - `RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
-- `de-xuat/` — Đề xuất nâng cấp giao diện, chờ duyệt.
-- `ARCHITECTURE.md` — Cấu trúc và luồng dựng trang.
-- `DESIGN.md` — Hệ thiết kế, token `--sh-*`, chuẩn chữ tiếng Việt.
-- `TEMPLATES-AND-TOPICS.md` — Kiến trúc mẫu, chủ đề, tiêu chí duyệt.
-- `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu và chủ đề mới.
+- `ARCHITECTURE.md` — Cấu trúc mã nguồn, luồng dựng trang, API và CI.
+- `DESIGN.md` — Hệ thiết kế thiệp (token `--sh-*`, chuẩn chữ Việt) và giao diện web cặp đôi.
+- `TEMPLATES-AND-TOPICS.md` — Danh mục 13 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
+- `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu mới, chuyển động, thiệp báo hỷ và kiểm thử.
+- `CLAUDE-HANDOFF.md` — Mục lục nhanh cho tác tử làm việc trên kho mã.
+- `de-xuat/` — Tư liệu brainstorm lịch sử và đề xuất mở rộng sản phẩm.

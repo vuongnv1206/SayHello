@@ -1,10 +1,12 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { card, field, fieldGroup, ghost, label, primary, subCard } from "@/components/couple-styles";
+import { HANDOFF_STORAGE_KEY } from "@/components/gallery";
+import { LivePreview, type LivePreviewPayload } from "@/components/live-preview";
 import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 
-export type ThemeChoice = { id: string; name: string; poster: string; topics: { id: string; name: string; swatch: string[] }[] };
+export type ThemeChoice = { id: string; name: string; poster: string; hasAnnounce?: boolean; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
@@ -17,6 +19,17 @@ type Stored = {
 };
 
 const TITLES = ["Lễ thành hôn", "Lễ vu quy", "Lễ đính hôn", "Tiệc cưới", "Tiệc mừng nhà trai", "Tiệc mừng nhà gái"];
+const RSVP_PRESETS = [
+  "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi.",
+  "Rất mong bạn bớt chút thời gian tới chung vui cùng chúng mình.",
+  "Vui lòng xác nhận trước ngày cưới để gia đình chu đáo đón tiếp.",
+];
+const THANKS_PRESETS = [
+  "Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.",
+  "Cảm ơn bạn thật nhiều vì đã luôn bên cạnh và chúc phúc cho chúng mình.",
+  "Trân trọng cảm ơn tình cảm và sự hiện diện quý báu của quý khách.",
+];
+const DRAFT_KEY = "sayhello:nhap-thiep";
 const blankEvent = (): EventForm => ({ title: "", date: "", venue: "", address: "", lunar: "" });
 const SIDES = ["Nhà trai", "Nhà gái"] as const;
 const FAMILY_FIELDS: [keyof Family, string, number, string][] = [["father", "Tên ông", 40, "Đoàn Quang Hải"], ["mother", "Tên bà", 40, "Tôn Nữ Minh Tâm"], ["address", "Địa chỉ gia đình", 80, "Phường Vỹ Dạ, Thành phố Huế"]];
@@ -62,7 +75,7 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   return (
     <div className="mb-5">
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-7 items-center rounded-full border border-[#D9A86C]/35 bg-[#D9A86C]/10 px-2.5 font-mono text-[12px] font-medium text-[#D9A86C]">
+        <span className="inline-flex h-7 items-center rounded-full border border-[#D9A86C]/35 bg-[#D9A86C]/10 px-2.5 font-mono text-[13px] font-medium text-[#D9A86C]">
           {step}
         </span>
         <h2 id={id} className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-[#F4EDE1] sm:text-[32px]">
@@ -101,61 +114,198 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   const [accepting, setAccepting] = useState(true);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [clonedFrom, setClonedFrom] = useState("");
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [playingTrack, setPlayingTrack] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const previewDialogRef = useRef<HTMLDialogElement>(null);
   const current = themes.find((t) => t.id === theme);
 
-  // ?sua=<địa chỉ> là sửa thiệp có sẵn; không có là tạo mới
   useEffect(() => {
-    const target = new URLSearchParams(window.location.search).get("sua");
-    if (!target) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ đọc được đường dẫn ở trình duyệt
+    if (previewOpen) previewDialogRef.current?.showModal();
+  }, [previewOpen]);
+
+  // ?sua=<địa chỉ> là sửa thiệp; ?nhan-ban=<địa chỉ> là nhân bản; ?mau= hoặc sessionStorage là nối mạch từ trang chủ
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const editTarget = params.get("sua");
+    const cloneTarget = params.get("nhan-ban");
+    const target = editTarget || cloneTarget;
+    if (target) {
+      fetch(`/api/cua-toi/thiep/${encodeURIComponent(target)}/`)
+        .then(async (response) => {
+          if (response.status === 401) return window.location.replace("/dang-nhap/");
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error);
+          const item = data.item as Stored;
+          if (editTarget) {
+            setEditing(item.slug);
+            setSlug(item.slug);
+            setSlugTouched(true);
+          } else {
+            setClonedFrom(item.slug);
+            setSlug(`${item.slug}-2`.slice(0, 64));
+            setSlugTouched(true);
+          }
+          setTheme(item.theme);
+          setPalette(item.palette);
+          setPublished(item.published);
+          setAccepting(item.accepting !== false);
+          setGroom(item.content.groom?.short || "");
+          setBride(item.content.bride?.short || "");
+          // họ tên trùng tên ngắn nghĩa là chưa điền riêng
+          const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
+          setGroomFull(fullOf(item.content.groom));
+          setBrideFull(fullOf(item.content.bride));
+          setOrder(item.content.order || "groom-first");
+          setFamilies(SIDES.map((side) => {
+            const f = item.content.families?.find((x) => x.side === side);
+            return { father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
+          }));
+          setHasFamilies(!!item.content.families?.length);
+          setVoice(item.content.voice || "");
+          setMusic(item.content.music || "");
+          setEffects(item.content.effects !== false);
+          setRsvpLead(item.content.texts?.rsvpLead || "");
+          setThanks(item.content.texts?.thanks || "");
+          setCity(item.content.city || "");
+          const list = item.content.events || [];
+          setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
+          setMain(Math.max(0, list.findIndex((e) => e.main)));
+          setAccounts(WHO.map((who) => {
+            const a = item.content.accounts?.find((x) => x.who === who);
+            return { bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
+          }));
+          setReady(true);
+        })
+        .catch((e) => {
+          setError(e instanceof Error && e.message ? e.message : "Chưa đọc được thiệp");
+          setReady(true);
+        });
+      return;
+    }
+
+    // Kiểm tra nối mạch từ trang chủ (?mau= hoặc sessionStorage)
+    let handoff: { mau?: string; chu?: string; dau?: string; ngay?: string } | null = null;
+    if (params.get("mau") || params.get("chu") || params.get("dau") || params.get("ngay")) {
+      handoff = {
+        mau: params.get("mau") || "",
+        chu: params.get("chu") || "",
+        dau: params.get("dau") || "",
+        ngay: params.get("ngay") || "",
+      };
+    } else {
+      try {
+        const saved = window.sessionStorage.getItem(HANDOFF_STORAGE_KEY);
+        if (saved) handoff = JSON.parse(saved);
+      } catch { /* bỏ qua */ }
+    }
+    try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* bỏ qua */ }
+
+    if (handoff) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ đọc được đường dẫn và sessionStorage ở trình duyệt
+      if (handoff.mau && themes.some((t) => t.id === handoff.mau)) setTheme(handoff.mau);
+      if (handoff.chu) setGroom(handoff.chu.slice(0, 30));
+      if (handoff.dau) setBride(handoff.dau.slice(0, 30));
+      if (handoff.ngay && /^\d{4}-\d{2}-\d{2}$/.test(handoff.ngay)) {
+        const dt = `${handoff.ngay}T11:00`;
+        setEvents([{ title: "Lễ thành hôn", date: dt, venue: "", address: "", lunar: lunarText(dt) }]);
+      }
       setReady(true);
       return;
     }
-    fetch(`/api/cua-toi/thiep/${encodeURIComponent(target)}/`)
-      .then(async (response) => {
-        if (response.status === 401) return window.location.replace("/dang-nhap/");
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error);
-        const item = data.item as Stored;
-        setEditing(item.slug);
-        setSlug(item.slug);
-        setSlugTouched(true);
-        setTheme(item.theme);
-        setPalette(item.palette);
-        setPublished(item.published);
-        setAccepting(item.accepting !== false);
-        setGroom(item.content.groom?.short || "");
-        setBride(item.content.bride?.short || "");
-        // họ tên trùng tên ngắn nghĩa là chưa điền riêng
-        const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
-        setGroomFull(fullOf(item.content.groom));
-        setBrideFull(fullOf(item.content.bride));
-        setOrder(item.content.order || "groom-first");
-        setFamilies(SIDES.map((side) => {
-          const f = item.content.families?.find((x) => x.side === side);
-          return { father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
-        }));
-        setHasFamilies(!!item.content.families?.length);
-        setVoice(item.content.voice || "");
-        setMusic(item.content.music || "");
-        setEffects(item.content.effects !== false);
-        setRsvpLead(item.content.texts?.rsvpLead || "");
-        setThanks(item.content.texts?.thanks || "");
-        setCity(item.content.city || "");
-        const list = item.content.events || [];
-        setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
-        setMain(Math.max(0, list.findIndex((e) => e.main)));
-        setAccounts(WHO.map((who) => {
-          const a = item.content.accounts?.find((x) => x.who === who);
-          return { bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
-        }));
-        setReady(true);
-      })
-      .catch((e) => {
-        setError(e instanceof Error && e.message ? e.message : "Chưa đọc được thiệp");
-        setReady(true);
-      });
-  }, []);
+
+    // Khôi phục bản nháp tự lưu khi tạo mới
+    try {
+      const rawDraft = window.localStorage.getItem(DRAFT_KEY);
+      if (rawDraft) {
+        const d = JSON.parse(rawDraft);
+        if (d && typeof d === "object") {
+          if (typeof d.theme === "string" && themes.some((t) => t.id === d.theme)) setTheme(d.theme);
+          if (typeof d.palette === "string") setPalette(d.palette);
+          if (typeof d.groom === "string") setGroom(d.groom);
+          if (typeof d.bride === "string") setBride(d.bride);
+          if (typeof d.groomFull === "string") setGroomFull(d.groomFull);
+          if (typeof d.brideFull === "string") setBrideFull(d.brideFull);
+          if (typeof d.order === "string") setOrder(d.order);
+          if (Array.isArray(d.families) && d.families.length === 2) setFamilies(d.families);
+          if (typeof d.voice === "string") setVoice(d.voice);
+          if (typeof d.music === "string") setMusic(d.music);
+          if (typeof d.effects === "boolean") setEffects(d.effects);
+          if (typeof d.rsvpLead === "string") setRsvpLead(d.rsvpLead);
+          if (typeof d.thanks === "string") setThanks(d.thanks);
+          if (typeof d.city === "string") setCity(d.city);
+          if (Array.isArray(d.events) && d.events.length >= 1) setEvents(d.events);
+          if (typeof d.main === "number") setMain(d.main);
+          if (Array.isArray(d.accounts) && d.accounts.length === 2) setAccounts(d.accounts);
+          setDraftRestored(true);
+        }
+      }
+    } catch { /* bỏ qua lỗi storage */ }
+    setReady(true);
+  }, [themes]);
+
+  // Tự lưu bản nháp cục bộ khi đang tạo mới (không ghi đè khi sửa hoặc nhân bản)
+  useEffect(() => {
+    if (!ready || editing || clonedFrom) return;
+    const hasInput = Boolean(groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
+    if (!hasInput) return;
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(
+          DRAFT_KEY,
+          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, effects, rsvpLead, thanks, city, events, main, accounts })
+        );
+      } catch { /* bỏ qua */ }
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, effects, rsvpLead, thanks, city, events, main, accounts]);
+
+  function clearDraft() {
+    try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* bỏ qua */ }
+    setTheme(themes[0]?.id || "");
+    setPalette("");
+    setGroom("");
+    setBride("");
+    setGroomFull("");
+    setBrideFull("");
+    setOrder("groom-first");
+    setFamilies(blankFamilies());
+    setVoice("");
+    setMusic("");
+    setEffects(true);
+    setRsvpLead("");
+    setThanks("");
+    setCity("");
+    setEvents([blankEvent()]);
+    setMain(0);
+    setAccounts(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
+    setSlug("");
+    setSlugTouched(false);
+    setDraftRestored(false);
+  }
+
+  function toggleMusicPreview() {
+    const audio = audioRef.current;
+    if (!audio || !music || music === "off") return;
+    if (playingTrack) {
+      audio.pause();
+      setPlayingTrack(false);
+      return;
+    }
+    audio.currentTime = 0;
+    audio.play().then(() => setPlayingTrack(true)).catch(() => setPlayingTrack(false));
+  }
+
+  const previewPayload = useMemo<LivePreviewPayload>(
+    () => ({
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, rsvpLead, thanks, main, events,
+      families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
+      accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
+    }),
+    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, rsvpLead, thanks, main, events, families, accounts]
+  );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
   const address = slugTouched ? slug : suggested;
@@ -185,6 +335,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
       if (response.status === 401) return window.location.replace("/dang-nhap/");
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Chưa lưu được, bạn thử lại");
+      try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* bỏ qua */ }
       window.location.replace("/quan-ly/");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chưa lưu được, bạn thử lại");
@@ -202,7 +353,21 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-10">
+    <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
+      <form onSubmit={submit} className="flex min-w-0 flex-col gap-10">
+        {clonedFrom && (
+          <div role="status" className="rounded-2xl border border-[#D9A86C]/35 bg-[#D9A86C]/10 px-4 py-3 text-[14px] text-[#E9DFCD]">
+            Đang nhân bản từ <span className="font-mono text-[#D9A86C]">/t/{clonedFrom}/</span> — bạn có thể đổi thứ tự hai họ, buổi chính hoặc số tài khoản rồi lưu thành thiệp mới.
+          </div>
+        )}
+        {draftRestored && !clonedFrom && !editing && (
+          <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F4EDE1]/12 bg-white/[0.03] px-4 py-3 text-[14px] text-[#C9BCA6]">
+            <span>Đã khôi phục bản nháp tự lưu trên trình duyệt này.</span>
+            <button type="button" onClick={clearDraft} className="cursor-pointer text-[13px] font-medium text-[#D9A86C] underline underline-offset-4 hover:text-[#E4B87E]">
+              Xoá bản nháp
+            </button>
+          </div>
+        )}
       <section aria-labelledby="h-mau">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
         <div role="radiogroup" aria-labelledby="h-mau" className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
@@ -400,7 +565,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
                       key={preset}
                       type="button"
                       onClick={() => patchEvent(i, { title: preset })}
-                      className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[12px] transition-colors ${
+                      className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[13px] transition-colors ${
                         e.title === preset
                           ? "border-[#D9A86C]/60 bg-[#D9A86C]/15 text-[#D9A86C]"
                           : "border-[#F4EDE1]/10 bg-white/[0.02] text-[#A89B86] hover:border-[#F4EDE1]/25 hover:text-[#E9DFCD]"
@@ -553,19 +718,72 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
           </div>
           <div>
             <label htmlFor="music" className={label}>Nhạc nền</label>
-            <Select id="music" value={music} onChange={setMusic}>
-              <option value="">Theo mẫu</option>
-              {tracks.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              <option value="off">Không dùng nhạc</option>
-            </Select>
+            <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <Select
+                  id="music"
+                  value={music}
+                  onChange={(next) => {
+                    audioRef.current?.pause();
+                    setPlayingTrack(false);
+                    setMusic(next);
+                  }}
+                >
+                  <option value="">Theo mẫu</option>
+                  {tracks.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                  <option value="off">Không dùng nhạc</option>
+                </Select>
+              </div>
+              {music && music !== "off" && (
+                <>
+                  <audio
+                    ref={audioRef}
+                    src={`/assets/music/${encodeURIComponent(music)}.mp3`}
+                    preload="none"
+                    onEnded={() => setPlayingTrack(false)}
+                  />
+                  <button
+                    type="button"
+                    onClick={toggleMusicPreview}
+                    className={`${ghost} !min-h-[48px] shrink-0 !px-4 text-[13px]`}
+                  >
+                    {playingTrack ? "❚❚ Dừng" : "▶ Nghe thử"}
+                  </button>
+                </>
+              )}
+            </div>
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>
             <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => setRsvpLead(e.target.value)} placeholder="Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." className={`${field} py-3`} />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {RSVP_PRESETS.map((preset, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setRsvpLead(preset)}
+                  className="cursor-pointer rounded-lg border border-[#F4EDE1]/10 bg-white/[0.02] px-2.5 py-1 text-left text-[13px] text-[#A89B86] transition-colors hover:border-[#D9A86C]/50 hover:text-[#E9DFCD]"
+                >
+                  Gợi ý {idx + 1}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="thanks" className={label}>Lời cảm ơn cuối thiệp (viết trọn câu)</label>
             <textarea id="thanks" rows={2} maxLength={200} value={thanks} onChange={(e) => setThanks(e.target.value)} placeholder="Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi." className={`${field} py-3`} />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {THANKS_PRESETS.map((preset, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setThanks(preset)}
+                  className="cursor-pointer rounded-lg border border-[#F4EDE1]/10 bg-white/[0.02] px-2.5 py-1 text-left text-[13px] text-[#A89B86] transition-colors hover:border-[#D9A86C]/50 hover:text-[#E9DFCD]"
+                >
+                  Gợi ý {idx + 1}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -612,8 +830,50 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         <button type="submit" disabled={saving} className={primary}>
           {saving ? "Đang lưu..." : editing ? "Lưu thay đổi" : "Tạo thiệp"}
         </button>
+        <button type="button" onClick={() => setPreviewOpen(true)} className={`${ghost} xl:hidden`}>
+          Xem trước thiệp
+        </button>
         <Link href="/quan-ly/" className={ghost}>Quay lại</Link>
       </div>
-    </form>
+      </form>
+
+      {current && (
+        <aside className="hidden xl:sticky xl:top-24 xl:block" aria-label="Xem trước thiệp">
+          <LivePreview
+            payload={previewPayload}
+            themeName={current.name}
+            poster={current.poster}
+            hasAnnounce={Boolean(current.hasAnnounce)}
+          />
+        </aside>
+      )}
+
+      {previewOpen && current && (
+        <dialog
+          ref={previewDialogRef}
+          onClose={() => setPreviewOpen(false)}
+          aria-label="Xem trước thiệp"
+          className="m-auto max-h-[94vh] w-[min(96vw,420px)] overflow-y-auto rounded-3xl border border-[#F4EDE1]/14 bg-[#181411] p-4 text-[#F4EDE1] backdrop:bg-black/75"
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-[14px] font-medium text-[#D9A86C]">Xem trước thiệp</span>
+            <button
+              type="button"
+              onClick={() => previewDialogRef.current?.close()}
+              className="inline-flex min-h-[36px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-3.5 text-[13px] text-[#E9DFCD]"
+            >
+              Đóng
+            </button>
+          </div>
+          <LivePreview
+            payload={previewPayload}
+            themeName={current.name}
+            poster={current.poster}
+            hasAnnounce={Boolean(current.hasAnnounce)}
+            autoStart
+          />
+        </dialog>
+      )}
+    </div>
   );
 }

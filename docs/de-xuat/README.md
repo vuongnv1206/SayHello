@@ -1,20 +1,25 @@
-# Đề xuất nâng cấp giao diện (30/11/2026)
+# Tư liệu đề xuất & Brainstorm (`docs/de-xuat/`)
 
-Ba subagent brainstorm theo yêu cầu chủ dự án. Đây là **đề xuất, chưa được duyệt**.
+Thư mục này lưu lại các đợt nghiên cứu, brainstorm thẩm mỹ và đề xuất mở rộng sản phẩm làm tư liệu tham khảo. Các quy tắc bắt buộc hiện hành luôn lấy theo `docs/RULES.md`, `docs/DESIGN.md` và `docs/TEMPLATES-AND-TOPICS.md`.
 
-| Tệp | Nội dung |
-|---|---|
-| `chuan-dep-va-bien-the.md` | **Đọc trước:** chuẩn đẹp rút từ mẫu chủ dự án khen, và công thức để nhiều mẫu không lặp |
-| `phe-binh-18-mau.md` | 7 nguyên nhân gốc, chấm 18 mẫu (đề xuất giữ 1, làm lại 5, xoá 12), quy tắc thiết kế, trang chủ |
-| `y-tuong-cuoi-duong-dai.md` | 6 ý: Hỷ Khối, Giờ Lành, Khăn Voan… |
-| `y-tuong-tuong-tac.md` | 6 ý: Tháp Ly, Hai Dấu Vân, Đường Rước Dâu… |
+## Danh mục tài liệu
 
-Bản thử bấm được của sáu hướng: `prototypes/huong-moi/index.html` (Tháp Ly, Hỷ Khối, Giờ Lành, Khăn Voan, Đường Rước Dâu, Vườn Trắng).
+| Tệp | Thời điểm | Trạng thái & Vai trò hiện tại |
+|---|---|---|
+| `chuan-dep-va-bien-the.md` | 30/11/2026 | **Tư liệu tham khảo thẩm mỹ:** chuẩn đẹp rút ra từ mẫu chủ dự án khen và nguyên lý để nhiều mẫu không lặp. |
+| `phe-binh-18-mau.md` | 30/11/2026 | **Lịch sử (đã hoàn tất):** phân tích 18 mẫu cũ; toàn bộ mẫu điểm thấp đã được xoá ngày 01/12/2026. |
+| `y-tuong-cuoi-duong-dai.md` | 30/11/2026 | **Lịch sử (đã triển khai phần chọn):** Hỷ Khối, Giờ Lành, Khăn Voan đã thành mẫu chính trong `packages/themes/`. |
+| `y-tuong-tuong-tac.md` | 30/11/2026 | **Lịch sử (đã triển khai phần chọn):** Tháp Ly, Đường Rước Dâu, Vườn Trắng đã thành mẫu chính trong `packages/themes/`. |
+| `de-xuat-mo-rong-san-pham.md` | 02/12/2026 | **Đã triển khai phần lớn tính năng sản phẩm** (xem tóm tắt bên dưới); còn một số ý tưởng mẫu mới & nâng cấp UX để ngỏ. |
 
-Các báo cáo viết trước khi chủ dự án chốt hai luật mới (mỗi ảnh một chỗ; tiêu đề là lời thiệp cưới). Chỗ nào trong báo cáo đặt tên mục theo ẩn dụ hoặc ghép nhiều ảnh thì theo luật mới ở `docs/RULES.md`.
+## Tình trạng triển khai
 
-## Đang chờ chủ dự án
+### Đợt brainstorm 30/11/2026 (đã chốt xong 3/3 câu hỏi)
+1. **6 bản thử `prototypes/huong-moi/`:** cả 6 hướng (Tháp Ly, Hỷ Khối, Giờ Lành, Khăn Voan, Đường Rước Dâu, Vườn Trắng) đều đã dựng thành mẫu chính (cùng 7 mẫu bổ sung sau đó thành 13 mẫu).
+2. **Xoá mẫu cũ:** đã xoá toàn bộ các mẫu cũ điểm thấp ngày 01/12/2026.
+3. **Chuyển động & hoa rơi:** chủ dự án đã gỡ luật cấm chuyển động ngày 01/12/2026; mọi mẫu có hoa rơi `ambient()` và hiệu ứng chạm `touchFx()` bật/tắt được.
 
-1. Chọn hướng nào trong sáu bản thử để dựng thành mẫu thật.
-2. Có xoá bớt mẫu cũ theo bảng chấm không. Chủ dự án đã đồng ý ngày 01/12/2026; 12 mẫu đã xoá.
-3. Có cho cánh hoa rơi liên tục không (đang trái ràng buộc chuyển động).
+### Đề xuất mở rộng sản phẩm 02/12/2026 (`de-xuat-mo-rong-san-pham.md`)
+- **Đã triển khai:** dữ liệu cặp đôi đầy đủ (họ tên, hai họ, âm lịch tự điền, giọng văn, nhạc nền, lời riêng), tách `accepting` khỏi `published` + xoá thiệp (`delete_invitation`), công cụ gửi khách (`?k=`, mã QR, in tờ mã QR, đánh dấu đã hồi âm & lọc lời nhắc), ảnh xem trước OG `/t/<slug>/anh/`, thiệp báo hỷ `/bao-hy/`, tối ưu VietQR & tệp `.ics`, nâng cấp giao diện cổng cặp đôi.
+- **Tạm hoãn / Không làm:** tự tải ảnh cưới lên Supabase Storage (chủ dự án chốt ngày 04/12/2026 dùng ảnh minh hoạ cho web mẫu).
+- **Còn để ngỏ (chờ ưu tiên):** xem trước trực tiếp (live preview) ngay trong `/tao-thiep/`, nối dữ liệu từ `TryNames` ở trang chủ sang `/tao-thiep/`, và các concept mẫu biên tập/tối giản mới.

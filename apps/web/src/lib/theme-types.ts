@@ -18,6 +18,8 @@ export type ThemeMoment = {
   reducedFallback?: string;
 };
 
+type CardKindSpec = { texts: Readonly<Record<string, string>>; drop: readonly string[] };
+
 export type ThemeSpec = {
   id: string;
   name: string;
@@ -31,7 +33,9 @@ export type ThemeSpec = {
   topics?: readonly ThemeTopic[];
   palettes?: readonly ThemeTopic[];
   features?: Readonly<Record<string, string>>;
-  announce?: { texts: Readonly<Record<string, string>>; drop: readonly string[] };
+  announce?: CardKindSpec;
+  engagement?: CardKindSpec;
+  thankyou?: CardKindSpec;
 };
 
 export type ThemeDemoData = Record<string, unknown> & {

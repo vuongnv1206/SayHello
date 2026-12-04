@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import qrcode from "qrcode-generator";
 import { card, field, ghost, label, primary, subCard } from "@/components/couple-styles";
-import { announceLink, announceMessage, guestLink, inviteMessage, parseNames, qrSheet, remindMessage, repliedNames } from "@/lib/share";
+import { announceLink, announceMessage, guestLink, inviteMessage, parseEntries, qrSheet, remindMessage, repliedNames } from "@/lib/share";
 
 const never = () => () => {};
 
@@ -25,10 +25,11 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   const [copied, setCopied] = useState("");
   const [shown, setShown] = useState<string | null>(null); // khách đang xem mã QR; "" là link chung
   const text = typed ?? saved;
-  const names = useMemo(() => parseNames(text), [text]);
+  const entries = useMemo(() => parseEntries(text), [text]);
+  const names = useMemo(() => entries.map((e) => e.name), [entries]);
   const done = useMemo(() => repliedNames(names, replied), [names, replied]);
   const [onlyWaiting, setOnlyWaiting] = useState(false);
-  const listed = onlyWaiting ? names.filter((n) => !done.has(n)) : names;
+  const listed = onlyWaiting ? entries.filter((e) => !done.has(e.name)) : entries;
 
   // thiệp chưa có buổi lễ thành hôn hay vu quy thì trang báo hỷ trả 404: không mời chép link
   const [canAnnounce, setCanAnnounce] = useState(true);
@@ -39,7 +40,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   function printSheet() {
     const sheet = window.open("", "_blank");
     if (!sheet) return setCopied("chan:in");
-    sheet.document.write(qrSheet(listed.map((name) => ({ name, image: qrImage(guestLink(origin, slug, name)) }))));
+    sheet.document.write(qrSheet(listed.map((e) => ({ name: e.name, image: qrImage(guestLink(origin, slug, e.name, e.group)) }))));
     sheet.document.close();
     // chờ ảnh QR dựng xong rồi mới mở hộp thoại in
     Promise.all([...sheet.document.images].map((img) => img.decode().catch(() => {}))).then(() => sheet.print());
@@ -60,8 +61,8 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   }
   const said = (id: string, idle: string) => (copied === id ? "Đã chép" : copied === `loi:${id}` ? "Chưa chép được" : idle);
 
-  const qr = (name: string) => {
-    const link = guestLink(origin, slug, name);
+  const qr = (name: string, group = "") => {
+    const link = guestLink(origin, slug, name, group);
     return (
       <div className="mt-3 flex flex-col items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh QR dựng tại chỗ dạng data URL */}
@@ -88,8 +89,8 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
         {shown === "" && origin && qr("")}
       </div>
 
-      <div className={`${subCard} mt-3`}>
-        <p className="text-[13px] font-medium text-[#D8CCB6]">Thiệp báo hỷ</p>
+      <details className={`${subCard} mt-3`}>
+        <summary className="cursor-pointer text-[14px] font-medium text-[#D8CCB6]">Tuỳ chọn thêm: thiệp báo hỷ</summary>
         <p className="mt-1 text-[14px] text-[#C9BCA6]">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
         {canAnnounce ? <>
         <p className="mt-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{announce}</p>
@@ -98,16 +99,16 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
           <a className={ghost} href={announce} target="_blank" rel="noopener">Xem thiệp báo hỷ</a>
         </div>
         </> : <p className="mt-2 text-[14px] text-[#D9A86C]">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
-      </div>
+      </details>
 
-      <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình</label>
-      <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa\nGia đình anh Nam\nBạn Linh"} />
+      <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-[#D9A86C]">Tên, Nhà trai</span>)</label>
+      <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
 
-      {names.length > 0 && (
+      {entries.length > 0 && (
         <>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[14px] text-[#C9BCA6]">{names.length} khách · {done.size} đã hồi âm</p>
-            <button type="button" className={primary} onClick={() => copy("tat-ca", names.map((n) => `${n}\t${guestLink(origin, slug, n)}`).join("\n"))}>
+            <p className="text-[14px] text-[#C9BCA6]">{entries.length} khách · {done.size} đã hồi âm</p>
+            <button type="button" className={primary} onClick={() => copy("tat-ca", entries.map((e) => `${e.name}\t${guestLink(origin, slug, e.name, e.group)}`).join("\n"))}>
               {said("tat-ca", "Chép cả danh sách")}
             </button>
           </div>
@@ -117,14 +118,21 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
             </button>
             <button type="button" className={ghost} disabled={!listed.length} onClick={printSheet}>{copied === "chan:in" ? "Trình duyệt chặn cửa sổ in" : "In tờ mã QR"}</button>
           </div>
-          <p className="mt-2 text-[13px] text-[#A89B86]">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm.</p>
+          <p className="mt-2 text-[13px] text-[#A89B86]">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm. Dán trực tiếp từ Excel/Google Sheets 2 cột (Tên &amp; Nhóm) sẽ tự gắn tham số lọc buổi.</p>
           <ul className="mt-4 grid gap-3" aria-label="Link riêng từng khách">
-            {listed.map((name) => {
-              const link = guestLink(origin, slug, name);
+            {listed.map(({ name, group }) => {
+              const link = guestLink(origin, slug, name, group);
               return (
                 <li key={name} className={subCard}>
-                  <p className="text-[16px] font-medium text-[#F4EDE1] [overflow-wrap:anywhere]">{name}</p>
-                  {done.has(name) && <p className="mt-1 text-[13px] text-[#D9A86C]">Đã hồi âm</p>}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[16px] font-medium text-[#F4EDE1] [overflow-wrap:anywhere]">{name}</p>
+                    {group && (
+                      <span className="rounded-full border border-[#F4EDE1]/14 bg-white/[0.04] px-2.5 py-0.5 text-[13px] text-[#C9BCA6]">
+                        {group}
+                      </span>
+                    )}
+                    {done.has(name) && <span className="text-[13px] text-[#D9A86C]">· Đã hồi âm</span>}
+                  </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>
                     {!done.has(name) && <button type="button" className={ghost} onClick={() => copy(`nhac:${name}`, remindMessage(name, link))}>{said(`nhac:${name}`, "Chép lời nhắc")}</button>}
@@ -133,7 +141,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
                     <button type="button" className={ghost} aria-expanded={shown === name} onClick={() => setShown(shown === name ? null : name)}>Mã QR</button>
                     <a className={ghost} href={link} target="_blank" rel="noopener">Xem thử</a>
                   </div>
-                  {shown === name && origin && qr(name)}
+                  {shown === name && origin && qr(name, group)}
                 </li>
               );
             })}

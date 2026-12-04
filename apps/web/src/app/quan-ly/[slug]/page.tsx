@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CoupleShell, Heading } from "@/components/couple-ui";
+import { CardKindsLinks } from "@/components/card-kinds-links";
 import { GuestView } from "@/components/guest-view";
 
 export const metadata: Metadata = { title: "Khách mời · SayHello", robots: { index: false } };
@@ -12,6 +13,7 @@ export default function GuestsPage() {
       <Heading>Khách mời</Heading>
       <Suspense fallback={<p role="status" className="text-[17px] text-[#C9BCA6]">Đang tải...</p>}>
         <GuestView />
+        <CardKindsLinks />
       </Suspense>
     </CoupleShell>
   );

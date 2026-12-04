@@ -195,6 +195,33 @@ try {
       await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 320, `${theme}: thiệp báo hỷ tràn ngang`);
     }
+
+    // thiệp ăn hỏi và cảm ơn: ăn hỏi chỉ mở khi cặp đôi khai buổi lễ ăn hỏi
+    const luu = async (theme, events) => {
+      const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
+        headers: json,
+        data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), events: events.map(e => ({ ...e, date: e.date.slice(0, 16) })) },
+      });
+      assert.equal(saved.status(), 200, await saved.text());
+    };
+    const anHoi = { title: 'Lễ ăn hỏi', date: '2027-02-01T09:00', venue: 'Tư gia nhà gái', address: 'Huế' };
+    const trangThai = async path => (await guest.request.get(`${BASE}/t/thiep-moi/${path}`)).status();
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'den-keo-quan', 'son-mai', 'thiep-noi']) {
+      await luu(theme, content.events);
+      assert.equal(await trangThai('an-hoi/'), 404, `${theme}: chưa khai lễ ăn hỏi`);
+      await luu(theme, [anHoi, ...content.events.map((e, i) => ({ ...e, main: i === 0 }))].slice(0, 4));
+      for (const kind of ['an-hoi', 'cam-on']) {
+        const res = await guest.request.get(`${BASE}/t/thiep-moi/${kind}/`);
+        assert.equal(res.status(), 200, `${theme} ${kind}`);
+        const trang = await res.text();
+        assert.match(trang, new RegExp(`data-loai="${kind}"`), theme);
+        assert.doesNotMatch(trang, /data-sh="(rsvp|qr)"/, `${theme} ${kind}`);
+        assert.equal(await trangThai(`anh/?loai=${kind}`), 200, `${theme} ${kind}: ảnh xem trước`);
+        await page.goto(`${BASE}/t/thiep-moi/${kind}/?open=1`);
+        await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 320, `${theme} ${kind}: tràn ngang`);
+      }
+    }
     await guest.close();
   });
 
@@ -257,6 +284,7 @@ try {
     await ownerPage.waitForURL(`**/quan-ly/${slug}/`);
     const stat = async name => Number(await ownerPage.locator('dt', { hasText: name }).locator('xpath=preceding-sibling::dd').innerText());
     await ownerPage.getByText('Tổng khách dự kiến').waitFor();
+    await ownerPage.getByText('Tuỳ chọn thêm: lời mời ăn hỏi, lời cảm ơn sau cưới').waitFor();
     assert.deepEqual([await stat('Người xác nhận đến'), await stat('Người từ chối'), await stat('Tổng khách dự kiến'), await stat('Lời chúc')], [2, 1, 4, 3]);
     const tableVisible = await ownerPage.locator('[data-view=table]').isVisible();
     assert.equal(tableVisible, width >= 768);

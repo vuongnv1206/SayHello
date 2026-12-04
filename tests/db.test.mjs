@@ -282,3 +282,44 @@ test('nâng cấp database đang chạy: bản nháp được mở lại nhận 
     await old.close();
   }
 });
+
+test('đếm lượt xem ẩn danh và tạo/kích hoạt đơn hàng VietQR: kiểm đủ tiền, không kích hoạt hai lần', async () => {
+  assert.equal(await call('create_invitation', { p_owner: B, p_slug: 'don-vietqr', p_theme: 'hy-khoi', p_palette: '', p_content: {}, p_published: true }), 'ok');
+  await call('increment_invitation_view', { p_slug: 'don-vietqr' });
+  await call('increment_invitation_view', { p_slug: 'don-vietqr' });
+  await call('increment_invitation_view', { p_slug: 'ban-nhap' }); // chưa công khai không tăng
+
+  const o1 = await call('create_order', { p_owner: B, p_slug: 'don-vietqr', p_amount: 199000, p_promo: '' });
+  assert.equal(o1.status, 'ok');
+  assert.match(o1.code, /^SH[A-Z0-9]{6}$/);
+  // gọi lại cùng thiệp và số tiền trả lại cùng mã đơn pending
+  const o2 = await call('create_order', { p_owner: B, p_slug: 'don-vietqr', p_amount: 199000, p_promo: '' });
+  assert.equal(o2.code, o1.code);
+  // chủ khác không tạo được đơn cho thiệp của B
+  assert.equal((await call('create_order', { p_owner: C, p_slug: 'don-vietqr', p_amount: 199000, p_promo: '' })).status, 'not_found');
+
+  // chuyển thiếu tiền bị từ chối; đủ tiền thì kích hoạt; gọi lại lần 2 trả already_paid
+  const pending = await call('list_pending_orders', {});
+  assert.ok(pending.some(o => o.code === o1.code && o.slug === 'don-vietqr'));
+  assert.equal(await call('activate_order', { p_code: o1.code, p_paid_amount: 100000 }), 'underpaid');
+  assert.equal(await call('activate_order', { p_code: o1.code, p_paid_amount: 199000 }), 'ok');
+  assert.equal(await call('activate_order', { p_code: o1.code, p_paid_amount: 199000 }), 'already_paid');
+  assert.equal((await call('list_pending_orders', {})).some(o => o.code === o1.code), false);
+  assert.equal((await call('create_order', { p_owner: B, p_slug: 'don-vietqr', p_amount: 199000, p_promo: '' })).status, 'already_activated');
+
+  const list = await call('list_my_invitations', { p_owner: B });
+  const item = list.find(x => x.slug === 'don-vietqr');
+  assert.equal(item.views_count, 2);
+  assert.ok(item.activated_at);
+});
+
+test('khách và chủ thiệp không đọc trực tiếp bảng orders hoặc tự gọi hàm đơn hàng', async () => {
+  for (const role of ['anon', 'authenticated'])
+    for (const sql of [
+      'select * from public.orders',
+      `select public.create_order('${C}', 'don-vietqr', 199000, '')`,
+      `select public.activate_order('SH000000', 199000)`,
+      `select public.increment_invitation_view('don-vietqr')`,
+      `select public.list_pending_orders()`,
+    ]) await assert.rejects(as(role, C, sql), /permission denied/, `${role}: ${sql}`);
+});

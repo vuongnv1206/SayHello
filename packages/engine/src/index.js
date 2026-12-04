@@ -4,7 +4,7 @@ export { defineTheme, composeInvitation, composeTheme, LAYOUTS, TIERS, SCENE_KIN
 export { html, raw, esc, br, toStr, graphemes, splitText, plain } from './html.js';
 export { parts, fmt, gcalUrl, icsUrl } from './date.js';
 export { solarToLunar, lunarText } from './lunar.js';
-export { buildContext, merge, mapUrl, qrUrl, announceEvent } from './model.js';
+export { buildContext, merge, mapUrl, qrUrl, announceEvent, engagementEvents, kindReady, CARD_KINDS } from './model.js';
 export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
 export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './blocks.js';
