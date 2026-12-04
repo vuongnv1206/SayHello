@@ -3,6 +3,8 @@ import type { ThemeDemoData, ThemeRegistryEntry, ThemeSpec } from "./theme-types
 
 import damSenTheme from "../../../../packages/themes/dam-sen/theme.js";
 import damSenDemo from "../../../../packages/themes/dam-sen/demo.json";
+import denKeoQuanTheme from "../../../../packages/themes/den-keo-quan/theme.js";
+import denKeoQuanDemo from "../../../../packages/themes/den-keo-quan/demo.json";
 import duongRuocDauTheme from "../../../../packages/themes/duong-ruoc-dau/theme.js";
 import duongRuocDauDemo from "../../../../packages/themes/duong-ruoc-dau/demo.json";
 import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
@@ -29,6 +31,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: damSenDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/dam-sen/",
     preview: "/_e/themes/dam-sen/images/xem-truoc.jpg",
+  },
+  "den-keo-quan": {
+    id: "den-keo-quan",
+    theme: denKeoQuanTheme as unknown as ThemeSpec,
+    demo: denKeoQuanDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/den-keo-quan/",
+    preview: "/_e/themes/den-keo-quan/images/xem-truoc.jpg",
   },
   "duong-ruoc-dau": {
     id: "duong-ruoc-dau",

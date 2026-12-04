@@ -18,7 +18,7 @@ const copy = (src, dest) =>
     filter: p => {
       if (statSync(p).isDirectory()) {
         const name = basename(p);
-        return name !== 'test' && name !== 'node_modules';
+        return name !== 'test' && name !== 'tools' && name !== 'node_modules';
       }
       return ALLOWED.has(extname(p));
     },

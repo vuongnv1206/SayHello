@@ -169,3 +169,10 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chủ dự án: "tiếp tục triển khai"; giá tính theo từng thiệp, không chia gói, bật tắt hiệu ứng chỉ là tuỳ chọn; cho dùng subagent để đẩy nhanh.
 - Mười mẫu có thiệp báo hỷ (`/demo/<mẫu>/bao-hy/`, `/t/<slug>/bao-hy/`): giữ bìa, cảnh mở và hình của mẫu, đổi lời mời thành lời báo tin, chỉ ghi lễ thành hôn, còn sổ lời chúc. Trang quản lý có link và nút chép lời báo hỷ.
 - Chờ chủ dự án: con số giá mỗi thiệp, cách thu tiền; mẫu tông sáng mới.
+
+## 04/12/2026: mẫu thứ 11, Đèn Kéo Quân
+
+- Mẫu mới `den-keo-quan` (bảng màu `dem-ram`, `son-then`, `giay-nga`): vuốt ngang cho đèn quay, nến sáng rồi thiệp hiện; có nút bỏ qua, bản nhẹ đứng yên, có thiệp báo hỷ.
+- Tranh trong `art/` vẽ bằng `tools/ve.mjs`; `sync-engine.mjs` không chép `tools/` ra web.
+- Đã sửa tiêu đề bị ẩn trên màn rộng ở Thắp Lý và Đường Rước Dâu (`reveal.js`).
+- Còn dở trong `packages/themes-wip/`: Sơn Mài, Thiệp Nổi.

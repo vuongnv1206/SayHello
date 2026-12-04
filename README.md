@@ -29,6 +29,7 @@ docs/                Tài liệu hiện hành
 | Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
+| Đèn Kéo Quân `den-keo-quan` | Vuốt cho đèn quay, nến sáng, thiệp hiện | `dem-ram`, `son-then`, `giay-nga` |
 
 ## Chạy và kiểm thử
 
