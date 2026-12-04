@@ -181,3 +181,9 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 
 - Mẫu mới `son-mai` (`then-vang`, `son-do`, `canh-gian`): mài mặt sơn để tranh hạc sen hiện dần; có nút bỏ qua, bản nhẹ hiện sẵn tranh, có thiệp báo hỷ.
 - Còn dở trong `packages/themes-wip/`: Thiệp Nổi.
+
+## 04/12/2026: mẫu thứ 13, Thiệp Nổi
+
+- Mẫu mới `thiep-noi` (`nang-mai`, `hong-gach`, `troi-trong`): tông sáng, kéo mép bìa để mở cuốn sách giấy nổi; có nút bỏ qua, có thiệp báo hỷ.
+- Ba mẫu mới (Đèn Kéo Quân, Sơn Mài, Thiệp Nổi) đã vào bộ chính; chưa thử trên điện thoại thật. Chờ chủ dự án xem và góp ý.
+- Form tạo thiệp tự điền ngày âm lịch theo ngày dương (`packages/engine/src/lunar.js`); dòng người dùng tự gõ thì giữ nguyên.

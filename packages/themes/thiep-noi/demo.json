@@ -1,0 +1,105 @@
+{
+  "slug": "demo-thiep-noi",
+  "groom": {
+    "short": "Nhật Minh",
+    "full": "Đoàn Nhật Minh"
+  },
+  "bride": {
+    "short": "Thanh Trúc",
+    "full": "Huỳnh Thanh Trúc"
+  },
+  "order": "groom-first",
+  "city": "Hội An",
+  "date": "2027-10-24T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Đoàn Quang Hải",
+      "mother": "Tôn Nữ Minh Tâm",
+      "address": "Phường Minh An,\nThành phố Hội An"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Huỳnh Văn Phước",
+      "mother": "Lê Thị Ngọc Lan",
+      "address": "Phường Cẩm Phô,\nThành phố Hội An"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ vu quy",
+      "date": "2027-10-24T09:00:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Phường Cẩm Phô, Thành phố Hội An",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-10-24T11:00:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "Phường Minh An, Thành phố Hội An",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc cưới",
+      "date": "2027-10-24T17:30:00+07:00",
+      "venue": "Nhà hàng Bên Sông Hoài",
+      "address": "12 Bạch Đằng, Thành phố Hội An",
+      "main": true,
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc cưới",
+      "address": "12 Bạch Đằng, Thành phố Hội An"
+    },
+    {
+      "label": "Lễ vu quy",
+      "address": "Phường Cẩm Phô, Thành phố Hội An"
+    },
+    {
+      "label": "Lễ thành hôn",
+      "address": "Phường Minh An, Thành phố Hội An"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh4.jpg",
+    "bride": "images/anh5.jpg",
+    "thanks": "images/anh6.jpg",
+    "album": [
+      "images/anh3.jpg",
+      "images/anh2.jpg"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "DOAN NHAT MINH"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "HUYNH THANH TRUC"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời họ nhà gái",
+      "events": [
+        0
+      ],
+      "note": "Xe đón họ nhà gái xuất phát lúc 7:00"
+    }
+  ]
+}

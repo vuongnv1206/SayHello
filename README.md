@@ -31,6 +31,7 @@ docs/                Tài liệu hiện hành
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
 | Đèn Kéo Quân `den-keo-quan` | Vuốt cho đèn quay, nến sáng, thiệp hiện | `dem-ram`, `son-then`, `giay-nga` |
 | Sơn Mài `son-mai` | Mài mặt sơn, tranh vàng quỳ hiện dần | `then-vang`, `son-do`, `canh-gian` |
+| Thiệp Nổi `thiep-noi` | Kéo mép bìa, sách giấy nổi mở ra | `nang-mai`, `hong-gach`, `troi-trong` |
 
 ## Chạy và kiểm thử
 

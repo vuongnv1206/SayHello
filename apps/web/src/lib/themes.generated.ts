@@ -23,6 +23,8 @@ import songHyTheme from "../../../../packages/themes/song-hy/theme.js";
 import songHyDemo from "../../../../packages/themes/song-hy/demo.json";
 import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
 import thapLyDemo from "../../../../packages/themes/thap-ly/demo.json";
+import thiepNoiTheme from "../../../../packages/themes/thiep-noi/theme.js";
+import thiepNoiDemo from "../../../../packages/themes/thiep-noi/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
 import vuonTrangDemo from "../../../../packages/themes/vuon-trang/demo.json";
 
@@ -103,6 +105,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: thapLyDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thap-ly/",
     preview: "/_e/themes/thap-ly/images/xem-truoc.jpg",
+  },
+  "thiep-noi": {
+    id: "thiep-noi",
+    theme: thiepNoiTheme as unknown as ThemeSpec,
+    demo: thiepNoiDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/thiep-noi/",
+    preview: "/_e/themes/thiep-noi/images/xem-truoc.jpg",
   },
   "vuon-trang": {
     id: "vuon-trang",
