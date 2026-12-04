@@ -25,10 +25,17 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (04/12/2026)
 
-- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**13 mẫu**), `supabase/`, `tests/`.
-- **13 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 13 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
-- **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **4 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
+- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**14 mẫu**), `supabase/`, `tests/`.
+- **14 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 14 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
+- **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
 - **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (17 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
+
+## 04/12/2026: mẫu thứ 14, Thêu Tay
+
+- `theu-tay`: bìa là khung thêu gỗ mang tên hai người, cầm kim kéo xuống thì vòng hoa thêu hiện dần; ba màu chỉ `lua-nga`, `lua-dao`, `lua-xanh`. Có đủ thiệp báo hỷ, ăn hỏi, cảm ơn. Xếp tạm vào nhóm mẫu cao cấp (chờ chủ dự án xác nhận).
+- Hình thêu vẽ bằng `packages/themes/theu-tay/tools/ve-anh.mjs`; ảnh bìa xem trước chụp bằng `tools/chup-bia.mjs`.
+- Đã chạy đạt: `npm test`, lint, typecheck, build, `test:api`, `test:couple`, `preview-theme` 14/14, smoke 14 mẫu, E2E 285/285.
+- Tiếp theo: mẫu Men Lam.
 
 ## Việc đang mở & Chờ chủ dự án
 
@@ -186,7 +193,7 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
   - Trang chủ: `apps/web/src/components/gallery.tsx` (mới), `apps/web/src/components/showcase.tsx`, `apps/web/src/app/page.tsx`, `apps/web/src/components/confirm-login.tsx` — lọc 13 mẫu, bật xem bản Báo Hỷ, so sánh 2 mẫu cạnh nhau, nối mạch "Dùng mẫu này" qua `sessionStorage` + query string.
   - Trình tạo/sửa & quản lý: `apps/web/src/app/api/xem-thu/route.ts` (mới), `apps/web/src/components/live-preview.tsx` (mới), `apps/web/src/components/invite-editor.tsx`, `apps/web/src/components/couple-ui.tsx`, `apps/web/src/app/tao-thiep/page.tsx`, `apps/web/src/components/invite-list.tsx`, `apps/web/src/app/quan-ly/page.tsx` — Live Preview, tự lưu nháp cục bộ, nghe thử nhạc nền, gợi ý lời văn 1 chạm, nút Nhân bản (`?nhan-ban=`), hiển thị lượt mở thiệp và hộp thoại kích hoạt VietQR (ẩn hẳn khi chưa có biến môi trường).
   - Quản lý khách & gửi link: `apps/web/src/lib/guests.ts`, `apps/web/src/lib/share.ts` (đã sửa `guestLink` dùng `encodeURIComponent` ra `%20` cho cả `k` và `n`), `apps/web/src/components/guest-view.tsx`, `apps/web/src/components/share-links.tsx` — ước tính đặt mâm cỗ (6/10 người/mâm theo buổi & nhóm), dán danh sách 2 cột từ Excel/Sheets (`?k=&n=`), in sổ lưu bút kỷ niệm.
-  - Thanh toán từng thiệp, duyệt tay `/admin/` & lượt xem (chưa áp lên Supabase thật, chưa đặt biến Vercel, chưa bật khoá hay dải "chưa kích hoạt" lên thiệp):
+  - Thanh toán từng thiệp, duyệt tay `/admin/` & lượt xem (đã áp lên Supabase thật tối 04/12, chưa đặt biến Vercel, chưa bật khoá hay dải "chưa kích hoạt" lên thiệp):
     - Migration & local gateway: `supabase/migrations/20261204190000_don_hang_va_luot_xem.sql` (thêm `orders`, `views_count`, `activated_at`, RPC `increment_invitation_view`, `create_order`, `activate_order`, `list_pending_orders`; khoá quyền bảng `orders` + RPC chỉ cho `service_role`), `supabase/local.mjs`, `apps/web/src/lib/guest-store.ts`, `apps/web/src/lib/auth.ts` (trả thêm `emailVerified`), `tests/db.test.mjs`.
     - API & UI: `apps/web/src/lib/payment.ts` (`paymentConfig`, `paymentQrUrl`, `applyPromo`, `isAdminEmail`, `extractOrderCode`, `verifyWebhookSecret`), `apps/web/src/app/api/cua-toi/don-hang/route.ts`, `apps/web/src/app/api/thanh-toan/webhook/route.ts` (tắt hẳn nếu chưa đặt `PAYMENT_WEBHOOK_SECRET`), `apps/web/src/app/api/quan-tri/don-hang/route.ts` (kiểm đăng nhập + `emailVerified` + `ADMIN_EMAILS` + `sameOrigin`), `apps/web/src/app/admin/page.tsx`, `apps/web/src/components/admin-orders.tsx`, ô nhập mã ưu đãi trong `ActivateDialog` ở `apps/web/src/components/invite-list.tsx`, `apps/web/.env.example`.
   - **Biến môi trường chủ dự án cần đặt trên Vercel khi bật thanh toán & trang `/admin/`:**
@@ -208,7 +215,7 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
   - Chưa chạy `npm run build` và `npm run test:couple` trong sandbox Windows (do lỗi `EPERM` của Next.js trong sandbox); Claude soát lại và commit.
   - Đếm lượt xem trên `/t/[slug]/`: Claude tự nối `increment_invitation_view` vào `card-page.ts`.
   - `albumUrl` (thiệp cảm ơn), nhạc nền có giấy phép thương mại rõ ràng (4.3) và đối tác studio (4.4): để đợt sau theo chốt chung.
-  - Migration `20261204190000_don_hang_va_luot_xem.sql`: chưa áp lên Supabase thật; chỉ áp khi sẵn sàng bật thanh toán trên Vercel.
+  - Migration `20261204190000_don_hang_va_luot_xem.sql`: đã áp lên Supabase thật tối 04/12 theo lời chủ dự án.
   - 3 bản thử tông sáng tại `prototypes/bo-suu-tap-sang/index.html`: chờ chủ dự án duyệt trước khi dựng vào `packages/themes/`.
 
 ### 04/12/2026: chủ dự án chốt cách bán (thay đề xuất gói bên dưới)
@@ -217,7 +224,8 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Chỉ chia giá theo mẫu: mẫu thường giá thường, mẫu xịn giá cao hơn. Con số đang đề xuất 499.000đ và 799.000đ (đặt bằng `PRICE_PER_INVITE`, `PRICE_PER_PREMIUM_INVITE`); danh sách mẫu cao cấp ở `apps/web/src/lib/payment.ts`, chờ chủ dự án xác nhận.
 - Xác nhận tiền: **duyệt tay** ở `/admin/`.
 - Khách chỉ cần một link thiệp. Bản ăn hỏi, cảm ơn, báo hỷ là tuỳ chọn thêm, gập sẵn trong trang quản lý.
-- Chưa khoá gì trên thiệp chưa trả tiền; chưa áp migration lên Supabase thật. Khi làm khoá, phải xử lý cả trường hợp trả giá mẫu thường rồi đổi sang mẫu cao cấp.
+- Chưa khoá gì trên thiệp chưa trả tiền. Migration đơn hàng và lượt xem đã áp lên Supabase thật (chủ dự án đồng ý 04/12/2026; đã kiểm quyền: chỉ `service_role` gọi được).
+- Khi làm khoá, phải xử lý cả trường hợp trả giá mẫu thường rồi đổi sang mẫu cao cấp.
 - Claude đã soát phần việc của agy, nối đếm lượt xem vào trang thiệp và làm thiệp ăn hỏi, cảm ơn cho đủ 13 mẫu.
 - Đã chạy đạt: `npm test`, lint, typecheck, build, `test:api`, `test:couple` 17/17, smoke 13/13 mẫu, E2E 265/265.
 

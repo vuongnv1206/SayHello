@@ -23,6 +23,8 @@ import songHyTheme from "../../../../packages/themes/song-hy/theme.js";
 import songHyDemo from "../../../../packages/themes/song-hy/demo.json";
 import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
 import thapLyDemo from "../../../../packages/themes/thap-ly/demo.json";
+import theuTayTheme from "../../../../packages/themes/theu-tay/theme.js";
+import theuTayDemo from "../../../../packages/themes/theu-tay/demo.json";
 import thiepNoiTheme from "../../../../packages/themes/thiep-noi/theme.js";
 import thiepNoiDemo from "../../../../packages/themes/thiep-noi/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
@@ -105,6 +107,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: thapLyDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thap-ly/",
     preview: "/_e/themes/thap-ly/images/xem-truoc.jpg",
+  },
+  "theu-tay": {
+    id: "theu-tay",
+    theme: theuTayTheme as unknown as ThemeSpec,
+    demo: theuTayDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/theu-tay/",
+    preview: "/_e/themes/theu-tay/images/xem-truoc.jpg",
   },
   "thiep-noi": {
     id: "thiep-noi",

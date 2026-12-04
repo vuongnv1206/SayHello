@@ -6,8 +6,8 @@
 |---|---|---|
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, dựng HTML trên máy chủ (`renderDocument`), bộ khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
-| `packages/themes/` | ESM + CSS + ảnh | 13 mẫu thiệp tự chứa (tất cả đều hỗ trợ thiệp báo hỷ) |
-| `supabase/` | PostgreSQL 17 | 4 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp); `local.mjs` chạy database thử bằng PGlite |
+| `packages/themes/` | ESM + CSS + ảnh | 14 mẫu thiệp tự chứa (tất cả đều hỗ trợ thiệp báo hỷ) |
+| `supabase/` | PostgreSQL 17 | 5 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp, đơn hàng & lượt xem); `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `db.test.mjs`, `preview-theme.mjs` và `e2e/` (tầng 1–4) |
 
 ## 2. Thư mục
@@ -46,7 +46,7 @@
 │   └── themes/<id>/                              # theme.js, theme.css, demo.json, images/, art/, test/contract.test.js
 ├── assets/anh-minh-hoa/                          # 10 bộ ảnh minh hoạ mặc định
 ├── prototypes/                                   # Bản thử tĩnh gốc của các mẫu và thử nghiệm mới
-├── supabase/migrations/                          # 4 migration SQL + local.mjs (PGlite)
+├── supabase/migrations/                          # 5 migration SQL + local.mjs (PGlite)
 ├── tests/                                        # smoke, guest-api, couple-flow, db.test, preview-theme, make-posters, new-theme, e2e/
 └── docs/
 ```
@@ -103,7 +103,7 @@ form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput
 
 | Đường dẫn | Mục đích |
 |---|---|
-| `/` | Trang giới thiệu bộ sưu tập 13 mẫu, điện thoại chạy thiệp thật, thanh thử tên & ngày cưới |
+| `/` | Trang giới thiệu bộ sưu tập 14 mẫu, điện thoại chạy thiệp thật, thanh thử tên & ngày cưới |
 | `/demo/<mẫu>/` | Thiệp mẫu mặc định (nhận `?k=`, `?n=`, `?tier=`, `?topic=`) |
 | `/demo/<mẫu>/<chủ đề>/` | Thiệp mẫu theo bảng màu/chủ đề (SSG) |
 | `/demo/<mẫu>/bao-hy/` | Thiệp báo hỷ mẫu (`invite.kind = 'bao-hy'`, SSG) |

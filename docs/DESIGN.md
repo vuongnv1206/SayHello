@@ -52,7 +52,7 @@ Toàn bộ bộ chọn mặc định trong `packages/engine/src/base.css` nằm 
 2. **Bắt buộc bộ ký tự `vietnamese` trên Google Fonts:** Chỉ dùng các font hỗ trợ đầy đủ dấu tiếng Việt (ví dụ: `Be Vietnam Pro`, `Cormorant Garamond`, `Newsreader`, `Playfair Display`, `Bricolage Grotesque`, `Lora`, `Fraunces`, `Spectral`, `Space Mono`, `Dancing Script`, `Great Vibes`, `Charm`, `Alex Brush`, `Ephesis`). Kiểm tra kỹ trước khi thêm font mới.
 3. **Tách chữ an toàn:** Luôn tách ký tự qua `splitText()` (`Intl.Segmenter`) trong `packages/engine/src/html.js`, không dùng `[...str]` kẻo vỡ dấu thanh.
 4. **Hai thanh điệu (`packages/engine/src/voice.js`):**
-   - `trang-trong`: Xưng hô lễ nghi với hai họ, người lớn tuổi (*"Trân trọng kính mời"*, *"Quý khách / chúng tôi"*) — mặc định của 13 mẫu hiện hành.
+   - `trang-trong`: Xưng hô lễ nghi với hai họ, người lớn tuổi (*"Trân trọng kính mời"*, *"Quý khách / chúng tôi"*) — mặc định của 14 mẫu hiện hành.
    - `than-mat`: Ấm áp, tự nhiên với bạn bè (*"Mời [Tên] tới chung vui"*, *"bạn / chúng mình"*) — cặp đôi có thể chọn khi tạo/sửa thiệp (`invite.voice` ghi đè `theme.voice`).
 
 ---
@@ -84,4 +84,4 @@ Mọi mẫu thiệp mới phải vượt qua **cổng hiệu quả H1–H7** tr�
 - **H7 — Khác biệt cấu trúc:** Mỗi mẫu mới phải khác các mẫu còn lại ở chất liệu, khoảnh khắc chữ ký và nhịp trình bày.
 - **Phép thử Bịt logo & Hai giây:** Đặt 3 mẫu cạnh nhau ở chế độ đen trắng làm mờ nhẹ vẫn phân biệt được nhờ bố cục và chất liệu chứ không chỉ đổi màu.
 
-*(Danh mục chi tiết 13 mẫu hiện hành, bộ lọc chống sến và rubric nhị phân 4 tiêu chí xem tại `docs/TEMPLATES-AND-TOPICS.md`.)*
+*(Danh mục chi tiết 14 mẫu hiện hành, bộ lọc chống sến và rubric nhị phân 4 tiêu chí xem tại `docs/TEMPLATES-AND-TOPICS.md`.)*
