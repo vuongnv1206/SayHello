@@ -167,7 +167,7 @@ try {
     const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
     const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
     const page = await guest.newPage();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'den-keo-quan']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'den-keo-quan', 'son-mai']) {
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
         headers: json,
         data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },

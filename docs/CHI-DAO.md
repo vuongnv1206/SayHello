@@ -176,3 +176,8 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Tranh trong `art/` vẽ bằng `tools/ve.mjs`; `sync-engine.mjs` không chép `tools/` ra web.
 - Đã sửa tiêu đề bị ẩn trên màn rộng ở Thắp Lý và Đường Rước Dâu (`reveal.js`).
 - Còn dở trong `packages/themes-wip/`: Sơn Mài, Thiệp Nổi.
+
+## 04/12/2026: mẫu thứ 12, Sơn Mài
+
+- Mẫu mới `son-mai` (`then-vang`, `son-do`, `canh-gian`): mài mặt sơn để tranh hạc sen hiện dần; có nút bỏ qua, bản nhẹ hiện sẵn tranh, có thiệp báo hỷ.
+- Còn dở trong `packages/themes-wip/`: Thiệp Nổi.

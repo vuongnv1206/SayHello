@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-son-mai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu son-mai",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

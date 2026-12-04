@@ -17,6 +17,8 @@ import mamQuaTheme from "../../../../packages/themes/mam-qua/theme.js";
 import mamQuaDemo from "../../../../packages/themes/mam-qua/demo.json";
 import phongThuTheme from "../../../../packages/themes/phong-thu/theme.js";
 import phongThuDemo from "../../../../packages/themes/phong-thu/demo.json";
+import sonMaiTheme from "../../../../packages/themes/son-mai/theme.js";
+import sonMaiDemo from "../../../../packages/themes/son-mai/demo.json";
 import songHyTheme from "../../../../packages/themes/song-hy/theme.js";
 import songHyDemo from "../../../../packages/themes/song-hy/demo.json";
 import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
@@ -80,6 +82,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: phongThuDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/phong-thu/",
     preview: "/_e/themes/phong-thu/images/xem-truoc.jpg",
+  },
+  "son-mai": {
+    id: "son-mai",
+    theme: sonMaiTheme as unknown as ThemeSpec,
+    demo: sonMaiDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/son-mai/",
+    preview: "/_e/themes/son-mai/images/xem-truoc.jpg",
   },
   "song-hy": {
     id: "song-hy",
