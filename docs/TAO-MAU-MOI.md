@@ -29,7 +29,7 @@ packages/themes/<id>/
     └── contract.test.js    # Kiểm tra hợp đồng, renderDocument, XSS, prototype pollution & ảnh
 ```
 
-*(Tham khảo các mẫu chuẩn hiện hành trong `packages/themes/`: `mam-qua/`, `phong-thu/`, `dam-sen/`, `den-keo-quan/`, `son-mai/`, `thiep-noi/`, `hy-khoi/`, `thap-ly/`, `gio-lanh/`. Về giao diện, tránh lặp khung "thẻ nhỏ giữa màn hình"; xem thêm `docs/TEMPLATES-AND-TOPICS.md` và `docs/de-xuat/chuan-dep-va-bien-the.md`.)*
+*(Tham khảo các mẫu chuẩn hiện hành trong `packages/themes/`: `mam-qua/`, `phong-thu/`, `dam-sen/`, `thuong-dang/`, `son-mai/`, `thiep-noi/`, `hy-khoi/`, `thap-ly/`, `gio-lanh/`. Về giao diện, tránh lặp khung "thẻ nhỏ giữa màn hình"; xem thêm `docs/TEMPLATES-AND-TOPICS.md` và `docs/de-xuat/chuan-dep-va-bien-the.md`.)*
 
 **Dữ liệu cặp đôi mẫu phải đọc được** (`/tao-thiep/`): `groom.full` / `bride.full` (tới 60 ký tự), `order`, `families` (có thể chỉ một bên, thiếu ông hoặc bà), `events[].lunar`, `texts.rsvpLead` (câu dẫn trên form hồi âm) và `texts.thanksCustom` (câu cảm ơn trọn vẹn, có thì thay nguyên câu cảm ơn của mẫu). Test `invite-input.test.js` trong engine kiểm tra mọi mẫu.
 

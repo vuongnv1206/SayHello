@@ -26,7 +26,7 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 ## Hiện trạng (04/12/2026)
 
 - **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**16 mẫu**), `supabase/`, `tests/`.
-- **16 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 16 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
+- **16 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `thuong-dang`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 16 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
 - **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
 - **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (17 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
 
@@ -178,7 +178,13 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Mười mẫu có thiệp báo hỷ (`/demo/<mẫu>/bao-hy/`, `/t/<slug>/bao-hy/`): giữ bìa, cảnh mở và hình của mẫu, đổi lời mời thành lời báo tin, chỉ ghi lễ thành hôn, còn sổ lời chúc. Trang quản lý có link và nút chép lời báo hỷ.
 - Chờ chủ dự án: con số giá mỗi thiệp, cách thu tiền; mẫu tông sáng mới.
 
-## 04/12/2026: mẫu thứ 11, Đèn Kéo Quân
+## 05/12/2026: Lễ Thượng Đăng thay Đèn Kéo Quân
+
+- Chủ dự án hỏi đèn kéo quân có liên quan đến cưới không; đây là đồ chơi Trung thu nên đã gỡ mẫu `den-keo-quan` (chưa thiệp thật nào dùng).
+- Mẫu mới `thuong-dang` (`lua-nga`, `lua-ngoc`, `mo-ga`): lễ thắp đôi đèn long phụng trên bàn thờ gia tiên; sợi chỉ lửa dẫn dọc thiệp; lời chúc thắp thêm đèn.
+- Chưa thử trên điện thoại thật.
+
+## 04/12/2026: mẫu thứ 11, Đèn Kéo Quân (đã gỡ ngày 05/12/2026)
 
 - Mẫu mới `den-keo-quan` (bảng màu `dem-ram`, `son-then`, `giay-nga`): vuốt ngang cho đèn quay, nến sáng rồi thiệp hiện; có nút bỏ qua, bản nhẹ đứng yên, có thiệp báo hỷ.
 - Tranh trong `art/` vẽ bằng `tools/ve.mjs`; `sync-engine.mjs` không chép `tools/` ra web.

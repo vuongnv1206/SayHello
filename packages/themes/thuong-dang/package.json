@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-thuong-dang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu thuong-dang",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

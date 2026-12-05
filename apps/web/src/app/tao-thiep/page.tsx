@@ -8,7 +8,7 @@ import { THEME_LIST, getThemeVariants } from "@/lib/themes";
 
 export const metadata: Metadata = { title: "Tạo thiệp · SayHello", robots: { index: false } };
 
-const FEATURED = ["bien-som", "mam-qua", "phong-thu", "dam-sen", "den-keo-quan", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const FEATURED = ["bien-som", "mam-qua", "phong-thu", "dam-sen", "thuong-dang", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
 
 export default function CreatePage() {
   const themes: ThemeChoice[] = [...THEME_LIST]

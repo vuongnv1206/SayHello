@@ -5,8 +5,6 @@ import bienSomTheme from "../../../../packages/themes/bien-som/theme.js";
 import bienSomDemo from "../../../../packages/themes/bien-som/demo.json";
 import damSenTheme from "../../../../packages/themes/dam-sen/theme.js";
 import damSenDemo from "../../../../packages/themes/dam-sen/demo.json";
-import denKeoQuanTheme from "../../../../packages/themes/den-keo-quan/theme.js";
-import denKeoQuanDemo from "../../../../packages/themes/den-keo-quan/demo.json";
 import duongRuocDauTheme from "../../../../packages/themes/duong-ruoc-dau/theme.js";
 import duongRuocDauDemo from "../../../../packages/themes/duong-ruoc-dau/demo.json";
 import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
@@ -31,6 +29,8 @@ import theuTayTheme from "../../../../packages/themes/theu-tay/theme.js";
 import theuTayDemo from "../../../../packages/themes/theu-tay/demo.json";
 import thiepNoiTheme from "../../../../packages/themes/thiep-noi/theme.js";
 import thiepNoiDemo from "../../../../packages/themes/thiep-noi/demo.json";
+import thuongDangTheme from "../../../../packages/themes/thuong-dang/theme.js";
+import thuongDangDemo from "../../../../packages/themes/thuong-dang/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
 import vuonTrangDemo from "../../../../packages/themes/vuon-trang/demo.json";
 
@@ -48,13 +48,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: damSenDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/dam-sen/",
     preview: "/_e/themes/dam-sen/images/xem-truoc.jpg",
-  },
-  "den-keo-quan": {
-    id: "den-keo-quan",
-    theme: denKeoQuanTheme as unknown as ThemeSpec,
-    demo: denKeoQuanDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/den-keo-quan/",
-    preview: "/_e/themes/den-keo-quan/images/xem-truoc.jpg",
   },
   "duong-ruoc-dau": {
     id: "duong-ruoc-dau",
@@ -139,6 +132,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: thiepNoiDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thiep-noi/",
     preview: "/_e/themes/thiep-noi/images/xem-truoc.jpg",
+  },
+  "thuong-dang": {
+    id: "thuong-dang",
+    theme: thuongDangTheme as unknown as ThemeSpec,
+    demo: thuongDangDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/thuong-dang/",
+    preview: "/_e/themes/thuong-dang/images/xem-truoc.jpg",
   },
   "vuon-trang": {
     id: "vuon-trang",

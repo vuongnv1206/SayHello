@@ -31,7 +31,7 @@ Cả 16 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hi
 | Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
-| Đèn Kéo Quân `den-keo-quan` | Vuốt xoay đèn kéo quân thắp nến | `dem-ram`, `son-then`, `giay-nga` |
+| Lễ Thượng Đăng `thuong-dang` | Chạm thắp đôi đèn long phụng; lửa dẫn đường dọc thiệp | `lua-nga`, `lua-ngoc`, `mo-ga` |
 | Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
 | Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
 | Biển Sớm `bien-som` | Sóng trào cuốn lời mời; vẽ lên cát | `binh-minh`, `ngoc-bich`, `hoang-hon` |
