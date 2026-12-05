@@ -1,0 +1,600 @@
+/* Hiên Hoa Giấy: tường vôi vàng nắng phố cổ, giàn hoa giấy hồng cam, cửa gỗ chớp xanh.
+   Mọi chuyển động nằm sau html:not([data-motion="lite"]). KHÔNG dùng màu tím. */
+.theme-hoa-giay { position: relative; background-color: var(--sh-bg); overflow-x: clip; }
+.theme-hoa-giay p { margin: 0; font-size: 16px; line-height: 1.65; }
+.theme-hoa-giay h1, .theme-hoa-giay .sh-scene h2, .theme-hoa-giay .sh-scene h3 { margin: 0; }
+.theme-hoa-giay figure { margin: 0; }
+
+/* ---------- Tranh art/*.webp theo 3 bảng màu ---------- */
+.theme-hoa-giay .hg-a { display: block; width: 100%; background-position: center; background-size: contain; background-repeat: no-repeat; pointer-events: none; }
+:where(.theme-hoa-giay .a-cong)  { aspect-ratio: 900 / 1260; }
+:where(.theme-hoa-giay .a-goc)   { aspect-ratio: 1; }
+:where(.theme-hoa-giay .a-bong)  { aspect-ratio: 1; }
+:where(.theme-hoa-giay .a-nhanh) { aspect-ratio: 900 / 220; }
+:where(.theme-hoa-giay .a-hy)    { aspect-ratio: 1; }
+:where(.theme-hoa-giay .a-den)   { aspect-ratio: 260 / 340; }
+
+.theme-hoa-giay {
+  --hg-u-tuong: url("art/tuong-nang-hoi-an.webp");
+  --hg-u-lang: url("art/lang-nang-hoi-an.webp");
+  --hg-u-cong: url("art/cong-nang-hoi-an.webp");
+  --hg-u-cua: url("art/cua-nang-hoi-an.webp");
+  --hg-u-gian: url("art/gian-nang-hoi-an.webp");
+  --hg-u-den: url("art/den-nang-hoi-an.webp");
+  --hg-u-goc: url("art/goc-nang-hoi-an.webp");
+  --hg-u-bong: url("art/bong-nang-hoi-an.webp");
+  --hg-u-nhanh: url("art/nhanh-nang-hoi-an.webp");
+  --hg-u-hy: url("art/hy-nang-hoi-an.webp");
+}
+html[data-topic="xom-hoa-cam"] .theme-hoa-giay {
+  --hg-u-tuong: url("art/tuong-xom-hoa-cam.webp");
+  --hg-u-lang: url("art/lang-xom-hoa-cam.webp");
+  --hg-u-cong: url("art/cong-xom-hoa-cam.webp");
+  --hg-u-cua: url("art/cua-xom-hoa-cam.webp");
+  --hg-u-gian: url("art/gian-xom-hoa-cam.webp");
+  --hg-u-den: url("art/den-xom-hoa-cam.webp");
+  --hg-u-goc: url("art/goc-xom-hoa-cam.webp");
+  --hg-u-bong: url("art/bong-xom-hoa-cam.webp");
+  --hg-u-nhanh: url("art/nhanh-xom-hoa-cam.webp");
+  --hg-u-hy: url("art/hy-xom-hoa-cam.webp");
+}
+html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
+  --hg-u-tuong: url("art/tuong-hien-hoa-trang.webp");
+  --hg-u-lang: url("art/lang-hien-hoa-trang.webp");
+  --hg-u-cong: url("art/cong-hien-hoa-trang.webp");
+  --hg-u-cua: url("art/cua-hien-hoa-trang.webp");
+  --hg-u-gian: url("art/gian-hien-hoa-trang.webp");
+  --hg-u-den: url("art/den-hien-hoa-trang.webp");
+  --hg-u-goc: url("art/goc-hien-hoa-trang.webp");
+  --hg-u-bong: url("art/bong-hien-hoa-trang.webp");
+  --hg-u-nhanh: url("art/nhanh-hien-hoa-trang.webp");
+  --hg-u-hy: url("art/hy-hien-hoa-trang.webp");
+}
+.theme-hoa-giay .a-cong  { background-image: var(--hg-u-cong); }
+.theme-hoa-giay .a-goc   { background-image: var(--hg-u-goc); }
+.theme-hoa-giay .a-bong  { background-image: var(--hg-u-bong); }
+.theme-hoa-giay .a-nhanh { background-image: var(--hg-u-nhanh); }
+.theme-hoa-giay .a-hy    { background-image: var(--hg-u-hy); }
+.theme-hoa-giay .a-den   { background-image: var(--hg-u-den); }
+
+/* ---------- Nền sáng tường vàng Hội An xuyên suốt (:nth-of-type(odd) vàng nắng ấm, :nth-of-type(even) kem vôi sáng) ---------- */
+.theme-hoa-giay .hg-bia,
+.theme-hoa-giay .sh-scene:nth-of-type(odd) {
+  --sh-bg: var(--hg-vai2);
+  --sh-ink: var(--hg-muc-chu);
+  --sh-ink-soft: #4e352c;
+  --sh-accent: var(--hg-muc);
+  --sh-accent-ink: #fffaf0;
+  --sh-soft: rgba(70, 56, 44, .28);
+  --hg-nhan: var(--hg-muc-nhan);
+  --hg-la: var(--hg-muc-la);
+  --hg-truoc: var(--hg-dam);
+  color: var(--sh-ink);
+  background-color: var(--hg-vai2);
+  background-image:
+    radial-gradient(92% 58% at 50% 30%, rgba(255, 252, 236, .52), transparent 72%),
+    repeating-linear-gradient(108deg, rgba(255, 250, 232, .14) 0 32px, transparent 32px 96px),
+    var(--hg-u-tuong);
+  background-size: 100% 100%, 100% 100%, 480px;
+}
+
+.theme-hoa-giay .sh-scene:nth-of-type(even) {
+  --sh-bg: #fbf4e2;
+  --sh-ink: var(--hg-muc-chu);
+  --sh-ink-soft: #4e352c;
+  --sh-accent: var(--hg-muc);
+  --sh-accent-ink: #fffaf0;
+  --sh-soft: rgba(70, 56, 44, .28);
+  --hg-nhan: var(--hg-muc-nhan);
+  --hg-la: var(--hg-muc-la);
+  --hg-truoc: var(--hg-dam);
+  color: var(--sh-ink);
+  background-color: #fbf4e2;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 244, .76), rgba(251, 244, 226, .68)),
+    var(--hg-u-tuong);
+  background-size: 100% 100%, 480px;
+}
+
+/* Mọi bảng vôi sáng #fffaf2 đặt lại mực đậm để đạt WCAG AA trên cả nền đậm lẫn sáng */
+.theme-hoa-giay :is(.hg-bang-voi, .sh-wish, .sh-cd .u, .hg-chan, .hg-hinh-vach figcaption) {
+  --sh-ink: var(--hg-muc-chu);
+  --sh-ink-soft: #4e352c;
+  --sh-accent: var(--hg-muc);
+  --sh-accent-ink: #fffaf0;
+  --sh-surface: #fffaf2;
+  --sh-soft: rgba(70, 56, 44, .28);
+  --hg-nhan: var(--hg-muc-nhan);
+  --hg-la: var(--hg-muc-la);
+  color: var(--sh-ink);
+}
+.theme-hoa-giay .sh-scene:nth-of-type(odd) :is(.hg-doi, .hg-tieu h2, .hg-ho-ten) {
+  text-shadow: 0 2px 14px rgb(0 20 18 / .55);
+}
+.theme-hoa-giay .sh-scene:nth-of-type(even) :is(.hg-doi, .hg-tieu h2, .hg-ho-ten),
+.theme-hoa-giay :is(.hg-bang-voi, .hg-chan) :is(.hg-doi, h2, h3) {
+  text-shadow: none;
+}
+
+/* ---------- Chữ & nút ---------- */
+.theme-hoa-giay .hg-kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; color: var(--hg-nhan); }
+.theme-hoa-giay .hg-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.22; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-doi i { font-style: normal; font-size: .68em; color: var(--hg-la); }
+.theme-hoa-giay .hg-ten { max-width: 100%; }
+.theme-hoa-giay .hg-tu { display: inline-block; max-width: 100%; }
+.theme-hoa-giay .sh-scene p.hg-am { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
+
+.theme-hoa-giay .hg-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 32px; border: 0; border-radius: 999px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 600 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; outline: 1.5px solid rgba(255, 240, 210, .72); outline-offset: -5px; box-shadow: 0 10px 20px -8px rgba(45, 18, 12, .6); }
+.theme-hoa-giay .hg-nut:focus-visible, .theme-hoa-giay .hg-bo-qua:focus-visible, .theme-hoa-giay .hg-keo:focus-visible, .theme-hoa-giay .hg-chep:focus-visible, .theme-hoa-giay .hg-nut-rung:focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 3px; }
+.theme-hoa-giay .hg-bo-qua { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--sh-ink); font: 500 14px var(--sh-font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ============ Tiêu đề lớn & dây hoa giấy tự vẽ ============ */
+.theme-hoa-giay .hg-tieu { display: grid; justify-items: center; gap: 6px; width: 100%; max-width: 540px; margin: 0 auto 26px; }
+.theme-hoa-giay .sh-scene .hg-tieu h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(38px, 10.4vw, 56px); line-height: 1.28; color: var(--sh-accent); }
+.theme-hoa-giay .hg-chi { display: block; width: 220px; }
+.theme-hoa-giay .hg-chi svg { display: block; width: 100%; fill: none; stroke: var(--hg-la); stroke-width: 2.2; stroke-linecap: round; }
+.theme-hoa-giay .hg-chi circle { fill: var(--sh-accent); stroke: none; }
+
+/* ============ CỔNG HIÊN TƯỜNG VÀNG + 2 CÁNH CỬA GỖ CHỚP 3D ============ */
+.theme-hoa-giay .hg-cong { position: relative; width: 100%; aspect-ratio: 900 / 1260; perspective: 1100px; }
+.theme-hoa-giay .hg-long {
+  position: absolute; left: 16.9%; width: 66.2%; top: 14.1%; height: 78.7%;
+  overflow: hidden; border-radius: 999px 999px 0 0;
+  background: radial-gradient(circle at 50% 34%, #fff7df, #f5d896 60%, #d49a4c);
+}
+.theme-hoa-giay .hg-long img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.theme-hoa-giay .hg-cong-hinh { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+
+.theme-hoa-giay .hg-cua {
+  position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 1;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .28);
+  pointer-events: none;
+}
+.theme-hoa-giay .hg-cua::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--hg-u-cua) center / 100% 100% no-repeat;
+}
+.theme-hoa-giay .hg-cua.trai { left: 0; transform-origin: left center; }
+.theme-hoa-giay .hg-cua.phai { right: 0; transform-origin: right center; }
+.theme-hoa-giay .hg-cua.phai::before { transform: scaleX(-1); }
+
+.theme-hoa-giay .hg-cong.da-mo .hg-cua.trai { transform: rotateY(-102deg); opacity: 0; }
+.theme-hoa-giay .hg-cong.da-mo .hg-cua.phai { transform: rotateY(102deg); opacity: 0; }
+
+/* ============ BÌA: xà gỗ hiên, giàn hoa treo trên đỉnh & 2 cánh cửa chớp 3D ============ */
+.theme-hoa-giay .hg-bia {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: 100%; height: 100%; min-height: 100svh;
+  padding: 20px 14px 12px; overflow: hidden; text-align: center;
+}
+.theme-hoa-giay .hg-bia::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 1;
+  background: linear-gradient(180deg, #7c4f2e, var(--hg-go) 65%, #2b180b);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .42);
+}
+.theme-hoa-giay .hg-nhanh-bia { position: absolute; top: -6px; width: min(46vw, 240px); pointer-events: none; z-index: 1; opacity: .94; }
+.theme-hoa-giay .hg-nhanh-bia.n1 { left: -24px; }
+.theme-hoa-giay .hg-nhanh-bia.n2 { right: -24px; scale: -1 1; }
+
+.theme-hoa-giay .hg-bia-ten { position: relative; z-index: 2; display: grid; justify-items: center; gap: 2px; width: 100%; padding-top: 12px; }
+.theme-hoa-giay .hg-bia-ten .hg-doi { flex-direction: column; align-items: center; font-size: clamp(32px, min(540px / var(--dai), 11vw, 6svh), 54px); }
+.theme-hoa-giay .hg-bia-khung { position: relative; z-index: 3; flex: none; width: min(84vw, 42svh, 420px); margin-block: -14px -12px; }
+
+/* Nút kéo mở cửa hiên (ẩn .sh-keo-goi do nhãn đã có ‹ ... › tránh đè chữ) */
+.theme-hoa-giay .hg-keo .sh-keo-goi { display: none; }
+.theme-hoa-giay .hg-keo {
+  position: absolute; left: 50%; top: 52%; z-index: 4;
+  transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 10px;
+  padding: 0; border: 0; background: none; cursor: grab; touch-action: none;
+}
+.theme-hoa-giay .hg-keo:active { cursor: grabbing; }
+.theme-hoa-giay .hg-keo-hy { width: 76px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.theme-hoa-giay .hg-keo b {
+  padding: 4px 16px; border-radius: 999px;
+  background-color: #fffaf2; color: var(--hg-muc);
+  font: 600 13px var(--sh-font-body); white-space: nowrap;
+  box-shadow: 0 8px 18px -6px rgba(10, 20, 18, .6);
+}
+
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-gate.is-open { opacity: 0; transition: opacity .45s ease; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia .hg-cua {
+  transition: transform .9s cubic-bezier(.45, 0, .25, 1), opacity .5s ease .45s;
+}
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia:not(.hg-mo) .hg-cua.trai {
+  transform: rotateY(calc(var(--keo, 0) * -68deg));
+}
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia:not(.hg-mo) .hg-cua.phai {
+  transform: rotateY(calc(var(--keo, 0) * 68deg));
+}
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia.hg-mo .hg-cua.trai { transform: rotateY(-106deg); opacity: 0; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia.hg-mo .hg-cua.phai { transform: rotateY(106deg); opacity: 0; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia.hg-mo .hg-keo { opacity: 0; scale: 1.25; transition: opacity .45s ease, scale .45s ease; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia .hg-bia-khung { translate: calc(var(--nx, 0) * 8px) calc(var(--ny, 0) * 5px); }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-bia .hg-nhanh-bia { transform-origin: 0 0; animation: hg-la 7s ease-in-out infinite alternate; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-keo-hy { animation: hg-tho-hy 2.8s ease-in-out infinite; }
+
+/* Bảng vôi vàng kem nẹp gỗ ở chân bìa */
+.theme-hoa-giay .hg-chan {
+  position: relative; z-index: 2;
+  display: grid; justify-items: center; gap: 2px;
+  width: min(100%, 430px); padding: 10px 14px 8px;
+  border-radius: 6px 6px 16px 16px; background-color: #fffaf2;
+  border: 2px solid var(--sh-foil);
+  box-shadow: inset 0 0 0 4px #f7e6c4, 0 18px 30px -18px rgba(10, 20, 18, .68);
+}
+.theme-hoa-giay .hg-bia-ngay { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; letter-spacing: .04em; }
+.theme-hoa-giay .hg-moi b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 25px; line-height: 1.2; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-chan p { line-height: 1.42; }
+.theme-hoa-giay .hg-hai-nut { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; margin-top: 4px; }
+
+/* ============ CÁC TẤM CẢNH HIÊN NẮNG PHỐ CỔ: XÀ GỖ & DIỀM NGÓI NỐI TẤM ============ */
+.theme-hoa-giay .sh-scene {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  min-height: 100svh; padding: 80px 18px 88px 58px; overflow: clip; text-align: center;
+}
+.theme-hoa-giay .sh-scene#mo-man { justify-content: center; padding: 14px 16px 92px; }
+.theme-hoa-giay .sh-scene:not(#mo-man)::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .28), transparent 7px),
+    repeating-linear-gradient(90deg, var(--hg-ngoi) 0 26px, #682818 26px 32px) top / 32px 7px repeat-x,
+    linear-gradient(180deg, var(--hg-go), #2d180a);
+}
+
+/* ============ CHẤT RIÊNG 2: GIÀN HOA GIẤY MỌC DÀI DỌC HIÊN KHI LƯỚT ============ */
+.theme-hoa-giay .hg-gian-leo {
+  position: absolute; left: 0; top: 100svh; width: 68px;
+  pointer-events: none; overflow: clip; z-index: 12;
+  transform-origin: 0 0;
+}
+.theme-hoa-giay .hg-gian-cot {
+  position: absolute; inset: 0;
+  clip-path: inset(0 0 calc((1 - var(--moc, 1)) * 100%) 0);
+}
+.theme-hoa-giay .hg-gian-day {
+  position: absolute; inset: 0;
+  background: var(--hg-u-gian) left top / 68px 250px repeat-y;
+  opacity: .98;
+}
+.theme-hoa-giay .hg-gian-la { position: absolute; inset: 0; }
+.theme-hoa-giay .hg-nhanh-leo {
+  position: absolute; left: 10px; top: var(--ty); width: 46px;
+  opacity: .25; scale: .45; transform-origin: 0 50%;
+}
+.theme-hoa-giay .hg-nhanh-leo.le { left: 18px; width: 40px; }
+.theme-hoa-giay .hg-nhanh-leo.da-no { opacity: 1; scale: 1; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-nhanh-leo {
+  transition: opacity .5s ease, scale .65s cubic-bezier(.2, 1.4, .4, 1);
+}
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-gian-leo.hg-rung {
+  animation: hg-rung-canh .85s cubic-bezier(.3, 1.4, .4, 1);
+}
+html:not([data-motion="lite"]) .theme-hoa-giay [data-rung-gian].hg-rung {
+  animation: hg-rung-nut .75s cubic-bezier(.3, 1.4, .4, 1);
+}
+
+/* Mưa hoa giấy 3 lá bắc rơi rộ khi khách chạm rung giàn */
+.theme-hoa-giay .hg-mua-hoa {
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 36;
+}
+.theme-hoa-giay .hg-mua-hoa i {
+  position: absolute; left: var(--x); top: -40px;
+  width: var(--sz); height: calc(var(--sz) * 1.15);
+  background: var(--c);
+  clip-path: polygon(50% 4%, 92% 30%, 74% 88%, 50% 66%, 26% 88%, 8% 30%);
+  box-shadow: 0 2px 6px rgba(56, 20, 12, .25);
+  animation: hg-mua-roi var(--dur) cubic-bezier(.35, .1, .55, .95) var(--delay) forwards;
+}
+html[data-fx="off"] .theme-hoa-giay .hg-mua-hoa { display: none !important; }
+
+/* ============ MÀN ĐẦU (#mo-man): cổng hiên mở cửa lộ ảnh cưới ============ */
+.theme-hoa-giay .hg-dau { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; width: 100%; max-width: 480px; }
+.theme-hoa-giay .hg-dau-khung { width: min(68vw, 35svh, 380px); }
+.theme-hoa-giay .hg-dau-chu { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; width: 100%; }
+.theme-hoa-giay .hg-dau-chu .hg-doi { flex-direction: column; align-items: center; font-size: clamp(30px, min(480px / var(--dai), 10.2vw), 48px); line-height: 1.08; }
+.theme-hoa-giay .hg-lich-dau { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.theme-hoa-giay .hg-lich-dau > span { min-width: 82px; padding: 4px 0; border-block: 1.5px solid var(--sh-foil); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.theme-hoa-giay .hg-lich-dau b { font-family: 'Cormorant Garamond', serif; font-size: 56px; line-height: 1; color: var(--sh-accent); }
+.theme-hoa-giay .hg-cho { display: inline-block; }
+.theme-hoa-giay .hg-dau-cta { margin-top: 6px; }
+
+/* ============ Bảng vôi đắp phào nổi phố cổ (#fffaf2 nẹp gỗ & viền gạch) ============ */
+.theme-hoa-giay .hg-bang-voi {
+  position: relative; width: min(100%, 460px); margin: 0 auto;
+  padding: 28px 20px 24px; background-color: #fffaf2;
+  border-radius: 6px;
+  border: 1.5px solid #c99538;
+  box-shadow: inset 0 0 0 6px #fffaf2, inset 0 0 0 7.5px rgba(182, 134, 52, .52), 0 22px 34px -22px rgba(15, 22, 18, .55);
+}
+
+/* ============ Lời mời, nút rung giàn hoa giấy ============ */
+.theme-hoa-giay .hg-khoi { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; width: 100%; max-width: 680px; }
+.theme-hoa-giay .hg-hy { width: 118px; }
+.theme-hoa-giay .hg-kinh b { display: block; margin: 4px 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.25; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-cap-ten { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .22em; font-family: 'Great Vibes', cursive; font-size: clamp(34px, 9.6vw, 52px); line-height: 1.3; color: var(--sh-accent); }
+.theme-hoa-giay .hg-cap-ten i { font-style: normal; font-size: .7em; color: var(--hg-la); }
+.theme-hoa-giay .hg-hai-ho { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%; margin-top: 10px; }
+.theme-hoa-giay .sh-scene .hg-ho h3 { margin-bottom: 4px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--hg-la); }
+.theme-hoa-giay .hg-que { font-size: 15px; opacity: .92; overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-tho { margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.6; max-width: 44ch; }
+
+.theme-hoa-giay .hg-tuong-tac { display: grid; justify-items: center; gap: 8px; margin-top: 14px; }
+.theme-hoa-giay .hg-nut-rung {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 26px; border-radius: 999px;
+  border: 2px solid var(--sh-accent); background-color: #fffaf2; color: var(--sh-accent);
+  font: 600 16px var(--sh-font-body); cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 12px 22px -14px rgba(32, 16, 8, .55);
+}
+.theme-hoa-giay .hg-icon-hoa {
+  width: 24px; height: 24px; flex: none;
+  background: var(--hg-u-bong) center / contain no-repeat;
+}
+.theme-hoa-giay .hg-goi-y-rung { font-size: 14px; max-width: 36ch; opacity: .9; }
+
+/* ============ Chú rể & Cô dâu: khung cửa sổ gỗ chớp mở nhìn ra sân nắng ============ */
+.theme-hoa-giay .hg-hai-nguoi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 46px; width: 100%; max-width: 520px; }
+.theme-hoa-giay .hg-nguoi { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; }
+.theme-hoa-giay .hg-khung-chan-dung { position: relative; width: min(74vw, 310px); }
+.theme-hoa-giay .hg-cua-so {
+  position: relative; padding: 10px 10px 16px;
+  background: linear-gradient(180deg, var(--hg-go), #3b2212);
+  border-radius: 6px;
+  box-shadow: 0 24px 38px -18px rgba(0, 16, 14, .75), inset 0 0 0 2px rgba(255, 224, 152, .35);
+}
+.theme-hoa-giay .hg-o-cua {
+  position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden;
+  border: 4px solid #fffaf2; border-radius: 2px; background: #fffaf2;
+}
+.theme-hoa-giay .hg-o-cua img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.theme-hoa-giay .hg-la-cua {
+  position: absolute; top: 8px; bottom: 14px; width: 22px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--hg-dam) 0 7px, rgba(0, 0, 0, .28) 7px 9px);
+  border: 1.5px solid rgba(255, 224, 152, .45);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .38);
+}
+.theme-hoa-giay .hg-la-cua.trai { left: -14px; border-radius: 3px 0 0 3px; }
+.theme-hoa-giay .hg-la-cua.phai { right: -14px; border-radius: 0 3px 3px 0; }
+.theme-hoa-giay .hg-be-cua {
+  display: block; height: 10px; margin: 10px -14px -16px; border-radius: 3px;
+  background: linear-gradient(180deg, #ebd2a2, #b89158);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, .4);
+}
+.theme-hoa-giay .hg-nguoi-chu { display: grid; justify-items: center; gap: 4px; max-width: 44ch; }
+.theme-hoa-giay .hg-nguoi-chu p { text-wrap: balance; }
+.theme-hoa-giay .hg-ho-ten { font-family: 'Great Vibes', cursive; font-size: clamp(34px, 9vw, 48px); line-height: 1.32; color: var(--sh-accent); overflow-wrap: anywhere; }
+
+/* ============ Thời gian và địa điểm: thẻ gỗ treo đèn lồng Hội An ============ */
+.theme-hoa-giay .hg-ds-le { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 68px 28px; width: 100%; max-width: 980px; margin-top: 34px; }
+.theme-hoa-giay .hg-buoi-le { display: flex; width: min(100%, 440px); }
+.theme-hoa-giay .hg-le-the { display: grid; align-content: start; justify-items: center; gap: 4px; padding-top: 56px; overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-den-treo { position: absolute; left: 50%; top: -54px; translate: -50% 0; width: 72px; pointer-events: none; z-index: 2; }
+.theme-hoa-giay .sh-scene .hg-le-the h3 { position: relative; font-family: 'Cormorant Garamond', serif; font-size: 27px; line-height: 1.3; color: var(--sh-accent); }
+.theme-hoa-giay .hg-le-the p.hg-gio { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 700; line-height: 1.15; }
+.theme-hoa-giay .hg-thu-ngay { font-weight: 600; }
+.theme-hoa-giay .hg-noi-le { margin-top: 8px; font-weight: 600; }
+.theme-hoa-giay .hg-lien { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.theme-hoa-giay .hg-lien a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--sh-accent); border-radius: 999px; color: var(--sh-accent); font-size: 15px; font-weight: 600; text-decoration: none; }
+.theme-hoa-giay .hg-lien a.di { background: var(--sh-accent); color: var(--sh-accent-ink); }
+
+/* ============ Lịch & đồng hồ nắng ============ */
+.theme-hoa-giay .hg-lich { width: min(100%, 420px); padding: 48px 20px 26px; }
+.theme-hoa-giay .hg-can-treo {
+  position: absolute; left: 4%; top: -38px; width: 92%;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.theme-hoa-giay .sh-scene .sh-cal { width: 100%; max-width: none; }
+.theme-hoa-giay .sh-scene .sh-cal figcaption { margin: 4px 0 12px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--sh-accent); }
+.theme-hoa-giay .sh-scene .sh-cal-grid { width: 100%; position: relative; font-size: 16px; }
+.theme-hoa-giay .sh-scene .sh-cal-grid b { font-size: 13px; opacity: 1; color: var(--hg-la); }
+.theme-hoa-giay .sh-scene .sh-cal-grid .is-day i { width: 40px; height: 40px; font-size: 17px; border-radius: 50%; outline: 2px dashed var(--sh-accent); outline-offset: 3px; }
+.theme-hoa-giay .hg-dem { display: grid; justify-items: center; gap: 14px; margin-top: 34px; }
+.theme-hoa-giay .sh-scene .sh-cd { gap: 10px; }
+.theme-hoa-giay .sh-scene .sh-cd .u {
+  width: 76px; height: 76px; display: grid; place-content: center; gap: 0;
+  border-radius: 12px; background: #fffaf2;
+  box-shadow: inset 0 0 0 2px #c99538, 0 10px 18px -6px rgba(10, 20, 18, .5);
+}
+.theme-hoa-giay .sh-scene .sh-cd b { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1; color: var(--sh-accent); }
+.theme-hoa-giay .sh-scene .sh-cd span { font-size: 13px; opacity: 1; }
+
+/* ============ Album ảnh cưới: ô vách tường nắng phố cổ ============ */
+.theme-hoa-giay .hg-album-san { display: grid; gap: 44px; justify-items: center; width: 100%; max-width: 1060px; }
+.theme-hoa-giay .hg-o-vach { width: min(100%, 400px, 66svh); }
+.theme-hoa-giay .hg-hinh-vach {
+  position: relative; padding: 12px;
+  background: linear-gradient(180deg, var(--hg-go), #382010);
+  border-radius: 4px;
+  box-shadow: 0 22px 34px -18px rgba(16, 12, 8, .58);
+}
+.theme-hoa-giay .hg-long-vach { overflow: hidden; border: 4px solid #fffaf2; background: #fffaf2; }
+.theme-hoa-giay .hg-long-vach img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.theme-hoa-giay .hg-hinh-vach figcaption {
+  margin-top: 8px; padding: 6px 10px; background: #fffaf2; border-radius: 3px;
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px;
+}
+
+/* ============ Form hồi âm, Mừng cưới khay sơn mài, Sổ lời chúc, Lời cảm ơn ============ */
+.theme-hoa-giay .hg-phieu { padding: 28px 20px 24px; text-align: left; }
+.theme-hoa-giay .hg-phieu .sh-form { position: relative; }
+.theme-hoa-giay .sh-scene .sh-form :is(input:not([type=radio]):not([type=checkbox]), select, textarea) { background-color: #ffffff; border-radius: 10px; color: var(--hg-muc-chu); }
+.theme-hoa-giay .sh-scene .sh-form :is(input, textarea)::placeholder { color: #5c4236; opacity: 1; }
+.theme-hoa-giay .sh-scene .sh-choice span, .theme-hoa-giay .sh-scene .sh-pick span { border-radius: 999px; background-color: #ffffff; color: var(--hg-muc-chu); font-size: 16px; }
+.theme-hoa-giay .sh-scene .sh-choice input:checked + span, .theme-hoa-giay .sh-scene .sh-pick input:checked + span { background-color: var(--hg-la); color: #fffaf0; }
+.theme-hoa-giay .sh-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.theme-hoa-giay .sh-scene .sh-msg { text-align: center; font-weight: 600; }
+
+.theme-hoa-giay .hg-ds-khay { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; width: 100%; margin-top: 14px; }
+.theme-hoa-giay .hg-khay {
+  display: grid; justify-items: center; align-content: start; gap: 4px;
+  width: min(100%, 340px); margin: 0; padding: 28px 18px 22px;
+  border-radius: 12px; border: 3px solid var(--hg-go); overflow-wrap: anywhere;
+}
+.theme-hoa-giay .hg-ne-dong {
+  width: 64px; height: 6px; margin-bottom: 8px; border-radius: 999px;
+  background: linear-gradient(90deg, #b88322, #fae29e, #b88322);
+}
+.theme-hoa-giay .sh-scene .hg-khay h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 32px; line-height: 1.3; color: var(--sh-accent); }
+.theme-hoa-giay .hg-qr { position: relative; width: 190px; height: 190px; padding: 6px; background: #fff; border-radius: 8px; object-fit: contain; }
+.theme-hoa-giay .hg-khay p.hg-stk { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; letter-spacing: .06em; }
+.theme-hoa-giay .hg-chep { position: relative; min-height: 44px; margin: 8px 0 4px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background: transparent; color: var(--sh-accent); font: 600 15px var(--sh-font-body); cursor: pointer; }
+
+.theme-hoa-giay .sh-scene .sh-wishes { gap: 16px; width: min(100%, 460px); margin: 22px auto 0; }
+.theme-hoa-giay .sh-scene .sh-wish { padding: 18px 18px 14px; text-align: left; background: #fffaf2; border: 1.5px solid #c99538; border-radius: 8px; overflow-wrap: anywhere; }
+.theme-hoa-giay .sh-scene .sh-wish b { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--sh-accent); }
+
+.theme-hoa-giay .hg-cuoi { width: min(82%, 340px, 46svh); margin: 0 auto 22px; padding: 10px; background: linear-gradient(180deg, var(--hg-go), #382010); border-radius: 4px; box-shadow: 0 22px 34px -18px rgba(0, 14, 12, .62); }
+.theme-hoa-giay .hg-hy-nho { width: 96px; margin: 0 auto 8px; }
+.theme-hoa-giay #cam-on .hg-loi { max-width: 580px; text-wrap: balance; }
+.theme-hoa-giay .hg-ky { margin-top: 18px; font-size: clamp(36px, min(480px / var(--dai), 11vw), 58px); }
+.theme-hoa-giay .hg-ngay-ket { margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; }
+
+/* ============ Màn thấp (320×568) ============ */
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .theme-hoa-giay .hg-bia { padding: 10px 10px 6px; }
+  .theme-hoa-giay .hg-bia-ten { padding-top: 6px; }
+  .theme-hoa-giay .hg-bia-ten .hg-doi { font-size: min(430px / var(--dai), 27px); line-height: 1.15; }
+  .theme-hoa-giay .hg-bia-khung { width: min(68vw, 31svh); margin-block: -10px -8px; }
+  .theme-hoa-giay .hg-keo-hy { width: 54px; }
+  .theme-hoa-giay .hg-chan { gap: 0; padding: 6px 10px 4px; }
+  .theme-hoa-giay .hg-bia-ngay { font-size: 17px; }
+  .theme-hoa-giay .hg-moi b { font-size: 20px; }
+  .theme-hoa-giay .hg-chan p { font-size: 14px; line-height: 1.32; }
+  .theme-hoa-giay .hg-hai-nut { margin-top: 2px; column-gap: 8px; }
+  .theme-hoa-giay .hg-nut { min-height: 44px; padding: 0 24px; font-size: 15px; }
+  .theme-hoa-giay .hg-bo-qua { min-height: 36px; font-size: 13px; }
+  .theme-hoa-giay .sh-scene#mo-man { padding-top: 14px; }
+  .theme-hoa-giay .hg-dau-khung { width: min(64vw, 34svh); }
+  .theme-hoa-giay .sh-scene .sh-cd .u { width: 62px; height: 62px; }
+  .theme-hoa-giay .sh-scene .sh-cd b { font-size: 23px; }
+}
+@media (max-width: 360px) {
+  .theme-hoa-giay .hg-gian-leo { width: 26px; }
+  .theme-hoa-giay .hg-gian-day { background-size: 46px 180px; }
+  .theme-hoa-giay .hg-nhanh-leo { width: 22px; left: 2px; }
+  .theme-hoa-giay .sh-scene:not(#mo-man) { padding-left: 30px; padding-right: 14px; }
+  .theme-hoa-giay .hg-khung-chan-dung { width: min(74vw, 250px); }
+}
+
+/* ============ MÁY TÍNH (1573×835 và màn ngang >= 900px) ============ */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-hoa-giay .hg-nhanh-bia { width: min(26vw, 340px); }
+  .theme-hoa-giay .hg-bia {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    grid-template-rows: 1fr auto auto 1fr; column-gap: 44px; padding: 20px 6vw;
+  }
+  .theme-hoa-giay .hg-bia-khung {
+    grid-column: 1; grid-row: 1 / -1; justify-self: end; align-self: center;
+    width: min(44vw, 72svh); margin: 0;
+  }
+  .theme-hoa-giay .hg-bia-ten { grid-column: 2; grid-row: 2; padding-top: 0; }
+  .theme-hoa-giay .hg-bia-ten .hg-doi { font-size: min(880px / var(--dai), 9.4svh); }
+  .theme-hoa-giay .hg-bia-ten .hg-kicker { font-size: 16px; }
+  .theme-hoa-giay .hg-chan { grid-column: 2; grid-row: 3; justify-self: center; width: min(100%, 510px); margin-top: 18px; padding: 20px 24px 16px; gap: 6px; }
+  .theme-hoa-giay .hg-chan p { font-size: 18px; }
+  .theme-hoa-giay .hg-chan .hg-bia-ngay { font-size: 28px; }
+  .theme-hoa-giay .hg-moi b { font-size: 36px; }
+  .theme-hoa-giay .hg-chan .hg-nut { min-height: 54px; padding: 0 48px; font-size: 18px; }
+  .theme-hoa-giay .hg-hai-nut { flex-direction: column; }
+
+  .theme-hoa-giay .hg-gian-leo { width: 118px; }
+  .theme-hoa-giay .hg-gian-day { background-size: 118px 430px; }
+  .theme-hoa-giay .hg-nhanh-leo { left: 20px; width: 72px; }
+  .theme-hoa-giay .hg-nhanh-leo.le { left: 34px; width: 64px; }
+
+  .theme-hoa-giay .sh-scene { padding: 110px 64px 120px 128px; }
+  .theme-hoa-giay .sh-scene#mo-man { justify-content: center; padding: 30px 6vw; }
+  .theme-hoa-giay .hg-dau { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1280px; }
+  .theme-hoa-giay .hg-dau-khung { width: min(44vw, 72svh); justify-self: end; margin: 0; }
+  .theme-hoa-giay .hg-dau-chu { margin: 0; width: min(100%, 540px); justify-self: center; padding: 24px 20px; gap: 14px; }
+  .theme-hoa-giay .hg-dau-chu .hg-doi { font-size: clamp(48px, min(780px / var(--dai), 9svh), 82px); }
+
+  .theme-hoa-giay .sh-scene p { font-size: 18px; }
+  .theme-hoa-giay .sh-scene p.hg-kicker { font-size: 15px; }
+  .theme-hoa-giay .hg-tieu { max-width: 780px; margin-bottom: 38px; }
+  .theme-hoa-giay .sh-scene .hg-tieu h2 { font-size: clamp(54px, 5vw, 76px); }
+
+  .theme-hoa-giay .hg-khoi { max-width: 960px; gap: 18px; }
+  .theme-hoa-giay .hg-hy { width: 150px; }
+  .theme-hoa-giay .hg-cap-ten { font-size: 62px; }
+  .theme-hoa-giay .hg-hai-ho { gap: 34px; }
+  .theme-hoa-giay .hg-hai-ho .hg-bang-voi { max-width: none; width: 100%; }
+
+  /* Ảnh chân dung trên máy tính >= 380px */
+  .theme-hoa-giay .hg-hai-nguoi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; max-width: 1180px; }
+  .theme-hoa-giay .hg-khung-chan-dung { width: min(36vw, 480px, 64svh); }
+  .theme-hoa-giay .hg-la-cua { width: 32px; }
+  .theme-hoa-giay .hg-la-cua.trai { left: -24px; }
+  .theme-hoa-giay .hg-la-cua.phai { right: -24px; }
+  .theme-hoa-giay .sh-scene .hg-nguoi-chu .hg-ho-ten { font-size: clamp(40px, 3.2vw, 54px); }
+
+  .theme-hoa-giay .hg-ds-le { max-width: 1140px; gap: 56px 44px; }
+  .theme-hoa-giay .hg-buoi-le { width: min(100%, 500px); }
+  .theme-hoa-giay .hg-le-the { max-width: none; width: 100%; padding-top: 68px; }
+  .theme-hoa-giay .hg-den-treo { width: 88px; top: -64px; }
+  .theme-hoa-giay .hg-le-the p.hg-gio { font-size: 60px; }
+  .theme-hoa-giay .sh-scene .hg-le-the h3 { font-size: 32px; }
+
+  .theme-hoa-giay .hg-lich { width: min(100%, 560px); padding: 62px 32px 32px; }
+  .theme-hoa-giay .sh-scene .sh-cal-grid { font-size: 19px; }
+  .theme-hoa-giay .sh-scene .sh-cd .u { width: 104px; height: 104px; }
+  .theme-hoa-giay .sh-scene .sh-cd b { font-size: 44px; }
+  .theme-hoa-giay .sh-scene .sh-cd span { font-size: 15px; }
+
+  .theme-hoa-giay .hg-album-san { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 44px; }
+  .theme-hoa-giay .hg-o-vach { width: min(100%, 480px); }
+  .theme-hoa-giay .hg-phieu { max-width: 620px; padding: 44px 42px 36px; }
+  .theme-hoa-giay .hg-khay { width: min(100%, 400px); }
+  .theme-hoa-giay .hg-qr { width: 240px; height: 240px; }
+  .theme-hoa-giay .sh-scene .sh-wishes { width: min(100%, 640px); }
+  .theme-hoa-giay .hg-cuoi { width: min(86%, 420px, 54svh); }
+  .theme-hoa-giay .sh-scene .hg-ky { font-size: 66px; }
+}
+
+/* ============ Hạt rơi, nút nổi ============ */
+.theme-hoa-giay .sh-roi i { border-radius: 62% 38% 62% 38%; box-shadow: 0 1px 3px rgba(60, 22, 16, .35); opacity: .92; }
+.theme-hoa-giay .sh-quick-btn, .theme-hoa-giay .sh-music, .theme-hoa-giay .sh-fx-btn { border-color: var(--sh-foil); box-shadow: 0 8px 18px -8px rgba(15, 20, 18, .55); }
+.theme-hoa-giay .sh-quick-btn { background-color: var(--sh-panel); font-weight: 600; }
+
+/* ============ Chữ và khối vào khi lướt ============ */
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .hg-r.sh-hien { transition: opacity .4s ease var(--tre, 0ms), translate .8s cubic-bezier(.22, 1, .36, 1) var(--tre, 0ms), rotate .9s cubic-bezier(.3, 1.5, .5, 1) var(--tre, 0ms), scale .9s cubic-bezier(.3, 1.4, .5, 1) var(--tre, 0ms), clip-path 1.2s cubic-bezier(.4, .1, .3, 1) var(--tre, 0ms); }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .hg-r.sh-cho:not(.sh-hien) { opacity: 0; transition: none; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-len.sh-cho:not(.sh-hien) { translate: 0 calc(var(--tu, 1) * 30px); }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-trai.sh-cho:not(.sh-hien) { translate: -40px 0; rotate: -2.5deg; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-phai.sh-cho:not(.sh-hien) { translate: 40px 0; rotate: 2.5deg; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-xoay.sh-cho:not(.sh-hien) { translate: 0 calc(var(--tu, 1) * 40px); scale: .88; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-theu { clip-path: inset(-20% -6% -20% -6%); }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-theu.sh-cho:not(.sh-hien) { opacity: 1; clip-path: inset(-20% 96% -20% -6%); }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .r-khau.sh-cho:not(.sh-hien) { opacity: 1; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-chi path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease .2s; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-chi.sh-cho:not(.sh-hien) path { stroke-dashoffset: 1; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-scene .hg-o-cua img { animation: hg-tho 14s ease-in-out infinite alternate; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-den-treo { transform-origin: 50% 0; animation: hg-den-lac 5.4s ease-in-out infinite alternate; }
+html:not([data-motion="lite"]) .theme-hoa-giay .hg-khuat, html:not([data-motion="lite"]) .theme-hoa-giay .hg-khuat * { animation-play-state: paused !important; }
+html:not([data-motion="lite"]) .theme-hoa-giay h2.sh-dien { animation: hg-song .9s ease both; }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-cal.sh-dien .sh-cal-grid > * { animation: hg-nay .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.2s + var(--i, 0) * 20ms); }
+html:not([data-motion="lite"]) .theme-hoa-giay .sh-cd.sh-dien > .u { animation: hg-nay .75s cubic-bezier(.3, 1.6, .45, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+html:not([data-motion="lite"]) .theme-hoa-giay form.sh-dien > * { animation: hg-len .6s ease both; animation-delay: calc(var(--i, 0) * 90ms); }
+html:not([data-motion="lite"]) .theme-hoa-giay form.sh-xong { animation: hg-xong .7s ease; }
+.theme-hoa-giay .sh-scene .sh-btn { transition: transform .2s ease; }
+.theme-hoa-giay .sh-scene form.sh-san:not(.sh-dien) > * { transition: none; }
+
+@keyframes hg-tho-hy { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes hg-la { from { rotate: -2.4deg; } to { rotate: 2.8deg; } }
+@keyframes hg-den-lac { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes hg-tho { from { scale: 1; } to { scale: 1.07; } }
+@keyframes hg-rung-canh { 0%, 100% { translate: 0 0; rotate: 0deg; } 20% { translate: 4px 0; rotate: 1.2deg; } 45% { translate: -4px 0; rotate: -1deg; } 70% { translate: 2px 0; rotate: .6deg; } }
+@keyframes hg-rung-nut { 0%, 100% { rotate: 0deg; scale: 1; } 25% { rotate: -3deg; scale: 1.04; } 50% { rotate: 3deg; scale: 1.04; } 75% { rotate: -2deg; } }
+@keyframes hg-mua-roi {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(.8); }
+  12% { opacity: .95; }
+  88% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--dx), 106vh, 0) rotate(var(--rot)) scale(1.05); }
+}
+@keyframes hg-song { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes hg-nay { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes hg-len { from { translate: 0 18px; scale: .97; } to { translate: 0 0; scale: 1; } }
+@keyframes hg-xong { 35% { scale: .96; } 65% { scale: 1.025; } }

@@ -11,6 +11,10 @@ import duongRuocDauTheme from "../../../../packages/themes/duong-ruoc-dau/theme.
 import duongRuocDauDemo from "../../../../packages/themes/duong-ruoc-dau/demo.json";
 import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
 import gioLanhDemo from "../../../../packages/themes/gio-lanh/demo.json";
+import hoaGiayTheme from "../../../../packages/themes/hoa-giay/theme.js";
+import hoaGiayDemo from "../../../../packages/themes/hoa-giay/demo.json";
+import hopNhanTheme from "../../../../packages/themes/hop-nhan/theme.js";
+import hopNhanDemo from "../../../../packages/themes/hop-nhan/demo.json";
 import hyKhoiTheme from "../../../../packages/themes/hy-khoi/theme.js";
 import hyKhoiDemo from "../../../../packages/themes/hy-khoi/demo.json";
 import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
@@ -77,6 +81,20 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: gioLanhDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/gio-lanh/",
     preview: "/_e/themes/gio-lanh/images/xem-truoc.jpg",
+  },
+  "hoa-giay": {
+    id: "hoa-giay",
+    theme: hoaGiayTheme as unknown as ThemeSpec,
+    demo: hoaGiayDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hoa-giay/",
+    preview: "/_e/themes/hoa-giay/images/xem-truoc.jpg",
+  },
+  "hop-nhan": {
+    id: "hop-nhan",
+    theme: hopNhanTheme as unknown as ThemeSpec,
+    demo: hopNhanDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hop-nhan/",
+    preview: "/_e/themes/hop-nhan/images/xem-truoc.jpg",
   },
   "hy-khoi": {
     id: "hy-khoi",

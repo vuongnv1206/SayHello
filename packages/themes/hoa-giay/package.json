@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-hoa-giay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu hoa-giay",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}
