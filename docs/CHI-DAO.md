@@ -180,8 +180,12 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 
 ## 05/12/2026: chủ dự án góp ý đợt mẫu mới
 
-- Cánh hoa né con trỏ quá mạnh: đã giảm (`touch.js`, chỉ dạt nhẹ trong bán kính 64px).
+- Va chạm cánh hoa: lần đầu quá mạnh, giảm xuống thì quá nhẹ; nay ở mức giữa và chủ dự án thấy ổn; chủ dự án chốt: hạt bị đẩy thì trôi tiếp tự nhiên, **không quay về chỗ cũ** (`touch.js`: có đà rồi chậm dần, giữ vị trí mới tới hết vòng rơi).
+- Chủ dự án khen **Biển Sớm** sau khi có mạch chuyện: mỗi mẫu nên có một hoặc nhiều thứ sáng tạo, đặc biệt như vậy.
+- **Cần làm lại, mỗi mẫu một mạch chuyện riêng:** `hop-nhan` (chế tác đôi nhẫn), `thiep-noi` (một cuốn sách nổi lật trang), `cua-dong-duong` (đi qua ngôi nhà cưới), `hoa-giay` (dựng rạp trước hiên), `thanh-duong` (đôi bồ câu mang nhẫn), `theu-tay` (một sợi chỉ thêu suốt thiệp).
 - Chạm ảnh phải xem được ảnh lớn, kể cả khi cặp đôi nhiều ảnh: thêm trình xem chung (`client/photos.js`), vuốt qua từng tấm; ảnh mẫu không xếp lên trang vẫn nằm trong trình xem, kèm nút "Xem tất cả N ảnh". Cặp đôi **chưa tải được ảnh riêng** (thiệp thật dùng ảnh của mẫu).
+- **Lời chúc nổi** góc trái màn hình (`client/loi-noi.js`), chủ dự án đồng ý 05/12; tắt theo nút ✦; thiệp mẫu chiếu vài lời ví dụ, thiệp thật chỉ chiếu lời của khách.
+- **Album ảnh cưới** theo mẫu chủ dự án gửi và khen: một ảnh lớn, dải ảnh nhỏ bên dưới, chạm xem toàn màn hình; thêm tự chuyển chậm, vuốt đổi ảnh. Làm ở bộ máy (`client/photos.js`, cảnh có `data-album`), áp cho mọi mẫu.
 - **Lễ Thượng Đăng bị bỏ** ("nhìn như cái bàn thờ"): đã xoá mẫu, không dựng lại ý tưởng giống bàn thờ.
 - Chỉ Trầu Cau và Cổng Lá Dừa được khen sáng tạo. Mẫu cần **một mạch chuyện chạy suốt thiệp**, không chỉ đổi cảnh theo lượt lướt.
 - **Biển Sớm** có mạch chuyện chạy suốt (`duong-di.js`): dải bờ biển ở mép trên, chú rể và cô dâu đi từ hai đầu, gặp nhau ở cảnh hai người, cùng tới cổng hoa ở cảnh cảm ơn, mặt trời đi theo; khách nhận lời thì có thêm người đứng chờ, gửi lời chúc thì chai nổi trên biển.

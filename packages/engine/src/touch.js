@@ -15,7 +15,7 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
   if (ctx.reduced || ctx.data?.effects === false || typeof document === 'undefined' || !document.body?.animate) return () => {};
   const path = TOUCH_SHAPES[shape] || TOUCH_SHAPES.canh;
   const palette = colors?.length ? colors : ['#e9c474', '#f6a8b8', '#fff2c8'];
-  const live = new Set(), dodged = new WeakMap();
+  const live = new Set();
   let off = false, last = { x: 0, y: 0, t: 0 }, n = 0;
   const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -50,18 +50,47 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
     el.animate([{ transform: 'scale(.1)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 700, easing: 'ease-out' }).onfinish = () => { el.remove(); live.delete(el); };
   };
 
-  // Hoa, giấy, bọt đang rơi (ambient) dạt ra khỏi con trỏ
+  // Hoa, giấy, bọt đang rơi (ambient) bị con trỏ thổi đi như gặp làn gió: có đà rồi chậm dần, và cứ thế
+  // rơi tiếp từ chỗ mới, không quay về đường cũ. Hết một vòng rơi (hạt đã ra khỏi màn) thì mới tính lại.
+  // Chỉ chạm vào `translate` và `scale`, đường rơi (transform) giữ nguyên.
+  const wind = new Map(), moving = new Set();
+  let frame = 0, then = 0;
+  const keep = (v, max) => Math.max(-max, Math.min(max, v));
+  const drift = now => {
+    const dt = Math.min(.05, (now - then) / 1000 || .016);
+    then = now;
+    const fade = Math.exp(-dt / .55), chase = 1 - Math.exp(-dt / .14);
+    for (const el of moving) {
+      const s = wind.get(el);
+      if (!s || !el.isConnected) { moving.delete(el); wind.delete(el); continue; }
+      s.wx *= fade; s.wy *= fade;
+      s.vx += (s.wx - s.vx) * chase; s.vy += (s.wy - s.vy) * chase;
+      s.x = keep(s.x + s.vx * dt, 240); s.y = Math.max(-80, Math.min(170, s.y + s.vy * dt));
+      const speed = Math.hypot(s.vx, s.vy);
+      el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`;
+      el.style.scale = (1 + Math.min(.1, speed / 1400)).toFixed(3);
+      if (speed + Math.hypot(s.wx, s.wy) < 3) { el.style.scale = ''; moving.delete(el); }
+    }
+    frame = moving.size ? requestAnimationFrame(drift) : 0;
+  };
   const dodge = (x, y) => {
+    if (typeof requestAnimationFrame !== 'function') return;
     for (const el of document.querySelectorAll('.sh-roi i')) {
       const r = el.getBoundingClientRect();
       const dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y, far = Math.hypot(dx, dy);
-      if (far > 64 || performance.now() - (dodged.get(el) ?? -Infinity) < 900) continue;
-      dodged.set(el, performance.now());
-      // chỉ dạt nhẹ như có làn gió, rồi trôi về đường rơi cũ
-      const k = (10 + (1 - far / 64) * 18) / (far || 1);
-      el.animate([{ translate: '0 0' }, { translate: `${(dx * k).toFixed(0)}px ${(dy * k).toFixed(0)}px`, offset: .35 }, { translate: '0 0' }], { duration: 1600, easing: 'ease-in-out' });
+      if (far > 105) continue;
+      const s = wind.get(el) || { x: 0, y: 0, vx: 0, vy: 0, wx: 0, wy: 0 };
+      // càng sát con trỏ gió càng mạnh, hơi hất lên
+      const force = 70 + (1 - far / 105) * 110, wx = dx / (far || 1) * force, wy = dy / (far || 1) * force - 12;
+      if (Math.hypot(wx, wy) > Math.hypot(s.wx, s.wy)) { s.wx = wx; s.wy = wy; }
+      wind.set(el, s);
+      moving.add(el);
     }
+    if (moving.size && !frame) { then = performance.now(); frame = requestAnimationFrame(drift); }
   };
+  const reset = el => { el.style.translate = ''; el.style.scale = ''; wind.delete(el); moving.delete(el); };
+  const again = e => { if (wind.has(e.target)) reset(e.target); };
+  const calm = () => { if (frame) cancelAnimationFrame(frame); frame = 0; for (const el of [...wind.keys()]) reset(el); };
 
   const quiet = e => off || ctx.reduced || ctx.root?.dataset?.fx === 'off' || e.target?.closest?.('input, textarea, select');
   // Trên bìa chỉ bung khi chạm, không rắc vệt theo tay kéo để không rối cử chỉ mở thiệp
@@ -87,10 +116,13 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
   };
   const events = [['pointermove', onMove], ['touchmove', onTouch], ['pointerdown', onDown]];
   for (const [name, fn] of events) addEventListener(name, fn, { passive: true });
+  addEventListener('animationiteration', again, true);
   const stop = () => {
     off = true;
     for (const [name, fn] of events) removeEventListener(name, fn);
     live.forEach(el => el.remove()); live.clear();
+    removeEventListener('animationiteration', again, true);
+    calm();
   };
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') stop(); });
   return stop;

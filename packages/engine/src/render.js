@@ -79,7 +79,7 @@ export function renderDocument(theme, invite, opts = {}) {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
     const body = s.render(ctx);
     if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp">${body}</div>`;
-    return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}" tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
+    return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
   });
 
   const clientTopics = variants.map(v => ({

@@ -87,6 +87,8 @@ export function bindPhotos(data, ctx, doc = document) {
     if (i >= 0) { e.preventDefault(); open(i); }
   });
 
+  const coAlbum = albumLon(doc, ctx, list, indexOf, open);
+
   const shown = new Set();
   let last = null;
   for (const img of doc.querySelectorAll('.sh-scene img')) {
@@ -102,7 +104,7 @@ export function bindPhotos(data, ctx, doc = document) {
   // Còn ảnh chưa xếp lên trang thì mở lối xem hết, đặt cuối cảnh có ảnh sau cùng
   const first = list.findIndex((_, i) => !shown.has(i));
   const scene = last?.closest('.sh-scene');
-  if (scene && first >= 0) {
+  if (!coAlbum && scene && first >= 0) {
     const more = doc.createElement('button');
     more.type = 'button';
     more.className = 'sh-xem-het';
@@ -111,3 +113,86 @@ export function bindPhotos(data, ctx, doc = document) {
     scene.append(more);
   }
 }
+
+// Album ảnh cưới: một ảnh lớn, dải ảnh nhỏ bên dưới, vuốt để đổi, chạm ảnh lớn để xem toàn màn hình.
+// Thay phần xếp ảnh của cảnh album ở mọi mẫu, gom đủ mọi ảnh của thiệp. Ảnh tự chuyển chậm khi đang
+// nhìn tới, khách chạm vào là dừng tự chuyển. Bản đứng yên: không tự chuyển, không phóng.
+function albumLon(doc, ctx, list, indexOf, open) {
+  const scene = doc.querySelector('.sh-scene[data-album]');
+  const imgs = scene ? [...scene.querySelectorAll('img')].filter(img => indexOf(img) >= 0) : [];
+  if (!imgs.length || list.length < 2) return false;
+  // khối bọc riêng từng ảnh: leo lên tới khi chạm vùng chung với ảnh khác hoặc với tiêu đề
+  const khoi = imgs.map(img => {
+    let el = img;
+    while (el.parentElement !== scene) {
+      const cha = el.parentElement;
+      if (imgs.some(x => x !== img && cha.contains(x)) || cha.querySelector('h1, h2, h3')) break;
+      el = cha;
+    }
+    return el;
+  });
+  const box = doc.createElement('div');
+  box.className = 'sh-album';
+  box.setAttribute('data-no-zoom', '');
+  box.innerHTML = `<button type="button" class="sh-album-lon" aria-label="Xem ảnh toàn màn hình"></button>
+<div class="sh-album-dai" role="group" aria-label="Chọn ảnh"></div>
+<p class="sh-album-goi">Chạm vào ảnh để xem toàn màn hình</p>`;
+  const lon = box.querySelector('.sh-album-lon'), dai = box.querySelector('.sh-album-dai');
+  const anh = list.map((src, i) => {
+    const a = doc.createElement('img');
+    a.alt = `Ảnh cưới ${i + 1} trên ${list.length}`;
+    a.dataset.src = src;
+    a.draggable = false;
+    lon.append(a);
+    return a;
+  });
+  const nho = list.map((src, i) => {
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Ảnh ${i + 1}`);
+    const a = doc.createElement('img');
+    a.src = src; a.alt = ''; a.loading = 'lazy';
+    b.append(a);
+    b.addEventListener('click', () => { dung(); show(i); });
+    dai.append(b);
+    return b;
+  });
+  const nap = i => { const a = anh[(i + list.length) % list.length]; if (!a.getAttribute('src')) a.src = a.dataset.src; };
+  let at = -1, hen = 0, thay = false, khach = false;
+  const show = i => {
+    const moi = (i + list.length) % list.length;
+    if (moi === at) return;
+    nap(moi); nap(moi + 1); nap(moi - 1);
+    anh[at]?.classList.remove('on');
+    nho[at]?.removeAttribute('aria-current');
+    at = moi;
+    anh[at].classList.add('on');
+    nho[at].setAttribute('aria-current', 'true');
+    // chỉ cuộn dải ảnh nhỏ, không kéo cả trang
+    dai.scrollTo({ left: nho[at].offsetLeft - (dai.clientWidth - nho[at].offsetWidth) / 2, behavior: ctx.reduced ? 'auto' : 'smooth' });
+  };
+  const lap = () => {
+    clearTimeout(hen);
+    box.classList.toggle('tu-chay', thay && !khach && !ctx.reduced);
+    if (!thay || khach || ctx.reduced) return;
+    hen = setTimeout(() => { if (!doc.hidden && !doc.querySelector('dialog.sh-xem[open]')) show(at + 1); lap(); }, 4200);
+  };
+  const dung = () => { khach = true; lap(); };
+  let x0 = null, vuot = false;
+  lon.addEventListener('pointerdown', e => { x0 = e.clientX; vuot = false; });
+  lon.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 36) { vuot = true; dung(); show(at + (dx < 0 ? 1 : -1)); }
+  });
+  lon.addEventListener('click', () => { if (vuot) { vuot = false; return; } dung(); open(at); });
+
+  khoi[0].before(box);
+  for (const el of khoi) { el.hidden = true; el.style.display = 'none'; }
+  show(Math.max(0, indexOf(imgs[0])));
+  if (globalThis.IntersectionObserver) new IntersectionObserver(es => { thay = es[0].isIntersecting; lap(); }, { threshold: .4 }).observe(lon);
+  ctx.on('motion', lap);
+  return true;
+}
+
