@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Danh mục 22 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 21 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 22 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 21 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -14,30 +14,29 @@ Toàn bộ 22 mẫu dưới đây đều được đồng bộ tự động qua 
 
 | # | Mẫu (`id`) | Layout · `gateMs` | Khoảnh khắc chữ ký (`moment`) | Bảng màu / Chủ đề (`3`) | Đặc điểm thẩm mỹ & tương tác nổi bật |
 |---|---|---|---|---|---|
-| 01 | **Mâm Quả** `mam-qua` | `scroll` · `700ms` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` | Tráp ăn hỏi phủ khăn đỏ mở ra giữa vòng lá, trầu cau dâng lên trong ánh vàng; đồ hoạ tráp đa lớp `art/*.webp`. |
-| 02 | **Phong Thư** `phong-thu` | `scroll` · `700ms` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` | Phong bì giấy ngà buộc lụa đóng dấu sáp; bẻ dấu, nắp phong bì lật mở và tờ thiệp rút lên giữa hoa. |
-| 03 | **Đầm Sen** `dam-sen` | `scroll` · `450ms` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` | Đầm sen sớm mai tông xanh ngọc; chạm mở, đoá sen nở từng lớp cánh (WebGL có card đồ hoạ, dự phòng tranh sen tĩnh khi không có GPU). |
-| 04 | **Hỷ Khối** `hy-khoi` | `custom` · `520ms` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` | Hai cánh cổng sơn son thếp vàng ghép chữ Song Hỷ, mở 3D kèm ánh sáng ấm và hoa giấy rơi. |
-| 05 | **Vườn Trắng** `vuon-trang` | `scroll` · `700ms` | Cổng vườn mở ra | `vuon-xanh`, `chieu-hong`, `dem-lam` | Cổng vườn sắt trắng uốn hoa mở 3D (`cong.js`), bảng lịch nối dây leo mềm mại. |
-| 06 | **Tháp Ly** `thap-ly` | `scroll` · `650ms` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` | Thiệp ép kim thắt nơ lụa; tháo nơ, hai cánh mở ra, champagne rót đầy 4 tầng tháp ly pha lê. |
-| 07 | **Khăn Voan** `khan-voan` | `scroll` · `540ms` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` | Lớp voan ren WebGL2 (`voan.js`, dự phòng `voan-doc.webp`) khép trước ảnh cưới rồi lượn sóng vén sang hai bên. |
-| 08 | **Đường Rước Dâu** `duong-ruoc-dau` | `scroll` · `700ms` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` | Bản đồ vẽ tay gấp nếp (`duong.js`, `art/*.webp`); dây tơ tuột, bản đồ bung ra, xe hoa chạy dọc hành trình tới tiệc cưới. |
-| 09 | **Giờ Lành** `gio-lanh` | `scroll` · `700ms` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` | Đĩa mặt trời thếp vàng xoay mở trong cửa trăng, cung giờ mặt trời tương tác theo giờ lễ. |
+| 1 | **Mâm Quả** `mam-qua` | `scroll` · `700ms` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` | Tráp ăn hỏi phủ khăn đỏ mở ra giữa vòng lá, trầu cau dâng lên trong ánh vàng; đồ hoạ tráp đa lớp `art/*.webp`. |
+| 2 | **Phong Thư** `phong-thu` | `scroll` · `700ms` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` | Phong bì giấy ngà buộc lụa đóng dấu sáp; bẻ dấu, nắp phong bì lật mở và tờ thiệp rút lên giữa hoa. |
+| 3 | **Đầm Sen** `dam-sen` | `scroll` · `450ms` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` | Đầm sen sớm mai tông xanh ngọc; chạm mở, đoá sen nở từng lớp cánh (WebGL có card đồ hoạ, dự phòng tranh sen tĩnh khi không có GPU). |
+| 4 | **Hỷ Khối** `hy-khoi` | `custom` · `520ms` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` | Hai cánh cổng sơn son thếp vàng ghép chữ Song Hỷ, mở 3D kèm ánh sáng ấm và hoa giấy rơi. |
+| 5 | **Vườn Trắng** `vuon-trang` | `scroll` · `700ms` | Cổng vườn mở ra | `vuon-xanh`, `chieu-hong`, `dem-lam` | Cổng vườn sắt trắng uốn hoa mở 3D (`cong.js`), bảng lịch nối dây leo mềm mại. |
+| 6 | **Tháp Ly** `thap-ly` | `scroll` · `650ms` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` | Thiệp ép kim thắt nơ lụa; tháo nơ, hai cánh mở ra, champagne rót đầy 4 tầng tháp ly pha lê. |
+| 7 | **Khăn Voan** `khan-voan` | `scroll` · `540ms` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` | Lớp voan ren WebGL2 (`voan.js`, dự phòng `voan-doc.webp`) khép trước ảnh cưới rồi lượn sóng vén sang hai bên. |
+| 8 | **Đường Rước Dâu** `duong-ruoc-dau` | `scroll` · `700ms` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` | Bản đồ vẽ tay gấp nếp (`duong.js`, `art/*.webp`); dây tơ tuột, bản đồ bung ra, xe hoa chạy dọc hành trình tới tiệc cưới. |
+| 9 | **Giờ Lành** `gio-lanh` | `scroll` · `700ms` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` | Đĩa mặt trời thếp vàng xoay mở trong cửa trăng, cung giờ mặt trời tương tác theo giờ lễ. |
 | 10 | **Song Hỷ Gốc** `song-hy` | `custom` · `520ms` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` | Phiên bản phục dựng mẫu thiệp lụa đỏ viền vàng đầu tiên của dự án: tách đôi chữ Song Hỷ để mở ra ánh sáng ấm và cánh hoa rơi. |
-| 11 | **Lễ Thượng Đăng** `thuong-dang` | `scroll` · `600ms` | Chạm thắp đôi đèn long phụng | `lua-nga`, `lua-ngoc`, `mo-ga` | Chất riêng: bàn thờ gia tiên, chạm là đốm lửa bay lên hai bấc; sợi chỉ lửa chạy dọc thiệp, lửa tới đâu phần đó sáng; mỗi lời chúc thắp thêm một ngọn đèn trên bàn. |
-| 12 | **Sơn Mài** `son-mai` | `custom` · `700ms` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` | Mài lớp sơn then bằng chạm/lướt để tranh đôi hạc vỏ trứng và tên hai người hiện dần trên nền trăng thếp vàng. |
-| 13 | **Thiệp Nổi** `thiep-noi` | `folio` · `600ms` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` | Tông sáng kiểu sách giấy cắt nổi (pop-up): kéo mép lật bìa, phố cổ và đôi uyên ương áo dài dựng lên từng lớp. |
-| 14 | **Thêu Tay** `theu-tay` | `scroll` · `600ms` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh và khung thêu gỗ: cầm kim kéo xuống, vòng hoa thêu đắp hiện dần quanh tên, chữ hỷ thêu chỉ, nhãn vải khâu viền cho từng buổi lễ. |
-| 15 | **Men Lam** `men-lam` | `scroll` · `600ms` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam: vuốt ngang cho đĩa xoay, nét men loang từ lòng đĩa ra quanh chữ hỷ; ảnh trong đĩa sứ và tấm vòm, mỗi buổi lễ một viên gạch men. |
-| 16 | **Biển Sớm** `bien-som` | `scroll` · `600ms` | Chạm mở, sóng trào cuốn lời mời | `binh-minh`, `ngoc-bich`, `hoang-hon` | Chất riêng: sóng trào khi mở; bãi cát khắc tên đôi, khách vẽ lên rồi sóng cuốn đi; hai hàng dấu chân dọc thiệp chụm thành trái tim; lời chúc bỏ vào chai thả ra biển. |
-| 17 | **Trầu Cau** `trau-cau` | `scroll` · `600ms` | Chạm mở cơi trầu | `ngoc-non`, `mam-dong`, `luc-kham` | Chất riêng: cả thiệp treo trên một thân cau có dây trầu quấn dần khi lướt; khách tự têm miếng trầu cánh phượng để nhận lời; cuối thiệp là gốc cau, đá vôi và dây trầu của tích xưa. |
-| 18 | **Cổng Lá Dừa** `la-dua` | `scroll` · `600ms` | Chạm vén rèm lá dừa; ghe hoa trôi theo rạch | `dua-non`, `nuoc-lon`, `nang-vang` | Chất riêng: cổng lá dừa miền Tây, con rạch uốn dọc cả thiệp với ghe rước dâu trôi theo khi lướt, cầu khỉ và bến; mỗi lời chúc là một thuyền lá thả theo nước. |
-| 19 | **Ô Cửa Đông Dương** `cua-dong-duong` | `scroll` · `600ms` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công | `la-sach`, `nghe-vang`, `lam-kem` | Chất riêng: ô cửa Đông Dương; lướt thiệp là một ngày trôi qua, nắng đi từ sớm mai tới lúc lên đèn; khách tự mở ô cửa lá sách để xem ngày cưới. |
-| 20 | **Thánh Đường** `thanh-duong` | `scroll` · `600ms` | Chạm mở cửa thánh đường, chuông ngân, bồ câu bay | `troi-xanh`, `xo-thom`, `sam-panh` | Chất riêng: thánh đường kính màu; cửa sổ hoa hồng ghép từng ô theo bước lướt và đổ ánh sáng màu xuống thiệp; khách tự tay rung chuông, thắp nến cầu chúc. |
-| 21 | **Hiên Hoa Giấy** `hoa-giay` | `scroll` · `600ms` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` | Chất riêng: hiên nhà Hội An; giàn hoa giấy leo và nở dần theo lượt thiệp. |
-| 22 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: đôi nhẫn lăn theo sợi chỉ dọc thiệp; lời chúc của khách được khắc lên lòng nhẫn. |
+| 11 | **Sơn Mài** `son-mai` | `custom` · `700ms` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` | Mài lớp sơn then bằng chạm/lướt để tranh đôi hạc vỏ trứng và tên hai người hiện dần trên nền trăng thếp vàng. |
+| 12 | **Thiệp Nổi** `thiep-noi` | `folio` · `600ms` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` | Tông sáng kiểu sách giấy cắt nổi (pop-up): kéo mép lật bìa, phố cổ và đôi uyên ương áo dài dựng lên từng lớp. |
+| 13 | **Thêu Tay** `theu-tay` | `scroll` · `600ms` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh và khung thêu gỗ: cầm kim kéo xuống, vòng hoa thêu đắp hiện dần quanh tên, chữ hỷ thêu chỉ, nhãn vải khâu viền cho từng buổi lễ. |
+| 14 | **Men Lam** `men-lam` | `scroll` · `600ms` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam: vuốt ngang cho đĩa xoay, nét men loang từ lòng đĩa ra quanh chữ hỷ; ảnh trong đĩa sứ và tấm vòm, mỗi buổi lễ một viên gạch men. |
+| 15 | **Biển Sớm** `bien-som` | `scroll` · `600ms` | Chạm mở, sóng trào cuốn lời mời | `binh-minh`, `ngoc-bich`, `hoang-hon` | Chất riêng: sóng trào khi mở; bãi cát khắc tên đôi, khách vẽ lên rồi sóng cuốn đi; hai hàng dấu chân dọc thiệp chụm thành trái tim; lời chúc bỏ vào chai thả ra biển. |
+| 16 | **Trầu Cau** `trau-cau` | `scroll` · `600ms` | Chạm mở cơi trầu | `ngoc-non`, `mam-dong`, `luc-kham` | Chất riêng: cả thiệp treo trên một thân cau có dây trầu quấn dần khi lướt; khách tự têm miếng trầu cánh phượng để nhận lời; cuối thiệp là gốc cau, đá vôi và dây trầu của tích xưa. |
+| 17 | **Cổng Lá Dừa** `la-dua` | `scroll` · `600ms` | Chạm vén rèm lá dừa; ghe hoa trôi theo rạch | `dua-non`, `nuoc-lon`, `nang-vang` | Chất riêng: cổng lá dừa miền Tây, con rạch uốn dọc cả thiệp với ghe rước dâu trôi theo khi lướt, cầu khỉ và bến; mỗi lời chúc là một thuyền lá thả theo nước. |
+| 18 | **Ô Cửa Đông Dương** `cua-dong-duong` | `scroll` · `600ms` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công | `la-sach`, `nghe-vang`, `lam-kem` | Chất riêng: ô cửa Đông Dương; lướt thiệp là một ngày trôi qua, nắng đi từ sớm mai tới lúc lên đèn; khách tự mở ô cửa lá sách để xem ngày cưới. |
+| 19 | **Thánh Đường** `thanh-duong` | `scroll` · `600ms` | Chạm mở cửa thánh đường, chuông ngân, bồ câu bay | `troi-xanh`, `xo-thom`, `sam-panh` | Chất riêng: thánh đường kính màu; cửa sổ hoa hồng ghép từng ô theo bước lướt và đổ ánh sáng màu xuống thiệp; khách tự tay rung chuông, thắp nến cầu chúc. |
+| 20 | **Hiên Hoa Giấy** `hoa-giay` | `scroll` · `600ms` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` | Chất riêng: hiên nhà Hội An; giàn hoa giấy leo và nở dần theo lượt thiệp. |
+| 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: đôi nhẫn lăn theo sợi chỉ dọc thiệp; lời chúc của khách được khắc lên lòng nhẫn. |
 
-*(Tất cả 22 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 21 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 

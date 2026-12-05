@@ -39,8 +39,6 @@ import theuTayTheme from "../../../../packages/themes/theu-tay/theme.js";
 import theuTayDemo from "../../../../packages/themes/theu-tay/demo.json";
 import thiepNoiTheme from "../../../../packages/themes/thiep-noi/theme.js";
 import thiepNoiDemo from "../../../../packages/themes/thiep-noi/demo.json";
-import thuongDangTheme from "../../../../packages/themes/thuong-dang/theme.js";
-import thuongDangDemo from "../../../../packages/themes/thuong-dang/demo.json";
 import trauCauTheme from "../../../../packages/themes/trau-cau/theme.js";
 import trauCauDemo from "../../../../packages/themes/trau-cau/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
@@ -179,13 +177,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: thiepNoiDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thiep-noi/",
     preview: "/_e/themes/thiep-noi/images/xem-truoc.jpg",
-  },
-  "thuong-dang": {
-    id: "thuong-dang",
-    theme: thuongDangTheme as unknown as ThemeSpec,
-    demo: thuongDangDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/thuong-dang/",
-    preview: "/_e/themes/thuong-dang/images/xem-truoc.jpg",
   },
   "trau-cau": {
     id: "trau-cau",

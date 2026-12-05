@@ -7,6 +7,7 @@
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
 import { loiDi, timChan, baiCat, ganBaiCat, thaChai, ganDauChan } from './bai-cat.js';
+import { duongDi } from './duong-di.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -333,6 +334,7 @@ export default defineTheme({
         perform(ctx, '.theme-bien-som', { colors: NANG });
         ganDauChan(ctx);
         thaChai(ctx);
+        duongDi(ctx);
         tamDung(ctx);
         hoverFx(ctx, '.theme-bien-som .sh-scene .bs-nhan-vai:not(.bs-dau-chu)', { tilt: 5 });
       },

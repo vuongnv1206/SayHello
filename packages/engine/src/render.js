@@ -2,7 +2,7 @@
 // Trình duyệt nhận HTML đầy đủ ngay (bìa hiện không cần chờ JS), rồi client/runtime.js gắn hành vi.
 import { html, raw, toStr, jsonScript } from './html.js';
 import { fmt } from './date.js';
-import { buildContext, CARD_KINDS } from './model.js';
+import { buildContext, CARD_KINDS, absolutize } from './model.js';
 import { quickInfo } from './blocks.js';
 
 const isSafeVarKey = k => /^--[\w-]+$/.test(k);
@@ -22,6 +22,12 @@ const KIND_HEAD = {
   'bao-hy': { title: 'Báo hỷ ', og: 'Thiệp báo hỷ ' },
   'an-hoi': { title: 'Lễ ăn hỏi ', og: 'Thiệp ăn hỏi ' },
   'cam-on': { title: 'Cảm ơn · ', og: 'Thiệp cảm ơn ' },
+};
+
+// Ảnh cưới của thiệp theo thứ tự xem: ảnh chính, hai người, album, ảnh cảm ơn; bỏ trùng
+const photoList = (d, assetBase) => {
+  const a = d.images || {};
+  return [...new Set([a.hero, a.groom, a.bride, ...(a.album || []), a.thanks].filter(s => typeof s === 'string' && s).map(s => absolutize(s, assetBase)))];
 };
 
 /**
@@ -92,6 +98,7 @@ export function renderDocument(theme, invite, opts = {}) {
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),
     ...(kind ? { kind } : {}),
+    photos: photoList(d, assetBase),
     voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
     topics: clientTopics,

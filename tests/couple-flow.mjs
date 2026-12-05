@@ -168,7 +168,7 @@ try {
     const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
     const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
     const page = await guest.newPage();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'thuong-dang', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
         headers: json,
         data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },
@@ -206,7 +206,7 @@ try {
     };
     const anHoi = { title: 'Lễ ăn hỏi', date: '2027-02-01T09:00', venue: 'Tư gia nhà gái', address: 'Huế' };
     const trangThai = async path => (await guest.request.get(`${BASE}/t/thiep-moi/${path}`)).status();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'thuong-dang', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
       await luu(theme, content.events);
       assert.equal(await trangThai('an-hoi/'), 404, `${theme}: chưa khai lễ ăn hỏi`);
       await luu(theme, [anHoi, ...content.events.map((e, i) => ({ ...e, main: i === 0 }))].slice(0, 4));

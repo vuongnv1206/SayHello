@@ -5,6 +5,7 @@ import { touchFx } from '../touch.js';
 import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
+import { bindPhotos } from './photos.js';
 import { lib, prefetch } from './lib.js';
 
 function guestName() {
@@ -187,6 +188,7 @@ export async function boot(theme) {
   }
 
   if (theme.touch !== false) touchFx(ctx, theme.touch);
+  bindPhotos(data, ctx);
 
   const gate = scenes.find(x => x.def.kind === 'gate');
   // Đo sức máy trong lúc khách nhìn bìa; chỉ được hạ mức, không nâng (tránh nhảy giao diện)

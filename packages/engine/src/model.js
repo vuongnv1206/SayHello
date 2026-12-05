@@ -36,7 +36,7 @@ export const qrUrl = (a, note = '') => {
 };
 
 // Ảnh trong dữ liệu ghi tương đối ("images/anh1.jpg"): gắn vào gốc ảnh của thiệp
-const absolutize = (src, base) => !src || /^(https?:|data:|\/)/.test(src) ? src || '' : base.replace(/\/?$/, '/') + src.replace(/^\.\//, '');
+export const absolutize = (src, base) => !src || /^(https?:|data:|\/)/.test(src) ? src || '' : base.replace(/\/?$/, '/') + src.replace(/^\.\//, '');
 
 // Buổi lễ được báo tin: thành hôn (tân hôn) trước, rồi vu quy và các tên lễ khác. Buổi tiệc, lễ đính hôn không tính
 export function announceEvent(events) {
