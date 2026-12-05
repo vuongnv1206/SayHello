@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { renderDocument } from '@sayhello/engine';
+import theme from '../theme.js';
+import demo from '../demo.json' with { type: 'json' };
+
+const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/bien-som/', ...opts });
+
+test('bien-som contract: required features are placed in scenes, cover opens fast', () => {
+  assert.equal(theme.id, 'bien-som');
+  assert.deepEqual([...theme.fallback], []);
+  assert.ok(theme.gateMs <= 900);
+  assert.ok(theme.moment?.verbLabel);
+  assert.ok(theme.tagline);
+  assert.ok(theme.palettes.length >= 3);
+});
+
+test('renderDocument: every palette, stripped optional data, XSS and prototype keys', () => {
+  for (const { id } of theme.palettes) assert.ok(render({ ...demo, palette: id }).includes(demo.groom.short));
+  assert.ok(render({ ...demo, story: [], accounts: [], music: '', families: [], images: { album: [] } }).includes(demo.bride.short));
+  const evil = render({ ...demo, groom: { short: '<script>alert(1)</script>', full: 'x' }, city: '<img src=x onerror=alert(1)>' });
+  assert.ok(!evil.includes('<script>alert(1)</script>'));
+  assert.ok(!evil.includes('<img src=x onerror'));
+  assert.doesNotThrow(() => render(demo, { topic: '__proto__' }));
+});
+
+test('bien-som images: 7 unique files, no duplicates', () => {
+  const dir = path.join(PKG_DIR, 'images');
+  const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
+  assert.equal(files.length, 7);
+  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
+  assert.equal(hashes.size, files.length);
+});
+
+test('music points at a track shipped with the app', () => {
+  const file = path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music);
+  assert.ok(fs.existsSync(file), demo.music);
+});
+
+test('bìa và màn đầu dùng chung cổng hoa và cảnh biển, để mở thiệp liền mạch', () => {
+  const html = render(demo);
+  assert.equal([...html.matchAll(/class="bs-canh"/g)].length, 3); // bìa, màn đầu, lời cảm ơn
+  assert.ok([...html.matchAll(/class="bs-khung bs-cong/g)].length >= 2);
+  assert.ok(html.includes('data-ritual') && html.includes('data-skip'));
+});
+
+test('mỗi bảng màu có đủ bộ hình riêng và tệp đều tồn tại', () => {
+  for (const { id } of theme.palettes) for (const ten of ['troi', 'bien', 'cong', 'goc', 'bong', 'so', 'day']) {
+    const tep = `art/${ten}-${id}.webp`;
+    assert.ok(css.includes(tep), tep);
+    assert.ok(fs.existsSync(path.join(PKG_DIR, tep)), tep);
+  }
+});
+
+test('đủ thiệp báo hỷ, ăn hỏi, cảm ơn và dùng đúng mã của mẫu', () => {
+  for (const kind of ['bao-hy', 'an-hoi', 'cam-on']) assert.doesNotThrow(() => render(demo, { kind }));
+  const js = fs.readFileSync(path.join(PKG_DIR, 'theme.js'), 'utf8');
+  assert.ok(!/theu-tay|\btt-/.test(js + css), 'còn sót mã của mẫu khác');
+});

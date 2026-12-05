@@ -7,7 +7,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ```text
 apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/)
 packages/engine/     Bộ máy thiệp (JS thuần, không React)
-packages/themes/     15 mẫu thiệp, tự đồng bộ vào apps/web khi dev và build
+packages/themes/     16 mẫu thiệp, tự đồng bộ vào apps/web khi dev và build
 assets/anh-minh-hoa/ Ảnh minh hoạ mặc định để dựng mẫu và bản thử
 prototypes/          Bản thử tĩnh gốc của các mẫu và thử nghiệm mới (mở thẳng index.html)
 supabase/            5 migration PostgreSQL (hồi âm, lời chúc, thiệp cặp đôi, xem khách, đơn hàng và lượt xem) và database chạy thử trên máy (local.mjs)
@@ -15,9 +15,9 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (15)
+## Mẫu thiệp (16)
 
-Cả 15 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
+Cả 16 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
@@ -34,6 +34,7 @@ Cả 15 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hi
 | Đèn Kéo Quân `den-keo-quan` | Vuốt xoay đèn kéo quân thắp nến | `dem-ram`, `son-then`, `giay-nga` |
 | Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
 | Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
+| Biển Sớm `bien-som` | Sóng trào cuốn lời mời; vẽ lên cát | `binh-minh`, `ngoc-bich`, `hoang-hon` |
 | Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh căng khung gỗ, vòng hoa thêu hiện dần quanh tên, ảnh cưới trong khung thêu |
 | Men Lam `men-lam` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam vẽ tay: đĩa men trắng, tấm sứ vòm mang ảnh cưới, gạch men cho từng buổi lễ |
 
@@ -44,7 +45,7 @@ npm install                       # cài phụ thuộc toàn repo
 npx playwright install chromium   # trình duyệt cho kiểm thử (một lần)
 
 npm run dev                       # http://localhost:3000
-npm test                          # unit test engine + hợp đồng 15 mẫu + db test
+npm test                          # unit test engine + hợp đồng 16 mẫu + db test
 npm run lint && npm run typecheck
 npm run build
 npm run test:smoke                # mở thử mọi mẫu ở :3000
@@ -87,7 +88,7 @@ Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để 
 - `RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
 - `ARCHITECTURE.md` — Cấu trúc mã nguồn, luồng dựng trang, API và CI.
 - `DESIGN.md` — Hệ thiết kế thiệp (token `--sh-*`, chuẩn chữ Việt) và giao diện web cặp đôi.
-- `TEMPLATES-AND-TOPICS.md` — Danh mục 15 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
+- `TEMPLATES-AND-TOPICS.md` — Danh mục 16 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
 - `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu mới, chuyển động, thiệp báo hỷ và kiểm thử.
 - `CLAUDE-HANDOFF.md` — Mục lục nhanh cho tác tử làm việc trên kho mã.
 - `de-xuat/` — Tư liệu brainstorm lịch sử và đề xuất mở rộng sản phẩm.

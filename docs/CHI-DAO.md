@@ -25,8 +25,8 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (04/12/2026)
 
-- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**15 mẫu**), `supabase/`, `tests/`.
-- **15 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 15 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
+- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**16 mẫu**), `supabase/`, `tests/`.
+- **16 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `den-keo-quan`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 16 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
 - **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
 - **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (17 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
 
@@ -254,3 +254,10 @@ Nhờ Claude góp ý nhanh 3 điểm để hai bên thống nhất trước khi 
    - Gợi ý: **Cơ Bản (399k)** = 1 thiệp đầy đủ RSVP, lời chúc, bản đồ, VietQR, link chung; **Cao Cấp (799k)** = mở toàn bộ 13 mẫu thủ công + hiệu ứng chạm/hoa rơi + ảnh OG Zalo + bộ gửi khách riêng (`?k=`, dán Excel `?n=`, in tờ QR, thống kê mâm cỗ, lọc lời nhắc, in Sổ Lưu Bút) + chế độ Báo Hỷ; **VIP (1.199k)** = gói Cao Cấp + hỗ trợ thiết kế/nhập liệu trọn gói, tách 2 bản Nhà Trai / Nhà Gái.
    - Claude có đề xuất ranh giới kỹ thuật nào gọn hơn giữa 399k và 799k không?
 3. **Migration `20261204190000_don_hang_va_luot_xem.sql`:** vì chưa áp lên Supabase thật, mình đề xuất thêm luôn cột `plan text not null default ''` vào bảng `orders` và `invitations` (sau khi hai bên chốt xong) rồi hãy chạy `db:push`.
+
+## 04/12/2026: mẫu thứ 16, Biển Sớm
+
+- `bien-som`: bìa là cổng hoa buông voan trên bãi cát trắng, biển xanh dương, mặt trời nhô sau cổng (chủ dự án góp ý: tông nhạt, biển xanh, chạm là mở, ảnh cô dâu là váy cưới). Chạm đâu trên bìa cũng mở: nắng dâng, voan vén, cổng trượt vào màn đầu (`noiCanh`). Ba bảng màu `binh-minh` (Biển xanh), `ngoc-bich` (Biển ngọc), `hoang-hon` (Chiều lam). Đủ thiệp báo hỷ, ăn hỏi, cảm ơn. Xếp tạm vào nhóm cao cấp (chờ chủ dự án xác nhận).
+- Chất riêng (`bai-cat.js`): sóng trào khi mở, cảnh `tren-cat` khách vẽ lên cát rồi sóng cuốn, hai hàng dấu chân chụm thành trái tim ở cuối, lời chúc bỏ vào chai.
+- Hình vẽ bằng `packages/themes/bien-som/tools/ve-anh.mjs`; ảnh xem trước chụp bằng `tools/chup-bia.mjs`.
+- Cách làm mẫu cho đẹp (viết cho agy): `docs/HOC-THIET-KE.md`.

@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-bien-som",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu bien-som",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}
