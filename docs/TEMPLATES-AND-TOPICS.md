@@ -34,7 +34,7 @@ Toàn bộ 21 mẫu dưới đây đều được đồng bộ tự động qua 
 | 18 | **Ô Cửa Đông Dương** `cua-dong-duong` | `scroll` · `600ms` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công | `la-sach`, `nghe-vang`, `lam-kem` | Chất riêng: ô cửa Đông Dương; lướt thiệp là một ngày trôi qua, nắng đi từ sớm mai tới lúc lên đèn; khách tự mở ô cửa lá sách để xem ngày cưới. |
 | 19 | **Thánh Đường** `thanh-duong` | `scroll` · `600ms` | Chạm mở cửa thánh đường, chuông ngân, bồ câu bay | `troi-xanh`, `xo-thom`, `sam-panh` | Chất riêng: thánh đường kính màu; cửa sổ hoa hồng ghép từng ô theo bước lướt và đổ ánh sáng màu xuống thiệp; khách tự tay rung chuông, thắp nến cầu chúc. |
 | 20 | **Hiên Hoa Giấy** `hoa-giay` | `scroll` · `600ms` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` | Chất riêng: hiên nhà Hội An; giàn hoa giấy leo và nở dần theo lượt thiệp. |
-| 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: đôi nhẫn lăn theo sợi chỉ dọc thiệp; lời chúc của khách được khắc lên lòng nhẫn. |
+| 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: bàn thợ kim hoàn 3D đi suốt thiệp (uốn sợi vàng thành vòng, khắc tên, khắc ngày, đính đá, lồng đôi); lời chúc của khách được khắc lên lòng nhẫn. |
 
 *(Tất cả 21 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 

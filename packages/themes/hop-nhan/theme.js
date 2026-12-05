@@ -12,6 +12,7 @@ import {
   reveal, perform, ambient, hoverFx, mapUrl, qrUrl, parts,
 } from '@sayhello/engine';
 import { khoiTaoBia, theoDoiNhanLan, khacLongNhan, NGHI_THUC } from './nhan.js';
+import { banTho } from './ban-tho.js';
 
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = p => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
@@ -134,8 +135,9 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#0a2820',
   fonts: FONTS,
-  tagline: 'Hộp nhẫn nhung bật nắp lộ lót lụa xếp ly, hai chiếc nhẫn lăn dọc trang rồi lồng vào nhau ở kết thiệp.',
+  tagline: 'Đôi nhẫn được chế tác ngay trên thiệp: uốn vàng thành vòng, khắc tên, khắc ngày, đính đá rồi lồng vào nhau.',
   gateMs: 600,
+  libs: ['three'],
   moment: {
     id: 'bat-nap-hop-nhung',
     verb: 'unlatch',
@@ -295,7 +297,7 @@ export default defineTheme({
         const cungNgay = e => e?.lunar && String(e.date).slice(0, 10) === String(date).slice(0, 10);
         const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
         return html`
-        <div class="hn-boc" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
+        <div class="hn-boc" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}" data-re="${ctx.names.groom}" data-dau="${ctx.names.bride}" data-ngay="${chu.cham}">
           <div class="hn-hop-dich" aria-hidden="true">
             <div class="vong-nen"></div>
             <div class="nap-mo-sau"></div>
@@ -331,6 +333,7 @@ export default defineTheme({
         ambient(ctx, { shape: 'canh', colors: ['#fff9ec', '#f5e4bc', '#ecc66c'], direction: 'down', count: 14, size: 0.9 });
         hoverFx(ctx, '.theme-hop-nhan .khung-da, .theme-hop-nhan .khay-anh', { tilt: 5 });
         theoDoiNhanLan(ctx);
+        banTho(ctx);
       },
     },
 

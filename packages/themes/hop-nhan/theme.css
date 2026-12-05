@@ -975,3 +975,21 @@ html[data-motion="lite"] .theme-hop-nhan *::after {
 html[data-motion="lite"] .theme-hop-nhan .hn-ray-nhan {
   display: none !important;
 }
+
+/* ---------- Bàn thợ kim hoàn đi suốt thiệp (ban-tho.js) ---------- */
+.theme-hop-nhan .hn-ban { --cao: min(34svh, 300px); position: fixed; left: 0; right: 0; top: 0; z-index: 28; height: var(--cao); overflow: hidden; pointer-events: none; translate: 0 -112%; transition: translate .4s ease; background: radial-gradient(120% 100% at 50% 20%, var(--hn-dam2), var(--hn-dam) 55%, var(--hn-dam3)); border-bottom: 2px solid var(--hn-gold); box-shadow: 0 10px 24px rgb(0 0 0 / .35); }
+.theme-hop-nhan .hn-ban.hien { translate: 0 0; }
+.theme-hop-nhan .hn-ban canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
+.theme-hop-nhan .hn-ban-tia { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; background: radial-gradient(circle, #fff 0 12%, #ffe9a8 24%, transparent 62%); }
+.theme-hop-nhan .hn-ban-tia::before, .theme-hop-nhan .hn-ban-tia::after { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1.5px; margin-left: -.75px; background: linear-gradient(transparent, #fff6d0, transparent); }
+.theme-hop-nhan .hn-ban-tia::after { rotate: 90deg; }
+.theme-hop-nhan .hn-ban-tia.bat { opacity: 1; animation: hn-tia-nhay .16s steps(2) infinite; }
+@keyframes hn-tia-nhay { to { scale: .55; rotate: 40deg; } }
+.theme-hop-nhan.hn-co-ban .sh-scene:not(#mo-man) { padding-top: calc(min(34svh, 300px) + 26px); }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-hop-nhan .hn-ban { --cao: 100%; right: auto; width: 42vw; height: 100%; translate: -112% 0; border-bottom: 0; border-right: 2px solid var(--hn-gold); box-shadow: 12px 0 28px rgb(0 0 0 / .3); }
+  .theme-hop-nhan .hn-ban.hien { translate: 0 0; }
+  .theme-hop-nhan.hn-co-ban .sh-scene:not(#mo-man) { padding-top: 72px; padding-left: calc(42vw + 28px); }
+}
+html:has(.theme-hop-nhan .sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .hn-ban { opacity: 0; }
+html.sh-locked .theme-hop-nhan .hn-ban, html[data-motion="lite"] .theme-hop-nhan .hn-ban { display: none; }
