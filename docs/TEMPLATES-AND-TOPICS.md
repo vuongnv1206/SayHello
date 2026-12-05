@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Danh mục 18 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 19 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 18 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 19 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -32,8 +32,9 @@ Toàn bộ 18 mẫu dưới đây đều được đồng bộ tự động qua 
 | 16 | **Biển Sớm** `bien-som` | `scroll` · `600ms` | Chạm mở, sóng trào cuốn lời mời | `binh-minh`, `ngoc-bich`, `hoang-hon` | Chất riêng: sóng trào khi mở; bãi cát khắc tên đôi, khách vẽ lên rồi sóng cuốn đi; hai hàng dấu chân dọc thiệp chụm thành trái tim; lời chúc bỏ vào chai thả ra biển. |
 | 17 | **Trầu Cau** `trau-cau` | `scroll` · `600ms` | Chạm mở cơi trầu | `ngoc-non`, `mam-dong`, `luc-kham` | Chất riêng: cả thiệp treo trên một thân cau có dây trầu quấn dần khi lướt; khách tự têm miếng trầu cánh phượng để nhận lời; cuối thiệp là gốc cau, đá vôi và dây trầu của tích xưa. |
 | 18 | **Cổng Lá Dừa** `la-dua` | `scroll` · `600ms` | Chạm vén rèm lá dừa; ghe hoa trôi theo rạch | `dua-non`, `nuoc-lon`, `nang-vang` | Chất riêng: cổng lá dừa miền Tây, con rạch uốn dọc cả thiệp với ghe rước dâu trôi theo khi lướt, cầu khỉ và bến; mỗi lời chúc là một thuyền lá thả theo nước. |
+| 19 | **Ô Cửa Đông Dương** `cua-dong-duong` | `scroll` · `600ms` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công | `la-sach`, `nghe-vang`, `lam-kem` | Chất riêng: ô cửa Đông Dương; lướt thiệp là một ngày trôi qua, nắng đi từ sớm mai tới lúc lên đèn; khách tự mở ô cửa lá sách để xem ngày cưới. |
 
-*(Tất cả 18 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 19 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 

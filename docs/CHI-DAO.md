@@ -25,10 +25,10 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 
 ## Hiện trạng (04/12/2026)
 
-- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**18 mẫu**), `supabase/`, `tests/`.
-- **18 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `thuong-dang`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som`, `trau-cau`, `la-dua` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 18 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
+- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**19 mẫu**), `supabase/`, `tests/`.
+- **19 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `thuong-dang`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som`, `trau-cau`, `cua-dong-duong`, `la-dua` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 19 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
 - **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
-- **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (18 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
+- **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (19 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
 
 ## 04/12/2026: mẫu thứ 14, Thêu Tay
 
@@ -111,7 +111,7 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Agy hết quota, Claude làm toàn bộ. Đã commit phần dở dang (`820048a`).
 - Nơi nhận hồi âm: `supabase/migrations/`, API `/api/thiep/<slug>/`, `npm run db:local` (Postgres trong Node), `npm run test:api`. Thiệp bật bằng `apiUrl: "/api/thiep"`.
 - Ba subagent brainstorm: `docs/de-xuat/`. Ba bản thử chờ chọn: `prototypes/huong-moi/`.
-- 18 mẫu: bỏ lưới ảnh, mỗi ảnh một khung nhìn; tiêu đề và nút đổi về lời thiệp cưới; bỏ ô chọn ảnh ở Phòng Triển Lãm; ẩn nhãn kỹ thuật ở Bàn Soi, Bảng Phim, Hành Lang.
+- 19 mẫu: bỏ lưới ảnh, mỗi ảnh một khung nhìn; tiêu đề và nút đổi về lời thiệp cưới; bỏ ô chọn ảnh ở Phòng Triển Lãm; ẩn nhãn kỹ thuật ở Bàn Soi, Bảng Phim, Hành Lang.
 - Soát lại phần ảnh của các mẫu bằng ảnh chụp; tường ảnh Hành Lang trên máy tính có thanh cuộn cho người dùng chuột.
 - Sửa lỗi bộ máy: `splitText` bẻ đôi tên giữa chữ (ví dụ "Trung Kiê / n").
 - Chưa làm, cần chủ dự án quyết: xoá bớt mẫu; dựng bản thử nào thành mẫu; cánh hoa rơi liên tục; thiết kế lại khối dùng chung (form hồi âm nhiều trường, QR kèm logo).
@@ -181,6 +181,11 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 ## 05/12/2026: mẫu thứ 18, Cổng Lá Dừa
 
 - Mẫu mới `la-dua`: cổng lá dừa miền Tây, con rạch uốn dọc cả thiệp với ghe rước dâu trôi theo khi lướt, cầu khỉ và bến; mỗi lời chúc là một thuyền lá thả theo nước.
+- Chưa thử trên điện thoại thật.
+
+## 05/12/2026: mẫu thứ 19, Ô Cửa Đông Dương
+
+- Mẫu mới `cua-dong-duong`: ô cửa Đông Dương; lướt thiệp là một ngày trôi qua, nắng đi từ sớm mai tới lúc lên đèn; khách tự mở ô cửa lá sách để xem ngày cưới.
 - Chưa thử trên điện thoại thật.
 
 ## 05/12/2026: mẫu thứ 17, Trầu Cau

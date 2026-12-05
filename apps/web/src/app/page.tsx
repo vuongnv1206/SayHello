@@ -14,7 +14,7 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["la-dua", "trau-cau", "thuong-dang", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const FEATURED = ["cua-dong-duong", "la-dua", "trau-cau", "thuong-dang", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "bien-som": ["sang", "tuong-tac"],
   "mam-qua": ["truyen-thong", "tuong-tac"],
@@ -22,6 +22,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "dam-sen": ["sang", "truyen-thong"],
   "thuong-dang": ["truyen-thong", "tuong-tac"],
   "trau-cau": ["truyen-thong", "tuong-tac"],
+  "cua-dong-duong": ["truyen-thong", "tuong-tac"],
   "la-dua": ["truyen-thong", "tuong-tac"],
   "son-mai": ["truyen-thong", "tuong-tac"],
   "thiep-noi": ["sang", "tuong-tac"],

@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-cua-dong-duong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu cua-dong-duong",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}
