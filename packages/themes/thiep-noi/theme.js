@@ -8,6 +8,7 @@
 // Hình cắt giấy trong art/ dựng bằng tools/ve-anh.mjs. Bản nhẹ: mọi hình đứng sẵn, không chuyển động.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, dragOpen, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain } from '@sayhello/engine';
+import { sachNoi } from './sach.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -325,7 +326,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#fbf4e4',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Style+Script&display=swap',
-  tagline: 'Sách giấy cắt nổi: lật bìa, phố cổ và đôi uyên ương áo dài dựng lên từng lớp.',
+  tagline: 'Một cuốn sách nổi lật từng trang theo suốt thiệp, mỗi mục dựng lên một cảnh cưới.',
   gateMs: 600,
   moment: {
     id: 'lat-trang-noi',
@@ -460,6 +461,7 @@ export default defineTheme({
         perform(ctx, '.theme-thiep-noi', { colors: HOA });
         dungTheoCuon(ctx);
         tamDung(ctx);
+        sachNoi(ctx);
         hoverFx(ctx, '.theme-thiep-noi .sh-scene .tn-ho, .theme-thiep-noi .sh-scene .tn-nguoi .tn-the', { tilt: 6 });
       },
     },
@@ -493,7 +495,7 @@ export default defineTheme({
           <div class="tn-trang-chu">
             ${tieuDe(t.ceremony)}
             <p class="tn-cap tn-r r-mo"><span>${n.firstFull}</span> <i>&amp;</i> <span>${n.secondFull}</span></p>
-            ${p ? html`<p class="tn-ngay-lon tn-r r-len">${ngayDu(p)}</p>` : ''}
+            ${p ? html`<p class="tn-ngay-lon">${ngayDu(p)}</p>` : ''}
             ${am ? html`<p class="tn-am tn-r r-len">${am}</p>` : ''}
             <p class="tn-loi tn-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           </div>
@@ -676,7 +678,7 @@ export default defineTheme({
         </div>
         <div class="tn-het">
           <p class="tn-ky tn-r r-mo" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
-          <p class="tn-ngay-ket tn-r r-len">${ngayDu(parts(date))}</p>
+          <p class="tn-ngay-ket">${ngayDu(parts(date))}</p>
           ${phoCuoi('tn-pho-ket')}
         </div>`;
       },

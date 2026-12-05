@@ -33,12 +33,12 @@ Cả 21 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hi
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
 | Trầu Cau `trau-cau` | Chạm mở cơi trầu; dây trầu quấn thân cau; khách têm trầu nhận lời | `ngoc-non`, `mam-dong`, `luc-kham` |
 | Hộp Nhẫn Nhung `hop-nhan` | Chạm bật nắp hộp nhung; đôi nhẫn 3D được chế tác dần theo lượt lướt | `luc-bao`, `lam-dem`, `nau-tram` |
-| Hiên Hoa Giấy `hoa-giay` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` |
-| Thánh Đường `thanh-duong` | Chạm mở cửa thánh đường, chuông ngân, bồ câu bay | `troi-xanh`, `xo-thom`, `sam-panh` |
-| Ô Cửa Đông Dương `cua-dong-duong` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công | `la-sach`, `nghe-vang`, `lam-kem` |
+| Hiên Hoa Giấy `hoa-giay` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp; mái hiên được trang hoàng dần tới lúc lên đèn | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` |
+| Thánh Đường `thanh-duong` | Chạm mở cửa thánh đường, chuông ngân; đôi bồ câu mang nhẫn bay theo suốt thiệp | `troi-xanh`, `xo-thom`, `sam-panh` |
+| Ô Cửa Đông Dương `cua-dong-duong` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công; đôi uyên ương dẫn đi qua từng ô cửa | `la-sach`, `nghe-vang`, `lam-kem` |
 | Cổng Lá Dừa `la-dua` | Chạm vén rèm lá dừa; ghe hoa trôi theo rạch | `dua-non`, `nuoc-lon`, `nang-vang` |
 | Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
-| Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
+| Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi; cuốn sách lật trang theo suốt thiệp | `nang-mai`, `hong-gach`, `troi-trong` |
 | Biển Sớm `bien-som` | Sóng trào cuốn lời mời; vẽ lên cát | `binh-minh`, `ngoc-bich`, `hoang-hon` |
 | Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh căng khung gỗ; một sợi chỉ liền khâu suốt thiệp, mỗi mục thêu một hình, cuối là chữ hỷ |
 | Men Lam `men-lam` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam vẽ tay: đĩa men trắng, tấm sứ vòm mang ảnh cưới, gạch men cho từng buổi lễ |

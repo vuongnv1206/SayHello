@@ -459,3 +459,47 @@ html[data-motion="lite"] .theme-cua-dong-duong .cdd-o { display: none; }
 .theme-cua-dong-duong > .cdd-ngay .chieu { background: linear-gradient(200deg, rgb(255 168 62 / .5), rgb(255 190 100 / .16) 55%, rgb(255 150 90 / .3)); opacity: var(--chieu, 0); mix-blend-mode: multiply; }
 .theme-cua-dong-duong > .cdd-ngay .den { background: radial-gradient(70% 55% at 50% 45%, rgb(255 214 130 / .22), rgb(90 52 20 / .22) 100%); opacity: var(--toi, 0); }
 .theme-cua-dong-duong > .cdd-ngay .gio { position: absolute; left: calc(10px + var(--gio, 0) * (100% - 44px)); top: calc(56px - sin(var(--gio, 0) * 180deg) * 44px); width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe0, #ffd45c 55%, #f29a2e); box-shadow: 0 0 18px 7px rgb(255 196 80 / .55); }
+
+/* ---------- Đi qua từng ô cửa (qua-cua.js) ---------- */
+.theme-cua-dong-duong .cdd-nguong { --mo: 0; --qua: 0; display: block; position: relative; height: 175svh; width: 100%; }
+.theme-cua-dong-duong .q-khung-nhin { position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; pointer-events: none; contain: paint; }
+.theme-cua-dong-duong .q-gian, .theme-cua-dong-duong .q-tuong { position: absolute; inset: 0; }
+.theme-cua-dong-duong .q-gian { background: linear-gradient(180deg, var(--q1) 0, var(--q2) 74%); scale: calc(1 + var(--qua) * .28); }
+.theme-cua-dong-duong .g-san { --q1: #bfe3ef; --q2: #fff3dc; }
+.theme-cua-dong-duong .g-hien { --q1: #a9d8ee; --q2: #fdf8ea; }
+.theme-cua-dong-duong .g-cong { --q1: #f6d9a8; --q2: #fff0d8; }
+.theme-cua-dong-duong .g-phong { --q1: #ee9f7c; --q2: #fbdcae; }
+.theme-cua-dong-duong .g-toi { --q1: #1f3157; --q2: #8a5f74; }
+.theme-cua-dong-duong .q-khung-nhin { --d: min(84vw, 56svh); }
+.theme-cua-dong-duong .q-gian { transform-origin: 50% calc(50% + var(--d) * .25); }
+.theme-cua-dong-duong .q-san { position: absolute; left: 0; right: 0; top: calc(50% + var(--d) * .46); bottom: -10%; background: var(--u-san) center top / max(100%, 900px) 100% no-repeat; }
+.theme-cua-dong-duong .q-gian .cdd-a { position: absolute; aspect-ratio: auto; background-size: contain; background-repeat: no-repeat; background-position: center bottom; }
+/* mọi vật trong gian nhà canh theo lòng cửa (--d là bề ngang khung cửa) để nhìn thấy ngay khi cánh mở */
+.theme-cua-dong-duong .q-gian .q-giay { top: calc(50% - var(--d) * .23); width: calc(var(--d) * .42); aspect-ratio: 1; background-position: left top; }
+.theme-cua-dong-duong .q-gian .q-giay.trai { left: calc(50% - var(--d) * .34); }
+.theme-cua-dong-duong .q-gian .q-giay.phai { right: calc(50% - var(--d) * .34); scale: -1 1; }
+.theme-cua-dong-duong .q-gian .q-cau { bottom: calc(50% - var(--d) * .57); width: calc(var(--d) * .27); aspect-ratio: 2 / 3; }
+.theme-cua-dong-duong .q-gian .q-cau.trai { left: calc(50% - var(--d) * .37); }
+.theme-cua-dong-duong .q-gian .q-cau.phai { right: calc(50% - var(--d) * .37); }
+.theme-cua-dong-duong .q-gian .q-su { bottom: calc(50% - var(--d) * .68); width: calc(var(--d) * .3); aspect-ratio: 1; }
+.theme-cua-dong-duong .q-gian .q-su.trai { left: calc(50% - var(--d) * .38); }
+.theme-cua-dong-duong .q-gian .q-su.phai { right: calc(50% - var(--d) * .38); }
+.theme-cua-dong-duong .q-gian .q-bo { right: calc(50% - var(--d) * .33); bottom: calc(50% - var(--d) * .62); width: calc(var(--d) * .22); aspect-ratio: 62 / 76; }
+.theme-cua-dong-duong .q-gian .q-day { left: 50%; translate: -50% 0; top: calc(50% - var(--d) * .22); width: calc(var(--d) * .74); aspect-ratio: 900 / 240; }
+.theme-cua-dong-duong .q-gian .q-day.hai { top: calc(50% - var(--d) * .06); width: calc(var(--d) * .52); }
+.theme-cua-dong-duong .q-gian .q-vom { left: 50%; translate: -50% 0; bottom: calc(50% - var(--d) * .56); width: calc(var(--d) * .6); aspect-ratio: 800 / 1060; }
+.theme-cua-dong-duong .g-toi .q-gian::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 22% 22%, #ffe2a0 0 3px, transparent 14px), radial-gradient(circle at 74% 16%, #ffe2a0 0 3px, transparent 14px), radial-gradient(circle at 58% 33%, #ffd488 0 2px, transparent 12px), radial-gradient(circle at 35% 40%, #ffd488 0 2px, transparent 12px), radial-gradient(circle at 86% 42%, #ffe2a0 0 2px, transparent 12px); }
+/* đôi uyên ương đi trước, càng qua cửa càng đi sâu vào gian nhà */
+.theme-cua-dong-duong .q-doi { position: absolute; left: 50%; bottom: calc(50% - var(--d) * .62 + var(--qua) * var(--d) * .07); width: calc(var(--d) * .4); translate: -50% 0; scale: calc(1 - var(--qua) * .26); transform-origin: 50% 100%; }
+.theme-cua-dong-duong .q-doi svg { display: block; width: 100%; height: auto; overflow: visible; }
+.theme-cua-dong-duong .q-tuong { display: grid; place-items: center; opacity: calc((1 - var(--qua)) * 5); }
+.theme-cua-dong-duong .q-cua { position: relative; width: min(84vw, 56svh); aspect-ratio: 900 / 1270; transform-origin: 50% 65.2%; scale: var(--to, 1); perspective: 900px; }
+.theme-cua-dong-duong .q-lo { position: absolute; inset: 0 2%; border-radius: 50% 50% 0 0 / 34% 34% 0 0; box-shadow: 0 0 0 200vmax var(--sh-bg); }
+.theme-cua-dong-duong .q-cua .q-khung { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; background-size: 100% 100%; }
+.theme-cua-dong-duong .q-cua .q-canh { transform-style: preserve-3d; transition: none; animation: none; }
+.theme-cua-dong-duong .q-cua .q-canh.trai { transform: rotateY(calc(var(--mo) * -112deg)); }
+.theme-cua-dong-duong .q-cua .q-canh.phai { transform: rotateY(calc(var(--mo) * 112deg)); }
+.theme-cua-dong-duong .q-cua .q-canh i { position: absolute; inset: 0; opacity: 1; background: var(--u-canh) center / 100% 100% no-repeat; }
+.theme-cua-dong-duong .q-cua .q-canh.phai i { scale: -1 1; }
+html[data-motion="lite"] .theme-cua-dong-duong .cdd-nguong { display: none; }
+

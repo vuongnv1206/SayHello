@@ -9,6 +9,7 @@ import {
   ambient, reveal, perform, dragOpen, parallax, hoverFx, burst,
   mapUrl, qrUrl, parts, plain, noiCanh,
 } from '@sayhello/engine';
+import { trangHoang } from './trang-hoang.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*,?\s*\n\s*/g, ', ').trim();
@@ -318,7 +319,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#163d3b',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap',
-  tagline: 'Tường vôi vàng nắng phố cổ và giàn hoa giấy hồng cam: đẩy mở cửa gỗ chớp xanh đón ngày chung đôi.',
+  tagline: 'Mái hiên phố cổ được trang hoàng dần theo suốt thiệp, tới lời cảm ơn thì cả nhà lên đèn.',
   gateMs: 550,
   moment: {
     id: 'mo-cua-hien-hoa-giay',
@@ -483,6 +484,7 @@ export default defineTheme({
         gianHoaGiayLeo(ctx);
         ganRungGian(ctx);
         tamDung(ctx);
+        trangHoang(ctx, hoaTheoChuDe(ctx));
       },
     },
 
@@ -725,7 +727,7 @@ export default defineTheme({
           ${tieuDe('Lời cảm ơn')}
           <p class="hg-loi hg-r r-len">${ctx.texts.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.texts.thanks || 'đã dành thời gian chung vui cùng'} ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           <p class="hg-doi hg-ky hg-r r-theu" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
-          <p class="hg-ngay-ket hg-r r-len">${ngayDu(parts(ctx.date))}</p>`;
+          <p class="hg-ngay-ket">${ngayDu(parts(ctx.date))}</p>`;
       },
     },
   ],

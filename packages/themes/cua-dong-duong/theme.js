@@ -7,6 +7,7 @@
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
 import { cuaLich, ganCuaLich, motNgay } from './mot-ngay.js';
+import { quaCua } from './qua-cua.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -198,7 +199,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#f3ecd3',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Pinyon+Script&family=Prata&display=swap',
-  tagline: 'Cửa lá sách, tường vôi, gạch bông: chạm một cái, then đồng gạt và hai cánh mở ra ban công đầy nắng.',
+  tagline: 'Đi qua từng ô cửa lá sách trong ngôi nhà ngày cưới, đôi uyên ương dắt tay nhau dẫn đường.',
   gateMs: 600,
   moment: {
     id: 'mo-o-cua-don-nang',
@@ -340,6 +341,7 @@ export default defineTheme({
           dich.focus({ preventScroll: true });
         });
         motNgay(ctx);
+        quaCua(ctx);
         ambient(ctx, { shape: 'canh', colors: NANG, count: 13, size: 1.2 });
         reveal(ctx, '.theme-cua-dong-duong .sh-scene .cdd-r', { step: 100 });
         perform(ctx, '.theme-cua-dong-duong', { colors: NANG });

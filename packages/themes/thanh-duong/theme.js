@@ -7,6 +7,7 @@
 // Hình trong art/ vẽ bằng tools/ve-anh.mjs. Bản nhẹ: đứng yên, cửa sổ đã ghép đủ.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
+import { doiChim } from './doi-chim.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -365,7 +366,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#e6eff6',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap',
-  tagline: 'Bước qua cửa thánh đường trong tiếng chuông; cửa sổ hoa hồng ghép từng ô kính theo bước lướt của khách.',
+  tagline: 'Đôi bồ câu mang nhẫn cưới bay theo suốt thiệp, cuối thiệp trao nhẫn giữa cửa sổ hoa hồng.',
   gateMs: 600,
   moment: {
     id: 'chuong-ngan-buoc-qua-cua',
@@ -518,6 +519,7 @@ export default defineTheme({
         ambient(ctx, { shape: 'canh', colors: ['#ffffff', '#fffaf0', '#bcd6ef', '#f4e2ae'], count: 11, size: 1.05 });
         reveal(ctx, '.theme-thanh-duong .sh-scene .thd-r', { step: 100 });
         perform(ctx, '.theme-thanh-duong', { colors: SANG });
+        doiChim(ctx, thaChim, SANG);
         tamDung(ctx);
         // chờ mọi cảnh gắn xong rồi mới nối cửa sổ, chuông và nến
         setTimeout(() => { kinhSong(ctx); cungDu(ctx); }, 0);

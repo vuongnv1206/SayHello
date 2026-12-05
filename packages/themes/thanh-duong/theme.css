@@ -379,3 +379,29 @@ html[data-motion="lite"] .theme-thanh-duong :is(.thd-ray, .thd-theo, .thd-dan) {
   .theme-thanh-duong .thd-khan, .theme-thanh-duong .thd-nen { max-width: 520px; }
   .theme-thanh-duong .thd-chuong-lon { width: 200px; }
 }
+
+/* ---------- Đôi bồ câu mang nhẫn bay suốt thiệp (doi-chim.js) ---------- */
+.theme-thanh-duong > .thd-sui-gia { --rong: 188px; position: fixed; left: 0; top: 0; z-index: 27; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.theme-thanh-duong > .thd-sui-gia.hien { opacity: 1; }
+.theme-thanh-duong .thd-sui-gia svg { position: absolute; display: block; overflow: visible; }
+.theme-thanh-duong .thd-db { width: 82px; height: 62px; top: -42px; filter: drop-shadow(0 0 1px rgb(50 80 115 / .9)) drop-shadow(0 5px 7px rgb(30 45 70 / .4)); }
+.theme-thanh-duong .thd-db.trai { left: calc(var(--rong) / -2); transition: translate .7s cubic-bezier(.3, 1.3, .5, 1); }
+.theme-thanh-duong .thd-db.phai { left: calc(var(--rong) / 2 - 82px); scale: -1 1; transition: translate .7s cubic-bezier(.3, 1.3, .5, 1); }
+.theme-thanh-duong .thd-lua { left: calc(var(--rong) / -2 + 77px); width: calc(var(--rong) - 154px); top: -18px; height: 26px; transition: opacity .3s; }
+.theme-thanh-duong .thd-cap-nhan { left: -24px; width: 48px; height: 30px; top: 0; filter: drop-shadow(0 2px 3px rgb(80 55 10 / .45)); transition: translate .8s cubic-bezier(.45, 0, .3, 1.35), scale .8s ease; }
+.theme-thanh-duong .thd-db .canh { transform-box: fill-box; transform-origin: 80% 100%; transform: scaleY(.62) rotate(-8deg); transition: transform .3s; }
+html:not([data-fx="off"]) .theme-thanh-duong .thd-sui-gia.bay .canh { animation: thd-vo .34s ease-in-out infinite alternate; }
+html:not([data-fx="off"]) .theme-thanh-duong .thd-sui-gia.bay .canh.sau { animation-delay: -.08s; }
+@keyframes thd-vo { from { transform: scaleY(1.08) rotate(6deg); } to { transform: scaleY(-.45) rotate(-10deg); } }
+html:not([data-fx="off"]) .theme-thanh-duong .thd-sui-gia:not(.bay) .thd-db { animation: thd-dau 3.2s ease-in-out infinite alternate; }
+@keyframes thd-dau { to { transform: translateY(-4px); } }
+.theme-thanh-duong .thd-sui-gia.trao .thd-db.trai { translate: -22px -16px; }
+.theme-thanh-duong .thd-sui-gia.trao .thd-db.phai { translate: 22px -16px; }
+.theme-thanh-duong .thd-sui-gia.trao .thd-lua { opacity: 0; }
+.theme-thanh-duong .thd-sui-gia.trao .thd-cap-nhan { opacity: 0; }
+.theme-thanh-duong .thd-nhan-trao { position: absolute; z-index: 3; left: 50%; top: 66%; width: 30%; height: auto; aspect-ratio: 64 / 40; overflow: visible; translate: -50% 0; filter: drop-shadow(0 3px 5px rgb(80 55 10 / .5)); animation: thd-tha-nhan 1s cubic-bezier(.45, 0, .3, 1.35) both; }
+@keyframes thd-tha-nhan { from { opacity: 0; transform: translateY(-150px) scale(.4) rotate(-30deg); } 25% { opacity: 1; } }
+@media (min-width: 900px) { .theme-thanh-duong > .thd-sui-gia { scale: 1.35; } }
+html.sh-locked .theme-thanh-duong .thd-sui-gia, html.sh-dang-xem .theme-thanh-duong .thd-sui-gia, html[data-motion="lite"] .theme-thanh-duong .thd-sui-gia { display: none; }
+html:has(.theme-thanh-duong .sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .thd-sui-gia { visibility: hidden; }
+
