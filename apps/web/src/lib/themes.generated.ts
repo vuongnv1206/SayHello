@@ -13,6 +13,8 @@ import hyKhoiTheme from "../../../../packages/themes/hy-khoi/theme.js";
 import hyKhoiDemo from "../../../../packages/themes/hy-khoi/demo.json";
 import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
 import khanVoanDemo from "../../../../packages/themes/khan-voan/demo.json";
+import laDuaTheme from "../../../../packages/themes/la-dua/theme.js";
+import laDuaDemo from "../../../../packages/themes/la-dua/demo.json";
 import mamQuaTheme from "../../../../packages/themes/mam-qua/theme.js";
 import mamQuaDemo from "../../../../packages/themes/mam-qua/demo.json";
 import menLamTheme from "../../../../packages/themes/men-lam/theme.js";
@@ -78,6 +80,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: khanVoanDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/khan-voan/",
     preview: "/_e/themes/khan-voan/images/xem-truoc.jpg",
+  },
+  "la-dua": {
+    id: "la-dua",
+    theme: laDuaTheme as unknown as ThemeSpec,
+    demo: laDuaDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/la-dua/",
+    preview: "/_e/themes/la-dua/images/xem-truoc.jpg",
   },
   "mam-qua": {
     id: "mam-qua",

@@ -1,0 +1,101 @@
+{
+  "slug": "demo-la-dua",
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-09-19T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Xã Tân Phú, tỉnh Vĩnh Long",
+    "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi"
+  },
+  "groom": {
+    "short": "Minh Khang",
+    "full": "Lê Minh Khang"
+  },
+  "bride": {
+    "short": "Ngọc Diệp",
+    "full": "Võ Thị Ngọc Diệp"
+  },
+  "order": "groom-first",
+  "city": "Vĩnh Long",
+  "date": "2027-10-24T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Lê Văn Hậu",
+      "mother": "Trần Thị Mỹ Lệ",
+      "address": "Xã An Bình,\ntỉnh Vĩnh Long"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Võ Thành Tâm",
+      "mother": "Nguyễn Thị Kim Chi",
+      "address": "Xã Tân Phú,\ntỉnh Vĩnh Long"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-10-24T09:00:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "Xã An Bình, tỉnh Vĩnh Long",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc cưới",
+      "date": "2027-10-24T17:30:00+07:00",
+      "venue": "Nhà vườn Bên Sông",
+      "address": "25 Phạm Hùng, tỉnh Vĩnh Long",
+      "main": true,
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc cưới",
+      "address": "25 Phạm Hùng, tỉnh Vĩnh Long"
+    },
+    {
+      "label": "Lễ thành hôn",
+      "address": "Xã An Bình, tỉnh Vĩnh Long"
+    }
+  ],
+  "images": {
+    "hero": "images/anh1.jpg",
+    "groom": "images/anh4.jpg",
+    "bride": "images/anh5.jpg",
+    "thanks": "images/anh6.jpg",
+    "album": [
+      "images/anh2.jpg",
+      "images/anh3.jpg"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "LE MINH KHANG"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "VO THI NGOC DIEP"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời họ nhà gái",
+      "events": [
+        0
+      ],
+      "note": "Xe đón họ nhà gái xuất phát lúc 7:00"
+    }
+  ]
+}

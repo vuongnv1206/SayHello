@@ -10,7 +10,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - `docs/RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
 - `docs/ARCHITECTURE.md` — Cấu trúc, luồng `sync-engine.mjs` -> `renderDocument()` -> `runtime.js`, API và cổng cặp đôi.
 - `docs/DESIGN.md` — Card-as-Centerpiece, token `--sh-*`, giao diện web cặp đôi.
-- `docs/TEMPLATES-AND-TOPICS.md` — Danh mục 17 mẫu hiện hành, chống sến, rubric 4 tiêu chí.
+- `docs/TEMPLATES-AND-TOPICS.md` — Danh mục 18 mẫu hiện hành, chống sến, rubric 4 tiêu chí.
 - `docs/TAO-MAU-MOI.md` — Viết mẫu mới, chuyển động, thiệp báo hỷ và chủ đề mới.
 - `packages/engine/README.md` — Tham chiếu API xuất từ `@sayhello/engine`.
 - `apps/web/AGENTS.md` — Next.js 16: đọc `node_modules/next/dist/docs/` trước khi sửa `apps/web/`.
@@ -18,7 +18,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 ## Cấu trúc
 - `apps/web/` — Next.js `16.4.6` + React `19.3.0` + Tailwind `4.3.3`. Các route: `/`, `/demo/[theme]/`, `/demo/[theme]/[topic]/` (gồm `bao-hy`), `/thu/[theme]/`, `/t/[slug]/`, `/t/[slug]/bao-hy/`, `/t/[slug]/anh/` (ảnh OG), `/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`, `/quan-ly/[slug]/` và `/api/`. `predev`/`prebuild` chạy `scripts/sync-engine.mjs` sinh `src/lib/themes.generated.ts` và `public/_e/`.
 - `packages/engine/` — Bộ máy thiệp JS thuần (**không React**): `defineTheme`, `composeInvitation`, `renderDocument`, `blocks` (`rsvpForm`, `wishForm`, `wishList`, `countdown`, `calendar`, `quickInfo`), `reveal`, `perform`, `ambient`, `dragOpen`, `parallax`, `touchFx`, `lunarText`, `qrUrl`, `parseInvitationInput`, `parseGuestInput`, `base.css`.
-- `packages/themes/` — Mỗi thư mục là một mẫu (hiện 17 mẫu, tất cả hỗ trợ thiệp báo hỷ).
+- `packages/themes/` — Mỗi thư mục là một mẫu (hiện 18 mẫu, tất cả hỗ trợ thiệp báo hỷ).
 - `assets/anh-minh-hoa/` — Ảnh minh hoạ mặc định (10 bộ).
 - `prototypes/` — Bản thử tĩnh gốc của các mẫu và thử nghiệm mới.
 - `supabase/` — 5 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp, đơn hàng & lượt xem); `local.mjs` là database thử trên máy (PGlite).
@@ -26,7 +26,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 
 ## Lệnh
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`
-- `npm test` — unit test engine + hợp đồng 17 mẫu + test database.
+- `npm test` — unit test engine + hợp đồng 18 mẫu + test database.
 - `npm run test:smoke` — cần server ở `:3000`.
 - `npm run test:e2e` — Playwright đầy đủ (tự dò hoặc khởi chạy server).
 - `npm run db:local` · `npm run test:api` · `npm run test:couple` — database thử, đường hồi âm và luồng cặp đôi đầy đủ (không cần Docker).
