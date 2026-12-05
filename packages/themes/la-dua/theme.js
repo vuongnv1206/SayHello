@@ -179,7 +179,6 @@ function dongRach(ctx) {
   const tren = the('ld-vat-tren', rach);
   const tha = the('ld-tha', rach);
   const duong = [...svg.querySelectorAll('path.ld-d')];
-  const chinh = duong[0];
   const mau = the('ld-mau', rach); // đọc đường dẫn ảnh mặt nước theo chủ đề
   const napNuoc = () => {
     const u = /url\(["']?(.*?)["']?\)/.exec(getComputedStyle(mau).backgroundImage)?.[1];
@@ -193,10 +192,18 @@ function dongRach(ctx) {
     while (a < b) { const m = (a + b) >> 1; if (bang[m][1] < y) a = m + 1; else b = m; }
     return bang[a]?.[0] || 0;
   };
+  // điểm trên đường ở một chiều dài, nội suy từ bảng mẫu
+  const tai = s => {
+    let a = 0, b = bang.length - 1;
+    while (a < b) { const m = (a + b) >> 1; if (bang[m][0] < s) a = m + 1; else b = m; }
+    const [s1, y1, x1] = bang[a] || [0, 0, 0], [s0, y0, x0] = bang[a - 1] || [s1, y1, x1];
+    const t = s1 > s0 ? kep((s - s0) / (s1 - s0), 0, 1) : 1;
+    return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t };
+  };
   const diem = s => {
     const L = bang[bang.length - 1]?.[0] || 0;
     const t = kep(s, 0, L);
-    const a = chinh.getPointAtLength(Math.max(0, t - 4)), b = chinh.getPointAtLength(Math.min(L, t + 4));
+    const a = tai(Math.max(0, t - 4)), b = tai(Math.min(L, t + 4));
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, goc: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI - 90 };
   };
   const dat = (el, d, them = 0) => { el.style.transform = `translate(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px) translate(-50%, -50%) rotate(${(d.goc + them).toFixed(1)}deg)`; };
@@ -232,19 +239,25 @@ function dongRach(ctx) {
     });
     P.push([ngang / 2, cao + 2]);
     let d = `M${P[0][0]} ${P[0][1]}`;
+    // bảng mẫu [chiều dài, y, x] tự tính từ các đoạn Bézier: getPointAtLength trên đường dài suốt trang chậm tới vài giây
+    bang = [[0, P[0][1], P[0][0]]];
     for (let i = 1; i < P.length; i++) {
       const [x0, y0] = P[i - 1], [x1, y1] = P[i];
       const dy = (y1 - y0) * .55;
       d += `C${x0.toFixed(1)} ${(y0 + dy).toFixed(1)} ${x1.toFixed(1)} ${(y1 - dy).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      const n = Math.max(8, Math.ceil((Math.abs(x1 - x0) + Math.abs(y1 - y0)) / 8));
+      for (let j = 1; j <= n; j++) {
+        const t = j / n, u = 1 - t, a = u * u * u, b = 3 * u * u * t, e = 3 * u * t * t, f = t * t * t;
+        const x = (a + b) * x0 + (e + f) * x1, y = a * y0 + b * (y0 + dy) + e * (y1 - dy) + f * y1;
+        const [s, yt, xt] = bang[bang.length - 1];
+        bang.push([s + Math.hypot(x - xt, y - yt), y, x]);
+      }
     }
     svg.setAttribute('width', ngang);
     svg.setAttribute('height', cao);
     svg.setAttribute('viewBox', `0 0 ${ngang} ${cao}`);
     duong.forEach(p => p.setAttribute('d', d));
-    const L = chinh.getTotalLength();
-    bang = [];
-    for (let s = 0; s <= L; s += 14) bang.push([s, chinh.getPointAtLength(s).y]);
-    bang.push([L, cao]);
+    const L = bang[bang.length - 1][0];
 
     // cảnh hai bờ: hạt giống cố định để vẽ lại vẫn y chỗ cũ
     duoi.textContent = ''; tren.textContent = '';

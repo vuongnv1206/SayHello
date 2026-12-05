@@ -178,6 +178,12 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Mười mẫu có thiệp báo hỷ (`/demo/<mẫu>/bao-hy/`, `/t/<slug>/bao-hy/`): giữ bìa, cảnh mở và hình của mẫu, đổi lời mời thành lời báo tin, chỉ ghi lễ thành hôn, còn sổ lời chúc. Trang quản lý có link và nút chép lời báo hỷ.
 - Chờ chủ dự án: con số giá mỗi thiệp, cách thu tiền; mẫu tông sáng mới.
 
+## 06/12/2026: sửa hai lỗi CI
+
+- CI đỏ từ commit thêm Hiên Hoa Giấy: nút "Xem thiệp ngay" trên bìa nằm ngoài màn đầu ở 390×844 (phông dự phòng trên Linux rộng hơn), và ở 360×740, 414×736 ngay cả với phông thường. Khung cửa hiên nay co theo phần màn còn lại.
+- Cổng Lá Dừa thỉnh thoảng mở bìa quá 900ms: `getPointAtLength` chặn luồng chính khoảng 2 giây khi vẽ con rạch. Nay tự tính điểm từ các đoạn Bézier.
+- Mẫu mới có đường dài suốt trang thì không gọi `getPointAtLength` trong vòng lặp.
+
 ## 05/12/2026: chủ dự án góp ý đợt mẫu mới
 
 **Thêu Tay làm lại xong** (`soi-chi.js`): một sợi chỉ liền chạy suốt thiệp theo lượt lướt, mỗi mục thêu ra một hình (đôi tim, đôi nhẫn, mái nhà, hoa, bướm, phong thư, sen, nơ), cuối là chữ hỷ; lá và hoa mọc dọc chỉ. **Hộp Nhẫn Nhung làm lại xong** (`ban-tho.js`, three.js): bàn thợ kim hoàn ở mép trên (máy tính: nửa trái) uốn hai sợi vàng thành vòng, khắc tên nhau và ngày cưới, đính đá, cuối thiệp lồng vào nhau; không có WebGL, WebGL vẽ bằng phần mềm hoặc bản nhẹ thì giữ bố cục thường. **Bốn mẫu còn lại cũng đã làm lại:** `thiep-noi` (cuốn sách nổi lật trang), `cua-dong-duong` (đi qua từng ô cửa theo đôi uyên ương), `hoa-giay` (trang hoàng mái hiên tới lúc lên đèn), `thanh-duong` (đôi bồ câu mang nhẫn bay suốt thiệp). Đã chạy đạt cho bốn mẫu này: `npm test`, lint, typecheck, build, `test:api`, `test:couple`, smoke 48/48, E2E 85/85 (lọc đúng bốn mẫu vì không đụng bộ máy). Chưa thử trên điện thoại thật. Khoảnh khắc khách tự tay làm không phải ưu tiên.

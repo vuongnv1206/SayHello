@@ -179,7 +179,8 @@ html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
 
 .theme-hoa-giay .hg-bia-ten { position: relative; z-index: 2; display: grid; justify-items: center; gap: 2px; width: 100%; padding-top: 12px; }
 .theme-hoa-giay .hg-bia-ten .hg-doi { flex-direction: column; align-items: center; font-size: clamp(32px, min(540px / var(--dai), 11vw, 6svh), 54px); }
-.theme-hoa-giay .hg-bia-khung { position: relative; z-index: 3; flex: none; width: min(84vw, 42svh, 420px); margin-block: -14px -12px; }
+/* khung cao gấp 1,4 bề rộng: chỉ lấy phần màn còn lại sau tên và bảng chân (cả khi phông dự phòng rộng hơn), để hai nút luôn nằm trên màn đầu */
+.theme-hoa-giay .hg-bia-khung { position: relative; z-index: 3; flex: none; width: min(84vw, 420px, max(170px, calc((100svh - 448px) / 1.4))); margin-block: -14px -12px; }
 
 /* Nút kéo mở cửa hiên (ẩn .sh-keo-goi do nhãn đã có ‹ ... › tránh đè chữ) */
 .theme-hoa-giay .hg-keo .sh-keo-goi { display: none; }
