@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Danh mục 16 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 17 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 16 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 17 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -30,8 +30,9 @@ Toàn bộ 16 mẫu dưới đây đều được đồng bộ tự động qua 
 | 14 | **Thêu Tay** `theu-tay` | `scroll` · `600ms` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh và khung thêu gỗ: cầm kim kéo xuống, vòng hoa thêu đắp hiện dần quanh tên, chữ hỷ thêu chỉ, nhãn vải khâu viền cho từng buổi lễ. |
 | 15 | **Men Lam** `men-lam` | `scroll` · `600ms` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam: vuốt ngang cho đĩa xoay, nét men loang từ lòng đĩa ra quanh chữ hỷ; ảnh trong đĩa sứ và tấm vòm, mỗi buổi lễ một viên gạch men. |
 | 16 | **Biển Sớm** `bien-som` | `scroll` · `600ms` | Chạm mở, sóng trào cuốn lời mời | `binh-minh`, `ngoc-bich`, `hoang-hon` | Chất riêng: sóng trào khi mở; bãi cát khắc tên đôi, khách vẽ lên rồi sóng cuốn đi; hai hàng dấu chân dọc thiệp chụm thành trái tim; lời chúc bỏ vào chai thả ra biển. |
+| 17 | **Trầu Cau** `trau-cau` | `scroll` · `600ms` | Chạm mở cơi trầu | `ngoc-non`, `mam-dong`, `luc-kham` | Chất riêng: cả thiệp treo trên một thân cau có dây trầu quấn dần khi lướt; khách tự têm miếng trầu cánh phượng để nhận lời; cuối thiệp là gốc cau, đá vôi và dây trầu của tích xưa. |
 
-*(Tất cả 16 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 17 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 
