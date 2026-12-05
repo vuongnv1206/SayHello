@@ -6,6 +6,7 @@
 // Hình thêu trong art/ vẽ bằng tools/ve-anh.mjs. Bản nhẹ: vòng hoa đủ sẵn, không chuyển động.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, dragOpen, parallax, hoverFx, burst, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
+import { soiChi } from './soi-chi.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -192,7 +193,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#ede3d2',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap',
-  tagline: 'Vải lanh và khung thêu gỗ: kéo kim, hoa thêu dần quanh tên hai người.',
+  tagline: 'Một sợi chỉ liền khâu suốt thiệp: mỗi mục thêu ra một hình, cuối thiệp thành chữ hỷ.',
   gateMs: 600,
   moment: {
     id: 'keo-chi-theu-hoa',
@@ -331,6 +332,7 @@ export default defineTheme({
         ambient(ctx, { shape: 'canh', colors: CHI.slice(0, 3), count: 10 });
         reveal(ctx, '.theme-theu-tay .sh-scene .tt-r', { step: 100 });
         perform(ctx, '.theme-theu-tay', { colors: CHI });
+        soiChi(ctx);
         tamDung(ctx);
         hoverFx(ctx, '.theme-theu-tay .sh-scene .tt-nhan-vai', { tilt: 5 });
       },

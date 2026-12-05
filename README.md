@@ -40,7 +40,7 @@ Cả 21 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hi
 | Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
 | Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
 | Biển Sớm `bien-som` | Sóng trào cuốn lời mời; vẽ lên cát | `binh-minh`, `ngoc-bich`, `hoang-hon` |
-| Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh căng khung gỗ, vòng hoa thêu hiện dần quanh tên, ảnh cưới trong khung thêu |
+| Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` | Vải lanh căng khung gỗ; một sợi chỉ liền khâu suốt thiệp, mỗi mục thêu một hình, cuối là chữ hỷ |
 | Men Lam `men-lam` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` | Gốm sứ hoa lam vẽ tay: đĩa men trắng, tấm sứ vòm mang ảnh cưới, gạch men cho từng buổi lễ |
 
 ## Chạy và kiểm thử

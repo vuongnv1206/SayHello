@@ -180,6 +180,8 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 
 ## 05/12/2026: chủ dự án góp ý đợt mẫu mới
 
+**Thêu Tay làm lại xong** (`soi-chi.js`): một sợi chỉ liền chạy suốt thiệp theo lượt lướt, mỗi mục thêu ra một hình (đôi tim, đôi nhẫn, mái nhà, hoa, bướm, phong thư, sen, nơ), cuối là chữ hỷ; lá và hoa mọc dọc chỉ. Còn lại: `hop-nhan`, `thiep-noi`, `cua-dong-duong`, `hoa-giay`, `thanh-duong`. Khoảnh khắc khách tự tay làm không phải ưu tiên.
+
 - Va chạm cánh hoa: lần đầu quá mạnh, giảm xuống thì quá nhẹ; nay ở mức giữa và chủ dự án thấy ổn; chủ dự án chốt: hạt bị đẩy thì trôi tiếp tự nhiên, **không quay về chỗ cũ** (`touch.js`: có đà rồi chậm dần, giữ vị trí mới tới hết vòng rơi).
 - Chủ dự án khen **Biển Sớm** sau khi có mạch chuyện: mỗi mẫu nên có một hoặc nhiều thứ sáng tạo, đặc biệt như vậy.
 - **Cần làm lại, mỗi mẫu một mạch chuyện riêng:** `hop-nhan` (chế tác đôi nhẫn), `thiep-noi` (một cuốn sách nổi lật trang), `cua-dong-duong` (đi qua ngôi nhà cưới), `hoa-giay` (dựng rạp trước hiên), `thanh-duong` (đôi bồ câu mang nhẫn), `theu-tay` (một sợi chỉ thêu suốt thiệp).

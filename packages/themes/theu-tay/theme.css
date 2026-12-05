@@ -333,3 +333,40 @@ html[data-topic="lua-xanh"] .theme-theu-tay { --tt-url-goc: url("art/goc-lua-xan
 .theme-theu-tay #thiep .tt-dau { z-index: 1; }
 /* lòng khung là tấm vải ngà: chữ trong khung luôn đứng trên nền sáng */
 .theme-theu-tay .tt-long { background-color: rgb(250 244 232 / .92); }
+
+/* ---------- Một sợi chỉ chạy suốt thiệp (soi-chi.js) ---------- */
+.theme-theu-tay.tt-co-chi .sh-scene:is(#loi-moi, #hai-nguoi, #thoi-gian, #lich, #album, #xac-nhan, #mung-cuoi, #loi-chuc) { padding-top: 200px; }
+.theme-theu-tay.tt-co-chi .sh-scene#cam-on { padding-top: 262px; }
+@media (max-width: 370px) { .theme-theu-tay.tt-co-chi .sh-scene:is(#loi-moi, #hai-nguoi, #thoi-gian, #lich, #album, #xac-nhan, #mung-cuoi, #loi-chuc) { padding-top: 172px; } .theme-theu-tay.tt-co-chi .sh-scene#cam-on { padding-top: 226px; } }
+.theme-theu-tay .tt-soi { position: absolute; left: 0; top: 0; width: 100%; z-index: 6; overflow: hidden; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.theme-theu-tay .tt-soi .tt-net { --chi: var(--tt-muc); }
+.theme-theu-tay .tt-soi .tt-net.nhan { --chi: var(--tt-nhan); }
+.theme-theu-tay .tt-soi .tt-net.la { --chi: var(--tt-la); }
+.theme-theu-tay .tt-soi .tt-net.vang { --chi: #c9962f; }
+.theme-theu-tay .tt-soi .bong { stroke: rgb(60 40 25 / .22); stroke-width: 4.4; translate: 1px 2.4px; }
+.theme-theu-tay .tt-soi .chinh { stroke: var(--chi); stroke-width: 3.2; }
+.theme-theu-tay .tt-soi .sang { stroke: rgb(255 250 240 / .62); stroke-width: 1.1; stroke-dasharray: 3.5 4.5; translate: 0 -.6px; }
+.theme-theu-tay .tt-soi .tt-net.net .chinh { stroke-width: 4.6; }
+.theme-theu-tay .tt-soi .tt-net.net .bong { stroke-width: 5.8; }
+.theme-theu-tay .tt-soi .tt-net.net .sang { stroke-width: 1.6; stroke-dasharray: 2.5 4; }
+.theme-theu-tay .tt-soi .tt-net.net.hy .chinh { stroke-width: 6; }
+.theme-theu-tay .tt-soi .tt-net.net.hy .bong { stroke-width: 7.4; }
+.theme-theu-tay .tt-soi .tt-net.chuyen { opacity: .5; }
+.theme-theu-tay .tt-soi .tt-net.chuyen :is(.bong, .sang) { display: none; }
+.theme-theu-tay .tt-soi .tt-net.chuyen .chinh { stroke-width: 1.3; stroke-dasharray: 2 5; }
+.theme-theu-tay .tt-soi .tt-dap { fill: var(--tt-muc); stroke: none; opacity: 0; transition: opacity .9s ease; }
+.theme-theu-tay .tt-soi .tt-dap.nhan { fill: var(--tt-nhan); }
+.theme-theu-tay .tt-soi .tt-dap.la { fill: var(--tt-la); }
+.theme-theu-tay .tt-soi .tt-dap.vang { fill: #e3b64a; }
+.theme-theu-tay .tt-soi .tt-dap .mau { fill-opacity: .82; }
+.theme-theu-tay .tt-soi .tt-dap .van { fill: url(#tt-xien); }
+.theme-theu-tay .tt-soi .tt-dap.hien { opacity: 1; }
+.theme-theu-tay .tt-soi .tt-moc { scale: 0; opacity: 0; transition: scale .45s cubic-bezier(.3, 1.7, .5, 1), opacity .3s ease; }
+.theme-theu-tay .tt-soi .tt-moc.moc { scale: 1; opacity: 1; }
+.theme-theu-tay .tt-soi .la-nho { fill: var(--tt-la); stroke: #9bb98a; stroke-width: .8; }
+.theme-theu-tay .tt-soi .la-nho .gan { fill: none; stroke: #e4eed8; stroke-width: .9; stroke-dasharray: 2 2; }
+.theme-theu-tay .tt-soi .bong-nho { fill: var(--tt-nhan); stroke: #fff3e6; stroke-width: .8; }
+.theme-theu-tay .tt-soi .bong-nho circle { fill: #e3b64a; }
+.theme-theu-tay .tt-soi .tt-kim { filter: drop-shadow(1px 3px 2px rgb(60 40 25 / .35)); stroke-linecap: butt; }
+html[data-motion="lite"] .theme-theu-tay .tt-soi { display: none; }
+
