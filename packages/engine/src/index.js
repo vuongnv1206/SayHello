@@ -17,4 +17,4 @@ export { touchFx, TOUCH_SHAPES } from './touch.js';
 export { noiCanh } from './handoff.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';
-export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, FX_PRESETS, MAX_CONTENT_BYTES } from './invite-input.js';
+export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, FX_PRESETS, REVEAL_STYLES, MAX_CONTENT_BYTES } from './invite-input.js';

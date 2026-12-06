@@ -75,6 +75,14 @@ h2.sh-san:not(.sh-dien), .sh-san:not(.sh-dien) .sh-cal-grid > *, .sh-san:not(.sh
 html[data-fx-preset="anh-sao"] .sh-cho:not(.sh-hien),
 html[data-fx-preset="em-diu"] .sh-cho:not(.sh-hien) { translate: 0 10px; }
 html[data-fx-preset="kim-tuyen"] .sh-cho:not(.sh-hien) { translate: 0 20px; scale: .94; }
+/* kiểu xuất hiện do cặp đôi chọn (revealStyle), thắng kiểu đi kèm hiệu ứng */
+html[data-reveal="mo-dan"] .sh-cho:not(.sh-hien) { translate: 0 0; scale: 1; }
+html[data-reveal="truot-len"] .sh-cho:not(.sh-hien) { translate: 0 54px; scale: 1; }
+html[data-reveal="phong-nhe"] .sh-cho:not(.sh-hien) { translate: 0 0; scale: .88; }
+html[data-reveal="vien-sang"] .sh-cho:not(.sh-hien) { translate: 0 14px; scale: 1; filter: brightness(1.7) blur(3px); }
+html[data-reveal="vien-sang"] .sh-cho { transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1), filter .9s ease; }
+html[data-reveal="vien-sang"] .sh-cho.sh-hien { filter: none; }
+html[data-motion="lite"] .sh-cho { filter: none !important; }
 
 :where(.sh-roi) { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
 :where(.sh-roi i) { position: absolute; top: 0; left: var(--x); width: var(--co); height: var(--co); background: var(--c); opacity: .9; animation: sh-roi var(--t) linear var(--d) infinite; }

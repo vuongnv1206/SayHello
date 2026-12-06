@@ -176,3 +176,23 @@ test('thiệp đã khoá hồi âm: form báo ngay trên trang, dữ liệu trì
   assert.doesNotMatch(closed, /class="sh-btn" href="#xac-nhan"/);
   for (const kept of ['Chỉ đường', 'img.vietqr.io', 'Nhà hàng']) assert.ok(closed.includes(kept), kept);
 });
+
+test('kiểu hiệu ứng và kiểu xuất hiện: lưu khi hợp lệ, bỏ khi mặc định, từ chối khi lạ', () => {
+  const ok = patch => parseInvitationInput({ ...body, ...patch });
+  const r = ok({ fxPreset: 'anh-sao', revealStyle: 'truot-len' });
+  assert.ok(r.ok);
+  assert.equal(r.value.content.fxPreset, 'anh-sao');
+  assert.equal(r.value.content.revealStyle, 'truot-len');
+  const mac = ok({ fxPreset: 'auto', revealStyle: 'auto' });
+  assert.ok(!('fxPreset' in mac.value.content) && !('revealStyle' in mac.value.content));
+  assert.equal(ok({ revealStyle: 'bay-loan' }).ok, false);
+  assert.equal(ok({ fxPreset: 'bay-loan' }).ok, false);
+});
+
+test('kiểu xuất hiện đi tới data-reveal trong tài liệu thiệp', async () => {
+  const theme = (await import('../../themes/hy-khoi/theme.js')).default;
+  const demo = JSON.parse(readFileSync(new URL('../../themes/hy-khoi/demo.json', import.meta.url), 'utf8'));
+  const html = renderDocument(theme, { ...demo, revealStyle: 'phong-nhe' });
+  assert.match(html, /data-reveal="phong-nhe"/);
+  assert.doesNotMatch(renderDocument(theme, { ...demo, revealStyle: 'auto' }), /data-reveal=/);
+});

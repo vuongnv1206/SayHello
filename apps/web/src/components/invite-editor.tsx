@@ -14,7 +14,7 @@ type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
-    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; fxPreset?: string; texts?: { rsvpLead?: string; thanks?: string };
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
@@ -88,7 +88,7 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   );
 }
 
-export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][] }) {
+export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyles = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][]; revealStyles?: [string, string][] }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [themeCategory, setThemeCategory] = useState<"all" | ThemeCategory>("all");
@@ -109,6 +109,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes
   const [music, setMusic] = useState("");
   const [effects, setEffects] = useState(true);
   const [fxPreset, setFxPreset] = useState("auto");
+  const [revealStyle, setRevealStyle] = useState("auto");
   const [rsvpLead, setRsvpLead] = useState("");
   const [thanks, setThanks] = useState("");
   const [city, setCity] = useState("");
@@ -175,6 +176,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes
           setMusic(item.content.music || "");
           setEffects(item.content.effects !== false);
           setFxPreset(item.content.fxPreset || "auto");
+          setRevealStyle(item.content.revealStyle || "auto");
           setRsvpLead(item.content.texts?.rsvpLead || "");
           setThanks(item.content.texts?.thanks || "");
           setCity(item.content.city || "");
@@ -308,11 +310,11 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes
 
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
-      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, rsvpLead, thanks, main, events,
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, rsvpLead, thanks, main, events, families, accounts]
+    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -335,7 +337,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, effects, fxPreset, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -867,6 +869,32 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes
                     }`}
                   >
                     {flabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        {effects && revealStyles.length > 0 && (
+          <div className="mt-3 rounded-xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5">
+            <p className="text-[14px] font-medium text-[#E9DFCD]">Kiểu xuất hiện của từng khối</p>
+            <p className="mt-0.5 text-[13px] text-[#A89B86]">Cách lời mời, ảnh và biểu mẫu hiện ra khi khách lướt tới. Bản đứng yên vẫn hiện ngay.</p>
+            <div className="mt-2.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Kiểu xuất hiện">
+              {revealStyles.map(([rid, rlabel]) => {
+                const rActive = revealStyle === rid;
+                return (
+                  <button
+                    key={rid}
+                    type="button"
+                    aria-pressed={rActive}
+                    onClick={() => setRevealStyle(rid)}
+                    className={`inline-flex min-h-[36px] cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+                      rActive
+                        ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
+                        : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                    }`}
+                  >
+                    {rlabel}
                   </button>
                 );
               })}

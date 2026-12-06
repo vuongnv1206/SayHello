@@ -24,6 +24,15 @@ export const FX_PRESETS = [
   ['kim-tuyen', 'Giấy kim tuyến'],
   ['em-diu', 'Êm dịu tối giản'],
 ];
+// Kiểu xuất hiện của từng khối khi khách lướt tới
+/** @type {[string, string][]} */
+export const REVEAL_STYLES = [
+  ['auto', 'Mặc định theo mẫu'],
+  ['mo-dan', 'Mờ dần'],
+  ['truot-len', 'Trượt lên'],
+  ['phong-nhe', 'Phóng nhẹ'],
+  ['vien-sang', 'Sáng dần'],
+];
 // Database chặn pg_column_size(content) > 12000; jsonb nặng hơn JSON UTF-8 chừng 6-10% nên chặn sớm hơn ở đây
 export const MAX_CONTENT_BYTES = 9800;
 const SIDES = ['Nhà trai', 'Nhà gái'];
@@ -118,6 +127,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (music && music !== 'off' && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
   const fxPreset = clean(body.fxPreset, 20);
   if (fxPreset && !FX_PRESETS.some(([id]) => id === fxPreset)) return fail('Kiểu hiệu ứng không hợp lệ');
+  const revealStyle = clean(body.revealStyle, 20);
+  if (revealStyle && !REVEAL_STYLES.some(([id]) => id === revealStyle)) return fail('Kiểu xuất hiện không hợp lệ');
   const brideFirst = body.order === 'bride-first';
   const families = parseFamilies(body.families);
   if (brideFirst) families.reverse();
@@ -134,6 +145,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(music ? { music } : {}),
     ...(body.effects === false ? { effects: false } : {}),
     ...(fxPreset && fxPreset !== 'auto' ? { fxPreset } : {}),
+    ...(revealStyle && revealStyle !== 'auto' ? { revealStyle } : {}),
     ...(rsvpLead || thanks ? { texts: { ...(rsvpLead ? { rsvpLead } : {}), ...(thanks ? { thanks } : {}) } } : {}),
   };
   if (!fitsContent(content)) return fail('Nội dung thiệp quá dài, bạn rút gọn bớt lời văn hoặc địa chỉ');
@@ -166,6 +178,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(voice ? { voice } : {}),
     effects: content.effects !== false,
     ...(content.fxPreset ? { fxPreset: content.fxPreset } : {}),
+    ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
     ...(texts ? { texts: { ...demo.texts, ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
