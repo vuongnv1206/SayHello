@@ -33,6 +33,7 @@ Cả 21 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hi
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
 | Trầu Cau `trau-cau` | Chạm mở cơi trầu; dây trầu quấn thân cau; khách têm trầu nhận lời | `ngoc-non`, `mam-dong`, `luc-kham` |
 | Hộp Nhẫn Nhung `hop-nhan` | Chạm bật nắp hộp nhung; đôi nhẫn 3D được chế tác dần theo lượt lướt | `luc-bao`, `lam-dem`, `nau-tram` |
+| Ấm Trà `am-tra` | Lễ dâng trà của hai họ: ấm nghiêng rót theo suốt thiệp, chén đầy dần qua từng mục, cuối thiệp hai chén chạm nhau | `tra-sen`, `bach-tra`, `hong-tra` |
 | Hiên Hoa Giấy `hoa-giay` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp; mái hiên được trang hoàng dần tới lúc lên đèn | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` |
 | Thánh Đường `thanh-duong` | Chạm mở cửa thánh đường, chuông ngân; đôi bồ câu mang nhẫn bay theo suốt thiệp | `troi-xanh`, `xo-thom`, `sam-panh` |
 | Ô Cửa Đông Dương `cua-dong-duong` | Chạm gạt then đồng, hai cánh lá sách mở ra ban công; đôi uyên ương dẫn đi qua từng ô cửa | `la-sach`, `nghe-vang`, `lam-kem` |

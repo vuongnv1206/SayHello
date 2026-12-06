@@ -184,7 +184,7 @@ Chủ dự án: "Agy hết quota rồi, claude làm hết đi". Lời chủ dự
 - Cổng Lá Dừa thỉnh thoảng mở bìa quá 900ms: `getPointAtLength` chặn luồng chính khoảng 2 giây khi vẽ con rạch. Nay tự tính điểm từ các đoạn Bézier.
 - Mẫu mới có đường dài suốt trang thì không gọi `getPointAtLength` trong vòng lặp.
 - Soát cả 21 mẫu ở các cỡ điện thoại bộ test không đo (`360×640`, `375×600`, `360×740`, `414×736`, xoay ngang `844×390`): 11 mẫu có nút "Xem thiệp ngay" tụt khỏi màn đầu. Đã thu vật chính trên bìa của 7 mẫu ở khổ cao 701–780px; bộ máy ghim nút ở góc dưới phải khi bố cục vẫn đẩy nó ra ngoài (xoay ngang, phông lạ). Bộ đo mới: `node tests/cover-fit.mjs` (cần server đang chạy).
-- Chưa đưa lên: `am-tra` (Ấm Trà) đạt 14/14 bộ soát máy nhưng thiếu mạch chuyện chạy suốt thiệp, phần thân là thẻ trắng lệch trái, dòng giới thiệu nhắc "gia tiên"; cần hướng thiết kế mới. `cuon-lua` đang do agy làm.
+- Đã đưa lên: `am-tra` (Ấm Trà) làm lại theo hướng chủ dự án duyệt 06/12: bộ ấm chén ở bìa đi theo suốt thiệp, mỗi mục ấm nghiêng rót và chén đầy thêm, cuối thiệp hai chén chạm nhau; bỏ lời "gia tiên", thêm thanh trúc ngăn mục, thẻ giấy dó viền chỉ vàng. `cuon-lua` vẫn do agy làm.
 
 ## 05/12/2026: chủ dự án góp ý đợt mẫu mới
 
