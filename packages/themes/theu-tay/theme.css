@@ -370,3 +370,7 @@ html[data-topic="lua-xanh"] .theme-theu-tay { --tt-url-goc: url("art/goc-lua-xan
 .theme-theu-tay .tt-soi .tt-kim { filter: drop-shadow(1px 3px 2px rgb(60 40 25 / .35)); stroke-linecap: butt; }
 html[data-motion="lite"] .theme-theu-tay .tt-soi { display: none; }
 
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-theu-tay .tt-bia-khung { width: min(94vw, 45svh); }
+}

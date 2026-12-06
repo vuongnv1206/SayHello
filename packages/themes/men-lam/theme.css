@@ -365,3 +365,8 @@ html[data-topic="men-nau"] .theme-men-lam { --ml-url-goc: url("art/goc-men-nau.w
 }
 .theme-men-lam #thiep .ml-goc { z-index: 0; pointer-events: none; }
 .theme-men-lam #thiep .ml-dau { z-index: 1; }
+
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-men-lam .ml-xoay { width: min(86vw, 36.5svh); }
+}

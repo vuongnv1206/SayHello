@@ -507,3 +507,8 @@ html:not([data-motion="lite"]) .theme-la-dua .sh-scene .r-treo.sh-cho:not(.sh-hi
 
 /* nhãn đếm ngược luôn nằm trên nền sáng */
 .theme-la-dua .sh-scene .sh-cd .u { background-color: #fffdf0; border-radius: 50%; }
+
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-la-dua .ld-bia-khung { width: min(95vw, 37svh); }
+}

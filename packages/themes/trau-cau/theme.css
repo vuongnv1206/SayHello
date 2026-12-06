@@ -455,3 +455,8 @@ html:not([data-motion="lite"]) .theme-trau-cau form.sh-xong { animation: tc-xong
 @keyframes tc-lat { from { opacity: 0; transform: rotateY(110deg) scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes tc-len { from { translate: 0 18px; scale: .97; } to { translate: 0 0; scale: 1; } }
 @keyframes tc-xong { 35% { scale: .96; } 65% { scale: 1.025; } }
+
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-trau-cau .tc-bia-mam { width: min(100%, 44svh); }
+}

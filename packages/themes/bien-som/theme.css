@@ -465,3 +465,7 @@ html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-buoc.sh-cho:not(.sh
 html:has(.theme-bien-som .sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .bs-duong { opacity: 0; }
 html.sh-locked .theme-bien-som .bs-duong, html[data-motion="lite"] .theme-bien-som .bs-duong { display: none; }
 
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-bien-som .bs-bia-khung { width: min(94vw, 35.5svh); }
+}

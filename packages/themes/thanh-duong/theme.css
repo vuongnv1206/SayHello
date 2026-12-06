@@ -405,3 +405,7 @@ html:not([data-fx="off"]) .theme-thanh-duong .thd-sui-gia:not(.bay) .thd-db { an
 html.sh-locked .theme-thanh-duong .thd-sui-gia, html.sh-dang-xem .theme-thanh-duong .thd-sui-gia, html[data-motion="lite"] .theme-thanh-duong .thd-sui-gia { display: none; }
 html:has(.theme-thanh-duong .sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .thd-sui-gia { visibility: hidden; }
 
+/* Điện thoại cao 701–780px (360×740, 414×736): thu vật chính trên bìa để hai nút nằm trọn màn đầu */
+@media (min-height: 701px) and (max-height: 780px) and (max-aspect-ratio: 1/1) {
+  .theme-thanh-duong .thd-bia-khung { width: min(82vw, 33svh); }
+}

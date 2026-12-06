@@ -25,6 +25,8 @@
 :where(.sh-gate) { position: fixed; inset: 0; z-index: 50; overflow: hidden; }
 :where(.sh-gate.is-open) { pointer-events: none; }
 .sh-gate[hidden] { display: none !important; }
+/* Nút bỏ qua nghi thức mở rơi ra ngoài màn (xoay ngang, trình duyệt trong ứng dụng, phông lạ): runtime gắn lớp này để ghim ở góc dưới */
+.sh-gate .sh-skip-noi { position: fixed !important; inset: auto max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) auto !important; z-index: 60; width: auto !important; min-height: 44px; margin: 0 !important; padding: 0 18px !important; translate: none !important; transform: none !important; border: 1px solid rgb(70 45 25 / .25) !important; border-radius: 999px !important; background: rgb(255 251 244 / .96) !important; color: #2b1d16 !important; font-size: 14px; box-shadow: 0 8px 20px -8px rgb(0 0 0 / .45) !important; }
 
 /* Cảnh: mặc định cao ít nhất một màn hình, mẫu tự quyết bố cục bên trong */
 :where(.sh-scene) { position: relative; min-height: 100svh; overflow-x: clip; }

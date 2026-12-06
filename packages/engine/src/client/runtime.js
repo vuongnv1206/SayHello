@@ -89,6 +89,26 @@ function bindEffects(data, ctx) {
   });
 }
 
+// Nút bỏ qua nghi thức mở phải luôn bấm được ở màn đầu. Bố cục bìa nào đẩy nó ra ngoài khung nhìn thì ghim lại.
+function keepSkipOnScreen(gate, ctx) {
+  const btn = gate?.querySelector('[data-skip]');
+  if (!btn) return;
+  const check = () => {
+    if (ctx.opened) return;
+    btn.classList.remove('sh-skip-noi');
+    if (!btn.getClientRects().length) return;
+    const r = btn.getBoundingClientRect();
+    if (r.top < -1 || r.left < -1 || r.bottom > window.innerHeight + 1 || r.right > window.innerWidth + 1) btn.classList.add('sh-skip-noi');
+  };
+  check();
+  // đổi cỡ màn: đợi bìa chuyển động xong mới đo, đo lại lần nữa cho chắc
+  let timers = [];
+  window.addEventListener('resize', () => { timers.forEach(clearTimeout); timers = [150, 700].map(ms => setTimeout(check, ms)); });
+  window.addEventListener('load', check, { once: true });
+  document.fonts?.ready.then(check);
+  setTimeout(check, 1500); // sau hiệu ứng vào của bìa
+}
+
 export async function boot(theme) {
   const root = document.documentElement;
   const data = JSON.parse(document.getElementById('sh-data')?.textContent || '{}');
@@ -237,6 +257,7 @@ export async function boot(theme) {
   }
 
   if (!gate || params.get('open') === '1') openInvite(true);
+  keepSkipOnScreen(gate?.el, ctx);
   root.classList.add('sh-ready');
   return ctx;
 }

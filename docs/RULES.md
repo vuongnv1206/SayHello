@@ -17,6 +17,8 @@
    - Mở bìa xong trong `<= 900ms` (chuẩn `450–700ms`). Ngoại lệ chủ dự án duyệt ngày 26/11/2026: mẫu có nghi thức mở dài (như mở cổng, rót tháp ly, xoay đèn kéo quân, mài sơn mài) đánh dấu nút bằng `data-ritual` và phải có nút `data-skip` thấy ngay trên màn đầu, mở trong `<= 900ms`.
    - Chuyển động được khuyến khích (chủ dự án bỏ các luật cấm ngày 01/12/2026). Hạt rơi liên tục dùng `ambient()` của bộ máy.
    - Có bản tĩnh `?tier=lite`, theo `prefers-reduced-motion`, gắn `bindContextLoss` khi dùng WebGL.
+   - Bìa phải vừa màn đầu ở cả `360×640`, `375×600`, `360×740`, `414×736`, `390×844` (và phông dự phòng rộng): chạy `node tests/cover-fit.mjs` với server đang chạy. Trình duyệt Linux dùng phông rộng hơn Windows nên CI bắt được lỗi mà máy Windows không thấy.
+   - Không dùng `getPointAtLength` trong vòng lặp trên đường dài suốt trang (chặn luồng chính hàng giây); tự lấy mẫu từ các đoạn Bézier.
 4. **Chữ và tương phản:** thân bài `>= 16px`, nhãn tiếng Việt `>= 13px`, tương phản `>= 4.5:1`, font có bộ ký tự `vietnamese`, tách chữ bằng `splitText()`, không tràn ngang ở `320×568`, `390×844`, `1440×900`.
 5. **An toàn:** HTML escape qua `` html`...` `` (`raw()` chỉ cho chuỗi tĩnh tự viết); chặn `?topic=__proto__`; link VietQR qua `qrUrl()` hoặc `encodeURIComponent`; dữ liệu cặp đôi kiểm tra qua `parseInvitationInput()` (`content <= 9800` byte UTF-8) và dữ liệu khách qua `parseGuestInput()`; ảnh xem trước `/t/<slug>/anh/` chỉ phục vụ cho thiệp đã `published`.
 6. **Ảnh:** dùng ảnh minh hoạ mặc định trong `assets/anh-minh-hoa/`, không tạo ảnh AI.
