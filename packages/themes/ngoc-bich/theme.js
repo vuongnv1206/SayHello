@@ -15,6 +15,7 @@ import {
   hoverFx,
   dragOpen,
   parallax,
+  burst,
   noiCanh,
   mapUrl,
   qrUrl,
@@ -22,7 +23,7 @@ import {
 } from '@sayhello/engine';
 
 const HOA_GOC = raw(`<svg class="nb-hoa" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-  <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".62">
+  <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
     <path d="M18 112c10-26 30-42 54-48-8 22-22 38-54 48Z"/>
     <path d="M46 138c14-18 32-28 54-30-12 18-30 28-54 30Z"/>
     <path d="M68 68c-12-18-8-38 10-46 18 8 22 28 10 46"/>
@@ -32,6 +33,8 @@ const HOA_GOC = raw(`<svg class="nb-hoa" viewBox="0 0 180 180" fill="none" aria-
     <path d="M12 152c26-18 52-24 84-20M22 86c16-4 30-14 40-26"/>
   </g>
 </svg>`);
+
+const MAU_TRAC = ['#ffffff', '#e6c989', '#9de2df'];
 
 const motDong = (s) => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = (p) => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
@@ -54,7 +57,7 @@ function chiaAnh(ctx) {
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 0) thanks = kho.pop();
   const album = [...new Set(ctx.album || [])].filter((s) => s !== hero && s !== groom && s !== bride && s !== thanks);
-  return { hero, groom, bride, thanks, album: album.length ? album : (ctx.album || []).slice(0, 4) };
+  return { hero, groom, bride, thanks, album: album.length ? album : (ctx.album || []).slice(0, 6) };
 }
 
 function giaDinh(ctx, vai) {
@@ -64,6 +67,68 @@ function giaDinh(ctx, vai) {
   }
   const thuTu = ctx.data.order === 'bride-first' ? ['bride', 'groom'] : ['groom', 'bride'];
   return ctx.families[thuTu.indexOf(vai)] || null;
+}
+
+function setupCheers(ctx, names) {
+  ctx.on('wish', (payload) => {
+    if (typeof document === 'undefined') return;
+    document.querySelector('.nb-cheers')?.remove();
+    const el = document.createElement('div');
+    el.className = 'nb-cheers';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Lời cảm ơn');
+
+    const card = document.createElement('div');
+    card.className = 'nb-cheers-card';
+
+    const glasses = document.createElement('div');
+    glasses.className = 'nb-glasses';
+    glasses.setAttribute('aria-hidden', 'true');
+    for (const side of ['l', 'r']) {
+      const g = document.createElement('i');
+      g.className = `nb-glass ${side}`;
+      g.append(document.createElement('b'), document.createElement('s'));
+      glasses.append(g);
+    }
+    const spark = document.createElement('span');
+    spark.className = 'nb-clink';
+    spark.textContent = '✨';
+    glasses.append(spark);
+
+    const h = document.createElement('h3');
+    h.textContent = `Cảm ơn ${payload?.name || 'quý khách'}!`;
+    const p = document.createElement('p');
+    p.textContent = 'Lời chúc của quý khách là món quà quý giá với chúng tôi. Xin mời cùng nâng ly chúc mừng!';
+    const sign = document.createElement('p');
+    sign.className = 'nb-cheers-sign';
+    sign.textContent = `${names.first} & ${names.second}`;
+    const btn = document.createElement('button');
+    btn.className = 'nb-nut-trang';
+    btn.type = 'button';
+    btn.textContent = 'Đóng';
+
+    card.append(glasses, h, p, sign, btn);
+    el.append(card);
+
+    const close = () => {
+      clearTimeout(timer);
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 380);
+    };
+    const timer = setTimeout(close, 8500);
+    el.addEventListener('click', (e) => {
+      if (e.target === el || e.target === btn) close();
+    });
+    document.body.append(el);
+
+    if (!ctx.reduced) {
+      setTimeout(() => {
+        if (!el.isConnected) return;
+        const r = glasses.getBoundingClientRect();
+        burst(ctx, r.left + r.width / 2, r.top + r.height * 0.35, { colors: MAU_TRAC, count: 34, size: 9, spread: 170 });
+      }, 750);
+    }
+  });
 }
 
 const chuDe = (id, name, desc, c) => ({
@@ -95,7 +160,7 @@ const chuDe = (id, name, desc, c) => ({
 export default defineTheme({
   id: 'ngoc-bich',
   name: 'Thanh Lịch Ngọc Bích',
-  version: '1.0.0',
+  version: '1.1.0',
   tier: 'basic',
   category: 'hien-dai',
   layout: { id: 'split' },
@@ -103,14 +168,14 @@ export default defineTheme({
   themeColor: '#0E6E72',
   fonts:
     'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap',
-  tagline: 'Bố cục chia đôi hiện đại, khung viền mảnh vát góc, hoa nét trắng và tiêu đề viết tay mềm mại.',
-  gateMs: 450,
+  tagline: 'Bố cục chia đôi hiện đại: bìa cửa đôi ngọc bích, hoa nét vẽ tay, ảnh Ken Burns nghiêng 3D và album trình chiếu.',
+  gateMs: 650,
   moment: {
     id: 'mo-khung-ngoc-bich',
     verb: 'unveil',
     verbLabel: 'Mở khung đôi thanh lịch',
     trigger: 'click',
-    durationMs: 450,
+    durationMs: 650,
     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     reducedFallback: 'instant-fade',
   },
@@ -198,12 +263,14 @@ export default defineTheme({
         const anh = chiaAnh(ctx);
         return html`
           <div class="nb-bia" data-nb-bia>
+            <div class="nb-cua nb-cua-trai" aria-hidden="true"></div>
+            <div class="nb-cua nb-cua-phai" aria-hidden="true"></div>
             <div class="nb-khung-vat">
               ${HOA_GOC}
               <div class="nb-bia-luoi">
                 <div class="nb-bia-chu">
                   <p class="nb-kicker">${t.moiCuoi || 'Thiệp mời cưới'}</p>
-                  <h1 class="nb-ten-bia">
+                  <h1 class="nb-ten-bia nb-shine">
                     <span>${n.first}</span>
                     <i class="nb-va">&amp;</i>
                     <span>${n.second}</span>
@@ -213,11 +280,11 @@ export default defineTheme({
                   <p class="nb-khach-bia">${t.inviteKicker || 'Trân trọng kính mời'} <strong>${ctx.guest('Quý khách')}</strong></p>
                   ${main?.venue || city ? html`<p class="nb-noi-bia">${[gio, main?.venue, city].filter(Boolean).join(' · ')}</p>` : ''}
                   <div class="nb-hanh-dong">
-                    <button type="button" class="nb-nut-trang" data-open>Mở thiệp</button>
+                    <button type="button" class="nb-nut-trang nb-nut-quet" data-open>Mở thiệp</button>
                   </div>
                 </div>
                 ${anh.hero
-                  ? html`<figure class="nb-bia-anh"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>`
+                  ? html`<figure class="nb-bia-anh nb-anh-vom"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>`
                   : ''}
               </div>
             </div>
@@ -230,16 +297,37 @@ export default defineTheme({
         parallax(ctx, bia);
         dragOpen(ctx, bia, { handle: bia, direction: 'up', distance: 90 });
 
+        // Thanh tiến độ đọc
+        if (!document.querySelector('.nb-progress')) {
+          const prog = document.createElement('div');
+          prog.className = 'nb-progress';
+          prog.setAttribute('aria-hidden', 'true');
+          prog.innerHTML = '<i></i>';
+          document.body.append(prog);
+          const bar = prog.firstElementChild;
+          let ticking = false;
+          addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const max = document.documentElement.scrollHeight - innerHeight;
+              bar.style.width = `${max > 0 ? Math.min(100, (scrollY / max) * 100) : 0}%`;
+              ticking = false;
+            });
+          }, { passive: true });
+        }
+
         btn?.addEventListener('click', () => {
           if (ctx.reduced) return ctx.open();
           bia.classList.add('mo');
+          burst(ctx, innerWidth / 2, innerHeight * 0.42, { colors: MAU_TRAC, count: 40, size: 9, spread: 230 });
           const dich = document.querySelector('.theme-ngoc-bich #mo-man .nb-anh-mo-man');
           const nguon = bia.querySelector('.nb-bia-anh');
           const anList = [bia.querySelector('.nb-bia-chu')].filter(Boolean);
           if (dich && nguon) {
-            noiCanh(bia, nguon, dich, { tre: 60, lau: 380, an: anList });
+            noiCanh(bia, nguon, dich, { tre: 80, lau: 480, an: anList });
           }
-          setTimeout(() => ctx.open(), 440);
+          setTimeout(() => ctx.open(), 620);
         });
       },
     },
@@ -260,12 +348,12 @@ export default defineTheme({
               <div class="nb-chia-doi">
                 <div class="nb-cot-anh">
                   ${anh.hero
-                    ? html`<figure class="nb-anh-mo-man"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>`
+                    ? html`<figure class="nb-anh-mo-man nb-anh-ken"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>`
                     : ''}
                 </div>
                 <div class="nb-cot-chu">
-                  <p class="nb-nhan-dam cl-r">${t.ceremony || 'Lễ thành hôn'}</p>
-                  <h2 class="nb-script nb-r">Lời chào</h2>
+                  <p class="nb-nhan-dam nb-r">${t.ceremony || 'Lễ thành hôn'}</p>
+                  <h2 class="nb-script nb-viet nb-shine nb-r">Lời chào</h2>
                   <p class="nb-doan-dam nb-r">
                     Chúng con xin gửi lời chào và lời cảm ơn chân thành đến gia đình cùng những người thân yêu đã luôn đồng hành trong ngày vui của <strong>${n.first} &amp; ${n.second}</strong>.
                   </p>
@@ -275,14 +363,20 @@ export default defineTheme({
                 </div>
               </div>
             </div>
+            <div class="nb-cuon-nhac" aria-hidden="true"><i></i></div>
           </div>
         `;
       },
       mount(_el, ctx) {
-        ambient(ctx, { shape: 'canh', colors: ['#ffffff', '#e6c989', '#9de2df'], count: 14, size: 0.95 });
-        reveal(ctx, '.theme-ngoc-bich .sh-scene .nb-r', { step: 90 });
+        ambient(ctx, { shape: 'canh', colors: MAU_TRAC, count: 16, size: 0.95 });
+        reveal(ctx, '.theme-ngoc-bich .sh-scene .nb-r', { step: 85 });
         perform(ctx, '.theme-ngoc-bich', { colors: ['#0E6E72', '#D8B36A', '#ffffff'] });
-        hoverFx(ctx, '.theme-ngoc-bich .sh-scene .nb-the', { tilt: 4 });
+        hoverFx(ctx, '.theme-ngoc-bich .sh-scene .nb-the, .theme-ngoc-bich .sh-scene .nb-show', { tilt: 5 });
+        setupCheers(ctx, ctx.names);
+
+        const root = document.querySelector('.theme-ngoc-bich');
+        ctx.on('open', () => root?.classList.add('nb-da-mo'));
+        if (ctx.opened) root?.classList.add('nb-da-mo');
       },
     },
 
@@ -301,7 +395,7 @@ export default defineTheme({
               ${HOA_GOC}
               <div class="nb-chia-doi">
                 <div class="nb-cot-chu">
-                  <h2 class="nb-script nb-r">${greeting}</h2>
+                  <h2 class="nb-script nb-shine nb-r">${greeting}</h2>
                   <p class="nb-doan-dam nb-r">
                     Chúng mình đã từng là hai người xa lạ, đi trên hai hành trình khác nhau. Cho đến một ngày, chúng mình gặp nhau và từ đó, câu chuyện mang tên “Chúng ta” bắt đầu.
                   </p>
@@ -309,7 +403,7 @@ export default defineTheme({
                 </div>
                 <div class="nb-cot-anh">
                   ${anhPhai
-                    ? html`<figure class="nb-anh-khung nb-r"><img src="${anhPhai}" alt="Câu chuyện tình yêu" loading="lazy" /></figure>`
+                    ? html`<figure class="nb-anh-khung nb-anh-ken nb-r nb-rv-flip"><img src="${anhPhai}" alt="Câu chuyện tình yêu" loading="lazy" /></figure>`
                     : ''}
                 </div>
               </div>
@@ -323,7 +417,7 @@ export default defineTheme({
                   <h2 class="nb-tieu-de-sang nb-r">Trân trọng báo tin</h2>
                   <div class="nb-hai-ho">
                     ${fams.map((f, i) => html`
-                      <article class="nb-the nb-nha nb-r">
+                      <article class="nb-the nb-nha nb-r ${i === 0 ? 'nb-rv-left' : 'nb-rv-right'}">
                         <h3>${f.side || (i ? 'Nhà gái' : 'Nhà trai')}</h3>
                         ${f.father ? html`<p>Ông <b>${f.father}</b></p>` : ''}
                         ${f.mother ? html`<p>Bà <b>${f.mother}</b></p>` : ''}
@@ -350,14 +444,14 @@ export default defineTheme({
               <p class="nb-nhan-sang nb-r">NHÂN VẬT CHÍNH</p>
               <h2 class="nb-tieu-de-sang nb-r">Chú rể &amp; Cô dâu</h2>
               <div class="nb-doi-luoi">
-                ${order.map((vai) => {
+                ${order.map((vai, i) => {
                   const p = ctx.data[vai] || {};
                   const src = vai === 'groom' ? anh.groom : anh.bride;
                   const f = giaDinh(ctx, vai);
                   const chaMe = [f?.father ? `ông ${f.father}` : '', f?.mother ? `bà ${f.mother}` : ''].filter(Boolean).join(' và ');
                   return html`
-                    <article class="nb-the nb-nguoi nb-r">
-                      ${src ? html`<figure class="nb-anh-nguoi"><img src="${src}" alt="${p.full || p.short}" loading="lazy" /></figure>` : ''}
+                    <article class="nb-the nb-nguoi nb-r ${i === 0 ? 'nb-rv-left' : 'nb-rv-right'}">
+                      ${src ? html`<figure class="nb-anh-nguoi nb-anh-vom"><img src="${src}" alt="${p.full || p.short}" loading="lazy" /></figure>` : ''}
                       <p class="nb-vai">${vai === 'groom' ? 'Chú rể' : 'Cô dâu'}</p>
                       <h3 class="nb-ten-nho">${p.full || p.short}</h3>
                       ${chaMe ? html`<p class="nb-con-ong-ba">Con ${chaMe}</p>` : ''}
@@ -383,13 +477,13 @@ export default defineTheme({
               <p class="nb-nhan-sang nb-r">THỜI GIAN &amp; ĐỊA ĐIỂM</p>
               <h2 class="nb-tieu-de-sang nb-r">Các buổi lễ trọng đại</h2>
               <div class="nb-su-kien-luoi">
-                ${events.map((e) => {
+                ${events.map((e, i) => {
                   const p = parts(e.date || ctx.date);
                   const gio = gioCua(e.date || ctx.date);
                   const addr = motDong(e.address || '');
                   const map = addr ? mapUrl(addr) : '';
                   return html`
-                    <article class="nb-the nb-su-kien nb-r">
+                    <article class="nb-the nb-su-kien nb-r ${i % 2 === 0 ? 'nb-rv-left' : 'nb-rv-right'}">
                       <p class="nb-buoi-nhan">${e.title || 'Lễ thành hôn'}</p>
                       ${p ? html`<p class="nb-buoi-ngay"><strong>${p.d}</strong> tháng ${p.mo}, ${p.y}</p>` : ''}
                       ${gio ? html`<p class="nb-buoi-gio">${p?.weekday ? `${p.weekday} · ` : ''}${gio}</p>` : ''}
@@ -418,8 +512,8 @@ export default defineTheme({
               <p class="nb-nhan-sang nb-r">ĐẾM NGƯỢC</p>
               <h2 class="nb-tieu-de-sang nb-r">Ghi nhớ ngày chung đôi</h2>
               <div class="nb-lich-luoi">
-                <div class="nb-the nb-r">${calendar(ctx)}</div>
-                <div class="nb-the nb-r">${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>
+                <div class="nb-the nb-r nb-rv-zoom">${calendar(ctx)}</div>
+                <div class="nb-the nb-r nb-rv-zoom">${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>
               </div>
             </div>
           </div>
@@ -439,16 +533,50 @@ export default defineTheme({
             <div class="nb-noi-dung">
               <p class="nb-nhan-sang nb-r">KHOẢNH KHẮC</p>
               <h2 class="nb-tieu-de-sang nb-r">Album ảnh cưới</h2>
-              <div class="nb-album-luoi">
-                ${pics.map((src, idx) => html`
-                  <figure class="nb-the nb-album-o nb-r">
-                    <img src="${src}" alt="Ảnh kỷ niệm ${idx + 1}" loading="lazy" />
-                  </figure>
-                `)}
+              <div class="nb-show nb-the nb-r nb-rv-zoom" data-nb-show>
+                ${pics.map((src, idx) => html`<img src="${src}" alt="Ảnh kỷ niệm ${idx + 1}" class="${idx === 0 ? 'on' : ''}" loading="lazy" />`)}
               </div>
+              ${pics.length > 1 ? html`
+                <div class="nb-thumbs nb-r" data-nb-thumbs>
+                  ${pics.map((src, idx) => html`
+                    <button type="button" class="nb-thumb${idx === 0 ? ' on' : ''}" data-idx="${idx}" aria-label="Xem ảnh ${idx + 1}">
+                      <img src="${src}" alt="" loading="lazy" />
+                    </button>`)}
+                </div>` : ''}
+              <p class="nb-hint nb-r">Chạm vào ảnh để xem toàn màn hình</p>
             </div>
           </div>
         `;
+      },
+      mount(el, ctx) {
+        const show = el.querySelector('[data-nb-show]');
+        const thumbs = el.querySelector('[data-nb-thumbs]');
+        if (!show) return;
+        const imgs = [...show.querySelectorAll('img')];
+        const btns = [...(thumbs?.querySelectorAll('.nb-thumb') || [])];
+        if (imgs.length < 2) return;
+
+        let cur = 0;
+        let auto = null;
+        const go = (i) => {
+          cur = (i + imgs.length) % imgs.length;
+          imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
+          btns.forEach((b, k) => b.classList.toggle('on', k === cur));
+        };
+        const restart = () => {
+          clearInterval(auto);
+          if (!ctx.reduced) auto = setInterval(() => go(cur + 1), 4500);
+        };
+        btns.forEach((b, i) => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          go(i);
+          restart();
+        }));
+        restart();
+        ctx.on('motion', ({ motion }) => {
+          if (motion === 'lite') clearInterval(auto);
+          else restart();
+        });
       },
     },
 
@@ -462,7 +590,7 @@ export default defineTheme({
             <div class="nb-noi-dung">
               <p class="nb-nhan-sang nb-r">HỒI ÂM</p>
               <h2 class="nb-tieu-de-sang nb-r">Xác nhận tham dự</h2>
-              <div class="nb-the nb-form-hop nb-r">
+              <div class="nb-the nb-form-hop nb-r nb-rv-zoom">
                 <p class="nb-form-dan">${ctx.texts.rsvpLead || 'Xin vui lòng xác nhận để hai gia đình đón tiếp chu đáo.'}</p>
                 ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
               </div>
@@ -485,11 +613,16 @@ export default defineTheme({
               <p class="nb-nhan-sang nb-r">CHIA VUI</p>
               <h2 class="nb-tieu-de-sang nb-r">Mừng cưới</h2>
               ${t.giftLead ? html`<p class="nb-doan-sang nb-r">${t.giftLead}</p>` : ''}
-              <div class="nb-mung-luoi">
+              <button type="button" class="nb-hop-qua" data-nb-gift-btn aria-label="Mở hộp quà mừng" aria-expanded="false">
+                <i class="nb-hop-nap"></i>
+                <i class="nb-hop-than"></i>
+              </button>
+              <p class="nb-hint" data-nb-gift-hint>Chạm vào hộp quà để mở</p>
+              <div class="nb-mung-luoi" data-nb-accs hidden>
                 ${accounts.map((acc) => {
                   const qr = qrUrl(acc, noiDung.trim());
                   return html`
-                    <article class="nb-the nb-tai-khoan nb-r">
+                    <article class="nb-the nb-tai-khoan">
                       ${acc.who ? html`<p class="nb-vai">${acc.who}</p>` : ''}
                       ${qr ? html`<img class="nb-qr" data-sh="qr" src="${qr}" alt="Mã QR tới ${acc.name || acc.who}" loading="lazy" width="160" height="160" />` : ''}
                       ${acc.bank ? html`<p class="nb-ngan-hang">${acc.bank}</p>` : ''}
@@ -503,6 +636,21 @@ export default defineTheme({
             </div>
           </div>
         `;
+      },
+      mount(el, ctx) {
+        const btn = el.querySelector('[data-nb-gift-btn]');
+        const hint = el.querySelector('[data-nb-gift-hint]');
+        const accs = el.querySelector('[data-nb-accs]');
+        if (!btn || !accs) return;
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('open')) return;
+          btn.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (hint) hint.hidden = true;
+          const r = btn.getBoundingClientRect();
+          burst(ctx, r.left + r.width / 2, r.top + 30, { colors: MAU_TRAC, count: 32, size: 9, spread: 170 });
+          setTimeout(() => { accs.hidden = false; accs.classList.add('on'); }, ctx.reduced ? 0 : 420);
+        });
       },
     },
 
@@ -536,23 +684,48 @@ export default defineTheme({
         const { names: n, texts: t } = ctx;
         const loi = t.thanksCustom || 'Trân trọng cảm ơn quý khách đã dành thời gian chung vui và gửi lời chúc phúc tới chúng mình.';
         return html`
-          <div class="nb-mang-dam">
+          <div class="nb-mang-dam nb-ket" data-nb-finale>
             <div class="nb-khung-vat">
               ${HOA_GOC}
               <div class="nb-chia-doi">
                 <div class="nb-cot-anh">
-                  ${thanks ? html`<figure class="nb-anh-khung nb-r"><img src="${thanks}" alt="Cảm ơn quý khách" loading="lazy" /></figure>` : ''}
+                  ${thanks ? html`<figure class="nb-anh-khung nb-anh-ken nb-r nb-rv-zoom"><img src="${thanks}" alt="Cảm ơn quý khách" loading="lazy" /></figure>` : ''}
                 </div>
                 <div class="nb-cot-chu">
                   <p class="nb-nhan-dam nb-r">TRÂN TRỌNG CẢM ƠN</p>
-                  <h2 class="nb-script nb-r">Cảm ơn</h2>
+                  <h2 class="nb-script nb-shine nb-r">Cảm ơn</h2>
                   <p class="nb-doan-dam nb-r">${loi}</p>
-                  <p class="nb-ky-ten nb-r">${n.first} &amp; ${n.second}</p>
+                  <p class="nb-ky-ten nb-shine nb-r">${n.first} &amp; ${n.second}</p>
                 </div>
               </div>
             </div>
           </div>
         `;
+      },
+      mount(el, ctx) {
+        const wrap = el.querySelector('[data-nb-finale]');
+        if (!wrap || ctx.reduced) return;
+        let fwTimer = null;
+        const fire = () => {
+          if (document.hidden) return;
+          const r = wrap.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          const x = r.left + r.width * (0.2 + Math.random() * 0.6);
+          const y = Math.max(40, r.top + 40) + Math.random() * Math.min(200, Math.max(80, r.height * 0.45));
+          burst(ctx, x, y, { colors: MAU_TRAC, count: 20, size: 7, spread: 130 });
+        };
+        if (typeof IntersectionObserver === 'function') {
+          new IntersectionObserver((es) => {
+            clearInterval(fwTimer);
+            if (es[0].isIntersecting && !ctx.reduced) {
+              fire();
+              fwTimer = setInterval(fire, 1500);
+            }
+          }, { threshold: 0.25 }).observe(wrap);
+        }
+        wrap.addEventListener('click', (e) => {
+          burst(ctx, e.clientX, e.clientY, { colors: MAU_TRAC, count: 26, size: 8, spread: 150 });
+        });
       },
     },
   ],

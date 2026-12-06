@@ -1,0 +1,28 @@
+{
+  "slug": "demo-suong-da-lat",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Phường 10, Thành phố Đà Lạt", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "Đà Lạt",
+  "date": "2027-10-24T16:30:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Phường 3,\nThành phố Đà Lạt" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Phường 10,\nThành phố Đà Lạt" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:30:00+07:00", "venue": "Đồi Thông Dinh II", "address": "12 Trần Hưng Đạo, Đà Lạt", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc chiều giữa rừng thông", "date": "2027-10-24T16:30:00+07:00", "venue": "Ana Mandara Villas", "address": "Lê Lai, Phường 5, Đà Lạt", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc rừng thông", "address": "Lê Lai, Phường 5, Đà Lạt" },
+    { "label": "Lễ thành hôn", "address": "12 Trần Hưng Đạo, Đà Lạt" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bạn bè", "greeting": "Hẹn bạn giữa sương mù và rừng thông Đà Lạt", "events": [1], "note": "Trời chiều Đà Lạt se lạnh, nhớ mang áo khoác ấm nhé!" }]
+}

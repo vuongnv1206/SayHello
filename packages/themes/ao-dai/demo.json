@@ -1,0 +1,28 @@
+{
+  "slug": "demo-ao-dai",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Quận 3, TP. Hồ Chí Minh", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "TP. Hồ Chí Minh",
+  "date": "2027-10-24T11:30:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Quận 1,\nTP. Hồ Chí Minh" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Quận 3,\nTP. Hồ Chí Minh" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "112 Võ Văn Tần, Quận 3, TP. Hồ Chí Minh", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc cưới truyền thống", "date": "2027-10-24T11:30:00+07:00", "venue": "Dinh Độc Lập", "address": "135 Nam Kỳ Khởi Nghĩa, Quận 1, TP. Hồ Chí Minh", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc cưới", "address": "135 Nam Kỳ Khởi Nghĩa, Quận 1, TP. Hồ Chí Minh" },
+    { "label": "Lễ thành hôn", "address": "112 Võ Văn Tần, Quận 3, TP. Hồ Chí Minh" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bạn bè", "greeting": "Mời bạn mặc áo dài đến chung vui cùng tụi mình", "events": [1], "note": "Khuyến khích trang phục áo dài truyền thống" }]
+}

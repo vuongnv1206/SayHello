@@ -1,0 +1,9 @@
+{
+  "name": "@sayhello/theme-mau-nuoc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Màu Nước Hoa Cỏ — giọt màu loang trên giấy cotton và ảnh nở tròn mềm mại khi cuộn",
+  "type": "module",
+  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
+  "dependencies": { "@sayhello/engine": "*" }
+}

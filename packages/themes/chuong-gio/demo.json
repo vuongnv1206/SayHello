@@ -1,0 +1,28 @@
+{
+  "slug": "demo-chuong-gio",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Làng tre Phú An, Bình Dương", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "Bình Dương",
+  "date": "2027-10-24T11:30:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Thủ Dầu Một,\nTỉnh Bình Dương" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Bến Cát,\nTỉnh Bình Dương" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:30:00+07:00", "venue": "Tư gia nhà trai", "address": "Thủ Dầu Một, Bình Dương", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc vườn trúc", "date": "2027-10-24T11:30:00+07:00", "venue": "Khu sinh thái Vườn Trúc", "address": "Đại lộ Bình Dương, Bình Dương", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc vườn trúc", "address": "Đại lộ Bình Dương, Bình Dương" },
+    { "label": "Lễ thành hôn", "address": "Thủ Dầu Một, Bình Dương" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bạn bè", "greeting": "Mời bạn ghé vườn trúc nghe chuông gió chung vui", "events": [1], "note": "Tiệc ngoài trời thoáng mát dưới bóng tre" }]
+}

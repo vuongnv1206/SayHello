@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-bao-chi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Nhật Báo Hỷ Sự — báo in cổ điển kết hợp sticky aperture chuyển sắc khi cuộn",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "demo-pha-le",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Phường Kim Long, Thành phố Huế", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "TP. Hồ Chí Minh",
+  "date": "2027-10-24T18:00:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Quận 2,\nTP. Hồ Chí Minh" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Phường Kim Long,\nThành phố Huế" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:30:00+07:00", "venue": "Tư gia nhà trai", "address": "12 Thảo Điền, Thủ Đức, TP. Hồ Chí Minh", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc pha lê tối", "date": "2027-10-24T18:00:00+07:00", "venue": "Gem Center", "address": "8 Nguyễn Bỉnh Khiêm, Quận 1, TP. Hồ Chí Minh", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc cưới", "address": "8 Nguyễn Bỉnh Khiêm, Quận 1, TP. Hồ Chí Minh" },
+    { "label": "Lễ thành hôn", "address": "12 Thảo Điền, Thủ Đức, TP. Hồ Chí Minh" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bạn bè", "greeting": "Thân mời hội bạn tới chung vui", "events": [1], "note": "Dresscode: Trắng, bạc hoặc đen thanh lịch" }]
+}

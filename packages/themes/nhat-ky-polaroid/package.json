@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-nhat-ky-polaroid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Xấp Ảnh Polaroid — tháo dây gai mở xấp ảnh, kéo/chuyển xấp bài 3D và lật mặt sau đọc ghi chú viết tay",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

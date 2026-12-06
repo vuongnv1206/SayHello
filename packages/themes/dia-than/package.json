@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-dia-than",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Đĩa Than Tình Ca — máy quay đĩa vinyl 3D, đặt cần kim mở nhạc, sóng âm equalizer và bìa album trượt đĩa",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

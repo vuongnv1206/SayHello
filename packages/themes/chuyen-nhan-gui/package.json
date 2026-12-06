@@ -1,0 +1,9 @@
+{
+  "name": "@sayhello/theme-chuyen-nhan-gui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Chuyện Tình Nhắn Gửi — màn hình khoá tin nhắn, dòng hội thoại bong bóng chat và ảnh đính kèm",
+  "type": "module",
+  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
+  "dependencies": { "@sayhello/engine": "*" }
+}

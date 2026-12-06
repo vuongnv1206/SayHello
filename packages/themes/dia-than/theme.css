@@ -1,0 +1,149 @@
+/* Đĩa Than Tình Ca — máy quay đĩa vinyl 3D, cần kim hạ xuống đĩa, bìa album trượt đĩa và playlist ảnh */
+.theme-dia-than {
+  background: var(--dt-bg, #191412);
+  color: var(--dt-ink, #f7efe2);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* ---------- Bìa máy quay đĩa ---------- */
+.theme-dia-than .dt-bia {
+  min-height: 100svh; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(230, 184, 106, .14), transparent 60%), var(--dt-bg);
+}
+.theme-dia-than .dt-turntable {
+  width: min(100%, 440px); padding: 26px 22px; border-radius: 22px; text-align: center;
+  background: var(--dt-card, #241d1a); border: 1px solid var(--sh-soft);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
+  transition: opacity .5s ease, transform .55s ease;
+}
+.theme-dia-than .dt-bia.mo .dt-turntable { opacity: 0; transform: scale(1.06); }
+
+.theme-dia-than .dt-platter { position: relative; width: 230px; height: 230px; margin: 0 auto 20px; }
+.theme-dia-than .dt-vinyl {
+  width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+  background:
+    repeating-radial-gradient(circle, #181818 0 2px, #242424 2.5px 4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6), 0 0 0 4px rgba(230, 184, 106, .28);
+  animation: dt-spin 10s linear infinite;
+}
+.theme-dia-than .dt-label {
+  position: relative; width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--dt-accent); background: var(--dt-accent);
+}
+.theme-dia-than .dt-label img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.theme-dia-than .dt-spindle {
+  position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #111;
+}
+.theme-dia-than .dt-arm {
+  position: absolute; top: 8px; right: -6px; width: 14px; height: 118px;
+  transform-origin: 50% 8px; transform: rotate(-28deg); transition: transform .48s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.theme-dia-than .dt-arm::before {
+  content: ""; position: absolute; top: 0; left: 2px; width: 10px; height: 100px; border-radius: 6px;
+  background: linear-gradient(90deg, #e5e5e5, #9ca3af);
+}
+.theme-dia-than .dt-arm i {
+  position: absolute; bottom: 0; left: 0; width: 14px; height: 22px; border-radius: 3px; background: var(--dt-accent);
+}
+.theme-dia-than .dt-bia.mo .dt-arm { transform: rotate(12deg); }
+
+.theme-dia-than .dt-kicker { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: var(--dt-accent); margin: 0 0 8px; }
+.theme-dia-than .dt-ten-bia { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 7vw, 2.9rem); margin: 0 0 6px; }
+.theme-dia-than .dt-ten-bia em { color: var(--dt-accent); font-style: italic; }
+.theme-dia-than .dt-ngay-bia { font-size: 14px; letter-spacing: .2em; color: var(--dt-muted); margin: 0 0 10px; }
+.theme-dia-than .dt-khach { font-size: 15px; margin: 0 0 18px; }
+.theme-dia-than .dt-nut {
+  cursor: pointer; border: 0; border-radius: 999px; padding: 12px 26px;
+  background: var(--dt-accent); color: var(--sh-accent-ink, #191412); font-weight: 700; font-size: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35); transition: transform .2s ease;
+}
+.theme-dia-than .dt-nut:hover { transform: translateY(-2px); }
+
+/* ---------- Mở đầu: Bìa album trượt đĩa + Equalizer ---------- */
+.theme-dia-than .dt-hero { max-width: 1020px; margin: 0 auto; padding: clamp(44px, 6vw, 76px) 18px; }
+.theme-dia-than .dt-album-stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.theme-dia-than .dt-sleeve-wrap { position: relative; max-width: 360px; margin: 0 auto; }
+.theme-dia-than .dt-disc-peek {
+  position: absolute; top: 8%; right: -46px; width: 84%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #141414 0 3px, #262626 3.5px 6px);
+  display: grid; place-items: center; transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  animation: dt-spin 12s linear infinite;
+}
+.theme-dia-than .dt-disc-peek span {
+  width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--dt-accent); color: #191412;
+  display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.3rem;
+}
+.theme-dia-than .dt-sleeve-wrap:hover .dt-disc-peek { transform: translateX(26px) rotate(25deg); }
+.theme-dia-than .dt-sleeve {
+  position: relative; z-index: 2; margin: 0; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--dt-accent); box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
+}
+.theme-dia-than .dt-sleeve img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+
+.theme-dia-than .dt-eq { display: flex; gap: 5px; height: 22px; align-items: flex-end; margin-bottom: 12px; }
+.theme-dia-than .dt-eq i { width: 4px; border-radius: 3px; background: var(--dt-accent); animation: dt-eq 1s ease-in-out infinite alternate; }
+.theme-dia-than .dt-eq i:nth-child(2) { animation-delay: .2s; }
+.theme-dia-than .dt-eq i:nth-child(3) { animation-delay: .45s; }
+.theme-dia-than .dt-eq i:nth-child(4) { animation-delay: .15s; }
+.theme-dia-than .dt-eq i:nth-child(5) { animation-delay: .35s; }
+.theme-dia-than .dt-ten-lon { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.3rem, 6vw, 3.8rem); margin: 0 0 10px; line-height: 1.08; }
+.theme-dia-than .dt-ten-lon em { color: var(--dt-accent); font-style: italic; }
+.theme-dia-than .dt-ngay { font-weight: 600; font-size: 17px; margin: 4px 0; }
+.theme-dia-than .dt-am, .theme-dia-than .dt-noi { color: var(--dt-muted); margin: 4px 0; }
+
+/* ---------- Các cảnh & Playlist ---------- */
+.theme-dia-than .dt-sec { max-width: 1000px; margin: 0 auto; padding: clamp(46px, 6vw, 72px) 18px; text-align: center; }
+.theme-dia-than .dt-sec.dt-alt { background: var(--dt-card); max-width: none; }
+.theme-dia-than .dt-sec.dt-alt > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.theme-dia-than .dt-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 24px; }
+.theme-dia-than .dt-note { color: var(--dt-muted); margin: 0 0 18px; }
+.theme-dia-than .dt-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.theme-dia-than .dt-card {
+  background: var(--dt-card); border: 1px solid var(--sh-soft); border-radius: 14px; padding: 22px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .22s ease-out;
+}
+.theme-dia-than .dt-sec.dt-alt .dt-card { background: var(--dt-bg); }
+.theme-dia-than .dt-ph { font-size: 16px; margin: 4px 0; }
+.theme-dia-than .dt-dc { font-size: 14px; color: var(--dt-muted); margin-top: 8px; }
+.theme-dia-than .dt-portrait { margin: 0; }
+.theme-dia-than .dt-p-img { overflow: hidden; border-radius: 10px; margin-bottom: 12px; }
+.theme-dia-than .dt-p-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.theme-dia-than .dt-link { display: inline-block; margin-top: 10px; color: var(--dt-accent); font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+
+.theme-dia-than .dt-playlist { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; text-align: left; }
+.theme-dia-than .dt-player-photo { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; border: 2px solid var(--dt-accent); }
+.theme-dia-than .dt-player-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .65s ease; }
+.theme-dia-than .dt-player-photo img.on { opacity: 1; }
+.theme-dia-than .dt-tracks { display: grid; gap: 10px; }
+.theme-dia-than .dt-track {
+  display: grid; grid-template-columns: 36px 1fr 24px; align-items: center; gap: 10px;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--sh-soft);
+  background: var(--dt-card); color: var(--dt-ink); cursor: pointer; text-align: left;
+  transition: border-color .2s, background .2s;
+}
+.theme-dia-than .dt-track.on { border-color: var(--dt-accent); background: rgba(230, 184, 106, .14); }
+.theme-dia-than .dt-track span { font-weight: 700; color: var(--dt-accent); }
+
+.theme-dia-than .dt-form { max-width: 560px; margin: 0 auto; text-align: left; }
+.theme-dia-than .dt-wishes { margin-top: 18px; }
+.theme-dia-than .dt-qr { margin: 8px auto; display: block; border-radius: 8px; background: #fff; padding: 6px; }
+.theme-dia-than .dt-tk { font-weight: 700; font-size: 1.2rem; }
+.theme-dia-than .dt-finale-img { max-width: 480px; margin: 0 auto 20px; border-radius: 16px; overflow: hidden; border: 2px solid var(--dt-accent); }
+.theme-dia-than .dt-finale-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.theme-dia-than .dt-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2rem; color: var(--dt-accent); }
+
+html:not([data-motion='lite']) .theme-dia-than .dt-r.sh-cho:not(.sh-hien) { opacity: 0; transform: translateY(18px); transition: none; }
+html:not([data-motion='lite']) .theme-dia-than .dt-r.sh-hien { opacity: 1; transform: none; transition: opacity .5s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--tre, 0ms); }
+
+@keyframes dt-spin { to { transform: rotate(360deg); } }
+@keyframes dt-eq { from { height: 6px; } to { height: 22px; } }
+html[data-motion='lite'] .theme-dia-than *, html[data-motion='reduce'] .theme-dia-than * { animation: none !important; }
+
+@media (max-width: 767px) {
+  .theme-dia-than .dt-album-stage, .theme-dia-than .dt-grid2, .theme-dia-than .dt-playlist { grid-template-columns: 1fr; }
+  .theme-dia-than .dt-disc-peek { right: -18px; }
+}

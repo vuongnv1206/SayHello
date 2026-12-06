@@ -1,0 +1,74 @@
+/* Tà Áo Dài Gấm — hai tà áo dài tách mở, ánh lụa lướt qua ảnh */
+.theme-ao-dai {
+  background: radial-gradient(circle, rgba(200, 150, 60, .06) 1px, transparent 1.5px) 0 0 / 20px 20px, var(--ad-bg, #fbf5ea);
+  color: var(--ad-ink, #2e1115);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow-x: clip;
+}
+.theme-ao-dai .ad-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+.theme-ao-dai .ad-bia { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 20px; overflow: hidden; color: #fff6e6; }
+.theme-ao-dai .ad-flap {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; background: var(--ad-deep, #6f111c);
+  transition: transform .85s cubic-bezier(.7, 0, .2, 1);
+}
+.theme-ao-dai .ad-flap-l { left: 0; border-right: 1px solid var(--ad-gold); }
+.theme-ao-dai .ad-flap-r { right: 0; border-left: 1px solid var(--ad-gold); }
+.theme-ao-dai .ad-bia.mo .ad-flap-l { transform: translateX(-102%); }
+.theme-ao-dai .ad-bia.mo .ad-flap-r { transform: translateX(102%); }
+.theme-ao-dai .ad-bia-in { position: relative; z-index: 2; text-align: center; max-width: 480px; transition: opacity .42s ease; }
+.theme-ao-dai .ad-bia.mo .ad-bia-in { opacity: 0; }
+.theme-ao-dai .ad-ribbon {
+  width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; border: 2px solid var(--ad-gold);
+  display: grid; place-items: center; font-size: 36px; color: var(--ad-gold); background: rgba(0, 0, 0, .2);
+}
+.theme-ao-dai .ad-kicker { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: var(--ad-deep); margin: 0 0 8px; }
+.theme-ao-dai .ad-bia .ad-kicker { color: var(--ad-gold); }
+.theme-ao-dai .ad-ten-bia { font-size: clamp(2.5rem, 9vw, 3.8rem); margin: 0 0 8px; color: var(--ad-gold); }
+.theme-ao-dai .ad-ten-bia em { color: #fff; font-size: .7em; }
+.theme-ao-dai .ad-ngay { letter-spacing: .24em; margin: 0 0 10px; }
+.theme-ao-dai .ad-khach { margin: 0 0 20px; }
+.theme-ao-dai .ad-nut {
+  cursor: pointer; border: 0; border-radius: 999px; padding: 13px 28px;
+  background: var(--ad-gold); color: var(--ad-deep); font-weight: 700; font-size: 14.5px;
+}
+
+.theme-ao-dai .ad-sec { max-width: 1000px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) 18px; text-align: center; }
+.theme-ao-dai .ad-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; text-align: left; }
+.theme-ao-dai .ad-silk-frame {
+  position: relative; margin: 0 auto; width: min(100%, 380px); aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 999px 999px 18px 18px; border: 2px solid var(--ad-gold);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .14);
+}
+.theme-ao-dai .ad-silk-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.theme-ao-dai .ad-ten-lon { font-size: clamp(2.5rem, 6.5vw, 4rem); margin: 0 0 12px; line-height: 1.1; color: var(--ad-deep); }
+.theme-ao-dai .ad-ten-lon em { color: var(--ad-gold); font-size: .7em; }
+.theme-ao-dai .ad-ngay-lon { font-weight: 600; font-size: 17px; margin: 4px 0; }
+.theme-ao-dai .ad-am, .theme-ao-dai .ad-noi { color: var(--ad-muted); margin: 4px 0; }
+.theme-ao-dai .ad-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 24px; color: var(--ad-deep); }
+.theme-ao-dai .ad-note { color: var(--ad-muted); margin: 0 0 18px; }
+.theme-ao-dai .ad-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.theme-ao-dai .ad-card {
+  background: #fff; border: 1px solid var(--sh-soft); border-radius: 14px; padding: 22px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .05);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .22s ease-out;
+}
+.theme-ao-dai .ad-ph { font-size: 16px; margin: 4px 0; }
+.theme-ao-dai .ad-dc { font-size: 14px; color: var(--ad-muted); margin-top: 8px; }
+.theme-ao-dai .ad-portrait, .theme-ao-dai .ad-gal { margin: 0; }
+.theme-ao-dai .ad-p-img { overflow: hidden; border-radius: 10px; margin-bottom: 12px; }
+.theme-ao-dai .ad-p-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform .5s ease; }
+.theme-ao-dai .ad-card:hover .ad-p-img img { transform: scale(1.04); }
+.theme-ao-dai .ad-gal .ad-p-img { margin-bottom: 0; }
+.theme-ao-dai .ad-link { display: inline-block; margin-top: 10px; color: var(--ad-deep); font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+.theme-ao-dai .ad-form { max-width: 560px; margin: 0 auto; text-align: left; }
+.theme-ao-dai .ad-wishes { margin-top: 18px; }
+.theme-ao-dai .ad-qr { margin: 8px auto; display: block; border-radius: 8px; }
+.theme-ao-dai .ad-tk { font-weight: 700; font-size: 1.2rem; }
+.theme-ao-dai .ad-finale-img { max-width: 480px; margin: 0 auto 20px; border-radius: 16px; overflow: hidden; border: 2px solid var(--ad-gold); }
+.theme-ao-dai .ad-finale-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.theme-ao-dai .ad-sign { font-size: 2.3rem; color: var(--ad-deep); }
+
+html:not([data-motion='lite']) .theme-ao-dai .ad-r.sh-cho:not(.sh-hien) { opacity: 0; transform: translateY(18px); transition: none; }
+html:not([data-motion='lite']) .theme-ao-dai .ad-r.sh-hien { opacity: 1; transform: none; transition: opacity .5s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--tre, 0ms); }
+
+@media (max-width: 767px) { .theme-ao-dai .ad-split, .theme-ao-dai .ad-grid2 { grid-template-columns: 1fr; text-align: center; } }

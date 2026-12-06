@@ -1,0 +1,28 @@
+{
+  "slug": "demo-dong-lua-chin",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Huyện Cai Lậy, Tiền Giang", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "Cần Thơ",
+  "date": "2027-10-24T11:30:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Quận Ninh Kiều,\nThành phố Cần Thơ" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Huyện Cai Lậy,\nTỉnh Tiền Giang" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Cai Lậy, Tiền Giang", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc mừng ngày mùa", "date": "2027-10-24T11:30:00+07:00", "venue": "Nhà hàng Sông Hậu", "address": "Bến Ninh Kiều, Cần Thơ", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc cưới", "address": "Bến Ninh Kiều, Cần Thơ" },
+    { "label": "Lễ thành hôn", "address": "Cai Lậy, Tiền Giang" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bà con & Bạn bè", "greeting": "Mời bà con bạn bè về quê chung vui ngày mùa", "events": [1], "note": "Gia đình đón khách từ 10:30" }]
+}

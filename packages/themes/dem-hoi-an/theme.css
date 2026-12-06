@@ -1,0 +1,81 @@
+/* Đêm Hội An — thả hoa đăng, mặt nước gợn sóng và khung cửa gỗ phố cổ */
+.theme-dem-hoi-an {
+  background: var(--ha-bg, #111b2e);
+  color: var(--ha-ink, #fef3c7);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow-x: clip;
+}
+.theme-dem-hoi-an .ha-bia {
+  position: relative; min-height: 100svh; display: grid; place-items: center; padding: 20px; overflow: hidden;
+  background: linear-gradient(180deg, #0c1424 0%, #162442 65%, #0e1a30 100%);
+}
+.theme-dem-hoi-an .ha-lanterns { position: absolute; top: 14px; left: 0; right: 0; display: flex; justify-content: space-around; pointer-events: none; }
+.theme-dem-hoi-an .ha-lanterns span {
+  width: 34px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fef08a, #f97316 65%, #9a3412);
+  box-shadow: 0 0 28px rgba(249, 115, 22, .6); animation: ha-sway 4s ease-in-out infinite alternate;
+}
+.theme-dem-hoi-an .ha-lanterns span:nth-child(2) { animation-delay: -1.4s; background: radial-gradient(circle at 35% 30%, #fecaca, #dc2626 65%, #7f1d1d); }
+.theme-dem-hoi-an .ha-lotus-lamp {
+  width: 72px; height: 48px; margin: 0 auto 14px; border-radius: 0 0 36px 36px;
+  background: radial-gradient(circle at 50% 25%, #fef08a, #f472b6 75%);
+  box-shadow: 0 0 34px rgba(251, 191, 36, .65);
+  transition: transform .68s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
+}
+.theme-dem-hoi-an .ha-bia.mo .ha-lotus-lamp { transform: translateY(140px) scale(.6); opacity: 0; }
+.theme-dem-hoi-an .ha-bia-in { position: relative; z-index: 2; text-align: center; max-width: 480px; transition: opacity .45s ease; }
+.theme-dem-hoi-an .ha-bia.mo .ha-bia-in { opacity: 0; }
+.theme-dem-hoi-an .ha-river {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+  background: repeating-linear-gradient(180deg, rgba(251, 191, 36, .12) 0 3px, transparent 3px 12px), linear-gradient(180deg, transparent, rgba(7, 13, 24, .85));
+}
+.theme-dem-hoi-an .ha-kicker { font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: var(--ha-accent); margin: 0 0 8px; }
+.theme-dem-hoi-an .ha-ten-bia { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 8vw, 3.5rem); margin: 0 0 8px; }
+.theme-dem-hoi-an .ha-ten-bia em { color: var(--ha-accent); font-style: italic; }
+.theme-dem-hoi-an .ha-ngay { letter-spacing: .24em; margin: 0 0 10px; }
+.theme-dem-hoi-an .ha-khach { margin: 0 0 20px; }
+.theme-dem-hoi-an .ha-nut {
+  cursor: pointer; border: 0; border-radius: 999px; padding: 13px 28px;
+  background: var(--ha-accent); color: var(--sh-accent-ink, #111b2e); font-weight: 700; font-size: 14.5px;
+  box-shadow: 0 8px 26px rgba(245, 158, 11, .35);
+}
+
+.theme-dem-hoi-an .ha-sec { max-width: 1000px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) 18px; text-align: center; }
+.theme-dem-hoi-an .ha-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; text-align: left; }
+.theme-dem-hoi-an .ha-wood-frame {
+  margin: 0 auto; width: min(100%, 380px); padding: 10px; border: 3px solid var(--ha-accent); border-radius: 12px;
+  box-shadow: inset 0 0 0 3px var(--ha-bg), 0 20px 50px rgba(0, 0, 0, .4);
+}
+.theme-dem-hoi-an .ha-wood-frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 6px; }
+.theme-dem-hoi-an .ha-ten-lon { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 12px; line-height: 1.08; }
+.theme-dem-hoi-an .ha-ten-lon em { color: var(--ha-accent); font-style: italic; }
+.theme-dem-hoi-an .ha-ngay-lon { font-weight: 600; font-size: 17px; margin: 4px 0; }
+.theme-dem-hoi-an .ha-am, .theme-dem-hoi-an .ha-noi { color: var(--ha-muted); margin: 4px 0; }
+.theme-dem-hoi-an .ha-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 24px; }
+.theme-dem-hoi-an .ha-note { color: var(--ha-muted); margin: 0 0 18px; }
+.theme-dem-hoi-an .ha-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.theme-dem-hoi-an .ha-card {
+  background: var(--ha-card); border: 1px solid var(--sh-soft); border-radius: 14px; padding: 22px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .22s ease-out;
+}
+.theme-dem-hoi-an .ha-ph { font-size: 16px; margin: 4px 0; }
+.theme-dem-hoi-an .ha-dc { font-size: 14px; color: var(--ha-muted); margin-top: 8px; }
+.theme-dem-hoi-an .ha-portrait, .theme-dem-hoi-an .ha-gal { margin: 0; }
+.theme-dem-hoi-an .ha-p-img { overflow: hidden; border-radius: 10px; margin-bottom: 12px; }
+.theme-dem-hoi-an .ha-p-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform .5s ease; }
+.theme-dem-hoi-an .ha-card:hover .ha-p-img img { transform: scale(1.04); }
+.theme-dem-hoi-an .ha-gal .ha-p-img { margin-bottom: 0; }
+.theme-dem-hoi-an .ha-link { display: inline-block; margin-top: 10px; color: var(--ha-accent); font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+.theme-dem-hoi-an .ha-form { max-width: 560px; margin: 0 auto; text-align: left; }
+.theme-dem-hoi-an .ha-wishes { margin-top: 18px; }
+.theme-dem-hoi-an .ha-qr { margin: 8px auto; display: block; border-radius: 8px; background: #fff; padding: 6px; }
+.theme-dem-hoi-an .ha-tk { font-weight: 700; font-size: 1.2rem; }
+.theme-dem-hoi-an .ha-finale-img { max-width: 480px; margin: 0 auto 20px; border-radius: 14px; overflow: hidden; border: 2px solid var(--ha-accent); }
+.theme-dem-hoi-an .ha-finale-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.theme-dem-hoi-an .ha-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2rem; color: var(--ha-accent); }
+
+html:not([data-motion='lite']) .theme-dem-hoi-an .ha-r.sh-cho:not(.sh-hien) { opacity: 0; transform: translateY(18px); transition: none; }
+html:not([data-motion='lite']) .theme-dem-hoi-an .ha-r.sh-hien { opacity: 1; transform: none; transition: opacity .5s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--tre, 0ms); }
+@keyframes ha-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+html[data-motion='lite'] .theme-dem-hoi-an *, html[data-motion='reduce'] .theme-dem-hoi-an * { animation: none !important; }
+
+@media (max-width: 767px) { .theme-dem-hoi-an .ha-split, .theme-dem-hoi-an .ha-grid2 { grid-template-columns: 1fr; text-align: center; } }

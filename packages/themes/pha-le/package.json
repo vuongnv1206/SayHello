@@ -1,0 +1,9 @@
+{
+  "name": "@sayhello/theme-pha-le",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Lăng Kính Pha Lê — quét tia sáng cầu vồng làm tan kính mờ, sticky clip-path aperture và tán sắc theo con trỏ",
+  "type": "module",
+  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
+  "dependencies": { "@sayhello/engine": "*" }
+}

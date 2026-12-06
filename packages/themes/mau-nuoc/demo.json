@@ -1,0 +1,28 @@
+{
+  "slug": "demo-mau-nuoc",
+  "engagementEvent": { "title": "Lễ ăn hỏi", "date": "2027-09-19T09:00:00+07:00", "venue": "Tư gia nhà gái", "address": "Phường Kim Long, Thành phố Huế", "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi" },
+  "groom": { "short": "Nhật Minh", "full": "Đoàn Nhật Minh" },
+  "bride": { "short": "Thanh Trúc", "full": "Huỳnh Thanh Trúc" },
+  "order": "groom-first",
+  "city": "Đà Lạt",
+  "date": "2027-10-24T11:00:00+07:00",
+  "families": [
+    { "side": "Nhà trai", "father": "Đoàn Quang Hải", "mother": "Tôn Nữ Minh Tâm", "address": "Phường 3,\nThành phố Đà Lạt" },
+    { "side": "Nhà gái", "father": "Huỳnh Văn Phước", "mother": "Lê Thị Ngọc Lan", "address": "Phường Kim Long,\nThành phố Huế" }
+  ],
+  "events": [
+    { "title": "Lễ thành hôn", "date": "2027-10-24T09:30:00+07:00", "venue": "Vườn Hoa Cẩm Tú", "address": "10 Trần Quang Diệu, Đà Lạt", "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" },
+    { "title": "Tiệc trưa sân vườn", "date": "2027-10-24T11:30:00+07:00", "venue": "Đồi Hoa Anh Đào", "address": "25 Khe Sanh, Đà Lạt", "main": true, "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi" }
+  ],
+  "places": [
+    { "label": "Tiệc trưa", "address": "25 Khe Sanh, Đà Lạt" },
+    { "label": "Lễ thành hôn", "address": "10 Trần Quang Diệu, Đà Lạt" }
+  ],
+  "images": { "hero": "images/anh1.jpg", "groom": "images/anh4.jpg", "bride": "images/anh5.jpg", "thanks": "images/anh6.jpg", "album": ["images/anh2.jpg", "images/anh3.jpg", "images/anh4.jpg", "images/anh5.jpg"], "preview": "images/xem-truoc.jpg" },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    { "who": "Chú rể", "bank": "Vietcombank", "bankCode": "VCB", "number": "0000000000", "name": "DOAN NHAT MINH" },
+    { "who": "Cô dâu", "bank": "Techcombank", "bankCode": "TCB", "number": "0000000000", "name": "HUYNH THANH TRUC" }
+  ],
+  "guestGroups": [{ "id": "ban-be", "label": "Bạn bè", "greeting": "Mời bạn tới khu vườn màu nước của tụi mình", "events": [1], "note": "Tiệc sân vườn buổi trưa, ưu tiên trang phục sáng màu" }]
+}
