@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Danh mục 23 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 24 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 23 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 24 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -37,8 +37,9 @@ Toàn bộ 23 mẫu dưới đây đều được đồng bộ tự động qua 
 | 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: bàn thợ kim hoàn 3D đi suốt thiệp (uốn sợi vàng thành vòng, khắc tên, khắc ngày, đính đá, lồng đôi); lời chúc của khách được khắc lên lòng nhẫn. |
 | 22 | **Ấm Trà** `am-tra` | `scroll` · `600ms` | Chạm nghiêng ấm rót trà vào hai chén | `tra-sen`, `bach-tra`, `hong-tra` | Chất riêng: bộ ấm chén ở bìa đi theo suốt thiệp, tới mỗi mục ấm nghiêng rót và chén đầy thêm, cuối thiệp hai chén chạm nhau và hoa trà bung ra. |
 | 23 | **Thanh Lịch Ngọc Bích** `ngoc-bich` | `split` · `450ms` | Chạm mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` | Nhóm **Hiện đại & Thanh lịch** (`category: hien-dai`): bố cục chia đôi, ảnh một bên chữ một bên, khung viền mảnh vát góc; làm để khách tham khảo, không có mạch chuyện riêng. |
+| 24 | **Hỷ Đỏ Truyền Thống** `hy-do` | `scroll` · `450ms` | Chạm mở thiệp đỏ, bìa trượt lên | `do-tham`, `kem-vang`, `xanh-ngoc` | Nhóm **Hiện đại & Thanh lịch**: bố cục cuộn dọc quen thuộc theo kiểu thiệp online phổ biến; ảnh đôi tràn sát mép như màn hình không viền (nửa trái trên máy tính); không có mạch chuyện riêng, dùng để khách tham khảo. |
 
-*(Tất cả 23 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 24 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 
