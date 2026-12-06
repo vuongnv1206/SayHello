@@ -1,6 +1,6 @@
 // Bộ máy thiệp (phần dùng được trên máy chủ). Xem docs/ARCHITECTURE.md và docs/TAO-MAU-MOI.md.
 // Phần trình duyệt nằm ở client/ (runtime.js) và được nạp qua import map trong trang thiệp.
-export { defineTheme, composeInvitation, composeTheme, LAYOUTS, TIERS, SCENE_KINDS, FEATURES } from './define-theme.js';
+export { defineTheme, composeInvitation, composeTheme, LAYOUTS, TIERS, CATEGORIES, SCENE_KINDS, FEATURES } from './define-theme.js';
 export { html, raw, esc, br, toStr, graphemes, splitText, plain } from './html.js';
 export { parts, fmt, gcalUrl, icsUrl } from './date.js';
 export { solarToLunar, lunarText } from './lunar.js';
@@ -17,4 +17,4 @@ export { touchFx, TOUCH_SHAPES } from './touch.js';
 export { noiCanh } from './handoff.js';
 export { renderDocument } from './render.js';
 export { parseGuestInput, isInviteSlug } from './guest-input.js';
-export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, MAX_CONTENT_BYTES } from './invite-input.js';
+export { parseInvitationInput, buildInviteData, BANKS, MAX_EVENTS, MAX_INVITATIONS, MUSIC_TRACKS, FX_PRESETS, MAX_CONTENT_BYTES } from './invite-input.js';

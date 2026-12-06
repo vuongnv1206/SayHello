@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-ngoc-bich",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu ngoc-bich",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}

@@ -83,6 +83,7 @@ for (const id of themeIds) {
     version: mod.version || '1.0.0',
     layout: mod.layout || 'scroll',
     tier: mod.tier || 'basic',
+    category: mod.category || 'doc-ban',
     gateMs: mod.gateMs ?? 450,
     ...(mod.tagline ? { tagline: mod.tagline } : {}),
     ...(mod.moment ? { moment: { ...mod.moment } } : {}),

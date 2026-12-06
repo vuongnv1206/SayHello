@@ -19,6 +19,7 @@ export type LivePreviewPayload = {
   voice: string;
   music: string;
   effects: boolean;
+  fxPreset?: string;
   rsvpLead: string;
   thanks: string;
   main: number;

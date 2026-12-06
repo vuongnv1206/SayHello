@@ -20,12 +20,15 @@ export type ThemeMoment = {
 
 type CardKindSpec = { texts: Readonly<Record<string, string>>; drop: readonly string[] };
 
+export type ThemeCategory = "doc-ban" | "hien-dai";
+
 export type ThemeSpec = {
   id: string;
   name: string;
   version: string;
   layout?: string;
   tier?: string;
+  category?: ThemeCategory;
   gateMs?: number;
   tagline?: string;
   voice?: string;

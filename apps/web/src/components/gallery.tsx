@@ -3,8 +3,16 @@
 // Bộ sưu tập 13 mẫu trên trang chủ: lọc nhanh theo phong cách, bật xem bản Báo Hỷ, so sánh 2 mẫu cạnh nhau và nối mạch sang /tao-thiep/.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Phone, useNames, type TryNamesState } from "@/components/showcase";
+import type { ThemeCategory } from "@/lib/theme-types";
 
 export type GalleryTag = "sang" | "truyen-thong" | "tuong-tac";
+type CategoryFilter = "all" | ThemeCategory;
+
+const CATEGORIES: [CategoryFilter, string, string][] = [
+  ["all", "Tất cả mẫu", "Toàn bộ bộ sưu tập"],
+  ["doc-ban", "Độc bản & Sáng tạo", "Nghi thức mở & mạch chuyện riêng"],
+  ["hien-dai", "Hiện đại & Thanh lịch", "Bố cục quen thuộc, dễ tham khảo"],
+];
 
 export type GalleryItem = {
   id: string;
@@ -13,6 +21,7 @@ export type GalleryItem = {
   verbLabel: string;
   poster: string;
   hasAnnounce: boolean;
+  category: ThemeCategory;
   tags: GalleryTag[];
   variants: { id: string; name: string; swatch: string[] }[];
 };
@@ -126,6 +135,7 @@ const PAGE_SIZE = 12;
 
 export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const { names } = useNames();
+  const [category, setCategory] = useState<CategoryFilter>("all");
   const [filter, setFilter] = useState<FilterId>("all");
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
@@ -133,9 +143,14 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
 
+  const byCategory = useMemo(
+    () => (category === "all" ? themes : themes.filter((t) => t.category === category)),
+    [themes, category]
+  );
+
   const visible = useMemo(
-    () => (filter === "all" ? themes : themes.filter((t) => t.tags.includes(filter))),
-    [themes, filter]
+    () => (filter === "all" ? byCategory : byCategory.filter((t) => t.tags.includes(filter))),
+    [byCategory, filter]
   );
 
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
@@ -168,10 +183,36 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
   return (
     <>
-      <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" role="group" aria-label="Danh mục mẫu thiệp">
+        {CATEGORIES.map(([id, title, desc]) => {
+          const count = id === "all" ? themes.length : themes.filter((t) => t.category === id).length;
+          const active = category === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => { setCategory(id); setFilter("all"); setPage(1); setShowAll(false); }}
+              className={`flex cursor-pointer flex-col items-start rounded-2xl border px-4 py-3 text-left transition-all ${
+                active
+                  ? "border-[#D9A86C] bg-[#D9A86C]/14 text-[#F4EDE1] shadow-[0_8px_24px_rgba(217,168,108,0.12)]"
+                  : "border-[#F4EDE1]/10 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/45 hover:text-[#F4EDE1]"
+              }`}
+            >
+              <span className="flex w-full items-center justify-between gap-2 text-[14px] font-semibold">
+                <span>{title}</span>
+                <span className={`text-[13px] ${active ? "text-[#D9A86C]" : "text-[#8F8372]"}`}>({count})</span>
+              </span>
+              <span className="mt-0.5 text-[13px] text-[#A89B86]">{desc}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Lọc mẫu thiệp">
           {FILTERS.map(([id, label]) => {
-            const count = id === "all" ? themes.length : themes.filter((t) => t.tags.includes(id)).length;
+            const count = id === "all" ? byCategory.length : byCategory.filter((t) => t.tags.includes(id)).length;
             const active = filter === id;
             return (
               <button

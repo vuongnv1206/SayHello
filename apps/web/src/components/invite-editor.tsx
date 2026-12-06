@@ -5,15 +5,16 @@ import { HANDOFF_STORAGE_KEY } from "@/components/gallery";
 import { LivePreview, type LivePreviewPayload } from "@/components/live-preview";
 import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
+import type { ThemeCategory } from "@/lib/theme-types";
 
-export type ThemeChoice = { id: string; name: string; poster: string; hasAnnounce?: boolean; topics: { id: string; name: string; swatch: string[] }[] };
+export type ThemeChoice = { id: string; name: string; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
-    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; texts?: { rsvpLead?: string; thanks?: string };
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; fxPreset?: string; texts?: { rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
@@ -87,9 +88,14 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   );
 }
 
-export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][] }) {
+export function InviteEditor({ themes, banks, tracks, fxPresets = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][] }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [themeCategory, setThemeCategory] = useState<"all" | ThemeCategory>("all");
+  const filteredThemes = useMemo(
+    () => (themeCategory === "all" ? themes : themes.filter((t) => (t.category || "doc-ban") === themeCategory)),
+    [themes, themeCategory]
+  );
   const [theme, setTheme] = useState(themes[0]?.id || "");
   const [palette, setPalette] = useState("");
   const [groom, setGroom] = useState("");
@@ -102,6 +108,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
   const [voice, setVoice] = useState("");
   const [music, setMusic] = useState("");
   const [effects, setEffects] = useState(true);
+  const [fxPreset, setFxPreset] = useState("auto");
   const [rsvpLead, setRsvpLead] = useState("");
   const [thanks, setThanks] = useState("");
   const [city, setCity] = useState("");
@@ -167,6 +174,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
           setVoice(item.content.voice || "");
           setMusic(item.content.music || "");
           setEffects(item.content.effects !== false);
+          setFxPreset(item.content.fxPreset || "auto");
           setRsvpLead(item.content.texts?.rsvpLead || "");
           setThanks(item.content.texts?.thanks || "");
           setCity(item.content.city || "");
@@ -300,11 +308,11 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
 
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
-      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, rsvpLead, thanks, main, events,
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, rsvpLead, thanks, main, events, families, accounts]
+    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -327,7 +335,7 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, effects, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, effects, fxPreset, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -370,8 +378,30 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
         )}
       <section aria-labelledby="h-mau">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Danh mục mẫu">
+          {([["all", "Tất cả"], ["doc-ban", "Độc bản & Sáng tạo"], ["hien-dai", "Hiện đại & Thanh lịch"]] as const).map(([cid, clabel]) => {
+            const cCount = cid === "all" ? themes.length : themes.filter((t) => (t.category || "doc-ban") === cid).length;
+            const cActive = themeCategory === cid;
+            return (
+              <button
+                key={cid}
+                type="button"
+                aria-pressed={cActive}
+                onClick={() => setThemeCategory(cid)}
+                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+                  cActive
+                    ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
+                    : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                }`}
+              >
+                <span>{clabel}</span>
+                <span className="opacity-75">({cCount})</span>
+              </button>
+            );
+          })}
+        </div>
         <div role="radiogroup" aria-labelledby="h-mau" className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-          {themes.map((t) => {
+          {filteredThemes.map((t) => {
             const active = t.id === theme;
             return (
               <label
@@ -817,6 +847,32 @@ export function InviteEditor({ themes, banks, tracks }: { themes: ThemeChoice[];
 
         <Toggle className="mt-6" title="Công khai thiệp để khách mở được" note="Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm." checked={published} onChange={setPublished} />
         <Toggle className="mt-3" title="Hoa rơi và hiệu ứng chạm" note="Cánh hoa, tia sáng rơi và bay theo tay khách. Khi bật, khách vẫn tự tắt được bằng nút ✦ trên thiệp." checked={effects} onChange={setEffects} />
+        {effects && fxPresets.length > 0 && (
+          <div className="mt-3 rounded-xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5">
+            <p className="text-[14px] font-medium text-[#E9DFCD]">Kiểu hiệu ứng Animation</p>
+            <p className="mt-0.5 text-[13px] text-[#A89B86]">Chọn không khí rơi, hiệu ứng chạm và nhịp xuất hiện khi khách lướt thiệp.</p>
+            <div className="mt-2.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Kiểu hiệu ứng Animation">
+              {fxPresets.map(([fid, flabel]) => {
+                const fActive = fxPreset === fid;
+                return (
+                  <button
+                    key={fid}
+                    type="button"
+                    aria-pressed={fActive}
+                    onClick={() => setFxPreset(fid)}
+                    className={`inline-flex min-h-[36px] cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+                      fActive
+                        ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
+                        : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                    }`}
+                  >
+                    {flabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
         <Toggle className="mt-3" title="Nhận hồi âm và lời chúc từ khách" note="Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới." checked={accepting} onChange={setAccepting} />
       </section>
 

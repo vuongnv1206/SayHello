@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Danh mục 21 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 23 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 21 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 23 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -36,8 +36,9 @@ Toàn bộ 21 mẫu dưới đây đều được đồng bộ tự động qua 
 | 20 | **Hiên Hoa Giấy** `hoa-giay` | `scroll` · `600ms` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` | Chất riêng: hiên nhà Hội An được trang hoàng dần theo lượt thiệp (dây hoa, lồng đèn, câu đối) tới lúc cả nhà lên đèn; giàn hoa giấy leo và nở dần dọc thiệp. |
 | 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: bàn thợ kim hoàn 3D đi suốt thiệp (uốn sợi vàng thành vòng, khắc tên, khắc ngày, đính đá, lồng đôi); lời chúc của khách được khắc lên lòng nhẫn. |
 | 22 | **Ấm Trà** `am-tra` | `scroll` · `600ms` | Chạm nghiêng ấm rót trà vào hai chén | `tra-sen`, `bach-tra`, `hong-tra` | Chất riêng: bộ ấm chén ở bìa đi theo suốt thiệp, tới mỗi mục ấm nghiêng rót và chén đầy thêm, cuối thiệp hai chén chạm nhau và hoa trà bung ra. |
+| 23 | **Thanh Lịch Ngọc Bích** `ngoc-bich` | `split` · `450ms` | Chạm mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` | Nhóm **Hiện đại & Thanh lịch** (`category: hien-dai`): bố cục chia đôi, ảnh một bên chữ một bên, khung viền mảnh vát góc; làm để khách tham khảo, không có mạch chuyện riêng. |
 
-*(Tất cả 21 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 23 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
 
 ---
 

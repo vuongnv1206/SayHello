@@ -70,8 +70,11 @@ html[data-fx="off"] :is(.sh-roi, .sh-cham, .sh-hat, .sh-lop-hat) { display: none
 h2.sh-san:not(.sh-dien), .sh-san:not(.sh-dien) .sh-cal-grid > *, .sh-san:not(.sh-dien) > .u, form.sh-san:not(.sh-dien) > * { opacity: 0; }
 
 /* reveal(): khối trượt vào mỗi lần lướt tới. Mẫu muốn kiểu khác thì viết đè trong .theme-<id>. */
-.sh-cho { opacity: 0; translate: 0 calc(var(--tu, 1) * 36px); transition: opacity .45s ease, translate .6s cubic-bezier(.2, .7, .2, 1); }
-.sh-cho.sh-hien { opacity: 1; translate: 0 0; transition-delay: var(--tre, 0ms); }
+.sh-cho { opacity: 0; translate: 0 calc(var(--tu, 1) * 36px); transition: opacity .45s ease, translate .6s cubic-bezier(.2, .7, .2, 1), scale .6s cubic-bezier(.2, .7, .2, 1); }
+.sh-cho.sh-hien { opacity: 1; translate: 0 0; scale: 1; transition-delay: var(--tre, 0ms); }
+html[data-fx-preset="anh-sao"] .sh-cho:not(.sh-hien),
+html[data-fx-preset="em-diu"] .sh-cho:not(.sh-hien) { translate: 0 10px; }
+html[data-fx-preset="kim-tuyen"] .sh-cho:not(.sh-hien) { translate: 0 20px; scale: .94; }
 
 :where(.sh-roi) { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
 :where(.sh-roi i) { position: absolute; top: 0; left: var(--x); width: var(--co); height: var(--co); background: var(--c); opacity: .9; animation: sh-roi var(--t) linear var(--d) infinite; }

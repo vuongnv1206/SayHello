@@ -13,7 +13,10 @@ const MAX_LIVE = 70;
 
 export function touchFx(ctx, { shape = 'canh', colors } = {}) {
   if (ctx.reduced || ctx.data?.effects === false || typeof document === 'undefined' || !document.body?.animate) return () => {};
-  const path = TOUCH_SHAPES[shape] || TOUCH_SHAPES.canh;
+  const preset = ctx.data?.fxPreset || document.documentElement.dataset.fxPreset || 'auto';
+  if (preset === 'em-diu') return () => {};
+  const pickedShape = preset === 'hoa-roi' ? 'canh' : preset === 'anh-sao' ? 'sao' : preset === 'kim-tuyen' ? 'giay' : shape;
+  const path = TOUCH_SHAPES[pickedShape] || TOUCH_SHAPES.canh;
   const palette = colors?.length ? colors : ['#e9c474', '#f6a8b8', '#fff2c8'];
   const live = new Set();
   let off = false, last = { x: 0, y: 0, t: 0 }, n = 0;

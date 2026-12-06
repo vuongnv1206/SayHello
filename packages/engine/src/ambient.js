@@ -13,13 +13,16 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
   const stop = () => { layer?.remove(); layer = null; };
   const start = () => {
     if (ctx.reduced || layer || typeof document === 'undefined') return;
+    const preset = ctx.data?.fxPreset || document.documentElement.dataset.fxPreset || 'auto';
+    if (preset === 'em-diu') return;
+    const pickedShape = preset === 'hoa-roi' ? 'canh' : preset === 'anh-sao' ? 'bot' : preset === 'kim-tuyen' ? 'giay' : shape;
     const wide = globalThis.innerWidth >= 900;
     const total = wide ? Math.round(count * 1.8) : count;
     const scale = wide ? size * 1.2 : size;
     layer = document.createElement('div');
     layer.className = 'sh-roi';
     layer.setAttribute('aria-hidden', 'true');
-    layer.dataset.shape = AMBIENT_SHAPES.includes(shape) ? shape : 'canh';
+    layer.dataset.shape = AMBIENT_SHAPES.includes(pickedShape) ? pickedShape : 'canh';
     layer.dataset.direction = direction === 'up' ? 'up' : 'down';
     for (let i = 0; i < total; i++) {
       const piece = document.createElement('i');

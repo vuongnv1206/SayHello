@@ -4,6 +4,7 @@ import { Cormorant_Garamond } from "next/font/google";
 import { NamesProvider, Phone, TryNames } from "@/components/showcase";
 import { Gallery, type GalleryItem, type GalleryTag } from "@/components/gallery";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
+import type { ThemeCategory } from "@/lib/theme-types";
 import Link from "next/link";
 
 const serif = Cormorant_Garamond({
@@ -14,7 +15,7 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["hop-nhan", "hoa-giay", "thanh-duong", "cua-dong-duong", "la-dua", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy"];
+const FEATURED = ["hop-nhan", "hoa-giay", "thanh-duong", "cua-dong-duong", "la-dua", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy", "ngoc-bich"];
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "bien-som": ["sang", "tuong-tac"],
   "mam-qua": ["truyen-thong", "tuong-tac"],
@@ -37,6 +38,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "duong-ruoc-dau": ["truyen-thong", "tuong-tac"],
   "gio-lanh": ["truyen-thong", "tuong-tac"],
   "song-hy": ["truyen-thong"],
+  "ngoc-bich": ["sang"],
 };
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
@@ -63,6 +65,7 @@ export default function HomePage() {
     verbLabel: entry.theme.moment?.verbLabel || "",
     poster: posterOf(entry.id, entry.preview),
     hasAnnounce: Boolean(entry.theme.announce),
+    category: (entry.theme.category || "doc-ban") as ThemeCategory,
     tags: THEME_TAGS[entry.id] || ["truyen-thong"],
     variants: getThemeVariants(entry).map((v) => ({
       id: v.id,

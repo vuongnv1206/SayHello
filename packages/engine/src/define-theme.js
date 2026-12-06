@@ -6,6 +6,7 @@
 
 export const LAYOUTS = ['scroll', 'pager', 'stage', 'hub', 'chat', 'folio', 'lookbook', 'deck', 'split', 'custom'];
 export const TIERS = ['basic', 'premium', 'cinematic'];
+export const CATEGORIES = ['doc-ban', 'hien-dai'];
 export const SCENE_KINDS = ['gate', 'content', 'finale'];
 // Tính năng mà khách cần. 'required' nghĩa là thiệp phải có chỗ cho nó, nếu mẫu quên thì core chèn ngăn kéo mặc định.
 export const FEATURES = ['when', 'where', 'map', 'rsvp', 'guestbook', 'gift', 'album', 'story', 'music', 'countdown'];
@@ -52,6 +53,9 @@ export function defineTheme(def) {
 
   const tier = def.tier ?? 'basic';
   if (!TIERS.includes(tier)) fail(id, `tier "${tier}" không hợp lệ (${TIERS.join(', ')})`);
+
+  const category = def.category ?? 'doc-ban';
+  if (!CATEGORIES.includes(category)) fail(id, `category "${category}" không hợp lệ (${CATEGORIES.join(', ')})`);
 
   if (!Array.isArray(def.scenes) || !def.scenes.length) fail(id, 'cần ít nhất một cảnh trong scenes');
   const seen = new Set();
@@ -111,6 +115,7 @@ export function defineTheme(def) {
     layout,
     layoutSpec,
     tier,
+    category,
     voice: def.voice ?? 'than-mat',
     ...(topics ? { topics } : {}),
     ...(palettes ? { palettes } : {}),
