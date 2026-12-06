@@ -31,7 +31,7 @@ function chiaAnh(ctx) {
   if (!groom) groom = pool.shift() || '';
   if (!bride) bride = pool.shift() || '';
   const album = (ctx.album || []).filter((s) => s !== groom && s !== bride && s !== thanks && s !== hero);
-  return { hero: hero || groom, groom, bride, thanks, album };
+  return { hero: hero || groom, cutout: rieng('cutout'), groom, bride, thanks, album };
 }
 
 const topic = (id, name, desc, swatch, vars) => ({ id, name, desc, swatch, themeColor: swatch[0], vars });
@@ -65,7 +65,8 @@ export default defineTheme({
   },
   slots: {
     images: {
-      hero: { aspect: '3:4', label: 'Ảnh đôi tràn viền ở đầu thiệp' },
+      hero: { aspect: '3:4', label: 'Ảnh đôi ở đầu thiệp' },
+      cutout: { aspect: '3:4', label: 'Ảnh đôi đã tách nền (PNG trong suốt) để người nhô ra khỏi khung' },
       groom: { aspect: '3:4', label: 'Ảnh chú rể' },
       bride: { aspect: '3:4', label: 'Ảnh cô dâu' },
       thanks: { aspect: '4:3', label: 'Ảnh ở lời cảm ơn' },
@@ -150,7 +151,11 @@ export default defineTheme({
         const anh = chiaAnh(ctx);
         return html`
           <div class="hd-tran ${anh.hero ? 'co-anh' : ''}">
-            ${anh.hero ? html`<figure class="hd-tran-anh"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>` : ''}
+            ${anh.hero ? html`<div class="hd-pop" data-hd-pop>
+              <span class="hd-pop-khung" aria-hidden="true"></span>
+              <img class="hd-pop-trong" src="${anh.hero}" alt="${n.first} và ${n.second}" />
+              <img class="hd-pop-ngoai${anh.cutout ? ' cat-nen' : ''}" src="${anh.cutout || anh.hero}" alt="" aria-hidden="true" />
+            </div>` : ''}
             <div class="hd-tran-chu">
               <span class="hd-hy hd-hy-nho" aria-hidden="true">囍</span>
               <p class="hd-nhan hd-r">${t.ceremony || 'Lễ thành hôn'}</p>
@@ -168,6 +173,21 @@ export default defineTheme({
         reveal(ctx, '.theme-hy-do .sh-scene .hd-r', { step: 90 });
         perform(ctx, '.theme-hy-do', { colors: mau });
         hoverFx(ctx, '.theme-hy-do .sh-scene .hd-the', { tilt: 4 });
+        // người trong ảnh nhô ra khỏi khung khi cuộn tới, nghiêng theo ngón tay hoặc chuột như hình nền có chiều sâu
+        const pop = el.querySelector('[data-hd-pop]');
+        if (pop && !ctx.reduced) {
+          if (typeof IntersectionObserver === 'function') {
+            new IntersectionObserver((es) => es.forEach((e) => pop.classList.toggle('on', e.isIntersecting)), { threshold: 0.4 }).observe(pop);
+          } else pop.classList.add('on');
+          const nghieng = (e) => {
+            const r = pop.getBoundingClientRect();
+            const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+            pop.style.setProperty('--nx', x.toFixed(3));
+          };
+          const tha = () => pop.style.setProperty('--nx', '0');
+          pop.addEventListener('pointermove', nghieng);
+          pop.addEventListener('pointerleave', tha);
+        } else pop?.classList.add('on');
       },
     },
 
