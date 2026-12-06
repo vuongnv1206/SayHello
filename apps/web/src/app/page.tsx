@@ -39,6 +39,8 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "gio-lanh": ["truyen-thong", "tuong-tac"],
   "song-hy": ["truyen-thong"],
   "ngoc-bich": ["sang"],
+  "kem-vang": ["sang"],
+  "xanh-da": ["sang"],
 };
 const ORDERED = [...THEME_LIST].sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);

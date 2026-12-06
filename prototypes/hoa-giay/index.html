@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản phác tĩnh — Hiên Hoa Giấy (hoa-giay)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hg-dam: #163d3b;
+    --hg-accent: #9a2c24;
+    --hg-ink: #38221c;
+    --hg-gold: #ffe2a0;
+    --hg-go: #5d3a22;
+    --u-cong: url("art/cong-nang-hoi-an.webp");
+    --u-cua: url("art/cua-nang-hoi-an.webp");
+    --u-nhanh: url("art/nhanh-nang-hoi-an.webp");
+    --u-lang: url("art/lang-nang-hoi-an.webp");
+    --u-hy: url("art/hy-nang-hoi-an.webp");
+  }
+  html[data-topic="xom-hoa-cam"] {
+    --hg-dam: #3e241b;
+    --hg-accent: #9e2e1a;
+    --hg-go: #4b2b18;
+    --u-cong: url("art/cong-xom-hoa-cam.webp");
+    --u-cua: url("art/cua-xom-hoa-cam.webp");
+    --u-nhanh: url("art/nhanh-xom-hoa-cam.webp");
+    --u-lang: url("art/lang-xom-hoa-cam.webp");
+    --u-hy: url("art/hy-xom-hoa-cam.webp");
+  }
+  html[data-topic="hien-hoa-trang"] {
+    --hg-dam: #1e3a2c;
+    --hg-accent: #24573e;
+    --hg-go: #523723;
+    --u-cong: url("art/cong-hien-hoa-trang.webp");
+    --u-cua: url("art/cua-hien-hoa-trang.webp");
+    --u-nhanh: url("art/nhanh-hien-hoa-trang.webp");
+    --u-lang: url("art/lang-hien-hoa-trang.webp");
+    --u-hy: url("art/hy-hien-hoa-trang.webp");
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    background: var(--hg-dam);
+    color: #fbf5e6;
+    overflow: hidden;
+  }
+  .bia {
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    height: 100svh;
+    padding: 20px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    background-color: var(--hg-dam);
+    background-image:
+      radial-gradient(85% 58% at 50% 42%, rgba(255, 222, 148, .22), transparent 68%),
+      repeating-linear-gradient(108deg, rgba(255, 236, 180, .055) 0 28px, transparent 28px 86px),
+      var(--u-lang);
+    background-size: 100% 100%, 100% 100%, 480px;
+  }
+  /* Thanh xà gỗ hiên trên đỉnh & nắng xiên qua nan chớp — KHÔNG che tên cô dâu chú rể */
+  .bia::before {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 1;
+    background: linear-gradient(180deg, #7c4f2e, var(--hg-go) 65%, #2b180b);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .42);
+  }
+  .nhanh-treo {
+    position: absolute; top: -6px; width: min(46vw, 240px); aspect-ratio: 900 / 220;
+    background: var(--u-nhanh) center / contain no-repeat;
+    pointer-events: none; z-index: 1; opacity: .94;
+  }
+  .nhanh-treo.n1 { left: -24px; }
+  .nhanh-treo.n2 { right: -24px; scale: -1 1; }
+
+  .bia-ten { position: relative; z-index: 2; display: grid; justify-items: center; gap: 2px; padding-top: 14px; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; color: var(--hg-gold); }
+  .doi {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(36px, 11vw, 56px);
+    line-height: 1.18;
+    color: var(--hg-gold);
+    text-shadow: 0 2px 14px rgba(0, 18, 16, .65);
+  }
+  .doi i { font-style: normal; font-size: .68em; color: #fff0c8; }
+
+  /* Vật chính: cổng hiên tường vàng mái ngói âm dương phủ hoa giấy + 2 cánh cửa gỗ chớp 3D */
+  .cong-khung {
+    position: relative;
+    z-index: 3;
+    width: min(86vw, 44svh, 430px);
+    aspect-ratio: 900 / 1260;
+    margin-block: -12px -12px;
+    perspective: 1100px;
+  }
+  .long-cong {
+    position: absolute;
+    left: 16.9%; width: 66.2%; top: 14.1%; height: 78.7%;
+    overflow: hidden; border-radius: 999px 999px 0 0;
+    background: radial-gradient(circle at 50% 34%, #fff7df, #f5d896 58%, #d69c4e);
+  }
+  .cua {
+    position: absolute; top: 0; bottom: 0; width: 50.2%;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, .28);
+  }
+  .cua::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--u-cua) center / 100% 100% no-repeat;
+  }
+  .cua.trai { left: 0; transform-origin: left center; }
+  .cua.phai { right: 0; transform-origin: right center; }
+  .cua.phai::before { transform: scaleX(-1); }
+  .hy-treo {
+    position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+    width: 28%; aspect-ratio: 1;
+    background: var(--u-hy) center / contain no-repeat;
+    z-index: 3; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .42));
+  }
+  .cong-hinh {
+    position: absolute; inset: 0;
+    background: var(--u-cong) center / contain no-repeat;
+    pointer-events: none; z-index: 2;
+  }
+  .keo-goi-y {
+    position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); z-index: 4;
+    padding: 5px 16px; border-radius: 999px;
+    background: #fffaf2; color: var(--hg-accent);
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 8px 18px -6px rgba(10, 20, 18, .6);
+  }
+
+  /* Bảng vôi vàng kem nẹp gỗ hiên */
+  .chan {
+    position: relative; z-index: 2;
+    display: grid; justify-items: center; gap: 2px;
+    width: min(100%, 420px); padding: 12px 14px 8px;
+    border-radius: 6px 6px 14px 14px;
+    background: #fffaf2; color: var(--hg-ink);
+    border: 2px solid #c99538;
+    box-shadow: inset 0 0 0 4px #f7e6c4, 0 18px 30px -18px rgba(10, 20, 18, .7);
+  }
+  .ngay { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; letter-spacing: .04em; }
+  .am { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: #5e4135; }
+  .moi { font-size: 15px; line-height: 1.4; }
+  .moi b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--hg-accent); }
+  .buoi { font-size: 14px; color: #5b4036; }
+  .hai-nut { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin-top: 4px; }
+  .nut {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 32px; border: 0; border-radius: 999px;
+    background: var(--hg-accent); color: #fffaf0;
+    font: 600 16px 'Be Vietnam Pro', sans-serif;
+    outline: 1.5px solid rgba(255, 240, 210, .72); outline-offset: -5px;
+    box-shadow: 0 10px 20px -8px rgba(45, 18, 12, .55);
+  }
+  .bo-qua { font-size: 14px; color: var(--hg-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (min-width: 900px) {
+    .nhanh-treo { width: min(26vw, 340px); }
+    .bia {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: 44px; padding: 20px 6vw;
+    }
+    .cong-khung {
+      grid-column: 1; grid-row: 1 / -1; justify-self: end; align-self: center;
+      width: min(42vw, 72svh); margin: 0;
+    }
+    .bia-ten { grid-column: 2; grid-row: 2; padding-top: 0; }
+    .doi { font-size: clamp(50px, 5vw, 72px); }
+    .chan { grid-column: 2; grid-row: 3; justify-self: center; width: min(100%, 500px); margin-top: 18px; padding: 20px 24px 16px; gap: 5px; }
+    .ngay { font-size: 28px; }
+    .moi b { font-size: 36px; }
+    .hai-nut { flex-direction: column; }
+    .nut { min-height: 54px; padding: 0 48px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+  <main class="bia">
+    <span class="nhanh-treo n1"></span>
+    <span class="nhanh-treo n2"></span>
+    <div class="bia-ten">
+      <p class="kicker">Thiệp mời cưới</p>
+      <h1 class="doi">Nhật Minh <i>&amp;</i> Thanh Trúc</h1>
+    </div>
+    <div class="cong-khung">
+      <div class="long-cong">
+        <span class="cua trai"></span>
+        <span class="cua phai"></span>
+        <span class="hy-treo"></span>
+      </div>
+      <span class="cong-hinh"></span>
+      <span class="keo-goi-y">‹ Kéo mở cửa hiên ›</span>
+    </div>
+    <footer class="chan">
+      <p class="ngay">Chủ Nhật · 24 · 10 · 2027</p>
+      <p class="am">Nhằm ngày 25 tháng 9 năm Đinh Mùi</p>
+      <p class="moi">Trân trọng kính mời <b>Chị Lan</b></p>
+      <p class="buoi">Tiệc cưới lúc 17:30 · Nhà hàng Bên Sông, Huế</p>
+      <div class="hai-nut">
+        <span class="nut">Mở thiệp</span>
+        <span class="bo-qua">Xem thiệp ngay</span>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const t = new URLSearchParams(location.search).get('topic');
+    if (t) document.documentElement.dataset.topic = t;
+  </script>
+</body>
+</html>

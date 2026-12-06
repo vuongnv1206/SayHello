@@ -17,8 +17,12 @@ import hoaGiayTheme from "../../../../packages/themes/hoa-giay/theme.js";
 import hoaGiayDemo from "../../../../packages/themes/hoa-giay/demo.json";
 import hopNhanTheme from "../../../../packages/themes/hop-nhan/theme.js";
 import hopNhanDemo from "../../../../packages/themes/hop-nhan/demo.json";
+import hyDoTheme from "../../../../packages/themes/hy-do/theme.js";
+import hyDoDemo from "../../../../packages/themes/hy-do/demo.json";
 import hyKhoiTheme from "../../../../packages/themes/hy-khoi/theme.js";
 import hyKhoiDemo from "../../../../packages/themes/hy-khoi/demo.json";
+import kemVangTheme from "../../../../packages/themes/kem-vang/theme.js";
+import kemVangDemo from "../../../../packages/themes/kem-vang/demo.json";
 import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
 import khanVoanDemo from "../../../../packages/themes/khan-voan/demo.json";
 import laDuaTheme from "../../../../packages/themes/la-dua/theme.js";
@@ -47,6 +51,8 @@ import trauCauTheme from "../../../../packages/themes/trau-cau/theme.js";
 import trauCauDemo from "../../../../packages/themes/trau-cau/demo.json";
 import vuonTrangTheme from "../../../../packages/themes/vuon-trang/theme.js";
 import vuonTrangDemo from "../../../../packages/themes/vuon-trang/demo.json";
+import xanhDaTheme from "../../../../packages/themes/xanh-da/theme.js";
+import xanhDaDemo from "../../../../packages/themes/xanh-da/demo.json";
 
 export const THEMES: Record<string, ThemeRegistryEntry> = {
   "am-tra": {
@@ -105,12 +111,26 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hop-nhan/",
     preview: "/_e/themes/hop-nhan/images/xem-truoc.jpg",
   },
+  "hy-do": {
+    id: "hy-do",
+    theme: hyDoTheme as unknown as ThemeSpec,
+    demo: hyDoDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hy-do/",
+    preview: "/_e/themes/hy-do/images/xem-truoc.jpg",
+  },
   "hy-khoi": {
     id: "hy-khoi",
     theme: hyKhoiTheme as unknown as ThemeSpec,
     demo: hyKhoiDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/hy-khoi/",
     preview: "/_e/themes/hy-khoi/images/xem-truoc.jpg",
+  },
+  "kem-vang": {
+    id: "kem-vang",
+    theme: kemVangTheme as unknown as ThemeSpec,
+    demo: kemVangDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/kem-vang/",
+    preview: "/_e/themes/kem-vang/images/xem-truoc.jpg",
   },
   "khan-voan": {
     id: "khan-voan",
@@ -209,6 +229,13 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: vuonTrangDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/vuon-trang/",
     preview: "/_e/themes/vuon-trang/images/xem-truoc.jpg",
+  },
+  "xanh-da": {
+    id: "xanh-da",
+    theme: xanhDaTheme as unknown as ThemeSpec,
+    demo: xanhDaDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/xanh-da/",
+    preview: "/_e/themes/xanh-da/images/xem-truoc.jpg",
   },
 };
 

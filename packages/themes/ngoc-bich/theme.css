@@ -179,12 +179,19 @@
   transform: scale(1.02);
 }
 
-/* ---------- Mảng nền đậm chia đôi (Lời chào / Câu chuyện / Cảm ơn) ---------- */
+/* ---------- Mảng nền đậm chia đôi tràn viền (Lời chào / Câu chuyện / Cảm ơn) ---------- */
 .theme-ngoc-bich .nb-mang-dam {
+  position: relative;
   background-color: var(--nb-deep, #0e6e72);
   background-image: linear-gradient(160deg, var(--nb-deep, #0e6e72), var(--nb-deep-2, #094e52));
   color: #ffffff;
-  padding: clamp(24px, 4vw, 52px) 18px;
+  padding: clamp(18px, 3vw, 34px);
+  overflow: hidden;
+}
+
+.theme-ngoc-bich .nb-mang-dam .nb-khung-vat {
+  width: min(100%, 1180px);
+  padding: clamp(18px, 3vw, 36px);
 }
 
 .theme-ngoc-bich .nb-chia-doi {
@@ -192,7 +199,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 4vw, 48px);
+  gap: clamp(20px, 3.5vw, 44px);
   align-items: center;
 }
 
@@ -242,12 +249,18 @@
 
 .theme-ngoc-bich .nb-anh-mo-man,
 .theme-ngoc-bich .nb-anh-khung {
-  margin: 0 auto;
-  width: min(100%, 420px);
-  aspect-ratio: 3 / 4;
-  padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  background: rgba(255, 255, 255, 0.08);
+  margin: calc(-1 * clamp(18px, 3vw, 36px)) 0;
+  width: calc(100% + clamp(18px, 3vw, 36px));
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+}
+
+.theme-ngoc-bich .nb-mang-dam:not(.nb-dao) .nb-anh-mo-man,
+.theme-ngoc-bich .nb-mang-dam:not(.nb-dao) .nb-anh-khung {
+  margin-left: calc(-1 * clamp(18px, 3vw, 36px));
 }
 
 .theme-ngoc-bich .nb-anh-mo-man img,
@@ -477,6 +490,13 @@ html:not([data-motion="lite"]) .theme-ngoc-bich .sh-scene .nb-r.sh-cho.sh-hien {
   }
   .theme-ngoc-bich #mo-man .nb-cot-chu {
     order: -1;
+  }
+  .theme-ngoc-bich .nb-anh-mo-man,
+  .theme-ngoc-bich .nb-anh-khung {
+    margin: 0;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
   }
   .theme-ngoc-bich .nb-bia-anh {
     width: min(260px, 72vw);

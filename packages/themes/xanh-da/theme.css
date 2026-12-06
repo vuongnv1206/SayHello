@@ -1,0 +1,394 @@
+/* Mẫu "Trắng & Xanh Đá" (hien-dai): studio tối giản, nền trắng sứ phối xanh đá. */
+
+.theme-xanh-da {
+  background-color: #ffffff;
+  color: var(--xd-ink, #17232c);
+  font-family: var(--sh-font-body, 'Be Vietnam Pro', system-ui, sans-serif);
+}
+
+.theme-xanh-da .sh-scene {
+  overflow-x: clip;
+}
+
+.theme-xanh-da .sh-form :is(input, textarea)::placeholder {
+  color: var(--xd-muted);
+  opacity: 1;
+}
+
+/* ---------- Bìa ---------- */
+.theme-xanh-da .xd-bia {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #ffffff;
+  text-align: center;
+  --nx: 0;
+  --ny: 0;
+}
+
+.theme-xanh-da .xd-bia-hop {
+  width: min(100%, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-xanh-da .xd-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--xd-accent, #355066);
+  margin: 0;
+}
+
+.theme-xanh-da .xd-ten-bia {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 6.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 4px 0 6px;
+}
+
+.theme-xanh-da .xd-ten-bia span,
+.theme-xanh-da .xd-ten-chinh span {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--xd-accent);
+}
+
+.theme-xanh-da .xd-ke {
+  width: 64px;
+  height: 1px;
+  margin: 4px auto 0;
+  background: var(--xd-accent, #355066);
+  opacity: 0.45;
+}
+
+.theme-xanh-da .xd-bia-anh {
+  width: min(240px, 64vw);
+  aspect-ratio: 3 / 4;
+  margin: 4px auto;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--sh-soft);
+  box-shadow: 0 16px 38px rgba(23, 35, 44, 0.12);
+  transform: translate3d(calc(var(--nx) * 6px), calc(var(--ny) * 5px), 0);
+}
+
+.theme-xanh-da .xd-bia-anh img,
+.theme-xanh-da .xd-anh-mo-man img,
+.theme-xanh-da .xd-anh-nho img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.theme-xanh-da .xd-ngay-bia {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.theme-xanh-da .xd-am-bia,
+.theme-xanh-da .xd-noi-bia {
+  font-size: 14px;
+  color: var(--xd-muted);
+  margin: 2px 0 0;
+}
+
+.theme-xanh-da .xd-khach-bia {
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+
+.theme-xanh-da .xd-khach-bia strong {
+  color: var(--xd-accent);
+}
+
+.theme-xanh-da .xd-hanh-dong {
+  margin-top: 10px;
+}
+
+.theme-xanh-da .xd-nut,
+.theme-xanh-da .xd-nut-vien,
+.theme-xanh-da .xd-nut-sang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 26px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.theme-xanh-da .xd-nut {
+  border: none;
+  background: var(--xd-accent, #355066);
+  color: #ffffff;
+}
+
+.theme-xanh-da .xd-nut-vien {
+  border: 1px solid var(--sh-soft);
+  background: transparent;
+  color: var(--xd-accent);
+  margin-top: 10px;
+}
+
+.theme-xanh-da .xd-nut-sang {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  margin-top: 12px;
+}
+
+/* ---------- Thân thiệp ---------- */
+.theme-xanh-da .xd-mang {
+  background-color: #ffffff;
+  padding: clamp(44px, 6vw, 72px) 20px;
+  text-align: center;
+}
+
+.theme-xanh-da .xd-mang.xd-xam {
+  background-color: var(--xd-tint, #f2f5f7);
+}
+
+.theme-xanh-da .xd-mang.xd-dam {
+  background-color: var(--xd-deep, #213545);
+  color: #f4f7f9;
+}
+
+.theme-xanh-da .xd-khung {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.theme-xanh-da .xd-ten-chinh {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.3rem, 6.5vw, 3.8rem);
+  font-weight: 700;
+  margin: 8px 0 10px;
+}
+
+.theme-xanh-da .xd-ngay-lon {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.theme-xanh-da .xd-am-mo,
+.theme-xanh-da .xd-noi-mo,
+.theme-xanh-da .xd-doan,
+.theme-xanh-da .xd-ghi-chu {
+  font-size: 15px;
+  color: var(--xd-muted);
+  margin: 0 0 8px;
+}
+
+.theme-xanh-da .xd-anh-mo-man {
+  width: min(100%, 400px);
+  aspect-ratio: 3 / 4;
+  margin: 22px auto 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--sh-soft);
+  box-shadow: 0 16px 38px rgba(23, 35, 44, 0.1);
+}
+
+.theme-xanh-da .xd-tieu-de {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  font-weight: 700;
+  margin: 6px 0 26px;
+}
+
+.theme-xanh-da .xd-kicker-sang {
+  color: #cbdbe7;
+}
+
+.theme-xanh-da .xd-tieu-de-sang {
+  color: #ffffff;
+}
+
+.theme-xanh-da .xd-hai-ho,
+.theme-xanh-da .xd-doi-luoi,
+.theme-xanh-da .xd-su-kien-luoi,
+.theme-xanh-da .xd-lich-luoi,
+.theme-xanh-da .xd-mung-luoi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.theme-xanh-da .xd-the {
+  background: #ffffff;
+  border: 1px solid var(--sh-soft);
+  border-radius: 8px;
+  padding: 24px 20px;
+}
+
+.theme-xanh-da .xd-the-dam {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 24px 20px;
+}
+
+.theme-xanh-da .xd-nha h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--xd-accent);
+  margin: 0 0 10px;
+}
+
+.theme-xanh-da .xd-nha p,
+.theme-xanh-da .xd-nguoi p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.theme-xanh-da .xd-dia-chi,
+.theme-xanh-da .xd-con-ong-ba {
+  font-size: 15px;
+  color: var(--xd-muted);
+  margin-top: 8px;
+}
+
+.theme-xanh-da .xd-anh-nho {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+
+.theme-xanh-da .xd-vai {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--xd-accent);
+}
+
+.theme-xanh-da .xd-ten-nho {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.6rem;
+  margin: 4px 0;
+}
+
+.theme-xanh-da .xd-buoi-nhan {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #cbdbe7;
+  margin: 0 0 6px;
+}
+
+.theme-xanh-da .xd-buoi-ngay {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+
+.theme-xanh-da .xd-buoi-ngay strong {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.theme-xanh-da .xd-buoi-gio,
+.theme-xanh-da .xd-buoi-am,
+.theme-xanh-da .xd-buoi-noi,
+.theme-xanh-da .xd-buoi-dc {
+  font-size: 15px;
+  color: rgba(244, 247, 249, 0.9);
+  margin: 4px 0;
+}
+
+.theme-xanh-da .xd-form-hop {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.theme-xanh-da .xd-form-dan {
+  font-size: 16px;
+  color: var(--xd-muted);
+  margin: 0 0 14px;
+}
+
+.theme-xanh-da .xd-qr {
+  display: block;
+  margin: 10px auto 12px;
+  border-radius: 6px;
+}
+
+.theme-xanh-da .xd-so-tk {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.theme-xanh-da .xd-ds-chuc {
+  margin-top: 18px;
+}
+
+.theme-xanh-da .xd-cam-on-anh {
+  max-width: 280px;
+  margin: 0 auto 20px;
+}
+
+.theme-xanh-da .xd-ky-ten {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  color: #cbdbe7;
+  margin: 0;
+}
+
+html:not([data-motion="lite"]) .theme-xanh-da .sh-scene .xd-r.sh-cho:not(.sh-hien) {
+  opacity: 0;
+  transition: none;
+  transform: translateY(16px);
+}
+
+html:not([data-motion="lite"]) .theme-xanh-da .sh-scene .xd-r.sh-cho.sh-hien {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--tre, 0ms);
+}
+
+@media (max-width: 720px) {
+  .theme-xanh-da .xd-hai-ho,
+  .theme-xanh-da .xd-doi-luoi,
+  .theme-xanh-da .xd-su-kien-luoi,
+  .theme-xanh-da .xd-lich-luoi,
+  .theme-xanh-da .xd-mung-luoi {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 660px), (max-width: 360px) {
+  .theme-xanh-da .xd-bia { padding: 10px; }
+  .theme-xanh-da .xd-bia-hop { gap: 6px; }
+  .theme-xanh-da .xd-ten-bia { font-size: 1.75rem; margin: 2px 0; }
+  .theme-xanh-da .xd-bia-anh { width: min(160px, 48vw); margin: 2px auto; }
+  .theme-xanh-da .xd-ngay-bia { font-size: 1.05rem; }
+  .theme-xanh-da .xd-am-bia,
+  .theme-xanh-da .xd-noi-bia,
+  .theme-xanh-da .xd-khach-bia { font-size: 13px; }
+  .theme-xanh-da .xd-nut { min-height: 40px; padding: 8px 20px; font-size: 14px; }
+}

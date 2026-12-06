@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="vi" data-topic="luc-bao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản phác tĩnh — Hộp Nhẫn Nhung (hop-nhan)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hn-dam: #0a2820;
+    --hn-dam2: #123d31;
+    --hn-sang: #faf4e6;
+    --hn-sang2: #efe3cb;
+    --hn-ink-light: #f8f0df;
+    --hn-ink-dark: #1a2d25;
+    --hn-gold: #e4c16a;
+    --hn-gold-hi: #fff3c4;
+    --hn-gold-lo: #8b5e18;
+    --u-nhung: url("art/nhung-luc-bao.webp");
+    --u-lua: url("art/lua-luc-bao.webp");
+    --u-vong: url("art/vong-luc-bao.webp");
+    --u-cum: url("art/cum-luc-bao.webp");
+    --u-goc: url("art/goc-luc-bao.webp");
+    --u-than: url("art/hop-than-luc-bao.webp");
+    --u-nap: url("art/hop-nap-luc-bao.webp");
+    --u-trong: url("art/nap-trong-luc-bao.webp");
+    --u-khoa: url("art/khoa-luc-bao.webp");
+    --u-nhandoi: url("art/nhan-doi-luc-bao.webp");
+    --u-nhandon: url("art/nhan-don-luc-bao.webp");
+    --u-chure: url("art/chu-re-luc-bao.webp");
+    --u-codau: url("art/co-dau-luc-bao.webp");
+    --u-chia: url("art/chia-luc-bao.webp");
+  }
+  html[data-topic="lam-dem"] {
+    --hn-dam: #0c1a32;
+    --hn-dam2: #162b4d;
+    --hn-sang: #f6f4ec;
+    --hn-sang2: #e7e2d4;
+    --hn-ink-light: #f4efe2;
+    --hn-ink-dark: #17243b;
+    --hn-gold: #dfba64;
+    --hn-gold-hi: #fff0c0;
+    --hn-gold-lo: #835914;
+    --u-nhung: url("art/nhung-lam-dem.webp");
+    --u-lua: url("art/lua-lam-dem.webp");
+    --u-vong: url("art/vong-lam-dem.webp");
+    --u-cum: url("art/cum-lam-dem.webp");
+    --u-goc: url("art/goc-lam-dem.webp");
+    --u-than: url("art/hop-than-lam-dem.webp");
+    --u-nap: url("art/hop-nap-lam-dem.webp");
+    --u-trong: url("art/nap-trong-lam-dem.webp");
+    --u-khoa: url("art/khoa-lam-dem.webp");
+    --u-nhandoi: url("art/nhan-doi-lam-dem.webp");
+    --u-nhandon: url("art/nhan-don-lam-dem.webp");
+    --u-chure: url("art/chu-re-lam-dem.webp");
+    --u-codau: url("art/co-dau-lam-dem.webp");
+    --u-chia: url("art/chia-lam-dem.webp");
+  }
+  html[data-topic="nau-tram"] {
+    --hn-dam: #231610;
+    --hn-dam2: #38231a;
+    --hn-sang: #f8f0e2;
+    --hn-sang2: #eadbc4;
+    --hn-ink-light: #f7efe0;
+    --hn-ink-dark: #2b1b13;
+    --hn-gold: #e0b55c;
+    --hn-gold-hi: #fff0be;
+    --hn-gold-lo: #7d5312;
+    --u-nhung: url("art/nhung-nau-tram.webp");
+    --u-lua: url("art/lua-nau-tram.webp");
+    --u-vong: url("art/vong-nau-tram.webp");
+    --u-cum: url("art/cum-nau-tram.webp");
+    --u-goc: url("art/goc-nau-tram.webp");
+    --u-than: url("art/hop-than-nau-tram.webp");
+    --u-nap: url("art/hop-nap-nau-tram.webp");
+    --u-trong: url("art/nap-trong-nau-tram.webp");
+    --u-khoa: url("art/khoa-nau-tram.webp");
+    --u-nhandoi: url("art/nhan-doi-nau-tram.webp");
+    --u-nhandon: url("art/nhan-don-nau-tram.webp");
+    --u-chure: url("art/chu-re-nau-tram.webp");
+    --u-codau: url("art/co-dau-nau-tram.webp");
+    --u-chia: url("art/chia-nau-tram.webp");
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    background: var(--hn-dam);
+    color: var(--hn-ink-light);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  /* =========================================================
+     1. BÌA HỘP NHẪN NHUNG (COVER)
+     ========================================================= */
+  .bia {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100svh;
+    padding: 18px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+    background-color: var(--hn-dam);
+    background-image:
+      radial-gradient(ellipse 84% 52% at 50% 48%, rgba(255, 232, 168, 0.14), transparent 72%),
+      radial-gradient(circle at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.48) 100%),
+      var(--u-nhung);
+    background-size: 100% 100%, 100% 100%, 480px;
+  }
+  .goc {
+    position: absolute;
+    width: clamp(92px, 24vw, 185px);
+    aspect-ratio: 1;
+    background: var(--u-goc) center / contain no-repeat;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.94;
+  }
+  .goc.tl { left: 6px; top: 6px; }
+  .goc.tr { right: 6px; top: 6px; transform: scaleX(-1); }
+  .goc.bl { left: 6px; bottom: 6px; transform: scaleY(-1); }
+  .goc.br { right: 6px; bottom: 6px; transform: scale(-1, -1); }
+
+  .bia::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(228, 193, 106, 0.3);
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bia-ten {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    text-transform: uppercase;
+    color: var(--hn-gold-hi);
+  }
+  .doi {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: clamp(38px, 10.6vw, 54px);
+    line-height: 1.08;
+    display: grid;
+    justify-items: center;
+    margin-top: 2px;
+  }
+  .doi span {
+    background: linear-gradient(175deg, #fffbe2 12%, #f2cf78 46%, #c29132 72%, #ffeaa8 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    padding: 0 8px;
+  }
+  .doi i {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 0.44em;
+    line-height: 0.9;
+    color: var(--hn-gold-hi);
+  }
+  .ngay-bia {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.22em;
+    color: var(--hn-ink-light);
+    margin-top: 4px;
+  }
+  .ngay-bia span { color: var(--hn-gold); padding: 0 8px; }
+
+  /* ---- SÂN KHẤU HỘP NHẪN NHUNG 3D ---- */
+  .san-hop {
+    position: relative;
+    z-index: 4;
+    width: min(92vw, 44svh, 460px);
+    aspect-ratio: 1000 / 820;
+    margin: -6px 0;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  .vong-nen {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 118%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: var(--u-vong) center / contain no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cum-hoa {
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    bottom: -4%;
+    height: 54%;
+    background: var(--u-cum) center bottom / contain no-repeat;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .hop-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    z-index: 2;
+  }
+  .lop {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .hop-than {
+    background-image: var(--u-than);
+    z-index: 1;
+  }
+  .hop-nhan-doi {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    top: 17%;
+    height: 46%;
+    background: var(--u-nhandoi) center / contain no-repeat;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(18px) scale(0.86);
+    transition: opacity 0.55s ease 0.2s, transform 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) 0.18s;
+  }
+  .hop-nap-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4%;
+    height: 85%;
+    transform-style: preserve-3d;
+    transform-origin: 50% 18%;
+    transition: transform 1.05s cubic-bezier(0.24, 0.85, 0.25, 1);
+    z-index: 4;
+  }
+  .nap-ngoai {
+    background-image: var(--u-nap);
+    backface-visibility: hidden;
+  }
+  .nap-trong {
+    background-image: var(--u-trong);
+    transform: rotateX(180deg);
+    backface-visibility: hidden;
+  }
+  .monogram-nap {
+    position: absolute;
+    left: 50%;
+    top: 41%;
+    transform: translate(-50%, -50%);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(24px, 5.8vw, 34px);
+    letter-spacing: 0.04em;
+    color: var(--hn-ink-dark);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    backface-visibility: hidden;
+    white-space: nowrap;
+  }
+  .monogram-trong {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotateX(180deg);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hn-ink-dark);
+    backface-visibility: hidden;
+    text-align: center;
+  }
+  .khoa-dong {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    width: 24%;
+    aspect-ratio: 300 / 200;
+    transform: translateX(-50%);
+    background: var(--u-khoa) center / contain no-repeat;
+    z-index: 6;
+    border: 0;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+  .goi-y-cham {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%);
+    z-index: 7;
+    padding: 5px 15px;
+    border-radius: 999px;
+    background: rgba(8, 18, 15, 0.84);
+    border: 1px solid rgba(228, 193, 106, 0.62);
+    color: var(--hn-gold-hi);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Trạng thái đã bật nắp hộp nhung */
+  .bia.mo-nap .hop-nap-wrap {
+    transform: rotateX(116deg) translateY(-16px);
+  }
+  .bia.mo-nap .hop-nhan-doi {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  .bia.mo-nap .khoa-dong {
+    transform: translateX(-50%) translateY(8px) scale(0.92);
+    opacity: 0.45;
+  }
+  .bia.mo-nap .goi-y-cham { opacity: 0; }
+
+  .bia-duoi {
+    position: relative;
+    z-index: 6;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .moi-nho { font-size: 14px; color: rgba(248, 240, 223, 0.88); }
+  .ten-khach {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(24px, 6.2vw, 30px);
+    line-height: 1.15;
+    color: var(--hn-gold-hi);
+  }
+  .noi-bia { font-size: 14px; color: var(--hn-ink-light); opacity: 0.92; }
+
+  .nut-vang {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 300px);
+    min-height: 50px;
+    padding: 0 26px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(178deg, #fff6cf, #ecc66c 48%, #bd8d2c);
+    color: #24160b;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px #fff8dc, 0 0 0 1px #8a6016, 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+  }
+  .nut-bo {
+    background: none;
+    border: 0;
+    color: var(--hn-ink-light);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(228, 193, 106, 0.72);
+    cursor: pointer;
+    padding: 4px 10px;
+  }
+
+  /* =========================================================
+     2. PHẦN THÂN THIỆP (XEN NỀN NHUNG ĐẬM / LỤA NGÀ SÁNG)
+     ========================================================= */
+  .than-thiep {
+    position: relative;
+  }
+  .muc {
+    position: relative;
+    padding: clamp(56px, 8vw, 92px) clamp(18px, 5vw, 48px);
+    text-align: center;
+    overflow: hidden;
+  }
+  .muc.dam {
+    background-color: var(--hn-dam);
+    background-image:
+      radial-gradient(circle at 50% 30%, rgba(255, 230, 165, 0.11), transparent 65%),
+      var(--u-nhung);
+    background-size: 100% 100%, 480px;
+    color: var(--hn-ink-light);
+  }
+  .muc.sang {
+    background-color: var(--hn-sang);
+    background-image:
+      radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.4), transparent 70%),
+      var(--u-lua);
+    background-size: 100% 100%, 480px;
+    color: var(--hn-ink-dark);
+  }
+  .boc {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .dau-muc {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  .dau-muc .nhan {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--hn-gold);
+  }
+  .muc.sang .dau-muc .nhan { color: var(--hn-gold-lo); }
+  .dau-muc h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5.2vw, 46px);
+    line-height: 1.15;
+  }
+  .muc.dam .dau-muc h2 { color: var(--hn-gold-hi); }
+  .muc.sang .dau-muc h2 { color: var(--hn-ink-dark); }
+  .thanh-chia {
+    width: 180px;
+    height: 44px;
+    background: var(--u-chia) center / contain no-repeat;
+  }
+
+  /* ---- Màn đầu (#mo-man): nối mạch hộp nhẫn đã mở nắp ---- */
+  .mo-man-hop {
+    width: min(86vw, 410px);
+    aspect-ratio: 1000 / 820;
+    margin: 0 auto 8px;
+    position: relative;
+  }
+  .mo-man-hop .vong-nen { width: 112%; top: 52%; }
+  .mo-man-hop .nap-mo-sau {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: -4%;
+    height: 54%;
+    background: var(--u-trong) center / contain no-repeat;
+    z-index: 1;
+  }
+  .mo-man-hop .hop-than-mo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 82%;
+    background: var(--u-than) center / contain no-repeat;
+    z-index: 2;
+  }
+  .mo-man-hop .nhan-trong-mo {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    top: 28%;
+    bottom: 24%;
+    background: var(--u-nhandoi) center / contain no-repeat;
+    z-index: 3;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  }
+  .ten-chinh {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(44px, 9vw, 70px);
+    font-weight: 400;
+    line-height: 1.16;
+    color: var(--hn-gold-hi);
+    margin: 6px 0 12px;
+  }
+  .dong-ngay {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 24px;
+    border-top: 1px solid rgba(228, 193, 106, 0.45);
+    border-bottom: 1px solid rgba(228, 193, 106, 0.45);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .dong-ngay b { font-size: 38px; color: var(--hn-gold-hi); line-height: 1; }
+
+  /* ---- #loi-moi (Lụa ngà sáng) ---- */
+  .khay-lua {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 44px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(244, 232, 206, 0.94));
+    border: 2px solid #c79a42;
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 0 6px var(--hn-sang),
+      inset 0 0 0 7px rgba(199, 154, 66, 0.45),
+      0 18px 40px -20px rgba(24, 18, 10, 0.32);
+  }
+  .hai-ho {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .nha-khay {
+    padding: 18px 16px;
+    background: rgba(255, 252, 245, 0.78);
+    border: 1px solid rgba(176, 130, 45, 0.38);
+    border-radius: 10px;
+  }
+  .nha-khay h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px;
+    color: var(--hn-gold-lo);
+    margin-bottom: 6px;
+  }
+
+  /* ---- #doi-lua (Nhung đậm): Khung đá quý vát cạnh + chân dung vẽ cọ ---- */
+  .luoi-doi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(24px, 4vw, 52px);
+    align-items: start;
+    justify-items: center;
+  }
+  .chan-dung {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+  }
+  .khung-da {
+    position: relative;
+    width: min(82vw, 396px);
+    aspect-ratio: 3 / 4;
+    padding: 12px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff0ba, #cfa447 45%, #7e5715 80%, #f5d882);
+    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.72);
+  }
+  .khung-da-ruot {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 246, 212, 0.55);
+    background-size: cover;
+    background-position: center;
+  }
+  .khung-da-ruot.nam { background-image: var(--u-chure); }
+  .khung-da-ruot.nu { background-image: var(--u-codau); }
+  .chan-dung h3 {
+    font-family: "Great Vibes", cursive;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--hn-gold-hi);
+  }
+
+  /* ---- #thoi-gian (Lụa ngà sáng) ---- */
+  .luoi-su-kien {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+  }
+  .the-nhung {
+    position: relative;
+    padding: 28px 22px;
+    border-radius: 14px;
+    background-color: var(--hn-dam);
+    background-image: var(--u-nhung);
+    background-size: 480px;
+    color: var(--hn-ink-light);
+    border: 2px solid #cfa348;
+    box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.45);
+    text-align: left;
+  }
+  .the-nhung::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: -6px;
+    height: 10px;
+    background: linear-gradient(90deg, transparent 8%, #e4c16a 8% 22%, transparent 22% 78%, #e4c16a 78% 92%, transparent 92%);
+  }
+  .the-nhung .buoi {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--hn-gold);
+  }
+  .the-nhung h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    color: var(--hn-gold-hi);
+    margin: 4px 0 8px;
+  }
+
+  /* ---- #loi-chuc (Nhung đậm): Khắc lòng nhẫn ---- */
+  .khac-long-nhan {
+    max-width: 680px;
+    margin: 0 auto;
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+  }
+  .long-nhan-band {
+    position: relative;
+    width: min(100%, 560px);
+    padding: 24px 28px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9d711e 0%, #f5d886 22%, #fff6d2 50%, #e4bd62 78%, #8f6418 100%);
+    box-shadow:
+      inset 0 8px 18px rgba(72, 42, 4, 0.45),
+      inset 0 -8px 14px rgba(72, 42, 4, 0.35),
+      0 20px 44px -12px rgba(0, 0, 0, 0.7);
+    border: 2px solid #fff3be;
+  }
+  .long-nhan-inner {
+    padding: 12px 20px;
+    border-radius: 999px;
+    background-color: #fbf1d4;
+    border: 1px solid #b5842a;
+    color: #3a2308;
+  }
+  .long-nhan-text {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(19px, 3.6vw, 24px);
+    line-height: 1.35;
+    color: #3a2308;
+  }
+  .long-nhan-tacgia {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b4712;
+    margin-top: 2px;
+  }
+  .o-nhap-chuc {
+    width: min(100%, 460px);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(228, 193, 106, 0.6);
+    background: rgba(255, 250, 238, 0.96);
+    color: #1f160d;
+    font: 500 15px/1.4 "Be Vietnam Pro", sans-serif;
+  }
+
+  /* ---- #cam-on (Lụa ngà sáng): Hai chiếc nhẫn lồng vào nhau ---- */
+  .nhan-long-cuoi {
+    position: relative;
+    width: 240px;
+    height: 130px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nhan-long-cuoi span {
+    width: 96px;
+    height: 96px;
+    background: var(--u-nhandon) center / contain no-repeat;
+  }
+  .nhan-long-cuoi .trai { transform: translateX(14px) rotate(-18deg); }
+  .nhan-long-cuoi .phai { transform: translateX(-14px) rotate(18deg); }
+
+  /* =========================================================
+     3. RAY HAI CHIẾC NHẪN LĂN DỌC TRANG (CHỈ HIỆN KHI LƯỚT VÀO THÂN THIỆP)
+     ========================================================= */
+  .ray-nhan {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    overflow: clip;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .ray-nhan.hien { opacity: 1; }
+  .ray-nhan .duong {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(216, 179, 94, 0.38) 20%, rgba(216, 179, 94, 0.38) 80%, transparent);
+  }
+  .ray-nhan .duong.trai { left: max(8px, calc(50% - 540px)); }
+  .ray-nhan .duong.phai { right: max(8px, calc(50% - 540px)); }
+  .nhan-lan {
+    position: absolute;
+    width: clamp(32px, 5vw, 46px);
+    aspect-ratio: 1;
+    background: var(--u-nhandon) center / contain no-repeat;
+    will-change: transform;
+  }
+  .nhan-lan.trai { left: max(2px, calc(50% - 562px)); top: 14%; }
+  .nhan-lan.phai { right: max(2px, calc(50% - 562px)); top: 14%; }
+
+  @media (min-width: 960px) {
+    .bia { padding: 20px 32px 16px; }
+    .doi { display: flex; align-items: center; gap: 10px; font-size: clamp(46px, 4.4vw, 60px); }
+    .doi i { font-size: 0.52em; }
+    .san-hop { width: min(44vw, 51svh, 520px); }
+    .khung-da { width: min(32vw, 420px); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Bìa Hộp Nhẫn Nhung -->
+  <section class="bia" id="bia">
+    <span class="goc tl" aria-hidden="true"></span>
+    <span class="goc tr" aria-hidden="true"></span>
+    <span class="goc bl" aria-hidden="true"></span>
+    <span class="goc br" aria-hidden="true"></span>
+
+    <header class="bia-ten">
+      <p class="kicker">Thiệp mời cưới</p>
+      <h1 class="doi"><span>Nhật Minh</span> <i>&amp;</i> <span>Thanh Trúc</span></h1>
+      <p class="ngay-bia">Chủ Nhật<span>|</span>24 . 10 . 2027</p>
+    </header>
+
+    <div class="san-hop" id="san-hop" role="button" tabindex="0" aria-label="Bật nắp hộp nhẫn nhung để mở thiệp">
+      <div class="vong-nen" aria-hidden="true"></div>
+      <div class="hop-box">
+        <div class="lop hop-than"></div>
+        <div class="hop-nhan-doi"></div>
+        <div class="hop-nap-wrap">
+          <div class="lop nap-ngoai">
+            <span class="monogram-nap">N &amp; T</span>
+          </div>
+          <div class="lop nap-trong">
+            <span class="monogram-trong">24 · 10 · 2027<br>Trăm Năm</span>
+          </div>
+        </div>
+        <button type="button" class="khoa-dong" aria-label="Mở khóa hộp nhẫn"></button>
+      </div>
+      <div class="cum-hoa" aria-hidden="true"></div>
+      <span class="goi-y-cham">Chạm để bật nắp hộp nhẫn</span>
+    </div>
+
+    <div class="bia-duoi">
+      <p class="moi-nho">Trân trọng kính mời</p>
+      <p class="ten-khach">Chị Lan</p>
+      <p class="noi-bia">Tiệc cưới 17 giờ 30 · Nhà hàng Bên Sông, Huế</p>
+      <button type="button" class="nut-vang" id="btn-mo">Mở thiệp</button>
+      <button type="button" class="nut-bo" id="btn-skip">Xem thiệp ngay</button>
+    </div>
+  </section>
+
+  <!-- Yếu tố sống khi lướt trong thân thiệp: Hai chiếc nhẫn lăn dọc trang -->
+  <div class="ray-nhan" id="ray-nhan" aria-hidden="true">
+    <div class="duong trai"></div>
+    <div class="duong phai"></div>
+    <div class="nhan-lan trai" id="nhan-trai"></div>
+    <div class="nhan-lan phai" id="nhan-phai"></div>
+  </div>
+
+  <main class="than-thiep" id="than-thiep">
+    <!-- Màn 1 (Nhung đậm): Mở hộp nhẫn nối cảnh -->
+    <section class="muc dam" id="mo-man">
+      <div class="boc">
+        <div class="mo-man-hop">
+          <div class="vong-nen" aria-hidden="true"></div>
+          <div class="nap-mo-sau"></div>
+          <div class="hop-than-mo"></div>
+          <div class="nhan-trong-mo"></div>
+          <div class="cum-hoa" aria-hidden="true"></div>
+        </div>
+        <p class="kicker">Lễ Thành Hôn</p>
+        <h2 class="ten-chinh">Nhật Minh &amp; Thanh Trúc</h2>
+        <div class="dong-ngay">
+          <span>Chủ Nhật</span>
+          <b>24</b>
+          <span>Tháng 10, 2027</span>
+        </div>
+        <p style="max-width:520px;margin:0 auto 20px;">Thân mời Chị Lan đến chung vui cùng hai gia đình trong ngày trọng đại</p>
+        <a class="nut-vang" href="#thoi-gian">Xác nhận tham dự</a>
+      </div>
+    </section>
+
+    <!-- Màn 2 (Lụa ngà sáng): Lời mời trên khay đệm lụa xếp ly -->
+    <section class="muc sang" id="loi-moi">
+      <div class="boc">
+        <header class="dau-muc">
+          <p class="nhan">Trân trọng báo tin</p>
+          <h2>Hai Gia Đình Trân Trọng Kính Mời</h2>
+          <div class="thanh-chia" aria-hidden="true"></div>
+        </header>
+        <div class="khay-lua">
+          <p style="font-size:17px;max-width:580px;margin:0 auto;">Sự hiện diện của quý khách là niềm vinh hạnh lớn lao và lời chúc phúc quý giá nhất cho hành trình trăm năm của chúng con.</p>
+          <div class="hai-ho">
+            <div class="nha-khay">
+              <h3>Nhà Trai</h3>
+              <p>Ông <b>Đoàn Văn Minh</b></p>
+              <p>Bà <b>Trần Thị Lan</b></p>
+              <p style="font-size:14px;opacity:.82;margin-top:6px;">Thành phố Huế</p>
+            </div>
+            <div class="nha-khay">
+              <h3>Nhà Gái</h3>
+              <p>Ông <b>Huỳnh Quốc Bảo</b></p>
+              <p>Bà <b>Lê Thị Mai</b></p>
+              <p style="font-size:14px;opacity:.82;margin-top:6px;">Thành phố Đà Nẵng</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn 3 (Nhung đậm): Cô dâu chú rể - Khung đá quý vát cạnh -->
+    <section class="muc dam" id="doi-lua">
+      <div class="boc">
+        <header class="dau-muc">
+          <p class="nhan">Hai Chúng Mình</p>
+          <h2>Chú Rể và Cô Dâu</h2>
+          <div class="thanh-chia" aria-hidden="true"></div>
+        </header>
+        <div class="luoi-doi">
+          <article class="chan-dung">
+            <div class="khung-da">
+              <div class="khung-da-ruot nam" role="img" aria-label="Chân dung Chú rể Nhật Minh"></div>
+            </div>
+            <h3>Nhật Minh</h3>
+            <p style="opacity:.88;">Đoàn Nhật Minh</p>
+          </article>
+          <article class="chan-dung">
+            <div class="khung-da">
+              <div class="khung-da-ruot nu" role="img" aria-label="Chân dung Cô dâu Thanh Trúc"></div>
+            </div>
+            <h3>Thanh Trúc</h3>
+            <p style="opacity:.88;">Huỳnh Thanh Trúc</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn 4 (Lụa ngà sáng): Thời gian & Địa điểm - Thẻ nhung bản lề đồng -->
+    <section class="muc sang" id="thoi-gian">
+      <div class="boc">
+        <header class="dau-muc">
+          <p class="nhan">Hôn Lễ &amp; Tiệc Mừng</p>
+          <h2>Thời Gian &amp; Địa Điểm</h2>
+          <div class="thanh-chia" aria-hidden="true"></div>
+        </header>
+        <div class="luoi-su-kien">
+          <article class="the-nhung">
+            <p class="buoi">Buổi Sáng · 09:00</p>
+            <h3>Lễ Thành Hôn</h3>
+            <p>Chủ Nhật, 24 tháng 10 năm 2027</p>
+            <p style="opacity:.85;margin-top:6px;">Tư gia Nhà Trai, Thành phố Huế</p>
+          </article>
+          <article class="the-nhung">
+            <p class="buoi">Buổi Chiều · 17:30</p>
+            <h3>Tiệc Cưới Chung Vui</h3>
+            <p>Chủ Nhật, 24 tháng 10 năm 2027</p>
+            <p style="opacity:.85;margin-top:6px;">Nhà hàng Bên Sông, Thành phố Huế</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn 5 (Nhung đậm): Tương tác khách - Khắc lời chúc lên lòng nhẫn -->
+    <section class="muc dam" id="loi-chuc">
+      <div class="boc">
+        <header class="dau-muc">
+          <p class="nhan">Kỷ Vật Vàng</p>
+          <h2>Lời Chúc Khắc Lên Lòng Nhẫn</h2>
+          <div class="thanh-chia" aria-hidden="true"></div>
+        </header>
+        <div class="khac-long-nhan">
+          <div class="long-nhan-band">
+            <div class="long-nhan-inner">
+              <p class="long-nhan-text" id="preview-khac">“Chúc Nhật Minh &amp; Thanh Trúc trăm năm viên mãn”</p>
+              <p class="long-nhan-tacgia" id="preview-ten">— Chị Lan —</p>
+            </div>
+          </div>
+          <input class="o-nhap-chuc" id="input-chuc" type="text" maxlength="64" placeholder="Nhập lời chúc khắc thử lên lòng nhẫn...">
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn 6 (Lụa ngà sáng): Lời cảm ơn - Hai chiếc nhẫn lồng vào nhau -->
+    <section class="muc sang" id="cam-on">
+      <div class="boc">
+        <div class="nhan-long-cuoi" aria-hidden="true">
+          <span class="trai"></span>
+          <span class="phai"></span>
+        </div>
+        <header class="dau-muc" style="margin-bottom:14px;">
+          <p class="nhan">Trân Trọng Cảm Ơn</p>
+          <h2>Hẹn Gặp Quý Khách Trong Ngày Vui</h2>
+        </header>
+        <p style="max-width:520px;margin:0 auto;">Hai chiếc nhẫn lồng vào nhau như lời hẹn ước gắn kết trọn đời, trân quý từng bước chân quý khách ghé thăm.</p>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const topic = params.get('topic') || 'luc-bao';
+  document.documentElement.dataset.topic = topic;
+
+  const bia = document.getElementById('bia');
+  const sanHop = document.getElementById('san-hop');
+  const btnMo = document.getElementById('btn-mo');
+  const btnSkip = document.getElementById('btn-skip');
+  const rayNhan = document.getElementById('ray-nhan');
+
+  const moNap = () => {
+    bia.classList.add('mo-nap');
+  };
+  if (params.get('open') === '1') moNap();
+
+  sanHop.addEventListener('click', moNap);
+  btnMo.addEventListener('click', () => {
+    moNap();
+    setTimeout(() => document.getElementById('mo-man').scrollIntoView({ behavior: 'smooth' }), 950);
+  });
+  btnSkip.addEventListener('click', () => {
+    moNap();
+    document.getElementById('mo-man').scrollIntoView({ behavior: 'instant' });
+  });
+
+  const inputChuc = document.getElementById('input-chuc');
+  const previewKhac = document.getElementById('preview-khac');
+  inputChuc.addEventListener('input', () => {
+    const val = inputChuc.value.trim();
+    previewKhac.textContent = val ? `“${val}”` : '“Chúc Nhật Minh & Thanh Trúc trăm năm viên mãn”';
+  });
+
+  const nTrai = document.getElementById('nhan-trai');
+  const nPhai = document.getElementById('nhan-phai');
+  const updateRings = () => {
+    const inBody = scrollY > innerHeight * 0.55;
+    rayNhan.classList.toggle('hien', inBody);
+    const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = Math.min(1, Math.max(0, scrollY / maxY));
+    const travel = p * (innerHeight * 0.68);
+    const rot = p * 540;
+    const inward = Math.pow(p, 2) * (innerWidth < 600 ? 18 : 72);
+    nTrai.style.transform = `translate(${inward.toFixed(1)}px, ${travel.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+    nPhai.style.transform = `translate(${(-inward).toFixed(1)}px, ${travel.toFixed(1)}px) rotate(${(-rot).toFixed(1)}deg)`;
+  };
+  addEventListener('scroll', () => requestAnimationFrame(updateRings), { passive: true });
+  updateRings();
+</script>
+</body>
+</html>
