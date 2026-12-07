@@ -37,6 +37,8 @@ export async function createLocalDb(dataDir, { upTo = '' } = {}) {
   const db = new PGlite(dataDir);
   await db.waitReady;
   if (fresh) await db.exec(PLATFORM);
+  await db.exec(`create table if not exists public._local_objects (key text primary key, data bytea not null);
+    revoke all on public._local_objects from public, anon, authenticated;`);
   const applied = new Set((await db.query('select name from public._local_migrations')).rows.map(r => r.name));
   const dir = join(HERE, 'migrations');
   for (const name of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) {
@@ -50,6 +52,13 @@ export async function createLocalDb(dataDir, { upTo = '' } = {}) {
 }
 
 const FUNCTIONS = {
+  reserve_photo_upload: { args: ['p_owner', 'p_slug', 'p_id'] },
+  pending_photo_cleanup: { args: [] },
+  complete_photo_cleanup: { args: ['p_keys'] },
+  get_contacts: { args: ['p_owner', 'p_slug'] },
+  save_contacts: { args: ['p_owner', 'p_slug', 'p_text', 'p_revision'] },
+  get_photos: { args: ['p_owner', 'p_slug'] },
+  set_photo: { args: ['p_owner', 'p_slug', 'p_slot', 'p_id', 'p_expected'] },
   submit_wish: { args: ['p_slug', 'p_name', 'p_message'] },
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },
@@ -74,7 +83,7 @@ export async function callAsServer(db, name, input) {
   const call = `public.${name}(${used.map((a, i) => `${a} => $${i + 1}`).join(', ')})`;
   return db.transaction(async tx => {
     await tx.exec('set local role service_role');
-    const result = await tx.query(rows ? `select * from ${call}` : `select ${call} as value`, used.map(a => { const v = input[a]; return v !== null && typeof v === 'object' ? JSON.stringify(v) : v; }));
+    const result = await tx.query(rows ? `select * from ${call}` : `select ${call} as value`, used.map(a => { const v = input[a]; return a !== 'p_keys' && v !== null && typeof v === 'object' ? JSON.stringify(v) : v; }));
     return rows ? result.rows : result.rows[0].value;
   });
 }
@@ -101,6 +110,29 @@ export function startGateway(db, port = 54321, { log = false } = {}) {
     const url = new URL(req.url || '/', 'http://local');
     const readJson = async () => { let text = ''; for await (const chunk of req.setEncoding('utf8')) text += chunk; return text ? JSON.parse(text) : {}; };
     try {
+      if (url.pathname.startsWith('/storage/v1/object/')) {
+        if (req.headers.apikey !== LOCAL_KEY) return reply(401, { message: 'invalid key' });
+        const prefix = '/storage/v1/object/';
+        const path = url.pathname.slice(prefix.length).replace(/^authenticated\//, '');
+        if (req.method === 'DELETE' && path === 'wedding-photos') {
+          const { prefixes } = await readJson();
+          for (const key of prefixes || []) await db.query('delete from public._local_objects where key = $1', [`wedding-photos/${key}`]);
+          return reply(200, []);
+        }
+        if (!/^wedding-photos\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.webp$/.test(path)) return reply(400, { message: 'invalid path' });
+        if (req.method === 'POST') {
+          const chunks = []; let size = 0;
+          for await (const chunk of req) { size += chunk.length; if (size > 4194304) return reply(413, {}); chunks.push(chunk); }
+          await db.query('insert into public._local_objects values ($1, $2)', [path, Buffer.concat(chunks)]);
+          return reply(200, { Key: path });
+        }
+        if (req.method === 'GET') {
+          const image = (await db.query('select data from public._local_objects where key = $1', [path])).rows[0];
+          if (!image) return reply(404, { message: 'not found' });
+          res.writeHead(200, { 'Content-Type': 'image/webp' }); res.end(Buffer.from(image.data)); return;
+        }
+        return reply(405, {});
+      }
       if (url.pathname.startsWith('/auth/v1/')) {
         if (req.headers.apikey !== LOCAL_KEY) return reply(401, { msg: 'invalid key' });
         if (req.method === 'POST' && url.pathname === '/auth/v1/otp') {

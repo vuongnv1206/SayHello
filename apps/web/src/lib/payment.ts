@@ -1,10 +1,15 @@
 // Cấu hình thanh toán theo từng thiệp qua VietQR (chỉ dùng ở máy chủ).
 import { timingSafeEqual } from "node:crypto";
+import { THEMES, THEME_LIST } from "@/lib/themes";
 
 // Mỗi tấm thiệp là một sản phẩm, tính năng như nhau; chỉ giá khác theo mẫu. Mẫu nằm trong danh sách này tính giá cao cấp.
-export const PREMIUM_THEMES: readonly string[] = ["mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "bien-som", "trau-cau", "la-dua", "cua-dong-duong", "thanh-duong", "hoa-giay", "hop-nhan"];
+export const PREMIUM_THEMES: readonly string[] = THEME_LIST.filter((entry) => entry.theme.tier === "premium").map((entry) => entry.id);
 
-export const priceOf = (cfg: PaymentConfig, theme: string) => (PREMIUM_THEMES.includes(theme) ? cfg.premiumPrice : cfg.price);
+export const priceOf = (cfg: PaymentConfig, theme: string) => {
+  const tier = Object.hasOwn(THEMES, theme) ? THEMES[theme].theme.tier : undefined;
+  if (tier !== "basic" && tier !== "premium") throw new Error(`Mẫu chưa có phân loại giá: ${theme}`);
+  return tier === "premium" ? cfg.premiumPrice : cfg.price;
+};
 
 export type PaymentConfig = {
   price: number;

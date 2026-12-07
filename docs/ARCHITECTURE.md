@@ -6,8 +6,8 @@
 |---|---|---|
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, dựng HTML trên máy chủ (`renderDocument`), bộ khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
-| `packages/themes/` | ESM + CSS + ảnh | 24 mẫu thiệp tự chứa (tất cả đều hỗ trợ thiệp báo hỷ) |
-| `supabase/` | PostgreSQL 17 | 5 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp, đơn hàng & lượt xem); `local.mjs` chạy database thử bằng PGlite |
+| `packages/themes/` | ESM + CSS + ảnh | 46 mẫu thiệp tự chứa (tất cả đều hỗ trợ thiệp báo hỷ) |
+| `supabase/` | PostgreSQL 17 | 6 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp, đơn hàng & lượt xem, ảnh riêng & danh sách gửi khách); `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `db.test.mjs`, `preview-theme.mjs` và `e2e/` (tầng 1–4) |
 
 ## 2. Thư mục
@@ -29,6 +29,9 @@
 │       │   ├── thu/[theme]/route.ts              # /thu/<mẫu>/?chu=&dau=&ngay= dựng theo yêu cầu
 │       │   ├── t/[slug]/route.ts                 # /t/<slug>/ thiệp thật của cặp đôi
 │       │   ├── t/[slug]/bao-hy/route.ts          # /t/<slug>/bao-hy/ thiệp báo hỷ
+│       │   ├── t/[slug]/an-hoi/route.ts          # Thiệp ăn hỏi (cần buổi ăn hỏi/đính hôn)
+│       │   ├── t/[slug]/cam-on/route.ts          # Thiệp cảm ơn
+│       │   ├── admin/page.tsx                   # Duyệt đơn qua API kiểm email quản trị
 │       │   ├── t/[slug]/anh/route.tsx            # /t/<slug>/anh/ ảnh xem trước 1200×630 (Zalo/Messenger)
 │       │   ├── dang-nhap/                        # Đăng nhập Magic Link & /dang-nhap/xac-nhan/
 │       │   ├── tao-thiep/page.tsx                # Trình tạo và sửa thiệp (/tao-thiep/?sua=<slug>)
@@ -46,7 +49,7 @@
 │   └── themes/<id>/                              # theme.js, theme.css, demo.json, images/, art/, test/contract.test.js
 ├── assets/anh-minh-hoa/                          # 10 bộ ảnh minh hoạ mặc định
 ├── prototypes/                                   # Bản thử tĩnh gốc của các mẫu và thử nghiệm mới
-├── supabase/migrations/                          # 5 migration SQL + local.mjs (PGlite)
+├── supabase/migrations/                          # 6 migration SQL + local.mjs (PGlite)
 ├── tests/                                        # smoke, guest-api, couple-flow, db.test, preview-theme, make-posters, new-theme, e2e/
 └── docs/
 ```
@@ -97,18 +100,20 @@ form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput
   - `/quan-ly/` liệt kê và xoá thiệp (`DELETE /api/cua-toi/thiep/<slug>/` kèm `{ confirm: slug }` -> rpc `delete_invitation`, hồi âm và lời chúc xoá theo). Mỗi tài khoản tối đa `MAX_INVITATIONS` (5) thiệp.
   - `/quan-ly/<slug>/` xem thống kê, tìm/lọc hồi âm, tải CSV (`hoi-am/`), ẩn hoặc xoá vĩnh viễn lời chúc (`set_wish_hidden`, `delete_wish`), và mục **Gửi thiệp cho khách** (`share-links.tsx`): tạo link riêng theo tên (`?k=`), link báo hỷ, mã QR tải về (`qrcode-generator`), in tờ mã QR, chép lời mời, đánh dấu khách đã hồi âm (ghép theo tên) và lọc khách chưa hồi âm kèm nút chép lời nhắc (danh sách tên lưu trên `localStorage`).
 - Công khai (`published`) tách khỏi nhận hồi âm (`accepting`): thiệp cặp đôi chỉ nhận khi bật cả hai. `accepting = false` thì thiệp vẫn mở, `rsvpForm` / `wishForm` chỉ còn lời báo đã ngừng nhận (`data.accepting`, class `is-closed`); trang cũ trong cache gặp 403 cũng chuyển sang lời báo đó.
-- Ảnh xem trước chia sẻ (`/t/<slug>/anh/`): dựng bằng `next/og` cỡ `1200×630` với phông Be Vietnam Pro nội bộ (`apps/web/assets/fonts/`), chỉ phục vụ cho thiệp đã `published`, hỗ trợ `?loai=bao-hy`.
+- Ảnh xem trước chia sẻ (`/t/<slug>/anh/`): dựng bằng `next/og` cỡ `1200×630` với phông Be Vietnam Pro nội bộ (`apps/web/assets/fonts/`), chỉ phục vụ cho thiệp đã `published`, hỗ trợ `?loai=bao-hy|an-hoi|cam-on`.
 
 ## 4. Định tuyến và CI
 
 | Đường dẫn | Mục đích |
 |---|---|
-| `/` | Trang giới thiệu bộ sưu tập 24 mẫu, điện thoại chạy thiệp thật, thanh thử tên & ngày cưới |
+| `/` | Trang giới thiệu bộ sưu tập 46 mẫu, điện thoại chạy thiệp thật, thanh thử tên & ngày cưới |
 | `/demo/<mẫu>/` | Thiệp mẫu mặc định (nhận `?k=`, `?n=`, `?tier=`, `?topic=`) |
 | `/demo/<mẫu>/<chủ đề>/` | Thiệp mẫu theo bảng màu/chủ đề (SSG) |
 | `/demo/<mẫu>/bao-hy/` | Thiệp báo hỷ mẫu (`invite.kind = 'bao-hy'`, SSG) |
 | `/thu/<mẫu>/` | Xem thử thiệp cá nhân hoá theo `?chu=&dau=&ngay=` |
 | `/t/<slug>/` · `/t/<slug>/bao-hy/` | Thiệp thật & thiệp báo hỷ của cặp đôi |
+| `/t/<slug>/an-hoi/` · `/t/<slug>/cam-on/` | Thiệp ăn hỏi (cần buổi lễ phù hợp) và thiệp cảm ơn |
+| `/admin/` | Duyệt đơn; API yêu cầu email đã xác minh thuộc `ADMIN_EMAILS` |
 | `/t/<slug>/anh/` | Ảnh `og:image` `1200×630` cho Zalo/Messenger (thêm `?loai=bao-hy` cho báo hỷ) |
 | `/dang-nhap/` · `/dang-nhap/xac-nhan/` | Đăng nhập Magic Link không mật khẩu |
 | `/tao-thiep/` · `/tao-thiep/?sua=<slug>` | Tạo mới và chỉnh sửa thiệp của cặp đôi |
@@ -116,3 +121,12 @@ form[data-sh] -> client/backend.js -> POST /api/thiep/<slug>/ -> parseGuestInput
 
 - **Triển khai Vercel** từ thư mục gốc theo `vercel.json`: `npm ci`, `npm run build`, chép `apps/web/public` ra `public/`, đầu ra `apps/web/.next`. `next` khai thêm ở `package.json` gốc để Vercel nhận ra khung Next.js; giữ cùng phiên bản với `apps/web`.
 - **CI (`.github/workflows/check.yml`):** chạy trên push và pull request vào `main` (Node 22): `npm test` → `npm run build` → `npm run lint && npm run typecheck` → `npm run test:api && npm run test:couple` → `npm run test:smoke`.
+
+## Ảnh riêng, danh sách gửi khách và giá (07/12/2026)
+
+- Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
+- Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
+- Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
+- Giá dùng nguồn duy nhất `theme.tier`: **15 basic / 31 premium**; `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
+- Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
+- Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.

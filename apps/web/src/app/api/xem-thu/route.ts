@@ -2,6 +2,9 @@
 import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
 import { readJson, reply } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
+import { currentUser } from "@/lib/auth";
+import { isSecure } from "@/lib/api";
+import { listPhotos, withPhotos } from "@/lib/photos";
 
 type PreviewPayload = Record<string, unknown> & {
   theme?: string;
@@ -53,8 +56,13 @@ export async function POST(request: Request) {
     main: validEvents.length > 0 ? raw.main : 0,
   });
 
+  let photoDemo = entry.demo;
+  if (typeof raw.photoSlug === "string" && /^[a-z0-9-]{3,64}$/.test(raw.photoSlug)) {
+    const user = await currentUser(isSecure(request));
+    if (user) photoDemo = withPhotos(entry.demo, raw.photoSlug, await listPhotos(raw.photoSlug, user.id) || []);
+  }
   const data = normalized.ok
-    ? buildInviteData(entry.demo, normalized.value.content, { slug: "xem-thu", apiUrl: "" })
+    ? buildInviteData(photoDemo, normalized.value.content, { slug: "xem-thu", apiUrl: "" })
     : { ...entry.demo, apiUrl: "" };
 
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);

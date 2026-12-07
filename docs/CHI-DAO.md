@@ -23,12 +23,29 @@ Vai trò (chủ dự án chốt ngày 26/11/2026): **agy chỉ đạo, Claude co
 - 30/11: chạy trên máy bình thường, **không cần Docker**.
 - 30/11: gửi `thiepcuoithangtrang.web.app` làm ví dụ mẫu đẹp; cần **nhiều mẫu sáng tạo, không lặp**, không sao chép một mẫu (`docs/de-xuat/chuan-dep-va-bien-the.md`).
 
-## Hiện trạng (04/12/2026)
+## Hiện trạng (07/12/2026)
 
-- **Một bộ mã duy nhất trên `main`:** `apps/web/`, `packages/engine/`, `packages/themes/` (**21 mẫu**), `supabase/`, `tests/`.
-- **21 mẫu thiệp hiện hành:** `mam-qua`, `phong-thu`, `dam-sen`, `hy-khoi`, `vuon-trang`, `thap-ly`, `khan-voan`, `duong-ruoc-dau`, `gio-lanh`, `song-hy`, `son-mai`, `thiep-noi`, `theu-tay`, `men-lam`, `bien-som`, `trau-cau`, `hop-nhan`, `hoa-giay`, `thanh-duong`, `cua-dong-duong`, `la-dua` (danh mục chi tiết ở `docs/TEMPLATES-AND-TOPICS.md`). Toàn bộ 22 mẫu đều có 3 bảng màu/chủ đề, hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`), hiệu ứng chạm & hoa rơi bật/tắt được (`touchFx`, `ambient`, nút ✦), và bản đứng yên `?tier=lite` / `prefers-reduced-motion`.
-- **Cổng cặp đôi & Supabase:** đã hoàn chỉnh đăng nhập Magic Link (`/dang-nhap/`), tạo/sửa thiệp tự điền âm lịch (`/tao-thiep/`), quản lý thiệp & xoá thiệp (`/quan-ly/`), xem khách + tìm/lọc + CSV + ẩn/xoá lời chúc + gửi link riêng/QR/in tờ QR/lọc khách chưa hồi âm (`/quan-ly/[slug]/`), ảnh xem trước OG `/t/[slug]/anh/` (`1200×630`). Đã áp đủ **5 migration** lên Supabase `sayhello` (Singapore) và triển khai Vercel từ gốc repo theo `vercel.json`.
-- **Đã bỏ/xoá (lịch sử còn trong git):** các mẫu cũ trước 01/12/2026 (22 mẫu cũ kể cả `photobooth`, `the-len-may-bay`, `album-nhac`), `Trailer Phim`, site tĩnh cũ và `docs/DESIGN-BRIEF.md`.
+- Một bộ mã trên main, **46 mẫu** trong packages/themes/, gồm 31 premium và 15 basic theo metadata mẫu. Danh mục đầy đủ ở TEMPLATES-AND-TOPICS.md. Các con số trong nhật ký bên dưới là mốc lịch sử.
+- Route thiệp thật: /t/[slug]/, /bao-hy/, /an-hoi/, /cam-on/, ảnh OG /t/[slug]/anh/. Có /admin/ duyệt đơn qua API kiểm email quản trị.
+- Có **6 migration** trong repo. Migration ảnh/danh sách khách cần áp trước mã mới; chưa xác nhận trạng thái Supabase/Vercel thật trong lần sửa này.
+- Lockfile đồng bộ workspace; generated TS cố định LF. .claude/worktrees/ được ignore, giữ nguyên worktree đang có công việc chưa commit.
+
+## Ảnh riêng, danh sách gửi khách và giá (07/12/2026)
+
+- Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
+- Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
+- Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
+- Giá dùng nguồn duy nhất `theme.tier`: **15 basic / 31 premium**; `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
+- Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
+- Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.
+
+## Kiểm chứng đợt xử lý nợ kỹ thuật 07/12/2026
+
+- `npm test`: 238 kiểm thử engine, 286 hợp đồng mẫu và 30 kiểm thử database/danh mục đều đạt. Kiểm tra migration gồm nhánh tạo bucket khi có schema Storage.
+- Build, lint và typecheck đạt; build còn cảnh báo có sẵn ở `hop-nhan/ban-tho.js` về `three/addons/environments/RoomEnvironment.js`.
+- API hồi âm: 5/5 bước; luồng cặp đôi: 17/17 bước. Test ảnh/danh sách khách: 5 nhóm đạt, gồm chuyển thiết bị, xung đột, riêng tư, 46 mẫu/giá, thay/gỡ/xoá ảnh và lệnh dọn lại Storage. Đã xem ảnh chụp form ở điện thoại và máy tính, kiểm tra không tràn ở 320/390/1440px.
+- Smoke rộng chưa đạt: `am-tra` qua 12 biến thể; `ao-dai` có chữ 11,5px dưới chuẩn 13px và ngày cưới chưa hiện đủ sớm ở 320px. Dừng lượt chạy sau khi ghi nhận; chưa chạy hết 46 mẫu. Mã mẫu này và module Hộp Nhẫn nêu trên không đổi trong đợt sửa.
+- Chưa áp migration/triển khai thật vì workspace không có cấu hình kết nối dự án. Cần áp migration thứ 6 trước khi triển khai và đặt lịch `npm run photos:gc` để xử lý upload gián đoạn khi không có lượt tải ảnh tiếp theo.
 
 ## 04/12/2026: mẫu thứ 14, Thêu Tay
 

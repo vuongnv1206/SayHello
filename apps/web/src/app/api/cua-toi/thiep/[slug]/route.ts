@@ -3,6 +3,7 @@ import { isInviteSlug } from "@sayhello/engine";
 import { readJson, reply } from "@/lib/api";
 import { callGuestFunction } from "@/lib/guest-store";
 import { MAX_BODY, requireUser, saveInvitation } from "@/lib/couple";
+import { drainPhotoCleanup } from "@/lib/photos";
 
 export async function GET(request: Request, { params }: RouteContext<"/api/cua-toi/thiep/[slug]">) {
   const { slug } = await params;
@@ -38,6 +39,7 @@ export async function DELETE(request: Request, { params }: RouteContext<"/api/cu
   if ("error" in auth) return auth.error;
   try {
     const outcome = await callGuestFunction<string>("delete_invitation", { p_owner: auth.user.id, p_slug: slug });
+    if (outcome === "ok") await drainPhotoCleanup().catch(console.error);
     return outcome === "ok" ? reply({ ok: true }) : reply({ error: "Không có thiệp này" }, 404);
   } catch (error) {
     console.error(error);

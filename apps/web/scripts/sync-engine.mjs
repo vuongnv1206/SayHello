@@ -64,6 +64,7 @@ for (const id of themeIds) {
   rmSync(join(dest, 'node_modules'), { recursive: true, force: true });
 
   const mod = (await import(pathToFileURL(join(srcDir, 'theme.js')).href)).default;
+  if (!['basic', 'premium'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic hoặc premium`);
   const demo = JSON.parse(readFileSync(join(srcDir, 'demo.json'), 'utf8'));
   const assetBase = `/_e/themes/${id}/`;
   const preview = resolvePreview(id, demo);

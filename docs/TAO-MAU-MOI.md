@@ -48,7 +48,7 @@ export default composeInvitation({
   id: 'ten-mau',
   name: 'Tên Mẫu',
   version: '1.0.0',
-  tier: 'cinematic',
+  tier: 'premium', // 'basic' hoặc 'premium': nguồn phân loại giá, bắt buộc khi đồng bộ/build
   layout: { id: 'folio', spread: '2-leaf' },
   voice: 'trang-trong', // hoặc 'than-mat'
   themeColor: '#FAF8F4',

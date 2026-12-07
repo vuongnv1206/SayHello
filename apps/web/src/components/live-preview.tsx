@@ -8,6 +8,8 @@ const SCREEN_W = 400;
 const SCREEN_H = 822;
 
 export type LivePreviewPayload = {
+  photoSlug?: string;
+  photoRevision?: number;
   theme: string;
   palette: string;
   groom: string;

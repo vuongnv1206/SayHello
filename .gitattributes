@@ -1,0 +1,2 @@
+# File sinh tự động luôn dùng LF, cùng định dạng với sync-engine.mjs.
+apps/web/src/lib/themes.generated.ts text eol=lf

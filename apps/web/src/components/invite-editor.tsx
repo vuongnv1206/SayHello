@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { card, field, fieldGroup, ghost, label, primary, subCard } from "@/components/couple-styles";
 import { HANDOFF_STORAGE_KEY } from "@/components/gallery";
 import { LivePreview, type LivePreviewPayload } from "@/components/live-preview";
+import { PhotoEditor } from "@/components/photo-editor";
 import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 import type { ThemeCategory } from "@/lib/theme-types";
@@ -90,6 +91,7 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
 
 export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyles = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][]; revealStyles?: [string, string][] }) {
   const [editing, setEditing] = useState<string | null>(null);
+  const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
   const [themeCategory, setThemeCategory] = useState<"all" | ThemeCategory>("all");
   const filteredThemes = useMemo(
@@ -310,11 +312,12 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
 
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
+      photoSlug: editing || undefined, photoRevision,
       theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
+    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -669,6 +672,11 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
             <input id="city" maxLength={40} value={city} onChange={(e) => setCity(e.target.value)} placeholder="Huế" className={field} />
           </div>
         </div>
+      </section>
+
+      <section className={card} aria-labelledby="h-anh">
+        <SectionHeader step="Ảnh" id="h-anh" title="Ảnh cưới của hai bạn" />
+        <PhotoEditor slug={editing} onChange={() => setPhotoRevision((v) => v + 1)} />
       </section>
 
       <section className={card} aria-labelledby="h-mung">

@@ -20,16 +20,50 @@ const read = (key: string) => {
 export function ShareLinks({ slug, replied }: { slug: string; replied: string[] }) {
   const key = `sayhello:khach-moi:${slug}`;
   const origin = useSyncExternalStore(never, () => window.location.origin, () => "");
-  const saved = useSyncExternalStore(never, () => read(key), () => "");
-  const [typed, setTyped] = useState<string | null>(null);
+  const [text, setText] = useState("");
+  const [revision, setRevision] = useState<number | null>(null);
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [syncMessage, setSyncMessage] = useState("Đang đọc danh sách…");
   const [copied, setCopied] = useState("");
   const [shown, setShown] = useState<string | null>(null); // khách đang xem mã QR; "" là link chung
-  const text = typed ?? saved;
   const entries = useMemo(() => parseEntries(text), [text]);
   const names = useMemo(() => entries.map((e) => e.name), [entries]);
   const done = useMemo(() => repliedNames(names, replied), [names, replied]);
   const [onlyWaiting, setOnlyWaiting] = useState(false);
   const listed = onlyWaiting ? entries.filter((e) => !done.has(e.name)) : entries;
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/cua-toi/thiep/${slug}/danh-sach/`).then(async (r) => {
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error);
+      if (!active) return;
+      const legacy = data.revision === 0 && !data.text ? read(key) : "";
+      setText(legacy || data.text); setRevision(data.revision); setDirty(!!legacy);
+      setSyncMessage(legacy ? "Đã khôi phục danh sách trên máy này. Bấm Lưu danh sách để đồng bộ." : "Danh sách đã đồng bộ.");
+    }).catch((e) => { if (active) setSyncMessage(e.message); });
+    return () => { active = false; };
+  }, [slug, key]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  async function saveList() {
+    setSaving(true);
+    try {
+      const r = await fetch(`/api/cua-toi/thiep/${slug}/danh-sach/`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, revision }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error);
+      setRevision(data.revision); setDirty(false); setSyncMessage("Danh sách đã đồng bộ.");
+      try { window.localStorage.removeItem(key); } catch { /* dữ liệu đã ở DB */ }
+    } catch (e) { setSyncMessage(e instanceof Error ? e.message : "Chưa lưu được danh sách"); }
+    finally { setSaving(false); }
+  }
 
   // thiệp chưa có buổi lễ thành hôn hay vu quy thì trang báo hỷ trả 404: không mời chép link
   const [canAnnounce, setCanAnnounce] = useState(true);
@@ -47,8 +81,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   }
 
   function change(value: string) {
-    setTyped(value);
-    try { window.localStorage.setItem(key, value); } catch { /* trình duyệt chặn lưu thì vẫn dùng được trong phiên */ }
+    setText(value); setDirty(true); setSyncMessage("Có thay đổi chưa lưu.");
   }
 
   async function copy(id: string, value: string) {
@@ -77,7 +110,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   return (
     <section className={`${card} mt-12`} aria-labelledby="h-share">
       <h2 id="h-share" className="font-[family-name:var(--font-serif)] text-[28px] font-medium text-[#F4EDE1]">Gửi thiệp cho khách</h2>
-      <p className="mt-1 text-[15px] text-[#C9BCA6]">Khách chỉ mở được khi thiệp đã công khai. Danh sách tên dưới đây chỉ lưu trên máy này.</p>
+      <p className="mt-1 text-[15px] text-[#C9BCA6]">Khách chỉ mở được khi thiệp đã công khai. Lưu danh sách để dùng tiếp trên thiết bị khác.</p>
 
       <div className={`${subCard} mt-5`}>
         <p className="text-[13px] font-medium text-[#D8CCB6]">Link chung</p>
@@ -102,7 +135,13 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
       </details>
 
       <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-[#D9A86C]">Tên, Nhà trai</span>)</label>
-      <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
+      <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} disabled={revision === null || saving} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button type="button" className={primary} disabled={revision === null || !dirty || saving} onClick={saveList}>{saving ? "Đang lưu…" : "Lưu danh sách"}</button>
+        <button type="button" className={ghost} onClick={() => copy("sao-luu", text)}>{said("sao-luu", "Chép bản sao danh sách")}</button>
+        <button type="button" className={ghost} onClick={() => window.location.reload()}>Tải lại danh sách</button>
+        <p role="status" className="text-[14px] text-[#C9BCA6]">{syncMessage}</p>
+      </div>
 
       {entries.length > 0 && (
         <>

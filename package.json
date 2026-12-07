@@ -13,10 +13,12 @@
     "start": "npm run start -w @sayhello/web",
     "lint": "npm run lint -w @sayhello/web",
     "typecheck": "npm run typecheck -w @sayhello/web",
-    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js && node --test tests/db.test.mjs",
+    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js && node --test tests/db.test.mjs tests/catalog.test.mjs",
     "test:smoke": "node tests/smoke.mjs http://localhost:3000",
     "test:api": "node tests/guest-api.mjs",
     "test:couple": "node tests/couple-flow.mjs",
+    "test:media": "node tests/media-contacts.mjs",
+    "photos:gc": "node --env-file-if-exists=apps/web/.env.local apps/web/scripts/cleanup-photos.mjs",
     "test:e2e": "node tests/e2e/run.mjs --tier=all",
     "db:local": "node supabase/local.mjs",
     "db:push": "supabase db push"

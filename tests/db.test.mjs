@@ -20,6 +20,85 @@ before(async () => {
 });
 after(() => db.close());
 
+test('danh sách gửi khách: quyền chủ, phiên bản xung đột, UTF-8 và xoá dây chuyền', async () => {
+  const slug = 'test-contacts';
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  const get = owner => callAsServer(db, 'get_contacts', { p_owner: owner, p_slug: slug });
+  const save = (owner, revision, text) => callAsServer(db, 'save_contacts', { p_owner: owner, p_slug: slug, p_revision: revision, p_text: text });
+  assert.deepEqual(await get(OWNER), { text: '', revision: 0 });
+  assert.equal(await get(OTHER), null);
+  assert.equal(await save(OTHER, 0, 'A'), 'not_found');
+  assert.deepEqual(await Promise.all([save(OWNER, 0, 'Khách, Nhà gái'), save(OWNER, 0, 'B')]).then(s => s.sort()), ['conflict', 'ok']);
+  assert.equal((await get(OWNER)).revision, 1);
+  assert.equal(await save(OWNER, 1, 'ế'.repeat(40000)), 'invalid');
+  assert.equal(await save(OWNER, 1, ''), 'ok');
+  assert.deepEqual(await get(OWNER), { text: '', revision: 2 });
+  for (const role of ['anon', 'authenticated']) {
+    await assert.rejects(as(role, OWNER, 'select * from public.invitation_contacts'), /permission denied/);
+    await assert.rejects(as(role, OWNER, `select public.get_contacts('${OWNER}', '${slug}')`), /permission denied/);
+    await assert.rejects(as(role, OWNER, `select public.save_contacts('${OWNER}', '${slug}', 'A', 0)`), /permission denied/);
+  }
+  await callAsServer(db, 'delete_invitation', { p_owner: OWNER, p_slug: slug });
+  assert.equal(await get(OWNER), null);
+  assert.equal((await db.query('select count(*)::int as n from public.invitation_contacts')).rows[0].n, 0);
+});
+
+test('ảnh riêng: riêng tư, kiểm chủ, thay thế có CAS, dọn file sau xoá và RLS', async () => {
+  const slug = 'test-photos', first = 'aaaaaaaa-1111-4111-8111-111111111111', second = 'bbbbbbbb-2222-4222-8222-222222222222';
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  const get = owner => callAsServer(db, 'get_photos', { p_owner: owner, p_slug: slug });
+  const set = (owner, id, expected, slot = 'hero') => callAsServer(db, 'set_photo', { p_owner: owner, p_slug: slug, p_slot: slot, p_id: id, p_expected: expected });
+  assert.deepEqual(await get(OWNER), []);
+  assert.equal(await get(null), null);
+  assert.equal((await set(OTHER, first, null)).status, 'not_found');
+  assert.equal((await set(OWNER, first, null)).status, 'ok');
+  assert.equal((await set(OWNER, second, null)).status, 'conflict');
+  assert.equal((await get(OWNER))[0].id, first);
+  await assert.rejects(set(OWNER, second, null, 'album-9'), /check constraint/);
+  assert.equal((await set(OWNER, second, first)).status, 'ok');
+  assert.ok((await callAsServer(db, 'pending_photo_cleanup', {})).includes(`${OWNER}/${first}.webp`));
+  await db.query('update public.invitations set published = true where slug = $1', [slug]);
+  assert.equal((await get(null))[0].id, second);
+  assert.equal(await get(OTHER), null);
+  for (const role of ['anon', 'authenticated']) {
+    for (const table of ['invitation_photos', 'photo_cleanup']) await assert.rejects(as(role, OWNER, `select * from public.${table}`), /permission denied/);
+    for (const sql of [`select public.get_photos('${OWNER}', '${slug}')`, `select public.set_photo('${OWNER}', '${slug}', 'hero', null, '${second}')`, 'select public.pending_photo_cleanup()', "select public.complete_photo_cleanup('{}')"])
+      await assert.rejects(as(role, OWNER, sql), /permission denied/);
+  }
+  await callAsServer(db, 'delete_invitation', { p_owner: OWNER, p_slug: slug });
+  assert.equal(await get(null), null);
+  const pending = await callAsServer(db, 'pending_photo_cleanup', {});
+  assert.ok(pending.includes(`${OWNER}/${second}.webp`));
+  await callAsServer(db, 'complete_photo_cleanup', { p_keys: pending });
+  assert.deepEqual(await callAsServer(db, 'pending_photo_cleanup', {}), []);
+});
+
+test('upload bị gián đoạn được dọn sau một giờ, ảnh đã gắn thì ra khỏi hàng đợi', async () => {
+  const slug = 'test-pending-upload', id = 'cccccccc-3333-4333-8333-333333333333';
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  const reserve = owner => callAsServer(db, 'reserve_photo_upload', { p_owner: owner, p_slug: slug, p_id: id });
+  assert.equal(await reserve(OTHER), 'not_found');
+  assert.equal(await reserve(OWNER), 'ok');
+  assert.deepEqual(await callAsServer(db, 'pending_photo_cleanup', {}), []);
+  await db.query("update public.photo_cleanup set available_at = now() - interval '1 hour'");
+  assert.deepEqual(await callAsServer(db, 'pending_photo_cleanup', {}), [`${OWNER}/${id}.webp`]);
+  assert.equal((await callAsServer(db, 'set_photo', { p_owner: OWNER, p_slug: slug, p_slot: 'hero', p_id: id, p_expected: null })).status, 'ok');
+  assert.deepEqual(await callAsServer(db, 'pending_photo_cleanup', {}), []);
+  await assert.rejects(as('authenticated', OWNER, `select public.reserve_photo_upload('${OWNER}', '${slug}', '${id}')`), /permission denied/);
+  await callAsServer(db, 'delete_invitation', { p_owner: OWNER, p_slug: slug });
+  await callAsServer(db, 'complete_photo_cleanup', { p_keys: [`${OWNER}/${id}.webp`] });
+});
+
+test('migration tạo bucket riêng tư khi môi trường có Storage', async () => {
+  const existing = await createLocalDb(undefined, { upTo: '20261207' });
+  try {
+    await existing.exec('create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[])');
+    await existing.exec(readFileSync(new URL('../supabase/migrations/20261207033705_anh_cuoi_va_danh_sach_gui_khach.sql', import.meta.url), 'utf8'));
+    const [bucket] = (await existing.query('select id, public, file_size_limit::integer, allowed_mime_types from storage.buckets')).rows;
+    assert.deepEqual(bucket, { id: 'wedding-photos', public: false, file_size_limit: 4194304, allowed_mime_types: ['image/webp'] });
+  } finally { await existing.close(); }
+});
+
 const rsvp = (extra = {}) => callAsServer(db, 'submit_rsvp', {
   p_slug: 'cua-toi', p_guest_key: 'khach1', p_name: 'Chị Lan', p_attending: true, p_guests: 2,
   p_side: '', p_events: '', p_note: '', p_wish: '', ...extra,

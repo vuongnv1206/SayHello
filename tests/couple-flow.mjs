@@ -304,6 +304,8 @@ try {
 
     // link riêng và mã QR cho từng khách: bỏ dòng trống và tên trùng, tải lại vẫn còn danh sách
     await ownerPage.fill('#share-names', ['Cô Hoa', '', '  Gia đình   anh Nam ', 'Cô Hoa'].join(String.fromCharCode(10)));
+    await ownerPage.getByRole('button', { name: 'Lưu danh sách', exact: true }).click();
+    await ownerPage.getByText('Danh sách đã đồng bộ.', { exact: true }).waitFor();
     const links = ownerPage.getByRole('list', { name: 'Link riêng từng khách' }).getByRole('listitem');
     assert.equal(await links.count(), 2);
     assert.equal(await links.nth(1).getByRole('link', { name: 'Xem thử' }).getAttribute('href'), `${BASE}/t/${slug}/?k=${encodeURIComponent('Gia đình anh Nam')}`);
@@ -318,6 +320,8 @@ try {
 
     // khách chưa hồi âm: ghép theo tên, lọc được, in tờ mã QR cho đúng nhóm đang xem
     await ownerPage.fill('#share-names', ['Cô Hoa', 'anh  bình', 'Bác Tư'].join(String.fromCharCode(10)));
+    await ownerPage.getByRole('button', { name: 'Lưu danh sách', exact: true }).click();
+    await ownerPage.getByText('Danh sách đã đồng bộ.', { exact: true }).waitFor();
     await ownerPage.getByText('3 khách · 2 đã hồi âm').waitFor();
     await ownerPage.getByRole('button', { name: 'Chỉ khách chưa hồi âm' }).click();
     assert.equal(await links.count(), 1);
