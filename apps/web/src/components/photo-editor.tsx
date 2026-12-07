@@ -36,7 +36,7 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
   async function remove(photo: Photo) {
     setBusy(photo.slot); setError("");
     try {
-      const r = await fetch(`/api/cua-toi/thiep/${slug}/anh/`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify(photo) });
+      const r = await fetch(`/api/cua-toi/thiep/${slug}/anh/`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slot: photo.slot, id: photo.id }) });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error);
       setPhotos((list) => list.filter((p) => p.id !== photo.id)); onChange();

@@ -7,10 +7,43 @@ import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
 import demo from '../demo.json' with { type: 'json' };
+import { banTho } from '../ban-tho.js';
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/hop-nhan/', ...opts });
+
+test('bàn nhẫn nạp Three và RoomEnvironment qua loader chung, giữ fallback khi WebGL lỗi', async () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const requested = [];
+  let environmentRead = false, rendererAttempted = false;
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {
+    body: { append() { assert.fail('Không gắn bàn khi renderer không tạo được'); } },
+    createElement(tag) {
+      if (tag === 'canvas') return { getContext: () => ({ getExtension: () => null, getParameter: () => 'Hardware GPU' }) };
+      return { setAttribute() {}, querySelector: () => ({}) };
+    },
+  } });
+  try {
+    const lib = async name => {
+      requested.push(name);
+      return {
+        THREE: { WebGLRenderer: class { constructor() { rendererAttempted = true; throw new Error('WebGL unavailable'); } } },
+        get RoomEnvironment() { environmentRead = true; return class {}; },
+      };
+    };
+    await banTho({ reduced: true, lib });
+    assert.deepEqual(requested, []);
+    await banTho({ reduced: false, lib });
+    assert.deepEqual(requested, ['three-post']);
+    assert.equal(environmentRead, true);
+    assert.equal(rendererAttempted, true);
+    await assert.doesNotReject(banTho({ reduced: false, lib: async () => { throw new Error('CDN unavailable'); } }));
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'document', previous);
+    else delete globalThis.document;
+  }
+});
 
 test('hop-nhan contract: required features are placed in scenes, cover opens fast', () => {
   assert.equal(theme.id, 'hop-nhan');

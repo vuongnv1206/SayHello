@@ -59,6 +59,46 @@ try {
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: '<svg/>' })).status(), 400);
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: Buffer.alloc(4 * 1024 * 1024 + 1) })).status(), 413);
   });
+  await step('biên payload: 100000 byte có escape và UTF-8; xoá ảnh qua UI với slug 64 ký tự', async () => {
+    const slug = 'a'.repeat(64);
+    assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers, data: { ...form(), slug } })).status(), 201);
+    const api = `${BASE}/api/cua-toi/thiep/${slug}`;
+    let revision = 0;
+    for (const text of ['\n"\\'.repeat(33333) + 'x', 'ế'.repeat(33333) + 'a']) {
+      assert.equal(Buffer.byteLength(text), 100000);
+      const payload = { text, revision };
+      if (revision === 0) assert.ok(JSON.stringify(payload).length > 100100);
+      const r = await owner.request.put(`${api}/danh-sach/`, { headers, data: payload });
+      assert.equal(r.status(), 200, await r.text());
+      revision++;
+      assert.deepEqual(await (await owner.request.get(`${api}/danh-sach/`)).json(), { text, revision });
+    }
+    assert.equal((await owner.request.put(`${api}/danh-sach/`, { headers, data: { text: 'a'.repeat(100001), revision } })).status(), 400);
+    assert.equal((await owner.request.put(`${api}/danh-sach/`, { headers, data: { text: 'a'.repeat(220001), revision } })).status(), 413);
+    assert.equal((await (await owner.request.get(`${api}/danh-sach/`)).json()).revision, revision);
+
+    const r = await owner.request.post(`${api}/anh/?slot=groom-cutout`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image });
+    assert.equal(r.status(), 201, await r.text());
+    const longPhoto = (await r.json()).photo;
+    // URL không thuộc hợp đồng DELETE; mô phỏng URL hiển thị dài để bắt việc UI gửi cả object.
+    await page.route(`${api}/anh/`, async route => {
+      if (route.request().method() !== 'GET') return route.continue();
+      const response = await route.fetch();
+      const data = await response.json();
+      data.photos = data.photos.map(p => ({ ...p, url: p.url + '?display=' + 'x'.repeat(300) }));
+      await route.fulfill({ response, json: data });
+    });
+    await page.goto(`${BASE}/tao-thiep/?sua=${slug}`);
+    await page.getByText('Ảnh tách nền (không bắt buộc)', { exact: true }).click();
+    const removed = page.waitForResponse(response => response.url() === `${api}/anh/` && response.request().method() === 'DELETE');
+    await page.getByRole('button', { name: 'Gỡ chú rể tách nền', exact: true }).click();
+    const response = await removed;
+    assert.deepEqual(response.request().postDataJSON(), { slot: longPhoto.slot, id: longPhoto.id });
+    assert.equal(response.status(), 200, await response.text());
+    assert.equal((await owner.request.get(`${BASE}${longPhoto.url}`)).status(), 404);
+    await page.unroute(`${api}/anh/`);
+    assert.equal((await owner.request.delete(`${api}/`, { headers, data: { confirm: slug } })).status(), 200);
+  });
   await step('giao diện khôi phục danh sách localStorage, lưu DB và đọc ở thiết bị khác', async () => {
     await page.goto(`${BASE}/quan-ly/anh-rieng/`);
     await page.evaluate(() => localStorage.setItem('sayhello:khach-moi:anh-rieng', 'Cô Hoa, Nhà gái'));

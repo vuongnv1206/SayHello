@@ -108,7 +108,7 @@ export async function banTho(ctx) {
   ban.innerHTML = '<canvas></canvas><i class="hn-ban-tia"></i>';
   let THREE, RoomEnvironment, renderer;
   try {
-    [{ THREE }, { RoomEnvironment }] = await Promise.all([ctx.lib('three'), import('three/addons/environments/RoomEnvironment.js')]);
+    ({ THREE, RoomEnvironment } = await ctx.lib('three-post'));
     if (ctx.reduced) return;
     renderer = new THREE.WebGLRenderer({ canvas: ban.querySelector('canvas'), antialias: true, alpha: true });
   } catch { return; }

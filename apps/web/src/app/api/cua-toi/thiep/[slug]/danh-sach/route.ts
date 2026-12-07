@@ -16,7 +16,9 @@ export async function GET(request: Request, { params }: RouteContext<"/api/cua-t
 
 export async function PUT(request: Request, { params }: RouteContext<"/api/cua-toi/thiep/[slug]/danh-sach">) {
   const { slug } = await params;
-  const parsed = await readJson(request, 100100);
+  // JSON.stringify có thể nhân đôi dấu xuống dòng, dấu nháy và gạch chéo ngược.
+  // Giới hạn nội dung sau parse vẫn là 100000 byte UTF-8 ở dưới.
+  const parsed = await readJson(request, 220000);
   if ("error" in parsed) return parsed.error;
   if (!isInviteSlug(slug)) return reply({ error: "Không có thiệp này" }, 404);
   const body = parsed.body as { text?: unknown; revision?: unknown } | null;
