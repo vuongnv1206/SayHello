@@ -69,7 +69,7 @@ function giaDinh(ctx, vai) {
   return ctx.families[thuTu.indexOf(vai)] || null;
 }
 
-function setupCheers(ctx, names) {
+function setupCheers(ctx, signature) {
   ctx.on('wish', (payload) => {
     if (typeof document === 'undefined') return;
     document.querySelector('.nb-cheers')?.remove();
@@ -101,7 +101,7 @@ function setupCheers(ctx, names) {
     p.textContent = 'Lời chúc của quý khách là món quà quý giá với chúng tôi. Xin mời cùng nâng ly chúc mừng!';
     const sign = document.createElement('p');
     sign.className = 'nb-cheers-sign';
-    sign.textContent = `${names.first} & ${names.second}`;
+    sign.textContent = signature;
     const btn = document.createElement('button');
     btn.className = 'nb-nut-trang';
     btn.type = 'button';
@@ -351,7 +351,7 @@ export default defineTheme({
                     ? html`<figure class="nb-anh-mo-man nb-anh-ken"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>`
                     : ''}
                 </div>
-                <div class="nb-cot-chu">
+                <div class="nb-cot-chu" data-cheers-sign="${n.pair}">
                   <p class="nb-nhan-dam nb-r">${t.ceremony || 'Lễ thành hôn'}</p>
                   <h2 class="nb-script nb-viet nb-shine nb-r">Lời chào</h2>
                   <p class="nb-doan-dam nb-r">
@@ -367,12 +367,12 @@ export default defineTheme({
           </div>
         `;
       },
-      mount(_el, ctx) {
+      mount(el, ctx) {
         ambient(ctx, { shape: 'canh', colors: MAU_TRAC, count: 16, size: 0.95 });
         reveal(ctx, '.theme-ngoc-bich .sh-scene .nb-r', { step: 85 });
         perform(ctx, '.theme-ngoc-bich', { colors: ['#0E6E72', '#D8B36A', '#ffffff'] });
         hoverFx(ctx, '.theme-ngoc-bich .sh-scene .nb-the, .theme-ngoc-bich .sh-scene .nb-show', { tilt: 5 });
-        setupCheers(ctx, ctx.names);
+        setupCheers(ctx, el.querySelector('[data-cheers-sign]')?.dataset.cheersSign || '');
 
         const root = document.querySelector('.theme-ngoc-bich');
         ctx.on('open', () => root?.classList.add('nb-da-mo'));

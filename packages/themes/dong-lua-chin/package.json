@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-dong-lua-chin",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Đồng Lúa Chín — rẽ sóng lúa vàng trĩu hạt, hạt nắng bay và sắc vàng mùa gặt",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

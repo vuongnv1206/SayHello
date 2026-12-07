@@ -21,7 +21,7 @@ const child = spawn(process.execPath, [NEXT, 'start', '-p', '3300'], { cwd: WEB,
 let browser, log = '', passed = 0;
 child.stderr.on('data', s => { log += s; });
 const step = async (name, fn) => { await fn(); passed++; console.log(`✓ ${name}`); };
-const form = (theme = 'hy-do', published = false) => ({ slug: 'anh-rieng', theme, palette: '', groom: 'Minh', bride: 'Trúc', published,
+const form = (theme = 'hop-nhan', published = false) => ({ slug: 'anh-rieng', theme, palette: '', groom: 'Minh', bride: 'Trúc', published,
   events: [{ title: 'Lễ thành hôn', date: '2027-10-24T09:00', venue: 'Tư gia' }], main: 0, accounts: [] });
 async function login(ctx, email) {
   assert.equal((await ctx.request.post(`${BASE}/api/dang-nhap/`, { headers, data: { email } })).status(), 200);
@@ -153,7 +153,7 @@ try {
     await page.screenshot({ path: 'test-results/media/photo-editor-desktop.png', animations: 'disabled' });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   });
-  await step('46 mẫu dùng ảnh riêng và tính tiền đúng tier, mẫu thiếu phân loại không lọt giá thường', async () => {
+  await step('mọi mẫu hiện hành dùng ảnh riêng và tính tiền đúng tier, mẫu thiếu phân loại không lọt giá thường', async () => {
     for (const id of readdirSync('packages/themes')) {
       const theme = (await import(pathToFileURL(join(process.cwd(), 'packages/themes', id, 'theme.js')))).default;
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form(id, true) });
@@ -166,8 +166,31 @@ try {
       assert.equal((await order.json()).amount, theme.tier === 'premium' ? 799000 : 499000, id);
     }
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 200);
-    assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('hy-do', false) })).status(), 200);
+    assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('hop-nhan', false) })).status(), 200);
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 404);
+  });
+  await step('lời cảm ơn Ngọc Bích dùng đúng tên/thứ tự, kể cả tên chứa ký tự HTML', async () => {
+    for (const theme of ['ngoc-bich']) {
+      for (const order of ['groom-first', 'bride-first']) {
+        const errors = [];
+        const capture = message => { if (message.type() === 'error') errors.push(message.text()); };
+        page.on('console', capture);
+        const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: { ...form(theme, true), groom: 'Bảo <3', bride: 'Vy & An', order } });
+        assert.equal(saved.status(), 200, await saved.text());
+        await page.goto(`${BASE}/t/anh-rieng/?open=1&tier=lite`);
+        await page.waitForFunction(() => window.__sayhello?.opened);
+        await page.evaluate(() => window.__sayhello.emit('wish', { name: 'Khách <script>' }));
+        const dialog = page.getByRole('dialog', { name: 'Lời cảm ơn' });
+        await dialog.waitFor();
+        assert.equal(await dialog.locator('[class$="cheers-sign"]').textContent(), order === 'bride-first' ? 'Vy & An & Bảo <3' : 'Bảo <3 & Vy & An');
+        assert.equal(await dialog.getByRole('heading').textContent(), 'Cảm ơn Khách <script>!');
+        assert.equal(await dialog.locator('script').count(), 0);
+        assert.deepEqual(errors, [], `${theme} ${order}`);
+        await dialog.getByRole('button', { name: 'Đóng', exact: true }).click();
+        await dialog.waitFor({ state: 'detached' });
+        page.off('console', capture);
+      }
+    }
   });
   await step('thay, gỡ ảnh và xoá thiệp dọn cả Storage, metadata, danh sách khách', async () => {
     const post = slot => owner.request.post(`${photos}?slot=${slot}`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image });

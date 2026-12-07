@@ -22,7 +22,7 @@ after(() => db.close());
 
 test('danh sách gửi khách: quyền chủ, phiên bản xung đột, UTF-8 và xoá dây chuyền', async () => {
   const slug = 'test-contacts';
-  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hop-nhan', p_palette: '', p_content: {}, p_published: false });
   const get = owner => callAsServer(db, 'get_contacts', { p_owner: owner, p_slug: slug });
   const save = (owner, revision, text) => callAsServer(db, 'save_contacts', { p_owner: owner, p_slug: slug, p_revision: revision, p_text: text });
   assert.deepEqual(await get(OWNER), { text: '', revision: 0 });
@@ -45,7 +45,7 @@ test('danh sách gửi khách: quyền chủ, phiên bản xung đột, UTF-8 v�
 
 test('ảnh riêng: riêng tư, kiểm chủ, thay thế có CAS, dọn file sau xoá và RLS', async () => {
   const slug = 'test-photos', first = 'aaaaaaaa-1111-4111-8111-111111111111', second = 'bbbbbbbb-2222-4222-8222-222222222222';
-  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hop-nhan', p_palette: '', p_content: {}, p_published: false });
   const get = owner => callAsServer(db, 'get_photos', { p_owner: owner, p_slug: slug });
   const set = (owner, id, expected, slot = 'hero') => callAsServer(db, 'set_photo', { p_owner: owner, p_slug: slug, p_slot: slot, p_id: id, p_expected: expected });
   assert.deepEqual(await get(OWNER), []);
@@ -75,7 +75,7 @@ test('ảnh riêng: riêng tư, kiểm chủ, thay thế có CAS, dọn file sau
 
 test('upload bị gián đoạn được dọn sau một giờ, ảnh đã gắn thì ra khỏi hàng đợi', async () => {
   const slug = 'test-pending-upload', id = 'cccccccc-3333-4333-8333-333333333333';
-  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hy-do', p_palette: '', p_content: {}, p_published: false });
+  await callAsServer(db, 'create_invitation', { p_owner: OWNER, p_slug: slug, p_theme: 'hop-nhan', p_palette: '', p_content: {}, p_published: false });
   const reserve = owner => callAsServer(db, 'reserve_photo_upload', { p_owner: owner, p_slug: slug, p_id: id });
   assert.equal(await reserve(OTHER), 'not_found');
   assert.equal(await reserve(OWNER), 'ok');

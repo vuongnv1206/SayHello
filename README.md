@@ -7,7 +7,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ```text
 apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/     Bộ máy thiệp (JS thuần, không React)
-packages/themes/     46 mẫu thiệp, tự đồng bộ vào apps/web khi dev và build
+packages/themes/     22 mẫu thiệp chuẩn, tự đồng bộ vào apps/web khi dev và build (24 mẫu đang làm lại nằm ở packages/themes-wip/)
 assets/anh-minh-hoa/ Ảnh minh hoạ mặc định để dựng mẫu và bản thử
 prototypes/          Bản thử tĩnh gốc của các mẫu và thử nghiệm mới (mở thẳng index.html)
 supabase/            6 migration PostgreSQL (hồi âm, lời chúc, thiệp cặp đôi, xem khách, đơn hàng/lượt xem, ảnh riêng/danh sách gửi khách) và database chạy thử trên máy (local.mjs)
@@ -15,58 +15,34 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (46)
+## Mẫu thiệp (22)
 
-Cả 46 mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
+Cả 22 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(24 mẫu đang được thiết kế lại nằm trong `packages/themes-wip/`.)*
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
-| Ấm Trà Tân Hôn `am-tra` | Rót trà mở thiệp | `tra-sen`, `bach-tra`, `hong-tra` |
-| Tà Áo Dài Gấm `ao-dai` | Mở dải lụa áo dài | `gam-do`, `lua-ngoc`, `xanh-com` |
-| Nhật Báo Hỷ Sự `bao-chi` | Mở trang nhất nhật báo | `giay-bao`, `vogue-do`, `monochrome` |
 | Biển Sớm `bien-som` | Chạm để mở, nắng dâng và voan vén ra | `binh-minh`, `ngoc-bich`, `hoang-hon` |
-| Chuông Gió Tre `chuong-gio` | Chạm chuông gió mở thiệp | `tre-truc`, `nau-dat`, `suong-som` |
-| Chuyện Tình Nhắn Gửi `chuyen-nhan-gui` | Mở khoá tin nhắn hỷ sự | `mint-sang`, `tim-pastel`, `dark-chat` |
 | Ô Cửa Đông Dương `cua-dong-duong` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
-| Cuộn Phim 35mm `cuon-phim` | Kéo cuộn phim 35mm | `kodak-gold`, `fuji-reu`, `bw-cine` |
 | Đầm Sen `dam-sen` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
-| Đêm Hội An `dem-hoi-an` | Thả hoa đăng sông Hoài | `song-hoai`, `tuong-vang`, `den-do` |
-| Đêm Tinh Vân `dem-tinh-van` | Nối chòm sao mở thiệp | `dem-xanh`, `tim-tinh-van`, `den-vu-tru` |
-| Đĩa Than Tình Ca `dia-than` | Đặt kim đĩa than & phát nhạc | `vinyl-vang`, `nhung-do`, `kem-acoustic` |
-| Đồng Lúa Chín `dong-lua-chin` | Rẽ sóng lúa chín mở thiệp | `vang-mua-gat`, `com-non`, `go-moc` |
 | Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
-| Hà Nội Mùa Thu `ha-noi-mua-thu` | Tan sương thu mở thiệp | `thu-vang`, `nau-pho-co`, `suong-trang` |
 | Hiên Hoa Giấy `hoa-giay` | Kéo mở cửa hiên hoa giấy | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` |
-| Hoàng Hôn Biển Tím `hoang-hon` | Chạm mặt trời hoàng hôn | `tim-hoang-hon`, `ho-phach`, `chang-vang` |
 | Hộp Nhẫn Nhung `hop-nhan` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` |
-| Hỷ Đỏ Truyền Thống `hy-do` | Mở cửa thiệp đỏ 3D | `do-tham`, `kem-vang`, `xanh-ngoc` |
 | Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
-| Kem Vàng Cổ Điển `kem-vang` | Mở thiệp khung vòm | `kem-vang`, `vang-sam`, `hong-phan` |
 | Khăn Voan `khan-voan` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
 | Cổng Lá Dừa `la-dua` | Chạm để mở, rèm lá dừa tách sang hai bên | `dua-non`, `nuoc-lon`, `nang-vang` |
 | Mâm Quả `mam-qua` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
-| Màu Nước Hoa Cỏ `mau-nuoc` | Loang màu nước mở thiệp | `hong-xo-thom`, `oai-huong`, `cuc-hoa-mi` |
 | Men Lam `men-lam` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` |
-| Lân Sư & Liễn Đỏ `mua-lan` | Kéo dải liễn đỏ mở hội | `do-hy`, `cam-lan`, `luc-bao` |
 | Thanh Lịch Ngọc Bích `ngoc-bich` | Mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` |
-| Xấp Ảnh Polaroid `nhat-ky-polaroid` | Tháo dây gai mở xấp ảnh | `go-soi`, `linen-xam`, `hong-phan` |
-| Nón Bài Thơ `non-bai-tho` | Soi nắng nón bài thơ | `tim-hue`, `la-co`, `sen-hue` |
-| Lăng Kính Pha Lê `pha-le` | Quét tia lăng kính mở thiệp | `bach-kim`, `ngoc-trai`, `xanh-bang` |
-| Phin Cà Phê Sáng `phin-ca-phe` | Nhỏ giọt cà phê mở thiệp | `rang-xay`, `giay-kraft`, `bac-xiu` |
 | Phong Thư `phong-thu` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
 | Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
 | Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
-| Sương Mù Đà Lạt `suong-da-lat` | Lau hơi sương mở cửa kính | `thong-suong`, `cam-tu-cau`, `da-quy` |
 | Thánh Đường `thanh-duong` | Chạm để mở cửa và bước vào thánh đường | `troi-xanh`, `xo-thom`, `sam-panh` |
 | Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
 | Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` |
 | Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
-| Tranh Đông Hồ `tranh-dong-ho` | Đóng mộc bản mở thiệp | `giay-diep`, `hoa-hoe`, `cham-co` |
 | Trầu Cau `trau-cau` | Chạm để mở cơi trầu, lá xoè quạt | `ngoc-non`, `mam-dong`, `luc-kham` |
-| Thiệp Cào Nhũ Vàng `ve-cao` | Cào lớp nhũ vàng mở thiệp | `nhu-vang`, `bac-ngoc-trai`, `hong-champagne` |
 | Vườn Trắng `vuon-trang` | Cổng vườn mở ra | `vuon-xanh`, `chieu-hong`, `dem-lam` |
-| Trắng & Xanh Đá `xanh-da` | Mở thiệp tối giản | `xanh-da`, `xam-bac`, `reu-nhat` |
 
 ## Chạy và kiểm thử
 
@@ -134,6 +110,6 @@ Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để 
 - Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
 - Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
 - Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
-- Giá dùng nguồn duy nhất `theme.tier`: **15 basic / 31 premium**; `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
+- Giá dùng nguồn duy nhất `theme.tier`: **1 basic / 21 premium** (22 mẫu hiện hành); `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
 - Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
 - Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.

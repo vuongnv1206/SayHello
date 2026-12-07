@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-non-bai-tho",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Nón Bài Thơ — soi nắng lộ bài thơ & tên cặp đôi ẩn trong lớp lá cọ, tím Huế mộng mơ",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

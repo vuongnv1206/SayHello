@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-suong-da-lat",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Sương Mù Đà Lạt — lau hơi sương trên ô cửa kính Canvas, rừng thông và cẩm tú cầu",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

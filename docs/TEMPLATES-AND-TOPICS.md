@@ -1,12 +1,12 @@
-# Danh mục 46 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
+# Danh mục 22 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, luôn lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*), tránh trùng lặp khuôn mẫu và tránh sến.
 
 ---
 
-## 1. Danh mục 46 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 22 mẫu thiệp hiện hành (`packages/themes/`)
 
-Toàn bộ 46 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
+Toàn bộ 22 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
 - **Thiệp báo hỷ** (`/demo/<id>/bao-hy/`, `/t/<slug>/bao-hy/`)
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt ✦** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
@@ -35,31 +35,9 @@ Toàn bộ 46 mẫu dưới đây đều được đồng bộ tự động qua 
 | 19 | **Thánh Đường** `thanh-duong` | `scroll` · `600ms` | Chạm mở cửa thánh đường, chuông ngân, bồ câu bay | `troi-xanh`, `xo-thom`, `sam-panh` | Chất riêng: đôi bồ câu mang nhẫn cưới bay theo suốt thiệp, cuối thiệp trao nhẫn giữa cửa sổ hoa hồng; thánh đường kính màu; cửa sổ hoa hồng ghép từng ô theo bước lướt và đổ ánh sáng màu xuống thiệp; khách tự tay rung chuông, thắp nến cầu chúc. |
 | 20 | **Hiên Hoa Giấy** `hoa-giay` | `scroll` · `600ms` | Kéo mở cửa hiên, giàn hoa giấy leo dọc thiệp | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` | Chất riêng: hiên nhà Hội An được trang hoàng dần theo lượt thiệp (dây hoa, lồng đèn, câu đối) tới lúc cả nhà lên đèn; giàn hoa giấy leo và nở dần dọc thiệp. |
 | 21 | **Hộp Nhẫn Nhung** `hop-nhan` | `scroll` · `600ms` | Chạm bật nắp hộp nhung, đôi nhẫn hiện ra | `luc-bao`, `lam-dem`, `nau-tram` | Chất riêng: bàn thợ kim hoàn 3D đi suốt thiệp (uốn sợi vàng thành vòng, khắc tên, khắc ngày, đính đá, lồng đôi); lời chúc của khách được khắc lên lòng nhẫn. |
-| 22 | **Ấm Trà** `am-tra` | `scroll` · `600ms` | Chạm nghiêng ấm rót trà vào hai chén | `tra-sen`, `bach-tra`, `hong-tra` | Chất riêng: bộ ấm chén ở bìa đi theo suốt thiệp, tới mỗi mục ấm nghiêng rót và chén đầy thêm, cuối thiệp hai chén chạm nhau và hoa trà bung ra. |
-| 23 | **Thanh Lịch Ngọc Bích** `ngoc-bich` | `split` · `450ms` | Chạm mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` | Nhóm **Hiện đại & Thanh lịch** (`category: hien-dai`): bố cục chia đôi, ảnh một bên chữ một bên, khung viền mảnh vát góc; làm để khách tham khảo, không có mạch chuyện riêng. |
-| 24 | **Hỷ Đỏ Truyền Thống** `hy-do` | `scroll` · `450ms` | Chạm mở thiệp đỏ, bìa trượt lên | `do-tham`, `kem-vang`, `xanh-ngoc` | Nhóm **Hiện đại & Thanh lịch**: bố cục cuộn dọc quen thuộc theo kiểu thiệp online phổ biến; ảnh đôi tràn sát mép như màn hình không viền (nửa trái trên máy tính); không có mạch chuyện riêng, dùng để khách tham khảo. |
-| 25 | **Tà Áo Dài Gấm** `ao-dai` | `split` · `620ms` | Mở dải lụa áo dài | `gam-do`, `lua-ngoc`, `xanh-com` | Lụa gấm Việt Nam: mở dải lụa thắt eo tách hai tà áo dài, hoạ tiết gấm chìm và ánh lụa lướt qua ảnh. |
-| 26 | **Nhật Báo Hỷ Sự** `bao-chi` | `folio` · `620ms` | Mở trang nhất nhật báo | `giay-bao`, `vogue-do`, `monochrome` | Số báo đặc biệt ngày cưới: lật trang nhất 3D, ảnh đen trắng tự nhuốm màu khi cuộn (sticky aperture) và cột báo editorial. |
-| 27 | **Chuông Gió Tre** `chuong-gio` | `scroll` · `600ms` | Chạm chuông gió mở thiệp | `tre-truc`, `nau-dat`, `suong-som` | Làng quê thanh bình: chạm ống tre đung đưa phát vòng sóng âm mở khu vườn trúc an yên. |
-| 28 | **Chuyện Tình Nhắn Gửi** `chuyen-nhan-gui` | `chat` · `550ms` | Mở khoá tin nhắn hỷ sự | `mint-sang`, `tim-pastel`, `dark-chat` | Màn hình khoá tin nhắn mới: mở khoá để đọc cuộc trò chuyện ngày cưới qua bong bóng chat và ảnh đính kèm. |
-| 29 | **Cuộn Phim 35mm** `cuon-phim` | `pager` · `620ms` | Kéo cuộn phim 35mm | `kodak-gold`, `fuji-reu`, `bw-cine` | Kéo cuộn phim 35mm ra khỏi vỏ kim loại, lỗ đục phim chạy, dấu ngày cam, hiệu ứng lọt sáng và chế độ buồng tối. |
-| 30 | **Đêm Hội An** `dem-hoi-an` | `scroll` · `650ms` | Thả hoa đăng sông Hoài | `song-hoai`, `tuong-vang`, `den-do` | Phố cổ đêm rằm: chạm thả hoa đăng xuống sông Hoài phát sáng, mặt nước gợn sóng và khung cửa gỗ Hội An. |
-| 31 | **Đêm Tinh Vân** `dem-tinh-van` | `scroll` · `620ms` | Nối chòm sao mở thiệp | `dem-xanh`, `tim-tinh-van`, `den-vu-tru` | Bản đồ sao Canvas theo ngày cưới, nối chòm sao tên hai người và khung tròn thiên văn xoay nhẹ. |
-| 32 | **Đĩa Than Tình Ca** `dia-than` | `stage` · `650ms` | Đặt kim đĩa than & phát nhạc | `vinyl-vang`, `nhung-do`, `kem-acoustic` | Máy quay đĩa vinyl 3D: chạm hạ cần kim để đĩa xoay & phát nhạc, bìa album trượt đĩa và sóng âm equalizer. |
-| 33 | **Đồng Lúa Chín** `dong-lua-chin` | `scroll` · `600ms` | Rẽ sóng lúa chín mở thiệp | `vang-mua-gat`, `com-non`, `go-moc` | Mùa gặt vàng óng: rẽ hai hàng bông lúa chín trĩu hạt để mở thiệp, hạt nắng bay nhẹ và sắc vàng đồng quê. |
-| 34 | **Hà Nội Mùa Thu** `ha-noi-mua-thu` | `folio` · `620ms` | Tan sương thu mở thiệp | `thu-vang`, `nau-pho-co`, `suong-trang` | Mùa thu Hồ Gươm: chạm làm tan làn sương sớm, hiện cầu Thê Húc đỏ son, lá vàng hoa sữa rơi nhẹ. |
-| 35 | **Màu Nước Hoa Cỏ** `mau-nuoc` | `folio` · `600ms` | Loang màu nước mở thiệp | `hong-xo-thom`, `oai-huong`, `cuc-hoa-mi` | Giấy cotton màu nước: giọt màu loang thành vòng hoa, ảnh nở tròn mềm mại khi cuộn và sắc pastel dịu nhẹ. |
-| 36 | **Lân Sư & Liễn Đỏ** `mua-lan` | `scroll` · `650ms` | Kéo dải liễn đỏ mở hội | `do-hy`, `cam-lan`, `luc-bao` | Tưng bừng đại hỷ: kéo hai dải liễn đỏ "Bách Niên Giai Lão" mở màn trống hội và pháo hoa rực rỡ. |
-| 37 | **Xấp Ảnh Polaroid** `nhat-ky-polaroid` | `deck` · `600ms` | Tháo dây gai mở xấp ảnh | `go-soi`, `linen-xam`, `hong-phan` | Xấp ảnh Polaroid buộc dây gai: chạm tháo nút thắt, xáo xấp bài 3D, lật mặt sau đọc ghi chú viết tay. |
-| 38 | **Nón Bài Thơ** `non-bai-tho` | `split` · `620ms` | Soi nắng nón bài thơ | `tim-hue`, `la-co`, `sen-hue` | Huế mộng mơ: nghiêng nón bài thơ dưới nắng để lộ câu thơ và tên hai người ẩn trong lớp lá cọ. |
-| 39 | **Lăng Kính Pha Lê** `pha-le` | `lookbook` · `600ms` | Quét tia lăng kính mở thiệp | `bach-kim`, `ngoc-trai`, `xanh-bang` | Quét tia sáng lăng kính làm tan lớp kính mờ, sticky clip-path khe pha lê và ánh tán sắc cầu vồng theo con trỏ. |
-| 40 | **Phin Cà Phê Sáng** `phin-ca-phe` | `split` · `600ms` | Nhỏ giọt cà phê mở thiệp | `rang-xay`, `giay-kraft`, `bac-xiu` | Quán quen buổi sáng: giọt cà phê rơi xuống ly mở câu chuyện hẹn hò, làn hơi ấm và ảnh sepia chuyển sắc. |
-| 41 | **Sương Mù Đà Lạt** `suong-da-lat` | `stage` · `580ms` | Lau hơi sương mở cửa kính | `thong-suong`, `cam-tu-cau`, `da-quy` | Ô cửa kính đọng hơi sương: vuốt nhẹ để lau tan lớp sương Canvas, lộ rừng thông và thiệp cưới Đà Lạt. |
-| 42 | **Tranh Đông Hồ** `tranh-dong-ho` | `folio` · `600ms` | Đóng mộc bản mở thiệp | `giay-diep`, `hoa-hoe`, `cham-co` | Nền giấy điệp lấp lánh: đóng dấu mộc bản dân gian, hiệu ứng chồng lớp màu đỏ son - vàng hoa hòe. |
-| 43 | **Thiệp Cào Nhũ Vàng** `ve-cao` | `custom` · `550ms` | Cào lớp nhũ vàng mở thiệp | `nhu-vang`, `bac-ngoc-trai`, `hong-champagne` | Tấm vé mời ép kim tương tác: cào lớp nhũ vàng trên Canvas để lộ ngày cưới bí mật (có nút mở nhanh cho bản nhẹ). |
-| 44 | **Trắng & Xanh Đá** `xanh-da` | `lookbook` · `450ms` | Mở thiệp tối giản | `xanh-da`, `xam-bac`, `reu-nhat` | Phong cách studio tối giản: nền trắng sứ phối xanh đá, đường nét mảnh và ảnh chữ nhật sắc nét. |
+| 22 | **Thanh Lịch Ngọc Bích** `ngoc-bich` | `split` · `450ms` | Chạm mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` | Nhóm **Hiện đại & Thanh lịch** (`category: hien-dai`): bố cục chia đôi, ảnh một bên chữ một bên, khung viền mảnh vát góc; làm để khách tham khảo, không có mạch chuyện riêng. |
 
-*(Tất cả 46 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`.)*
+*(Tất cả 22 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`. 24 mẫu còn lại đang được thiết kế lại trong `packages/themes-wip/` theo chuẩn [HOC-THIET-KE.md](HOC-THIET-KE.md).)*
 
 ---
 

@@ -22,14 +22,14 @@
 | Nhóm người dùng | Nhu cầu chính | Điểm chạm trên hệ thống |
 |---|---|---|
 | **Khách mời** | Mở thiệp mượt trên Zalo/Messenger, xem rõ giờ & địa điểm, thêm lịch (`.ics` / Google Calendar), gửi xác nhận tham dự, gửi lời chúc, mừng cưới qua VietQR (có chép STK) | `/t/<slug>/`, `/t/<slug>/bao-hy/`, `/t/<slug>/an-hoi/`, `/t/<slug>/cam-on/` |
-| **Cặp đôi** | Chọn từ 46 mẫu × 3 chủ đề, cá nhân hoá nhanh (tên, hai gia đình, âm lịch, giọng, nhạc, lời riêng), tải ảnh cưới riêng, quản lý danh sách gửi khách (link riêng `?k=...` & QR), theo dõi hồi âm/lời chúc, thanh toán kích hoạt thiệp | `/`, `/demo/<mẫu>/`, `/thu/<mẫu>/`, `/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`, `/quan-ly/<slug>/` |
+| **Cặp đôi** | Chọn từ 22 mẫu chuẩn × 3 chủ đề, cá nhân hoá nhanh (tên, hai gia đình, âm lịch, giọng, nhạc, lời riêng), tải ảnh cưới riêng, quản lý danh sách gửi khách (link riêng `?k=...` & QR), theo dõi hồi âm/lời chúc, thanh toán kích hoạt thiệp | `/`, `/demo/<mẫu>/`, `/thu/<mẫu>/`, `/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`, `/quan-ly/<slug>/` |
 | **Quản trị / Vận hành** | Duyệt đơn hàng chuyển khoản VietQR, chạy dọn ảnh Storage mồ côi, theo dõi kiểm thử và chất lượng mẫu | `/admin/`, `npm run photos:gc`, bộ kiểm thử `tests/` |
 
 ---
 
 ## 3. Phạm vi tính năng hiện hành
 
-1. **46 mẫu thiệp** (`15 basic`, `31 premium` theo `theme.tier`), mỗi mẫu hỗ trợ **3 bảng màu/chủ đề** và đủ biến thể **Mời cưới**, **Báo hỷ** (`/bao-hy/`), **Ăn hỏi** (`/an-hoi/`), **Cảm ơn** (`/cam-on/`), cùng ảnh OG xem trước (`/t/<slug>/anh/`).
+1. **22 mẫu thiệp hiện hành** (`1 basic`, `21 premium` theo `theme.tier`), mỗi mẫu hỗ trợ **3 bảng màu/chủ đề** và đủ biến thể **Mời cưới**, **Báo hỷ** (`/bao-hy/`), **Ăn hỏi** (`/an-hoi/`), **Cảm ơn** (`/cam-on/`), cùng ảnh OG xem trước (`/t/<slug>/anh/`). *(24 mẫu đang làm lại nằm ở `packages/themes-wip/`.)*
 2. **Cổng cặp đôi & Cá nhân hoá:**
    - Đăng nhập bằng liên kết email (Magic Link), giới hạn 5 thiệp/tài khoản, nhân bản thiệp (chỉ chép nội dung), xoá thiệp (xác nhận lại slug).
    - Ảnh cưới riêng (`wedding-photos` bucket riêng tư): ảnh đôi, chú rể, cô dâu, tối đa 8 ảnh album và 3 ảnh tách nền tuỳ chọn; kiểm định dạng thực, nén WebP tối đa 2400px.

@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-dem-tinh-van",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Đêm Tinh Vân — bản đồ sao Canvas, nối chòm sao tên hai người và khung tròn thiên văn xoay nhẹ",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

@@ -11,8 +11,9 @@
 | 1 | Sửa 2 điểm biên API ảnh & danh sách (`DELETE /api/cua-toi/thiep/[slug]/anh/` giới hạn `readJson` 200B vs `{ slot, id, url }`; `PUT /api/cua-toi/thiep/[slug]/danh-sach/` giới hạn `readJson` 100100B vs JSON escaping) | Codex | Đã thống nhất | Không lỗi `413` với slug dài hoặc danh sách ~100 KB UTF-8 nhiều `\n`/`"`; có test hồi quy |
 | 2 | Xử lý cảnh báo build `three/addons/environments/RoomEnvironment.js` trong `packages/themes/hop-nhan/ban-tho.js` | Codex | Không | `npm run build` sạch cảnh báo module |
 | 3 | Chuẩn hoá bộ 6 tài liệu `docs/` (`PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `RULES.md`, `TASKS.md`, `PROGRESS.md`) và cập nhật liên kết chỉ dẫn | Antigravity | Đã thống nhất | Đủ 6 file chuẩn; `CLAUDE.md`, `CLAUDE-HANDOFF.md`, `README.md`, `CHI-DAO.md` trỏ đúng |
-| 4 | Sửa lỗi smoke test mẫu `ao-dai` (cỡ chữ `< 13px` và ngày cưới chưa hiện đủ sớm ở `320px`) và `bao-chi` (cỡ chữ `< 13px`) | Antigravity | Không | `ao-dai` và `bao-chi` đạt smoke test ở `320×568`, `390×844`, `1440×900` |
-| 5 | Chạy kiểm tra tích hợp đầy đủ trên cả 46 mẫu (`npm test`, `build`, `lint`, `typecheck`, `test:api`, `test:couple`, `test:media`, `test:smoke`) | Codex + Antigravity | Việc 1–4 | Tất cả đạt, không lỗi phát sinh trên cả 46 mẫu |
+| 4 | Chuyển 24 mẫu (#23–#46: `am-tra`..`xanh-da`) sang `packages/themes-wip/` để trang chủ giữ 22 mẫu chuẩn | Antigravity | Đã duyệt | Đã chuyển 24 mẫu; đồng bộ lockfile, tests và tài liệu về 22 mẫu |
+| 5 | Làm lại từng mẫu trong `packages/themes-wip/` theo chuẩn `HOC-THIET-KE.md` & `frontend-design` (ưu tiên `am-tra`, `bao-chi`, `cuon-phim`, `dia-than`, `phin-ca-phe`, `ao-dai`...) | Antigravity | Việc 4 | Có `art/` vẽ tay, bố cục riêng, ảnh khớp chủ đề, đạt tự soi ảnh chụp 390/1440px mới chuyển lại vào `packages/themes/` |
+| 6 | Chạy kiểm tra tích hợp đầy đủ trên 22 mẫu hiện hành (`npm test`, `build`, `lint`, `typecheck`, `test:api`, `test:couple`, `test:media`, `test:smoke`) | Antigravity | Việc 1–4 | Tất cả đạt trên 22 mẫu hiện hành |
 
 ---
 

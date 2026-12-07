@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-ha-noi-mua-thu",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Hà Nội Mùa Thu — tan sương Hồ Gươm, cầu Thê Húc đỏ son, lá vàng hoa sữa rơi và ảnh tan sương khi cuộn",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

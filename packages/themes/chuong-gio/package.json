@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-chuong-gio",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Chuông Gió Tre — ống tre đung đưa đón gió, sóng âm lan toả và khung tre mộc",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-dem-hoi-an",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Đêm Hội An — thả hoa đăng sông Hoài, mặt nước phản chiếu ánh đèn lồng và khung cửa gỗ phố cổ",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

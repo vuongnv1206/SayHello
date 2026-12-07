@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-tranh-dong-ho",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Tranh Đông Hồ — đóng mộc bản dân gian trên nền giấy điệp, hiệu ứng chồng lớp in mộc bản",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

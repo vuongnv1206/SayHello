@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-phin-ca-phe",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Phin Cà Phê Sáng — giọt cà phê rơi xuống ly mở chuyện hẹn hò, hơi ấm bốc lên và ảnh sepia chuyển màu ấm",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

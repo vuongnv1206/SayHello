@@ -17,7 +17,7 @@ Tài liệu này chỉ trỏ tới bộ 6 tài liệu chuẩn và tài liệu ch
 
 | Cần biết | Xem |
 |---|---|
-| Danh mục 46 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí | [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md) |
+| Danh mục 22 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí | [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md) |
 | Hướng dẫn tạo mẫu mới, hiệu ứng, thiệp báo hỷ và kiểm thử | [TAO-MAU-MOI.md](TAO-MAU-MOI.md) |
 | Tham chiếu API xuất từ `@sayhello/engine` | [../packages/engine/README.md](../packages/engine/README.md) |
 | Tư liệu brainstorm lịch sử & đề xuất mở rộng sản phẩm | [de-xuat/README.md](de-xuat/README.md) |

@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-mua-lan",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Lân Sư & Liễn Đỏ — kéo dải liễn đối mở màn trống hội và pháo hoa rực rỡ",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

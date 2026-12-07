@@ -6,8 +6,8 @@
 
 ## 1. Hiện trạng (07/12/2026)
 
-- **Nhánh duy nhất:** `main` (monorepo Next.js `16.4.6` + `@sayhello/engine` + `46` mẫu trong `packages/themes/`).
-- **Phân loại giá (`theme.tier`):** `15 basic` / `31 premium`, đọc trực tiếp từ registry, chặn thiếu `tier` khi sync/build.
+- **Nhánh duy nhất:** `main` (monorepo Next.js `16.4.6` + `@sayhello/engine` + **22 mẫu chuẩn** trong `packages/themes/`; 24 mẫu #23–#46 đang nằm ở `packages/themes-wip/` để thiết kế lại).
+- **Phân loại giá (`theme.tier`):** `1 basic` / `21 premium` (trên 22 mẫu hiện hành), đọc trực tiếp từ registry, chặn thiếu `tier` khi sync/build.
 - **Database:** `6` migration trong `supabase/migrations/` (cần áp migration thứ 6 `20261207033705_anh_cuoi_va_danh_sach_gui_khach.sql` lên Supabase thật trước khi deploy).
 - **CI/CD:** Đã đồng bộ `package-lock.json` để sửa lỗi `npm ci` thiếu các gói `@sayhello/theme-*` trên GitHub Actions; đã thêm `npm run test:media` vào `.github/workflows/check.yml`.
 
@@ -22,10 +22,8 @@
   - `npm run test:api`: **5/5** bước đạt.
   - `npm run test:couple`: **17/17** bước đạt.
   - `npm run test:media`: **5/5** nhóm đạt (tải/nén ảnh cưới riêng, quyền riêng tư, danh sách khách đa thiết bị & xung đột `409`, `46` mẫu/giá, hàng đợi `photo_cleanup` và `photos:gc`).
-- **Chưa đạt / Cảnh báo đang xử lý (xem `docs/TASKS.md`):**
-  - `npm run build` còn 1 cảnh báo có sẵn ở `packages/themes/hop-nhan/ban-tho.js` (`three/addons/environments/RoomEnvironment.js`).
-  - `npm run test:smoke` dừng ở `ao-dai` (chữ `11.5px` < `13px`, ngày cưới chưa hiện đủ sớm ở `320px`) và `bao-chi` (chữ `11px`/`12px` < `13px`); chưa chạy trọn hết 46 mẫu.
-  - 2 điểm biên API ở `anh/route.ts` (`DELETE` `readJson` 200B) và `danh-sach/route.ts` (`PUT` `readJson` 100100B) đang phối hợp sửa.
+- **07/12/2026 (sau `f5b2b57`):** Chuyển 24 mẫu (#23–#46: `am-tra`..`xanh-da`) sang `packages/themes-wip/` theo chỉ đạo của chủ dự án do dập khuôn/sai ảnh; trang chủ giữ 22 mẫu chuẩn đầu tiên.
+- **07/12/2026 (`78e2abb`, `f5b2b57`):** Codex sửa 2 điểm biên API ảnh/danh sách và cảnh báo `RoomEnvironment.js` ở `hop-nhan`; Antigravity chuẩn hoá bộ 6 tài liệu `docs/`.
 
 ---
 

@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-hoang-hon",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Hoàng Hôn Biển Tím — mặt trời lặn chân trời, nền chuyển sắc hoàng hôn theo cuộn và bokeh nắng",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}

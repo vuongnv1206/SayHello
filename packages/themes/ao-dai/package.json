@@ -1,9 +1,0 @@
-{
-  "name": "@sayhello/theme-ao-dai",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Mẫu Tà Áo Dài Gấm — kéo dải lụa tách hai tà áo dài gấm, sóng lụa tơ tằm và ánh lụa lướt qua ảnh",
-  "type": "module",
-  "exports": { ".": "./theme.js", "./demo.json": "./demo.json" },
-  "dependencies": { "@sayhello/engine": "*" }
-}
