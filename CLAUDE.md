@@ -6,7 +6,9 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - Claude code chính; agy chỉ đạo qua `docs/CHI-DAO.md` (đọc trước mỗi việc). Khi trái nhau, lời chủ dự án thắng.
 
 ## Đọc trước khi sửa code
-- `docs/CHI-DAO.md` — Việc được giao, điều chủ dự án đã chốt, hiện trạng.
+- `docs/PRD.md` — Sản phẩm đang xây dựng, đối tượng sử dụng và phạm vi tính năng.
+- `docs/TASKS.md` — Việc đang mở, thứ tự ưu tiên và tiêu chí hoàn thành.
+- `docs/PROGRESS.md` — Hiện trạng, kết quả kiểm thử mới nhất và các lỗi đã biết.
 - `docs/RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
 - `docs/ARCHITECTURE.md` — Cấu trúc, luồng `sync-engine.mjs` -> `renderDocument()` -> `runtime.js`, API và cổng cặp đôi.
 - `docs/DESIGN.md` — Card-as-Centerpiece, token `--sh-*`, giao diện web cặp đôi.

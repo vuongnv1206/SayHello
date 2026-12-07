@@ -117,10 +117,13 @@ Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để 
 
 ## Tài liệu (`docs/`)
 
-- `CHI-DAO.md` — Bảng chỉ đạo, hiện trạng và nhật ký dự án.
-- `RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
+- `PRD.md` — Sản phẩm đang xây dựng, đối tượng sử dụng và phạm vi tính năng.
 - `ARCHITECTURE.md` — Cấu trúc mã nguồn, luồng dựng trang, API và CI.
 - `DESIGN.md` — Hệ thiết kế thiệp (token `--sh-*`, chuẩn chữ Việt) và giao diện web cặp đôi.
+- `RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
+- `TASKS.md` — Việc đang mở, thứ tự ưu tiên và tiêu chí hoàn thành.
+- `PROGRESS.md` — Hiện trạng, kết quả kiểm thử và lịch sử các cột mốc.
+- `CHI-DAO.md` — Trang điều hướng tới bộ 6 tài liệu chuẩn.
 - `TEMPLATES-AND-TOPICS.md` — Danh mục 46 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
 - `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu mới, chuyển động, thiệp báo hỷ và kiểm thử.
 - `CLAUDE-HANDOFF.md` — Mục lục nhanh cho tác tử làm việc trên kho mã.
