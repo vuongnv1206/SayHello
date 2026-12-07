@@ -1,5 +1,30 @@
 # Hệ Thiết kế · SayHello (Card-as-Centerpiece)
 
+## Định hướng remake: hai bộ sưu tập và ảnh tràn khung
+
+Theo yêu cầu mới của chủ dự án, mẫu **Thanh lịch** và mẫu **Đặc sắc** cùng có chỗ trong danh mục. Tên bộ sưu tập và phân bổ từng mẫu là đề xuất triển khai ở [TASKS.md](TASKS.md), chưa phải thay đổi metadata hoặc giá đã phát hành.
+
+| Nhánh | Trọng tâm đánh giá | Điểm nhấn phù hợp |
+|---|---|---|
+| Thanh lịch | Chất lượng ảnh, kiểu chữ, khoảng thở, chất liệu giấy/vải, lịch và cách đọc quen thuộc | Mở nhẹ, khung ảnh đẹp, ép kim, ảnh tràn khung có chọn lọc; không cần một trò tương tác hoặc vật 3D |
+| Đặc sắc | Vật chủ đạo có khối/chất liệu, nghi thức mở riêng, mạch xuyên thiệp và bố cục riêng | Tương tác gắn với chủ đề, chuyển cảnh có ý nghĩa và có cách mở nhanh |
+
+Cả hai dùng cùng chuẩn chữ, tương phản, dữ liệu, biểu mẫu và ảnh người mua. Thanh lịch không đồng nghĩa ít màu, chỉ nền trắng, chất lượng thấp hoặc thiếu tính năng. Đỏ truyền thống cũng có thể thanh lịch. Yêu cầu mạch chuyện/tương tác đặc trưng ở các tài liệu cũ được áp đầy đủ cho nhánh Đặc sắc, không ép lên mọi mẫu Thanh lịch.
+
+### Pattern ảnh nhân vật tràn khung
+
+Ý tưởng chủ dự án đề xuất: chủ thể có thể nhô đầu/vai/tà váy khỏi viền ảnh, gần hiệu ứng chiều sâu tách lớp trên hình nền iPhone. Dùng ở **1–2 cảnh có chủ đích** như ảnh đôi mở đầu hoặc chân dung; không áp vào mọi ảnh và không là tính năng riêng của gói cao hơn.
+
+- **Lớp nền:** ảnh gốc trong một khung có crop và bo góc riêng. **Lớp chủ thể:** PNG/WebP trong suốt đặt bên ngoài phần bị clip. Có thể thêm viền khung ở phía trước khi cần, nhưng không lặp bóng/viền lên người.
+- Hai lớp dùng cùng hệ toạ độ, tỉ lệ và điểm neo; kiểm tra ảnh ngang/đứng, tóc/váy, ảnh chỉ một người và hai người. Tận dụng `imgPair()` cùng các slot cutout hiện có trước khi đề xuất helper mới.
+- Lớp người trang trí dùng `pointer-events: none`; chỉ một ảnh có mô tả truy cập, lớp lặp đặt `alt=""` và `aria-hidden="true"`. Không cản bàn phím, thao tác chạm, tên/ngày, CTA hoặc hộp thông tin nhanh.
+- Cho phép nhìn thấy người vượt viền nhưng không làm trang tràn ngang tại 320px. Kiểm tra viền tách nền, tóc bị cắt, bóng kép, mặt bị che và khoảng trống dưới chân; không dùng một toạ độ cố định cho mọi ảnh.
+- Parallax/tilt chỉ là tuỳ chọn nhẹ. `?tier=lite` và `prefers-reduced-motion` tắt chuyển động nhưng giữ bố cục tách lớp tĩnh nếu cutout phù hợp.
+- Không có cutout thì dùng ảnh thường trong khung, không hiện hình minh hoạ người khác và không hứa tự động tách nền. Quy trình hiện tại nhận ảnh trong suốt do người dùng chuẩn bị; tự động tách nền nằm ngoài kế hoạch remake này.
+- Prototype đầu tiên thử pattern trên Hỷ Đỏ hoặc Áo Dài; chỉ nhân rộng sau khi soi ảnh thật ở 320/390/1440px và thử cả trường hợp không có cutout.
+
+Các thay đổi trên là định hướng thiết kế và tiêu chí nghiệm thu; chưa sửa mã renderer, uploader hay schema trong bước lập kế hoạch.
+
 Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`packages/engine/`) và giao diện web (`apps/web/`).
 
 ---
