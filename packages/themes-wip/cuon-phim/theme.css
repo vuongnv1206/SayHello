@@ -1,0 +1,169 @@
+/* Cuộn Phim — ảnh cưới analog tông hổ phách, lỗ phim tinh gọn và khung ảnh ấm */
+.theme-cuon-phim {
+  background: var(--cp-bg, #161412);
+  color: var(--cp-ink, #f7efe2);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow-x: clip;
+  transition: filter .45s ease;
+}
+.theme-cuon-phim.cp-glow-off .cp-lightleak .cp-frame-img::after {
+  display: none;
+}
+
+/* Lỗ đục phim 35mm */
+.theme-cuon-phim .cp-sprockets {
+  height: 16px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(255, 255, 255, .86) 10px 22px, transparent 22px 32px) 0 4px / 32px 8px repeat-x,
+    #0a0908;
+}
+
+/* ---------- Bìa vỏ cuộn phim ---------- */
+.theme-cuon-phim .cp-bia {
+  min-height: 100svh; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(circle at 30% 30%, #2c241d, #0d0c0b 75%);
+}
+.theme-cuon-phim .cp-canister {
+  display: flex; align-items: stretch;
+  width: min(100%, 540px); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .65);
+}
+.theme-cuon-phim .cp-can-body {
+  flex: 0 0 76px;
+  background-color: #d7aa67;
+  background-image: linear-gradient(145deg, #e8bc73, #b8762d 52%, #704520);
+  color: #20170f; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: 18px 8px; font-weight: 700; text-align: center; border-right: 1px solid rgba(255,255,255,.22);
+}
+.theme-cuon-phim .cp-iso, .theme-cuon-phim .cp-exp { font-size: 13px; letter-spacing: .08em; background: rgba(32,23,15,.88); color: #f7e5c5; padding: 4px 6px; border-radius: 4px; writing-mode: vertical-rl; }
+.theme-cuon-phim .cp-can-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14px; letter-spacing: .16em; writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; }
+.theme-cuon-phim .cp-film-tongue {
+  flex: 1; min-width: 0;
+  background: #141210; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform .62s cubic-bezier(.22, 1, .36, 1), opacity .45s ease;
+}
+.theme-cuon-phim .cp-bia.mo .cp-film-tongue { transform: translateX(115%); opacity: 0; }
+.theme-cuon-phim .cp-tongue-in { padding: 28px 22px; text-align: center; }
+.theme-cuon-phim .cp-kicker { font-size: 13px; letter-spacing: .2em; color: var(--cp-accent); font-weight: 700; margin: 0 0 8px; }
+.theme-cuon-phim .cp-ten-bia { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.65rem, 6vw, 3rem); margin: 0 0 8px; line-height: 1.1; text-wrap: balance; }
+.theme-cuon-phim .cp-ten-bia em { color: var(--cp-accent); font-style: italic; }
+.theme-cuon-phim .cp-stamp { font-family: monospace; font-size: 15px; color: #e8b867; letter-spacing: .18em; margin: 0 0 14px; }
+.theme-cuon-phim .cp-khach { font-size: 15px; color: var(--cp-muted); margin: 0 0 20px; }
+.theme-cuon-phim .cp-khach strong { color: #fff; }
+.theme-cuon-phim .cp-nut {
+  cursor: pointer; border: 0; border-radius: 6px; padding: 12px 24px;
+  background: var(--cp-accent); color: #161412; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+  transition: transform .2s ease;
+}
+.theme-cuon-phim .cp-nut:hover { transform: translateX(4px); }
+
+/* ---------- Mở đầu: Viewfinder + Light Leak ---------- */
+.theme-cuon-phim .cp-hero { padding: 20px 18px 54px; max-width: 1060px; margin: 0 auto; }
+.theme-cuon-phim .cp-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.theme-cuon-phim .cp-rec { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .18em; font-weight: 700; color: var(--cp-muted); }
+.theme-cuon-phim .cp-darkroom-btn {
+  cursor: pointer; border: 1px solid var(--cp-accent); background: transparent; color: var(--cp-ink);
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; min-height: 40px;
+}
+.theme-cuon-phim .cp-opening-frame { position: relative; padding: clamp(12px, 2.2vw, 24px); border: 1px solid rgba(232,184,103,.35); background: linear-gradient(135deg, rgba(232,184,103,.06), transparent 42%, rgba(232,184,103,.04)); }
+
+.theme-cuon-phim .cp-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
+.theme-cuon-phim .cp-frame { margin: 0; background: #0a0908; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .55); }
+.theme-cuon-phim .cp-frame-img { position: relative; overflow: hidden; }
+.theme-cuon-phim .cp-frame-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.theme-cuon-phim .cp-lightleak .cp-frame-img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 206, 144, .2), transparent 45%, rgba(245, 158, 11, .17));
+  mix-blend-mode: screen; animation: cp-leak 8s ease-in-out infinite alternate;
+}
+.theme-cuon-phim .cp-date-stamp {
+  position: absolute; right: 12px; bottom: 10px; font-family: monospace; font-size: 14px; font-weight: 700;
+  color: #fb923c; text-shadow: 0 0 6px rgba(251, 146, 60, .85); letter-spacing: .12em;
+}
+.theme-cuon-phim .cp-ten-lon { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 12px; }
+.theme-cuon-phim .cp-ten-lon em { color: var(--cp-accent); font-style: italic; }
+.theme-cuon-phim .cp-ngay-lon { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.theme-cuon-phim .cp-am, .theme-cuon-phim .cp-noi { color: var(--cp-muted); margin: 4px 0; }
+
+/* ---------- Các cảnh & Dải phim ngang ---------- */
+.theme-cuon-phim .cp-sec { max-width: 1020px; margin: 0 auto; padding: clamp(46px, 6vw, 74px) 18px; }
+.theme-cuon-phim .cp-sec.cp-alt { background: var(--cp-card); max-width: none; }
+.theme-cuon-phim .cp-sec.cp-alt > * { max-width: 1020px; margin-left: auto; margin-right: auto; }
+.theme-cuon-phim .cp-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 24px; text-align: center; }
+.theme-cuon-phim .cp-sec .cp-kicker { text-align: center; }
+.theme-cuon-phim .cp-note { text-align: center; color: var(--cp-accent); margin-bottom: 18px; }
+.theme-cuon-phim .cp-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.theme-cuon-phim .cp-card {
+  background: var(--cp-card); border: 1px solid var(--sh-soft); border-radius: 10px; padding: 22px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .22s ease-out;
+}
+.theme-cuon-phim .cp-sec.cp-alt .cp-card { background: var(--cp-bg); }
+.theme-cuon-phim .cp-card-tag { font-family: monospace; font-size: 13px; letter-spacing: .16em; color: var(--cp-accent); margin: 0 0 8px; }
+.theme-cuon-phim .cp-ph { font-size: 16px; margin: 4px 0; }
+.theme-cuon-phim .cp-dc { font-size: 14px; color: var(--cp-muted); margin-top: 8px; }
+.theme-cuon-phim .cp-portrait { margin: 0; text-align: center; }
+.theme-cuon-phim .cp-frame-mini { overflow: hidden; border-radius: 6px; margin-bottom: 12px; }
+.theme-cuon-phim .cp-frame-mini img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform .5s ease; }
+.theme-cuon-phim .cp-portrait:hover .cp-frame-mini img { transform: scale(1.05); }
+.theme-cuon-phim .cp-link { display: inline-block; margin-top: 10px; color: var(--cp-accent); font-weight: 600; background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+
+/* Hai khung ảnh lớn dẫn vào album, mỗi ảnh chỉ xuất hiện một lần. */
+.theme-cuon-phim .cp-sec-photo { padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(28px, 4vw, 52px); }
+.theme-cuon-phim .cp-paused-photo { width: min(100%, 1080px); margin: 0 auto; padding: clamp(10px, 1.5vw, 16px); background: #0b0a08; border: 1px solid rgba(232,184,103,.34); box-shadow: 0 22px 60px rgba(0,0,0,.34); }
+.theme-cuon-phim .cp-photo-window { overflow: hidden; background: #211d1a; }
+.theme-cuon-phim .cp-photo-window img { display: block; width: 100%; max-height: min(72svh, 720px); aspect-ratio: 3 / 2; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+@media (hover:hover) and (pointer:fine) { .theme-cuon-phim .cp-paused-photo:hover .cp-photo-window img { transform: scale(1.025); } }
+.theme-cuon-phim .cp-paused-photo figcaption { padding: clamp(18px, 3vw, 30px) 12px 12px; text-align: center; }
+.theme-cuon-phim .cp-paused-photo figcaption h2 { margin: 4px 0 0; font: 500 clamp(1.7rem, 4vw, 2.6rem)/1.15 'Cormorant Garamond', Georgia, serif; color: var(--cp-ink); }
+
+/* Dải phim cuộn ngang */
+.theme-cuon-phim .cp-strip-wrap { background: #0a0908; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 46px rgba(0, 0, 0, .5); }
+.theme-cuon-phim .cp-strip {
+  display: flex; gap: 14px; padding: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.theme-cuon-phim .cp-strip-item { flex: 0 0 min(68vw, 260px); scroll-snap-align: center; margin: 0; }
+.theme-cuon-phim .cp-strip-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; }
+.theme-cuon-phim .cp-strip-item figcaption { font-family: monospace; font-size: 13px; color: var(--cp-accent); margin-top: 6px; text-align: right; }
+.theme-cuon-phim .cp-hint { text-align: center; font-size: 13px; color: var(--cp-muted); margin-top: 12px; }
+
+.theme-cuon-phim .cp-form { max-width: 560px; margin: 0 auto; }
+.theme-cuon-phim .cp-form-lead { text-align: center; color: var(--cp-muted); margin: 0 0 16px; }
+.theme-cuon-phim .cp-wishes { margin-top: 18px; }
+.theme-cuon-phim .cp-acc { text-align: center; }
+.theme-cuon-phim .cp-qr { margin: 8px auto; display: block; border-radius: 8px; background: #fff; padding: 6px; }
+.theme-cuon-phim .cp-tk { font-family: monospace; font-size: 1.2rem; font-weight: 700; }
+
+.theme-cuon-phim .cp-finale { text-align: center; }
+.theme-cuon-phim .cp-finale-img { max-width: 480px; margin: 0 auto 20px; border: 6px solid #0a0908; border-radius: 8px; overflow: hidden; }
+.theme-cuon-phim .cp-finale-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.theme-cuon-phim .cp-sign { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 2rem; color: var(--cp-accent); }
+
+html:not([data-motion='lite']) .theme-cuon-phim .cp-r.sh-cho:not(.sh-hien) { opacity: 0; transform: translateY(18px); transition: none; }
+html:not([data-motion='lite']) .theme-cuon-phim .cp-r.sh-hien { opacity: 1; transform: none; transition: opacity .5s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--tre, 0ms); }
+
+@keyframes cp-blink { 50% { opacity: .25; } }
+@keyframes cp-leak { from { opacity: .25; transform: translateX(-8%); } to { opacity: .75; transform: translateX(8%); } }
+html[data-motion='lite'] .theme-cuon-phim *, html[data-motion='reduce'] .theme-cuon-phim * { animation: none !important; }
+html[data-motion='lite'] .theme-cuon-phim *::before,
+html[data-motion='lite'] .theme-cuon-phim *::after,
+html[data-motion='reduce'] .theme-cuon-phim *::before,
+html[data-motion='reduce'] .theme-cuon-phim *::after { animation: none !important; }
+html[data-motion='lite'] .theme-cuon-phim .cp-lightleak .cp-frame-img::after,
+html[data-motion='reduce'] .theme-cuon-phim .cp-lightleak .cp-frame-img::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-cuon-phim *::before, .theme-cuon-phim *::after { animation: none !important; }
+}
+
+@media (max-width: 767px) {
+  .theme-cuon-phim .cp-hero-grid, .theme-cuon-phim .cp-grid2 { grid-template-columns: 1fr; }
+  .theme-cuon-phim .cp-photo-window img { aspect-ratio: 4 / 5; max-height: none; }
+  .theme-cuon-phim .cp-can-body { flex-basis: 48px; }
+  .theme-cuon-phim .cp-tongue-in { padding: 22px 14px; }
+  .theme-cuon-phim .cp-kicker { letter-spacing: .12em; }
+}
+
+/* Trên điện thoại, đọc tên và lịch cưới trước ảnh mở đầu. */
+@media (max-width: 767px) {
+  .theme-cuon-phim .cp-hero-text { order: -1; }
+}

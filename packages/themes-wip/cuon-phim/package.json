@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-cuon-phim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Cuộn Phim 35mm — kéo phim mở thiệp, lỗ đục 35mm, date stamp cam và hiệu ứng lọt sáng buồng tối",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}
