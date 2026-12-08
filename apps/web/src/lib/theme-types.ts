@@ -51,6 +51,8 @@ export type ThemeDemoData = Record<string, unknown> & {
 
 export type ThemeRegistryEntry = {
   id: string;
+  collection: "premium" | "standard" | "signature";
+  creator: string;
   theme: ThemeSpec;
   demo: ThemeDemoData;
   assetBase: string;

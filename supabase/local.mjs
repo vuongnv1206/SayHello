@@ -53,13 +53,14 @@ export async function createLocalDb(dataDir, { upTo = '' } = {}) {
 
 const FUNCTIONS = {
   reserve_photo_upload: { args: ['p_owner', 'p_slug', 'p_id'] },
+  consume_ai_cutout: { args: ['p_owner', 'p_slug', 'p_limit'] },
   pending_photo_cleanup: { args: [] },
   complete_photo_cleanup: { args: ['p_keys'] },
   get_contacts: { args: ['p_owner', 'p_slug'] },
   save_contacts: { args: ['p_owner', 'p_slug', 'p_text', 'p_revision'] },
   get_photos: { args: ['p_owner', 'p_slug'] },
   set_photo: { args: ['p_owner', 'p_slug', 'p_slot', 'p_id', 'p_expected'] },
-  submit_wish: { args: ['p_slug', 'p_name', 'p_message'] },
+  submit_wish: { args: ['p_slug', 'p_name', 'p_message', 'p_keepsake'] },
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },
   create_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },

@@ -1,0 +1,104 @@
+{
+  "slug": "demo-bao-chi",
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-09-19T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Phường Kim Long, Thành phố Huế",
+    "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi"
+  },
+  "groom": {
+    "short": "Nhật Minh",
+    "full": "Đoàn Nhật Minh"
+  },
+  "bride": {
+    "short": "Thanh Trúc",
+    "full": "Huỳnh Thanh Trúc"
+  },
+  "order": "groom-first",
+  "city": "Hà Nội",
+  "date": "2027-10-24T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Đoàn Quang Hải",
+      "mother": "Tôn Nữ Minh Tâm",
+      "address": "Phường Tràng Tiền,\nQuận Hoàn Kiếm, Hà Nội"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Huỳnh Văn Phước",
+      "mother": "Lê Thị Ngọc Lan",
+      "address": "Phường Kim Long,\nThành phố Huế"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-10-24T10:00:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "18 Lý Thái Tổ, Quận Hoàn Kiếm, Hà Nội",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc cưới",
+      "date": "2027-10-24T17:30:00+07:00",
+      "venue": "Khách sạn Metropole Hà Nội",
+      "address": "15 Ngô Quyền, Quận Hoàn Kiếm, Hà Nội",
+      "main": true,
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc cưới",
+      "address": "15 Ngô Quyền, Quận Hoàn Kiếm, Hà Nội"
+    },
+    {
+      "label": "Lễ thành hôn",
+      "address": "18 Lý Thái Tổ, Quận Hoàn Kiếm, Hà Nội"
+    }
+  ],
+  "images": {
+    "hero": "/assets/anh-cuoi/giay-nga/giay-nga-hero.webp",
+    "groom": "/assets/anh-cuoi/giay-nga/giay-nga-groom.webp",
+    "bride": "/assets/anh-cuoi/giay-nga/giay-nga-bride.webp",
+    "thanks": "/assets/anh-cuoi/giay-nga/giay-nga-thanks.webp",
+    "album": [
+      "/assets/anh-cuoi/giay-nga/giay-nga-walk.webp",
+      "/assets/anh-cuoi/giay-nga/giay-nga-embrace.webp",
+      "/assets/anh-cuoi/giay-nga/giay-nga-close.webp",
+      "/assets/anh-cuoi/giay-nga/giay-nga-hands.webp",
+      "/assets/anh-cuoi/giay-nga/giay-nga-bouquet.webp"
+    ],
+    "preview": "images/xem-truoc.jpg"
+  },
+  "music": "/assets/music/dao-buoc.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "DOAN NHAT MINH"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "HUYNH THANH TRUC"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "ban-be",
+      "label": "Bạn bè",
+      "greeting": "Trân trọng mời hội bạn thân đến chung vui",
+      "events": [
+        1
+      ],
+      "note": "Dresscode: Đen, trắng hoặc be thanh lịch"
+    }
+  ]
+}

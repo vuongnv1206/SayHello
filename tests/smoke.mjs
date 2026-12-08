@@ -8,7 +8,7 @@ import { discoverThemes } from './e2e/lib/registries.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: node tests/smoke.mjs [baseUrl=http://localhost:3000] [shotsDir]');
+  console.log('Usage: node tests/smoke.mjs [baseUrl=http://localhost:3000] [shotsDir] [--themes=id,id]');
   process.exit(0);
 }
 
@@ -241,7 +241,12 @@ async function checkVestibular(page, tier) {
   }, tier === 'lite');
 }
 
-const themes = await discoverThemes();
+const allThemes = await discoverThemes();
+const requestedIds = args.find(arg => arg.startsWith('--themes='))?.slice('--themes='.length).split(',').filter(Boolean);
+if (requestedIds) for (const id of requestedIds) {
+  if (!allThemes.some(theme => theme.id === id)) throw new Error(`Unknown smoke theme: ${id}`);
+}
+const themes = requestedIds ? allThemes.filter(theme => requestedIds.includes(theme.id)) : allThemes;
 if (!themes.length) {
   console.error('Không tìm thấy mẫu nào trong packages/themes/');
   process.exit(1);

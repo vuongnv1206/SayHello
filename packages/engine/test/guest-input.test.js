@@ -63,3 +63,23 @@ test('renderDocument chỉ chuyển apiUrl cùng nguồn xuống trình duyệt'
   assert.match(doc('/api/thiep'), /"apiUrl":"\/api\/thiep"/);
   for (const bad of ['https://evil.example/x', '//evil.example', '/\\evil.example', 'javascript:1']) assert.match(doc(bad), /"apiUrl":""/, bad);
 });
+
+test('keepsake lời chúc: giữ dữ liệu hợp lệ và loại bỏ path/stamp độc hại', () => {
+  const valid = parseGuestInput({
+    type: 'wish',
+    name: 'Bạn thân',
+    message: 'Chúc hai bạn trăm năm',
+    keepsake: { stamp: 'trien-hy', paths: ['M10 15 L45 60 L90 30'] },
+  });
+  assert.ok(valid.ok);
+  assert.deepEqual(valid.value.keepsake, { stamp: 'trien-hy', paths: ['M10 15 L45 60 L90 30'] });
+
+  const evil = parseGuestInput({
+    type: 'wish',
+    name: 'Hacker',
+    message: 'Test',
+    keepsake: { stamp: 'xss<script>', paths: ['M0 0 L10 10" onclick="alert(1)', 'M1 2 L3 4'] },
+  });
+  assert.ok(evil.ok);
+  assert.deepEqual(evil.value.keepsake, { paths: ['M1 2 L3 4'] });
+});

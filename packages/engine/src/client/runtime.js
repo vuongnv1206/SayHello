@@ -2,6 +2,8 @@
 // điền tên khách, chọn mức chuyển động, gắn dịch vụ, gọi mount của từng cảnh, xử lý bìa (gate).
 import { pickMotion, detectSignals, measureFps } from '../tier.js';
 import { touchFx } from '../touch.js';
+import { depth25d } from '../depth25d.js';
+import { foilFx } from '../foil.js';
 import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
@@ -55,7 +57,33 @@ function bindMusic(ctx) {
   const KEY = 'sayhello:music-off';
   const off = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
   const sync = () => { const on = !audio.paused; btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền'); };
-  const play = () => { audio.volume = .6; return audio.play().catch(() => {}); };
+  let sought = false;
+  const seekStart = () => {
+    const start = Number(ctx.data?.musicStart || 0);
+    if (sought || start <= 0) return;
+    sought = true;
+    const apply = () => { try { audio.currentTime = Math.min(start, Math.max(0, (audio.duration || start) - 1)); } catch {} };
+    if (audio.readyState >= 1) apply();
+    else audio.addEventListener('loadedmetadata', apply, { once: true });
+  };
+  const fadeIn = () => {
+    audio.volume = 0;
+    const t0 = performance.now();
+    const step = now => {
+      if (audio.paused) return;
+      const p = Math.max(0, Math.min(1, (now - t0) / 1200));
+      audio.volume = +(0.6 * p).toFixed(3);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const play = () => {
+    seekStart();
+    const p = audio.play();
+    if (p && typeof p.then === 'function') p.then(fadeIn).catch(() => {});
+    else fadeIn();
+    return p;
+  };
   audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
   btn.addEventListener('click', () => {
     if (audio.paused) { play(); try { sessionStorage.removeItem(KEY); } catch {} }
@@ -209,6 +237,8 @@ export async function boot(theme) {
   }
 
   if (theme.touch !== false) touchFx(ctx, theme.touch);
+  depth25d(document, ctx);
+  foilFx(document, ctx);
   bindPhotos(data, ctx);
   bindFloatingWishes(data, ctx);
 

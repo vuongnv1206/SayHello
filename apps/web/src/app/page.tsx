@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Cormorant_Garamond } from "next/font/google";
 import { NamesProvider, Phone, TryNames } from "@/components/showcase";
+import { EffectsShowcase } from "@/components/effects-showcase";
 import { Gallery, type GalleryItem, type GalleryTag } from "@/components/gallery";
+import { paymentConfig } from "@/lib/payment";
 import { THEME_LIST, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 import Link from "next/link";
@@ -57,9 +59,17 @@ const posterOf = (id: string, preview: string) =>
   existsSync(join(process.cwd(), "public", "posters", `${id}.jpg`)) ? `/posters/${id}.jpg` : preview;
 
 export default function HomePage() {
+  const cfg = paymentConfig();
+  const fmtVnd = (n: number) => `${n.toLocaleString("vi-VN")}đ`;
+  const prices = {
+    standard: fmtVnd(cfg?.price || 299000),
+    premium: fmtVnd(cfg?.premiumPrice || 499000),
+    signature: fmtVnd(cfg?.signaturePrice || 799000),
+  };
   const hero = ORDERED.slice(0, 3);
   const items: GalleryItem[] = ORDERED.map((entry) => ({
     id: entry.id,
+    collection: entry.collection,
     name: entry.theme.name,
     tagline: entry.theme.tagline || `Mẫu thiệp ${entry.theme.name}.`,
     verbLabel: entry.theme.moment?.verbLabel || "",
@@ -88,6 +98,12 @@ export default function HomePage() {
                 className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-2 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1] sm:px-3.5"
               >
                 Mẫu thiệp
+              </a>
+              <a
+                href="#hieu-ung"
+                className="hidden min-h-[40px] items-center rounded-full px-3.5 text-[14px] text-[#C9BCA6] transition-colors hover:bg-white/[0.05] hover:text-[#F4EDE1] sm:inline-flex"
+              >
+                Hiệu ứng &amp; Giá
               </a>
               <a
                 href="#quy-trinh"
@@ -163,6 +179,8 @@ export default function HomePage() {
           </h2>
           <Gallery themes={items} />
         </main>
+
+        <EffectsShowcase prices={prices} />
 
         <section id="quy-trinh" className="mx-auto grid w-full max-w-6xl gap-10 border-t border-[#F4EDE1]/10 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4" aria-label="Quy trình">
           {STEPS.map(([number, title, text]) => (

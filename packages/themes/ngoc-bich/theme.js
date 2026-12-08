@@ -161,7 +161,7 @@ export default defineTheme({
   id: 'ngoc-bich',
   name: 'Thanh Lịch Ngọc Bích',
   version: '1.1.0',
-  tier: 'basic',
+  tier: 'premium',
   category: 'hien-dai',
   layout: { id: 'split' },
   voice: 'trang-trong',

@@ -67,7 +67,11 @@ try {
     assert.equal((await post('thiep-thu', '{hỏng')).status, 400);
     assert.equal((await post('thiep-thu', { ...wish, message: '' })).status, 400);
     assert.equal((await post('thiep-thu', wish, { type: 'text/plain' })).status, 415);
-    assert.equal((await post('thiep-thu', { ...wish, message: 'x'.repeat(5000) })).status, 413);
+    assert.equal((await post('thiep-thu', { ...wish, message: 'x'.repeat(7000) })).status, 413);
+    const ksWish = { type: 'wish', name: 'Cô Mai', message: 'Chúc hai con hạnh phúc', keepsake: { stamp: 'hoa-dang', paths: ['M10 20 L80 60'] } };
+    assert.equal((await post('thiep-thu', ksWish)).status, 200);
+    const listAfter = await (await fetch(url('thiep-thu'))).json();
+    assert.deepEqual(listAfter.wishes[0].keepsake, ksWish.keepsake);
   });
 
   await step('chưa cấu hình Supabase thì báo 503', async () => {

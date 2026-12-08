@@ -86,6 +86,10 @@ test('trường tuỳ chọn: cắt theo giới hạn, từ chối giá trị l�
   assert.ok(evil.ok);
   assert.equal(evil.value.content.voice, undefined);
   assert.equal(parseInvitationInput({ ...body, groomFull: 'A\ud800B' }).value.content.groom.full, 'AB'); // nửa cặp thay thế làm Postgres từ chối
+  const withStart = parseInvitationInput({ ...body, music: 'binh-minh', musicStart: 45 });
+  assert.ok(withStart.ok);
+  assert.equal(withStart.value.content.musicStart, 45);
+  assert.equal(buildInviteData({}, withStart.value.content, 'abc').musicStart, 45);
 });
 
 // Mọi trường đầy tối đa, mỗi ký tự chiếm `unit` byte trong JSON

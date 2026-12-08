@@ -4,6 +4,8 @@
 import { cpSync, rmSync, mkdirSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { listThemeSources } from '../../../packages/theme-catalog.mjs';
+import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../../../packages/standard-kit/src/index.js';
 
 const WEB = fileURLToPath(new URL('..', import.meta.url));
 const PKG = join(WEB, '..', '..', 'packages');
@@ -45,26 +47,31 @@ try {
 }
 mkdirSync(OUT, { recursive: true });
 copy(join(PKG, 'engine', 'src'), join(OUT, 'engine'));
+if (existsSync(join(PKG, 'standard-kit', 'src'))) {
+  copy(join(PKG, 'standard-kit', 'src'), join(OUT, 'standard-kit'));
+}
+if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
+  copy(join(PKG, 'standard-kit', 'assets'), join(OUT, 'standard-kit', 'assets'));
+}
 
-const themesRoot = join(PKG, 'themes');
-const themeIds = existsSync(themesRoot)
-  ? readdirSync(themesRoot)
-      .filter(d => existsSync(join(themesRoot, d, 'theme.js')) && existsSync(join(themesRoot, d, 'demo.json')))
-      .sort()
-  : [];
+const sources = listThemeSources();
+const themeIds = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
 
 const manifestThemes = [];
 const tsImports = [];
 const tsEntries = [];
+if (STANDARD_CATALOG.length) {
+  tsImports.push('import { getStandardTheme, STANDARD_DEMOS } from "../../../../packages/standard-kit/src/index.js";');
+}
 
-for (const id of themeIds) {
-  const srcDir = join(themesRoot, id);
+for (const {id,dir:srcDir,collection} of sources) {
   const dest = join(OUT, 'themes', id);
   copy(srcDir, dest);
   rmSync(join(dest, 'node_modules'), { recursive: true, force: true });
 
   const mod = (await import(pathToFileURL(join(srcDir, 'theme.js')).href)).default;
-  if (!['basic', 'premium'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic hoặc premium`);
+  if (!['basic', 'premium', 'signature'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic, premium hoặc signature`);
+  const collectionOf = mod.tier === 'signature' ? 'signature' : mod.tier === 'premium' ? 'premium' : 'standard';
   const demo = JSON.parse(readFileSync(join(srcDir, 'demo.json'), 'utf8'));
   const assetBase = `/_e/themes/${id}/`;
   const preview = resolvePreview(id, demo);
@@ -80,6 +87,9 @@ for (const id of themeIds) {
 
   manifestThemes.push({
     id: mod.id || id,
+    collection: collectionOf,
+    sourceGroup: collection.id,
+    creator: collection.creator,
     name: mod.name || id,
     version: mod.version || '1.0.0',
     layout: mod.layout || 'scroll',
@@ -102,11 +112,61 @@ for (const id of themeIds) {
 
   const ident = toIdent(id);
   tsImports.push(
-    `import ${ident}Theme from "../../../../packages/themes/${id}/theme.js";`,
-    `import ${ident}Demo from "../../../../packages/themes/${id}/demo.json";`
+    `import ${ident}Theme from "../../../../packages/${collection.folder}/${id}/theme.js";`,
+    `import ${ident}Demo from "../../../../packages/${collection.folder}/${id}/demo.json";`
   );
   tsEntries.push(
-    `  "${id}": {\n    id: "${id}",\n    theme: ${ident}Theme as unknown as ThemeSpec,\n    demo: ${ident}Demo as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
+    `  "${id}": {\n    id: "${id}",\n    collection: "${collectionOf}",\n    creator: "${collection.creator}",\n    theme: ${ident}Theme as unknown as ThemeSpec,\n    demo: ${ident}Demo as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
+  );
+}
+
+for (const entry of STANDARD_CATALOG) {
+  const { id, layoutId } = entry;
+  const dest = join(OUT, 'themes', id);
+  mkdirSync(dest, { recursive: true });
+  writeFileSync(join(dest, 'theme.js'), `import { getStandardTheme } from '@sayhello/standard-kit';\nexport default getStandardTheme(${JSON.stringify(id)});\n`, 'utf8');
+  writeFileSync(join(dest, 'theme.css'), `@import "../../standard-kit/layouts/${layoutId}.css";\n`, 'utf8');
+
+  const mod = STANDARD_THEMES[id];
+  const demo = STANDARD_DEMOS[id];
+  const assetBase = `/_e/themes/${id}/`;
+  const preview = resolvePreview(id, demo);
+  const serializeTopics = list =>
+    (Array.isArray(list) ? list : []).map(t => ({
+      id: t.id,
+      name: t.name || t.id,
+      ...(t.desc ? { desc: t.desc } : {}),
+      ...(t.swatch ? { swatch: [...t.swatch] } : {}),
+      ...(t.themeColor ? { themeColor: t.themeColor } : {}),
+    }));
+
+  manifestThemes.push({
+    id,
+    collection: 'standard',
+    sourceGroup: 'standard-kit',
+    creator: 'Standard Kit',
+    name: mod.name || id,
+    version: mod.version || '1.0.0',
+    layout: mod.layout || 'scroll',
+    tier: 'basic',
+    category: mod.category || 'hien-dai',
+    gateMs: mod.gateMs ?? 480,
+    ...(mod.tagline ? { tagline: mod.tagline } : {}),
+    ...(mod.moment ? { moment: { ...mod.moment } } : {}),
+    topics: serializeTopics(mod.topics),
+    palettes: serializeTopics(mod.palettes),
+    assetBase,
+    preview,
+    demo: {
+      groom: demo?.groom?.short || '',
+      bride: demo?.bride?.short || '',
+      date: demo?.date || '',
+      city: demo?.city || '',
+    },
+  });
+
+  tsEntries.push(
+    `  "${id}": {\n    id: "${id}",\n    collection: "standard",\n    creator: "Standard Kit",\n    theme: getStandardTheme(${JSON.stringify(id)}) as unknown as ThemeSpec,\n    demo: STANDARD_DEMOS[${JSON.stringify(id)}] as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
   );
 }
 

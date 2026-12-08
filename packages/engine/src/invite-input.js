@@ -134,6 +134,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (brideFirst) families.reverse();
   const rsvpLead = clean(body.rsvpLead, 200);
   const thanks = clean(body.thanks, 200);
+  const rawStart = Number.parseInt(body.musicStart, 10);
+  const musicStart = music && music !== 'off' && Number.isInteger(rawStart) && rawStart > 0 ? Math.min(300, rawStart) : 0;
 
   // Trường tuỳ chọn chỉ lưu khi có điền
   const content = {
@@ -143,6 +145,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
     ...(music ? { music } : {}),
+    ...(musicStart ? { musicStart } : {}),
     ...(body.effects === false ? { effects: false } : {}),
     ...(fxPreset && fxPreset !== 'auto' ? { fxPreset } : {}),
     ...(revealStyle && revealStyle !== 'auto' ? { revealStyle } : {}),
@@ -180,6 +183,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.fxPreset ? { fxPreset: content.fxPreset } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
+    ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
     ...(texts ? { texts: { ...demo.texts, ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
   };

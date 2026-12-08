@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import {
   ROOT,
   discoverThemes,
+  loadTheme,
 } from '../lib/registries.mjs';
 import {
   createSafeContext,
@@ -339,7 +340,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         let demoEventsCount = (theme.demo?.events || []).length;
 
         if (!hasNhaGai) {
-          const themeMod = (await import(pathToFileURL(theme.themeJs).href)).default;
+          const themeMod = await loadTheme(theme);
           const baseEvents = Array.isArray(theme.demo?.events) ? [...theme.demo.events] : [];
           if (baseEvents.length < 2) {
             baseEvents.push({
@@ -408,7 +409,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
   for (const theme of themes) {
     await record('tier2', 'optional-fields', `${theme.id} renders cleanly with empty story, accounts, music & families`, async () => {
       assert.ok(theme.demo && theme.themeJs, `Missing packages/themes/${theme.id}`);
-      const themeMod = (await import(pathToFileURL(theme.themeJs).href)).default;
+      const themeMod = await loadTheme(theme);
       const strippedDemo = { ...theme.demo, story: [], accounts: [], music: '', families: [] };
       const assetBase = theme.assetBase;
       const htmlStr = renderDocument(themeMod, strippedDemo, {

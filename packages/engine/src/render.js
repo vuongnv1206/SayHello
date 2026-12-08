@@ -110,6 +110,8 @@ export function renderDocument(theme, invite, opts = {}) {
   const imports = {
     '@sayhello/engine': engineUrl + 'index.js',
     '@sayhello/engine/': engineUrl,
+    '@sayhello/standard-kit': engineUrl + '../standard-kit/index.js',
+    '@sayhello/standard-kit/': engineUrl + '../standard-kit/',
     'three': THREE_CDN + 'build/three.module.min.js',
     'three/addons/': THREE_CDN + 'examples/jsm/',
   };

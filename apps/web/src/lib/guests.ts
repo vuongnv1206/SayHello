@@ -3,7 +3,7 @@ export type Rsvp = {
   id: number; name: string; attending: boolean; guests: number;
   side: string; events: string; note: string; created_at: string; updated_at: string;
 };
-export type Wish = { id: number; name: string; message: string; hidden: boolean; created_at: string };
+export type Wish = { id: number; name: string; message: string; keepsake?: unknown; hidden: boolean; created_at: string };
 export type GuestData = { rsvps: Rsvp[]; wishes: Wish[] };
 
 export function summarize(data: GuestData) {

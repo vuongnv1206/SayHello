@@ -213,7 +213,7 @@ export default defineTheme({
   id: 'thap-ly',
   name: 'Tháp Ly',
   version: '2.0.0',
-  tier: 'premium',
+  tier: 'signature',
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#2a0c14',

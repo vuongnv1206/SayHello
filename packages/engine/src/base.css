@@ -256,3 +256,45 @@ html[data-fx="off"] .sh-loi-noi, html.sh-locked .sh-loi-noi, html.sh-dang-xem .s
 html:has(.sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .sh-loi-noi { display: none; }
 @media (max-width: 679px), (max-height: 640px) { .sh-loi-noi p:not(:last-child) { display: none; } }
 
+/* Ảnh chiều sâu 2.5D (depth25d.js) */
+:where(.sh-pair) { position: relative; }
+:where(.sh-pair .bg, .sh-pair .fg) { transition: transform .18s ease-out; will-change: transform; }
+:where(.sh-pair:not(.no-fg) .fg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform: translate3d(var(--sh-dx, 0px), var(--sh-dy, 0px), 0); }
+:where(.sh-pair:not(.no-fg) .bg) { transform: translate3d(calc(var(--sh-dx, 0px) * -0.35), calc(var(--sh-dy, 0px) * -0.35), 0) scale(1.03); }
+html[data-fx="off"] :where(.sh-pair .bg, .sh-pair .fg),
+html[data-motion="lite"] :where(.sh-pair .bg, .sh-pair .fg) { transform: none !important; transition: none !important; }
+
+/* Ánh kim / Foil phản quang (foil.js) — không đè position: fixed của .sh-gate */
+:where([data-sh-foil]:not(.sh-gate)) { position: relative; }
+:where([data-sh-foil])::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: soft-light; opacity: .55;
+  background: radial-gradient(circle 280px at var(--sh-foil-x, 50%) var(--sh-foil-y, 35%), rgba(255, 240, 195, .42), rgba(255, 225, 160, .08) 45%, transparent 72%);
+  transition: opacity .25s ease;
+}
+html[data-fx="off"] :where([data-sh-foil])::after,
+html[data-motion="lite"] :where([data-sh-foil])::after { opacity: 0 !important; display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :where([data-sh-foil])::after { display: none; }
+  :where(.sh-pair .bg, .sh-pair .fg) { transform: none !important; }
+}
+
+:where(.sh-hero-rsvp) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 14px; padding: 10px 22px; border-radius: 999px; background: var(--sh-accent); color: var(--sh-accent-ink); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .04em; transition: transform .2s ease, opacity .2s ease; }
+:where(.sh-hero-rsvp:hover) { opacity: .92; transform: translateY(-1px); }
+:where(.sh-hero-rsvp:focus-visible) { outline: 3px solid var(--sh-accent); outline-offset: 2px; }
+
+/* Lưu niệm khách mời: ký tên tay & dấu triện (keepsake.js) */
+:where(.sh-keepsake-pad) { display: grid; gap: 10px; padding: 12px; border: 1px dashed var(--sh-soft); border-radius: 14px; background: color-mix(in srgb, var(--sh-panel) 55%, transparent); }
+:where(.sh-keepsake-head) { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; }
+:where(.sh-keepsake-clear) { min-height: 32px; padding: 4px 12px; border: 1px solid var(--sh-soft); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+:where(.sh-keepsake-pad canvas) { width: 100%; height: 110px; display: block; border-radius: 10px; background: rgba(255, 255, 255, .65); touch-action: none; cursor: crosshair; }
+html[data-motion="lite"] :where(.sh-keepsake-pad canvas, .sh-keepsake-clear) { display: none; }
+@media (prefers-reduced-motion: reduce) { :where(.sh-keepsake-pad canvas, .sh-keepsake-clear) { display: none; } }
+:where(.sh-keepsake-stamps) { display: flex; flex-wrap: wrap; gap: 6px; }
+:where(.sh-keepsake-stamps label) { position: relative; cursor: pointer; }
+:where(.sh-keepsake-stamps input) { position: absolute; opacity: 0; inset: 0; margin: 0; }
+:where(.sh-keepsake-stamps span) { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 11px; border: 1px solid var(--sh-soft); border-radius: 999px; font-size: 13px; transition: background-color .2s, color .2s; }
+:where(.sh-keepsake-stamps input:checked + span) { background: var(--sh-accent); color: var(--sh-accent-ink); border-color: transparent; }
+:where(.sh-wish-keepsake) { margin-top: 8px; display: grid; gap: 6px; justify-items: start; }
+:where(.sh-stamp) { display: inline-block; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--sh-accent) 60%, transparent); border-radius: 999px; font-size: 12px; letter-spacing: .06em; color: var(--sh-accent); }
+:where(.sh-sig-svg) { width: min(210px, 100%); height: auto; max-height: 76px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .88; }
+

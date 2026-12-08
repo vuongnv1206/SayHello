@@ -55,7 +55,20 @@ export function repliedNames(names: string[], replied: string[]): Set<string> {
   return new Set(names.filter((n) => done.has(key(n))));
 }
 
+import { KEEPSAKE_STAMPS, sanitizeKeepsake } from "@sayhello/engine";
+
 const esc = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const STAMP_LABELS = Object.fromEntries(KEEPSAKE_STAMPS.filter(([id]) => id !== "none"));
+
+function renderKeepsakeHtml(raw: unknown): string {
+  const k = sanitizeKeepsake(raw);
+  if (!k) return "";
+  const stampHtml = k.stamp ? `<span class="ks-stamp">${esc(STAMP_LABELS[k.stamp] || k.stamp)}</span>` : "";
+  const pathsHtml = k.paths?.length
+    ? `<svg class="ks-sig" viewBox="0 0 300 110" aria-label="Chữ ký lưu niệm">${k.paths.map((d: string) => `<path d="${esc(d)}"/>`).join("")}</svg>`
+    : "";
+  return `<div class="ks-wrap">${stampHtml}${pathsHtml}</div>`;
+}
 
 /** Trang in mã QR: mỗi khách một ô, cắt rời để kẹp vào thiệp giấy. */
 export function qrSheet(cards: { name: string; image: string }[]): string {
@@ -65,7 +78,7 @@ export function qrSheet(cards: { name: string; image: string }[]): string {
 }
 
 /** Trang in Sổ Lưu Bút Kỷ Niệm (lưu PDF đẹp từ trình duyệt). */
-export function guestbookSheet(slug: string, wishes: { name: string; message: string; time: string }[]): string {
+export function guestbookSheet(slug: string, wishes: { name: string; message: string; time: string; keepsake?: unknown }[]): string {
   return `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Sổ lưu bút kỷ niệm · ${esc(slug)}</title>
 <style>
 @page{margin:16mm 14mm}
@@ -78,7 +91,10 @@ article{padding:5mm 0 5mm 5mm;border-left:2px solid #d9a86c;margin-bottom:5mm;br
 .meta{display:flex;justify-content:space-between;gap:8px;font:13px/1.4 system-ui,sans-serif;color:#6b6258;margin-bottom:2mm}
 .meta b{font-size:15px;color:#1c1917}
 .msg{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.ks-wrap{margin-top:3mm;display:flex;flex-direction:column;align-items:flex-start;gap:2mm}
+.ks-stamp{display:inline-block;padding:1px 8px;border:1px solid #8c6a3b;border-radius:999px;font:11px/1.4 system-ui,sans-serif;color:#8c6a3b}
+.ks-sig{width:52mm;height:auto;max-height:20mm;fill:none;stroke:#2c2520;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <header><p>SayHello · Kỷ niệm ngày vui</p><h1>Sổ Lưu Bút Lời Chúc</h1><small>/t/${esc(slug)}/ · ${wishes.length} lời chúc</small></header>
-<main>${wishes.map((w) => `<article><div class="meta"><b>${esc(w.name)}</b><span>${esc(w.time)}</span></div><p class="msg">${esc(w.message)}</p></article>`).join("")}</main></html>`;
+<main>${wishes.map((w) => `<article><div class="meta"><b>${esc(w.name)}</b><span>${esc(w.time)}</span></div><p class="msg">${esc(w.message)}</p>${renderKeepsakeHtml(w.keepsake)}</article>`).join("")}</main></html>`;
 }

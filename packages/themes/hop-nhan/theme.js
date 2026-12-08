@@ -130,7 +130,7 @@ export default defineTheme({
   id: 'hop-nhan',
   name: 'Hộp Nhẫn Nhung',
   version: '1.0.0',
-  tier: 'premium',
+  tier: 'signature',
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#0a2820',

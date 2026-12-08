@@ -1,6 +1,7 @@
 // Hành vi dùng chung gắn vào markup có data-sh (không sinh HTML, nên mẫu tự vẽ giao diện tuỳ ý):
 //   form[data-sh=rsvp], form[data-sh=wish], [data-sh=wishes], [data-sh=countdown], ngăn kéo Thông tin nhanh
 import { plain } from '../html.js';
+import { bindKeepsake, renderKeepsakeNode, sanitizeKeepsake } from '../keepsake.js';
 
 const pad = n => String(n).padStart(2, '0');
 
@@ -58,9 +59,28 @@ export function bindServices(root, ctx) {
     }, x => say(x.attend === 'Có' ? 'thanksYes' : 'thanksNo', { name: x.name }));
   });
 
-  root.querySelectorAll('form[data-sh=wish]').forEach(form => bindForm(form,
-    fd => ({ type: 'wish', name: String(fd.get('name') || '').trim(), message: String(fd.get('message') || '').trim() }),
-    x => { form.elements.message.value = ''; ctx.wishes.unshift({ name: x.name, message: x.message }); ctx.emit('wishes', ctx.wishes); return say('thanksWish'); }));
+  root.querySelectorAll('form[data-sh=wish]').forEach(form => {
+    bindKeepsake(form);
+    bindForm(
+      form,
+      fd => {
+        const keepsake = sanitizeKeepsake(fd.get('keepsake'));
+        return {
+          type: 'wish',
+          name: String(fd.get('name') || '').trim(),
+          message: String(fd.get('message') || '').trim(),
+          ...(keepsake ? { keepsake } : {}),
+        };
+      },
+      x => {
+        form.elements.message.value = '';
+        form.reset();
+        ctx.wishes.unshift({ name: x.name, message: x.message, ...(x.keepsake ? { keepsake: x.keepsake } : {}) });
+        ctx.emit('wishes', ctx.wishes);
+        return say('thanksWish');
+      }
+    );
+  });
 
   // Danh sách lời chúc: mỗi lời chúc là .sh-wish > b + p (mẫu trang trí bằng CSS, hoặc nghe ctx.on('wishes'))
   const lists = [...root.querySelectorAll('[data-sh=wishes]')];
@@ -71,7 +91,10 @@ export function bindServices(root, ctx) {
       const item = document.createElement('div'); item.className = 'sh-wish';
       const b = document.createElement('b'); b.textContent = w.name;
       const p = document.createElement('p'); p.textContent = w.message;
-      item.append(b, p); el.append(item);
+      item.append(b, p);
+      const ks = renderKeepsakeNode(w.keepsake);
+      if (ks) item.append(ks);
+      el.append(item);
     }
   });
   ctx.on('wishes', renderWishes);

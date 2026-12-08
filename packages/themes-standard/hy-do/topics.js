@@ -1,0 +1,2 @@
+const topic=(id,name,red,paper,ink,gold)=>({id,name,desc:`${name}: sắc lụa và khung nhũ đồng điệu.`,swatch:[red,paper,gold],themeColor:red,vars:{'--red':red,'--paper':paper,'--ink':ink,'--gold':gold,'--sh-accent':red,'--sh-accent-ink':paper,'--sh-bg':paper,'--sh-panel':paper,'--sh-surface':paper,'--sh-ink':ink,'--sh-foil':gold,'--sh-soft':'#dcc6b5'}});
+export const topics=[topic('hy-do','Hỷ đỏ','#78242d','#fff8ef','#45272a','#c59b68'),topic('ruou-vang','Rượu vang','#582637','#faf3ee','#482a35','#b9956a'),topic('son-chau','Son châu','#9c3a32','#fff7e8','#542d27','#b58a50')];

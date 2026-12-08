@@ -1,4 +1,6 @@
 // Kiểm tra dữ liệu khách gửi (hồi âm, lời chúc). Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
+import { sanitizeKeepsake } from './keepsake.js';
+
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
 export const isInviteSlug = slug => typeof slug === 'string' && SLUG.test(slug);
 
@@ -14,7 +16,7 @@ const clean = (v, max, { lines = false } = {}) => {
 const fail = error => ({ ok: false, error });
 
 /**
- * @typedef {{ type: 'wish', name: string, message: string }} GuestWish
+ * @typedef {{ type: 'wish', name: string, message: string, keepsake?: { stamp?: string, paths?: string[] } }} GuestWish
  * @typedef {{ type: 'rsvp', name: string, guestKey: string, attending: boolean, guests: number, side: string, events: string, note: string, wish: string }} GuestRsvp
  * @param {any} body
  * @returns {{ ok: true, value: GuestWish | GuestRsvp, error?: undefined } | { ok: false, error: string, value?: undefined }}
@@ -26,7 +28,9 @@ export function parseGuestInput(body) {
 
   if (body.type === 'wish') {
     const message = clean(body.message, 500, { lines: true });
-    return message ? { ok: true, value: { type: 'wish', name, message } } : fail('Thiếu lời chúc');
+    if (!message) return fail('Thiếu lời chúc');
+    const keepsake = sanitizeKeepsake(body.keepsake);
+    return { ok: true, value: { type: 'wish', name, message, ...(keepsake ? { keepsake } : {}) } };
   }
 
   if (body.type !== 'rsvp') return fail('Loại dữ liệu không hợp lệ');

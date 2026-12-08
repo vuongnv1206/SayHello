@@ -6,7 +6,9 @@
 |---|---|---|
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, dựng HTML trên máy chủ (`renderDocument`), bộ khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
-| `packages/themes/` | ESM + CSS + ảnh | 46 mẫu thiệp tự chứa (tất cả đều hỗ trợ thiệp báo hỷ) |
+| `packages/themes/` | ESM + CSS + ảnh | 22 mẫu Claude đã duyệt; kết hợp ba mẫu trong `themes-standard/` và ba mẫu factory trong `standard-kit/`, tổng 28 mẫu |
+| `packages/themes-standard/` | ESM + CSS | Ba mẫu đang hoàn thiện, tách nguồn khỏi bộ Claude |
+| `packages/standard-kit/` | ESM + CSS + asset chung | Layout/topic dùng chung cho ba mẫu Lụa Ngà |
 | `supabase/` | PostgreSQL 17 | 6 migration (hồi âm & lời chúc, thiệp cặp đôi, xem khách, nhận hồi âm riêng & xoá thiệp, đơn hàng & lượt xem, ảnh riêng & danh sách gửi khách); `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `db.test.mjs`, `preview-theme.mjs` và `e2e/` (tầng 1–4) |
 
@@ -20,7 +22,7 @@
 │   ├── public/
 │   │   ├── assets/music/                         # Nhạc nền (binh-minh, dao-buoc, hop-nhac)
 │   │   ├── posters/                              # Ảnh bìa từng mẫu (tests/make-posters.mjs)
-│   │   └── _e/                                   # Tự sinh: engine/, themes/, manifest.json
+│   │   └── _e/                                   # Tự sinh: engine/, themes/, standard-kit/, manifest.json
 │   └── src/
 │       ├── app/
 │       │   ├── page.tsx                          # Trang chủ / (điện thoại chạy thiệp thật, thử tên + lịch cưới)

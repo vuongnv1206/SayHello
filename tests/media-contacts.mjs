@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { readdirSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { discoverThemes, loadTheme } from './e2e/lib/registries.mjs';
 import sharp from 'sharp';
 import { createLocalDb, startGateway, LOCAL_KEY } from '../supabase/local.mjs';
 const WEB = join(process.cwd(), 'apps/web');
@@ -15,7 +15,8 @@ const db = await createLocalDb();
 const gateway = await startGateway(db, 0);
 const child = spawn(process.execPath, [NEXT, 'start', '-p', '3300'], { cwd: WEB, stdio: ['ignore', 'ignore', 'pipe'], env: {
   ...process.env, SUPABASE_URL: `http://127.0.0.1:${gateway.address().port}`, SUPABASE_SECRET_KEY: LOCAL_KEY,
-  SUPABASE_PUBLISHABLE_KEY: '', SITE_URL: '', PRICE_PER_INVITE: '499000', PRICE_PER_PREMIUM_INVITE: '799000',
+  SUPABASE_PUBLISHABLE_KEY: '', SITE_URL: '', PRICE_PER_INVITE: '299000', PRICE_PER_PREMIUM_INVITE: '499000', PRICE_PER_SIGNATURE_INVITE: '799000',
+  BG_REMOVE_PROVIDER: 'mock',
   PAYMENT_BANK_CODE: 'VCB', PAYMENT_ACCOUNT_NUMBER: '0000000000', PAYMENT_ACCOUNT_NAME: 'TEST',
 } });
 let browser, log = '', passed = 0;
@@ -58,6 +59,23 @@ try {
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/svg+xml' }, data: '<svg/>' })).status(), 415);
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: '<svg/>' })).status(), 400);
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: Buffer.alloc(4 * 1024 * 1024 + 1) })).status(), 413);
+  });
+  await step('tách nền AI 1 chạm: lưu cutout WebP alpha, chặn chủ khác và kiểm quota', async () => {
+    const aiSlug = 'ai-tach-nen';
+    assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers, data: form('hop-nhan', true) && { ...form('hop-nhan', true), slug: aiSlug } })).status(), 201);
+    const aiPhotos = `${BASE}/api/cua-toi/thiep/${aiSlug}/anh/`;
+    const aiCutout = `${aiPhotos}tach-nen/`;
+    assert.equal((await owner.request.post(`${aiPhotos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image })).status(), 201);
+    assert.equal((await other.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } })).status(), 404);
+    assert.equal((await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'album-1' } })).status(), 400);
+    for (let i = 0; i < 5; i++) {
+      const res = await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } });
+      assert.equal(res.status(), 201, await res.text());
+      const body = await res.json();
+      assert.equal(body.photo.slot, 'hero-cutout');
+    }
+    assert.equal((await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } })).status(), 429);
+    assert.equal((await owner.request.delete(`${BASE}/api/cua-toi/thiep/${aiSlug}/`, { headers, data: { confirm: aiSlug } })).status(), 200);
   });
   await step('biên payload: 100000 byte có escape và UTF-8; xoá ảnh qua UI với slug 64 ký tự', async () => {
     const slug = 'a'.repeat(64);
@@ -154,8 +172,8 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   });
   await step('mọi mẫu hiện hành dùng ảnh riêng và tính tiền đúng tier, mẫu thiếu phân loại không lọt giá thường', async () => {
-    for (const id of readdirSync('packages/themes')) {
-      const theme = (await import(pathToFileURL(join(process.cwd(), 'packages/themes', id, 'theme.js')))).default;
+    for (const entry of await discoverThemes()) {
+      const {id} = entry, theme = await loadTheme(entry);
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form(id, true) });
       assert.equal(saved.status(), 200, id);
       const html = await (await guest.request.get(`${BASE}/t/anh-rieng/`)).text();
@@ -163,7 +181,7 @@ try {
       assert.doesNotMatch(html, /"images\/anh\d+\.jpg"/, id);
       const order = await owner.request.post(`${BASE}/api/cua-toi/don-hang/`, { headers, data: { slug: 'anh-rieng' } });
       assert.equal(order.status(), 200, id);
-      assert.equal((await order.json()).amount, theme.tier === 'premium' ? 799000 : 499000, id);
+      assert.equal((await order.json()).amount, theme.tier === 'signature' ? 799000 : theme.tier === 'premium' ? 499000 : 299000, id);
     }
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 200);
     assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('hop-nhan', false) })).status(), 200);

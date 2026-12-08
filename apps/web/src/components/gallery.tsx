@@ -16,6 +16,7 @@ const CATEGORIES: [CategoryFilter, string, string][] = [
 
 export type GalleryItem = {
   id: string;
+  collection: "premium" | "standard" | "signature";
   name: string;
   tagline: string;
   verbLabel: string;
@@ -34,6 +35,12 @@ const FILTERS: [FilterId, string][] = [
   ["truyen-thong", "Nghi lễ truyền thống"],
   ["tuong-tac", "Kéo · Mài · Xoay"],
 ];
+
+const COLLECTION_LABELS: Record<GalleryItem["collection"], string> = {
+  standard: "Phân khúc Tiêu chuẩn",
+  premium: "Phân khúc Cao cấp",
+  signature: "Phân khúc Signature",
+};
 
 export const HANDOFF_STORAGE_KEY = "sayhello:chon-mau";
 
@@ -105,6 +112,7 @@ function CompareDialog({
           <div key={item.id} className="flex flex-col items-center rounded-2xl border border-[#F4EDE1]/10 bg-white/[0.02] p-5">
             <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} />
             <h3 className="mt-5 font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight">{item.name}</h3>
+            <p className="mt-2 text-[14px] text-[#D9A86C]">{COLLECTION_LABELS[item.collection]}</p>
             {item.verbLabel && (
               <p className="mt-1 text-[13px] uppercase tracking-[0.14em] text-[#D9A86C]">{item.verbLabel}</p>
             )}
@@ -136,6 +144,7 @@ const PAGE_SIZE = 12;
 export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const { names } = useNames();
   const [category, setCategory] = useState<CategoryFilter>("all");
+  const [collection, setCollection] = useState<"all" | "premium" | "standard" | "signature">("all");
   const [filter, setFilter] = useState<FilterId>("all");
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
@@ -144,8 +153,8 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [comparing, setComparing] = useState(false);
 
   const byCategory = useMemo(
-    () => (category === "all" ? themes : themes.filter((t) => t.category === category)),
-    [themes, category]
+    () => themes.filter(t => (collection === "all" || t.collection === collection) && (category === "all" || t.category === category)),
+    [themes, category, collection]
   );
 
   const visible = useMemo(
@@ -183,6 +192,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
   return (
     <>
+      <div className="mt-8 flex flex-wrap gap-3" role="group" aria-label="Bộ sản phẩm và mức giá">
+        {([['all','Tất cả'],['signature','Signature'],['premium','Cao cấp'],['standard','Tiêu chuẩn']] as const).map(([id,label]) => (
+          <button key={id} type="button" aria-pressed={collection === id} onClick={() => {setCollection(id);setPage(1);setShowAll(false);}} className={`min-h-[44px] rounded-full border px-5 py-2 ${collection === id ? 'border-[#D9A86C] bg-[#D9A86C]/15 text-[#F4EDE1]' : 'border-white/20 text-[#C9BCA6]'}`}>
+            {label} ({id === 'all' ? themes.length : themes.filter(t => t.collection === id).length})
+          </button>
+        ))}
+      </div>
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" role="group" aria-label="Danh mục mẫu thiệp">
         {CATEGORIES.map(([id, title, desc]) => {
           const count = id === "all" ? themes.length : themes.filter((t) => t.category === id).length;
@@ -284,6 +300,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                   </button>
                 </div>
                 <h3 className="font-[family-name:var(--font-serif)] text-[38px] font-medium leading-[1.05]">{entry.name}</h3>
+                <p className="text-[14px] font-medium text-[#D9A86C]">{COLLECTION_LABELS[entry.collection]}</p>
                 {entry.verbLabel && (
                   <p className="text-[13px] uppercase tracking-[0.14em] text-[#E9DFCD]">{entry.verbLabel}</p>
                 )}

@@ -20,6 +20,7 @@ export default function CreatePage() {
     .map((entry) => ({
       id: entry.id,
       name: entry.theme.name,
+      tier: entry.theme.tier as "basic" | "premium" | "signature",
       poster: existsSync(join(process.cwd(), "public", "posters", `${entry.id}.jpg`)) ? `/posters/${entry.id}.jpg` : entry.preview,
       hasAnnounce: Boolean(entry.theme.announce),
       category: (entry.theme.category || "doc-ban") as ThemeCategory,

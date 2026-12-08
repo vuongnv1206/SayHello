@@ -61,7 +61,7 @@ export function GuestView() {
     win.document.write(
       guestbookSheet(
         slug,
-        visibleWishes.map((w) => ({ name: w.name, message: w.message, time: formatTime(w.created_at) }))
+        visibleWishes.map((w) => ({ name: w.name, message: w.message, time: formatTime(w.created_at), keepsake: w.keepsake }))
       )
     );
     win.document.close();

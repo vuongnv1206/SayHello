@@ -5,7 +5,7 @@
 // vì thế nằm trong ẩn dụ của mẫu, còn core chỉ kiểm tra đủ hay thiếu.
 
 export const LAYOUTS = ['scroll', 'pager', 'stage', 'hub', 'chat', 'folio', 'lookbook', 'deck', 'split', 'custom'];
-export const TIERS = ['basic', 'premium', 'cinematic'];
+export const TIERS = ['basic', 'premium', 'signature'];
 export const CATEGORIES = ['doc-ban', 'hien-dai'];
 export const SCENE_KINDS = ['gate', 'content', 'finale'];
 // Tính năng mà khách cần. 'required' nghĩa là thiệp phải có chỗ cho nó, nếu mẫu quên thì core chèn ngăn kéo mặc định.

@@ -43,8 +43,25 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
     } catch (e) { setError(e instanceof Error ? e.message : "Chưa xoá được ảnh"); }
     finally { setBusy(""); }
   }
+  async function aiCutout(sourceSlot: string) {
+    setBusy(`${sourceSlot}-ai`); setError("");
+    try {
+      const response = await fetch(`/api/cua-toi/thiep/${slug}/anh/tach-nen/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sourceSlot }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setPhotos((list) => [...list.filter((p) => p.slot !== data.photo.slot), data.photo]);
+      onChange();
+    } catch (e) { setError(e instanceof Error ? e.message : "Chưa tách nền được ảnh"); }
+    finally { setBusy(""); }
+  }
+  const AI_SOURCES = new Set(["hero", "groom", "bride"]);
   const renderSlots = (list: string[][]) => list.map(([slot, name]) => {
         const photo = photos.find((p) => p.slot === slot);
+        const cutout = AI_SOURCES.has(slot) ? photos.find((p) => p.slot === `${slot}-cutout`) : undefined;
         return <div key={slot} className={subCard}>
           <label htmlFor={`photo-${slot}`} className={label}>{name}</label>
           {photo && <>
@@ -52,7 +69,21 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
             <img src={photo.url} alt={name} className="mb-3 max-h-64 max-w-full rounded-xl object-contain" />
           </>}
           <input id={`photo-${slot}`} type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busy || !loaded} className={field} onChange={(e) => { const file = e.target.files?.[0]; if (file) void upload(slot, file); e.target.value = ""; }} />
-          {photo && <button type="button" className={`${ghost} mt-2`} disabled={!!busy} onClick={() => remove(photo)}>Gỡ {name.toLowerCase()}</button>}
+          <div className="mt-2 flex flex-wrap gap-2">
+            {photo && AI_SOURCES.has(slot) && (
+              <button type="button" className={ghost} disabled={!!busy} onClick={() => aiCutout(slot)}>
+                {busy === `${slot}-ai` ? "AI đang tách nền…" : cutout ? "Tách nền AI lại (2.5D)" : "Tách nền AI (2.5D)"}
+              </button>
+            )}
+            {photo && <button type="button" className={ghost} disabled={!!busy} onClick={() => remove(photo)}>Gỡ {name.toLowerCase()}</button>}
+          </div>
+          {cutout && (
+            <div className="mt-3 rounded-xl border border-[#D9A86C]/25 bg-black/25 p-2.5">
+              <p className="mb-1.5 text-[13px] text-[#D9A86C]">Bản tách nền 2.5D sẵn sàng:</p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ảnh cutout phục vụ qua API kiểm tra quyền */}
+              <img src={cutout.url} alt={`${name} tách nền`} className="max-h-36 max-w-full rounded-lg object-contain" />
+            </div>
+          )}
           {busy === slot && <p role="status">Đang lưu ảnh…</p>}
         </div>;
       });

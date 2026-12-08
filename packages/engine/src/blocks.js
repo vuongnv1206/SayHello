@@ -4,6 +4,7 @@
 //   wish: name, message
 import { html, br } from './html.js';
 import { fmt, parts } from './date.js';
+import { KEEPSAKE_STAMPS } from './keepsake.js';
 
 // Ô ghi chú mặc định gập lại cho form gọn; mẫu đặt nhãn riêng (vd. xin bài hát) thì để mở
 function noteField(label, placeholder) {
@@ -44,13 +45,22 @@ export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, not
   </form>`;
 }
 
-export function wishForm(ctx, { submit, placeholder, cls = '' } = {}) {
+export function wishForm(ctx, { submit, placeholder, cls = '', keepsake } = {}) {
   const { say } = ctx;
+  const allowKeepsake = keepsake ?? ctx.theme?.tier === 'signature';
   return html`
   <form class="sh-form ${cls}${isClosed(ctx) ? ' is-closed' : ''}" data-sh="wish" novalidate>
     ${closedNote(ctx)}
     <label class="sh-field"><span>${say('namePh')}</span><input name="name" required maxlength="60" autocomplete="name" data-guest-value></label>
     <label class="sh-field"><span>Lời chúc</span><textarea name="message" required maxlength="500" rows="3" placeholder="${placeholder || say('wishPh')}"></textarea></label>
+    ${allowKeepsake ? html`<div class="sh-keepsake-pad" data-sh="keepsake">
+      <div class="sh-keepsake-head"><span>Ký tên &amp; dấu lưu niệm (tuỳ chọn)</span><button type="button" class="sh-keepsake-clear" data-sh="keepsake-clear">Xoá nét</button></div>
+      <canvas aria-label="Bảng ký tên tay lưu niệm"></canvas>
+      <div class="sh-keepsake-stamps" role="radiogroup" aria-label="Chọn dấu lưu niệm">
+        ${KEEPSAKE_STAMPS.map(([id, label], i) => html`<label><input type="radio" name="keepsake-stamp" value="${id}"${i === 0 ? ' checked' : ''}><span>${label}</span></label>`)}
+      </div>
+      <input type="hidden" name="keepsake" value="">
+    </div>` : ''}
     <button class="sh-btn" type="submit">${submit || say('submitWish')}</button>
     <p class="sh-msg" role="status" aria-live="polite"></p>
   </form>`;

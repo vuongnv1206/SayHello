@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './e2e/lib/registries.mjs';
+import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../packages/standard-kit/src/index.js';
 import { createSafeContext, ensureQuickOpenVisible, launchBrowser, openGate, runGateRitual } from './e2e/lib/browser.mjs';
 import {
   assertCoverGateTiming, assertFiveSecondDiscoverability, assertNoHorizontalOverflow, assertReadableVietnameseText,
@@ -17,11 +18,15 @@ if (!dirArg) {
   console.log('Dùng: node tests/preview-theme.mjs <thư mục mẫu> [--shots <thư mục>]');
   process.exit(1);
 }
-const dir = resolve(dirArg);
+const kitId = dirArg === '--theme' ? rest.shift() : '';
+const kitEntry = kitId ? STANDARD_CATALOG.find(entry => entry.id === kitId) : null;
+if (kitId && !kitEntry) throw new Error(`Không có mẫu standard-kit: ${kitId}`);
+const dir = resolve(kitEntry ? join(ROOT, 'packages/standard-kit') : dirArg);
 const shotsDir = rest[0] === '--shots' ? resolve(rest[1]) : '';
 const { renderDocument } = await import(pathToFileURL(join(ROOT, 'packages', 'engine', 'src', 'index.js')).href);
-const theme = (await import(pathToFileURL(join(dir, 'theme.js')).href)).default;
-const demo = JSON.parse(readFileSync(join(dir, 'demo.json'), 'utf8'));
+const theme = kitEntry ? STANDARD_THEMES[kitId] : (await import(pathToFileURL(join(dir, 'theme.js')).href)).default;
+const demo = kitEntry ? STANDARD_DEMOS[kitId] : JSON.parse(readFileSync(join(dir, 'demo.json'), 'utf8'));
+const themeSource = kitEntry ? '' : readFileSync(join(dir, 'theme.js'), 'utf8');
 const id = theme.id;
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
@@ -29,6 +34,8 @@ const MOUNTS = [
   ['/_e/engine/', join(ROOT, 'packages', 'engine', 'src')],
   [`/_e/themes/${id}/`, dir],
   ['/assets/', join(ROOT, 'apps', 'web', 'public', 'assets')],
+  ['/_e/standard-kit/assets/', join(ROOT, 'packages/standard-kit/assets')],
+  ['/_e/standard-kit/', join(ROOT, 'packages/standard-kit/src')],
 ];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -38,6 +45,8 @@ const server = http.createServer((req, res) => {
     return send(200, TYPES['.html'], renderDocument(theme, demo, { assetBase: `/_e/themes/${id}/`, themeUrl: `/_e/themes/${id}/`, topic }));
   }
   if (url.pathname === '/favicon.ico') return send(204, 'image/x-icon', '');
+  if (kitEntry && url.pathname === `/_e/themes/${id}/theme.js`) return send(200, TYPES['.js'], `import {getStandardTheme} from '@sayhello/standard-kit';export default getStandardTheme(${JSON.stringify(id)});`);
+  if (kitEntry && url.pathname === `/_e/themes/${id}/theme.css`) return send(200, TYPES['.css'], `@import "/_e/standard-kit/layouts/${kitEntry.layoutId}.css";`);
   for (const [prefix, base] of MOUNTS) {
     if (!url.pathname.startsWith(prefix)) continue;
     const file = resolve(base, decodeURIComponent(url.pathname.slice(prefix.length)));
@@ -134,11 +143,32 @@ for (const topic of topics) {
     await assertNoHorizontalOverflow(page, 'bản nhẹ');
   });
 }
-await check('nhóm khách ?n=nha-gai', VIEWPORTS[1], async page => {
-  await go(page, 'n=nha-gai&open=1');
+const sampleGroup = (demo.guestGroups || []).find(group => group.id && (group.greeting || group.note));
+if (sampleGroup) await check(`nhóm khách ?n=${sampleGroup.id}`, VIEWPORTS[1], async page => {
+  await go(page, `n=${encodeURIComponent(sampleGroup.id)}&open=1`);
   if (await page.$eval('[data-sh="group-note"]', el => el.hidden).catch(() => true)) throw new Error('không hiện lời nhắn nhóm khách');
+  const note = await page.locator('[data-sh="group-note"] p').textContent();
+  if (note !== [sampleGroup.greeting,sampleGroup.note].filter(Boolean).join(' · ')) throw new Error('lời nhắn nhóm không đúng dữ liệu');
 });
-if (await (async () => readFileSync(join(dir, 'theme.js'), 'utf8').includes('data-ritual'))()) {
+if (id === 'cuon-phim') await check('trình xem ảnh cưới của engine', VIEWPORTS[1], async page => {
+  await go(page, 'tier=standard');
+  await openGate(page);
+  const photoOrder = [...new Set([demo.images.hero, demo.images.groom, demo.images.bride, ...(demo.images.album || []), demo.images.thanks].filter(Boolean))];
+  const total = photoOrder.length;
+  const firstAlbumPhoto = photoOrder.indexOf(demo.images.album[2]) + 1;
+  const mainPhoto = page.locator('.sh-scene[data-album] .sh-album-lon');
+  await mainPhoto.scrollIntoViewIfNeeded();
+  await mainPhoto.click();
+  const viewer = page.locator('dialog.sh-xem[open]');
+  await viewer.waitFor({ state: 'visible' });
+  const actual = await viewer.locator('.sh-xem-dem').textContent();
+  if (actual !== `${firstAlbumPhoto} / ${total}`) throw new Error(`trình xem báo "${actual}"; ảnh album đầu phải là ${firstAlbumPhoto}/${total}`);
+  await viewer.locator('.sh-xem-toi').click();
+  if (await viewer.locator('.sh-xem-dem').textContent() !== `${firstAlbumPhoto + 1} / ${total}`) throw new Error('nút xem ảnh tiếp theo không hoạt động');
+  await page.keyboard.press('Escape');
+  await viewer.waitFor({ state: 'hidden' });
+});
+if (themeSource.includes('data-ritual')) {
   await check('đi hết nghi thức mở', VIEWPORTS[1], async page => { await go(page, 'tier=standard'); await runGateRitual(page); });
 }
 

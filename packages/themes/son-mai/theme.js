@@ -346,7 +346,7 @@ export default defineTheme({
   id: 'son-mai',
   name: 'Sơn Mài',
   version: '1.0.0',
-  tier: 'premium',
+  tier: 'signature',
   layout: 'custom',
   voice: 'trang-trong',
   themeColor: '#0a0503',

@@ -308,7 +308,7 @@ export default defineTheme({
   id: 'khan-voan',
   name: 'Khăn Voan',
   version: '2.0.0',
-  tier: 'premium',
+  tier: 'signature',
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#e9c4c0',

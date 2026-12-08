@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { discoverThemes } from './e2e/lib/registries.mjs';
 import { createLocalDb, startGateway, LOCAL_KEY } from '../supabase/local.mjs';
 
 const WEB = join(fileURLToPath(new URL('..', import.meta.url)), 'apps', 'web');
@@ -106,6 +107,14 @@ try {
 
   await step('tạo thiệp bằng giao diện: chọn mẫu, điền thông tin, địa chỉ tự gợi ý', async () => {
     await ownerPage.goto(`${BASE}/tao-thiep/`);
+    const quality = ownerPage.getByRole('group', { name: 'Phân hạng chất lượng' });
+    const catalog = await discoverThemes();
+    for (const [tier, title] of [['basic', 'Tiêu chuẩn'], ['premium', 'Cao cấp'], ['signature', 'Signature']]) {
+      await quality.getByRole('button', { name: new RegExp(`^${title}`) }).click();
+      const visibleIds = await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(input => input.value).sort());
+      assert.deepEqual(visibleIds, catalog.filter(entry => entry.tier === tier).map(entry => entry.id).sort(), `Bộ lọc ${title} phải theo phân hạng từng mẫu`);
+    }
+    await quality.getByRole('button', { name: /^Tất cả hạng/ }).click();
     await ownerPage.locator('input[name=theme][value=hy-khoi]').waitFor({ state: 'attached' });
     await ownerPage.locator('label:has(input[name=theme][value=hy-khoi])').click();
     await ownerPage.fill('#groom', 'Nhật Minh');

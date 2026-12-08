@@ -188,7 +188,7 @@ export default defineTheme({
   id: 'theu-tay',
   name: 'Thêu Tay',
   version: '1.0.0',
-  tier: 'premium',
+  tier: 'signature',
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#ede3d2',

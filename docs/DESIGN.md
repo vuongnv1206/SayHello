@@ -6,10 +6,22 @@ Theo yêu cầu mới của chủ dự án, mẫu **Thanh lịch** và mẫu **�
 
 | Nhánh | Trọng tâm đánh giá | Điểm nhấn phù hợp |
 |---|---|---|
-| Thanh lịch | Chất lượng ảnh, kiểu chữ, khoảng thở, chất liệu giấy/vải, lịch và cách đọc quen thuộc | Mở nhẹ, khung ảnh đẹp, ép kim, ảnh tràn khung có chọn lọc; không cần một trò tương tác hoặc vật 3D |
-| Đặc sắc | Vật chủ đạo có khối/chất liệu, nghi thức mở riêng, mạch xuyên thiệp và bố cục riêng | Tương tác gắn với chủ đề, chuyển cảnh có ý nghĩa và có cách mở nhanh |
+| Thanh lịch | Ảnh cưới phong phú, kiểu chữ, chất liệu, trang trí được trau chuốt, lịch rõ ràng | Album và trình xem đầy đủ; chuyển cảnh, hover/tilt, phản hồi chạm, cánh hoa theo tông màu; ảnh tràn khung có chọn lọc |
+| Đặc sắc | Bố cục, chất liệu và tương tác có dấu ấn riêng, ảnh cưới và thông tin vẫn dẫn dắt | Cùng sàn tính năng với Thanh lịch; có thể thêm chiều sâu/nghi thức mở và chuyển động phong phú hơn, luôn có mở nhanh |
 
-Cả hai dùng cùng chuẩn chữ, tương phản, dữ liệu, biểu mẫu và ảnh người mua. Thanh lịch không đồng nghĩa ít màu, chỉ nền trắng, chất lượng thấp hoặc thiếu tính năng. Đỏ truyền thống cũng có thể thanh lịch. Yêu cầu mạch chuyện/tương tác đặc trưng ở các tài liệu cũ được áp đầy đủ cho nhánh Đặc sắc, không ép lên mọi mẫu Thanh lịch.
+Cả hai dùng cùng chuẩn chữ, tương phản, dữ liệu, biểu mẫu và ảnh người mua. **Thanh lịch không phải đơn giản/rút gọn:** vẫn phải đầy đặn, nhiều ảnh, album và trình xem ảnh, animation và tương tác tinh tế như 22 mẫu đầu. Đỏ truyền thống cũng có thể thanh lịch.
+
+**Điều chỉnh theo góp ý chủ dự án 07/12/2026:** tông màu, ảnh, chất liệu và chuyển động tạo phong cách; không bắt buộc dựng câu chuyện liên quan đến tên mẫu ở cả hai nhánh. Nội dung kể chuyện chỉ xuất hiện khi cặp đôi cung cấp, không tự viết chuyện uống trà/đi biển/cà phê để lấp chỗ. Yêu cầu này thay thế các ràng buộc mạch chuyện bắt buộc trong kế hoạch remake cũ và hướng dẫn HOC-THIET-KE. Học đủ album/trình xem của 22 mẫu đầu rồi sáng tạo thêm cách trình bày, không cắt tính năng để tạo vẻ thanh lịch.
+
+**Đồng bộ bộ hành vi đã duyệt:** remake dùng trực tiếp `renderDocument()` + `client/runtime.js`; album/trình xem dùng `client/photos.js` và `base.css`, hoa rơi dùng `ambient()`, chuột/chạm/va chạm dùng `touchFx()` qua runtime, hover dùng `hoverFx()`, chuyển động cuộn dùng `reveal()`/`perform()`. Không tự viết một bộ tương đương cho prototype hoặc sao chép các module thành bản riêng. Sáng tạo ở bố cục, phối màu/chất liệu và phối các helper/hook đã có. Thay đổi hành vi dùng chung phải làm trong engine và kiểm thử ảnh hưởng tới 22 mẫu, không để một mẫu có viewer/công tắc hiệu ứng lệch khỏi phần còn lại.
+
+### Chuẩn nội dung và mức nâng cấp thiết kế
+
+Chủ dự án xác nhận [Tháng Trắng](https://thiepcuoithangtrang.web.app/) là mốc phù hợp về **nội dung và luồng đọc**. Đối chiếu các nhóm nội dung: bìa/lời mời, hai họ và cặp đôi, ngày giờ/các buổi lễ, địa điểm/bản đồ, lịch/đếm ngược, ảnh lớn rải trong trang, album/trình xem, hồi âm, lời chúc, mừng cưới và phần kết cảm ơn. Số ảnh và số buổi lễ phụ thuộc dữ liệu cặp đôi; câu chuyện chỉ có khi được cung cấp. Không đưa tên, ảnh hay tài khoản thật từ trang tham khảo vào mã mẫu.
+
+Thiết kế remake phải nâng mức hoàn thiện so với mốc tham khảo: bố cục ảnh và hệ chữ riêng, phối màu có nhịp sáng/đậm, vật liệu và mép khung có chiều sâu, trang trí được vẽ/chọn có chủ đích, chuyển cảnh liền mạch bằng engine chung. Không coi việc đổi màu hay thêm hạt là đủ khác biệt. Giữ đầy đủ nội dung và chức năng khi chuyển giữa Thanh lịch/Đặc sắc.
+
+Hai hướng đang thử: **Hỷ Đỏ** dùng gấm đỏ trầm, nét hoa ép kim và khung chân dung nổi; **Ấm Trà** dùng ngọc sâu, giấy cotton nhiều lớp và khung ảnh vòm. Ảnh, lời mời và lịch luôn rõ; phong bao quà mừng và album vẫn cùng cơ chế đã duyệt.
 
 ### Pattern ảnh nhân vật tràn khung
 
@@ -110,3 +122,15 @@ Mọi mẫu thiệp mới phải vượt qua **cổng hiệu quả H1–H7** tr�
 - **Phép thử Bịt logo & Hai giây:** Đặt 3 mẫu cạnh nhau ở chế độ đen trắng làm mờ nhẹ vẫn phân biệt được nhờ bố cục và chất liệu chứ không chỉ đổi màu.
 
 *(Danh mục chi tiết 24 mẫu hiện hành, bộ lọc chống sến và rubric nhị phân 4 tiêu chí xem tại `docs/TEMPLATES-AND-TOPICS.md`.)*
+
+## Phân loại sản phẩm theo nguồn và chất lượng
+
+| Bộ | Nguồn thực hiện | Thư mục chính | Giá | Trạng thái |
+|---|---|---|---|---|
+| Cao cấp | Claude, 22 mẫu chủ dự án đã duyệt | `packages/themes/` | `premium` → `PRICE_PER_PREMIUM_INVITE` | Giữ bộ 22 mẫu gốc |
+| Tiêu chuẩn | Codex / Antigravity, 3 mẫu đang hoàn thiện | `packages/themes-standard/` | `basic` → `PRICE_PER_INVITE` | Không gộp với bộ Claude; cần hoàn thiện ảnh và kiểm tra tích hợp |
+| Đang làm | Các mẫu chưa đạt | `packages/themes-wip/` | Không niêm yết | Không quét vào danh mục bán |
+
+Quyết định chủ dự án (08/12): 22 mẫu Claude là bộ Cao cấp đã duyệt. Mẫu Codex/Antigravity ở thư mục riêng và giá thấp hơn. Không suy giá từ phong cách Thanh lịch/Đặc sắc. Chọn ảnh theo nội dung cưới, cùng tông; không tái sử dụng ảnh tuỳ tiện để đủ số lượng. Thiếu bộ phù hợp thì tạo bộ mới nhất quán.
+
+**Làm rõ từ chủ dự án:** 22 mẫu Claude ở hạng cao cấp vì đẹp và hoàn thiện hơn, không phải vì tác giả hay thư mục. Các mẫu còn lại hiện ở hạng tiêu chuẩn vì chưa đạt mức đó. Thay đổi hạng sau khi nâng cấp phải dựa trên chất lượng thực tế và được chủ dự án duyệt. Không tự đổi giá theo thao tác chuyển thư mục.

@@ -8,14 +8,14 @@ import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 import type { ThemeCategory } from "@/lib/theme-types";
 
-export type ThemeChoice = { id: string; name: string; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
+export type ThemeChoice = { id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
-    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { rsvpLead?: string; thanks?: string };
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; musicStart?: number; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
@@ -94,9 +94,10 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
   const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
   const [themeCategory, setThemeCategory] = useState<"all" | ThemeCategory>("all");
+  const [qualityTier, setQualityTier] = useState<"all" | "basic" | "premium" | "signature">("all");
   const filteredThemes = useMemo(
-    () => (themeCategory === "all" ? themes : themes.filter((t) => (t.category || "doc-ban") === themeCategory)),
-    [themes, themeCategory]
+    () => themes.filter(t => (qualityTier === "all" || t.tier === qualityTier) && (themeCategory === "all" || (t.category || "doc-ban") === themeCategory)),
+    [themes, themeCategory, qualityTier]
   );
   const [theme, setTheme] = useState(themes[0]?.id || "");
   const [palette, setPalette] = useState("");
@@ -109,6 +110,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
   const [hasFamilies, setHasFamilies] = useState(false); // thiệp đang sửa đã có gia đình thì mở sẵn ngăn
   const [voice, setVoice] = useState("");
   const [music, setMusic] = useState("");
+  const [musicStart, setMusicStart] = useState(0);
   const [effects, setEffects] = useState(true);
   const [fxPreset, setFxPreset] = useState("auto");
   const [revealStyle, setRevealStyle] = useState("auto");
@@ -176,6 +178,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
           setHasFamilies(!!item.content.families?.length);
           setVoice(item.content.voice || "");
           setMusic(item.content.music || "");
+          setMusicStart(Number(item.content.musicStart || 0));
           setEffects(item.content.effects !== false);
           setFxPreset(item.content.fxPreset || "auto");
           setRevealStyle(item.content.revealStyle || "auto");
@@ -244,6 +247,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
           if (Array.isArray(d.families) && d.families.length === 2) setFamilies(d.families);
           if (typeof d.voice === "string") setVoice(d.voice);
           if (typeof d.music === "string") setMusic(d.music);
+          if (typeof d.musicStart === "number") setMusicStart(d.musicStart);
           if (typeof d.effects === "boolean") setEffects(d.effects);
           if (typeof d.rsvpLead === "string") setRsvpLead(d.rsvpLead);
           if (typeof d.thanks === "string") setThanks(d.thanks);
@@ -267,12 +271,12 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
       try {
         window.localStorage.setItem(
           DRAFT_KEY,
-          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, effects, rsvpLead, thanks, city, events, main, accounts })
+          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, rsvpLead, thanks, city, events, main, accounts })
         );
       } catch { /* bỏ qua */ }
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, effects, rsvpLead, thanks, city, events, main, accounts]);
+  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, rsvpLead, thanks, city, events, main, accounts]);
 
   function clearDraft() {
     try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* bỏ qua */ }
@@ -286,6 +290,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
     setFamilies(blankFamilies());
     setVoice("");
     setMusic("");
+    setMusicStart(0);
     setEffects(true);
     setRsvpLead("");
     setThanks("");
@@ -306,18 +311,18 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
       setPlayingTrack(false);
       return;
     }
-    audio.currentTime = 0;
+    audio.currentTime = musicStart > 0 ? musicStart : 0;
     audio.play().then(() => setPlayingTrack(true)).catch(() => setPlayingTrack(false));
   }
 
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
       photoSlug: editing || undefined, photoRevision,
-      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events,
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
+    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -340,7 +345,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, effects, fxPreset, revealStyle, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -383,6 +388,13 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
         )}
       <section aria-labelledby="h-mau">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Phân hạng chất lượng">
+          {([['all','Tất cả hạng'],['signature','Signature'],['premium','Cao cấp'],['basic','Tiêu chuẩn']] as const).map(([id,title]) => (
+            <button key={id} type="button" aria-pressed={qualityTier === id} onClick={() => setQualityTier(id)} className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[14px] ${qualityTier === id ? 'border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]' : 'border-[#F4EDE1]/20 text-[#C9BCA6]'}`}>
+              {title} ({id === 'all' ? themes.length : themes.filter(t => t.tier === id).length})
+            </button>
+          ))}
+        </div>
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Danh mục mẫu">
           {([["all", "Tất cả"], ["doc-ban", "Độc bản & Sáng tạo"], ["hien-dai", "Hiện đại & Thanh lịch"]] as const).map(([cid, clabel]) => {
             const cCount = cid === "all" ? themes.length : themes.filter((t) => (t.category || "doc-ban") === cid).length;
@@ -439,6 +451,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
                 <span className={`mt-2.5 block px-1 pb-1 text-[14px] font-medium leading-tight ${active ? "text-[#D9A86C]" : "text-[#F4EDE1]"}`}>
                   {t.name}
                 </span>
+                <span className="block px-1 pb-2 text-[13px] text-[#C9BCA6]">{t.tier === 'premium' ? 'Cao cấp' : 'Tiêu chuẩn'}</span>
                 <span
                   aria-hidden="true"
                   className={`absolute right-3.5 top-3.5 grid h-6 w-6 place-items-center rounded-full bg-[#D9A86C] text-[13px] font-bold text-[#1A140F] shadow-md ${active ? "" : "hidden"}`}
@@ -792,6 +805,22 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
                 </>
               )}
             </div>
+            {music && music !== "off" && (
+              <div className="mt-2.5 flex items-center gap-3 text-[13px] text-[#C9BCA6]">
+                <label htmlFor="music-start" className="shrink-0">Bắt đầu điệp khúc (giây):</label>
+                <input
+                  id="music-start"
+                  type="range"
+                  min={0}
+                  max={120}
+                  step={5}
+                  value={musicStart}
+                  onChange={(e) => setMusicStart(Number(e.target.value))}
+                  className="w-full accent-[#D9A86C]"
+                />
+                <span className="w-10 text-right font-mono text-[#D9A86C]">{musicStart}s</span>
+              </div>
+            )}
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>

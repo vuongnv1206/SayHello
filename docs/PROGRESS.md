@@ -4,16 +4,40 @@
 
 ---
 
-## 1. Hiện trạng (07/12/2026)
+## 1. Hiện trạng (08/12/2026)
 
-- **Nhánh duy nhất:** `main` (monorepo Next.js `16.4.6` + `@sayhello/engine` + **22 mẫu chuẩn** trong `packages/themes/`; 24 mẫu #23–#46 đang nằm ở `packages/themes-wip/` để thiết kế lại).
-- **Phân loại giá (`theme.tier`):** `1 basic` / `21 premium` (trên 22 mẫu hiện hành), đọc trực tiếp từ registry, chặn thiếu `tier` khi sync/build.
+- **Chỉ đạo mới về phân loại:** 22 mẫu Claude giữ tại `packages/themes/` và giá Premium; ba mẫu Codex/Antigravity chuyển sang `packages/themes-standard/` và giá tiêu chuẩn. Registry dùng chung `packages/theme-catalog.mjs`, không quét WIP. Giá lấy từ `theme.tier` của từng mẫu theo đánh giá chất lượng; thư mục chỉ quản lý nguồn. Đã thêm bộ lọc và nhãn giá trên gallery.
+- **Dọn bản trùng:** đã xoá từng file mã của prototype remake Ấm Trà/Hỷ Đỏ, server preview riêng và các bản mã WIP trùng của ba mẫu đã tích hợp. Chỉ bản trong `packages/themes-standard/` là nguồn chính. Thư mục/ảnh dư chưa xoá hết do lệnh xoá thư mục bị công cụ chặn (blocked by policy); công cụ sinh asset cần rà riêng trước khi dọn.
+- **Ảnh mẫu Giấy Ngà đã thay bộ mới:** chín ảnh minh hoạ AI cùng cặp đôi/trang phục/bối cảnh/tông kem-ngà; đã xem từng ảnh và gán đúng vai trò. WebP tổng khoảng 1,1 MB tại `apps/web/public/assets/anh-cuoi/giay-nga/`; Giấy Ngà và ba mẫu Lụa Ngà dùng chung bộ ảnh, không nhân bản. Demo không tham chiếu minh hoạ cũ. Đạt 16 test hợp đồng/dữ liệu/ảnh và preview 13/13 nhóm trên ba phối × 320/390/1440px, bản nhẹ và nhóm khách thật. Đã sửa CSS ghi đè màu chủ đề. Đây chưa phải chủ dự án duyệt nâng hạng.
+
+- Chủ dự án đã duyệt hướng hai prototype Ấm Trà/Hỷ Đỏ và cho triển khai các ý tưởng còn lại có sàng lọc theo chủ đề cưới. Đã phân loại 24 ứng viên: 12 ưu tiên, 9 cần chỉnh hướng, 3 đã xoá theo yêu cầu chủ dự án (`phin-ca-phe`, `mua-lan`, `ve-cao`); chi tiết và điều kiện ở TASKS.md. Đây là quyết định phạm vi triển khai, chưa phải 21 mẫu đã hoàn thành hoặc đã phát hành.
+
+- **Nhánh duy nhất:** `main`. Có 28 mẫu nguồn: 22 Claude, ba `themes-standard`, ba `standard-kit`; còn 18 mẫu WIP chưa tích hợp. Ba bản mã WIP trùng đã xoá; tài nguyên nhị phân dư vẫn chờ dọn.
+- **Phân loại giá (`theme.tier`):** `6 basic` / `22 premium`, dựa trên đánh giá chất lượng từng mẫu; thư mục và tác giả chỉ ghi nguồn.
 - **Database:** `6` migration trong `supabase/migrations/` (cần áp migration thứ 6 `20261207033705_anh_cuoi_va_danh_sach_gui_khach.sql` lên Supabase thật trước khi deploy).
 - **CI/CD:** Đã đồng bộ `package-lock.json` để sửa lỗi `npm ci` thiếu các gói `@sayhello/theme-*` trên GitHub Actions; đã thêm `npm run test:media` vào `.github/workflows/check.yml`.
 
 ---
 
 ## 2. Kết quả kiểm thử & Lỗi đã biết
+
+### Bản phác remake Ấm Trà / Hỷ Đỏ (07/12/2026)
+
+- **Báo Chí đã tích hợp nguồn local tại `packages/themes-standard/bao-chi/`, chưa phát hành (08/12):** chuyển từ trang tin giả sang ấn phẩm cưới giấy ngà/chữ lớn, bỏ mã vạch, tin độc quyền và nhãn độc giả. Hai cảnh ảnh trước album, album/viewer và hiệu ứng engine chung, phong bao tương tác; ba phối giấy/mực. Đạt 15 ca hợp đồng/dữ liệu/route tương thích, 12 nhóm smoke (ba màn hình × ba mức chuyển động và ba ca nhóm khách), chín tổ hợp phối màu/màn hình không tràn ngang. Đã xem ảnh bìa render. Đã đạt 12 ca cutout/viewer, ba ca tên dài và sáu ca phong bao/đổi tài khoản/QR tải thật/tên khách/clipboard dự phòng ở 320/390/1440px × lite/standard. Đã sửa CSS ghi đè hidden khiến hai tài khoản cùng hiện. Đạt kiểm tra catalog; ảnh xem trước chụp từ render thật. Chưa sync/build Báo Chí, chưa push.
+
+
+
+- **Hỷ Đỏ đã đưa vào danh mục nguồn local tại `packages/themes-standard/hy-do/`, chưa phát hành (08/12):** giữ thiết kế lụa đỏ/hoa nét vàng của bản duyệt; thêm ba phối Hỷ Đỏ/Rượu Vang/Son Châu, dữ liệu động tên/thứ tự/hai họ/sự kiện/khách, hai cảnh ảnh trước album và phong bao dùng engine chung. Cutout chỉ dùng ảnh tách nền được cung cấp, thiếu thì hiển thị ảnh thường. Đạt 15 ca hợp đồng/dữ liệu/tương thích route cũ và kiểm tra trình duyệt 12 ca cutout/fallback/viewer, ba ca tên dài 320/375/390px. Smoke riêng Hỷ Đỏ đã đạt 12 nhóm (ba màn hình × ba mức chuyển động và ba nhóm khách); ba phối màu đạt chín tổ hợp màn hình. Đã chỉnh nhịp chữ tên đầy đủ trên mobile sau khi xem ảnh render; lượt smoke sau chỉnh tiếp tục đạt đủ 12 nhóm. Ảnh xem trước chụp từ bản render thật; kiểm tra catalog đạt. Đã sync/build 24 mẫu; npm test (bao gồm test dữ liệu mới), lint và typecheck đều đạt. Smoke tích hợp 24 mẫu đang chạy, chưa push.
+
+- **Ấm Trà đã đưa vào danh mục local tại `packages/themes-standard/am-tra/`, chưa phát hành:** dữ liệu tên/thứ tự/hai họ, nhiều buổi lễ/nhóm khách, lời hồi âm/cảm ơn, hai cảnh ảnh trước album và phong bao QR/copy dùng engine chung. Ba phối Trà Sen/Bạch Trà/Hồng Trà đổi cả bộ ấm/chén. Ảnh xem trước được chụp từ bản render thật. Kiểm tra riêng đạt 13 ca hợp đồng/dữ liệu, 12 ca cutout/fallback/viewer và ba ca tên dài ở 320/375/390px; bộ cutout kiểm tra trực tiếp bản trong `packages/themes/` và xác nhận chén không nghiêng ở lite. `npm test`, build, lint, typecheck, test:api, test:couple và test:media đã đạt; smoke toàn danh mục đang chạy. Lượt smoke cũ kết thúc với ba lỗi góc nghiêng chén ở lite. Đã sync bản sửa và build 24 mẫu; lượt smoke mới đã qua các ca lite của Ấm Trà và đang kiểm tra phần còn lại. Chưa push.
+
+- Đã dựng hai bản thử trọn luồng tại `prototypes/remake-am-tra/` (Đặc sắc) và `prototypes/remake-hy-do/` (Thanh lịch). Chạy `node prototypes/preview.mjs`, mở `http://127.0.0.1:3610/`; hướng dẫn và nguồn asset tại `prototypes/remake-shared/REVIEW.md`.
+- Sau góp ý tiếp theo, đã bỏ bộ viewer/motion/preview tự viết và chuyển hai prototype sang `renderDocument()` + `boot()` thật. Dùng trực tiếp album/viewer, ambient, touch, hover, reveal/perform của engine hiện hành; không giữ zoom/viewer hoặc công tắc riêng. Đồng bộ cả nhạc, lịch/đếm ngược, biểu mẫu và thông tin nhanh. Form thử dùng localStorage chuẩn của engine, không nối DB/Sheet thật.
+- Hỷ Đỏ vẫn thử chủ thể tràn khung bằng hai lớp ảnh. Thanh lịch phải đầy đặn, nhiều ảnh và hiệu ứng, không đồng nghĩa rút gọn. Màu/ảnh/chất liệu dẫn dắt, không ép câu chuyện theo tên mẫu; DESIGN/TASKS đã cập nhật yêu cầu dùng chung engine.
+- `node prototypes/verify.mjs` so SHA-256 các module thực tải với nguồn engine cho hai prototype và Ngọc Bích/Men Lam/Phong Thư đã duyệt; kiểm tra album/modal/phím, hoa rơi/công tắc/nhạc/form và 320/390/1440px ở lite. Kết quả/ảnh hiện tại: `test-results/remake-engine/`; bộ kiểm tra và ảnh của prototype tự viết trước đó đã được thay thế.
+- Đã tích hợp engine ở mức prototype; chưa nối hết dữ liệu cặp đôi vào bố cục, chưa thêm phối màu, chưa đưa mẫu vào danh mục. 22 mẫu chuẩn giữ nguyên. Chờ duyệt thiết kế trước khi dựng mẫu thương mại đầy đủ; chưa push/deploy.
+- Theo góp ý kế tiếp: thêm hai cảnh ảnh đôi lớn trước album (trước/sau lịch cưới), tách Mừng cưới thành phong bao mở được theo tông màu thiệp. Bên trong chọn tài khoản chú rể/cô dâu, xem QR và sao chép bằng dịch vụ chung; hiệu ứng bung hạt dùng engine. Dữ liệu nhận mừng là minh hoạ, không dùng để chuyển tiền.
+- Chốt mốc nội dung theo trang Tháng Trắng, thiết kế phải nâng cấp và có dấu ấn riêng. Đã bổ sung hướng hoàn thiện bề mặt/khung: Hỷ Đỏ gấm đỏ trầm + hoa ép kim tự vẽ; Ấm Trà giấy nhiều lớp + khung vòm men ngọc. Giữ runtime và các hiệu ứng chung; tiêu chí đối chiếu ghi trong DESIGN/TASKS.
 
 ### Đợt kiểm thử 07/12/2026 (sau commit `50875bc`)
 - **Đạt:**
@@ -34,3 +58,20 @@
 - **04/12/2026:** Hoàn thiện mẫu Thêu Tay (`theu-tay`), Men Lam (`men-lam`), cải thiện kích thước ảnh chân dung trên desktop và tương tác hạt cánh hoa theo chuột.
 - **01/12/2026:** Mở khoá khuyến khích chuyển động (giữ `?tier=lite` và `prefers-reduced-motion`), hoàn thiện luồng cặp đôi, trang chủ showcase và kiểm thử tự động không cần Docker (`local.mjs` PGlite).
 - **26–30/11/2026:** Tái cấu trúc về một nhánh `main` duy nhất, chuẩn hoá nguyên tắc *Card-as-Centerpiece* (`Layout × Topic × Moment`), luật "mỗi ảnh một chỗ" và lời thiệp cưới phổ thông.
+
+### Phối hợp Herdr (08/12/2026)
+
+- Chủ dự án xác nhận Antigravity đang làm song song và cho phép dùng Herdr trao đổi. Đã gửi thông tin tới pane dự án `wZ:pE`, xác minh nội dung đã tới agent. Đề nghị Antigravity giữ standard-kit/render/registry/README/catalog; Codex giữ ba mẫu tại themes-standard cùng gallery/editor và kiểm tra riêng. Antigravity đã bàn giao standard-kit; Codex chạy tích hợp sau khi sửa nguồn khám phá test từ 25 thành đủ 28 mẫu. Không push.
+- Bộ lọc hạng chất lượng đã thêm cả ở trang chủ và bước tạo thiệp; hạng đọc từ từng mẫu, không suy từ thư mục/tác giả. Typecheck đạt.
+
+### Tích hợp 28 mẫu sau bàn giao standard-kit (08/12/2026)
+
+- Antigravity bàn giao ba mẫu standard-kit, chưa push. Codex đã sửa nguồn khám phá smoke/e2e và media: trước đó chỉ gồm 25 mẫu dạng thư mục; đã thêm đủ ba mẫu factory, dùng loader phù hợp.
+- Bản build 28 mẫu đạt npm test, build, lint, typecheck, test:api (5 bước), test:couple (17 bước) và test:media (7 nhóm, ảnh riêng/giá đủ 28 mẫu). Đã bổ sung kiểm tra bộ lọc chất lượng trong luồng cặp đôi; chạy lại vẫn đạt 17 bước. Gallery 390/1440px hiển thị đúng 22 cao cấp và sáu tiêu chuẩn.
+- Smoke toàn bộ 28 mẫu đạt **336/336 lượt**, không có lỗi, trên 1440/390/320px, ba mức chuyển động và nhóm khách (`test-results/integration-28-smoke.log`).
+- Sau build nền nói trên, dữ liệu demo Giấy Ngà và Lụa Ngà chuyển sang một pool chín ảnh cưới kem/ngà tại apps/web/public/assets/anh-cuoi/giay-nga/ (~1,1 MB WebP). Bốn mẫu tham chiếu cùng nguồn, không nhân bản ảnh. Lời mời demo Giấy Ngà đã bỏ nội dung mô phỏng báo chí.
+- Preview ba layout Lụa Ngà trên ảnh mới đạt 39/39 nhóm; đã xem ảnh render ba phối. Contract/dữ liệu Giấy Ngà và standard-kit đạt 17/17 ca. Build cập nhật đạt; smoke mục tiêu Giấy Ngà và ba Lụa Ngà đạt **48/48 lượt**. Cả chín ảnh WebP dùng chung trả HTTP 200 trên bản build.
+- Đã sửa cascade màu Hỷ Đỏ/Ấm Trà: nút/form nhận đúng chủ đề. Kiểm tra biến CSS thực trên chín chủ đề của ba mẫu đạt, không chỉ kiểm tra trạng thái chọn chủ đề.
+- Cuộn Phim đang làm lại ở WIP: thay sáu poster vector người que bằng bộ ảnh cưới hư cấu chín ảnh cùng tông hổ phách/rêu; thêm hai cảnh ảnh lớn trước album; bỏ nội dung “hội nhiếp ảnh” và nhãn giao diện máy quay. Giữ mở thiệp, cánh phim, hiệu ứng chuột/chạm, reveal/perform/hover và viewer/album gốc của engine. Ba phối màu đạt preview 14/14 gồm viewer next/Escape ở 320/390/1440px, bản nhẹ và nhóm khách; contract đạt 5/5. Chưa tích hợp hoặc đổi hạng giá.
+- Sau build mới nhất (08/12), `npm test` (30/30), lint, typecheck, build (214 trang), test:api (5/5), test:couple (17/17), test:media (7/7) đều đạt. Smoke toàn bộ 28 mẫu đạt 336/336; smoke mục tiêu Giấy Ngà và ba Lụa Ngà đạt thêm 48/48. Chín ảnh dùng chung trả HTTP 200.
+- Chưa push. Còn 18 mẫu remake chưa tích hợp; ba mẫu standard-kit bổ sung không tự thay thế các mẫu còn lại trong phạm vi đã chốt.

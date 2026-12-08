@@ -116,7 +116,7 @@ test('khách gửi lại thì cập nhật, không thêm dòng và không lặp 
   assert.equal(await rsvp({ p_wish: 'Trăm năm hạnh phúc' }), 'ok');
   assert.equal(await rsvp({ p_attending: false, p_guests: 0, p_wish: 'Trăm năm hạnh phúc' }), 'ok');
   assert.deepEqual(await rows('select name, attending, guests from public.rsvps'), [{ name: 'Chị Lan', attending: false, guests: 0 }]);
-  assert.deepEqual(await list('cua-toi'), [{ name: 'Chị Lan', message: 'Trăm năm hạnh phúc' }]);
+  assert.deepEqual(await list('cua-toi'), [{ name: 'Chị Lan', message: 'Trăm năm hạnh phúc', keepsake: null }]);
 });
 
 test('thiệp không tồn tại hoặc đã đóng', async () => {
@@ -400,5 +400,19 @@ test('khách và chủ thiệp không đọc trực tiếp bảng orders hoặc 
       `select public.activate_order('SH000000', 199000)`,
       `select public.increment_invitation_view('don-vietqr')`,
       `select public.list_pending_orders()`,
+      `select public.consume_ai_cutout('${C}', 'don-vietqr', 5)`,
     ]) await assert.rejects(as(role, C, sql), /permission denied/, `${role}: ${sql}`);
+});
+
+test('keepsake lời chúc và quota tách nền AI', async () => {
+  const keepsake = { stamp: 'trien-hy', paths: ['M10 10 L50 50'] };
+  assert.equal(await call('submit_wish', { p_slug: 'don-vietqr', p_name: 'Khách Quý', p_message: 'Chúc mừng hai bạn', p_keepsake: keepsake }), 'ok');
+  const wishes = await list('don-vietqr');
+  assert.deepEqual(wishes[0].keepsake, keepsake);
+
+  // quota tách nền AI: chủ B tối đa 2 lượt, chủ C bị từ chối
+  assert.equal(await call('consume_ai_cutout', { p_owner: C, p_slug: 'don-vietqr', p_limit: 2 }), 'not_found');
+  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'ok');
+  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'ok');
+  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'limit_reached');
 });

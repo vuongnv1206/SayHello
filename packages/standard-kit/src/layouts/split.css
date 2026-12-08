@@ -1,0 +1,115 @@
+/* Layout Split: bìa chia đôi ảnh-chữ 50/50, khung ảnh vát góc thanh lịch */
+body {
+  background: var(--sk-bg, #fbf7f0);
+  color: var(--sk-ink, #261d17);
+  font-family: var(--sh-font-body, 'Be Vietnam Pro', system-ui, sans-serif);
+  overflow-x: clip;
+}
+
+.sk-sp-bia {
+  position: relative; min-height: 100svh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--sk-surface, #ffffff); color: var(--sk-ink, #261d17);
+  transition: opacity 0.45s ease, transform 0.48s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sk-sp-bia.mo { opacity: 0; transform: scale(1.03); }
+.sk-sp-bia-photo { position: relative; overflow: hidden; min-height: 44svh; background: var(--sk-alt, #f3ebdd); }
+.sk-sp-bia-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+.sk-sp-bia-panel {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: clamp(24px, 5vw, 56px) 24px;
+  border-left: 1px solid var(--sh-soft);
+}
+.sk-sp-kicker {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sk-accent); margin: 0 0 8px;
+}
+.sk-sp-bia-title {
+  font-family: var(--sh-font-display, Georgia, serif);
+  font-size: clamp(2.3rem, 7vw, 3.8rem); line-height: 1.08; margin: 0 0 12px; font-weight: 600;
+}
+.sk-sp-bia-title em { font-style: italic; font-weight: 400; color: var(--sk-accent); }
+.sk-sp-bia-date { font-size: 15px; letter-spacing: 0.22em; margin: 0 0 10px; color: var(--sk-muted); }
+.sk-sp-bia-guest { font-size: 16px; margin: 0 0 22px; }
+.sk-sp-nut-mo {
+  cursor: pointer; border: 1.5px solid var(--sk-accent); border-radius: 6px;
+  padding: 13px 30px; background: var(--sk-accent); color: var(--sk-accent-ink, #ffffff);
+  font-weight: 600; font-size: 15px; letter-spacing: 0.06em;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.sk-sp-nut-mo:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.sk-sp-sec { max-width: 1040px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) 20px; }
+.sk-sp-band { background: var(--sk-alt, #f3ebdd); border-top: 1px solid var(--sh-soft); border-bottom: 1px solid var(--sh-soft); }
+.sk-sp-split-hero {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: center;
+}
+.sk-sp-hero-name {
+  font-family: var(--sh-font-display, Georgia, serif);
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem); line-height: 1.1; margin: 0 0 12px; font-weight: 600;
+}
+.sk-sp-hero-name em { font-style: italic; font-weight: 400; color: var(--sk-accent); }
+.sk-sp-np { display: inline-block; white-space: nowrap; }
+.sk-sp-hero-when { font-size: 17px; font-weight: 600; margin: 4px 0; }
+.sk-sp-ev-lunar { font-size: 15px; font-style: italic; color: var(--sk-muted); margin: 4px 0; }
+.sk-sp-addr { font-size: 15px; color: var(--sk-muted); margin: 6px 0 0; line-height: 1.6; }
+
+.sk-sp-chamfer {
+  margin: 0; overflow: hidden; border: 1px solid var(--sk-foil, #b88b4a);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+}
+.sk-sp-chamfer img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+
+.sk-sp-split-head { margin-bottom: 24px; }
+.sk-sp-h2 {
+  font-family: var(--sh-font-display, Georgia, serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 12px; font-weight: 600;
+}
+.sk-sp-lead { font-size: 16px; color: var(--sk-muted); margin: 0 0 18px; line-height: 1.65; }
+
+.sk-sp-fams, .sk-sp-couple-grid, .sk-sp-events, .sk-sp-cal-grid, .sk-sp-gifts, .sk-sp-album-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+}
+.sk-sp-couple-grid { margin-top: 22px; }
+.sk-sp-card {
+  background: var(--sk-surface, #ffffff); border: 1px solid var(--sh-soft);
+  padding: 22px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+}
+.sk-sp-parent { font-size: 16px; margin: 4px 0; }
+.sk-sp-portrait { margin: 0; }
+.sk-sp-portrait-img { overflow: hidden; margin-bottom: 12px; }
+.sk-sp-portrait-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.sk-sp-portrait-name { font-family: var(--sh-font-display, Georgia, serif); font-size: 1.55rem; margin: 4px 0; }
+
+.sk-sp-ev-time { font-size: 17px; font-weight: 600; margin: 4px 0; }
+.sk-sp-ev-venue { font-size: 16px; font-weight: 500; margin: 6px 0 2px; }
+.sk-sp-cal-grid { margin-top: 20px; }
+.sk-sp-link, .sk-sp-copy {
+  display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600;
+  color: var(--sk-accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline;
+}
+.sk-sp-album-item { margin: 0; padding: 10px; }
+.sk-sp-album-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+.sk-sp-form-box { max-width: 600px; }
+.sk-sp-wishes { margin-top: 18px; }
+.sk-sp-gift { text-align: center; }
+.sk-sp-qr { margin: 10px auto; display: block; }
+.sk-sp-bank { font-size: 15px; font-weight: 600; margin: 8px 0 2px; }
+.sk-sp-acc { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.06em; margin: 2px 0; }
+.sk-sp-sign { font-family: var(--sh-font-display, Georgia, serif); font-style: italic; font-size: 2.2rem; color: var(--sk-accent); margin: 0; }
+
+html:not([data-motion='lite']) .sk-sp-r.sh-cho:not(.sh-hien) { opacity: 0; transform: translateY(16px); transition: none; }
+html:not([data-motion='lite']) .sk-sp-r.sh-hien { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--tre, 0ms); }
+
+@media (max-width: 767px) {
+  .sk-sp-bia { grid-template-columns: 1fr; grid-template-rows: 46svh 1fr; }
+  .sk-sp-bia-photo { min-height: 0; max-height: none; height: 100%; }
+  .sk-sp-bia-panel { border-left: 0; border-top: 1px solid var(--sh-soft); }
+  .sk-sp-split-hero, .sk-sp-fams, .sk-sp-couple-grid, .sk-sp-events, .sk-sp-cal-grid, .sk-sp-gifts, .sk-sp-album-list {
+    grid-template-columns: 1fr;
+  }
+  .sk-sp-hero-copy { order: -1; text-align: center; }
+  .sk-sp-chamfer { max-width: 260px; margin: 0 auto; }
+  .sk-sp-split-head { text-align: center; }
+}

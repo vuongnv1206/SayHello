@@ -5,7 +5,8 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "packages/themes/*"
+    "packages/themes/*",
+    "packages/themes-standard/*"
   ],
   "scripts": {
     "dev": "npm run dev -w @sayhello/web",
@@ -13,7 +14,7 @@
     "start": "npm run start -w @sayhello/web",
     "lint": "npm run lint -w @sayhello/web",
     "typecheck": "npm run typecheck -w @sayhello/web",
-    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/contract.test.js && node --test tests/db.test.mjs tests/catalog.test.mjs",
+    "test": "npm test -w @sayhello/engine && node --test packages/themes/*/test/*.test.js packages/themes-standard/*/test/*.test.js packages/standard-kit/test/contract.test.js && node --test tests/db.test.mjs tests/catalog.test.mjs",
     "test:smoke": "node tests/smoke.mjs http://localhost:3000",
     "test:api": "node tests/guest-api.mjs",
     "test:couple": "node tests/couple-flow.mjs",
