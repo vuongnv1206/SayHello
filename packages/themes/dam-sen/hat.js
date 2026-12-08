@@ -71,7 +71,7 @@ export function taoHat(ctx, nhip) {
   const veQuang = (h, a, r) => { k.c.globalAlpha = kep(a, 0, 1); k.c.drawImage(QUANG[h.mau], h.x - r, h.y - r, r * 2, r * 2); };
   const LOAI = {
     dom: {
-      sinh: () => ({ x: ngau(0, k.w), y: ngau(k.h * .12, k.h), vx: 0, vy: 0, r: ngau(5, 15), pha: ngau(0, TAU), nhanh: ngau(.5, 1.4), mau: Math.random() < .7 ? 'vang' : 'luc' }),
+      sinh: () => ({ x: ngau(0, k.w), y: ngau(k.h * .12, k.h), vx: 0, vy: 0, r: ngau(3, 8), pha: ngau(0, TAU), nhanh: ngau(.5, 1.4), mau: Math.random() < .7 ? 'vang' : 'luc' }),
       cap(h, dt, t) {
         h.vx += (Math.cos(t * h.nhanh + h.pha * 3) * 22 - h.vx) * dt * 1.4;
         h.vy += (Math.sin(t * h.nhanh * 1.3 + h.pha) * 18 - 3 - h.vy) * dt * 1.4;
@@ -84,7 +84,7 @@ export function taoHat(ctx, nhip) {
         if (h.y > k.h + 30) h.y = -20;
         return true;
       },
-      ve(h, t) { veQuang(h, .25 + .75 * (.5 + .5 * Math.sin(t * h.nhanh * 2.4 + h.pha)) ** 2, h.r); },
+      ve(h, t) { veQuang(h, (.14 + .41 * (.5 + .5 * Math.sin(t * h.nhanh * 2.4 + h.pha)) ** 2), h.r); },
     },
     tia: {
       sinh: o => { const g = o.goc != null ? o.goc + ngau(-o.xoe, o.xoe) : ngau(0, TAU), v = ngau(.25, 1) * (o.luc || 260); return { x: o.x, y: o.y, vx: Math.cos(g) * v, vy: Math.sin(g) * v, doi: 0, tho: ngau(.8, 1.9), r: ngau(3, 11), mau: Math.random() < .75 ? 'vang' : 'hong', nang: o.nang ?? 40 }; },

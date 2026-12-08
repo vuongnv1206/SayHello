@@ -19,13 +19,14 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (28)
+## Mẫu thiệp (29)
 
-Cả 28 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(18 mẫu chưa tích hợp đang được thiết kế lại; `packages/themes-wip/` còn giữ ba bản làm việc đã tích hợp nguồn local.)*
+Cả 29 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(17 mẫu chưa tích hợp đang được thiết kế lại; `packages/themes-wip/` còn giữ bản làm việc đã tích hợp nguồn local.)*
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
 | Thiệp Cưới Giấy Ngà `bao-chi` | Mở nếp thiệp; ấn phẩm cưới, ảnh lớn và phong bao | `giay-bao`, `vogue-do`, `monochrome` |
+| Cuộn Phim `cuon-phim` | Kéo cuộn phim 35mm; khung phim và minh hoạ cưới | `ho-phach`, `re-oliu`, `den-trang` |
 | Hỷ Đỏ `hy-do` | Mở thiệp song hỷ; lụa đỏ và hoa nét vàng | `hy-do`, `ruou-vang`, `son-chau` |
 | Ấm Trà `am-tra` | Nghiêng ấm, mở lời mời; phong bao mừng cưới | `tra-sen`, `bach-tra`, `hong-tra` |
 | Biển Sớm `bien-som` | Chạm để mở, nắng dâng và voan vén ra | `binh-minh`, `ngoc-bich`, `hoang-hon` |

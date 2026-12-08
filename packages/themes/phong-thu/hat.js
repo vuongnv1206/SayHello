@@ -43,9 +43,8 @@ export function taoHat(ctx) {
 
   const them = o => ds.push({ x: 0, y: 0, vx: 0, vy: 0, g: 0, can: 1, co: 14, quay: ngau(0, 6.3), vq: ngau(-1.6, 1.6), lat: ngau(0, 6.3), vl: ngau(1.2, 3.4), pha: ngau(0, 6.3), song: 40, tuoi: 0, nen: false, loai: 'nga', ...o });
   function hatNen(batKy) {
-    const loai = chon(['nga', 'nga', 'lam', 'lam', 'lam', 'cau', 'manh', 'sang', 'sang']);
-    const sang = loai === 'sang';
-    them({ nen: true, loai, x: ngau(0, W), y: batKy ? ngau(0, H) : sang ? ngau(H * .2, H) : -30, vy: sang ? ngau(-14, 8) : ngau(36, 68), vx: ngau(-14, 14), co: sang ? ngau(9, 20) : loai === 'cau' ? ngau(17, 25) : loai === 'manh' ? ngau(13, 20) : ngau(21, 33), song: sang ? ngau(2.5, 6) : 40 });
+    const loai = chon(['nga', 'nga', 'lam', 'lam', 'cau']);
+    them({ nen: true, loai, x: ngau(0, W), y: batKy ? ngau(0, H) : -30, vy: ngau(22, 42), vx: ngau(-10, 10), co: loai === 'cau' ? ngau(15, 22) : ngau(18, 28), song: 40 });
   }
   function khung(t) {
     if (tat) return;
@@ -62,7 +61,7 @@ export function taoHat(ctx) {
       const sang = h.loai === 'sang';
       g.save(); g.translate(h.x, h.y);
       if (!sang) { g.rotate(h.quay); g.scale(.25 + .75 * Math.abs(Math.cos(h.lat)), 1); }
-      g.globalAlpha = con * (sang ? .45 + .55 * Math.abs(Math.sin(h.tuoi * 3 + h.pha)) : .94);
+      g.globalAlpha = con * (sang ? .45 + .55 * Math.abs(Math.sin(h.tuoi * 3 + h.pha)) : .72);
       g.drawImage(HINH[h.loai], -h.co / 2, -h.co / 2, h.co, h.co);
       g.restore();
     }

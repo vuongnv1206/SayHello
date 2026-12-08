@@ -21,7 +21,7 @@ Các dòng dưới giữ lại phân công ban đầu. Giai đoạn 1 đã hoàn
 
 ## 2. Giai đoạn 2 — kế hoạch remake và phân loại sản phẩm
 
-**Trạng thái: hai prototype Ấm Trà/Hỷ Đỏ đã được duyệt. Ấm Trà/Hỷ Đỏ/Thiệp Cưới Giấy Ngà đã tích hợp ở nguồn local; bộ kiểm tra tích hợp 28 mẫu đạt. Cuộn Phim đang được làm mới ở WIP, chưa tích hợp. Còn 18 mẫu remake chưa tích hợp. Chưa phát hành.** Căn cứ: walkthrough Giai đoạn 1, 22 mẫu đã duyệt, góp ý mới của chủ dự án, HOC-THIET-KE.md, DESIGN.md, TAO-MAU-MOI.md và các skill frontend-design, design-critique, design-system.
+**Trạng thái: hai prototype Ấm Trà/Hỷ Đỏ đã được duyệt. Ấm Trà/Hỷ Đỏ/Thiệp Cưới Giấy Ngà/Cuộn Phim đã tích hợp ở nguồn local (29 mẫu); bộ kiểm tra tích hợp đạt. Còn 17 mẫu remake chưa tích hợp. Chưa phát hành.** Căn cứ: walkthrough Giai đoạn 1, 22 mẫu đã duyệt, góp ý mới của chủ dự án, HOC-THIET-KE.md, DESIGN.md, TAO-MAU-MOI.md và các skill frontend-design, design-critique, design-system.
 
 ### 2.1. Mô hình sản phẩm
 

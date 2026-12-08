@@ -1,10 +1,10 @@
-# Danh mục 28 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
+# Danh mục 29 Mẫu Thiệp, Hệ Chủ đề & Chuẩn Chống Sến (`Anti-Cringe`)
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, luôn lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*), tránh trùng lặp khuôn mẫu và tránh sến.
 
 ---
 
-## 1. Danh mục 28 mẫu thiệp hiện hành (`packages/themes/` + `packages/themes-standard/` + `packages/standard-kit/`)
+## 1. Danh mục 29 mẫu thiệp hiện hành (`packages/themes/` + `packages/themes-standard/` + `packages/standard-kit/`)
 
 Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
@@ -14,6 +14,7 @@ Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua 
 
 | # | Mẫu (`id`) | Layout · `gateMs` | Khoảnh khắc chữ ký (`moment`) | Bảng màu / Chủ đề (`3`) | Đặc điểm thẩm mỹ & tương tác nổi bật |
 |---|---|---|---|---|---|
+| 29 | **Cuộn Phim** `cuon-phim` | `pager` · `620ms` | Kéo cuộn phim 35mm | `ho-phach`, `re-oliu`, `den-trang` | Tệp phim 35mm, minh hoạ cưới tông hổ phách/rêu, hai cảnh ảnh lớn trước album và trình xem ảnh engine chung. |
 | 25 | **Thiệp Cưới Giấy Ngà** `bao-chi` | `folio` · `160ms` sau mở nếp | Mở nếp thiệp trong 620ms | `giay-bao`, `vogue-do`, `monochrome` | Ấn phẩm cưới giấy ngà, ảnh lớn từng nhịp, phong bao mở được; album/viewer và hiệu ứng engine chung. |
 | 24 | **Hỷ Đỏ** `hy-do` | `scroll` · `140ms` sau nối cảnh | Mở thiệp song hỷ trong 620ms | `hy-do`, `ruou-vang`, `son-chau` | Lụa đỏ, hoa nét vàng, chân dung tràn khung khi có cutout và phong bao mừng cưới; album/viewer/hiệu ứng chung. |
 | 23 | **Ấm Trà** `am-tra` | `split` · `140ms` sau nối cảnh | Nghiêng ấm, mở lời mời trong 620ms | `tra-sen`, `bach-tra`, `hong-tra` | Giấy nhiều lớp, khung men ngọc, ảnh đôi lớn và phong bao mừng cưới; dùng album và hiệu ứng chung. |

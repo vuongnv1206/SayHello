@@ -10,6 +10,8 @@ import bienSomTheme from "../../../../packages/themes/bien-som/theme.js";
 import bienSomDemo from "../../../../packages/themes/bien-som/demo.json";
 import cuaDongDuongTheme from "../../../../packages/themes/cua-dong-duong/theme.js";
 import cuaDongDuongDemo from "../../../../packages/themes/cua-dong-duong/demo.json";
+import cuonPhimTheme from "../../../../packages/themes-standard/cuon-phim/theme.js";
+import cuonPhimDemo from "../../../../packages/themes-standard/cuon-phim/demo.json";
 import damSenTheme from "../../../../packages/themes/dam-sen/theme.js";
 import damSenDemo from "../../../../packages/themes/dam-sen/demo.json";
 import duongRuocDauTheme from "../../../../packages/themes/duong-ruoc-dau/theme.js";
@@ -89,6 +91,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: cuaDongDuongDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/cua-dong-duong/",
     preview: "/_e/themes/cua-dong-duong/images/xem-truoc.jpg",
+  },
+  "cuon-phim": {
+    id: "cuon-phim",
+    collection: "standard",
+    creator: "Codex / Antigravity",
+    theme: cuonPhimTheme as unknown as ThemeSpec,
+    demo: cuonPhimDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/cuon-phim/",
+    preview: "/_e/themes/cuon-phim/images/cuon-phim-hero.svg",
   },
   "dam-sen": {
     id: "dam-sen",
