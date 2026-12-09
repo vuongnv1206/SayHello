@@ -69,7 +69,7 @@ html[data-palette="nau-tram"] {
 }
 
 .theme-hop-nhan {
-  --tay: "Great Vibes", "Alex Brush", "Cormorant Garamond", Georgia, serif;
+  --tay: "Cormorant Garamond", Georgia, serif;
   --co: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --f: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --em: cubic-bezier(.22, .8, .24, 1);

@@ -11,7 +11,7 @@
   --ep-chu: linear-gradient(178deg, #fff3cc 18%, var(--kim-sang) 42%, var(--kim) 64%, var(--kim-sang) 86%);
   --f: "Be Vietnam Pro", system-ui, sans-serif;
   --f-to: "Playfair Display", Georgia, serif;
-  --f-ten: "Great Vibes", "Playfair Display", cursive;
+  --f-ten: "Playfair Display", Georgia, serif;
   /* Chữ Song Hỷ */
   --hy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 0 190 200'%3E%3Cpath d='M22 24h70v11h-70zM51 8h12v17h-12zM51 34h12v16h-12zM31 49h52v11h-52zM27 70h62v37h-62zM38 80v17h40v-17zM33 112H46L55 129H42zM70 112H83L74 129H61zM13 134h88v12h-88zM23 154h70v39h-70zM35 165v17h46v-17zM108 24h70v11h-70zM137 8h12v17h-12zM137 34h12v16h-12zM117 49h52v11h-52zM111 70h62v37h-62zM122 80v17h40v-17zM167 112H154L145 129H158zM130 112H117L126 129H139zM99 134h88v12h-88zM107 154h70v39h-70zM119 165v17h46v-17z'/%3E%3C/svg%3E");
   /* Bốn góc hồi văn */

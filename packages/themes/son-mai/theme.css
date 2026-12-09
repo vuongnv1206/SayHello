@@ -45,12 +45,12 @@ html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 u
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .theme-son-mai .sm-tu { display: inline-block; padding: .06em .12em .1em; margin: 0 -.07em; }
-.theme-son-mai .sm-ten { display: block; font-family: 'Style Script', 'Noto Serif Display', cursive; line-height: 1.16; }
+.theme-son-mai .sm-ten { display: block; font-family: 'Noto Serif Display', Georgia, serif; font-weight: 500; line-height: 1.16; }
 .theme-son-mai .sm-ten .t1, .theme-son-mai .sm-ten .t2 { display: block; }
 .theme-son-mai .sm-ten .va { display: block; font: italic 500 .46em/1 'Noto Serif Display', Georgia, serif; color: var(--nga); margin: -.1em 0; }
 
 .theme-son-mai .sm-dau { text-align: center; display: grid; gap: 4px; margin: 0 auto 26px; }
-.theme-son-mai .sm-phan .sm-dau h2 { font: 400 clamp(36px, 10.4vw, 62px)/1.3 'Style Script', cursive; text-wrap: balance; }
+.theme-son-mai .sm-phan .sm-dau h2 { font: 500 clamp(34px, 9.5vw, 56px)/1.3 'Noto Serif Display', Georgia, serif; text-wrap: balance; }
 .theme-son-mai .sm-dau h2 .sm-vang { padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .theme-son-mai .sm-loi { max-width: 34ch; margin: 26px auto 0; text-align: center; text-wrap: balance; }
 .theme-son-mai .sm-loi b { font-weight: 600; color: var(--vang-nhat); }
@@ -269,7 +269,7 @@ html:not([data-motion="lite"]) .theme-son-mai .sm-ngay.sang { animation: sm-ngay
 .theme-son-mai .canh.phai { transform: rotateY(-9deg); transform-origin: 0 50%; }
 .theme-son-mai .phong.mot .canh { transform: none; }
 html[data-motion="lite"] .theme-son-mai .canh { transform: none; }
-.theme-son-mai .canh h3 { font: 400 34px/1.35 'Style Script', cursive; color: var(--vang-nhat); }
+.theme-son-mai .canh h3 { font: 500 32px/1.35 'Noto Serif Display', Georgia, serif; color: var(--vang-nhat); }
 .theme-son-mai .canh p { display: grid; line-height: 1.45; position: relative; z-index: 1; }
 .theme-son-mai .canh p span { font-size: 14px; color: var(--sh-muted); }
 .theme-son-mai .canh p b { font: 600 17px/1.4 'Noto Serif Display', serif; text-wrap: balance; }
@@ -311,7 +311,7 @@ html[data-motion="lite"] .theme-son-mai .canh { transform: none; }
   box-shadow: inset 0 0 0 3px #140b07, inset 0 0 0 4px rgba(236, 198, 108, .45), 0 16px 30px rgba(0, 0, 0, .6);
 }
 .theme-son-mai .sau .bien { margin: -34px auto 0 0; }
-.theme-son-mai .bien h3 { font: 400 clamp(38px, 11vw, 50px)/1.35 'Style Script', cursive; }
+.theme-son-mai .bien h3 { font: 500 clamp(34px, 9.8vw, 46px)/1.35 'Noto Serif Display', Georgia, serif; }
 .theme-son-mai .bien h3 .sm-vang { padding: 0 .14em; }
 .theme-son-mai .bien .ho { font: 600 18px/1.4 'Noto Serif Display', serif; }
 .theme-son-mai .bien .con { margin-top: 4px; color: var(--sh-muted); text-wrap: balance; }
@@ -351,7 +351,7 @@ html[data-motion="lite"] .theme-son-mai .canh { transform: none; }
 .theme-son-mai .moc b { font: 600 36px/1.1 'Noto Serif Display', serif; color: var(--vang-nhat); font-variant-numeric: lining-nums; }
 .theme-son-mai .moc span { font-size: 13px; }
 .theme-son-mai .hoanh .ruot { display: grid; gap: 3px; padding: 16px 14px 18px; min-width: 0; }
-.theme-son-mai .hoanh h3 { font: 400 31px/1.4 'Style Script', cursive; color: var(--vang-nhat); }
+.theme-son-mai .hoanh h3 { font: 500 29px/1.4 'Noto Serif Display', Georgia, serif; color: var(--vang-nhat); }
 .theme-son-mai .hoanh .gio { font: 600 24px/1.35 'Noto Serif Display', serif; }
 .theme-son-mai .hoanh .am, .theme-son-mai .hoanh .dc { color: var(--sh-muted); }
 .theme-son-mai .hoanh .noi { font-weight: 600; margin-top: 6px; }
@@ -383,7 +383,7 @@ html[data-motion="lite"] .theme-son-mai .canh { transform: none; }
 html[data-topic="son-do"] .theme-son-mai .che { background: #64100c url("art/nen-son.webp") 0 0 / 520px; }
 html[data-topic="canh-gian"] .theme-son-mai .che { background: #3a1c0a url("art/nen-gian.webp") 0 0 / 520px; }
 .theme-son-mai .che.cho-mai { display: block; }
-.theme-son-mai .chu-anh { padding: 14px 8px 2px; text-align: center; font: 400 30px/1.35 'Style Script', cursive; color: var(--vang-nhat); }
+.theme-son-mai .chu-anh { padding: 14px 8px 2px; text-align: center; font: italic 500 26px/1.35 'Noto Serif Display', Georgia, serif; color: var(--vang-nhat); }
 .theme-son-mai .tam-hac { position: absolute; z-index: 4; width: 34%; max-width: 280px; right: -14px; top: -52px; }
 .theme-son-mai .tam-anh.chan .tam-hac { left: -22px; right: auto; top: auto; bottom: 22px; width: 44%; }
 @media (min-width: 880px) {

@@ -190,9 +190,9 @@
 }
 
 .theme-ngoc-bich .nb-ten-bia {
-  font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.35rem, 6.4vw, 4.1rem);
-  font-weight: 400;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 3.85rem);
+  font-weight: 600;
   line-height: 1.2;
   margin: 0 0 12px;
   padding: 0.15em 0.25em;
@@ -319,9 +319,9 @@
 }
 
 .theme-ngoc-bich .nb-script {
-  font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 400;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.25rem, 5.6vw, 3.6rem);
+  font-weight: 600;
   line-height: 1.2;
   margin: 0 0 14px;
   padding: 0.1em 0.18em;
@@ -357,8 +357,10 @@
 }
 
 .theme-ngoc-bich .nb-ky-ten {
-  font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
-  font-size: 2.4rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 2.2rem;
   margin: 12px 0 0;
   padding: 0.15em 0.25em;
 }
@@ -840,14 +842,14 @@
 }
 
 .nb-cheers-sign {
-  font: 400 2rem/1.3 'Great Vibes', cursive;
+  font: italic 600 1.9rem/1.3 'Cormorant Garamond', Georgia, serif;
   color: #ffe8b0;
   margin: 12px 0 18px !important;
 }
 
 .nb-cheers-card .nb-nut-trang {
-  padding: 10px 30px;
-  border-radius: 999px;
+  padding: 10px 28px;
+  border-radius: 4px;
   border: 0;
   background: #ffffff;
   color: #0e6e72;

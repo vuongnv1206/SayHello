@@ -10,7 +10,7 @@
   --sh-accent: var(--gl-son); --sh-accent-ink: var(--gl-kem-sang); --sh-foil: var(--gl-mat); --sh-soft: color-mix(in srgb, var(--gl-mat-dam) 40%, transparent);
   --sh-font-display: "Cormorant Garamond", Georgia, serif;
   --sh-font-body: "Be Vietnam Pro", system-ui, sans-serif;
-  --chu-ky: "Great Vibes", "Cormorant Garamond", cursive;
+  --chu-ky: "Cormorant Garamond", Georgia, serif;
   --hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .88 0 0 0 0 .7 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
   --luc: cubic-bezier(.18, .8, .22, 1);
   margin: 0; background: var(--gl-kem); color: var(--gl-nau); font: 400 16px/1.6 var(--sh-font-body); -webkit-font-smoothing: antialiased;
