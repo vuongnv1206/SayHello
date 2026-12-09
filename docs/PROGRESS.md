@@ -6,6 +6,10 @@
 
 ## 1. Hiện trạng (09/12/2026)
 
+- **Hoàn tất 100% chiến dịch khử AI-slop & làm lại sâu toàn bộ 22 mẫu Claude (`packages/themes/`) — Đợt cuối Nhóm 4 (`son-mai`, `men-lam`, `theu-tay`):**
+  - Điều chỉnh sắc độ bộ 70 tệp `art/*.webp` của `son-mai` (`saturation: 0.80, brightness: 0.96`), `men-lam` (`0.85 / 0.98`) và `theu-tay` (`0.78 / 0.96`) giữ đúng chất liệu sơn mài trầm ấm, men gốm Bát Tràng và chỉ lụa trên vải lanh; bảo toàn nguyên vẹn kích thước, kênh alpha và hash hợp đồng.
+  - Thay `Great Vibes` trên `theu-tay` bằng `Cormorant Garamond` italic 600; tháo nhãn pill `"Mài nhẹ lên mặt sơn"` trên `son-mai` thành khung viền mảnh 2px, làm dịu nút `"Xem thiệp ngay"`, chuẩn hoá bo góc nút 2px và ẩn mũi tên kéo `.sh-keo-goi` trên `theu-tay` và `men-lam`.
+  - Nghiệm thu hoàn chỉnh toàn bộ 22 mẫu: `npm test` (**241** contract + **31** db/catalog + engine), `lint`, `typecheck`, `npm run build` (221 trang), kiểm tra trực quan đủ 22 poster (`apps/web/public/posters/`), và lượt quét `smoke.mjs` toàn diện đạt **264/264** (`Thiệp ổn (22 mẫu)` trên desktop, mobile, mobile-320, ba mức chuyển động & nhóm khách). (Nhánh WIP `themes-standard` của đợt trước vẫn giữ an toàn trong `stash@{0}`).
 - **Khử AI-slop & làm lại sâu 22 mẫu Claude — Hoàn tất Nhóm 3 (5 mẫu: `hop-nhan`, `thiep-noi`, `vuon-trang`, `khan-voan`, `duong-ruoc-dau`):**
   - Thay toàn bộ 5 ảnh nhân vật chibi ở `thiep-noi/images/` (`anh1.jpg`, `anh3.jpg`–`anh6.jpg`) bằng 5 tranh màu nước kiến trúc & thực vật phố cổ Hội An (giữ nguyên 7 file & 7 hash MD5 riêng biệt); làm dịu độ bóng gắt ở bộ `art/*.webp` của `hop-nhan`, `thiep-noi`, `vuon-trang` và `duong-ruoc-dau`.
   - Thay font viết tay đại trà (`Style Script`, `Alex Brush`, `Great Vibes`, `Charm`) sang Display Serif (`Cormorant Garamond`, `Playfair Display`) dạng nghiêng trang trọng; đổi hạt sao 4 cánh trên `hop-nhan` thành ánh vàng mịn; bỏ nhãn pill chữ tròn sau địa điểm (`thiep-noi`) và đáy màn hình (`khan-voan`, `hop-nhan`), ẩn mũi tên `.sh-keo-goi` (`^`, `<`, `>`, `v`) và tắt viền sáng nhấp nháy quanh nút `Mở thiệp` (`duong-ruoc-dau`).

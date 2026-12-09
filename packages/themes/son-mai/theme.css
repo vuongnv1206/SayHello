@@ -58,7 +58,7 @@ html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 u
 /* ---------- Nút ---------- */
 .theme-son-mai .sm-nut {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px;
-  border-radius: 6px; border: 1px solid rgba(236, 198, 108, .8); font: 600 16px/1.25 'Be Vietnam Pro', sans-serif;
+  border-radius: 2px; border: 1px solid rgba(236, 198, 108, .8); font: 600 16px/1.25 'Be Vietnam Pro', sans-serif;
   text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform .2s, filter .2s;
 }
 .theme-son-mai .sm-nut.vang {
@@ -138,8 +138,8 @@ html[data-motion="lite"] .theme-son-mai .bia-doi { display: none; }
 .theme-son-mai .xong .sm-phu { display: none; }
 .theme-son-mai .goi-y {
   position: absolute; z-index: 5; left: 50%; bottom: 14px; translate: -50% 0; white-space: nowrap; pointer-events: none;
-  padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(236, 198, 108, .7); background-color: rgba(16, 6, 3, .9);
-  font-size: 14px; color: var(--nga); transition: opacity .35s;
+  padding: 4px 13px; border-radius: 2px; border: 1px solid rgba(216, 178, 102, .52); background-color: rgba(20, 10, 6, .9);
+  font-size: 12.5px; letter-spacing: .04em; color: var(--nga); transition: opacity .35s;
 }
 .theme-son-mai :is(.da-cham, .xong) .goi-y { opacity: 0; }
 /* đầu ngón tay gợi động tác mài */
@@ -154,6 +154,7 @@ html[data-motion="lite"] .theme-son-mai .bia-doi { display: none; }
 .theme-son-mai .bia-noi { font-size: 16px; line-height: 1.4; color: var(--sh-muted); text-wrap: balance; }
 .theme-son-mai .bia-nut { display: grid; grid-template-columns: 1fr 1.08fr; gap: 12px; margin-top: 7px; }
 .theme-son-mai .bia-nut .sm-nut { padding-inline: 8px; }
+.theme-son-mai .bia-nut .sm-nut.vien { background: none; border-color: rgba(236, 198, 108, .45); box-shadow: none; font-weight: 400; opacity: .88; }
 .theme-son-mai .bia-nut .to { font-size: 18px; }
 
 @media (min-width: 980px) and (min-aspect-ratio: 6 / 5) {

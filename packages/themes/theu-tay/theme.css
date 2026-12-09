@@ -37,14 +37,15 @@ html[data-topic="lua-xanh"] .theme-theu-tay .a-kim { background-image: url("art/
 
 /* ---------- Chữ ---------- */
 .theme-theu-tay .tt-kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; color: var(--tt-nhan); }
-.theme-theu-tay .tt-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.25; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; text-shadow: 0 1px 0 #fff, 1px 2px 1px rgba(80, 45, 20, .2); }
+.theme-theu-tay .tt-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; line-height: 1.25; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; text-shadow: 0 1px 0 rgba(255, 255, 255, .75); }
 .theme-theu-tay .tt-doi i { font-style: normal; font-size: .66em; color: var(--tt-la); }
 .theme-theu-tay .tt-ten { max-width: 100%; }
 .theme-theu-tay .tt-tu { display: inline-block; max-width: 100%; }
 .theme-theu-tay .sh-scene p.tt-am { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
 
 /* ---------- Nút ---------- */
-.theme-theu-tay .tt-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid color-mix(in srgb, var(--sh-accent) 75%, #b98a55); border-radius: 6px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 500 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px -8px rgba(80, 40, 20, .38); }
+.theme-theu-tay .tt-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid color-mix(in srgb, var(--sh-accent) 75%, #b98a55); border-radius: 2px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 500 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px -8px rgba(80, 40, 20, .38); }
+.theme-theu-tay .sh-keo-goi { display: none; }
 .theme-theu-tay .tt-nut:focus-visible, .theme-theu-tay .tt-bo-qua:focus-visible, .theme-theu-tay .tt-keo:focus-visible, .theme-theu-tay .tt-chep:focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 3px; }
 .theme-theu-tay .tt-bo-qua { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sh-ink); font: 400 13.5px var(--sh-font-body); opacity: .78; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
 .theme-theu-tay .tt-bo-qua:hover, .theme-theu-tay .tt-bo-qua:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
@@ -97,7 +98,7 @@ html:not([data-motion="lite"]) .theme-theu-tay .tt-keo .tt-a { transform-origin:
 
 /* ============ Tiêu đề ============ */
 .theme-theu-tay .tt-tieu { display: grid; justify-items: center; gap: 6px; width: 100%; max-width: 520px; margin: 0 auto 24px; }
-.theme-theu-tay .sh-scene .tt-tieu h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(36px, 10.4vw, 56px); line-height: 1.3; color: var(--sh-accent); text-shadow: 0 1px 0 #fff; }
+.theme-theu-tay .sh-scene .tt-tieu h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(36px, 10.4vw, 56px); line-height: 1.3; color: var(--sh-accent); text-shadow: 0 1px 0 #fff; }
 .theme-theu-tay .tt-chi { display: block; width: 200px; }
 .theme-theu-tay .tt-chi svg { display: block; width: 100%; fill: none; stroke: var(--tt-la); stroke-width: 2.4; stroke-linecap: round; }
 
@@ -111,7 +112,7 @@ html:not([data-motion="lite"]) .theme-theu-tay .tt-keo .tt-a { transform-origin:
 .theme-theu-tay .tt-hy { width: 118px; }
 .theme-theu-tay .tt-kinh b { display: block; margin: 4px 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.25; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-theu-tay .tt-khoi .tt-tieu { margin: 16px auto 0; }
-.theme-theu-tay .tt-cap { display: flex; flex-direction: column; align-items: center; font-family: 'Great Vibes', cursive; font-size: clamp(32px, 9.6vw, 48px); line-height: 1.35; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-theu-tay .tt-cap { display: flex; flex-direction: column; align-items: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(32px, 9.6vw, 48px); line-height: 1.35; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-theu-tay .tt-khoi .tt-cap { font-size: clamp(32px, 9.6vw, 48px); line-height: 1.35; }
 .theme-theu-tay .tt-cap i { font-style: normal; font-size: .7em; color: var(--tt-la); }
 .theme-theu-tay .tt-ngay-lon { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; }
@@ -126,7 +127,7 @@ html:not([data-motion="lite"]) .theme-theu-tay .tt-keo .tt-a { transform-origin:
 .theme-theu-tay .tt-nguoi .tt-bong { position: absolute; width: 36%; left: -6%; bottom: -2%; }
 .theme-theu-tay .tt-nguoi.dao .tt-bong { left: auto; right: -6%; }
 .theme-theu-tay .tt-nguoi-chu { display: grid; justify-items: center; gap: 4px; }
-.theme-theu-tay .tt-ho-ten { font-family: 'Great Vibes', cursive; font-size: clamp(32px, 9vw, 44px); line-height: 1.35; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-theu-tay .tt-ho-ten { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(32px, 9vw, 44px); line-height: 1.35; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-theu-tay .tt-nguoi-chu .tt-ho-ten { font-size: clamp(32px, 9vw, 44px); line-height: 1.35; }
 
 /* ============ Buổi lễ ============ */
@@ -182,7 +183,7 @@ html:not([data-motion="lite"]) .theme-theu-tay .tt-keo .tt-a { transform-origin:
 .theme-theu-tay .tt-tui { display: grid; justify-items: center; align-content: start; gap: 4px; width: min(100%, 320px); margin: 0; padding: 40px 18px 24px; border-radius: 18px 18px 110px 110px / 18px 18px 60px 60px; overflow-wrap: anywhere; }
 .theme-theu-tay .tt-tui::before { border-radius: 12px 12px 104px 104px / 12px 12px 54px 54px; }
 .theme-theu-tay .tt-tui-hoa { position: absolute; left: 6%; top: -32px; width: 88%; }
-.theme-theu-tay .sh-scene .tt-tui h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 31px; line-height: 1.3; color: var(--sh-accent); }
+.theme-theu-tay .sh-scene .tt-tui h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 31px; line-height: 1.3; color: var(--sh-accent); }
 .theme-theu-tay .tt-qr { position: relative; width: 190px; height: 190px; padding: 6px; background: #fff; border-radius: 10px; object-fit: contain; }
 .theme-theu-tay .tt-tui p.tt-stk { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; letter-spacing: .06em; }
 .theme-theu-tay .tt-chep { position: relative; min-height: 44px; margin: 8px 0 14px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background: transparent; color: var(--sh-accent); font: 600 15px var(--sh-font-body); cursor: pointer; }

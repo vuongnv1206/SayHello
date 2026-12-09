@@ -55,7 +55,8 @@ html[data-topic="men-nau"] .theme-men-lam { --ml-diem: url("art/diem-men-nau.web
 .theme-men-lam .sh-scene p.ml-am { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
 
 /* ---------- Nút ---------- */
-.theme-men-lam .ml-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid #d9b96a; border-radius: 4px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 500 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px -8px rgba(25, 45, 75, .38); }
+.theme-men-lam .ml-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid #d9b96a; border-radius: 2px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 500 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px -8px rgba(25, 45, 75, .38); }
+.theme-men-lam .sh-keo-goi { display: none; }
 .theme-men-lam .ml-nut:focus-visible, .theme-men-lam .ml-bo-qua:focus-visible, .theme-men-lam .ml-xoay:focus-visible, .theme-men-lam .ml-chep:focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 3px; }
 .theme-men-lam .ml-bo-qua { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sh-ink); font: 400 13.5px var(--sh-font-body); opacity: .78; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
 .theme-men-lam .ml-bo-qua:hover, .theme-men-lam .ml-bo-qua:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
