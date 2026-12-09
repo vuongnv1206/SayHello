@@ -264,7 +264,7 @@ const chuDe = (id, name, desc, m) => ({
   vars: {
     '--sh-bg': m.nen, '--sh-surface': m.the, '--sh-ink': m.muc, '--sh-accent': m.mucTen, '--sh-accent-ink': '#fffbea',
     '--sh-foil': m.dong, '--sh-soft': 'rgba(60, 70, 35, .26)', '--sh-panel': m.the,
-    '--sh-font-display': "'Charm', 'Noto Serif Display', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
+    '--sh-font-display': "'Noto Serif Display', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--tc-nen': m.nen, '--tc-nen-tam': m.nenTam, '--tc-nen-chu': m.nenChu, '--tc-ten': m.ten, '--tc-nhan': m.nhan, '--tc-quang': m.quang,
     '--tc-giua': m.giua, '--tc-cuoi': m.cuoi, '--tc-dam': m.dam, '--tc-dam-sau': m.damSau,
     '--tc-the': m.the, '--tc-muc': m.muc, '--tc-muc-ten': m.mucTen, '--tc-muc-nhan': m.mucNhan, '--tc-dong': m.dong,
@@ -280,7 +280,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#f1f3da',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@400;700&family=Noto+Serif+Display:ital,wght@0,500;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Chạm mở cơi trầu, rồi lướt cho dây trầu quấn dần quanh thân cau; khách tự têm một miếng trầu để nhận lời.',
   gateMs: 600,
   moment: {

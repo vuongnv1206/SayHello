@@ -72,10 +72,9 @@ html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
   color: var(--sh-ink);
   background-color: var(--hg-vai2);
   background-image:
-    radial-gradient(92% 58% at 50% 30%, rgba(255, 252, 236, .52), transparent 72%),
-    repeating-linear-gradient(108deg, rgba(255, 250, 232, .14) 0 32px, transparent 32px 96px),
+    radial-gradient(92% 58% at 50% 30%, rgba(255, 252, 236, .48), transparent 72%),
     var(--hg-u-tuong);
-  background-size: 100% 100%, 100% 100%, 480px;
+  background-size: 100% 100%, 480px;
 }
 
 .theme-hoa-giay .sh-scene:nth-of-type(even) {
@@ -118,7 +117,7 @@ html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
 
 /* ---------- Chữ & nút ---------- */
 .theme-hoa-giay .hg-kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; color: var(--hg-nhan); }
-.theme-hoa-giay .hg-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.22; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; line-height: 1.18; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; }
 .theme-hoa-giay .hg-doi i { font-style: normal; font-size: .68em; color: var(--hg-la); }
 .theme-hoa-giay .hg-ten { max-width: 100%; }
 .theme-hoa-giay .hg-tu { display: inline-block; max-width: 100%; }
@@ -131,7 +130,7 @@ html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
 
 /* ============ Tiêu đề lớn & dây hoa giấy tự vẽ ============ */
 .theme-hoa-giay .hg-tieu { display: grid; justify-items: center; gap: 6px; width: 100%; max-width: 540px; margin: 0 auto 26px; }
-.theme-hoa-giay .sh-scene .hg-tieu h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(38px, 10.4vw, 56px); line-height: 1.28; color: var(--sh-accent); }
+.theme-hoa-giay .sh-scene .hg-tieu h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(36px, 10vw, 54px); line-height: 1.24; color: var(--sh-accent); }
 .theme-hoa-giay .hg-chi { display: block; width: 220px; }
 .theme-hoa-giay .hg-chi svg { display: block; width: 100%; fill: none; stroke: var(--hg-la); stroke-width: 2.2; stroke-linecap: round; }
 .theme-hoa-giay .hg-chi circle { fill: var(--sh-accent); stroke: none; }
@@ -194,10 +193,11 @@ html[data-topic="hien-hoa-trang"] .theme-hoa-giay {
 .theme-hoa-giay .hg-keo:active { cursor: grabbing; }
 .theme-hoa-giay .hg-keo-hy { width: 76px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
 .theme-hoa-giay .hg-keo b {
-  padding: 4px 16px; border-radius: 999px;
-  background-color: #fffaf2; color: var(--hg-muc);
-  font: 600 13px var(--sh-font-body); white-space: nowrap;
-  box-shadow: 0 8px 18px -6px rgba(10, 20, 18, .6);
+  padding: 3px 13px; border-radius: 2px;
+  background-color: #faf4e6; color: var(--hg-muc);
+  border: 1px solid rgb(185 138 56 / .52);
+  font: 500 12.5px var(--sh-font-body); letter-spacing: .04em; white-space: nowrap;
+  box-shadow: 0 2px 8px -4px rgba(10, 20, 18, .35);
 }
 
 html:not([data-motion="lite"]) .theme-hoa-giay .sh-gate.is-open { opacity: 0; transition: opacity .45s ease; }
@@ -221,10 +221,10 @@ html:not([data-motion="lite"]) .theme-hoa-giay .hg-keo-hy { animation: hg-tho-hy
 .theme-hoa-giay .hg-chan {
   position: relative; z-index: 2;
   display: grid; justify-items: center; gap: 2px;
-  width: min(100%, 430px); padding: 10px 14px 8px;
-  border-radius: 6px 6px 16px 16px; background-color: #fffaf2;
-  border: 2px solid var(--sh-foil);
-  box-shadow: inset 0 0 0 4px #f7e6c4, 0 18px 30px -18px rgba(10, 20, 18, .68);
+  width: min(100%, 416px); padding: 12px 16px 10px;
+  border-radius: 2px; background-color: #faf4e6;
+  border: 1px solid rgb(185 138 56 / .55);
+  box-shadow: inset 0 0 0 3px #faf4e6, inset 0 0 0 4px rgb(185 138 56 / .25), 0 6px 18px -10px rgba(10, 20, 18, .32);
 }
 .theme-hoa-giay .hg-bia-ngay { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; letter-spacing: .04em; }
 .theme-hoa-giay .hg-moi b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 25px; line-height: 1.2; color: var(--sh-accent); overflow-wrap: anywhere; }
@@ -316,7 +316,7 @@ html[data-fx="off"] .theme-hoa-giay .hg-mua-hoa { display: none !important; }
 .theme-hoa-giay .hg-khoi { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; width: 100%; max-width: 680px; }
 .theme-hoa-giay .hg-hy { width: 118px; }
 .theme-hoa-giay .hg-kinh b { display: block; margin: 4px 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.25; color: var(--sh-accent); overflow-wrap: anywhere; }
-.theme-hoa-giay .hg-cap-ten { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .22em; font-family: 'Great Vibes', cursive; font-size: clamp(34px, 9.6vw, 52px); line-height: 1.3; color: var(--sh-accent); }
+.theme-hoa-giay .hg-cap-ten { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .22em; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(34px, 9.6vw, 52px); line-height: 1.24; color: var(--sh-accent); }
 .theme-hoa-giay .hg-cap-ten i { font-style: normal; font-size: .7em; color: var(--hg-la); }
 .theme-hoa-giay .hg-hai-ho { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%; margin-top: 10px; }
 .theme-hoa-giay .sh-scene .hg-ho h3 { margin-bottom: 4px; font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--hg-la); }
@@ -367,7 +367,7 @@ html[data-fx="off"] .theme-hoa-giay .hg-mua-hoa { display: none !important; }
 }
 .theme-hoa-giay .hg-nguoi-chu { display: grid; justify-items: center; gap: 4px; max-width: 44ch; }
 .theme-hoa-giay .hg-nguoi-chu p { text-wrap: balance; }
-.theme-hoa-giay .hg-ho-ten { font-family: 'Great Vibes', cursive; font-size: clamp(34px, 9vw, 48px); line-height: 1.32; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-hoa-giay .hg-ho-ten { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(34px, 9vw, 48px); line-height: 1.26; color: var(--sh-accent); overflow-wrap: anywhere; }
 
 /* ============ Thời gian và địa điểm: thẻ gỗ treo đèn lồng Hội An ============ */
 .theme-hoa-giay .hg-ds-le { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 68px 28px; width: 100%; max-width: 980px; margin-top: 34px; }
@@ -439,7 +439,7 @@ html[data-fx="off"] .theme-hoa-giay .hg-mua-hoa { display: none !important; }
   width: 64px; height: 6px; margin-bottom: 8px; border-radius: 999px;
   background: linear-gradient(90deg, #b88322, #fae29e, #b88322);
 }
-.theme-hoa-giay .sh-scene .hg-khay h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 32px; line-height: 1.3; color: var(--sh-accent); }
+.theme-hoa-giay .sh-scene .hg-khay h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 32px; line-height: 1.25; color: var(--sh-accent); }
 .theme-hoa-giay .hg-qr { position: relative; width: 190px; height: 190px; padding: 6px; background: #fff; border-radius: 8px; object-fit: contain; }
 .theme-hoa-giay .hg-khay p.hg-stk { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; letter-spacing: .06em; }
 .theme-hoa-giay .hg-chep { position: relative; min-height: 44px; margin: 8px 0 4px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background: transparent; color: var(--sh-accent); font: 600 15px var(--sh-font-body); cursor: pointer; }

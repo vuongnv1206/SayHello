@@ -425,7 +425,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#d9f0fb',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@400;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Cổng cưới lá dừa miền Tây bên bờ sông: chạm một cái, rèm lá tách ra đón khách.',
   gateMs: 600,
   moment: {

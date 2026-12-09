@@ -3,7 +3,7 @@
 .theme-dam-sen {
   --dem: var(--ds-dem); --cham: var(--ds-cham); --tim: var(--ds-tim); --hong: #f4a3c0; --hong-dam: #962b5c;
   --vang: #e9c474; --vang-sang: #ffefc2; --vang-dam: #75501d; --kem: #fff7ec; --muc: #1f4d42;
-  --tay: "Ephesis", "Dancing Script", cursive;
+  --tay: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --to: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --chu: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --nay: cubic-bezier(.2, 1.45, .35, 1); --muot: cubic-bezier(.16, .84, .24, 1);
@@ -130,7 +130,7 @@
 .theme-dam-sen .ds-bia .khung-vien { position: absolute; transition: opacity .8s ease 1.4s, scale 1.6s ease 1.2s; }
 .theme-dam-sen .ds-bia.dang-mo .khung-vien { opacity: 0; scale: 1.08; }
 
-.theme-dam-sen .ds-hat { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; }
+.theme-dam-sen .ds-hat { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
 
 /* ====================================================================
    THÂN THIỆP
@@ -566,7 +566,7 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-man, canvas) { displa
 .theme-dam-sen .bia-chu :is(.kicker, .ngay, .moi, .moi b, .buoi, .nut-chu) { color: var(--ds-muc); text-shadow: none; }
 .theme-dam-sen .bia-chu .ten > :is(.ten-1, .ten-2), .theme-dam-sen .ky > :is(.ten-1, .ten-2) { background: none; -webkit-text-fill-color: currentColor; color: var(--ds-nhan); filter: none; text-shadow: none; }
 .theme-dam-sen .bia-chan::before { display: none; }
-.theme-dam-sen .bia-chan { padding: 14px 20px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ds-bang) 84%, transparent); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgb(18 52 44 / .12); text-shadow: none; }
+.theme-dam-sen .bia-chan { padding: 13px 20px 10px; border-radius: 2px; background: color-mix(in srgb, var(--ds-bang) 94%, transparent); box-shadow: 0 4px 12px -6px rgb(18 44 36 / .15); text-shadow: none; }
 .theme-dam-sen .canh-dem :is(.toi, .may), .theme-dam-sen .canh-dem .vung-trang .tia { display: none; }
 .theme-dam-sen .sh-scene :is(h2, h3, p, .kicker) { text-shadow: none; }
 .theme-dam-sen .sh-scene h2 { color: var(--ds-nhan); background: none; -webkit-text-fill-color: currentColor; filter: none; }
@@ -611,8 +611,8 @@ html[data-motion="lite"] .theme-dam-sen :is(.lap-lanh, .ds-man, canvas) { displa
 .theme-dam-sen .bia-chu .ten > :is(.ten-1, .ten-2) { text-shadow: none; }
 .theme-dam-sen .bia-dau .ngay { font-size: clamp(13px, calc(var(--vong) * .043), 19px); letter-spacing: .14em; text-shadow: none; }
 .theme-dam-sen .bia-san { margin-top: calc(var(--vong) * -.13); }
-.theme-dam-sen .bia-chan { z-index: 1; width: min(100%, 380px); justify-self: center; border: 1px solid rgb(178 134 66 / .38); box-shadow: 0 8px 24px rgb(18 52 44 / .12); }
-[data-palette="dem-luc"] .theme-dam-sen .bia-chan { background: rgb(11 40 44 / .78); border-color: rgb(233 196 116 / .35); }
+.theme-dam-sen .bia-chan { z-index: 1; width: min(100%, 380px); justify-self: center; border: 1px solid rgb(168 130 68 / .42); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ds-bang) 96%, transparent), inset 0 0 0 4px rgb(168 130 68 / .2), 0 4px 12px -6px rgb(18 44 36 / .16); }
+[data-palette="dem-luc"] .theme-dam-sen .bia-chan { background: rgb(14 40 42 / .9); border-color: rgb(216 181 108 / .4); box-shadow: inset 0 0 0 3px rgb(14 40 42 / .9), inset 0 0 0 4px rgb(216 181 108 / .2), 0 6px 16px -8px rgb(0 10 12 / .4); }
 
 /* vầng trăng: mặt giấy ngà, một vòng chỉ vàng mảnh, không phát quang neon */
 .theme-dam-sen .vung-trang .trang { background: radial-gradient(circle at 50% 38%, #fffefa 0 42%, #fff7e6 74%, #f9ebd0 100%); border: 1px solid rgb(184 138 62 / .65); box-shadow: 0 12px 32px rgb(24 70 58 / .12); }

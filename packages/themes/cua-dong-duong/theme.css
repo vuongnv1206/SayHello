@@ -213,8 +213,8 @@ html[data-topic="lam-kem"] .theme-cua-dong-duong { --u-khung: url("art/khung-lam
 .theme-cua-dong-duong .cdd-chot { position: relative; display: block; width: 92px; height: 92px; }
 .theme-cua-dong-duong .cdd-chot .cdd-a { position: absolute; inset: 0; height: 100%; }
 .theme-cua-dong-duong .cdd-chot .a-chot-de { inset: 17%; width: 66%; height: 66%; }
-.theme-cua-dong-duong .cdd-gat b { padding: 4px 13px; border-radius: 6px; background: #fffaf0; color: #5a3a10; font: 500 13px var(--sh-font-body); white-space: nowrap; box-shadow: 0 0 0 1px #c99a3d, 0 6px 12px -4px rgb(35 20 0 / .35); }
-.theme-cua-dong-duong .cdd-chan { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; width: min(100%, 400px); padding: 12px 16px 8px; border-radius: 6px; background: #fffcf3; border: 1px solid rgb(185 138 47 / .55); box-shadow: 0 12px 26px -14px rgb(45 25 0 / .35); --sh-ink: var(--cdd-muc); color: var(--cdd-muc); }
+.theme-cua-dong-duong .cdd-gat b { padding: 3px 12px; border-radius: 2px; background: #faf4e6; color: #5a3a10; font: 500 12.5px var(--sh-font-body); letter-spacing: .04em; white-space: nowrap; border: 1px solid rgb(180 136 52 / .55); box-shadow: 0 2px 6px -2px rgb(35 20 0 / .2); }
+.theme-cua-dong-duong .cdd-chan { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; width: min(100%, 400px); padding: 13px 18px 10px; border-radius: 2px; background: #faf5e8; border: 1px solid rgb(180 136 52 / .5); box-shadow: inset 0 0 0 3px #faf5e8, inset 0 0 0 4px rgb(180 136 52 / .22), 0 6px 18px -12px rgb(45 25 0 / .22); --sh-ink: var(--cdd-muc); color: var(--cdd-muc); }
 .theme-cua-dong-duong .cdd-bia-ngay { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; font-family: 'Prata', serif; font-size: 19px; color: var(--cdd-chinh); }
 .theme-cua-dong-duong .cdd-bia-ngay b { font-weight: 400; }
 .theme-cua-dong-duong .cdd-chan p { line-height: 1.45; }
@@ -359,7 +359,7 @@ html[data-topic="lam-kem"] .theme-cua-dong-duong { --u-khung: url("art/khung-lam
 /* ============ Mở cửa ============ */
 html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-bia .cdd-ban-cong { translate: calc(var(--nx, 0) * 7px) calc(var(--ny, 0) * 4px); }
 html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-gat .cdd-chot { animation: cdd-moi-cham 2.4s ease-in-out infinite; }
-html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-gat::before { content: ""; position: absolute; left: 50%; top: 0; width: 92px; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 160 / .95), rgb(255 214 110 / .45) 62%, transparent); scale: 1.5; animation: cdd-toa 2.4s ease-in-out infinite; z-index: -1; }
+html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-gat::before { display: none; }
 /* 0 - .45s: then gạt */
 html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-chot .a-chot-then { transition: rotate .42s cubic-bezier(.5, 1.7, .5, 1); }
 html:not([data-motion="lite"]) .theme-cua-dong-duong .cdd-mo .cdd-chot .a-chot-then { rotate: 90deg; }
