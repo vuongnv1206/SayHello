@@ -410,7 +410,7 @@ const chuDe = (id, name, desc, m) => ({
   vars: {
     '--sh-bg': m.bg, '--sh-surface': '#fffef8', '--sh-ink': m.ink, '--sh-accent': m.accent, '--sh-accent-ink': '#fffef4',
     '--sh-foil': '#c8a038', '--sh-soft': 'rgba(35, 70, 40, .24)', '--sh-panel': '#fffef8',
-    '--sh-font-display': "'Lora', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
+    '--sh-font-display': "'Fraunces', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--ld-nuoc': m.nuoc, '--ld-dam': m.dam, '--ld-non': m.non, '--ld-la': m.la, '--ld-nhan': m.nhan, '--ld-vang': m.vang,
     '--ld-muc': m.accent, '--ld-muc-chu': m.ink, '--ld-muc-la': m.la, '--ld-muc-nhan': m.nhan,
   },
@@ -425,7 +425,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#d9f0fb',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&display=swap',
   tagline: 'Cổng cưới lá dừa miền Tây bên bờ sông: chạm một cái, rèm lá tách ra đón khách.',
   gateMs: 600,
   moment: {

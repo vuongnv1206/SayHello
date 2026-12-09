@@ -198,7 +198,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#f3ecd3',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Pinyon+Script&family=Prata&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Prata&display=swap',
   tagline: 'Đi qua từng ô cửa lá sách trong ngôi nhà ngày cưới, đôi uyên ương dắt tay nhau dẫn đường.',
   gateMs: 600,
   moment: {
