@@ -24,16 +24,12 @@ const LOAI = {
     },
   },
   vang: {
-    mau: ['#fff4c4', '#ecc86c', '#fffbe4'],
-    r: [1.3, 3.2], g: -4, can: 0.9,
+    mau: ['#f6e6b8', '#e0c06c', '#faf2dc'],
+    r: [1.3, 2.8], g: -4, can: 0.9,
     ve(x, p) {
-      x.globalAlpha *= 0.5 + 0.5 * Math.sin(p.t * 6 + p.pha);
+      x.globalAlpha *= 0.35 + 0.3 * Math.sin(p.t * 4.5 + p.pha);
       x.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4;
-        const r = i % 2 ? p.r * 0.42 : p.r * 2.1;
-        x.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
+      x.arc(0, 0, p.r, 0, Math.PI * 2);
       x.fill();
     },
   },
@@ -154,7 +150,7 @@ export const NGHI_THUC = 2350;
 export function khoiTaoBia(el, ctx) {
   const khung = el.querySelector('.hn-bia');
   const hat = taoHat(ctx);
-  hat.nen(10);
+  hat.nen(2);
   ctx.on('open', () => hat.nen(innerWidth > 900 ? 28 : 16));
 
   let hen = [];

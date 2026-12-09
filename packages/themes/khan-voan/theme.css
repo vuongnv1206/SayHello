@@ -7,7 +7,7 @@
 .theme-khan-voan {
   --f: "Be Vietnam Pro", system-ui, sans-serif;
   --f-so: "Cormorant Garamond", Georgia, serif;
-  --f-ten: "Great Vibes", "Allura", cursive;
+  --f-ten: "Cormorant Garamond", Georgia, serif;
   --muot: cubic-bezier(.65, 0, .3, 1);
   --ra: cubic-bezier(.16, .84, .3, 1);
   --sh-bg: var(--kv-ngoc); --sh-surface: var(--kv-nga); --sh-panel: var(--kv-ngoc); --sh-ink: var(--kv-muc);
@@ -26,8 +26,8 @@
 
 .theme-khan-voan .kv-mono { position: relative; display: grid; place-items: center; flex: none; width: 92px; aspect-ratio: 1; }
 .theme-khan-voan .kv-mono svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.theme-khan-voan .kv-mono > span { position: relative; display: flex; align-items: center; gap: .06em; padding-right: .06em; font: 400 31px/1 var(--f-ten); color: var(--kv-dam); }
-.theme-khan-voan .kv-mono b { font-weight: 400; }
+.theme-khan-voan .kv-mono > span { position: relative; display: flex; align-items: center; gap: .06em; padding-right: .06em; font: italic 600 30px/1 var(--f-ten); color: var(--kv-dam); }
+.theme-khan-voan .kv-mono b { font-weight: 600; }
 .theme-khan-voan .kv-mono i { font: italic 500 .52em/1 var(--f-so); color: var(--kv-nau); }
 .theme-khan-voan .kv-mono .kv-chi { fill: none; stroke: var(--kv-vang); stroke-width: .8; }
 .theme-khan-voan .kv-h { fill: #f4e2d9; stroke: #cfae9f; stroke-width: .45; }
@@ -84,7 +84,7 @@ html[data-motion="lite"] .theme-khan-voan .kv-bia.co-vai .kv-man-lop { visibilit
 .theme-khan-voan .kv-moi { max-width: 100%; font: 400 max(13px, 3.8cqw)/1.5 var(--f); }
 .theme-khan-voan .kv-moi b { display: block; font: 700 max(18px, 6.6cqw)/1.25 var(--f-so); color: var(--kv-dam); overflow-wrap: anywhere; }
 .theme-khan-voan .kv-moi span { display: block; }
-.theme-khan-voan .kv-the .kv-ten { width: 100%; font: 400 min(15.4cqw, calc(158cqw / var(--dai, 10)), 8.4cqh)/1.08 var(--f-ten); color: var(--kv-dam); }
+.theme-khan-voan .kv-the .kv-ten { width: 100%; font: italic 600 min(14.8cqw, calc(154cqw / var(--dai, 10)), 8.2cqh)/1.08 var(--f-ten); color: var(--kv-dam); }
 .theme-khan-voan .kv-ten .kv-n { display: block; padding: 0 .1em; white-space: nowrap; }
 .theme-khan-voan .kv-dai .kv-ten .kv-n { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
 .theme-khan-voan .kv-ten i { display: block; font: italic 500 .56em/.95 var(--f-so); color: var(--kv-nau); }
@@ -101,8 +101,8 @@ html[data-motion="lite"] .theme-khan-voan .kv-bia.co-vai .kv-man-lop { visibilit
 .theme-khan-voan .kv-cum.d { left: -23cqw; bottom: -14cqw; }
 .theme-khan-voan .kv-cum.t { right: -23cqw; top: 14cqh; width: 46cqw; transform: rotate(180deg) scaleX(1); }
 .theme-khan-voan .kv-boqua {
-  position: absolute; z-index: 7; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); translate: -50% 0; min-height: 36px; padding: 6px 18px; white-space: nowrap;
-  border: 1px solid color-mix(in srgb, var(--kv-vang) 65%, transparent); border-radius: 4px; background-color: color-mix(in srgb, var(--kv-ngoc) 92%, transparent); color: var(--kv-dam); font: 400 13.5px/1.2 var(--f); opacity: .88; cursor: pointer;
+  position: absolute; z-index: 7; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); translate: -50% 0; min-height: 36px; padding: 6px 14px; white-space: nowrap;
+  border: 0; background: none; color: #fffaf4; text-shadow: 0 1px 4px rgb(40 16 20 / .55); font: 400 13.5px/1.2 var(--f); opacity: .88; cursor: pointer;
 }
 
 /* Cảnh mở: thiệp nhấc đi, voan vén, ảnh cưới lộ ra, loé sáng, cánh hồng bung */

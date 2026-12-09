@@ -245,7 +245,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#33422e',
-  fonts: 'https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap',
   tagline: 'Cổng vườn sắt trắng uốn hoa mở ra, ảnh cưới hiện giữa khu vườn.',
   gateMs: 700,
   moment: {

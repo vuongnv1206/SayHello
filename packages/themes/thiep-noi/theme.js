@@ -325,7 +325,7 @@ export default defineTheme({
   layout: { id: 'folio', spread: 'pop-up' },
   voice: 'trang-trong',
   themeColor: '#fbf4e4',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Style+Script&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap',
   tagline: 'Một cuốn sách nổi lật từng trang theo suốt thiệp, mỗi mục dựng lên một cảnh cưới.',
   gateMs: 600,
   moment: {

@@ -23,7 +23,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .sh-scene + .sh-scene::before { t
 .theme-thiep-noi .tn-trang-chu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px; }
 
 .theme-thiep-noi .tn-tieu { display: grid; justify-items: center; gap: 8px; width: 100%; max-width: 520px; margin: 0 auto 8px; }
-.theme-thiep-noi .sh-scene .tn-tieu h2 { font-family: 'Style Script', cursive; font-weight: 400; font-size: clamp(36px, 10.4vw, 56px); line-height: 1.22; color: var(--sh-accent); text-shadow: 0 2px 0 #fff, 0 3px 6px rgba(110, 70, 40, .16); text-wrap: balance; }
+.theme-thiep-noi .sh-scene .tn-tieu h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(34px, 9.8vw, 54px); line-height: 1.2; color: var(--sh-accent); text-shadow: none; text-wrap: balance; }
 .theme-thiep-noi .tn-gach { display: flex; align-items: center; justify-content: center; width: 190px; height: 14px; }
 .theme-thiep-noi .tn-gach::before, .theme-thiep-noi .tn-gach::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--sh-foil)); }
 .theme-thiep-noi .tn-gach::after { transform: scaleX(-1); }
@@ -73,7 +73,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-dau { position: relative; display: flex; flex-direction: column; width: 100%; height: 100svh; min-height: 568px; overflow: hidden; background-color: var(--sh-bg); background-image: url("art/nen.webp"); background-blend-mode: multiply; text-align: center; }
 .theme-thiep-noi .tn-dau-ten { position: relative; z-index: 2; padding: max(14px, 2.8svh) 14px 0; }
 .theme-thiep-noi .tn-kicker { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; color: var(--tn-la); }
-.theme-thiep-noi .tn-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .24em; font-family: 'Style Script', cursive; font-weight: 400; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-thiep-noi .tn-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .24em; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-doi i { font-style: normal; font-size: .72em; color: var(--tn-la); }
 .theme-thiep-noi .tn-ten { text-wrap: balance; }
 .theme-thiep-noi .tn-tu { display: inline-block; max-width: 100%; }
@@ -125,16 +125,17 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-mat-sau { transform: rotateY(180deg); background-color: var(--tn-trang3); background-image: radial-gradient(circle at 50% 50%, rgba(190, 96, 70, .3) 3px, transparent 4px), radial-gradient(circle at 0 0, rgba(100, 134, 70, .28) 3px, transparent 4px); background-size: 30px 30px; border-radius: 10px 5px 5px 10px; box-shadow: inset 0 0 0 10px var(--tn-gay), inset 0 0 40px rgba(90, 60, 30, .3); }
 .theme-thiep-noi .tn-tai { position: absolute; z-index: 5; right: -24px; top: 54%; display: flex; align-items: center; justify-content: center; width: 34px; padding: 14px 0 12px; border-radius: 0 12px 12px 0; background-color: var(--sh-accent); color: var(--sh-accent-ink); box-shadow: 3px 5px 10px -3px rgba(76, 40, 20, .5); pointer-events: none; transform: translateX(calc(var(--keo, 0) * -190px)); }
 .theme-thiep-noi .tn-tai b { writing-mode: vertical-rl; font-size: 14px; font-weight: 600; letter-spacing: .08em; line-height: 1; }
-.theme-thiep-noi .tn-tai::after { content: ""; position: absolute; left: 50%; bottom: -24px; width: 9px; height: 9px; margin-left: -2px; border: solid var(--sh-accent); border-width: 0 0 3px 3px; rotate: 45deg; }
+.theme-thiep-noi .tn-tai::after { display: none; }
 .theme-thiep-noi .tn-sach > .sh-keo-goi { display: none; }
 .theme-thiep-noi .tn-chan { position: relative; z-index: 2; display: grid; justify-items: center; gap: 4px; width: min(100%, 420px); }
 .theme-thiep-noi .tn-moi { line-height: 1.35; }
 .theme-thiep-noi .tn-moi b { display: block; font-family: 'Lora', Georgia, serif; font-size: 22px; line-height: 1.3; color: var(--sh-accent); overflow-wrap: anywhere; }
-.theme-thiep-noi .tn-chan .tn-buoi { font-size: 16px; line-height: 1.35; padding: 2px 12px; border-radius: 12px; background-color: color-mix(in srgb, var(--sh-surface) 72%, transparent); }
+.theme-thiep-noi .tn-chan .tn-buoi { font-size: 15px; line-height: 1.4; padding: 0; background-color: transparent; }
 .theme-thiep-noi .tn-chan .tn-cho { display: block; }
 .theme-thiep-noi .tn-hai-nut { display: grid; justify-items: center; }
 .theme-thiep-noi .tn-hai-nut .tn-nut { min-width: 220px; margin-top: 8px; }
-.theme-thiep-noi .tn-bo-qua { min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--sh-ink); font: 600 15px var(--sh-font-body); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--sh-foil); cursor: pointer; }
+.theme-thiep-noi .tn-bo-qua { min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--sh-ink); font: 500 14px var(--sh-font-body); opacity: .82; text-decoration: none; cursor: pointer; }
+.theme-thiep-noi .tn-bo-qua:hover, .theme-thiep-noi .tn-bo-qua:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--sh-foil); }
 
 /* trang trong dưới bìa: đúng bằng trang đầu, thu vào cuốn sách rồi nở ra cả màn hình */
 .theme-thiep-noi .tn-ruot { position: absolute; inset: 0; z-index: 3; visibility: hidden; opacity: 0; pointer-events: none; background-color: var(--sh-bg); clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round 5px 10px 10px 5px); transition: opacity .25s, visibility 0s .5s; }
@@ -163,12 +164,12 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-kinh b { display: block; margin: 4px 0; font-family: 'Lora', Georgia, serif; font-size: 27px; line-height: 1.3; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-hai-ho { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 14px; margin-top: 10px; }
 .theme-thiep-noi .tn-ho { position: relative; display: grid; align-content: start; gap: 2px; padding: 22px 10px 16px; background-color: var(--sh-surface); background-image: url("art/nen.webp"); background-blend-mode: multiply; border-radius: 90px 90px 8px 8px / 34px 34px 8px 8px; box-shadow: inset 0 0 0 6px var(--sh-surface), inset 0 0 0 7.5px var(--sh-foil), 0 3px 0 #dcc9a4, 0 14px 22px -12px rgba(86, 54, 28, .45); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-.theme-thiep-noi .sh-scene .tn-ho h3 { margin-bottom: 4px; font-family: 'Style Script', cursive; font-weight: 400; font-size: 29px; line-height: 1.3; color: var(--tn-la); }
+.theme-thiep-noi .sh-scene .tn-ho h3 { margin-bottom: 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 28px; line-height: 1.3; color: var(--tn-la); }
 .theme-thiep-noi .tn-ho p { font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-ho p b { display: block; font-family: 'Lora', Georgia, serif; font-size: 17px; }
 .theme-thiep-noi .tn-ho .tn-que { margin-top: 6px; }
 .theme-thiep-noi .tn-cap { display: grid; justify-items: center; font-family: 'Lora', Georgia, serif; font-size: 25px !important; font-weight: 600; line-height: 1.35 !important; overflow-wrap: anywhere; }
-.theme-thiep-noi .tn-cap i { font-family: 'Style Script', cursive; font-style: normal; font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--sh-accent); }
+.theme-thiep-noi .tn-cap i { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 32px; line-height: 1.1; color: var(--sh-accent); }
 .theme-thiep-noi .tn-ngay-lon { font-family: 'Lora', Georgia, serif; font-size: 19px !important; font-weight: 600; color: var(--tn-la); }
 .theme-thiep-noi .sh-scene p.tn-am { font-size: 15px; }
 .theme-thiep-noi .tn-loi { max-width: 420px; margin: 0 auto; }
@@ -178,7 +179,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-nguoi.khong-anh { min-height: 0; }
 .theme-thiep-noi .tn-nguoi + .tn-nguoi { margin-top: 70px; }
 .theme-thiep-noi .tn-the { position: relative; z-index: 2; gap: 4px; width: min(100%, 380px); margin: -2px auto 0; padding: 16px 16px 20px; background-color: var(--sh-surface); background-image: url("art/nen.webp"); background-blend-mode: multiply; border-radius: 10px; box-shadow: 0 3px 0 #dcc9a4, 0 18px 26px -16px rgba(86, 54, 28, .5); }
-.theme-thiep-noi .tn-the .tn-vai { font-family: 'Style Script', cursive; font-size: 31px; line-height: 1.25; color: var(--sh-accent); }
+.theme-thiep-noi .tn-the .tn-vai { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 30px; line-height: 1.25; color: var(--sh-accent); }
 .theme-thiep-noi .tn-the .tn-ho-ten { font-family: 'Lora', Georgia, serif; font-size: 27px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-the .tn-que { color: var(--tn-la); }
 
@@ -223,7 +224,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 /* ============ Phong bì hồi âm ============ */
 .theme-thiep-noi .tn-la-thu > div { display: grid; align-content: start; justify-items: center; gap: 1cqw; aspect-ratio: 640 / 430; padding: 6cqw 3cqw; background-color: #fffaf0; background-image: url("art/nen.webp"); background-blend-mode: multiply; border-radius: 2cqw 2cqw 0 0; box-shadow: inset 0 0 0 1.6cqw #fffaf0, inset 0 0 0 2cqw var(--sh-foil), 0 -1cqw 3cqw -1cqw rgba(86, 54, 28, .3); translate: 0 calc(var(--m) * -36%); transition: translate .9s cubic-bezier(.3, 1.2, .45, 1) .2s; }
 .theme-thiep-noi .tn-la-thu small { font-size: max(13px, 3.4cqw); letter-spacing: .1em; }
-.theme-thiep-noi .tn-la-thu b { font-family: 'Style Script', cursive; font-weight: 400; font-size: max(20px, 6.4cqw); line-height: 1.35; color: var(--sh-accent); }
+.theme-thiep-noi .tn-la-thu b { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: max(20px, 6.2cqw); line-height: 1.35; color: var(--sh-accent); }
 
 .theme-thiep-noi .tn-giay { position: relative; width: min(100%, 460px); margin: 6px auto 0; padding: 24px 18px 16px; text-align: left; background-color: var(--sh-surface); background-image: url("art/nen.webp"); background-blend-mode: multiply; border-radius: 10px; box-shadow: 0 3px 0 #dcc9a4, 0 6px 0 var(--sh-surface), 0 8px 0 #cdb68c, 0 24px 30px -16px rgba(86, 54, 28, .5); }
 .theme-thiep-noi .tn-giay::before { content: ""; position: absolute; inset: 7px; border: 1.5px dashed var(--sh-foil); border-radius: 6px; pointer-events: none; opacity: .75; }
@@ -251,7 +252,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-keo i { width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; }
 .theme-thiep-noi .tn-rut .tn-keo i { rotate: 135deg; translate: 0 3px; }
 .theme-thiep-noi .tn-keo:focus-visible, .theme-thiep-noi .tn-chep:focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 2px; }
-.theme-thiep-noi .sh-scene .tn-tui h3 { font-family: 'Style Script', cursive; font-weight: 400; font-size: 31px; line-height: 1.3; color: var(--sh-accent); }
+.theme-thiep-noi .sh-scene .tn-tui h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: 30px; line-height: 1.3; color: var(--sh-accent); }
 .theme-thiep-noi .tn-tui p.tn-stk { font-family: 'Lora', Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: .06em; overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-chu-tk { overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-chep { position: relative; z-index: 2; min-height: 44px; margin-top: 8px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background: transparent; color: var(--sh-accent); font: 600 15px var(--sh-font-body); cursor: pointer; }
@@ -267,7 +268,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 
 /* ============ Lời cảm ơn ============ */
 .theme-thiep-noi .tn-het { width: 100%; max-width: 640px; margin: 60px auto 0; }
-.theme-thiep-noi .tn-het .tn-ky { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .24em; font-family: 'Style Script', cursive; font-size: clamp(34px, min(520px / var(--dai), 12vw), 60px); line-height: 1.25; color: var(--sh-accent); overflow-wrap: anywhere; }
+.theme-thiep-noi .tn-het .tn-ky { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .24em; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-style: italic; font-size: clamp(32px, min(500px / var(--dai), 11vw), 56px); line-height: 1.25; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-ky i { font-style: normal; font-size: .72em; color: var(--tn-la); }
 .theme-thiep-noi .tn-het .tn-ngay-ket { font-family: 'Lora', Georgia, serif; font-weight: 600; }
 .theme-thiep-noi .tn-pho-ket { width: 108%; margin-left: -4%; margin-bottom: 20px; }

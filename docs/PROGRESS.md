@@ -6,6 +6,10 @@
 
 ## 1. Hiện trạng (09/12/2026)
 
+- **Khử AI-slop & làm lại sâu 22 mẫu Claude — Hoàn tất Nhóm 3 (5 mẫu: `hop-nhan`, `thiep-noi`, `vuon-trang`, `khan-voan`, `duong-ruoc-dau`):**
+  - Thay toàn bộ 5 ảnh nhân vật chibi ở `thiep-noi/images/` (`anh1.jpg`, `anh3.jpg`–`anh6.jpg`) bằng 5 tranh màu nước kiến trúc & thực vật phố cổ Hội An (giữ nguyên 7 file & 7 hash MD5 riêng biệt); làm dịu độ bóng gắt ở bộ `art/*.webp` của `hop-nhan`, `thiep-noi`, `vuon-trang` và `duong-ruoc-dau`.
+  - Thay font viết tay đại trà (`Style Script`, `Alex Brush`, `Great Vibes`, `Charm`) sang Display Serif (`Cormorant Garamond`, `Playfair Display`) dạng nghiêng trang trọng; đổi hạt sao 4 cánh trên `hop-nhan` thành ánh vàng mịn; bỏ nhãn pill chữ tròn sau địa điểm (`thiep-noi`) và đáy màn hình (`khan-voan`, `hop-nhan`), ẩn mũi tên `.sh-keo-goi` (`^`, `<`, `>`, `v`) và tắt viền sáng nhấp nháy quanh nút `Mở thiệp` (`duong-ruoc-dau`).
+  - Nghiệm thu đầy đủ Nhóm 3: `npm test` (**241** contract + **31** db/catalog + engine), `lint`, `typecheck`, `npm run build` (221 trang), chụp và kiểm tra trực tiếp cả 5 poster (`apps/web/public/posters/`), và `smoke.mjs` đạt 100% (`60/60` lượt).
 - **Khử AI-slop & làm lại sâu 22 mẫu Claude — Hoàn tất Nhóm 2 (7 mẫu: `gio-lanh`, `hy-khoi`, `song-hy`, `thap-ly`, `mam-qua`, `phong-thu`, `ngoc-bich`):**
   - Vẽ lại tranh nền & thay tranh chibi: bỏ nền bokeh vòng tròn ở `thap-ly/art/den.webp` bằng nền nhung đỏ trầm hạt giấy dệt; thay toàn bộ 5 ảnh nhân vật chibi ở `ngoc-bich/images/` (`anh1.jpg`, `anh3.jpg`–`anh6.jpg`) bằng tranh thủy mặc thực vật & kiến trúc Việt Nam (giữ đủ 7 file & 7 hash MD5 riêng biệt); làm dịu độ bão hòa lụa/vàng/hoa ở `mam-qua/art/` và `phong-thu/art/`.
   - Thay font chữ viết tay đại trà (`Pinyon Script`, `Dancing Script`, `Great Vibes`, `Allura`, `Alex Brush`) sang Display Serif (`Playfair Display`, `Cormorant Garamond`); bỏ sao 4–8 cánh và vệt sáng tỏa trên hạt bay (`mam-qua`, `phong-thu`), bỏ bụi trắng (`hy-khoi`), ẩn mũi tên kéo `.sh-keo-goi` (`^`, `>`, `v`), tháo pill tròn trên nền phong bì/giờ lễ (`phong-thu`, `gio-lanh`, `mam-qua`, `thap-ly`) và viền lại nút bìa `ngoc-bich`.

@@ -448,7 +448,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#4a0b10',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap',
   tagline: 'Thiệp bản đồ gấp nếp: dây tơ tuột, bản đồ bung ra, xe hoa chạy tới tiệc cưới.',
   gateMs: 700,
   moment: {

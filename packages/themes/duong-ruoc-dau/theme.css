@@ -7,7 +7,7 @@
 .theme-duong-ruoc-dau {
   --f: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --f-to: "Playfair Display", "Noto Serif", Georgia, serif;
-  --f-tay: Charm, "Great Vibes", cursive;
+  --f-tay: "Playfair Display", Georgia, serif;
   --a-ban: url("art/ban-do.webp"); --a-may: url("art/may.webp"); --a-goc: url("art/goc.webp"); --a-hoa: url("art/hoa.webp"); --a-cum: url("art/cum.webp");
   --a-den: url("art/den.webp"); --a-hy: url("art/hy.webp"); --a-xe: url("art/xe.webp");
   --dr-kem2: color-mix(in srgb, var(--dr-kem) 84%, var(--dr-vang));
@@ -72,7 +72,7 @@
 .theme-duong-ruoc-dau .dr-mat .dr-goc.d { right: 3.6cqw; bottom: 3.6cqw; }
 .theme-duong-ruoc-dau .dr-hy { position: relative; width: 25cqw; aspect-ratio: 1; flex: none; }
 .theme-duong-ruoc-dau .dr-kicker { margin-top: 3.6cqw; font: 600 max(13px, 3.6cqw)/1.4 var(--f); letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; color: var(--dr-sang); }
-.theme-duong-ruoc-dau .dr-doi { display: grid; justify-items: center; margin-top: 2.4cqw; font: 700 clamp(30px, calc(138cqw / var(--dai, 10)), 62px)/1.18 var(--f-tay); color: var(--dr-giay); text-shadow: 0 2px 8px rgb(0 0 0 / .4); overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
+.theme-duong-ruoc-dau .dr-doi { display: grid; justify-items: center; margin-top: 2.4cqw; font: italic 600 clamp(28px, calc(134cqw / var(--dai, 10)), 58px)/1.18 var(--f-tay); color: var(--dr-giay); text-shadow: 0 2px 8px rgb(0 0 0 / .4); overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
 .theme-duong-ruoc-dau .dr-doi i { font: italic 500 max(14px, .42em)/1.3 var(--f-to); color: var(--dr-sang); }
 .theme-duong-ruoc-dau .dr-ngay-bia { margin-top: 2cqw; font: 500 max(13px, 3.8cqw)/1.4 var(--f); letter-spacing: .08em; color: var(--dr-sang); }
 /* dây tơ hồng buộc ngang */
@@ -90,9 +90,10 @@
 .theme-duong-ruoc-dau .dr-cho > span { display: inline-block; max-width: 100%; }
 .theme-duong-ruoc-dau .dr-nut {
   position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: min(100%, 268px); padding: 0 24px;
-  border: 1px solid color-mix(in srgb, var(--dr-vang) 80%, #fff); border-radius: 4px; background-color: var(--dr-vang); color: var(--dr-nen);
-  box-shadow: 0 8px 18px -10px rgb(0 0 0 / .55); font: 600 16px/1.2 var(--f); letter-spacing: .02em; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  border: 1px solid color-mix(in srgb, var(--dr-vang) 80%, #fff); border-radius: 2px; background-color: var(--dr-vang); color: var(--dr-nen);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / .45); font: 600 16px/1.2 var(--f); letter-spacing: .02em; text-decoration: none; cursor: pointer; touch-action: manipulation;
 }
+.theme-duong-ruoc-dau .sh-keo-goi { display: none; }
 .theme-duong-ruoc-dau .dr-nut::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .75), rgb(255 255 255 / 0) 62%); }
 .theme-duong-ruoc-dau .dr-nut:active { translate: 0 2px; scale: .975; }
 .theme-duong-ruoc-dau .dr-mo .dr-nut { animation: dr-lun .5s cubic-bezier(.3, 1.5, .5, 1) both; }
@@ -393,7 +394,7 @@ html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-tram.sh-hien .dr-vat-lo
 html:not([data-motion="lite"]) .theme-duong-ruoc-dau :is(.dr-den, .dr-day-den i)::before { animation: dr-lac 3.6s ease-in-out infinite alternate; }
 html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-den.p::before { animation-delay: -1.8s; }
 html:not([data-motion="lite"]) .theme-duong-ruoc-dau .dr-day-den i:nth-child(even)::before { animation-delay: -1.8s; animation-duration: 4.2s; }
-html:not([data-motion="lite"]) .theme-duong-ruoc-dau #bia:not(.is-open) .dr-bia:not(.dr-mo) .dr-nut::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--dr-sang); pointer-events: none; animation: dr-nhip 2.2s ease-out infinite; }
+html:not([data-motion="lite"]) .theme-duong-ruoc-dau #bia:not(.is-open) .dr-bia:not(.dr-mo) .dr-nut::after { display: none; }
 html:not([data-motion="lite"]) .theme-duong-ruoc-dau #bia:not(.is-open) .dr-bia:not(.dr-mo) .dr-nut-day { animation: dr-nut-lac 3s ease-in-out infinite alternate; }
 html .theme-duong-ruoc-dau .sh-scene.dr-khuat :is(.dr-den, .dr-day-den i)::before { animation-play-state: paused; }
 @keyframes dr-lac { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
