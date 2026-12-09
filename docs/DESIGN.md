@@ -21,6 +21,8 @@ Chủ dự án xác nhận [Tháng Trắng](https://thiepcuoithangtrang.web.app/
 
 Thiết kế remake phải nâng mức hoàn thiện so với mốc tham khảo: bố cục ảnh và hệ chữ riêng, phối màu có nhịp sáng/đậm, vật liệu và mép khung có chiều sâu, trang trí được vẽ/chọn có chủ đích, chuyển cảnh liền mạch bằng engine chung. Không coi việc đổi màu hay thêm hạt là đủ khác biệt. Giữ đầy đủ nội dung và chức năng khi chuyển giữa Thanh lịch/Đặc sắc.
 
+Ảnh demo AI không được tạo người trông như người thật. Dùng tĩnh vật, không gian cưới hoặc tranh minh hoạ cách điệu rõ ràng; ảnh thật của cặp đôi do chính họ tải lên hoặc do chủ dự án cung cấp và duyệt.
+
 Hai hướng đang thử: **Hỷ Đỏ** dùng gấm đỏ trầm, nét hoa ép kim và khung chân dung nổi; **Ấm Trà** dùng ngọc sâu, giấy cotton nhiều lớp và khung ảnh vòm. Ảnh, lời mời và lịch luôn rõ; phong bao quà mừng và album vẫn cùng cơ chế đã duyệt.
 
 ### Pattern ảnh nhân vật tràn khung

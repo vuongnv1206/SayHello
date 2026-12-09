@@ -68,7 +68,7 @@ Mỗi brief phải có: khách mua mục tiêu, bộ sưu tập, vật liệu, 4
 - **design-system:** dùng đúng token/chữ/biểu mẫu/trạng thái; thống nhất pattern ảnh tràn khung và phân loại mà không ép cùng bố cục.
 - **Ảnh tràn khung:** dùng ở 1–2 cảnh có chủ đích, cả hai bộ sưu tập. Ảnh nền + cutout cùng vị trí/tỉ lệ, đầu/vai/tà váy có thể vượt viền; không che tên/ngày/CTA. Tận dụng `imgPair()` và slot cutout sẵn có. Không mặc định đã có tự động tách nền; thiếu cutout dùng ảnh thường, bản nhẹ giữ hai lớp tĩnh và tắt parallax. Chi tiết ở DESIGN.md.
 - Giữ ID mẫu/slug/API/quyền sở hữu/thanh toán/dữ liệu ảnh và khách; không đổi nghiệp vụ để phục vụ một hiệu ứng. 22 mẫu đang hoạt động giữ nguyên; mẫu chưa đạt ở WIP.
-- Ưu tiên ảnh cưới đã duyệt nếu chủ thể, nội dung và tông màu hợp mẫu; khi không có bộ phù hợp thì tạo bộ ảnh demo mới thống nhất theo đúng chủ đề. Ảnh mặc định chỉ để minh hoạ, không đại diện ảnh riêng khách tải lên. Asset trang trí do người triển khai thiết kế bằng SVG/Canvas/công cụ vẽ, ghi nguồn và script tái tạo khi phù hợp; số lượng asset không phải tiêu chí chất lượng.
+- Ưu tiên ảnh cưới đã duyệt nếu chủ thể, nội dung và tông màu hợp mẫu; khi không có bộ phù hợp thì tạo bộ ảnh demo mới thống nhất theo đúng chủ đề. Ảnh mặc định chỉ để minh hoạ, không đại diện ảnh riêng khách tải lên. Theo yêu cầu chủ dự án, không dùng AI để tạo người trông như người thật; ảnh demo AI chỉ nên là tĩnh vật, không gian hoặc tranh minh hoạ cách điệu rõ ràng. Ảnh thật của cặp đôi do chính họ tải lên. Asset trang trí do người triển khai thiết kế bằng SVG/Canvas/công cụ vẽ, ghi nguồn và script tái tạo khi phù hợp; số lượng asset không phải tiêu chí chất lượng.
 
 ### 2.4. Lộ trình 21 mẫu
 
