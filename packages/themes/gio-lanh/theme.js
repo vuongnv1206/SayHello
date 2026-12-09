@@ -330,7 +330,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#2a0d08',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Đĩa mặt trời thếp vàng xoay mở trong cửa trăng, nắng đưa khách tới đúng giờ lành.',
   gateMs: 700,
   moment: {

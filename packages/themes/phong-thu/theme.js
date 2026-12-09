@@ -112,7 +112,7 @@ function bia(el, ctx) {
   const sau = (ms, f) => hen.push(setTimeout(f, ms));
   const xoaHen = () => { hen.forEach(clearTimeout); hen = []; };
   const vaoThiep = () => { xoaHen(); ctx.open(); };
-  hat.nen(10);
+  hat.nen(2);
   ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
   const sap = el.querySelector('.sap-bia');
   // dấu sáp đóng xuống: hạt vàng bắn ra đúng lúc chạm giấy
@@ -292,7 +292,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#1d3546',
-  fonts: 'https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Phong bì ngà buộc lụa, đóng dấu sáp; bẻ dấu, nắp lật và tờ thiệp rút lên giữa hoa.',
   gateMs: 700,
   moment: {

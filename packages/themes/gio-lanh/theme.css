@@ -80,7 +80,7 @@
 .theme-gio-lanh .gl-canh svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .theme-gio-lanh .gl-canh .bong-do { fill: rgba(72, 22, 0, .26); }
 .theme-gio-lanh .gl-canh :is(.gon-sang, .gon-sam, .gon-mo) { fill: none; }
-.theme-gio-lanh .gl-canh .gon-sang { stroke: var(--gl-kem-sang); stroke-width: 2.6; }
+.theme-gio-lanh .gl-canh .gon-sang { stroke: var(--gl-kem-sang); stroke-width: 1.4; opacity: .42; }
 .theme-gio-lanh .gl-canh .gon-sam { stroke: var(--gl-mat-dam); stroke-width: 1.1; opacity: .5; }
 .theme-gio-lanh .gl-canh .gon-mo { stroke: var(--gl-mat-dam); stroke-width: .8; opacity: .3; }
 .theme-gio-lanh .gl-khac { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -115,10 +115,11 @@
 .theme-gio-lanh .gl-bia-chan { display: grid; justify-items: center; gap: clamp(6px, 1.2svh, 12px); width: min(100%, 400px); }
 .theme-gio-lanh .gl-bia-ngay { font: 600 14px/1.3 var(--sh-font-body); letter-spacing: .1em; color: var(--gl-kem); }
 .theme-gio-lanh .gl-gio { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-content: center; list-style: none; width: 100%; max-width: 370px; border-block: 1px solid color-mix(in srgb, var(--gl-mat-sang) 45%, transparent); padding-block: 5px !important; }
-.theme-gio-lanh .gl-gio li { display: grid; justify-items: center; align-content: start; min-width: 0; padding: 3px 3px; border-radius: 12px; font: 500 13px/1.3 var(--sh-font-body); color: var(--gl-kem); overflow-wrap: anywhere; }
+.theme-gio-lanh .gl-gio li { display: grid; justify-items: center; align-content: start; min-width: 0; padding: 3px 4px; border-radius: 2px; border: 1px solid transparent; font: 500 13px/1.3 var(--sh-font-body); color: var(--gl-kem); overflow-wrap: anywhere; }
 .theme-gio-lanh .gl-gio li b { font: 700 20px/1.1 var(--sh-font-display); font-variant-numeric: lining-nums tabular-nums; color: var(--gl-mat-sang); }
-.theme-gio-lanh .gl-gio li.la-chinh { background-color: var(--gl-mat-sang); color: var(--gl-nau); }
-.theme-gio-lanh .gl-gio li.la-chinh b { color: var(--gl-nau); }
+.theme-gio-lanh .gl-gio li.la-chinh { background-color: color-mix(in srgb, var(--gl-mat-sang) 16%, transparent); border-color: color-mix(in srgb, var(--gl-mat-sang) 68%, transparent); color: var(--gl-kem-sang); }
+.theme-gio-lanh .gl-gio li.la-chinh b { color: var(--gl-mat-sang); }
+.theme-gio-lanh .sh-keo-goi { display: none; }
 .theme-gio-lanh .gl-khach { display: grid; justify-items: center; max-width: 100%; overflow-wrap: anywhere; line-height: 1.35; }
 .theme-gio-lanh .gl-khach > span { font-size: 13px; color: var(--gl-kem); }
 .theme-gio-lanh .gl-khach b { font: 700 22px/1.25 var(--sh-font-display); color: var(--gl-kem-sang); }

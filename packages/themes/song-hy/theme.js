@@ -37,7 +37,7 @@ const HAT = Array.from({ length: 40 }, (_, i) => { const [x, y] = diem(143, i * 
 const huyHieu = ma => raw(`<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="sy-v-${ma}" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="370" y2="380">
-<stop offset="0" style="stop-color:#8f6420"/><stop offset=".2" style="stop-color:var(--kim)"/><stop offset=".34" style="stop-color:#fff1c4"/><stop offset=".5" style="stop-color:var(--kim)"/><stop offset=".66" style="stop-color:#9a6f26"/><stop offset=".82" style="stop-color:var(--kim-sang)"/><stop offset="1" style="stop-color:#82581a"/>
+<stop offset="0" style="stop-color:#9e742d"/><stop offset=".35" style="stop-color:var(--kim)"/><stop offset=".68" style="stop-color:#e4c57e"/><stop offset="1" style="stop-color:#926925"/>
 </linearGradient>
 <radialGradient id="sy-n-${ma}" gradientUnits="userSpaceOnUse" cx="200" cy="140" r="240">
 <stop offset="0" style="stop-color:var(--sang)"/><stop offset=".6" style="stop-color:var(--son)"/><stop offset="1" style="stop-color:var(--sau)"/>
@@ -51,7 +51,7 @@ const huyHieu = ma => raw(`<svg viewBox="0 0 400 400" aria-hidden="true" focusab
 <circle cx="200" cy="200" r="122" fill="none" stroke="url(#sy-v-${ma})" stroke-width="1.6"/>
 <g transform="translate(200 202) scale(1.02) translate(-100 -101)">
 <path d="${HY}" fill="#2b0206" opacity=".5" transform="translate(2.5 5)"/>
-<path d="${HY}" fill="url(#sy-v-${ma})" stroke="#fff1c2" stroke-width=".7"/>
+<path d="${HY}" fill="url(#sy-v-${ma})" stroke="#d6b468" stroke-width=".6"/>
 </g>
 </svg>`);
 
@@ -235,7 +235,7 @@ export default defineTheme({
   layout: 'custom',
   voice: 'trang-trong',
   themeColor: '#7a0c12',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Tấm thiệp lụa đỏ viền vàng mang chữ Song Hỷ, tách đôi để mở ra ánh sáng ấm và cánh hoa rơi.',
   gateMs: 520,
   moment: {

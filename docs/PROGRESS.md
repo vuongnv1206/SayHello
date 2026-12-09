@@ -6,6 +6,10 @@
 
 ## 1. Hiện trạng (09/12/2026)
 
+- **Khử AI-slop & làm lại sâu 22 mẫu Claude — Hoàn tất Nhóm 2 (7 mẫu: `gio-lanh`, `hy-khoi`, `song-hy`, `thap-ly`, `mam-qua`, `phong-thu`, `ngoc-bich`):**
+  - Vẽ lại tranh nền & thay tranh chibi: bỏ nền bokeh vòng tròn ở `thap-ly/art/den.webp` bằng nền nhung đỏ trầm hạt giấy dệt; thay toàn bộ 5 ảnh nhân vật chibi ở `ngoc-bich/images/` (`anh1.jpg`, `anh3.jpg`–`anh6.jpg`) bằng tranh thủy mặc thực vật & kiến trúc Việt Nam (giữ đủ 7 file & 7 hash MD5 riêng biệt); làm dịu độ bão hòa lụa/vàng/hoa ở `mam-qua/art/` và `phong-thu/art/`.
+  - Thay font chữ viết tay đại trà (`Pinyon Script`, `Dancing Script`, `Great Vibes`, `Allura`, `Alex Brush`) sang Display Serif (`Playfair Display`, `Cormorant Garamond`); bỏ sao 4–8 cánh và vệt sáng tỏa trên hạt bay (`mam-qua`, `phong-thu`), bỏ bụi trắng (`hy-khoi`), ẩn mũi tên kéo `.sh-keo-goi` (`^`, `>`, `v`), tháo pill tròn trên nền phong bì/giờ lễ (`phong-thu`, `gio-lanh`, `mam-qua`, `thap-ly`) và viền lại nút bìa `ngoc-bich`.
+  - Nghiệm thu đầy đủ Nhóm 2: `npm test` (**241** contract + **31** db/catalog + engine), `lint`, `typecheck`, `npm run build` (221 trang), chụp và kiểm tra trực tiếp cả 7 poster (`apps/web/public/posters/`), và `smoke.mjs` đạt 100% (`84/84` lượt).
 - **Khử AI-slop & làm lại sâu 22 mẫu Claude — Hoàn tất Nhóm 1 (7 mẫu: `la-dua`, `bien-som`, `dam-sen`, `trau-cau`, `hoa-giay`, `cua-dong-duong`, `thanh-duong`):**
   - Vẽ lại tranh nền & kiến trúc bằng `<canvas>`/`sharp` trên giấy cotton (giữ nguyên tên file/kích thước/alpha): cổng lá dừa đan bính miền Tây chuẩn xác (`la-dua`), mặt biển/trời nước họa sĩ & tường vôi Hội An thật (`bien-som`, `hoa-giay`, `thanh-duong`), đầm sen sương tĩnh bỏ sparkle (`dam-sen`), nắp cơi trầu sơn mài bỏ tia sunburst (`trau-cau`) và làm dịu ánh nhựa 3D (`cua-dong-duong`).
   - Nâng cấp toàn bộ chữ viết tay đại trà (`Charm`, `Great Vibes`, `Ephesis`) sang Display Serif (`Lora`, `Cormorant Garamond`, `Noto Serif Display`); thay hộp kính mờ/pill sticker/quầng spotlight thành khung thiệp viền chỉ đôi in phẳng; khử hạt đom đóm/sọc nền PowerPoint.

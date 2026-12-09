@@ -6,7 +6,7 @@
   --foil: linear-gradient(105deg, #b08d45, #f3dc9c 22%, #fff3c8 34%, #d2ae62 52%, #f1d896 72%, #b8944c);
   --f: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --f-to: "Cormorant Garamond", "Noto Serif", Georgia, serif;
-  --f-tay: "Allura", "Great Vibes", cursive;
+  --f-tay: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --giay: url("art/giay.webp"); --nen: url("art/nen.webp"); --lot: url("art/lot.webp");
   --bat: cubic-bezier(.2, 1.45, .35, 1); --em: cubic-bezier(.2, .75, .2, 1); --nang: cubic-bezier(.6, 0, .25, 1);
   --sh-bg: var(--lam); --sh-surface: var(--lam); --sh-panel: var(--lam); --sh-ink: #f8f2e4;
@@ -38,7 +38,7 @@
 .theme-phong-thu .kicker::before, .theme-phong-thu .kicker::after { content: ""; width: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--vang2)); opacity: .45; }
 .theme-phong-thu .kicker::after { scale: -1 1; }
 .theme-phong-thu .tieu-nho { font: 500 12px/1.6 var(--f); letter-spacing: .24em; text-transform: uppercase; color: var(--ngoc); }
-.theme-phong-thu .doi { display: flex; flex-direction: column; align-items: center; font: 400 1em/1.08 var(--f-tay); }
+.theme-phong-thu .doi { display: flex; flex-direction: column; align-items: center; font: italic 600 1em/1.08 var(--f-tay); }
 .theme-phong-thu .ten { display: block; white-space: nowrap; padding: 0 .12em; }
 .theme-phong-thu .ten i { font: italic 500 .5em/1 var(--f-to); color: var(--vang2); margin-right: .12em; }
 
@@ -689,7 +689,8 @@ html[data-motion="lite"] .theme-phong-thu :is([data-troi], .lop) { translate: no
 .theme-phong-thu :is(.bia, .p-dau, .p-cam-on) .nut-chu { color: color-mix(in srgb, var(--nga) 78%, transparent); }
 .theme-phong-thu :is(.bia, .p-dau, .p-cam-on) .nut-chu:hover, .theme-phong-thu :is(.bia, .p-dau, .p-cam-on) .nut-chu:focus-visible { color: var(--nga); }
 /* chữ viết trên túi phong bì: nhãn giấy ngà */
-.theme-phong-thu .moi, .theme-phong-thu .mat-le { justify-self: center; align-self: center; padding: 1cqw 2.5cqw; border-radius: 3cqw; background-color: #f8f2e4; color: var(--muc); }
+.theme-phong-thu .moi { justify-self: center; align-self: center; padding: 0; background-color: transparent; color: var(--muc); }
+.theme-phong-thu .mat-le { justify-self: center; align-self: center; padding: 1cqw 2.5cqw; border-radius: 3cqw; background-color: #f8f2e4; color: var(--muc); }
 .theme-phong-thu .pb-mat { left: 19%; right: 19%; }
 .theme-phong-thu .vao .noi-len { animation-name: pt-dap-ro; }
 .theme-phong-thu .vao .bo > .noi-len { animation-name: pt-dap-ro; }

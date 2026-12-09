@@ -4,7 +4,7 @@
 const LOAI = {
   canh: { mau: ['#e8343c', '#c9101f', '#ffb7a8', '#fff0d2', '#f58a7e'], r: [5, 10], g: 9, can: .6, ve(x, p) { x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r * 1.1, -p.r * .8, p.r * .9, p.r * .7, 0, p.r); x.bezierCurveTo(-p.r * .9, p.r * .5, -p.r, -p.r * .8, 0, -p.r); x.fill(); } },
   la: { mau: ['#8fc23e', '#5d9a2c', '#c3de6a'], r: [6, 10], g: 12, can: .6, ve(x, p) { x.beginPath(); x.moveTo(0, -p.r * 1.3); x.quadraticCurveTo(p.r * 1.1, -p.r * .2, p.r * .4, p.r * .8); x.quadraticCurveTo(0, p.r * .5, -p.r * .4, p.r * .8); x.quadraticCurveTo(-p.r * 1.1, -p.r * .2, 0, -p.r * 1.3); x.fill(); } },
-  vang: { mau: ['#ffe9a8', '#f4c85a', '#fff8e0'], r: [1.4, 3.6], g: -4, can: .9, ve(x, p) { x.globalAlpha *= .55 + .45 * Math.sin(p.t * 7 + p.pha); x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? p.r * .45 : p.r * 2.2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.fill(); } },
+  vang: { mau: ['#f4deb0', '#dcc07a', '#f7edd2'], r: [1.4, 2.8], g: -4, can: .9, ve(x, p) { x.globalAlpha *= .45 + .35 * Math.sin(p.t * 5 + p.pha); x.beginPath(); x.arc(0, 0, p.r, 0, Math.PI * 2); x.fill(); } },
   giay: { mau: ['#f4c85a', '#fff0bd', '#d9101f'], r: [3, 6], g: 150, can: 1.4, ve(x, p) { x.fillRect(-p.r, -p.r * .5, p.r * 2, p.r); } },
 };
 const R = (a, b) => a + Math.random() * (b - a);
@@ -54,8 +54,6 @@ export function taoHat(ctx) {
       if (p.l !== LOAI.vang) x.scale(1, .35 + .65 * Math.abs(Math.cos(p.t * 2.4 + p.pha)));
       x.fillStyle = p.mau;
       p.l.ve(x, p);
-      // viền kem cho cánh và lá rơi để nổi cả trên nền son
-      if (p.nen && p.l !== LOAI.vang) { x.lineWidth = 1; x.strokeStyle = 'rgba(255,232,190,.8)'; x.stroke(); }
       x.restore();
     }
     if (ds.length || nen) requestAnimationFrame(buoc);

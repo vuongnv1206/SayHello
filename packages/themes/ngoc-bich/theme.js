@@ -146,7 +146,7 @@ const chuDe = (id, name, desc, c) => ({
     '--sh-accent-ink': '#ffffff',
     '--sh-foil': c.gold,
     '--sh-soft': c.soft,
-    '--sh-font-display': "'Great Vibes', 'Cormorant Garamond', Georgia, serif",
+    '--sh-font-display': "'Cormorant Garamond', Georgia, serif",
     '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--nb-deep': c.deep,
     '--nb-deep-2': c.deep2,
@@ -167,7 +167,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#0E6E72',
   fonts:
-    'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap',
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap',
   tagline: 'Bố cục chia đôi hiện đại: bìa cửa đôi ngọc bích, hoa nét vẽ tay, ảnh Ken Burns nghiêng 3D và album trình chiếu.',
   gateMs: 650,
   moment: {

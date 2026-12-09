@@ -40,7 +40,7 @@ const huyHieu = ben => {
   return raw(`<svg viewBox="${ben === 'c' ? '0 0 400 400' : `${ben === 't' ? 0 : 200} 0 200 400`}" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="${id}-v" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="380" y2="380">
-<stop offset="0" style="stop-color:#8a5f1a"/><stop offset=".17" style="stop-color:var(--kim)"/><stop offset=".31" style="stop-color:#fff3c9"/><stop offset=".46" style="stop-color:var(--kim)"/><stop offset=".6" style="stop-color:#936a22"/><stop offset=".76" style="stop-color:var(--kim-sang)"/><stop offset=".88" style="stop-color:var(--kim)"/><stop offset="1" style="stop-color:#7a5214"/>
+<stop offset="0" style="stop-color:#9e742d"/><stop offset=".35" style="stop-color:var(--kim)"/><stop offset=".68" style="stop-color:#e4c57e"/><stop offset="1" style="stop-color:#926925"/>
 </linearGradient>
 <radialGradient id="${id}-n" gradientUnits="userSpaceOnUse" cx="200" cy="150" r="230">
 <stop offset="0" style="stop-color:var(--sang)"/><stop offset=".55" style="stop-color:var(--son)"/><stop offset="1" style="stop-color:var(--sau)"/>
@@ -52,11 +52,10 @@ const huyHieu = ben => {
 <circle cx="200" cy="200" r="158" fill="url(#${id}-n)"/>
 <circle cx="200" cy="200" r="153" fill="none" stroke="url(#${id}-v)" stroke-width="3"/>
 <g fill="url(#${id}-v)">${HAT}</g>
-<path d="${TIA}" stroke="url(#${id}-v)" stroke-width="1.6" opacity=".75"/>
 <circle cx="200" cy="200" r="123" fill="none" stroke="url(#${id}-v)" stroke-width="1.5"/>
 <g transform="translate(200 202) scale(1.06) translate(-100 -101)">
-<path d="${HY}" fill="#2b0206" opacity=".55" transform="translate(2.5 5)"/>
-<path d="${HY}" fill="url(#${id}-v)" stroke="#fff1c2" stroke-width=".7"/>
+<path d="${HY}" fill="#2b0206" opacity=".4" transform="translate(2 4)"/>
+<path d="${HY}" fill="url(#${id}-v)" stroke="#d6b468" stroke-width=".6"/>
 </g>
 </svg>`);
 };
@@ -253,7 +252,7 @@ export default defineTheme({
   layout: 'custom',
   voice: 'trang-trong',
   themeColor: '#5a060d',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap',
   tagline: 'Hai cánh cổng sơn son thếp vàng mang chữ Song Hỷ, mở ra ánh sáng ấm và hoa giấy đỏ.',
   gateMs: 520,
   moment: {

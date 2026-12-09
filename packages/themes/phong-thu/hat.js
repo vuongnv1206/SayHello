@@ -14,10 +14,9 @@ const bonCanh = mau => veSan(64, (g, q) => {
   for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.beginPath(); g.ellipse(0, -q * .42, q * .28, q * .42, 0, 0, 7); g.fill(); }
   g.fillStyle = '#f6ead0'; g.beginPath(); g.arc(0, 0, q * .11, 0, 7); g.fill();
 });
-const loe = () => veSan(64, (g, q) => {
-  const m = g.createRadialGradient(0, 0, 0, 0, 0, q); m.addColorStop(0, 'rgba(255,250,224,1)'); m.addColorStop(.18, 'rgba(250,220,140,.75)'); m.addColorStop(1, 'rgba(240,200,110,0)');
-  g.fillStyle = m; g.beginPath(); g.arc(0, 0, q, 0, 7); g.fill();
-  g.fillStyle = '#fffbe8'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? q * .07 : q * .95; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.fill();
+const loe = () => veSan(48, (g, q) => {
+  const m = g.createRadialGradient(0, 0, 0, 0, 0, q * .45); m.addColorStop(0, 'rgba(255,248,220,.85)'); m.addColorStop(1, 'rgba(240,200,110,0)');
+  g.fillStyle = m; g.beginPath(); g.arc(0, 0, q * .45, 0, 7); g.fill();
 });
 const manh = () => veSan(40, (g, q) => {
   g.fillStyle = chuyen(g, q, ['#fff0bd', '#c99c47', '#6d4a16', '#e9cc82']);

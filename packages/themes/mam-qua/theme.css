@@ -5,7 +5,7 @@
   --son: var(--mq-son); --son-dam: var(--mq-son-dam); --son-sang: var(--mq-son-sang);
   --vang: #f0cd7a; --vang-sang: #fff3c4; --vang-dam: #a8741f;
   --nga: #fff6e6; --nga-sam: #f4e0bd; --muc: #46121a; --nhat: #74490f;
-  --tay: "Great Vibes", "Alex Brush", cursive;
+  --tay: "Cormorant Garamond", Georgia, serif;
   --co: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --f: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --em: cubic-bezier(.2, .75, .2, 1); --nay: cubic-bezier(.2, 1.45, .35, 1);
@@ -42,7 +42,7 @@
 
 /* ---------- Chữ ---------- */
 .theme-mam-qua .nho { font: 600 13px/1.6 var(--f); letter-spacing: .18em; padding-left: .18em; text-transform: uppercase; color: var(--nhan, var(--vang)); }
-.theme-mam-qua .ten { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .18em; font: 400 1em/1.2 var(--tay); }
+.theme-mam-qua .ten { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .18em; font: italic 600 1em/1.2 var(--tay); }
 .theme-mam-qua .ten > span, .theme-mam-qua .dau-muc h2 span, .theme-mam-qua .nguoi h3 span, .theme-mam-qua .co h2 span, .theme-mam-qua .ky { color: var(--chu-mau, var(--vang)); background: var(--chu-kim, var(--kim)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: .06em .14em .1em; }
 .theme-mam-qua .ten > span { max-width: 100%; text-align: center; }
 .theme-mam-qua .ten i { font: italic 500 .5em/1 var(--co); color: var(--vang); }
@@ -158,7 +158,7 @@
 .theme-mam-qua .b-nut { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: clamp(7px, 1.3svh, 13px); }
 .theme-mam-qua .b-nut .nut.dai { min-height: clamp(46px, 6.4svh, 56px); }
 .theme-mam-qua .cham { position: absolute; inset: 14% 12% 8%; z-index: 4; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-.theme-mam-qua .cham span { position: absolute; left: 50%; bottom: -1%; translate: -50% 0; white-space: nowrap; padding: 4px 14px; border-radius: 99px; background: rgb(4 28 30 / .82); box-shadow: inset 0 0 0 1px rgb(240 205 122 / .6); color: var(--vang-sang); font: 500 13px/1.4 var(--f); animation: mq-moi 1.9s ease-in-out infinite; }
+.theme-mam-qua .cham span { position: absolute; left: 50%; bottom: -1%; translate: -50% 0; white-space: nowrap; padding: 3px 13px; border-radius: 2px; background: rgb(16 32 32 / .9); border: 1px solid rgb(216 178 102 / .55); color: var(--vang-sang); font: 500 12.5px/1.4 var(--f); letter-spacing: .04em; }
 .theme-mam-qua .san:has(.cham:hover) .t-khan { filter: brightness(1.09); }
 @keyframes mq-moi { 50% { transform: translateY(-5px); } }
 .theme-mam-qua .chop { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fffef6, #ffeab0 40%, #d99b3c); }

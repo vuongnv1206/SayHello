@@ -15,7 +15,7 @@
   --muc: var(--tl-muc, #3d141c);
   --kim: #bd9047;
   --giay: #fffcf6;
-  --viet: "Great Vibes", "Dancing Script", cursive;
+  --viet: "Cormorant Garamond", Georgia, serif;
   --co: "Cormorant Garamond", Georgia, serif;
   --sh-bg: var(--dem); --sh-ink: var(--nga); --sh-accent: var(--vang); --sh-accent-ink: var(--dem);
   --sh-surface: var(--nga); --sh-panel: var(--nga); --sh-soft: rgba(189, 144, 71, .5);
@@ -96,7 +96,8 @@ html.sh-open:not([data-motion="lite"]) .theme-thap-ly .sh-scene .bot-ly .bot { a
 #bia.is-open { opacity: 0; transition: opacity .52s ease .08s; }
 .theme-thap-ly .bia-trong { position: relative; height: 100%; overflow: hidden; }
 .theme-thap-ly .phong { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 85% 62% at 50% 40%, var(--nhung), rgba(0,0,0,0) 100%); }
-.theme-thap-ly .phong .den { position: absolute; inset: -5%; background: url(art/den.webp) center / cover; mix-blend-mode: screen; opacity: .66; }
+.theme-thap-ly .phong .den { position: absolute; inset: -5%; background: url(art/den.webp) center / cover; opacity: .78; }
+.theme-thap-ly .sh-keo-goi { display: none; }
 .theme-thap-ly .bia-trong > .hoa { z-index: 3; width: min(54vw, 250px); filter: drop-shadow(0 10px 12px rgba(20,0,0,.45)); }
 .theme-thap-ly .bia-trong > .hoa-a { left: -46px; top: -40px; }
 .theme-thap-ly .bia-trong > .hoa-b { right: -52px; bottom: -58px; rotate: 180deg; }
@@ -156,7 +157,7 @@ html.sh-open:not([data-motion="lite"]) .theme-thap-ly .sh-scene .bot-ly .bot { a
 .theme-thap-ly .bien .ly-nho { width: 15cqw; height: auto; flex: none; }
 .theme-thap-ly .ly-nho { fill: none; stroke: var(--dong); stroke-width: 1.2; stroke-linecap: round; }
 .theme-thap-ly .bien .nhan { font: 600 13px/1.3 var(--sh-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--dong); }
-.theme-thap-ly .bien .ten { font: 400 min(15cqw, 8.2cqh, calc(158cqw / var(--dai)))/1.16 var(--viet); font-size: max(23px, min(15cqw, 8.2cqh, calc(158cqw / var(--dai)))); color: var(--lua); padding-block: .4cqh; }
+.theme-thap-ly .bien .ten { font: italic 600 min(15cqw, 8.2cqh, calc(158cqw / var(--dai)))/1.16 var(--viet); font-size: max(23px, min(15cqw, 8.2cqh, calc(158cqw / var(--dai)))); color: var(--lua); padding-block: .4cqh; }
 .theme-thap-ly .bien .ten span { display: block; text-wrap: balance; }
 .theme-thap-ly .bien .ten i { display: block; font: italic 500 max(16px, 5.6cqw)/1 var(--co); color: var(--dong); }
 .theme-thap-ly .bien .ngay { font: 700 max(18px, min(6.6cqw, 3.8cqh))/1.3 var(--co); font-variant-numeric: lining-nums; }
@@ -194,7 +195,7 @@ html[data-palette="hong-dao"] .theme-thap-ly .no .nut-no { background-image: url
 .theme-thap-ly .loi-ben { display: none; }
 .theme-thap-ly .nut-mo { position: relative; min-width: min(250px, 80vw); min-height: 52px; font-size: 20px; transition: opacity .35s ease; }
 .theme-thap-ly .nut-mo::after { display: none; }
-.theme-thap-ly .nut-bo { min-height: 36px; padding: 4px 16px; border: 1px solid rgba(232,201,135,.35); border-radius: 4px; background-color: var(--dem); color: var(--sam); font: 400 13.5px/1.2 var(--sh-font-body); opacity: .86; cursor: pointer; }
+.theme-thap-ly .nut-bo { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sam); font: 400 13.5px/1.2 var(--sh-font-body); opacity: .82; cursor: pointer; text-decoration: none; }
 
 /* Kim tuyến, bọt và quầng sáng bung ra */
 .theme-thap-ly .bung { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }

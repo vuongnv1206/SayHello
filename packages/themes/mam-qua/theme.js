@@ -127,7 +127,7 @@ function bia(el, ctx) {
   const vaoThiep = () => { hen.forEach(clearTimeout); hen = []; ctx.open(); };
   const sauKhi = (ms, f) => hen.push(setTimeout(f, ms));
   const hat = taoHat(ctx);
-  hat.nen(10);
+  hat.nen(2);
   ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
   el.querySelector('[data-skip]')?.addEventListener('click', vaoThiep);
   const mo = e => {
@@ -306,7 +306,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#051f21',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Tráp ăn hỏi phủ khăn đỏ mở ra giữa vòng lá, trầu cau dâng lên trong ánh vàng.',
   gateMs: 700,
   moment: {
