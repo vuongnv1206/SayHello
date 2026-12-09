@@ -72,7 +72,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 /* ============ Trang đầu ============ */
 .theme-thiep-noi .tn-dau { position: relative; display: flex; flex-direction: column; width: 100%; height: 100svh; min-height: 568px; overflow: hidden; background-color: var(--sh-bg); background-image: url("art/nen.webp"); background-blend-mode: multiply; text-align: center; }
 .theme-thiep-noi .tn-dau-ten { position: relative; z-index: 2; padding: max(14px, 2.8svh) 14px 0; }
-.theme-thiep-noi .tn-kicker { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: var(--tn-la); }
+.theme-thiep-noi .tn-kicker { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; color: var(--tn-la); }
 .theme-thiep-noi .tn-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .24em; font-family: 'Style Script', cursive; font-weight: 400; color: var(--sh-accent); overflow-wrap: anywhere; }
 .theme-thiep-noi .tn-doi i { font-style: normal; font-size: .72em; color: var(--tn-la); }
 .theme-thiep-noi .tn-ten { text-wrap: balance; }
@@ -88,7 +88,7 @@ html[data-topic="troi-trong"] .theme-thiep-noi .tn-tam i { border-radius: 2cqw; 
 .theme-thiep-noi .tn-dau-chan .tn-am { font-size: 14px; color: var(--tn-la); font-weight: 500; }
 .theme-thiep-noi .tn-dau-chan .tn-noi-dau { max-width: 390px; font-size: 16px; line-height: 1.4; }
 .theme-thiep-noi .tn-noi-dau .tn-cho { display: block; font-weight: 600; }
-.theme-thiep-noi .tn-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; padding: 11px 30px; border: 0; border-radius: 999px; background-color: var(--sh-accent); color: var(--sh-accent-ink); font-family: var(--sh-font-body); font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 0 0 1.5px rgba(255, 232, 186, .6), 0 3px 0 rgba(88, 34, 20, .45), 0 10px 18px -8px rgba(90, 44, 24, .6); transition: transform .2s ease, box-shadow .2s ease; }
+.theme-thiep-noi .tn-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; padding: 11px 28px; border: 1px solid color-mix(in srgb, var(--sh-accent) 75%, #d6ac5a); border-radius: 6px; background-color: var(--sh-accent); color: var(--sh-accent-ink); font-family: var(--sh-font-body); font-size: 16px; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 8px 18px -10px rgba(90, 44, 24, .45); transition: transform .2s ease, box-shadow .2s ease; }
 .theme-thiep-noi .tn-nut:active { transform: translateY(2px); box-shadow: inset 0 0 0 1.5px rgba(255, 232, 186, .6), 0 1px 0 rgba(88, 34, 20, .45); }
 .theme-thiep-noi .tn-nut:focus-visible, .theme-thiep-noi .tn-bo-qua:focus-visible { outline: 3px solid var(--sh-ink); outline-offset: 3px; }
 @media (max-height: 660px) {

@@ -4,7 +4,9 @@
 
 ---
 
-## 1. Hiện trạng (08/12/2026)
+## 1. Hiện trạng (09/12/2026)
+
+- **Khử AI-slop & nâng chuẩn thẩm mỹ toàn bộ 22 mẫu Claude (`packages/themes/`):** Đã hoàn tất 3 đợt (cộng thêm 2 mẫu thí điểm `dam-sen`, `phong-thu` từ trước). Chuyển nút bấm từ dạng pill vàng kim loại bóng loáng sang nút phẳng/lì có viền mảnh hợp chất liệu thiệp in; bỏ tia sunburst, chấm sao sparkle, neon glow/text-shadow dày, hộp trắng bo góc dán đáy bìa và tiết chế chuyển động lặp thừa; giảm tracking quá rộng ở nhãn `kicker` và làm dịu nút `Xem thiệp ngay`. Đạt toàn bộ `npm test` (**241** contract + **31** db/catalog + engine), `lint`, `typecheck`, `npm run build` (221 trang), chụp lại đủ poster (kèm bổ sung `ngoc-bich.jpg`) và `smoke.mjs` đạt **240/240** lượt (20 mẫu × 12 ca) cùng **24/24** lượt trước đó cho 2 mẫu thí điểm.
 
 - **Chỉ đạo mới về phân loại:** 22 mẫu Claude giữ tại `packages/themes/` và giá Premium; ba mẫu Codex/Antigravity chuyển sang `packages/themes-standard/` và giá tiêu chuẩn. Registry dùng chung `packages/theme-catalog.mjs`, không quét WIP. Giá lấy từ `theme.tier` của từng mẫu theo đánh giá chất lượng; thư mục chỉ quản lý nguồn. Đã thêm bộ lọc và nhãn giá trên gallery.
 - **Dọn bản trùng:** đã xoá từng file mã của prototype remake Ấm Trà/Hỷ Đỏ, server preview riêng và các bản mã WIP trùng của ba mẫu đã tích hợp. Chỉ bản trong `packages/themes-standard/` là nguồn chính. Thư mục/ảnh dư chưa xoá hết do lệnh xoá thư mục bị công cụ chặn (blocked by policy); công cụ sinh asset cần rà riêng trước khi dọn.

@@ -32,11 +32,10 @@
 
 /* ---------- Nút ---------- */
 .theme-thap-ly :is(.nut-mo, .nut-vang, .sh-scene .sh-btn) {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px;
-  border: 0; border-radius: 999px; background-color: var(--vang);
-  background-image: linear-gradient(178deg, rgba(255,255,255,.55), rgba(255,255,255,0) 44%, rgba(146,93,18,.28));
-  box-shadow: inset 0 0 0 1px rgba(255,248,222,.75), 0 0 0 1px rgba(150,106,36,.7), 0 10px 24px -8px rgba(20,4,4,.55);
-  color: #2d0d10; font: 700 19px/1.2 var(--co); letter-spacing: .03em; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 28px;
+  border: 1px solid rgba(150,106,36,.7); border-radius: 4px; background-color: #e4c47a;
+  box-shadow: 0 8px 18px -10px rgba(20,4,4,.45);
+  color: #2d0d10; font: 600 17px/1.2 var(--co); letter-spacing: .02em; text-decoration: none; cursor: pointer; touch-action: manipulation;
 }
 .theme-thap-ly :is(.nut-mo, .nut-vang, .sh-scene .sh-btn):active { scale: .98; }
 
@@ -57,7 +56,7 @@
 .theme-thap-ly .dong-ruou .chinh { stroke-width: 7; stroke: #ffe3a6; }
 .theme-thap-ly .chai { position: absolute; left: 54%; top: -23.2%; width: 50%; aspect-ratio: 422 / 299; background: url(art/chai.webp) center / contain no-repeat; transform-origin: 62% 38%; filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)); }
 .theme-thap-ly :is(.tia-sang, .bot-ly) { position: absolute; inset: 0; pointer-events: none; }
-.theme-thap-ly .tia-sang .sao { position: absolute; width: 22px; height: 22px; margin: -11px; opacity: 0; background: radial-gradient(circle, #fff 0 14%, #ffe5a8 30%, transparent 68%); clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%); }
+.theme-thap-ly .tia-sang .sao { display: none; }
 .theme-thap-ly .tia-sang .sao:nth-child(1) { left: 42%; top: 13.8%; }
 .theme-thap-ly .tia-sang .sao:nth-child(2) { left: 65%; top: 31.5%; }
 .theme-thap-ly .tia-sang .sao:nth-child(3) { left: 31%; top: 32%; }
@@ -194,22 +193,22 @@ html[data-palette="hong-dao"] .theme-thap-ly .no .nut-no { background-image: url
 .theme-thap-ly .ben { display: flex; flex-direction: column; align-items: center; gap: 9px; flex: none; }
 .theme-thap-ly .loi-ben { display: none; }
 .theme-thap-ly .nut-mo { position: relative; min-width: min(250px, 80vw); min-height: 52px; font-size: 20px; transition: opacity .35s ease; }
-.theme-thap-ly .nut-mo::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--vang); border-radius: 999px; opacity: 0; pointer-events: none; }
-.theme-thap-ly .nut-bo { min-height: 40px; padding: 0 20px; border: 1px solid rgba(232,201,135,.45); border-radius: 999px; background-color: var(--dem); color: var(--sam); font: 500 14px/1.2 var(--sh-font-body); cursor: pointer; }
+.theme-thap-ly .nut-mo::after { display: none; }
+.theme-thap-ly .nut-bo { min-height: 36px; padding: 4px 16px; border: 1px solid rgba(232,201,135,.35); border-radius: 4px; background-color: var(--dem); color: var(--sam); font: 400 13.5px/1.2 var(--sh-font-body); opacity: .86; cursor: pointer; }
 
 /* Kim tuyến, bọt và quầng sáng bung ra */
 .theme-thap-ly .bung { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .theme-thap-ly .bung i { position: absolute; left: 50%; top: 42%; opacity: 0; width: var(--s); height: var(--s); }
 .theme-thap-ly .bung .vun { height: calc(var(--s) * .55); background: linear-gradient(120deg, #fff4cf, #d7a443 60%, #f7dc99); }
 .theme-thap-ly .bung .bot { border: 1.5px solid #ffe8b4; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 12%, transparent 22%); }
-.theme-thap-ly .bung .sao { width: calc(var(--s) * 2.2); height: calc(var(--s) * 2.2); background: radial-gradient(circle, #fff 0 14%, #ffe2a2 34%, transparent 70%); clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
+.theme-thap-ly .bung .sao { display: none; }
 .theme-thap-ly .bung .loe { left: calc(50% - 65vmax); top: calc(40% - 65vmax); width: 130vmax; height: 130vmax; background: radial-gradient(circle, rgba(255,240,200,.9), rgba(255,196,110,.34) 16%, transparent 42%); mix-blend-mode: screen; }
 
 /* Chuyển động nhẹ khi bìa đang đóng */
 html:not([data-motion="lite"]) #bia .phong .den { animation: tl-den 13s ease-in-out infinite alternate; }
 html:not([data-motion="lite"]) #bia .phong .sao { animation: tl-nhay 3.6s ease-in-out calc(var(--i) * -.53s) infinite; }
 html:not([data-motion="lite"]) #bia:not(.dang-mo) .no { animation: tl-dua 5s ease-in-out infinite; }
-html:not([data-motion="lite"]) #bia:not(.dang-mo) .nut-mo::after { animation: tl-goi 2.4s ease-out infinite; }
+html:not([data-motion="lite"]) #bia:not(.dang-mo) .nut-mo::after { display: none; }
 @keyframes tl-den { from { transform: translate3d(-1.5%, 1%, 0) scale(1); } to { transform: translate3d(1.5%, -1.5%, 0) scale(1.06); } }
 @keyframes tl-dua { 0%, 100% { transform: rotate(-.9deg); } 50% { transform: rotate(.9deg) scale(1.015); } }
 @keyframes tl-goi { 0% { opacity: .9; transform: scale(.98); } 80%, 100% { opacity: 0; transform: scale(1.09, 1.35); } }
@@ -332,7 +331,7 @@ html:not([data-motion="lite"]) #bia:not(.dang-mo) .nut-mo::after { animation: tl
 .theme-thap-ly .to-lich .sh-cal-grid b { font: 600 13px/1 var(--sh-font-body); color: var(--dong); opacity: 1; }
 .theme-thap-ly .to-lich .sh-cal-grid .is-day i { position: relative; width: 40px; height: 40px; background-color: var(--lua); color: #fff; box-shadow: 0 0 0 2px var(--giay), 0 0 0 4px var(--kim); }
 .theme-thap-ly .to-lich .is-day i::after { content: ""; position: absolute; inset: -7px; border: 1.5px solid var(--kim); border-radius: 50%; opacity: 0; }
-html.sh-open:not([data-motion="lite"]) .theme-thap-ly .to-lich .is-day i::after { animation: tl-vong 2.2s ease-out infinite; }
+html.sh-open:not([data-motion="lite"]) .theme-thap-ly .to-lich .is-day i::after { display: none; }
 @keyframes tl-vong { 0% { opacity: 1; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.5); } }
 
 /* ---------- Chú rể và cô dâu ---------- */

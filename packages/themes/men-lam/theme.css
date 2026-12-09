@@ -47,7 +47,7 @@ html[data-topic="men-nau"] .theme-men-lam { --ml-diem: url("art/diem-men-nau.web
 .theme-men-lam .ml-vom img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 9px 9px; }
 
 /* ---------- Chữ ---------- */
-.theme-men-lam .ml-kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: var(--ml-nhan); }
+.theme-men-lam .ml-kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; color: var(--ml-nhan); }
 .theme-men-lam .ml-doi { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .22em; margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.25; color: var(--sh-accent); text-align: center; overflow-wrap: anywhere; text-shadow: 0 1px 0 #fff, 1px 2px 1px rgba(25, 45, 75, .18); }
 .theme-men-lam .ml-doi i { font-style: normal; font-size: .66em; color: var(--ml-la); }
 .theme-men-lam .ml-ten { max-width: 100%; }
@@ -55,9 +55,10 @@ html[data-topic="men-nau"] .theme-men-lam { --ml-diem: url("art/diem-men-nau.web
 .theme-men-lam .sh-scene p.ml-am { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
 
 /* ---------- Nút ---------- */
-.theme-men-lam .ml-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 600 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; outline: 1.5px solid #d9b96a; outline-offset: -5px; box-shadow: 0 10px 18px -8px rgba(25, 45, 75, .55); }
+.theme-men-lam .ml-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid #d9b96a; border-radius: 4px; background: var(--sh-accent); color: var(--sh-accent-ink); font: 500 16px var(--sh-font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px -8px rgba(25, 45, 75, .38); }
 .theme-men-lam .ml-nut:focus-visible, .theme-men-lam .ml-bo-qua:focus-visible, .theme-men-lam .ml-xoay:focus-visible, .theme-men-lam .ml-chep:focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 3px; }
-.theme-men-lam .ml-bo-qua { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--sh-ink); font: 500 14px var(--sh-font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.theme-men-lam .ml-bo-qua { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sh-ink); font: 400 13.5px var(--sh-font-body); opacity: .78; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
+.theme-men-lam .ml-bo-qua:hover, .theme-men-lam .ml-bo-qua:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ============ Nền men ============ */
 .theme-men-lam .sh-scene, .theme-men-lam .ml-bia { background-color: var(--sh-bg); background-image: url("art/nen.webp"); background-size: 220px; background-blend-mode: multiply; }

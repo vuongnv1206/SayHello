@@ -35,7 +35,7 @@ html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 u
 /* ---------- Chữ ---------- */
 .theme-son-mai :is(h1, h2, h3) { margin: 0; font-weight: 400; }
 .theme-son-mai p { margin: 0; }
-.theme-son-mai .nho { font-size: 14px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--vang-nhat); }
+.theme-son-mai .nho { font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--vang-nhat); }
 /* chữ thếp vàng: vân lá vàng và vệt sáng chạy theo cú lướt hoặc con trỏ (--lx) */
 .theme-son-mai .sm-vang {
   color: var(--vang-nhat);
@@ -62,9 +62,9 @@ html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 u
   text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform .2s, filter .2s;
 }
 .theme-son-mai .sm-nut.vang {
-  color: #1c0b01; background: linear-gradient(180deg, rgba(255, 244, 204, .42), rgba(255, 226, 150, .1) 48%, rgba(140, 80, 12, .22)), url("art/vang.webp") 0 0 / 200px; background-color: #e0b659;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 225, .85), inset 0 -3px 5px rgba(100, 50, 5, .45), 0 6px 18px rgba(0, 0, 0, .45);
-  text-shadow: 0 1px 0 rgba(255, 245, 205, .75);
+  color: #1c0b01; background-color: #d9b055;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  text-shadow: none;
 }
 .theme-son-mai .sm-nut.vien { color: var(--nga); background-color: rgba(16, 6, 3, .82); box-shadow: inset 0 0 0 3px rgba(16, 6, 3, .9), inset 0 0 0 4px rgba(236, 198, 108, .35); }
 .theme-son-mai .sm-nut:hover { filter: brightness(1.08); }
@@ -143,7 +143,7 @@ html[data-motion="lite"] .theme-son-mai .bia-doi { display: none; }
 }
 .theme-son-mai :is(.da-cham, .xong) .goi-y { opacity: 0; }
 /* đầu ngón tay gợi động tác mài */
-.theme-son-mai .sm-da { position: absolute; z-index: 5; left: 70%; top: 70%; width: 54px; height: 54px; margin: -27px; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(255, 238, 190, .85); background: radial-gradient(circle, rgba(255, 236, 180, .55), rgba(236, 190, 90, .12) 55%, transparent 70%); box-shadow: 0 0 22px rgba(244, 204, 110, .65); }
+.theme-son-mai .sm-da { position: absolute; z-index: 5; left: 70%; top: 70%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(255, 238, 190, .75); background: radial-gradient(circle, rgba(255, 236, 180, .35), transparent 70%); box-shadow: none; }
 .theme-son-mai .dang-mai .sm-da { width: 92px; height: 92px; margin: -46px; }
 .theme-son-mai :is(.da-cham:not(.dang-mai), .xong) .sm-da { opacity: 0; }
 .theme-son-mai .sm-loa { position: absolute; z-index: 5; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(112deg, transparent 40%, rgba(255, 238, 190, .42) 50%, transparent 60%) 100% 0 / 280% 100% no-repeat; }

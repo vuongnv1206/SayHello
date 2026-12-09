@@ -203,7 +203,7 @@ html[data-topic="lam-kem"] .theme-cua-dong-duong { --u-khung: url("art/khung-lam
 /* ============ Bìa ============ */
 .theme-cua-dong-duong .cdd-bia { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 100%; height: 100%; min-height: 100svh; padding: 22px 14px 12px; overflow: hidden; text-align: center; background-color: var(--cdd-tuong); cursor: pointer; }
 .theme-cua-dong-duong .cdd-bia-ten { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; width: 100%; }
-.theme-cua-dong-duong .cdd-bia-ten .cdd-loai, .theme-cua-dong-duong .cdd-bia-ten .cdd-doi { text-shadow: 0 0 10px var(--cdd-tuong), 0 0 4px var(--cdd-tuong); }
+.theme-cua-dong-duong .cdd-bia-ten .cdd-loai, .theme-cua-dong-duong .cdd-bia-ten .cdd-doi { text-shadow: none; }
 .theme-cua-dong-duong .cdd-bia-ten .cdd-doi { flex-direction: column; align-items: center; line-height: 1.22; font-size: clamp(25px, min(430px / var(--dai), 9.4vw, 4.7svh), 44px); }
 .theme-cua-dong-duong .cdd-bia-ten .cdd-doi i { font-size: .98em; line-height: .72; }
 .theme-cua-dong-duong .cdd-bia .cdd-gian { width: min(31vw, 270px); }
@@ -213,8 +213,8 @@ html[data-topic="lam-kem"] .theme-cua-dong-duong { --u-khung: url("art/khung-lam
 .theme-cua-dong-duong .cdd-chot { position: relative; display: block; width: 92px; height: 92px; }
 .theme-cua-dong-duong .cdd-chot .cdd-a { position: absolute; inset: 0; height: 100%; }
 .theme-cua-dong-duong .cdd-chot .a-chot-de { inset: 17%; width: 66%; height: 66%; }
-.theme-cua-dong-duong .cdd-gat b { padding: 4px 13px; border-radius: 999px; background: #fffaf0; color: #5a3a10; font: 600 13px var(--sh-font-body); white-space: nowrap; box-shadow: 0 0 0 1.5px #c99a3d, 0 6px 12px -4px rgb(35 20 0 / .6); }
-.theme-cua-dong-duong .cdd-chan { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; width: min(100%, 430px); padding: 11px 14px 6px; border-radius: 12px; background: #fffcf3; box-shadow: 0 0 0 1px rgb(185 138 47 / .8), 0 0 0 4px rgb(255 250 235 / .75), 0 18px 28px -16px rgb(45 25 0 / .6); --sh-ink: var(--cdd-muc); color: var(--cdd-muc); }
+.theme-cua-dong-duong .cdd-gat b { padding: 4px 13px; border-radius: 6px; background: #fffaf0; color: #5a3a10; font: 500 13px var(--sh-font-body); white-space: nowrap; box-shadow: 0 0 0 1px #c99a3d, 0 6px 12px -4px rgb(35 20 0 / .35); }
+.theme-cua-dong-duong .cdd-chan { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; width: min(100%, 400px); padding: 12px 16px 8px; border-radius: 6px; background: #fffcf3; border: 1px solid rgb(185 138 47 / .55); box-shadow: 0 12px 26px -14px rgb(45 25 0 / .35); --sh-ink: var(--cdd-muc); color: var(--cdd-muc); }
 .theme-cua-dong-duong .cdd-bia-ngay { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; font-family: 'Prata', serif; font-size: 19px; color: var(--cdd-chinh); }
 .theme-cua-dong-duong .cdd-bia-ngay b { font-weight: 400; }
 .theme-cua-dong-duong .cdd-chan p { line-height: 1.45; }
