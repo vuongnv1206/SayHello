@@ -169,8 +169,8 @@ const chuDe = (id, name, desc, m) => ({
   id, name, desc, swatch: [m.bg, m.nuoc, m.accent], themeColor: m.nuoc,
   vars: {
     '--sh-bg': m.bg, '--sh-surface': m.surface, '--sh-ink': m.ink, '--sh-accent': m.accent, '--sh-accent-ink': '#fffaf0',
-    '--sh-foil': '#c39a52', '--sh-soft': 'rgba(70, 62, 50, .24)', '--sh-panel': m.surface,
-    '--sh-font-display': "'Cormorant Garamond', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
+    '--sh-foil': '#c39a52', '--sh-soft': 'rgba(23, 46, 71, .16)', '--sh-panel': m.surface,
+    '--sh-font-display': "'Playfair Display', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--bs-la': m.la, '--bs-vai2': m.vai2, '--bs-nhan': m.nhan,
     '--bs-dam': m.dam, '--bs-nuoc': m.nuoc, '--bs-muc': m.accent, '--bs-muc-chu': m.ink, '--bs-muc-la': m.la, '--bs-muc-nhan': m.nhan,
   },
@@ -185,7 +185,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#e2f1fd',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap',
   tagline: 'Biển xanh, cát trắng lúc mặt trời lên: chạm một cái, voan trên cổng hoa vén ra.',
   gateMs: 600,
   moment: {
@@ -198,9 +198,9 @@ export default defineTheme({
     reducedFallback: 'instant-fade',
   },
   topics: [
-    chuDe('binh-minh', 'Biển xanh', 'Trời xanh, biển xanh dương, cát trắng, hoa trắng và cẩm tú cầu lam.', { dam: '#1a72c0', nuoc: '#e2f1fd', bg: '#ffffff', surface: '#ffffff', ink: '#1f3550', accent: '#12528c', la: '#14558f', vai2: '#f7f6f0', nhan: '#2b4d79' }),
-    chuDe('ngoc-bich', 'Biển ngọc', 'Biển xanh ngọc, cát trắng, hoa trắng và vàng chanh.', { dam: '#0d8ca8', nuoc: '#ddf4f6', bg: '#ffffff', surface: '#ffffff', ink: '#173f49', accent: '#0a5f74', la: '#0a6a68', vai2: '#f5f7f1', nhan: '#1f5a66' }),
-    chuDe('hoang-hon', 'Chiều lam', 'Trời chiều ửng cam, biển xanh thẫm dần, cát trắng.', { dam: '#2f5f9f', nuoc: '#e7eefb', bg: '#ffffff', surface: '#ffffff', ink: '#262f4a', accent: '#234a85', la: '#2b4f7d', vai2: '#faf6f0', nhan: '#435680' }),
+    chuDe('binh-minh', 'Biển xanh', 'Trời xanh sáng, biển ngọc lam, cát trắng tinh khôi và hoa sứ.', { dam: '#1368B4', nuoc: '#EDF6FC', bg: '#FDFCF9', surface: '#FFFFFF', ink: '#172E47', accent: '#0D4E8B', la: '#165E8A', vai2: '#F3F7FA', nhan: '#264D73' }),
+    chuDe('ngoc-bich', 'Biển ngọc', 'Biển xanh ngọc trong veo, cát trắng và hoa sứ thanh khiết.', { dam: '#0B7E94', nuoc: '#E5F5F7', bg: '#FCFDFC', surface: '#FFFFFF', ink: '#123842', accent: '#085E6E', la: '#0D6A68', vai2: '#EFF7F7', nhan: '#1B5662' }),
+    chuDe('hoang-hon', 'Chiều lam', 'Trời chiều dịu mát, biển xanh thẫm dần, cát trắng ngà.', { dam: '#2A5594', nuoc: '#EEF1FA', bg: '#FDFBF7', surface: '#FFFFFF', ink: '#202A44', accent: '#1F4480', la: '#30507E', vai2: '#F6F3EE', nhan: '#3F537B' }),
   ],
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },
   slots: {
@@ -272,6 +272,7 @@ export default defineTheme({
           <header class="bs-bia-ten">
             <p class="bs-kicker">${t.moiCuoi}</p>
             <p class="bs-doi" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
+            <p class="bs-bia-ngay">${o(chu, 'thu')} ${o(chu, 'cham', 'b')}</p>
           </header>
           <div class="bs-bia-khung">
             ${hero ? khungAnh(hero, `Ảnh cưới của ${n.first} và ${n.second}`, 'lon', true, true) : khung(html`<span class="bs-hy-long">囍</span>`, 'lon')}
@@ -279,7 +280,6 @@ export default defineTheme({
           </div>
           <i class="bs-song" aria-hidden="true"></i>
           <footer class="bs-chan">
-            <p class="bs-bia-ngay">${o(chu, 'thu')} ${o(chu, 'cham', 'b')}</p>
             <p class="bs-moi">${t.inviteKicker} <b>${ctx.guest('Quý khách')}</b></p>
             ${dongBuoi(ctx, chu, 'bs-buoi')}
             <div class="bs-hai-nut">
@@ -436,15 +436,17 @@ export default defineTheme({
       },
     },
 
-    /* ===== 7. Album: mỗi khung một ảnh ===== */
+    /* ===== 7. Album: bố cục tạp chí 2 cột so le ===== */
     {
       id: 'album', label: 'Album ảnh cưới', provides: ['album'], when: ctx => chiaAnh(ctx).album.length > 0,
       render: ctx => html`
         ${tieuDe('Album ảnh cưới')}
-        ${chiaAnh(ctx).album.map((src, i) => html`
-        <div class="bs-tam k${i % 3} bs-r ${i % 3 === 0 ? 'r-xoay' : i % 2 ? 'r-phai' : 'r-trai'}">
-          ${i % 3 === 0 ? khungAnh(src, `Ảnh cưới ${i + 1}`, 'lon') : html`<figure class="bs-vien"><img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>${hinh('so', 'bs-tam-goc')}`}
-        </div>`)}`,
+        <div class="bs-album-grid">
+          ${chiaAnh(ctx).album.map((src, i) => html`
+          <div class="bs-tam k${i % 3} bs-r ${i % 3 === 0 ? 'r-xoay' : i % 2 ? 'r-phai' : 'r-trai'}">
+            ${i % 3 === 0 ? khungAnh(src, `Ảnh cưới ${i + 1}`, 'lon') : html`<figure class="bs-vien"><img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>${hinh('so', 'bs-tam-goc')}`}
+          </div>`)}
+        </div>`,
     },
 
     /* ===== 8. Xác nhận tham dự ===== */
