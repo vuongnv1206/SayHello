@@ -21,8 +21,8 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-tu { display: inline-block; max-width: 100%; }
 .theme-thanh-duong p.thd-am { font-family: 'EB Garamond', serif; font-style: italic; font-size: 17px; }
 .theme-thanh-duong .thd-hang { display: inline-block; }
-.theme-thanh-duong .thd-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid color-mix(in srgb, var(--sh-accent) 70%, var(--sh-foil)); border-radius: 4px; background-color: var(--sh-accent); color: #fffdf6; font: 500 16px var(--sh-font-body); letter-spacing: .02em; text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px -10px rgb(30 45 70 / .35); transition: opacity .2s ease, transform .2s ease; }
-.theme-thanh-duong .thd-bo-qua { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sh-ink); font: 400 13.5px var(--sh-font-body); opacity: .78; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
+.theme-thanh-duong .thd-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 28px; border: 1.5px solid var(--sh-accent); border-radius: 0; background-color: var(--sh-accent); color: #fffdf6; font: 600 13.5px var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; box-shadow: none; transition: opacity .2s ease, transform .2s ease; }
+.theme-thanh-duong .thd-bo-qua { min-height: 36px; padding: 4px 12px; border: 0; background: none; color: var(--sh-ink); font: 500 13px var(--sh-font-body); letter-spacing: .06em; text-transform: uppercase; opacity: .84; text-decoration: none; cursor: pointer; transition: opacity .2s ease; }
 .theme-thanh-duong .thd-bo-qua:hover, .theme-thanh-duong .thd-bo-qua:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .theme-thanh-duong :is(.thd-nut, .thd-bo-qua, .thd-chep, .thd-cham, .thd-thap button, .thd-nen button):focus-visible { outline: 3px solid var(--sh-accent); outline-offset: 3px; }
 
@@ -94,8 +94,8 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-vuon { position: absolute; z-index: -1; left: 50%; top: 82%; width: 330%; aspect-ratio: 3200 / 560; translate: -50% 0; background: var(--thd-u-san) center / 100% 100%; }
 .theme-thanh-duong .thd-tia { display: none; }
 .theme-thanh-duong .thd-cham { position: absolute; inset: 0; z-index: 5; display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
-.theme-thanh-duong .thd-cham span { position: absolute; left: 50%; top: 74%; translate: -50% 0; padding: 4px 14px; border-radius: 2px; background-color: rgb(253 250 243 / .94); border: 1px solid rgb(172 146 98 / .5); color: #3a2c14; font: 500 12.5px var(--sh-font-body); letter-spacing: .04em; white-space: nowrap; box-shadow: 0 2px 8px -4px rgb(30 25 10 / .22); }
-.theme-thanh-duong .thd-chan { position: relative; z-index: 6; display: grid; justify-items: center; gap: 2px; width: min(100%, 400px); padding: 13px 18px 10px; border-radius: 2px; background-color: rgb(253 250 243 / .95); border: 1px solid rgb(172 146 98 / .45); box-shadow: inset 0 0 0 3px rgb(253 250 243), inset 0 0 0 4px rgb(172 146 98 / .2), 0 4px 14px -8px rgb(30 40 60 / .16); }
+.theme-thanh-duong .thd-cham span { position: absolute; left: 50%; top: 74%; translate: -50% 0; padding: 5px 16px; border-radius: 0; background-color: rgb(253 250 243 / .95); border: 1px solid rgb(172 146 98 / .55); color: #3a2c14; font: 500 13px var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 12px -6px rgb(30 25 10 / .22); }
+.theme-thanh-duong .thd-chan { position: relative; z-index: 6; display: grid; justify-items: center; gap: 3px; width: min(100%, 480px); padding: 14px 20px 12px; border-radius: 0; background: linear-gradient(180deg, rgb(253 250 243 / .92), rgb(253 250 243 / .98)); border: 0; border-top: 1px solid rgb(172 146 98 / .55); border-bottom: 1px solid rgb(172 146 98 / .35); box-shadow: none; }
 .theme-thanh-duong .thd-chan p { line-height: 1.45; }
 .theme-thanh-duong .thd-bia-ngay { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; font-family: 'EB Garamond', serif; font-weight: 600; color: var(--sh-accent); }
 .theme-thanh-duong .thd-chan p.thd-bia-ngay { font-size: 20px; }
@@ -130,7 +130,7 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-dau { display: grid; justify-items: center; width: 100%; max-width: 480px; }
 .theme-thanh-duong .thd-dau-khung { position: relative; width: min(86vw, 40svh, 440px); aspect-ratio: 580 / 810; filter: drop-shadow(0 18px 20px rgb(40 50 70 / .35)); }
 .theme-thanh-duong .thd-dau-khung .thd-gian { clip-path: polygon(0% 100%, 0% 49.25%, 2.27% 36.47%, 8.92% 24.46%, 19.57% 13.98%, 33.55% 5.65%, 50% 0%, 66.45% 5.65%, 80.43% 13.98%, 91.08% 24.46%, 97.73% 36.47%, 100% 49.25%, 100% 100%); }
-.theme-thanh-duong .thd-dau-chu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; width: 100%; margin-top: 18px; padding: 22px 18px 24px; border-radius: 6px; background-color: #fffdf8; border: 1px solid rgb(180 155 110 / .42); box-shadow: 0 12px 28px -16px rgb(40 50 70 / .35); }
+.theme-thanh-duong .thd-dau-chu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; width: 100%; margin-top: 18px; padding: 22px 18px 24px; border-radius: 2px; background-color: #fffdf8; border: 1px solid rgb(180 155 110 / .45); box-shadow: 0 12px 24px -18px rgb(40 50 70 / .28); }
 .theme-thanh-duong .thd-dau-chu .thd-doi { flex-direction: column; font-size: clamp(30px, min(500px / var(--dai), 11vw), 50px); }
 .theme-thanh-duong .thd-lich-dau { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .theme-thanh-duong .thd-lich-dau > span { min-width: 88px; padding: 4px 0; border-block: 1px solid var(--sh-foil); font-size: 15px; font-weight: 600; }
@@ -156,7 +156,7 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-cap i { font: 400 34px/.9 'Pinyon Script', cursive; color: var(--thd-nhan); }
 .theme-thanh-duong p.thd-ngay-lon { font-weight: 600; font-size: 17px; }
 .theme-thanh-duong .thd-hai-ho { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; margin-top: 12px; }
-.theme-thanh-duong .thd-ho { padding: 54px 8px 18px; border-radius: 50% 50% 14px 14px / 62px 62px 14px 14px; background-color: #fffdf8; box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px var(--sh-foil), 0 18px 26px -18px rgb(40 50 70 / .55); overflow-wrap: anywhere; }
+.theme-thanh-duong .thd-ho { padding: 24px 12px 20px; border-radius: 2px; background-color: #fffdf8; box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px var(--sh-foil), 0 14px 22px -18px rgb(40 50 70 / .35); overflow-wrap: anywhere; }
 .theme-thanh-duong .sh-scene .thd-ho h3 { font: 600 21px/1.4 'EB Garamond', serif; color: var(--thd-nhan); }
 .theme-thanh-duong .thd-ho p { line-height: 1.5; }
 .theme-thanh-duong .thd-ho p.thd-que { font-size: 14px; }
@@ -165,7 +165,7 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-hai-nguoi { display: grid; gap: 58px; width: 100%; max-width: 420px; }
 .theme-thanh-duong .thd-nguoi { display: grid; justify-items: center; }
 .theme-thanh-duong .thd-chan-dung { width: min(86%, 340px); filter: drop-shadow(0 18px 18px rgb(30 45 70 / .35)); }
-.theme-thanh-duong .thd-bia-da { position: relative; width: min(100%, 360px); margin-top: -26px; padding: 18px 16px; border-radius: 16px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 16px 24px -18px rgb(30 45 70 / .55); overflow-wrap: anywhere; }
+.theme-thanh-duong .thd-bia-da { position: relative; width: min(100%, 360px); margin-top: -26px; padding: 18px 16px; border-radius: 2px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 14px 22px -18px rgb(30 45 70 / .35); overflow-wrap: anywhere; }
 .theme-thanh-duong p.thd-ho-ten { font: 600 29px/1.35 'EB Garamond', serif; color: var(--sh-accent); }
 
 /* ============ Thời gian và địa điểm ============ */
@@ -174,55 +174,56 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-buoi-le + .thd-buoi-le .thd-le::before { content: ""; position: absolute; top: -36px; width: 2px; height: 38px; background: var(--sh-foil); }
 .theme-thanh-duong .thd-vong { position: relative; z-index: 2; display: grid; place-items: center; width: 138px; height: 138px; border-radius: 50%; background: var(--thd-u-hong) center / 118% no-repeat; box-shadow: 0 0 0 4px #fffdf8, 0 0 0 6px var(--sh-foil), 0 14px 22px -12px rgb(30 45 70 / .6); }
 .theme-thanh-duong .sh-scene p.thd-gio { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background-color: #fffdf8; font: 600 29px/1 'EB Garamond', serif; color: var(--sh-accent); }
-.theme-thanh-duong .thd-le-chu { width: 100%; margin-top: -40px; padding: 56px 16px 20px; border-radius: 18px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 18px 26px -20px rgb(30 45 70 / .55); overflow-wrap: anywhere; }
+.theme-thanh-duong .thd-le-chu { width: 100%; margin-top: -40px; padding: 56px 16px 20px; border-radius: 2px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 14px 22px -18px rgb(30 45 70 / .35); overflow-wrap: anywhere; }
 .theme-thanh-duong .sh-scene .thd-le-chu h3 { font: 600 27px/1.35 'EB Garamond', serif; color: var(--sh-accent); }
 .theme-thanh-duong p.thd-thu-ngay { font-weight: 600; }
 .theme-thanh-duong .sh-scene p.thd-noi-le { margin-top: 6px; font-weight: 600; }
 .theme-thanh-duong .sh-scene p.thd-lien { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
-.theme-thanh-duong .thd-lien a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background-color: #fffdf8; color: var(--sh-accent); font: 600 14px var(--sh-font-body); text-decoration: none; }
+.theme-thanh-duong .thd-lien a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--sh-accent); border-radius: 0; background-color: #fffdf8; color: var(--sh-accent); font: 600 13.5px var(--sh-font-body); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 .theme-thanh-duong .thd-lien a.di { background-color: var(--sh-accent); color: #fffdf6; }
 
 /* ============ Lịch ============ */
 .theme-thanh-duong .thd-lich { position: relative; width: 100%; max-width: 400px; padding: 118px 0 0; }
 .theme-thanh-duong .thd-lich .thd-lich-hong { position: absolute; z-index: 0; top: 0; left: 50%; width: 210px; translate: -50% -12px; }
-.theme-thanh-duong .thd-lich .sh-cal { position: relative; z-index: 1; margin: 0; padding: 20px 12px 16px; border-radius: 18px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 18px 28px -18px rgb(30 45 70 / .55); }
+.theme-thanh-duong .thd-lich .sh-cal { position: relative; z-index: 1; margin: 0; padding: 20px 12px 16px; border-radius: 2px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil), 0 14px 22px -18px rgb(30 45 70 / .35); }
 .theme-thanh-duong .sh-scene .sh-cal figcaption { margin: 0 0 10px; font: 600 23px 'EB Garamond', serif; color: var(--sh-accent); }
 .theme-thanh-duong .sh-scene .sh-cal-grid { font-size: 16px; }
 .theme-thanh-duong .sh-scene .sh-cal-grid b { font-size: 13px; opacity: 1; color: var(--thd-nhan); }
-.theme-thanh-duong .sh-scene .sh-cal-grid .is-day i { width: 40px; height: 40px; font-size: 17px; border-radius: 50% 50% 8px 8px; background-color: #f6d77a; color: #3a2a08; box-shadow: 0 0 0 2px #fffdf8, 0 0 0 3.5px var(--sh-foil), 0 0 16px 4px rgb(246 205 90 / .75); }
-.theme-thanh-duong .thd-dem { display: grid; justify-items: center; gap: 12px; margin-top: 30px; }
-.theme-thanh-duong .sh-scene .sh-cd { gap: 8px; flex-wrap: nowrap; justify-content: center; }
-.theme-thanh-duong .sh-scene .sh-cd .u { width: 72px; min-width: 0; height: 86px; display: grid; place-content: center; gap: 2px; border-radius: 40px 40px 8px 8px; background-color: var(--thd-dam); color: #fffdf6; box-shadow: inset 0 0 0 3px var(--thd-dam), inset 0 0 0 4px rgb(246 215 122 / .8); }
-.theme-thanh-duong .sh-scene .sh-cd b { font: 600 29px/1.1 'EB Garamond', serif; color: #fffdf6; }
-.theme-thanh-duong .sh-scene .sh-cd span { font-size: 13px; opacity: 1; color: #fffdf6; }
+.theme-thanh-duong .sh-scene .sh-cal-grid .is-day i { width: 38px; height: 38px; font-size: 17px; border-radius: 50%; background-color: var(--sh-accent); color: #fffdf6; box-shadow: 0 0 0 2px #fffdf8, 0 0 0 3.5px var(--sh-foil); }
+.theme-thanh-duong .thd-dem { display: grid; justify-items: center; gap: 12px; margin-top: 30px; width: min(100%, 400px); }
+.theme-thanh-duong .sh-scene .sh-cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 0; border-block: 1px solid var(--sh-foil); background-color: #fffdf8; }
+.theme-thanh-duong .sh-scene .sh-cd .u { width: auto; min-width: 0; height: auto; padding: 14px 4px; display: grid; place-content: center; gap: 2px; border-radius: 0; background-color: transparent; color: var(--sh-ink); box-shadow: none; }
+.theme-thanh-duong .sh-scene .sh-cd .u + .u { border-left: 1px solid rgb(172 146 98 / .35); }
+.theme-thanh-duong .sh-scene .sh-cd b { font: 600 29px/1.1 'EB Garamond', serif; color: var(--sh-accent); }
+.theme-thanh-duong .sh-scene .sh-cd span { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; opacity: 1; color: var(--thd-nhan); }
 
 /* ============ Album ============ */
 .theme-thanh-duong .thd-tam { position: relative; width: min(90%, 400px, 62svh); margin: 0 auto; filter: drop-shadow(0 18px 18px rgb(30 45 70 / .3)); }
 .theme-thanh-duong .thd-tam + .thd-tam { margin-top: 62px; }
-.theme-thanh-duong .thd-vien { position: relative; padding: 12px; border-radius: 16px; background: #fffdf8; box-shadow: 0 0 0 1.5px var(--sh-foil); }
-.theme-thanh-duong .thd-vien img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+.theme-thanh-duong .thd-vien { position: relative; padding: 12px; border-radius: 2px; background: #fffdf8; box-shadow: 0 0 0 1.5px var(--sh-foil); }
+.theme-thanh-duong .thd-vien img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1px; }
 .theme-thanh-duong .thd-tam-goc { position: absolute; z-index: 2; width: 52%; right: -13%; bottom: -9%; rotate: 180deg; }
 .theme-thanh-duong .thd-vet { position: absolute; inset: 8% 8% 6%; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgb(255 255 245 / .38) 50%, transparent 62%) 120% 0 / 260% 100%; mix-blend-mode: screen; }
 
 /* ============ Xác nhận: quả chuông lớn ============ */
 .theme-thanh-duong .thd-thap button { position: relative; display: grid; justify-items: center; gap: 8px; padding: 0 20px; border: 0; background: none; cursor: pointer; }
 .theme-thanh-duong .thd-chuong-lon { display: block; width: 150px; aspect-ratio: 240 / 290; background: var(--thd-u-chuong) center / contain no-repeat; transform-origin: 50% 4%; filter: drop-shadow(0 12px 10px rgb(60 45 15 / .3)); }
-.theme-thanh-duong .thd-keo-chu { padding: 6px 16px; border-radius: 999px; background-color: #fffdf8; color: var(--sh-accent); font: 600 14px var(--sh-font-body); box-shadow: 0 0 0 1px var(--sh-foil); }
+.theme-thanh-duong .thd-keo-chu { padding: 6px 18px; border-radius: 0; background-color: #fffdf8; color: var(--sh-accent); font: 600 13.5px var(--sh-font-body); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 0 0 1px var(--sh-foil); }
 .theme-thanh-duong .thd-song { position: absolute; left: 50%; top: 66px; width: 130px; height: 130px; translate: -50% -50%; border: 2px solid var(--sh-foil); border-radius: 50%; opacity: 0; pointer-events: none; }
 .theme-thanh-duong .thd-thap.reng .thd-chuong-lon { animation: thd-reng 1.7s ease-in-out; }
 .theme-thanh-duong .thd-thap.reng .thd-song { animation: thd-song 1.3s ease-out; }
 @keyframes thd-song { 0% { opacity: .9; scale: .5; } 100% { opacity: 0; scale: 2.4; } }
 
 /* ============ Biểu mẫu ============ */
-.theme-thanh-duong .thd-khan { width: 100%; max-width: 420px; margin-top: 18px; padding: 30px 20px 22px; border-radius: 22px; background-color: #fffdf8; box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px var(--sh-foil), 0 20px 30px -20px rgb(30 45 70 / .55); text-align: left; }
-.theme-thanh-duong .sh-scene .sh-form :is(input:not([type=radio]):not([type=checkbox]), select, textarea) { background-color: #fff; border-radius: 10px; }
-.theme-thanh-duong .sh-scene .sh-choice span, .theme-thanh-duong .sh-scene .sh-pick span { background-color: #fff; color: #33394a; font-size: 16px; }
+.theme-thanh-duong .thd-khan { width: 100%; max-width: 420px; margin-top: 18px; padding: 30px 20px 22px; border-radius: 2px; background-color: #fffdf8; box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px var(--sh-foil), 0 16px 24px -18px rgb(30 45 70 / .35); text-align: left; }
+.theme-thanh-duong .sh-scene .sh-form :is(input:not([type=radio]):not([type=checkbox]), select, textarea) { background-color: #fff; border-radius: 2px; }
+.theme-thanh-duong .sh-scene .sh-choice span, .theme-thanh-duong .sh-scene .sh-pick span { background-color: #fff; color: #33394a; border-radius: 0; font-size: 14px; font-weight: 500; }
 .theme-thanh-duong .sh-scene .sh-choice input:checked + span, .theme-thanh-duong .sh-scene .sh-pick input:checked + span { background-color: var(--sh-accent); color: #fffdf6; }
 .theme-thanh-duong .sh-pick legend { margin-bottom: 8px; }
 .theme-thanh-duong .sh-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
 .theme-thanh-duong .sh-scene .sh-msg { text-align: center; font-weight: 600; }
 .theme-thanh-duong .sh-scene .sh-wishes { gap: 16px; width: min(100%, 420px); margin: 22px auto 0; }
-.theme-thanh-duong .sh-scene .sh-wish { padding: 18px 18px 14px; text-align: left; background-color: #fffdf8; border: 1px solid var(--sh-foil); border-radius: 40px 40px 12px 12px / 22px 22px 12px 12px; overflow-wrap: anywhere; }
+.theme-thanh-duong .sh-scene .sh-wish { padding: 18px 18px 14px; text-align: left; background-color: #fffdf8; border: 1px solid var(--sh-foil); border-left: 3px solid var(--sh-accent); border-radius: 2px; overflow-wrap: anywhere; }
 .theme-thanh-duong .sh-scene .sh-wish b { font: 600 20px 'EB Garamond', serif; color: var(--sh-accent); }
 
 /* giá nến */
@@ -233,16 +234,16 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-nen button:nth-child(4) { translate: 0 -18px; }
 .theme-thanh-duong .thd-nen button i { position: absolute; left: 50%; top: -6%; width: 32%; aspect-ratio: 1 / 1.7; translate: -50% 0; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 50% 70%, #fffbe6, #ffcf4a 55%, #f08a24); box-shadow: 0 0 18px 8px rgb(255 196 80 / .65); opacity: 0; scale: .2; transform-origin: 50% 100%; }
 .theme-thanh-duong .thd-nen button[aria-pressed="true"] i { opacity: 1; scale: 1; transition: opacity .3s ease, scale .5s cubic-bezier(.3, 1.8, .5, 1); }
-.theme-thanh-duong .sh-scene .thd-nen p { padding: 4px 14px; border-radius: 12px; background-color: #fffdf8; font-size: 15px; font-weight: 600; }
+.theme-thanh-duong .sh-scene .thd-nen p { padding: 4px 14px; border-radius: 2px; background-color: #fffdf8; font-size: 15px; font-weight: 600; }
 
 /* ============ Mừng cưới: hai ngách tường ============ */
 .theme-thanh-duong .thd-ds-qua { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px; width: 100%; margin-top: 8px; }
-.theme-thanh-duong .thd-ngach { display: grid; justify-items: center; align-content: start; gap: 4px; width: min(100%, 330px); padding: 40px 18px 24px; border-radius: 50% 50% 16px 16px / 110px 110px 16px 16px; background-color: #fffdf8; box-shadow: inset 0 0 0 6px #fffdf8, inset 0 0 0 7px var(--sh-foil), 0 22px 30px -20px rgb(30 45 70 / .55); overflow-wrap: anywhere; }
+.theme-thanh-duong .thd-ngach { display: grid; justify-items: center; align-content: start; gap: 4px; width: min(100%, 330px); padding: 32px 18px 24px; border-radius: 2px; background-color: #fffdf8; box-shadow: inset 0 0 0 6px #fffdf8, inset 0 0 0 7px var(--sh-foil), 0 16px 24px -18px rgb(30 45 70 / .35); overflow-wrap: anywhere; }
 .theme-thanh-duong .thd-qua-nhan { width: 90px; }
 .theme-thanh-duong .sh-scene .thd-ngach h3 { font: 600 25px/1.4 'EB Garamond', serif; color: var(--sh-accent); }
-.theme-thanh-duong .thd-qr { width: 190px; height: 190px; padding: 6px; background: #fff; border-radius: 8px; object-fit: contain; }
+.theme-thanh-duong .thd-qr { width: 190px; height: 190px; padding: 6px; background: #fff; border: 1px solid var(--sh-foil); border-radius: 2px; object-fit: contain; }
 .theme-thanh-duong .sh-scene p.thd-stk { font: 600 25px/1.4 'EB Garamond', serif; letter-spacing: .05em; }
-.theme-thanh-duong .thd-chep { min-height: 44px; margin-top: 8px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 999px; background-color: #fffdf8; color: var(--sh-accent); font: 600 15px var(--sh-font-body); cursor: pointer; }
+.theme-thanh-duong .thd-chep { min-height: 44px; margin-top: 8px; padding: 8px 26px; border: 1.5px solid var(--sh-accent); border-radius: 0; background-color: #fffdf8; color: var(--sh-accent); font: 600 13.5px var(--sh-font-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 
 /* ============ Lời cảm ơn: cửa sổ ghép đủ ============ */
 .theme-thanh-duong .sh-scene#cam-on { justify-content: flex-start; padding-top: 60px; background: var(--thd-nuoc) linear-gradient(var(--sh-bg), var(--thd-nuoc)); }
@@ -253,7 +254,7 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
 .theme-thanh-duong .thd-ben.phai { right: -4%; }
 .theme-thanh-duong .thd-ket { display: grid; justify-items: center; gap: 26px; width: 100%; max-width: 460px; }
 .theme-thanh-duong .thd-cuoi { width: min(76%, 330px); filter: drop-shadow(0 18px 18px rgb(30 45 70 / .35)); }
-.theme-thanh-duong .thd-ket-chu { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 22px 16px; border-radius: 20px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil); }
+.theme-thanh-duong .thd-ket-chu { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 22px 16px; border-radius: 2px; background-color: #fffdf8; box-shadow: 0 0 0 1px var(--sh-foil); }
 .theme-thanh-duong .thd-ky { font-size: clamp(27px, min(430px / var(--dai), 8.4vw), 42px); }
 .theme-thanh-duong p.thd-ngay-ket { font-weight: 600; color: var(--thd-nhan); }
 .theme-thanh-duong .thd-ket-day { width: 100%; }
@@ -283,8 +284,6 @@ html[data-topic="sam-panh"] .theme-thanh-duong { --thd-u-mat: url("art/mat-sam-p
   .theme-thanh-duong .thd-lich-dau b { font-size: 44px; }
 }
 @media (max-width: 340px) {
-  .theme-thanh-duong .sh-scene .sh-cd { gap: 5px; }
-  .theme-thanh-duong .sh-scene .sh-cd .u { width: 60px; height: 76px; }
   .theme-thanh-duong .sh-scene .sh-cd b { font-size: 24px; }
   .theme-thanh-duong .thd-hai-ho { grid-template-columns: minmax(0, 1fr); }
   .theme-thanh-duong .thd-khan { padding: 24px 14px 18px; }
@@ -368,8 +367,7 @@ html:not([data-motion="lite"]) .theme-thanh-duong .thd-khuat, html:not([data-mot
 @keyframes thd-vet { 0%, 35% { background-position: 120% 0; } 75%, 100% { background-position: -40% 0; } }
 @keyframes thd-lua { to { transform: scale(1.12, .9) rotate(4deg); } }
 html[data-motion="lite"] .theme-thanh-duong :is(.thd-ray, .thd-theo, .thd-dan) { display: none; }
-.theme-thanh-duong .sh-scene .sh-btn { background-color: var(--sh-accent); color: #fffdf6; }
-.theme-thanh-duong .sh-scene .sh-btn { transition: transform .2s ease; }
+.theme-thanh-duong .sh-scene .sh-btn { border-radius: 0; font: 600 13.5px var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase; background-color: var(--sh-accent); color: #fffdf6; transition: transform .2s ease; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .theme-thanh-duong .thd-khoi p { font-size: 19px; }
   .theme-thanh-duong .thd-khoi .thd-cap { font-size: 40px; }
