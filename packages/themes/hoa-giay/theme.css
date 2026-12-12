@@ -656,3 +656,73 @@ html:has(.theme-hoa-giay .sh-form :is(textarea, input:not([type=radio], [type=ch
 html.sh-locked .theme-hoa-giay .hg-mai, html[data-motion="lite"] .theme-hoa-giay .hg-mai { display: none; }
 
 .theme-hoa-giay.hg-co-mai .hg-ngay-ket { width: fit-content; max-width: 100%; margin-inline: auto; padding: 4px 14px; border-radius: 999px; background: #fff8e8; color: #4a2c14; }
+
+
+/* ====================================================================
+   BIÊN TẬP LẠI (đợt 2): bìa không hộp dán đáy, thẻ giấy góc vuông,
+   đồng hồ đếm ngược dạng dải, nút và liên kết không bo tròn kiểu app.
+   ==================================================================== */
+.theme-hoa-giay .hg-doi,
+.theme-hoa-giay .sh-scene .hg-tieu h2,
+.theme-hoa-giay .hg-cap-ten,
+.theme-hoa-giay .hg-ho-ten { font-family: 'Noto Serif Display', Georgia, serif; font-style: normal; font-weight: 600; letter-spacing: -.005em; }
+.theme-hoa-giay .hg-doi i { font-family: 'Noto Serif Display', Georgia, serif; font-style: italic; font-weight: 500; }
+.theme-hoa-giay .hg-kicker { font-weight: 500; }
+
+/* Bìa: chân trang là dải giấy kem phủ ngang, tan nhẹ vào nền tường */
+.theme-hoa-giay .hg-bia { padding: 20px 0 0; }
+.theme-hoa-giay .hg-chan {
+  width: 100%; max-width: none; padding: 26px 20px 16px; gap: 3px;
+  border: 0; border-top: 1px solid rgba(185, 138, 60, .5); border-radius: 0; box-shadow: none;
+  background: linear-gradient(180deg, rgba(253, 246, 228, 0) 0%, rgba(253, 246, 228, .9) 22%, rgba(255, 251, 240, .98) 100%);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.theme-hoa-giay .hg-bia-ngay { font-family: 'Noto Serif Display', Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: .02em; }
+.theme-hoa-giay .hg-moi b { font-family: 'Noto Serif Display', Georgia, serif; font-weight: 600; font-style: italic; font-size: 23px; }
+.theme-hoa-giay .hg-hai-nut { margin-top: 8px; column-gap: 14px; }
+
+/* Thẻ giấy: bỏ viền đôi bo góc, thay bằng giấy phẳng viền mảnh */
+.theme-hoa-giay .hg-bang-voi {
+  border-radius: 2px; border: 1px solid rgba(185, 138, 60, .38);
+  box-shadow: 0 22px 40px -28px rgba(45, 22, 12, .3); padding: 32px 22px 26px;
+}
+
+/* Hai họ: bảng hai cột có đường kẻ giữa */
+.theme-hoa-giay .hg-hai-ho { gap: 0; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(185, 138, 60, .38); }
+.theme-hoa-giay .hg-hai-ho .hg-bang-voi { background: none; border: 0; box-shadow: none; padding: 10px 22px; }
+.theme-hoa-giay .hg-hai-ho .hg-bang-voi + .hg-bang-voi { border-left: 1px solid rgba(185, 138, 60, .38); }
+.theme-hoa-giay .sh-scene .hg-ho h3 { font-family: var(--sh-font-body); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Liên kết, nút rung giàn, nút chính & lựa chọn: góc vuông, chữ in nhỏ */
+.theme-hoa-giay .hg-nut {
+  border: 0; border-radius: 0; min-height: 44px; padding: 0 28px;
+  font: 500 13.5px/1 var(--sh-font-body); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 3px var(--sh-accent), inset 0 0 0 4px rgba(255, 232, 184, .58);
+}
+.theme-hoa-giay .hg-keo b {
+  border-radius: 0; background-color: rgba(255, 253, 246, .95);
+  font: 500 13px var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase;
+}
+.theme-hoa-giay .hg-lien a { border-radius: 0; font-size: 13.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.theme-hoa-giay .hg-nut-rung { border-radius: 0; border-width: 1px; font: 500 13.5px/1 var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase; box-shadow: none; }
+.theme-hoa-giay .sh-scene .sh-choice span,
+.theme-hoa-giay .sh-scene .sh-pick span { border-radius: 2px; }
+.theme-hoa-giay .hg-khay { border-radius: 2px; }
+.theme-hoa-giay .hg-chep { border-radius: 0; font: 500 13.5px var(--sh-font-body); letter-spacing: .08em; text-transform: uppercase; }
+.theme-hoa-giay .sh-scene .sh-wish { border-radius: 2px; border-left: 3px solid var(--sh-accent); }
+.theme-hoa-giay .hg-le-the p.hg-gio { font-family: 'Noto Serif Display', Georgia, serif; font-weight: 500; font-size: 44px; }
+
+/* Đếm ngược: một dải 4 ô, không còn 4 hộp nổi */
+.theme-hoa-giay .sh-scene .sh-cd {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: min(100%, 520px);
+  background: #fffaf2; border: 1px solid rgba(185, 138, 60, .4);
+}
+.theme-hoa-giay .sh-scene .sh-cd .u { width: auto; height: auto; padding: 16px 4px; border-radius: 0; box-shadow: none; border-right: 1px solid rgba(185, 138, 60, .3); background: none; }
+.theme-hoa-giay .sh-scene .sh-cd .u:last-child { border-right: 0; }
+.theme-hoa-giay .sh-scene .sh-cd b { font-family: 'Noto Serif Display', Georgia, serif; font-weight: 500; font-size: 30px; }
+.theme-hoa-giay .sh-scene .sh-cd span { letter-spacing: .08em; text-transform: uppercase; }
+.theme-hoa-giay .sh-scene .sh-cal-grid .is-day i { outline: 1px solid var(--sh-foil); outline-offset: 4px; }
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .theme-hoa-giay .hg-hai-ho { grid-template-columns: 1fr 1fr; max-width: 760px; }
+}

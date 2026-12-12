@@ -318,7 +318,7 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#163d3b',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap',
   tagline: 'Mái hiên phố cổ được trang hoàng dần theo suốt thiệp, tới lời cảm ơn thì cả nhà lên đèn.',
   gateMs: 550,
   moment: {
