@@ -279,7 +279,7 @@ export default defineTheme({
   tier: 'premium',
   layout: { id: 'scroll' },
   voice: 'trang-trong',
-  themeColor: '#f1f3da',
+  themeColor: '#eef5e6',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Chạm mở cơi trầu, rồi lướt cho dây trầu quấn dần quanh thân cau; khách tự têm một miếng trầu để nhận lời.',
   gateMs: 600,
@@ -293,7 +293,7 @@ export default defineTheme({
     reducedFallback: 'instant-fade',
   },
   topics: [
-    chuDe('ngoc-non', 'Ngọc Non', 'Giấy ngà ngả lá non, cơi sơn mài xanh ngọc nẹp đồng, bình vôi men trắng.', { nen: '#f1f3da', nenTam: '#fcfcf1', quang: 'rgba(255, 253, 226, .96)', nenChu: '#233820', ten: '#17553a', nhan: '#655009', giua: '#e2efd1', cuoi: '#f5ecc8', dam: '#175239', damSau: '#0b2f20', the: '#fffdf3', muc: '#22341f', mucTen: '#17553a', mucNhan: '#6d5110', dong: '#b98e32' }),
+    chuDe('ngoc-non', 'Ngọc Non', 'Giấy ngà ngả lá non, cơi sơn mài xanh ngọc nẹp đồng, bình vôi men trắng.', { nen: '#eef5e6', nenTam: '#fbfef8', quang: 'rgba(255, 253, 232, .96)', nenChu: '#1e3521', ten: '#135238', nhan: '#634d08', giua: '#ddf0dc', cuoi: '#eaf4df', dam: '#145038', damSau: '#0a2d1e', the: '#fcfef8', muc: '#1f3321', mucTen: '#135238', mucNhan: '#684d0e', dong: '#b58a2e' }),
     chuDe('mam-dong', 'Mâm Đồng', 'Cơi đồng thau chạm nổi, giấy vàng mật ong, lá trầu bánh tẻ và cau chớm vàng.', { nen: '#f8e9bd', nenTam: '#fef8e4', quang: 'rgba(255, 249, 214, .96)', nenChu: '#382a0a', ten: '#4d4a08', nhan: '#6a4506', giua: '#fbf2d4', cuoi: '#f2da9e', dam: '#53521a', damSau: '#2c2c0b', the: '#fffbee', muc: '#37290d', mucTen: '#504a0c', mucNhan: '#76490a', dong: '#bd8a2c' }),
     chuDe('luc-kham', 'Lục Khảm', 'Đêm lục thẫm, cơi sơn then khảm trai, trầu xanh đậm và đồng ánh nhũ.', { nen: '#0e3b2e', nenTam: '#175241', quang: 'rgba(104, 178, 138, .5)', nenChu: '#f4f2dc', ten: '#f8df97', nhan: '#ecd48e', giua: '#0c3227', cuoi: '#082a20', dam: '#0b2f25', damSau: '#031812', the: '#f9faf0', muc: '#16342a', mucTen: '#0e4c38', mucNhan: '#6a5210', dong: '#c39c45' }),
   ],
