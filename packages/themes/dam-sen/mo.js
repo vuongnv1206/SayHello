@@ -51,7 +51,7 @@ export function manCanh({ x, y, khiKin }) {
   suong.style.setProperty('--x', `${x.toFixed(0)}px`);
   suong.style.setProperty('--y', `${y.toFixed(0)}px`);
 
-  const mau = [['#ffeedd', '#f08ba8', '#b81f58'], ['#fff6ea', '#f8b4c4', '#d94a7a'], ['#fffdf6', '#ffdedd', '#ee879f'], ['#fffefa', '#fff0e8', '#f6b3c2']].map(veCanh);
+  const mau = [['#ffeedd', '#e07aa6', '#9a2a5e'], ['#fff6ea', '#f0a6c0', '#c0457c'], ['#fffdf6', '#fbd0da', '#e07aa6'], ['#fffefa', '#fff0e8', '#f0a6c0']].map(veCanh);
   const co = Math.sqrt(W * H), cot = W > H ? 10 : 6, hang = W > H ? 6 : 10;
   const canh = [];
   for (let i = 0; i < cot * hang; i++) {

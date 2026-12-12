@@ -65,7 +65,7 @@
     if (loai < 0.5) {
       vec3 goc = mix(vec3(1.0, 0.95, 0.88), vec3(1.0, 0.92, 0.68), sac);
       vec3 giua = mix(vec3(0.97, 0.66, 0.72), vec3(1.0, 0.79, 0.80), sac);
-      vec3 dau = mix(vec3(0.70, 0.13, 0.36), vec3(0.91, 0.38, 0.54), sac);
+      vec3 dau = mix(vec3(0.78, 0.27, 0.45), vec3(0.93, 0.52, 0.64), sac);
       float t = u + step(sac, 0.1) * 0.09 + (abs(v) * abs(v)) * 0.12 + (nhieu(vec2(v * 5.0 + hat, u * 4.0)) - 0.5) * 0.13;
       col = mix(goc, giua, smoothstep(0.16, 0.72, t));
       col = mix(col, dau, smoothstep(0.62, 1.04, t));
@@ -85,34 +85,16 @@
       float xuyen = pow(max(dot(-N, Ls), 0.0), 1.4);
       col += vec3(0.95, 0.40, 0.52) * xuyen * 0.20 * u;
       float vien = pow(1.0 - max(dot(N, V), 0.0), 2.6);
-      col += vec3(1.0, 0.76, 0.62) * vien * 0.30;
+      col += vec3(1.0, 0.82, 0.74) * vien * 0.10;
       vec3 H = normalize(L + V);
-      col += vec3(1.0, 0.96, 0.98) * pow(max(dot(N, H), 0.0), 34.0) * 0.20;
+      col += vec3(1.0, 0.96, 0.98) * pow(max(dot(N, H), 0.0), 34.0) * 0.04;
       float mep = smoothstep(0.875, 0.985, abs(v));
       col = mix(col, vec3(1.0, 0.80, 0.84), mep * 0.46);
-      float vang = smoothstep(0.945, 0.995, abs(v)) * smoothstep(0.30, 0.75, u) + smoothstep(0.972, 1.0, u);
-      float lap = 0.72 + 0.28 * sin(u * 31.0 + v * 4.0 + uGio * 1.4 + hat * 9.0);
-      col = mix(col, vec3(1.0, 0.82, 0.43) * lap * 1.12, clamp(vang, 0.0, 1.0) * 0.82);
+      float vien2 = smoothstep(0.955, 0.995, abs(v)) * smoothstep(0.30, 0.75, u) + smoothstep(0.975, 1.0, u);
+      col = mix(col, dau * 0.78, clamp(vien2, 0.0, 1.0) * 0.55);
       if (sac < 0.1) col *= vec3(0.95, 0.86, 0.94);
       float am = uSang * (trong > 0.5 ? 1.0 : 0.28) / (1.0 + xa * xa * 5.5);
       col = mix(col, col + vec3(1.05, 0.66, 0.17), am * (0.78 - u * 0.30));
-      /* giọt sương đọng trên cánh ngoài */
-      if (hat > 0.4 && sac < 0.5 && uTrang < 0.99) {
-        for (int k = 0; k < 3; k++) {
-          float fk = float(k);
-          vec2 c = vec2(0.30 + 0.45 * bam(vec2(hat, fk)), (bam(vec2(fk, hat * 3.0)) - 0.5) * 1.15);
-          float R = 0.017 + 0.019 * bam(vec2(hat * 5.0, fk));
-          vec2 q = vec2((u - c.x), (v - c.y) * 0.27) / R;
-          float rr = length(q);
-          if (rr < 1.6) {
-            float than = 1.0 - smoothstep(0.82, 1.0, rr);
-            col *= 1.0 - 0.28 * (1.0 - smoothstep(0.9, 1.6, length(q - vec2(-0.45, 0.35)))) * (1.0 - than);
-            vec3 giot = col * (0.88 + 0.55 * smoothstep(-0.2, 0.9, -q.x * 0.8 + q.y * -0.2));
-            giot = mix(giot, vec3(1.0), 1.0 - smoothstep(0.12, 0.34, length(q - vec2(0.34, -0.36))));
-            col = mix(col, giot, than * (1.0 - uTrang));
-          }
-        }
-      }
     } else if (loai < 1.5) {
       /* đài sen */
       float d = max(dot(N, L), 0.0);
@@ -153,7 +135,6 @@
       col *= 0.42 + 0.78 * d * d;
       col += vec3(1.0, 0.88, 0.7) * pow(1.0 - abs(sin(v * 12.0 + hat)), 7.0) * 0.12;
       col += vec3(1.0, 0.76, 0.56) * pow(1.0 - max(dot(N, V), 0.0), 2.5) * 0.3;
-      col = mix(col, vec3(0.95, 0.76, 0.42), smoothstep(0.94, 1.0, abs(v)) * 0.6);
     }
     if (uGuong > 0.5) {
       a = 0.34 * (1.0 - smoothstep(0.0, 0.85, vSau));

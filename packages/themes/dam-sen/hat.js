@@ -65,7 +65,7 @@ export function taoHat(ctx, nhip) {
   document.body.append(cv);
   const k = khungVe(cv);
   const anhCanh = Object.assign(new Image(), { src: new URL('./art/canh.webp', import.meta.url).href });
-  const QUANG = { vang: quang('255,206,100', '#fffbe8'), hong: quang('255,150,196', '#fff2f8'), luc: quang('206,255,140', '#fbfff0') };
+  const QUANG = { vang: quang('255,206,100', '#fffbe8'), hong: quang('238,150,190', '#fff2f8'), luc: quang('206,255,140', '#fbfff0') };
   const hat = [];
   let dich = null, tat = false;
   const veQuang = (h, a, r) => { k.c.globalAlpha = kep(a, 0, 1); k.c.drawImage(QUANG[h.mau], h.x - r, h.y - r, r * 2, r * 2); };
@@ -163,7 +163,7 @@ export function matNuoc(nhip, canvas, { trang = () => .5, tuGon = 1.6, diem = nu
       const dai = (14 + p * 120) * (.45 + .55 * Math.abs(Math.sin(i * 7.3 + t * .9)));
       const x = tx + Math.sin(i * 3.1 + t * (.5 + (i % 5) * .13)) * (8 + p * 60);
       c.globalAlpha = Math.max(0, (.34 - p * .26) * (.55 + .45 * Math.sin(t * 2.1 + i * 2.7)));
-      c.fillStyle = i % 4 ? '#ffe2a8' : '#f3b6d6';
+      c.fillStyle = i % 4 ? '#ffe2a8' : '#f0a6c8';
       c.beginPath(); c.ellipse(x, y, Math.max(2, dai / 2), .8 + p * 1.7, 0, 0, TAU); c.fill();
     }
     cho -= dt;
@@ -182,7 +182,7 @@ export function matNuoc(nhip, canvas, { trang = () => .5, tuGon = 1.6, diem = nu
         if (q <= 0) continue;
         const r = (1 - (1 - q) ** 2) * 170 * v.co;
         c.globalAlpha = Math.max(0, (1 - p) * (.7 - j * .2));
-        c.strokeStyle = j === 1 ? '#f6b8d4' : '#ffe6b0'; c.lineWidth = 1.8 - j * .45;
+        c.strokeStyle = j === 1 ? '#f2aac8' : '#ffe6b0'; c.lineWidth = 1.8 - j * .45;
         c.beginPath(); c.ellipse(v.x, v.y, r, r * .27, 0, 0, TAU); c.stroke();
       }
     }

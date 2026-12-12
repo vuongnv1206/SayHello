@@ -1,7 +1,7 @@
-// Mẫu "Đầm Sen": xanh ngọc sớm mai, hồng sen và vàng kim.
+// Mẫu "Đầm Sen": màu nước trên lụa, xanh sớm mai, hồng sen và nét chỉ vàng mảnh.
 //   Bìa: đoá sen khép giữa lá, trăng mọc, đom đóm bay.
 //   Bấm "Mở thiệp": sen nở từng lớp cánh (WebGL), ánh nhụy lan kín màn hình rồi tan vào thiệp.
-//   Thiệp: tấm thiệp khung thếp vàng, chú rể và cô dâu, các buổi lễ trên đèn sen, nơi tổ chức, album,
+//   Thiệp: tấm thiệp viền chỉ mảnh, chú rể và cô dâu, các buổi lễ trên đèn sen, nơi tổ chức, album,
 //   xác nhận, mừng cưới, sổ lời chúc, lời cảm ơn giữa đầm sen nở theo đà cuộn.
 // Tranh trong art/ vẽ bằng prototypes/dam-sen/tools/. Bản nhẹ đứng yên, thay đoá sen sống bằng tranh.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
@@ -60,7 +60,7 @@ const tenDoi = ({ names: n }) => html`<span class="ten-1">${tungTu(n.first)}</sp
 // Cỡ chữ tên: tên ngắn to, tên dài nhỏ lại và xuống dòng theo từng chữ
 const coTen = ({ names: n }) => Math.max(10, ...[n.first, n.second].map(t => Math.min(doDai(t), Math.max(12, ...String(t).split(/\s+/).map(doDai)))));
 
-/* Các dáng khung ảnh thếp vàng; toạ độ trong ô 300 x 400 (tròn: 300 x 300) */
+/* Các dáng khung ảnh: giấy ngà lót mép và hai nét chỉ mảnh; toạ độ trong ô 300 x 400 (tròn: 300 x 300) */
 const DANG = {
   vom: { w: 300, h: 400, sao: [[262, 52]], d: 'M12 150C12 74 74 12 150 12S288 74 288 150V376Q288 388 276 388H24Q12 388 12 376Z' },
   trang: { w: 300, h: 300, sao: [[248, 48]], d: 'M150 12A138 138 0 1 1 149.9 12Z' },
@@ -69,17 +69,14 @@ const DANG = {
 };
 function khungAnh(src, dang, nhan, khoa) {
   const { w, h, d, sao } = DANG[dang], id = `ds-k-${khoa}`;
-  const net = (rong, mau, ty = 1, dut = false) => html`<path d="${d}" fill="none" stroke="${mau}" stroke-width="${rong}" stroke-dasharray="${dut ? '0.1 11' : 'none'}" stroke-linecap="${dut ? 'round' : 'butt'}" transform="translate(${w / 2} ${h / 2}) scale(${ty}) translate(${-w / 2} ${-h / 2})"/>`;
+  const net = (rong, mau, ty = 1) => html`<path d="${d}" fill="none" stroke="${mau}" stroke-width="${rong}" transform="translate(${w / 2} ${h / 2}) scale(${ty}) translate(${-w / 2} ${-h / 2})"/>`;
   return html`<figure class="khung k-${dang}" style="aspect-ratio:${w}/${h}">
     <div class="khung-long" style="clip-path:url(#${id})"><img src="${src}" alt="${nhan}" loading="lazy"></div>
     <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
       <clipPath id="${id}" clipPathUnits="objectBoundingBox"><path d="${d}" transform="scale(${1 / w} ${1 / h})"/></clipPath>
-      <clipPath id="${id}-t"><path d="${d}"/></clipPath>
-      <g clip-path="url(#${id}-t)">${net(30, 'rgba(10,46,37,.35)')}</g>
-      ${net(13, '#244d43')}${net(10, 'url(#ds-vang)')}${net(1.4, '#fff8dc', 1.022)}${net(2.6, 'url(#ds-vang)', .925)}
+      ${net(15, '#f8f0dc')}${net(1.5, '#a07f4a', 1.024)}${net(1.3, '#a07f4a', .935)}
     </svg>${sao.map(([x, y], i) => html`<i class="lap-lanh" style="left:${x / w * 100}%;top:${y / h * 100}%;--i:${i}" aria-hidden="true"></i>`)}</figure>`;
 }
-const netVang = () => html`<svg class="ds-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="ds-vang" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">${[['0', '#fff3c4'], ['.22', '#e9c470'], ['.46', '#9a682a'], ['.64', '#f8dd94'], ['.82', '#b98838'], ['1', '#fbeab0']].map(([o, c]) => html`<stop offset="${o}" stop-color="${c}"/>`)}</linearGradient></defs></svg>`;
 
 /* ---------- Ngày giờ nơi của buổi chính ---------- */
 function chuBuoi(ctx, e) {
@@ -392,19 +389,19 @@ function buoi(ctx, e, i, chinh, duong) {
 
 /* ---------- Chủ đề: đổi sắc đêm, trăng, lá và sen giữ nguyên ---------- */
 const bang = (id, name, m) => ({
-  id, name, swatch: [m.dem, m.nhan, '#e9c474'], themeColor: m.dem,
+  id, name, swatch: [m.dem, m.nhan, '#e0b25a'], themeColor: m.dem,
   vars: Object.fromEntries(Object.entries(m).map(([k, v]) => [`--ds-${k}`, v])),
 });
 
 export default defineTheme({
-  touch: { shape: 'canh', colors: ['#d9567f', '#f290b2', '#e3ab3c'] },
+  touch: { shape: 'canh', colors: ['#c85a8d', '#eea6c4', '#e0b25a'] },
   id: 'dam-sen',
   name: 'Đầm Sen',
   version: '1.0.0',
   tier: 'premium',
   layout: 'scroll',
   voice: 'trang-trong',
-  themeColor: '#eef6ef',
+  themeColor: '#f1ead9',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Đầm sen sớm mai; chạm mở, đoá sen nở từng lớp cánh và ánh nhụy lan thành thiệp.',
   gateMs: 450,
@@ -429,9 +426,9 @@ export default defineTheme({
     },
   },
   palettes: [
-    bang('som-mai', 'Sen sớm mai', { dem: '#eef6ef', cham: '#e2f0e8', tim: '#f8f1ea', muc: '#1f3d35', nhan: '#8d2150', bang: '#fdfefc' }),
-    bang('giay-nga', 'Giấy ngà', { dem: '#fbf5ea', cham: '#f7ecdc', tim: '#fdf7ee', muc: '#4a3426', nhan: '#8f2a47', bang: '#fffdf8' }),
-    bang('dem-luc', 'Đêm trăng xanh', { dem: '#031a1e', cham: '#08333a', tim: '#12545a', muc: '#fff7ec', nhan: '#ffefc2', bang: '#0d3f45' }),
+    bang('som-mai', 'Sen hồng sớm mai', { dem: '#eef6f0', cham: '#e3f0e8', tim: '#faeff3', muc: '#1d2d26', nhan: '#8e2d5d', bang: '#fcfefa' }),
+    bang('giay-nga', 'Giấy dó', { dem: '#f6e9cf', cham: '#ecdcb6', tim: '#f7e6df', muc: '#3b2a1c', nhan: '#9b3a3a', bang: '#fffbef' }),
+    bang('dem-luc', 'Sơn mài đêm', { dem: '#241216', cham: '#3a1c22', tim: '#4a2330', muc: '#f6e8cf', nhan: '#e6c273', bang: '#2e161c' }),
   ],
   defaults: {
     texts: {
@@ -540,7 +537,6 @@ export default defineTheme({
         const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
         return html`
         <div class="ds-phan ds-dau" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          ${netVang()}
           <div class="dau-dam" aria-hidden="true">${art('sen-no', 'sen-dau')}</div>
           <div class="tam-thiep${hero ? '' : ' khong-anh'}">
             ${bonGoc()}
@@ -579,7 +575,7 @@ export default defineTheme({
         const nhip = ctx.dsNhip || taoNhip();
         const hat = ctx.dsHat || taoHat(ctx, nhip);
         chamCanh(ctx, hat, damCuoi(ctx, nhip));
-        ambient(ctx, { shape: 'canh', count: 12, size: 1.7 }); // cánh sen rơi suốt thiệp, hình ở theme.css
+        ambient(ctx, { shape: 'canh', count: 5, size: 1.6 }); // cánh sen rơi suốt thiệp, hình ở theme.css
         ctx.on('open', () => {
           hat.bo(h => h.loai === 'tia' || h.mai); // cánh rơi của bìa nhường chỗ cho lớp ambient
           if (!ctx.reduced) hat.them('tia', 18, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });
