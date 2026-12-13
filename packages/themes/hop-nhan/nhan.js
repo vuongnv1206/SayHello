@@ -145,21 +145,18 @@ export function taoHat(ctx) {
   };
 }
 
-export const NGHI_THUC = 2350;
+export const NGHI_THUC = 1750;
 
 export function khoiTaoBia(el, ctx) {
   const khung = el.querySelector('.hn-bia');
   const hat = taoHat(ctx);
   hat.nen(2);
-  ctx.on('open', () => hat.nen(innerWidth > 900 ? 28 : 16));
+  ctx.on('open', () => hat.nen(innerWidth > 900 ? 22 : 12));
 
   let hen = [];
-  let huyNoi = () => {};
   const vaoThiep = () => {
     hen.forEach(clearTimeout);
     hen = [];
-    huyNoi();
-    huyNoi = () => {};
     ctx.open();
   };
   const sauKhi = (ms, fn) => hen.push(setTimeout(fn, ms));
@@ -172,15 +169,13 @@ export function khoiTaoBia(el, ctx) {
     khung.classList.add('mo');
 
     const nguon = khung.querySelector('.san-hop');
-    const dich = document.querySelector('#mo-man .hn-hop-dich');
-    const an = ['.b-dau', '.b-chan'].map(s => khung.querySelector(s)).filter(Boolean);
 
     if (e?.clientX) hat.bung(e.clientX, e.clientY, { so: 14, loai: ['vang'], luc: 210 });
     if (nguon) {
-      sauKhi(260, () => hat.bung(...tam(nguon, 0.5, 0.42), { so: 28, loai: ['vang'], luc: 250 }));
-      sauKhi(760, () => hat.bung(...tam(nguon, 0.5, 0.44), { so: 44, loai: ['vang', 'canh'], luc: 340 }));
+      sauKhi(240, () => hat.bung(...tam(nguon, 0.5, 0.42), { so: 24, loai: ['vang'], luc: 240 }));
+      sauKhi(700, () => hat.bung(...tam(nguon, 0.5, 0.44), { so: 36, loai: ['vang', 'canh'], luc: 310 }));
     }
-    if (dich) huyNoi = noiCanh(khung, nguon, dich, { tre: 850, lau: 850, an });
+    sauKhi(NGHI_THUC - 500, () => khung.classList.add('hn-tan'));
     sauKhi(NGHI_THUC, vaoThiep);
   };
 

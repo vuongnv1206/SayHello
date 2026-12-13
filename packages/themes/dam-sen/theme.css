@@ -742,26 +742,27 @@ html:not([data-motion="lite"]) .theme-dam-sen .dau-dam > .sen-dau { animation: d
    ==================================================================== */
 .theme-dam-sen { --kim: none; --chi: rgb(160 127 74 / .55); --chi-nhat: rgb(160 127 74 / .22); }
 
-/* trăng vẽ tay chứa tên cặp đôi (ngà, mép loang) */
-.theme-dam-sen .vung-trang .trang { background: url("art/trang.webp") center / 114% no-repeat; border: 0; box-shadow: none; }
+/* trăng vẽ tay: sương mờ dịu nhẹ phía sau tên, bỏ đĩa tròn cứng */
+.theme-dam-sen .vung-trang .trang { background: radial-gradient(circle, rgb(255 253 246 / .55) 0%, rgb(255 251 240 / .22) 48%, transparent 72%); border: 0; box-shadow: none; }
 .theme-dam-sen .vung-trang .trang::before, .theme-dam-sen .vung-trang .trang::after { display: none; }
 .theme-dam-sen .vung-trang .quang { opacity: 0; }
-[data-palette="dem-luc"] .theme-dam-sen .vung-trang .trang { background: url("art/trang-dem.webp") center / 114% no-repeat; border: 0; box-shadow: none; }
+[data-palette="dem-luc"] .theme-dam-sen .vung-trang .trang { background: radial-gradient(circle, rgb(90 42 58 / .45) 0%, rgb(58 28 34 / .2) 50%, transparent 72%); border: 0; box-shadow: none; }
 [data-palette="dem-luc"] .theme-dam-sen .vung-trang .quang { opacity: 0; }
 
 /* chân bìa: lời mời nằm thẳng trên sương nước, không còn hộp trắng */
 .theme-dam-sen .bia-chan, [data-palette="dem-luc"] .theme-dam-sen .bia-chan { background: none; border: 0; box-shadow: none; padding: 6px 14px 4px; }
 .theme-dam-sen .nut { box-shadow: none; }
 
-/* viền bìa: chỉ còn nét chỉ nơi bốn góc, đã vẽ trong goc.webp */
+/* viền bìa: bỏ hoa góc rối mắt trên bìa */
+.theme-dam-sen .ds-bia .khung-vien { display: none; }
 .theme-dam-sen .khung-vien::before, .theme-dam-sen .khung-vien::after { display: none; }
 
 /* tấm thiệp: giấy phẳng, chỉ mảnh, bóng giấy nhẹ */
 .theme-dam-sen .ds-phan > .tam-thiep { box-shadow: 0 22px 40px -30px rgb(70 50 40 / .4); }
-.theme-dam-sen .ds-phan > .tam-thiep::after { box-shadow: inset 0 0 0 1px var(--chi), inset 0 0 0 7px transparent, inset 0 0 0 8px var(--chi-nhat); }
+.theme-dam-sen .ds-phan > .tam-thiep::after { box-shadow: inset 0 0 0 1px var(--chi); }
 .theme-dam-sen .tam-thiep h2 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--ds-nhan); filter: none; }
-.theme-dam-sen .bang, .theme-dam-sen .le-muc .bang { box-shadow: inset 0 0 0 1px var(--chi), inset 0 0 0 7px transparent, inset 0 0 0 8px var(--chi-nhat), 0 16px 30px -24px rgb(60 45 40 / .4); }
-.theme-dam-sen .le-muc.chinh .bang { box-shadow: inset 0 0 0 1.5px var(--ds-nhan), inset 0 0 0 7px transparent, inset 0 0 0 8px var(--chi-nhat), 0 16px 30px -24px rgb(60 45 40 / .4); }
+.theme-dam-sen .bang, .theme-dam-sen .le-muc .bang { box-shadow: inset 0 0 0 1px var(--chi), 0 16px 30px -24px rgb(60 45 40 / .28); border-radius: 4px; }
+.theme-dam-sen .le-muc.chinh .bang { box-shadow: inset 0 0 0 1.5px var(--ds-nhan), 0 16px 30px -24px rgb(60 45 40 / .32); }
 .theme-dam-sen .doi > .hy { background: var(--ds-bang); box-shadow: 0 0 0 1px var(--chi); color: var(--ds-nhan); }
 .theme-dam-sen .o.chon b { background: var(--ds-nhan); color: #fffaf4; box-shadow: none; }
 .theme-dam-sen .dem p { background: transparent; box-shadow: none; }
