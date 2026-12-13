@@ -106,9 +106,11 @@
    BÌA
    ============================================================ */
 .theme-mam-qua .mq-bia { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template: "dau" auto "san" minmax(0, 1fr) "chan" auto / minmax(0, 1fr); text-align: center;
-  background: var(--ngoc); }
+  background: radial-gradient(80% 52% at 50% 48%, var(--ngoc-sang), var(--ngoc) 58%, var(--ngoc-dem)); transition: opacity .5s ease, transform .6s var(--em); }
+.theme-mam-qua .mq-bia.mq-tan { opacity: 0; transform: scale(1.03); }
+.theme-mam-qua .mq-bia .nen-gam { opacity: .1; }
 .theme-mam-qua .mq-bia > .tia { top: 48%; }
-.theme-mam-qua .mq-bia .canh { width: min(40vw, 300px); top: -34px; }
+.theme-mam-qua .mq-bia .canh { width: min(36vw, 260px); top: -38px; opacity: .88; }
 .theme-mam-qua .mq-bia .canh.trai { left: -40px; }
 .theme-mam-qua .mq-bia .canh.phai { right: -40px; }
 .theme-mam-qua .mq-bia .day-tua span:nth-child(-n+2) { display: none; }
@@ -130,9 +132,9 @@
 .theme-mam-qua .b-nut { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: clamp(7px, 1.3svh, 13px); }
 .theme-mam-qua .b-nut .nut.dai { min-height: clamp(46px, 6.4svh, 56px); }
 .theme-mam-qua .cham { position: absolute; inset: 14% 12% 8%; z-index: 4; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-.theme-mam-qua .cham span { position: absolute; left: 50%; bottom: -27%; translate: -50% 0; white-space: nowrap; color: var(--nga-sam); font: italic 400 15px/1.4 var(--tay); }
+.theme-mam-qua .cham span { position: absolute; left: 50%; bottom: -14%; translate: -50% 0; padding: 4px 14px; border-radius: 999px; background: rgba(74, 15, 13, .65); border: 1px solid rgba(230, 189, 106, .45); white-space: nowrap; color: var(--vang-sang); font: 500 12.5px/1.4 var(--f); letter-spacing: .06em; text-transform: uppercase; }
 @keyframes mq-moi { 50% { transform: translateY(-5px); } }
-.theme-mam-qua .chop { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: var(--ngoc); }
+.theme-mam-qua .chop { display: none; }
 .theme-mam-qua .san .trau { opacity: 0; }
 .theme-mam-qua .b-san .san, .theme-mam-qua .b-dau > *, .theme-mam-qua .b-chan > * { animation: mq-vao-bia 1s var(--em) both; }
 .theme-mam-qua .b-dau > :nth-child(2) { animation-delay: .15s; }
@@ -203,9 +205,9 @@
 .theme-mam-qua .md { display: grid; gap: 18px; justify-items: center; width: 100%; max-width: 1180px; margin: 0 auto; }
 .theme-mam-qua .md-anh { position: relative; width: min(76vw, 440px, 50svh); }
 .theme-mam-qua .md-anh .khung { box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7); }
-.theme-mam-qua .vien-mam { position: absolute; inset: -7%; border-radius: 50%; }
-.theme-mam-qua .vien-mam::before { content: ""; position: absolute; inset: -1.5%; border-radius: 50%; background: radial-gradient(circle closest-side, transparent 85%, #f3d17f 86%, #c08a2a); -webkit-mask: repeating-conic-gradient(#000 0 7deg, #0000 7deg 9deg); mask: repeating-conic-gradient(#000 0 7deg, #0000 7deg 9deg); animation: mq-quay 90s linear infinite; }
-.theme-mam-qua .vien-mam i { position: absolute; inset: 1.5%; border-radius: 50%; background: conic-gradient(#fff2c0, #b47c1f, #ffe6a0, #9a6615, #fff2c0, #b47c1f, #ffe6a0, #9a6615, #fff2c0); box-shadow: 0 0 0 4px var(--son), 0 0 0 6px var(--vang), 0 0 70px rgb(255 205 100 / .45); }
+.theme-mam-qua .vien-mam { position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; }
+.theme-mam-qua .vien-mam::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(230, 189, 106, .55); }
+.theme-mam-qua .vien-mam i { position: absolute; inset: 2.5%; border-radius: 50%; border: 1px dashed rgba(230, 189, 106, .38); }
 .theme-mam-qua .md-anh .cum { position: absolute; width: 62%; bottom: -17%; pointer-events: none; z-index: 2; }
 .theme-mam-qua .md-anh .cum.trai { left: -22%; }
 .theme-mam-qua .md-anh .cum.phai { right: -22%; }
@@ -221,10 +223,10 @@
 /* Hai nhà */
 .theme-mam-qua .nha-luoi { display: grid; justify-items: center; align-items: center; gap: 6px; max-width: 1000px; margin: 0 auto; }
 .theme-mam-qua .nha { width: min(100%, 390px); perspective: 900px; }
-.theme-mam-qua .bang { position: relative; padding: 30px 20px 26px; color: var(--muc); background: linear-gradient(168deg, #fffdf5, var(--nga) 55%, var(--nga-sam)); border-radius: 34px 34px 34px 34px / 30px; box-shadow: inset 0 0 0 5px var(--nga), inset 0 0 0 7px #c8942f, inset 0 0 0 11px var(--nga), inset 0 0 0 12px #c8942f, 0 26px 40px -20px rgb(0 0 0 / .7); }
-.theme-mam-qua .bang h3 { font: 400 42px/1.3 var(--tay); color: var(--son); }
-.theme-mam-qua .bang b { font: 700 21px/1.5 var(--co); }
-.theme-mam-qua .bang .que { margin-top: 6px; font-size: 13.5px; color: var(--nhat); }
+.theme-mam-qua .bang { position: relative; padding: 28px 20px 24px; color: var(--nga); background: rgba(255, 250, 240, .06); border: 1px solid rgba(230, 189, 106, .42); border-radius: 6px; box-shadow: 0 18px 34px -24px rgb(0 0 0 / .45); }
+.theme-mam-qua .bang h3 { font: 500 32px/1.3 var(--tay); color: var(--vang); margin-bottom: 6px; }
+.theme-mam-qua .bang b { font: 600 19px/1.5 var(--co); color: var(--vang-sang); }
+.theme-mam-qua .bang .que { margin-top: 6px; font-size: 13.5px; color: var(--nga-sam); opacity: .88; }
 .theme-mam-qua .hy { position: relative; width: 140px; aspect-ratio: 1; margin: -4px 0; z-index: 2; }
 .theme-mam-qua .hy .mq-a { position: relative; width: 100%; animation: mq-tho 3.6s ease-in-out infinite; }
 .theme-mam-qua .hy .vien-mam { inset: -4%; }
@@ -237,7 +239,20 @@
 .theme-mam-qua .nguoi { width: min(100%, 370px); }
 .theme-mam-qua .nguoi-anh { position: relative; padding-bottom: 22px; }
 .theme-mam-qua .nguoi-anh .khung { width: 88%; margin: 0 auto; }
-.theme-mam-qua .man { position: absolute; left: 6%; right: 6%; top: 0; bottom: 22px; border-radius: 999px 999px 14px 14px; overflow: hidden; pointer-events: none; opacity: 0; }
+/* Mâm 5 lễ vật chúc phúc */
+.theme-mam-qua .mq-mam-le { max-width: 560px; margin: 34px auto 0; padding: 22px 16px 18px; border: 1px solid rgba(230, 189, 106, .42); border-radius: 8px; background: rgba(45, 8, 8, .28); transition: border-color .35s ease, background-color .35s ease; }
+.theme-mam-qua .mq-mam-le.du { border-color: var(--vang); background: rgba(90, 18, 16, .55); }
+.theme-mam-qua .mam-le-tieu { font: 500 14px/1.4 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--vang); margin-bottom: 14px; }
+.theme-mam-qua .mam-le-khay { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.theme-mam-qua .le-mon { display: grid; justify-items: center; gap: 6px; padding: 10px 4px 8px; border: 1px solid rgba(230, 189, 106, .3); border-radius: 6px; background: rgba(255, 250, 240, .06); color: var(--nga-sam); font: 500 12px/1.25 var(--f); cursor: pointer; transition: transform .2s var(--nay), border-color .2s ease, background-color .2s ease; }
+.theme-mam-qua .le-mon:hover { transform: translateY(-2px); border-color: var(--vang); }
+.theme-mam-qua .le-mon .mq-a { width: 42px; height: 42px; opacity: .52; filter: grayscale(.3); transition: opacity .25s ease, transform .25s var(--nay), filter .25s ease; }
+.theme-mam-qua .le-mon[aria-pressed="true"] { border-color: var(--vang); background: rgba(230, 189, 106, .2); color: var(--vang-sang); }
+.theme-mam-qua .le-mon[aria-pressed="true"] .mq-a { opacity: 1; filter: none; transform: scale(1.12); }
+.theme-mam-qua .mam-le-loi { margin-top: 12px; font: italic 400 15px/1.45 var(--co); color: var(--vang-sang); min-height: 1.45em; }
+@media (max-width: 440px) { .theme-mam-qua .mam-le-khay { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.theme-mam-qua .man { display: none; }
 .theme-mam-qua .man::before { content: ""; position: absolute; inset: 0; background: url("art/gam.webp") center / 110px, repeating-linear-gradient(90deg, #5d0211 0, #a50f26 20px, #6d0414 42px); background-blend-mode: soft-light, normal; }
 .theme-mam-qua .man::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, #ffe9a6 0 2px, #b98425 2px 4px, transparent 4px 6px) bottom / 100% 17px no-repeat, repeating-linear-gradient(115deg, #fff0b8 0 3px, #b9831f 3px 7px) top / 100% 9px no-repeat; }
 .theme-mam-qua .nguoi-anh .cum { position: absolute; width: 56%; bottom: -8px; pointer-events: none; }
@@ -252,8 +267,8 @@
 .theme-mam-qua .tg-lich { display: grid; gap: 20px; width: min(100%, 390px); min-width: 0; }
 .theme-mam-qua .cac-buoi { display: grid; gap: 40px; width: min(100%, 390px); min-width: 0; margin-top: 14px; }
 .theme-mam-qua .buoi { perspective: 1100px; }
-.theme-mam-qua .the { position: relative; height: 100%; padding: 46px 18px 22px; border-radius: 120px 120px 22px 22px / 52px 52px 22px 22px; color: var(--muc); background: linear-gradient(170deg, #fffdf6, var(--nga) 60%, var(--nga-sam)); box-shadow: inset 0 0 0 5px var(--nga), inset 0 0 0 6.5px #c8942f, 0 28px 40px -22px rgb(0 0 0 / .8); transform-origin: 50% 100%; }
-.theme-mam-qua .chinh .the { color: var(--nga); background: linear-gradient(170deg, var(--son-sang), var(--son) 55%, var(--son-dam)); box-shadow: inset 0 0 0 5px var(--son), inset 0 0 0 6.5px var(--vang), 0 0 50px -8px rgb(255 200 90 / .55); --nhat: var(--vang); }
+.theme-mam-qua .the { position: relative; height: 100%; padding: 44px 20px 24px; border-radius: 6px; color: var(--nga); background: rgba(255, 250, 240, .07); border: 1px solid rgba(230, 189, 106, .42); box-shadow: 0 18px 34px -24px rgb(0 0 0 / .45); transform-origin: 50% 100%; --nhat: var(--vang); }
+.theme-mam-qua .chinh .the { color: var(--nga); background: rgba(138, 29, 24, .58); border: 1px solid var(--vang); box-shadow: 0 20px 38px -22px rgb(0 0 0 / .55); --nhat: var(--vang-sang); }
 .theme-mam-qua .vat { position: absolute; left: 50%; top: -38px; width: 82px; translate: -50% 0; filter: drop-shadow(0 8px 8px rgb(0 0 0 / .35)); }
 .theme-mam-qua .vat .mq-a { animation: mq-dua 4.2s ease-in-out infinite alternate; }
 .theme-mam-qua .the h3 { font: 400 36px/1.35 var(--tay); }
@@ -466,8 +481,7 @@ html[data-motion="lite"] .theme-mam-qua .man, html[data-motion="lite"] .theme-ma
 .theme-mam-qua .mq-phan.nga { background-color: var(--nga); --chu-mau: var(--son); }
 .theme-mam-qua .mq-bia { background-color: var(--ngoc); }
 .theme-mam-qua .nut.vang { background-color: #f1cd74; }
-.theme-mam-qua :is(.bang, .the, .phieu) { background-color: var(--nga); --chu-mau: var(--son); }
-.theme-mam-qua .chinh .the { background-color: var(--son); }
+.theme-mam-qua .phieu { background-color: var(--nga); --chu-mau: var(--son); }
 .theme-mam-qua .sh-gate.is-open .mq-bia, .theme-mam-qua .sh-gate.is-open { transition: opacity .65s ease; }
 .theme-mam-qua .sh-gate.is-open { opacity: 0; }
 .theme-mam-qua .mq-bia.mo .b-chan { opacity: 1; translate: none; background: none; }

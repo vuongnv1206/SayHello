@@ -118,7 +118,7 @@ function theoNhom(root, ctx) {
 }
 
 /* ---------- Cảnh mở tráp ---------- */
-const NGHI_THUC = 3150;
+const NGHI_THUC = 2150;
 const tam = (el, fx = .5, fy = .5) => { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
 
 function bia(el, ctx) {
@@ -128,17 +128,17 @@ function bia(el, ctx) {
   const sauKhi = (ms, f) => hen.push(setTimeout(f, ms));
   const hat = taoHat(ctx);
   hat.nen(2);
-  ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
+  ctx.on('open', () => hat.nen(innerWidth > 900 ? 28 : 16));
   el.querySelector('[data-skip]')?.addEventListener('click', vaoThiep);
   const mo = e => {
     if (ctx.reduced || !khung) return vaoThiep();
     if (khung.classList.contains('mo')) return;
     khung.classList.add('mo');
     const t = khung.querySelector('.trap');
-    if (e?.clientX) hat.bung(e.clientX, e.clientY, { so: 16, loai: ['vang'], luc: 220 });
-    sauKhi(250, () => hat.bung(...tam(t, .5, .4), { so: 26, loai: ['vang'], luc: 260 }));
-    sauKhi(1250, () => hat.bung(...tam(t, .5, .4), { so: 110, loai: ['vang', 'canh', 'vang', 'giay', 'la'], luc: Math.min(620, innerWidth * .9 + 180) }));
-    sauKhi(1750, () => hat.bung(...tam(t, .5, .3), { so: 40, loai: ['canh', 'vang'], luc: 300 }));
+    if (e?.clientX) hat.bung(e.clientX, e.clientY, { so: 14, loai: ['vang'], luc: 200 });
+    sauKhi(200, () => hat.bung(...tam(t, .5, .4), { so: 22, loai: ['vang'], luc: 240 }));
+    sauKhi(900, () => hat.bung(...tam(t, .5, .4), { so: 80, loai: ['vang', 'canh', 'vang', 'giay', 'la'], luc: Math.min(560, innerWidth * .85 + 160) }));
+    sauKhi(NGHI_THUC - 500, () => khung.classList.add('mq-tan'));
     sauKhi(NGHI_THUC, vaoThiep);
   };
   el.querySelectorAll('[data-open], .cham').forEach(nut => nut.addEventListener('click', mo));
@@ -185,6 +185,30 @@ function nghiNgoi(ctx) {
   if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ngoai', !e.isIntersecting)), { rootMargin: '120px' });
   document.querySelectorAll('.theme-mam-qua .mq-phan').forEach(x => io.observe(x));
+}
+
+// Khách tự tay bày 5 lễ vật chúc phúc lên mâm; gửi hồi âm/lời chúc cũng tự bày thêm một món
+function bayMam(ctx, hat) {
+  const khay = document.querySelector('.theme-mam-qua .mq-mam-le');
+  if (!khay) return;
+  const ds = [...khay.querySelectorAll('.le-mon')];
+  const loi = khay.querySelector('.mam-le-loi');
+  const chon = b => {
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    b.setAttribute('aria-pressed', 'true');
+    const n = ds.filter(x => x.getAttribute('aria-pressed') === 'true').length;
+    if (n === ds.length) {
+      khay.classList.add('du');
+      if (loi) loi.textContent = 'Đủ năm lễ vật — Kính chúc hai họ trăm năm hạnh phúc.';
+      if (!ctx.reduced) hat.bung(...tam(khay), { so: 46, loai: ['vang', 'canh', 'giay'], luc: 320 });
+    } else {
+      if (loi) loi.textContent = `${b.dataset.chuc} (${n}/${ds.length} lễ vật)`;
+      if (!ctx.reduced) hat.bung(...tam(b), { so: 14, loai: ['vang'], luc: 180 });
+    }
+  };
+  ds.forEach(b => b.addEventListener('click', () => chon(b)));
+  ctx.on('rsvp', () => chon(ds.find(b => b.getAttribute('aria-pressed') !== 'true')));
+  ctx.on('wish', () => chon(ds.find(b => b.getAttribute('aria-pressed') !== 'true')));
 }
 
 // Vài kiểu xuất hiện có thêm hạt bung đúng lúc khối vừa vào
@@ -446,6 +470,7 @@ export default defineTheme({
           const nut = document.querySelector('.theme-mam-qua #xac-nhan [type=submit]');
           if (nut) hat.bung(...tam(nut), { so: 50, loai: ['giay', 'vang', 'canh'], luc: 330 });
         });
+        bayMam(ctx, hat);
       },
     },
 
@@ -460,6 +485,23 @@ export default defineTheme({
           ${ctx.families.slice(0, 2).map((f, i) => html`${i ? html`<div class="hy mq-r" aria-hidden="true"${vao('xoay-an', 1)}>${vienMam()}${art('hy')}</div>` : ''}${bangNha(ctx, f, i)}`)}
         </div>
         <p class="loi mq-r"${vao('noi-len', 1)}>${ctx.announce ? html`Hai gia đình xin chia sẻ niềm vui cùng <b>${ctx.guest('quý khách')}</b>.` : html`Sự hiện diện của <b>${ctx.guest('quý khách')}</b> là niềm vinh hạnh của hai gia đình.`}</p>
+        <div class="mq-mam-le mq-r"${vao('noi-len', 2)}>
+          <p class="mam-le-tieu">Bày năm lễ vật chúc phúc</p>
+          <div class="mam-le-khay" role="group" aria-label="Bày năm lễ vật chúc phúc">
+            ${[
+              ['la-trau', 'Trầu cau', 'Son sắt thủy chung'],
+              ['bong-dao', 'Hoa đào', 'Xuân sắc sum vầy'],
+              ['bong-cuc', 'Hoa cúc', 'Phúc lộc trường tồn'],
+              ['bong-do', 'Hoa đỏ', 'Hỷ sự viên mãn'],
+              ['hy', 'Song Hỷ', 'Bách niên giai lão'],
+            ].map(([anh, ten, chuc]) => html`
+              <button type="button" class="le-mon" aria-pressed="false" data-chuc="${chuc}">
+                ${art(anh)}
+                <span>${ten}</span>
+              </button>`)}
+          </div>
+          <p class="mam-le-loi" aria-live="polite">Chạm từng lễ vật để bày lên mâm chúc phúc hai họ.</p>
+        </div>
       </div>`,
     },
 
