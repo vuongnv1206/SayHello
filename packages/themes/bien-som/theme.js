@@ -99,21 +99,19 @@ function theoNhom(root, ctx) {
 }
 
 /* ---------- Bìa: chạm là mở, nắng dâng, voan vén ---------- */
-const NGHI_THUC = 2200;
+const NGHI_THUC = 1550;
 function donNang(el, ctx) {
   const bia = el.querySelector('.bs-bia');
   let hen = [];
-  let huyNoi = () => {};
   const vao = () => { hen.forEach(clearTimeout); hen = []; ctx.open(); };
-  el.querySelector('[data-skip]')?.addEventListener('click', () => { huyNoi(); vao(); });
+  el.querySelector('[data-skip]')?.addEventListener('click', vao);
   const mo = () => {
     if (ctx.reduced || !bia) return vao();
     if (bia.classList.contains('bs-mo')) return;
     bia.classList.add('bs-mo');
     const r = el.querySelector('.bs-khung')?.getBoundingClientRect();
-    if (r) hen.push(setTimeout(() => burst(ctx, r.left + r.width / 2, r.top + r.height * .34, { colors: NANG, count: 34, size: 10, spread: r.width * .7 }), 520));
-    // cổng trượt về đúng chỗ ở màn đầu
-    huyNoi = noiCanh(bia, el.querySelector('.bs-khung'), document.querySelector('.theme-bien-som #thiep .bs-dau-khung .bs-khung'), { tre: NGHI_THUC - 950, lau: 900, an: [...bia.querySelectorAll('.bs-bia-ten, .bs-chan, .bs-keo')] });
+    if (r) hen.push(setTimeout(() => burst(ctx, r.left + r.width / 2, r.top + r.height * .34, { colors: NANG, count: 34, size: 10, spread: r.width * .7 }), 420));
+    hen.push(setTimeout(() => bia.classList.add('bs-tan'), NGHI_THUC - 500));
     hen.push(setTimeout(vao, NGHI_THUC));
   };
   bia?.addEventListener('click', e => { if (!e.target.closest('[data-skip], a')) mo(); });

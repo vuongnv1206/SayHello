@@ -184,13 +184,12 @@ function thaChim(ctx, x, y, so = 9) {
 }
 
 /* ---------- Bìa: chạm bất kỳ đâu, chuông ngân, cửa mở, bước vào ---------- */
-const NGHI_THUC = 2300;
+const NGHI_THUC = 1750;
 function moCua(el, ctx) {
   const bia = el.querySelector('.thd-bia');
   let hen = [];
-  let huyNoi = () => {};
   const vao = () => { hen.forEach(clearTimeout); hen = []; ctx.open(); };
-  el.querySelector('[data-skip]')?.addEventListener('click', () => { huyNoi(); vao(); });
+  el.querySelector('[data-skip]')?.addEventListener('click', vao);
   const mo = () => {
     if (ctx.reduced || !bia) return vao();
     if (bia.classList.contains('thd-mo')) return;
@@ -198,9 +197,8 @@ function moCua(el, ctx) {
     ngan(ctx, [784, 622, 523]);
     const nguon = el.querySelector('.thd-khung .thd-gian');
     const r = nguon?.getBoundingClientRect();
-    if (r) hen.push(setTimeout(() => burst(ctx, r.left + r.width / 2, r.top + r.height * .5, { colors: SANG, count: 30, size: 9, spread: r.width }), 520));
-    // lòng nhà thờ sau cửa lớn dần thành màn đầu: như bước qua ngưỡng cửa
-    huyNoi = noiCanh(bia, nguon, document.querySelector('.theme-thanh-duong #thiep .thd-dau-khung .thd-gian'), { tre: NGHI_THUC - 1150, lau: 1100, an: [...bia.querySelectorAll('.thd-bia-ten, .thd-chan, .thd-goc')] });
+    if (r) hen.push(setTimeout(() => burst(ctx, r.left + r.width / 2, r.top + r.height * .5, { colors: SANG, count: 28, size: 8, spread: r.width * .85 }), 460));
+    hen.push(setTimeout(() => bia.classList.add('thd-tan'), NGHI_THUC - 550));
     hen.push(setTimeout(vao, NGHI_THUC));
   };
   bia?.addEventListener('click', e => { if (!e.target.closest('[data-skip], a')) mo(); });
@@ -351,7 +349,7 @@ const chuDe = (id, name, desc, m) => ({
   vars: {
     '--sh-bg': m.bg, '--sh-surface': '#fffdf8', '--sh-ink': m.ink, '--sh-accent': m.accent, '--sh-accent-ink': '#fffdf6',
     '--sh-foil': '#c4a05c', '--sh-soft': 'rgba(70, 72, 82, .24)', '--sh-panel': '#fffdf8',
-    '--sh-font-display': "'EB Garamond', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
+    '--sh-font-display': "'Cormorant Garamond', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--thd-dam': m.dam, '--thd-dam2': m.dam2, '--thd-nuoc': m.nuoc, '--thd-nhan': m.nhan,
   },
 });
@@ -365,9 +363,9 @@ export default defineTheme({
   layout: { id: 'scroll' },
   voice: 'trang-trong',
   themeColor: '#e6eff6',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Đôi bồ câu mang nhẫn cưới bay theo suốt thiệp, cuối thiệp trao nhẫn giữa cửa sổ hoa hồng.',
-  gateMs: 600,
+  gateMs: 650,
   moment: {
     id: 'chuong-ngan-buoc-qua-cua',
     verb: 'open',
@@ -397,11 +395,11 @@ export default defineTheme({
       moiCuoi: 'Thiệp mời cưới',
       inviteKicker: 'Trân trọng kính mời',
       inviteLine: 'đến tham dự lễ thành hôn của chúng tôi',
-      ceremony: 'Lễ Hôn Phối',
-      verse: 'Sự gì Thiên Chúa đã phối hợp, loài người không được phân ly.',
-      verseRef: 'Mt 19,6',
-      giftLead: 'Sự hiện diện và lời cầu nguyện của quý khách là món quà quý nhất. Nếu muốn gửi quà mừng, xin dùng thông tin dưới đây.',
-      thanks: 'đã cầu nguyện, chúc phúc và chung vui cùng',
+      ceremony: 'Lễ Thành Hôn',
+      verse: 'Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.',
+      verseRef: '',
+      giftLead: 'Sự hiện diện và lời chúc phúc của quý khách là món quà quý nhất. Nếu muốn gửi quà mừng, xin dùng thông tin dưới đây.',
+      thanks: 'đã chúc phúc và chung vui cùng',
     },
   },
 
