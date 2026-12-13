@@ -306,7 +306,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#051f21',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Gelasio:ital,wght@0,400..700;1,400..600&display=swap',
   tagline: 'Tráp ăn hỏi phủ khăn đỏ mở ra giữa vòng lá, trầu cau dâng lên trong ánh vàng.',
   gateMs: 700,
   moment: {
@@ -329,9 +329,9 @@ export default defineTheme({
     },
   },
   palettes: [
-    bang('ngoc-son', 'Ngọc và son', { 'ngoc-dem': '#051f21', ngoc: '#0b3a3b', 'ngoc-sang': '#17605c', son: '#86091a', 'son-dam': '#4a030d', 'son-sang': '#b81a28' }),
-    bang('lam-trieu', 'Lam triều', { 'ngoc-dem': '#080c26', ngoc: '#141d4d', 'ngoc-sang': '#2b3b80', son: '#86091a', 'son-dam': '#4a030d', 'son-sang': '#b81a28' }),
-    bang('luc-tram', 'Lục trầm', { 'ngoc-dem': '#06170f', ngoc: '#0f3322', 'ngoc-sang': '#215a3e', son: '#8a0c2c', 'son-dam': '#4f0518', 'son-sang': '#b01c43' }),
+    bang('ngoc-son', 'Đỏ thắm', { 'ngoc-dem': '#4a0f0d', ngoc: '#611512', 'ngoc-sang': '#74201a', son: '#8a1d18', 'son-dam': '#5a1210', 'son-sang': '#a3271f' }),
+    bang('lam-trieu', 'Lam triều', { 'ngoc-dem': '#0a0e2a', ngoc: '#151f52', 'ngoc-sang': '#2b3b80', son: '#8a1d18', 'son-dam': '#5a1210', 'son-sang': '#a3271f' }),
+    bang('luc-tram', 'Lục trầm', { 'ngoc-dem': '#0b1c14', ngoc: '#14352a', 'ngoc-sang': '#235a45', son: '#8a1d18', 'son-dam': '#5a1210', 'son-sang': '#a3271f' }),
   ],
   defaults: {
     texts: {
