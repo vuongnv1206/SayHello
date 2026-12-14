@@ -6,6 +6,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - Claude code chính; agy chỉ đạo qua `docs/CHI-DAO.md` (đọc trước mỗi việc). Khi trái nhau, lời chủ dự án thắng.
 
 ## Đọc trước khi sửa code
+- [Kế hoạch remake 22 mẫu hiện hành](docs/de-xuat/remake-22-mau.md) — quyết định 14/12/2026 thay các ràng buộc xung đột trong bản 2/3; hoàn thiện ba pilot trước khi mở rộng.
 - `docs/PRD.md` — Sản phẩm đang xây dựng, đối tượng sử dụng và phạm vi tính năng.
 - `docs/TASKS.md` — Việc đang mở, thứ tự ưu tiên và tiêu chí hoàn thành.
 - `docs/PROGRESS.md` — Hiện trạng, kết quả kiểm thử mới nhất và các lỗi đã biết.

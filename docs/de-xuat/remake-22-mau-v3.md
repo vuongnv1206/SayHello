@@ -1,5 +1,7 @@
 # Remake 22 mẫu Claude, bản 3: làm sâu từng mẫu, vẽ mới toàn bộ tranh chủ đạo
 
+> **Lịch sử:** từ 14/12/2026 dùng [kế hoạch hiện hành](remake-22-mau.md). Chủ dự án chốt đủ 22 mẫu gồm Ngọc Bích, được đổi bố cục/cách mở và duyệt ba pilot trước khi mở rộng. Các yêu cầu trái quyết định này bên dưới không còn áp dụng.
+
 > Viết 11/12/2026 sau khi quét mã 22 mẫu trong `packages/themes/` và soi từng poster trong `apps/web/public/posters/`.
 > Thay cho `remake-22-mau-v2.md` ở hai điểm: (1) không đổi ý tưởng, chất liệu, moment và bố cục riêng của mẫu, chỉ làm lại cách thể hiện; (2) không làm theo đợt hàng loạt, mỗi lần một mẫu, làm tới nơi.
 > Đây là kế hoạch, chưa mẫu nào được sửa theo nó.

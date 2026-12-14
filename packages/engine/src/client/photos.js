@@ -119,6 +119,9 @@ export function bindPhotos(data, ctx, doc = document) {
 // nhìn tới, khách chạm vào là dừng tự chuyển. Bản đứng yên: không tự chuyển, không phóng.
 function albumLon(doc, ctx, list, indexOf, open) {
   const scene = doc.querySelector('.sh-scene[data-album]');
+  // Editorial themes keep their large, individually placed photos. The same
+  // engine viewer, keyboard controls and unseen-photo fallback still bind below.
+  if (scene?.querySelector('[data-album-layout="editorial"]')) return false;
   const imgs = scene ? [...scene.querySelectorAll('img')].filter(img => indexOf(img) >= 0) : [];
   if (!imgs.length || list.length < 2) return false;
   // khối bọc riêng từng ảnh: leo lên tới khi chạm vùng chung với ảnh khác hoặc với tiêu đề

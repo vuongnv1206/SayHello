@@ -1,13 +1,19 @@
 {
   "slug": "demo-dam-sen",
-  "engagementEvent": {"title":"Lễ ăn hỏi","date":"2027-09-19T09:00:00+07:00","venue":"Tư gia nhà gái","address":"Phường Kim Long, Thành phố Huế","lunar":"Nhằm ngày 19 tháng 8 năm Đinh Mùi"},
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-09-19T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Phường Kim Long, Thành phố Huế",
+    "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi"
+  },
   "groom": {
-    "short": "Nhật Minh",
-    "full": "Đoàn Nhật Minh"
+    "short": "Duy Khang",
+    "full": "Trần Duy Khang"
   },
   "bride": {
-    "short": "Thanh Trúc",
-    "full": "Huỳnh Thanh Trúc"
+    "short": "Ngọc Hà",
+    "full": "Nguyễn Ngọc Hà"
   },
   "order": "groom-first",
   "city": "Huế",

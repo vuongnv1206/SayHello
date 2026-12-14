@@ -1,0 +1,78 @@
+// Local renderer for visual review, without Next.js or writes to customer data.
+// node tests/theme-review.mjs --capture test-results/remake/before [theme ids...]
+// node tests/theme-review.mjs --serve [theme ids...] (port 4318)
+import http from 'node:http';
+import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { join, resolve, extname, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { renderDocument } from '../packages/engine/src/index.js';
+import { listThemeSources } from '../packages/theme-catalog.mjs';
+import { launchBrowser, createSafeContext } from './e2e/lib/browser.mjs';
+
+const root = resolve('.');
+const [mode, ...args] = process.argv.slice(2);
+const output = mode === '--capture' ? resolve(args.shift()) : '';
+const selected = args;
+const sources = listThemeSources().filter(x => x.collection.folder === 'themes' && (!selected.length || selected.includes(x.id)));
+const entries = new Map(await Promise.all(sources.map(async x => [x.id, {
+  ...x, theme: (await import(pathToFileURL(join(x.dir, 'theme.js')).href)).default,
+  demo: JSON.parse(readFileSync(join(x.dir, 'demo.json'), 'utf8')),
+}])));
+const types = { '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
+const server = http.createServer((req,res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const send = (code, type, body) => { res.writeHead(code, {'Content-Type':type}); res.end(body); };
+  const match = /^\/demo\/([^/]+)\/$/.exec(url.pathname);
+  if (match && entries.has(match[1])) {
+    const {id, theme, demo} = entries.get(match[1]);
+    const data = structuredClone(demo);
+    const fixture = url.searchParams.get('fixture');
+    if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
+    if (fixture === 'long') {
+      data.groom.short = 'Nguyễn Hoàng Phương Nguyên'; data.bride.short = 'Trần Thị Ngọc Quỳnh Anh';
+      data.events.forEach(e => {e.address = 'Đường ven sông, khu phố có địa chỉ rất dài\nPhường Kim Long, Thành phố Huế';});
+    }
+    if (fixture === 'bride-first') data.order = 'bride-first';
+    if (fixture === 'two-photos') data.images = {album:[demo.images.hero,demo.images.bride]};
+    if (fixture === 'duplicate') data.images = {hero:demo.images.hero,groom:demo.images.hero,bride:demo.images.hero,thanks:demo.images.hero,album:[demo.images.hero,demo.images.bride,demo.images.hero]};
+    return send(200,'text/html; charset=utf-8',renderDocument(theme,data,{assetBase:`/_e/themes/${id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined}));
+  }
+  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review 22 mẫu</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
+  if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
+  const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir])];
+  for (const [prefix, base] of mounts) if (url.pathname.startsWith(prefix)) {
+    const file = resolve(base,decodeURIComponent(url.pathname.slice(prefix.length)));
+    if (file.startsWith(resolve(base)+sep) && existsSync(file) && statSync(file).isFile()) return send(200,types[extname(file)]||'application/octet-stream',readFileSync(file));
+  }
+  send(404,'text/plain','Not found');
+});
+await new Promise(ok=>server.listen(mode==='--serve'?4318:0,'127.0.0.1',ok));
+const base = `http://127.0.0.1:${server.address().port}`;
+console.log(base);
+if (mode === '--capture') {
+  const browser=await launchBrowser();
+  try {
+    for (const {id,theme} of entries.values()) {
+      const dir=join(output,id); mkdirSync(dir,{recursive:true});
+      const topics=theme.topics?.length?theme.topics:theme.palettes || [{id:''}];
+      for (const width of [320,390,1440]) {
+        const height=width===320?568:width===390?844:900;
+        const session=await createSafeContext(browser,{webUrl:base,viewport:{width,height},reducedMotion:'reduce'});
+        const {page}=await session.newTrackedPage();
+        try {
+          await page.goto(`${base}/demo/${id}/?k=Khách%20mời`,{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>document.documentElement.classList.contains('sh-ready'));
+          await page.screenshot({path:join(dir,`cover-${width}.png`)});
+          await page.goto(`${base}/demo/${id}/?open=1&tier=lite`,{waitUntil:'networkidle'});
+          await page.evaluate(async()=>{ for(let y=0;y<document.body.scrollHeight;y+=650){scrollTo(0,y);await new Promise(r=>setTimeout(r,20));}scrollTo(0,0); });
+          await page.screenshot({path:join(dir,`body-${width}.png`),fullPage:true});
+          if(width===390) for(const topic of topics) {
+            await page.goto(`${base}/demo/${id}/?topic=${topic.id}`,{waitUntil:'networkidle'});
+            await page.screenshot({path:join(dir,`palette-${topic.id}.png`)});
+          }
+        } finally {await session.ctx.close();}
+      }
+      console.log(`Captured ${id}`);
+    }
+  } finally {await browser.close(); server.close();}
+} else if(mode!=='--serve') {server.close();throw Error('Use --capture <dir> [ids] or --serve [ids]');}

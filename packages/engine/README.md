@@ -139,3 +139,6 @@ npm run sync -w @sayhello/web                             # đồng bộ engine 
 npm run dev                                               # mở / hoặc /demo/<id>/?k=Tên+khách&topic=<id>&tier=lite
 npm run test:smoke                                        # kiểm tra mọi mẫu ở 3 mức chuyển động trong Chromium
 ```
+# Album theo bố cục riêng của mẫu
+
+Trong cảnh cung cấp `album`, mẫu có thể đặt `data-album-layout="editorial"` trên khối chứa ảnh để giữ các ảnh lớn theo bố cục đã dựng, thay vì được thay bằng carousel/dải ảnh nhỏ. `bindPhotos()` vẫn gắn trình xem chung, bàn phím và lối xem ảnh chưa xếp lên trang. Mẫu không đặt thuộc tính này giữ nguyên hành vi cũ. Thuộc tính chỉ định cách trình bày, không đổi dữ liệu ảnh hay API lưu thiệp.

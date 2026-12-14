@@ -96,3 +96,13 @@
 - Đã sửa cascade màu Hỷ Đỏ/Ấm Trà: nút/form nhận đúng chủ đề. Kiểm tra biến CSS thực trên chín chủ đề của ba mẫu đạt, không chỉ kiểm tra trạng thái chọn chủ đề.
 - Cuộn Phim đã được tích hợp từ WIP sang `packages/themes-standard/cuon-phim/` (nâng tổng lên 29 mẫu, chưa push): thay sáu poster vector người que bằng bộ minh hoạ cưới chín ảnh cùng tông hổ phách/rêu; thêm hai cảnh ảnh lớn trước album; bỏ nội dung “hội nhiếp ảnh” và nhãn giao diện máy quay. Giữ mở thiệp, cánh phim, hiệu ứng chuột/chạm, reveal/perform/hover và viewer/album gốc của engine. Đạt preview 14/14, contract 5/5, chụp poster `cuon-phim.jpg`, đồng bộ 29 mẫu (`npm test` 241 engine + 31 db/catalog, `lint`, `typecheck`, `build` 221 trang) và smoke `cuon-phim` 12/12.
 - Chưa push. Còn 17 mẫu remake chưa tích hợp; ba mẫu standard-kit bổ sung không tự thay thế các mẫu còn lại trong phạm vi đã chốt.
+# Điểm lưu 14/12/2026 — tạm dừng theo yêu cầu chủ dự án
+
+Đã triển khai nền tảng và bản làm việc của ba pilot Mâm Quả, Đầm Sen, Hộp Nhẫn theo [kế hoạch hiện hành](de-xuat/remake-22-mau.md). Chưa nghiệm thu ba pilot; 19 mẫu còn lại chưa remake. Dừng để commit/push tiến độ do quota, không coi là phát hành hoàn chỉnh.
+
+- Đã cập nhật chuẩn tranh/chuyển động, brief từng pilot và nguồn asset; chụp hiện trạng đủ 22 mẫu dưới `test-results/remake/before/` (thư mục local không commit).
+- Đã làm lại CSS và bố cục bìa/thân ba mẫu, tạo năm asset WebP mới; ảnh demo Mâm Quả/Hộp Nhẫn dùng lại có chủ đích bộ minh hoạ kiến trúc/thực vật Đầm Sen. Tên đôi trong ba demo khác nhau, đều hư cấu.
+- Engine có tuỳ chọn DOM `data-album-layout="editorial"`, giữ ảnh lớn và viewer chung cho pilot, không đổi carousel các mẫu khác. Sửa ảnh hero Hộp Nhẫn trước đây không hiển thị.
+- Kiểm tra: `npm test` đã đạt tại thời điểm trước sửa cuối Hộp Nhẫn; chạy lại 30 contract của ba pilot sau cập nhật đều đạt. Build, typecheck đạt. Preview từng pilot đều đạt 14/14 ca (bảng màu, viewport, form, lite, nhóm khách, nghi thức). Kết quả này không thay nghiệm thu bằng mắt.
+- Còn lại: chạy `tests/remake-pilots.mjs` với server review mới; kiểm cover-fit, API/couple/media/smoke trên bản tích hợp; kiểm full-page/chuyển động và chữ dài sau sửa cuối; làm mới poster/xem trước; soi thiết bị thật/Zalo. Ảnh screenshot cũ trong `after/` có thể trước lần đổi tên demo/sửa cuối CSS.
+- Tiếp tục bằng Node 24 đang có ở nvm (môi trường mặc định vẫn là Node 14); chạy `node tests/theme-review.mjs --serve` để xem ba mẫu. Chỉ mở rộng 19 mẫu sau phản hồi về ba pilot.

@@ -1,5 +1,7 @@
 # Remake 22 mẫu Claude, đợt 6: bỏ "khung xương chung", làm theo 3 bậc giá
 
+> **Lịch sử:** dùng [kế hoạch remake hiện hành](remake-22-mau.md) từ quyết định 14/12/2026; không tự đổi giá/phân khúc theo bản đề xuất này.
+
 > Viết 11/12/2026 sau buổi hỏi đáp với chủ dự án. Đây là kế hoạch, chưa có mẫu nào được sửa theo nó.
 
 ## 1. Chẩn đoán: vì sao năm đợt "khử AI-slop" trước vẫn còn slop

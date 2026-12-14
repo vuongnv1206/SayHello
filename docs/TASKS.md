@@ -1,5 +1,9 @@
 # TASKS · SayHello
 
+## Ưu tiên 14/12/2026 — remake 22 mẫu gốc
+
+Theo [kế hoạch hiện hành](de-xuat/remake-22-mau.md), gồm cả Ngọc Bích; được đổi bố cục/cách mở. Hoàn thiện lần lượt ba pilot Mâm Quả, Đầm Sen, Hộp Nhẫn rồi lấy phản hồi trước 19 mẫu còn lại. Các đoạn bên dưới về giữ nguyên 22 mẫu là lịch sử và không giới hạn phạm vi mới. Không tự đổi giá/API/dữ liệu.
+
 > **Mục đích tài liệu:** Danh sách các việc đang mở, thứ tự ưu tiên, phụ thuộc và tiêu chí hoàn thành ("xong khi").
 
 ---

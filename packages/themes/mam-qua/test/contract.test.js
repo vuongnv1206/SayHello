@@ -32,12 +32,12 @@ test('mam-qua contract: required features sit in scenes, headings are plain wedd
   assert.match(scene(page, 'thiep'), /href="#xac-nhan">Xác nhận tham dự</);
 });
 
-test('cover: a covered tray with a long opening ritual and a skip button', () => {
+test('cover: a layered cloth unveiling with an immediate skip button', () => {
   const cover = gate(render(demo));
   assert.match(cover, /<button[^>]*\bdata-open\b[^>]*\bdata-ritual\b[^>]*>Mở thiệp</);
   assert.match(cover, /<button[^>]*\bdata-skip\b[^>]*>Xem thiệp ngay</);
   assert.match(cover, /class="t-khan"/);
-  assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
+  assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return open\(\);/);
 });
 
 test('scroll effects replay through the engine reveal; lite tier stops everything', () => {
@@ -50,7 +50,8 @@ test('scroll effects replay through the engine reveal; lite tier stops everythin
 
 test('art files used by the stylesheet ship with the theme; server renders the same page every time', () => {
   const files = [...css.matchAll(/url\("(art\/[^"]+)"\)/g)].map(m => m[1]);
-  assert.ok(files.length >= 16);
+  assert.ok(files.includes('art/trap-mo.webp'));
+  assert.ok(files.includes('art/khan-nhieu.webp'));
   for (const file of files) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.doesNotMatch(read('theme.js'), /Math\.random/);
   assert.equal(render(demo), render(demo));

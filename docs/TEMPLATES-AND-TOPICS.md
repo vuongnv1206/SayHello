@@ -60,6 +60,8 @@ Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua 
 
 ### 3.1 Bộ lọc Chống Sến (Vi phạm bất kỳ mục nào = Chưa đạt)
 
+Remake 14/12/2026 theo [kế hoạch hiện hành](de-xuat/remake-22-mau.md): giữ bản sắc, được đổi cấu trúc/cách mở, gồm Ngọc Bích. Không lấy gradient, vầng sáng, nhũ vàng, hoa góc và hoạt ảnh liên tục làm công thức. Kiểm cả bìa và toàn trang; che tên vẫn phân biệt mẫu cùng nhóm.
+
 - **Thẩm mỹ & Vật liệu:**
   - Không vẽ đồ vật minh hoạ kiểu clip-art bằng CSS gradient đơn sơ. Dùng ảnh chụp thật, tranh đồ hoạ vẽ chỉn chu (`art/*.webp`), chất liệu giấy/vải/sơn mài, đường kẻ mảnh `hairline` hoặc shader vật lý.
   - **Mỗi ảnh một chỗ** (`docs/RULES.md` luật 7): không ghép lưới ảnh, không dải ảnh nhỏ, không đặt hai ảnh sát nhau; mỗi khung nhìn một ảnh lớn đặt đúng ngữ cảnh.

@@ -29,16 +29,16 @@
 
 ## 3. Vẽ vật chính
 
-- Vẽ bằng canvas trong `tools/hinh.mjs`, xuất `art/*.webp`. Tham khảo `packages/themes/mam-qua/` và `packages/themes/men-lam/tools/hinh.mjs`.
-- Mỗi vật cần đủ: khối chuyển sắc (gradient), bóng đổ, bóng tiếp xúc, viền sáng, vân chất liệu, và hàng trăm chi tiết nhỏ lệch ngẫu nhiên (có hạt giống cố định).
-- Vật chính chiếm khoảng 45–65% chiều cao bìa trên điện thoại. To quá thì chèn chữ, nhỏ quá thì lạc lõng.
-- Quanh vật chính có lớp phụ: hoa góc, cành lá, vầng sáng, đồ vật nhỏ.
+- Chọn chất thể hiện theo từng mẫu: ảnh tĩnh vật/chất liệu, tranh được tạo mới hoặc SVG/Canvas khi cần lớp tương tác. Ghi nguồn và quy trình trong brief; xuất WebP phù hợp để dùng trên điện thoại. Không tạo người AI giống người thật.
+- Vật liệu phải nhất quán về phối cảnh, ánh sáng và nét vẽ. Gradient, bóng, viền sáng, hạt và chi tiết không phải danh sách bắt buộc. Không dùng vầng sáng, hoa góc hoặc nhũ vàng làm phụ kiện mặc định.
+- Tỉ lệ vật chính theo bố cục và chiều cao màn hình; tên, ngày, khách mời và nút mở phải đọc/thao tác được ngay. Mẫu lấy ảnh hoặc chữ làm trung tâm không bắt buộc có vật chính.
+- Giữ chủ đề nhưng được đổi bố cục và cách mở để tăng chất lượng theo [kế hoạch 22 mẫu](de-xuat/remake-22-mau.md).
 
 ## 4. Màu và nhịp
 
 - Xen **tấm nền đậm** (xanh men, lụa xanh thẫm, biển sâu) với **tấm nền sáng**. Chữ nhũ vàng trên nền đậm, mực đậm trên nền sáng.
 - Chủ dự án không thích: tím, cảnh trí đỏ tràn lan, búp sen đóng kín, tráp quá khổ.
-- Mỗi bảng màu phải đổi cả hình vẽ, không chỉ đổi biến chữ.
+- Mỗi bảng màu có cân bằng sáng/tối và tương phản riêng; chỉ vẽ lại hình khi chất liệu cần thay. Không đổi hue toàn bộ tranh.
 
 ## 5. Liền mạch từ bìa vào trong
 
@@ -47,8 +47,9 @@
 
 ## 6. Chuyển động
 
-- Lúc nào cũng có thứ đang sống: hoa rơi `ambient()`, ánh sáng lướt, vật đung đưa nhẹ, mỗi khối vào một kiểu khi lướt.
-- Bản `?tier=lite` đứng yên hoàn toàn.
+- Một khoảnh khắc mở nổi bật, phản hồi rõ khi khách thao tác. Chuyển động nền chỉ dùng khi có lý do cụ thể trong brief; không bắt buộc hoa rơi hay reveal từng khối.
+- Dùng engine cho hành vi chung; tránh bộ hạt và vòng lặp riêng khi engine đã hỗ trợ.
+- Bản `?tier=lite` và `prefers-reduced-motion` đứng yên hoàn toàn, đủ nội dung. Công tắc hiệu ứng và `content.effects = false` phải được tôn trọng.
 
 ## 7. Tự soi (bắt buộc, trước khi báo xong)
 
