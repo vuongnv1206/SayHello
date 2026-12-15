@@ -5,7 +5,7 @@
 //   bưu thiếp, album dạng tem thư, xác nhận (phiếu rút từ túi thư), mừng cưới, sổ lời chúc, lời cảm ơn (niêm phong lại).
 // Tranh trong art/ vẽ bằng prototypes/phong-thu/tools/. Bản nhẹ đứng yên.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts, canhCuon } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
@@ -33,7 +33,9 @@ function chiaAnh(ctx) {
   groom ||= kho.shift() || '';
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { hero, groom, bride, venue, thanks, album: kho };
+  const tamAnh = [...(kho)];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { hero, groom, bride, venue, thanks, xen, album: tamAnh };
 }
 
 // Gia đình của chú rể hoặc cô dâu theo chữ "trai", "gái"; không ghi rõ bên thì theo thứ tự tên
@@ -208,8 +210,7 @@ function manDau(ctx) {
   const { main, events, names: n, texts: t } = ctx;
   const chu = chuBuoi(ctx, main);
   const { hero } = chiaAnh(ctx);
-  return html`
-  <div class="pt-phan p-dau" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
+  const noiDung = html`
     <span class="tia" aria-hidden="true"></span>
     ${hero ? html`
     <div class="dau-bi pt-r" data-troi${vao('bi')}>
@@ -226,8 +227,10 @@ function manDau(ctx) {
       <p class="dau-noi">${ctx.kind === 'cam-on' ? o(chu, 'du') : html`${o(chu, 'gio')} ${o(chu, 'du')}<br>${o(chu, 'noi')}`}</p>
       ${!ctx.has('rsvp') ? '' : html`<p><a class="nut" href="#xac-nhan"><span>Xác nhận tham dự</span></a></p>`}
     </div>
-    <span class="moi-luot" aria-hidden="true"></span>
-  </div>`;
+    <span class="moi-luot" aria-hidden="true"></span>`;
+  // Có ảnh: cuộn để rút bức ảnh ra khỏi phong bì (cảnh ghim). Không ảnh: giữ bố cục cũ.
+  return html`
+  <div class="pt-phan p-dau${hero ? ' p-canh' : ''}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">${hero ? html`<div class="sh-canh-khung">${noiDung}</div>` : noiDung}</div>`;
 }
 
 /* ---------- Chú rể, cô dâu: chân dung lật như bưu ảnh ---------- */
@@ -281,6 +284,12 @@ function buoi(ctx, e, i, chinh, duong) {
 const bang = (id, name, m) => ({
   id, name, swatch: [m.lam, m.ngoc, '#ecd394'], themeColor: m.lam,
   vars: Object.fromEntries(Object.entries(m).map(([k, v]) => [`--pt-${k}`, v])),
+});
+
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
 });
 
 export default defineTheme({
@@ -376,6 +385,7 @@ export default defineTheme({
         const { texts: t, main, events } = ctx;
         const chu = chuBuoi(ctx, main);
         const khach = ctx.guest('Quý khách');
+        const { hero } = chiaAnh(ctx);
         return html`
         <div class="bia vao" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
           <span class="tia" aria-hidden="true"></span>
@@ -391,7 +401,7 @@ export default defineTheme({
               <div class="noi-len">
                 ${phongBi({
                   cls: 'pb-bia',
-                  thu: html`<div class="the" aria-hidden="true">${hoa('nhanh', 'the-hoa')}${tenDoi(ctx, 'the-ten')}</div>`,
+                  thu: html`<div class="the${hero ? ' co-anh' : ''}" aria-hidden="true">${hero ? html`<img class="the-anh" src="${hero}" alt="" fetchpriority="high" decoding="async">` : ''}${hoa('nhanh', 'the-hoa')}${tenDoi(ctx, 'the-ten')}</div>`,
                   mat: html`<p class="moi"><span>${ctx.announce ? 'Báo tin vui tới' : t.inviteKicker}</span><b>${khach}</b></p>`,
                   phu: html`${lua()}<span class="no" aria-hidden="true"></span><span class="chan-dong" aria-hidden="true"></span>${dauSap(ctx, 'sap-bia', { tach: true, nut: true })}`,
                 })}
@@ -430,6 +440,7 @@ export default defineTheme({
         reveal(ctx, '.theme-phong-thu .sh-scene .pt-r', { step: 40 });
         troi(ctx);
         nghiNgoi(ctx);
+        canhCuon(ctx, el.querySelector('.p-canh'), { giu: 0.9 });
         nghieng(ctx, el, el.querySelector('.dau-bi'));
         document.querySelectorAll('.theme-phong-thu .sh-scene :is(.con-tem, .buoi-o .buu-thiep)').forEach(x => nghieng(ctx, x));
         const hat = ctx.ptHat || taoHat(ctx);
@@ -466,6 +477,8 @@ export default defineTheme({
       },
     },
 
+    canhAnh(0),
+
     /* ===== 4. Chú rể và cô dâu ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
@@ -478,6 +491,8 @@ export default defineTheme({
         </div>`;
       },
     },
+
+    canhAnh(1),
 
     /* ===== 5. Thời gian và địa điểm ===== */
     {
@@ -507,6 +522,8 @@ export default defineTheme({
         </div>`;
       },
     },
+
+    canhAnh(2),
 
     /* ===== 6. Album: những con tem kỷ niệm ===== */
     {

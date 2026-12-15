@@ -48,15 +48,16 @@ test('scroll effects replay through the engine reveal; lite tier stops everythin
   assert.match(read('hat.js'), /if \(ctx\.reduced/);
 });
 
-test('painted lotus is available without WebGL or a remote graphics library', () => {
-  assert.match(gate(render(demo)), /class="ds-a a-sen-no sen-thay"/);
-  assert.match(css, /art\/sen-mau-nuoc.webp/);
-  assert.doesNotMatch(read('theme.js'), /ctx\.lib\(|from '\.\/sen3d.js'/);
+test('living lotus: software WebGL and lost contexts fall back to the drawn flower', () => {
+  assert.match(read('theme.js'), /failIfMajorPerformanceCaveat: true/);
+  assert.match(read('theme.js'), /swiftshader\|llvmpipe/);
+  assert.match(read('theme.js'), /bindContextLoss\(cv, veTranh\)/);
+  assert.doesNotMatch(read('sen3d.js'), /window\./);
 });
 
 test('art files used by the stylesheet ship with the theme; server renders the same page every time', () => {
   const files = [...css.matchAll(/url\("(art\/[^"]+)"\)/g)].map(m => m[1]);
-  assert.ok(files.includes('art/sen-mau-nuoc.webp'));
+  assert.ok(files.length >= 12);
   for (const file of files) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.doesNotMatch(read('theme.js'), /Math\.random/);
   assert.equal(render(demo), render(demo));

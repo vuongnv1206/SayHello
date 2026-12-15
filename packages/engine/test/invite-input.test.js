@@ -5,7 +5,7 @@ import { parseInvitationInput, buildInviteData, buildContext, renderDocument, MU
 import { fitsContent } from '../src/invite-input.js';
 
 const body = {
-  slug: 'Minh-Truc', theme: 'hy-khoi', palette: '', published: true, groom: '  Nhật   Minh ', bride: 'Thanh Trúc', city: 'Huế',
+  slug: 'Minh-Truc', theme: 'gio-lanh', palette: '', published: true, groom: '  Nhật   Minh ', bride: 'Thanh Trúc', city: 'Huế',
   events: [{ title: 'Lễ thành hôn', date: '2027-10-24T09:00', venue: 'Tư gia', address: '12 Lê Lợi' }, { title: 'Tiệc cưới', date: '2027-10-24T17:30', venue: 'Nhà hàng' }],
   main: 1, accounts: [{ who: 'Cô dâu', bankCode: 'VCB', number: '0000000000', name: 'Huỳnh Thanh Trúc' }, { who: 'Chú rể', number: '', name: '' }],
 };
@@ -163,8 +163,8 @@ test('accepting tách khỏi published: không gửi thì để trống, để d
 });
 
 test('thiệp đã khoá hồi âm: form báo ngay trên trang, dữ liệu trình duyệt biết; địa điểm và mừng cưới còn nguyên', async () => {
-  const theme = (await import('../../themes/hy-khoi/theme.js')).default;
-  const demo = JSON.parse(readFileSync(new URL('../../themes/hy-khoi/demo.json', import.meta.url), 'utf8'));
+  const theme = (await import('../../themes/gio-lanh/theme.js')).default;
+  const demo = JSON.parse(readFileSync(new URL('../../themes/gio-lanh/demo.json', import.meta.url), 'utf8'));
   const { content } = parseInvitationInput(body).value;
   const page = options => renderDocument(theme, buildInviteData(demo, content, 'abc', options));
   for (const open of [page(), page({ accepting: true })]) {
@@ -194,8 +194,8 @@ test('kiểu hiệu ứng và kiểu xuất hiện: lưu khi hợp lệ, bỏ kh
 });
 
 test('kiểu xuất hiện đi tới data-reveal trong tài liệu thiệp', async () => {
-  const theme = (await import('../../themes/hy-khoi/theme.js')).default;
-  const demo = JSON.parse(readFileSync(new URL('../../themes/hy-khoi/demo.json', import.meta.url), 'utf8'));
+  const theme = (await import('../../themes/gio-lanh/theme.js')).default;
+  const demo = JSON.parse(readFileSync(new URL('../../themes/gio-lanh/demo.json', import.meta.url), 'utf8'));
   const html = renderDocument(theme, { ...demo, revealStyle: 'phong-nhe' });
   assert.match(html, /data-reveal="phong-nhe"/);
   assert.doesNotMatch(renderDocument(theme, { ...demo, revealStyle: 'auto' }), /data-reveal=/);

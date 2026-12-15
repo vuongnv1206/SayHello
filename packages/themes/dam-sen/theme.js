@@ -5,7 +5,10 @@
 //   xác nhận, mừng cưới, sổ lời chúc, lời cảm ơn giữa đầm sen nở theo đà cuộn.
 // Tranh trong art/ vẽ bằng prototypes/dam-sen/tools/. Bản nhẹ đứng yên, thay đoá sen sống bằng tranh.
 // Ảnh dùng: images.hero, images.groom, images.bride, images.venue, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, ambient, mapUrl, qrUrl, parts, bindContextLoss } from '@sayhello/engine';
+import { taoNhip, taoHat, matNuoc, veKhiThay, kep, lerp, em, doan, ngau } from './hat.js';
+import { manCanh } from './mo.js';
+import { taoSen } from './sen3d.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
@@ -43,15 +46,15 @@ function giaDinh(ctx, vai) {
 }
 
 /* ---------- Mảnh dùng chung ---------- */
-const art = (ten, cls = '') => ten === 'sen-no' ? html`<span class="ds-a a-sen-no ${cls}" aria-hidden="true"></span>` : '';
+const art = (ten, cls = '', them = '') => html`<span class="ds-a a-${ten} ${cls}" aria-hidden="true"${them}></span>`;
 const lap = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 // Mọi khối [data-vao] được reveal() của bộ máy diễn lại mỗi lần lướt tới; --i là thứ tự trễ
 const vao = (kieu, i = 0) => html` data-vao="${kieu}" style="--i:${i}"`;
 const sau = k => html` data-sau="${k}"`;
-const bonGoc = () => '';
-const hoaVan = () => '';
+const bonGoc = () => ['tl', 'tr', 'bl', 'br'].map(g => html`<i class="goc ${g}" aria-hidden="true"></i>`);
+const hoaVan = () => html`<span class="hoa-van" data-vao="keo" aria-hidden="true"><i></i>${art('sen-no')}<i></i></span>`;
 const dauPhan = (nho, to) => html`<header class="dau-phan"><p class="kicker"${vao('gian')}>${nho}</p><div${vao('viet', 1)}><h2>${to}</h2></div>${hoaVan()}</header>`;
-const troiVat = () => '';
+const troiVat = ds => ds.map(([ten, vt, s]) => html`<span class="troi-vat ${vt} v-${ten}" data-sau="${s}" aria-hidden="true">${art(ten)}</span>`);
 const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="ds-tu">${w}</span>`);
 const tenDoi = ({ names: n }) => html`<span class="ten-1">${tungTu(n.first)}</span> <i>&amp;</i> <span class="ten-2">${tungTu(n.second)}</span>`;
 // Cỡ chữ tên: tên ngắn to, tên dài nhỏ lại và xuống dòng theo từng chữ
@@ -64,8 +67,15 @@ const DANG = {
   ngang: { w: 400, h: 300, sao: [[386, 14]], d: 'M26 12H374Q388 12 388 26V274Q388 288 374 288H26Q12 288 12 274V26Q12 12 26 12Z' },
   dung: { w: 300, h: 400, sao: [[286, 14]], d: 'M26 12H274Q288 12 288 26V374Q288 388 274 388H26Q12 388 12 374V26Q12 12 26 12Z' },
 };
-function khungAnh(src, dang, nhan) {
-  return html`<figure class="khung k-${dang}"><img src="${src}" alt="${nhan}" loading="lazy"></figure>`;
+function khungAnh(src, dang, nhan, khoa) {
+  const { w, h, d, sao } = DANG[dang], id = `ds-k-${khoa}`;
+  const net = (rong, mau, ty = 1) => html`<path d="${d}" fill="none" stroke="${mau}" stroke-width="${rong}" transform="translate(${w / 2} ${h / 2}) scale(${ty}) translate(${-w / 2} ${-h / 2})"/>`;
+  return html`<figure class="khung k-${dang}" style="aspect-ratio:${w}/${h}">
+    <div class="khung-long" style="clip-path:url(#${id})"><img src="${src}" alt="${nhan}" loading="lazy"></div>
+    <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
+      <clipPath id="${id}" clipPathUnits="objectBoundingBox"><path d="${d}" transform="scale(${1 / w} ${1 / h})"/></clipPath>
+      ${net(15, '#f8f0dc')}${net(1.5, '#a07f4a', 1.024)}${net(1.3, '#a07f4a', .935)}
+    </svg>${sao.map(([x, y], i) => html`<i class="lap-lanh" style="left:${x / w * 100}%;top:${y / h * 100}%;--i:${i}" aria-hidden="true"></i>`)}</figure>`;
 }
 
 /* ---------- Ngày giờ nơi của buổi chính ---------- */
@@ -93,19 +103,244 @@ function theoNhom(root, ctx) {
 /* ---------- Đoá sen sống: thay tranh bằng canvas WebGL; không dựng được thì giữ tranh ---------- */
 // WebGL vẽ bằng phần mềm làm đứng trang vài trăm ms mỗi khung; cờ failIfMajorPerformanceCaveat không bắt được hết
 let veMem;
-const NGHI_THUC = 650;
-function bia(el, ctx) {
-  const khung = el.querySelector('.ds-bia');
-  let timer;
-  const vaoThiep = () => { clearTimeout(timer); ctx.open(); };
-  const bloom = () => {
-    if (ctx.reduced || !khung) return vaoThiep();
-    if (khung.classList.contains('mo')) return;
-    khung.classList.add('mo');
-    timer = setTimeout(vaoThiep, NGHI_THUC);
+function veBangPhanMem() {
+  if (veMem === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    veMem = !gl || /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return veMem;
+}
+function senSong(ctx, tranh) {
+  if (ctx.reduced || !tranh || veBangPhanMem()) return null;
+  const cv = document.createElement('canvas');
+  cv.className = 'sen';
+  cv.setAttribute('aria-hidden', 'true');
+  let sen = null;
+  // Máy chỉ vẽ WebGL bằng phần mềm thì giữ tranh, để nút bấm không bị chậm
+  const nuoc = { 'giay-nga': 'vec3(0.80, 0.72, 0.60)', 'dem-luc': 'vec3(0.03, 0.22, 0.26)' }[document.documentElement.dataset.palette];
+  try { sen = taoSen(cv, { failIfMajorPerformanceCaveat: true, nuoc }); } catch { sen = null; }
+  if (!sen) return null;
+  tranh.before(cv);
+  tranh.hidden = true;
+  let mat = false;
+  const veTranh = () => { mat = true; cv.remove(); tranh.hidden = false; };
+  bindContextLoss(cv, veTranh);
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') veTranh(); });
+  return { canvas: cv, ve: s => { if (!mat) sen.ve(s); } };
+}
+const taoCanvas = (cha, cls) => { const c = document.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true'); cha.append(c); return c; };
+
+/* ---------- Bìa: bày cảnh theo vị trí búp sen, bấm mở thì sen nở ---------- */
+const NGHI_THUC = 4600; // chốt chặn khi nhịp vẽ bị hoãn; bình thường màn cánh sen đưa vào thiệp ở khoảng giây thứ 3
+const NO_XONG = 2.3;    // đoá sen nở xong thì cánh bung ra che màn hình
+/* [ảnh, lệch x, lệch y, rộng (đơn vị theo búp), góc, lật] */
+const LA = {
+  sau: [['la-dung', -.66, -.04, .52, -12, 1], ['la-dung-2', .70, -.10, .46, 12, 1], ['la-noi-2', -.42, .07, .66, -3, 1], ['la-noi', .48, .08, .60, 4, -1]],
+  truoc: [['la-noi', -.62, .26, .74, 5, 1], ['la-noi-2', .66, .30, .70, -6, 1], ['sen-ho', .54, .17, .25, 9, 1]],
+};
+const lopLa = k => html`<div class="lop-la ${k}"${sau(k === 'sau' ? .42 : .75)}>${LA[k].map(([a, dx, dy, w, g, l], i) => html`<span class="vat v-${a}" style="--dx:${dx};--dy:${dy};--w:${w};--g:${g}deg;--l:${l};--i:${i};--huong:${dx < 0 ? -1 : 1}">${art(a)}</span>`)}</div>`;
+
+function bia(el, ctx, nhip, hat) {
+  const khung = el.querySelector('.ds-bia'), san = el.querySelector('.bia-san');
+  const nutMo = el.querySelector('[data-open]');
+  const tranh = el.querySelector('.sen-thay');
+  const sen = khung ? senSong(ctx, tranh) : null;
+  const G = { W: 0, H: 0, bx: 0, by: 0, don: 300 };
+  const MO = { chay: false, t: 0, luc: 0, buoc: 0, sinh: ctx.reduced ? 9 : 0, net: 1.6, truoc: 0, cham: .016, gan: 0, ganDich: 0 };
+  let boBia = null, cho = 4, choSao = 2.5, dem = 0, hen = 0;
+
+  function veBia(gio) {
+    if (!sen || !G.W) return;
+    const t = MO.chay ? MO.t : 0;
+    const no = doan(t, .12, 2.55), may = doan(t, .2, 2.6), moc = ctx.reduced ? 1 : em(kep((MO.sinh - .5) / 1.9, 0, 1));
+    const tho = Math.sin(gio * 1.25);
+    const don = lerp(G.don * .72, Math.min(G.W / 1.9, G.H / 1.9), may) * (1 + tho * .006 * (1 - no));
+    const x = lerp(G.bx, G.W / 2, may), y = lerp(G.by + (1 - moc) * G.don * .55 + tho * 2.2, G.H * .62, may);
+    const nghieng = lerp(.46, .86, may);
+    // Trên bìa sen đã hé nở (chủ dự án không thích búp đóng kín); mở thiệp thì nở trọn
+    const nghi = .6 + .015 * Math.sin(gio * .9) + MO.gan * .08;
+    sen.ve({
+      no: nghi * moc + (1 - nghi * moc) * no, co: [G.W, G.H], dpr: Math.min(MO.net, devicePixelRatio || 1), tam: [x, y], don, nghieng,
+      xoay: .22 + Math.sin(gio * .42) * .17 * (1 - may) + may * .75,
+      sang: doan(t, .9, 3.2) * .62 + (1 - no) * (.12 + .08 * tho + MO.gan * .3), gio, cuong: .2, guong: lerp(-.17, -.09, may),
+    });
+    khung.style.setProperty('--nhuy-x', `${x.toFixed(1)}px`);
+    khung.style.setProperty('--nhuy-y', `${(y - don * .18 * Math.cos(nghieng)).toFixed(1)}px`);
+  }
+  function bay() {
+    if (!khung || !san) return;
+    const r = san.getBoundingClientRect(), b = khung.getBoundingClientRect();
+    if (!r.width || !b.width) return;
+    G.W = khung.clientWidth; G.H = khung.clientHeight;
+    const ngang = G.W >= 900 && G.W / G.H >= 1.2;
+    G.don = Math.max(112, Math.min(r.height * (ngang ? .8 : 1.02), r.width * (ngang ? .62 : .6), G.H * (ngang ? .62 : .42)));
+    /* tranh tĩnh cao hơn đoá sen sống: thu lại để búp không chạm ngày cưới */
+    if (!sen) G.don = Math.min(G.don, r.height * .86);
+    G.bx = r.left - b.left + r.width / 2;
+    G.by = r.top - b.top + r.height / 2 + G.don * (ngang ? .46 : .42);
+    /* vầng trăng chính là khung mang tên cặp đôi: đo theo khối chữ đầu bìa */
+    const dau = khung.querySelector('.bia-dau')?.getBoundingClientRect();
+    const trang = dau?.width || G.don * 1.2, tx = dau ? dau.left - b.left + dau.width / 2 : G.bx, ty = dau ? dau.top - b.top + dau.height / 2 : G.by - G.don * .5;
+    G.trang = { d: trang, x: tx, y: ty };
+    if (MO.chay) return;
+    const bien = { '--bx': G.bx, '--by': G.by, '--don': G.don, '--trang': trang, '--tx': tx, '--ty': ty, '--chan': G.by - G.don * .27 };
+    for (const [k, v] of Object.entries(bien)) khung.style.setProperty(k, `${v.toFixed(1)}px`);
+    veBia(0);
+  }
+  if (typeof ResizeObserver !== 'undefined' && khung && san) {
+    const doBia = new ResizeObserver(bay);
+    doBia.observe(san); doBia.observe(khung);
+  }
+  bay();
+  document.fonts?.ready.then(bay);
+
+  const canvasGon = khung && !ctx.reduced ? taoCanvas(khung.querySelector('.canh-dem .nuoc-gon'), 'gon') : null;
+  const gon = canvasGon ? matNuoc(nhip, canvasGon, { trang: () => G.bx / (G.W || 1), tuGon: 1.3, diem: () => [G.bx + ngau(-.6, .6) * G.don, ngau(.22, .57) * G.don] }) : { gon() {} };
+  const nhoRong = innerWidth < 700;
+  const thua = sen ? 1 : .5;
+  // máy yếu: bỏ lớp lọc và hoà màu trên bìa cho mỗi khung hình nhẹ đi
+  if (!sen && !ctx.reduced) khung?.classList.add('may-yeu');
+  hat.them('dom', Math.round((nhoRong ? 12 : 24) * thua));
+  hat.them('canh', Math.round((nhoRong ? 9 : 18) * thua));
+  khung?.addEventListener('pointerdown', e => {
+    if (ctx.reduced || MO.chay || e.target.closest('button')) return;
+    const r = canvasGon.getBoundingClientRect();
+    if (e.clientY > r.top) gon.gon(e.clientX - r.left, e.clientY - r.top, 1.1);
+    hat.them('tia', 5, { x: e.clientX, y: e.clientY, luc: 80 });
+    hat.them('canh', 5, { x: e.clientX, y: e.clientY });
+  });
+  if (!ctx.reduced) [900, 1500, 2100].forEach((ms, i) => setTimeout(() => gon.gon(G.bx, G.don * .32, 1.2 + i * .3), ms));
+
+  /* Cảnh mở: trăng trôi về sau đoá sen, sen nở từng lớp, cánh bung ra phủ kín rồi tản đi để lộ thiệp */
+  const MOC = [
+    [0, () => { hat.them('tia', 26, { x: G.bx, y: G.by - G.don * .4, luc: 240 }); hat.huong((h, t) => [G.bx + Math.cos(t * 2.4 + h.pha) * G.don * .62, G.by - G.don * .35 + Math.sin(t * 2.4 + h.pha) * G.don * .3, 1.6]); gon.gon(G.bx, G.don * .3, 1.8); }],
+    [.55, () => gon.gon(G.bx, G.don * .32, 2.2, .1)],
+    [1.35, () => { gon.gon(G.bx, G.don * .34, 2.8); hat.them('tia', 34, { x: G.W / 2, y: G.H * .5, luc: 300, goc: -1.57, xoe: 1.5, nang: 90 }); hat.them('canh', 12, { x: G.W / 2, y: G.H * .55 }); }],
+    [NO_XONG, () => {
+      const b = khung.getBoundingClientRect();
+      hat.huong(null);
+      MO.man = manCanh({
+        x: b.left + (parseFloat(khung.style.getPropertyValue('--nhuy-x')) || b.width / 2),
+        y: b.top + (parseFloat(khung.style.getPropertyValue('--nhuy-y')) || b.height * .55),
+        khiKin: () => { const gate = khung.closest('.sh-gate'); if (gate) gate.style.transition = 'none'; vaoThiep(); },
+      });
+    }],
+  ];
+  const vaoThiep = () => {
+    clearTimeout(hen); MO.chay = false;
+    boBia?.(); boBia = null;
+    hat.huong(null);
+    ctx.open();
   };
-  el.querySelector('[data-open]')?.addEventListener('click', bloom);
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') MO.man?.tat(); });
+  function tienMo() {
+    const bayGio = performance.now();
+    MO.t += Math.min(.12, (bayGio - MO.luc) / 1000);
+    MO.luc = bayGio;
+    while (MO.buoc < MOC.length && MO.t >= MOC[MO.buoc][0]) MOC[MO.buoc++][1]();
+    khung.style.setProperty('--no', doan(MO.t, .6, 2.4).toFixed(3));
+    khung.style.setProperty('--sang', doan(MO.t, .9, 2.8).toFixed(3));
+    if (G.trang) {
+      const p = doan(MO.t, .15, 2.1);
+      khung.style.setProperty('--tx', `${lerp(G.trang.x, G.W / 2, p).toFixed(1)}px`);
+      khung.style.setProperty('--ty', `${lerp(G.trang.y, G.H * .47, p).toFixed(1)}px`);
+      khung.style.setProperty('--trang', `${lerp(G.trang.d, Math.min(G.W * 1.04, G.H * .78), p).toFixed(1)}px`);
+    }
+  }
+  if (!ctx.reduced) boBia = nhip.them((gio, dt) => {
+    MO.sinh += dt;
+    /* khung hình chậm kéo dài thì vẽ đoá sen thưa điểm ảnh hơn */
+    MO.cham += ((MO.truoc ? Math.min(.2, gio - MO.truoc) : .016) - MO.cham) * .08;
+    MO.truoc = gio;
+    if (MO.cham > .038 && MO.net > .8) { MO.net -= .4; MO.cham = .016; }
+    MO.gan += (MO.ganDich - MO.gan) * Math.min(1, dt * 3);
+    if (MO.chay) tienMo();
+    /* khi đứng yên chỉ cần vẽ cách khung */
+    if (MO.chay || MO.sinh < 3 || ++dem % 2 === 0) veBia(gio);
+    if ((cho -= dt) < 0 && !MO.chay) { cho = ngau(.7, 1.5); hat.them('tia', 1, { x: G.bx + ngau(-.2, .2) * G.don, y: G.by - ngau(.15, .85) * G.don, luc: 22, nang: -26 }); }
+    if ((choSao -= dt) < 0) { choSao = ngau(12, 22); hat.them('sao', 1); }
+  });
+
+  /* Rê hay chạm vào nút thì búp hé thêm */
+  for (const ev of ['pointerenter', 'focus']) nutMo?.addEventListener(ev, () => { MO.ganDich = 1; });
+  for (const ev of ['pointerleave', 'blur']) nutMo?.addEventListener(ev, () => { MO.ganDich = 0; });
+  nutMo?.addEventListener('click', () => {
+    if (ctx.reduced || !khung) return vaoThiep();
+    if (MO.chay) return;
+    MO.chay = true; MO.t = 0; MO.luc = performance.now(); MO.buoc = 0; MO.sinh = Math.max(MO.sinh, 3);
+    khung.classList.add('dang-mo');
+    hen = setTimeout(vaoThiep, NGHI_THUC);
+  });
   el.querySelector('[data-skip]')?.addEventListener('click', vaoThiep);
+  ctx.on('open', () => { boBia?.(); boBia = null; });
+}
+
+/* ---------- Chuyển động khi lướt ---------- */
+// Vật trang trí trôi chậm hơn trang; ảnh và chân dung nghiêng theo con trỏ
+function thiSai(ctx) {
+  if (ctx.reduced || typeof requestAnimationFrame !== 'function') return;
+  const ds = [...document.querySelectorAll('.theme-dam-sen .sh-scene [data-sau]')].map(x => [x, +x.dataset.sau, x.closest('.ds-phan')]);
+  let cho = false;
+  const ve = () => {
+    cho = false;
+    for (const [x, k, cha] of ds) {
+      if (ctx.reduced || !cha) { x.style.translate = ''; continue; }
+      const r = cha.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) continue;
+      x.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) / innerHeight * k * 110).toFixed(1)}px`;
+    }
+  };
+  const goi = () => { if (!cho) { cho = true; requestAnimationFrame(ve); } };
+  addEventListener('scroll', goi, { passive: true });
+  addEventListener('resize', goi, { passive: true });
+  ctx.on('open', goi);
+  ctx.on('motion', goi);
+  goi();
+  if (typeof matchMedia !== 'function' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.theme-dam-sen [data-nghieng]').forEach(el => {
+    el.addEventListener('pointermove', e => { if (ctx.reduced) return; const r = el.getBoundingClientRect(); el.style.setProperty('--nx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--ny', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--nx', 0); el.style.setProperty('--ny', 0); });
+  });
+}
+
+// Phần nằm ngoài màn hình thì tạm dừng chuyển động lặp cho đỡ tốn máy
+function nghiNgoi(ctx) {
+  if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ngoai', !e.isIntersecting)), { rootMargin: '120px' });
+  document.querySelectorAll('.theme-dam-sen .ds-phan').forEach(x => io.observe(x));
+}
+
+// Đầm sen cuối thiệp: đoá sen nở theo đà cuộn, mặt nước tự gợn
+function damCuoi(ctx, nhip) {
+  const dam = document.querySelector('.theme-dam-sen .dam-cuoi');
+  if (!dam || ctx.reduced) return;
+  const sen = senSong(ctx, dam.querySelector('.sen-thay'));
+  const cvGon = taoCanvas(dam, 'gon');
+  const nuoc = matNuoc(nhip, cvGon, { trang: () => .5, tuGon: 1.1, diem: () => [dam.clientWidth / 2 + ngau(-120, 120), dam.clientHeight * ngau(.1, .45)] });
+  const cham = (x, y) => { const r = cvGon.getBoundingClientRect(); if (x > r.left && x < r.right && y > r.top && y < r.bottom) nuoc.gon(x - r.left, y - r.top, .7); };
+  if (!sen) return cham;
+  let no = 0;
+  veKhiThay(nhip, dam, (gio, dt) => {
+    const r = dam.getBoundingClientRect();
+    no += (kep((innerHeight - r.top) / (r.height * .98), 0, 1) - no) * Math.min(1, dt * 2.4);
+    const w = sen.canvas.clientWidth, h = sen.canvas.clientHeight, don = Math.min(w / 2.25, h / 1.72);
+    sen.ve({ no: .06 + no * .94, co: [w, h], dpr: Math.min(1.6, devicePixelRatio || 1), tam: [w / 2, h * .63], don, nghieng: .2 + no * .55, xoay: gio * .09, sang: no * .85 + .08 * Math.sin(gio * 1.6), gio, guong: -.08 });
+  });
+  return cham;
+}
+
+// Cánh sen và đom đóm dạt theo con trỏ hay ngón tay; chạm đầm cuối thì mặt nước gợn (nắm cánh bung ra do bộ máy lo)
+function chamCanh(ctx, hat, nuoc) {
+  if (ctx.reduced || ctx.data.effects === false || typeof document === 'undefined') return;
+  addEventListener('pointermove', e => hat.day(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) hat.day(t.clientX, t.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => {
+    if (e.target.closest?.('input, textarea, select, label, .sh-gate')) return;
+    hat.day(e.clientX, e.clientY, 170);
+    nuoc?.(e.clientX, e.clientY);
+  }, { passive: true });
 }
 
 /* ---------- Chú rể, cô dâu: chân dung tròn như trăng ---------- */
@@ -167,7 +402,7 @@ export default defineTheme({
   layout: 'scroll',
   voice: 'trang-trong',
   themeColor: '#f1ead9',
-  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap',
+  fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
   tagline: 'Đầm sen sớm mai; chạm mở, đoá sen nở từng lớp cánh và ánh nhụy lan thành thiệp.',
   gateMs: 450,
   moment: {
@@ -191,7 +426,7 @@ export default defineTheme({
     },
   },
   palettes: [
-    bang('som-mai', 'Sen hồng sớm mai', { dem: '#eef6f0', cham: '#e3f0e8', tim: '#faeff3', muc: '#1d2d26', nhan: '#8e2d5d', bang: '#fcfefa' }),
+    bang('som-mai', 'Sen hồng sớm mai', { dem: '#eef6f0', cham: '#e3f0e8', tim: '#faeff3', muc: '#1d2d26', nhan: '#a63f52', bang: '#fcfefa' }),
     bang('giay-nga', 'Giấy dó', { dem: '#f6e9cf', cham: '#ecdcb6', tim: '#f7e6df', muc: '#3b2a1c', nhan: '#9b3a3a', bang: '#fffbef' }),
     bang('dem-luc', 'Sơn mài đêm', { dem: '#241216', cham: '#3a1c22', tim: '#4a2330', muc: '#f6e8cf', nhan: '#e6c273', bang: '#2e161c' }),
   ],
@@ -250,18 +485,43 @@ export default defineTheme({
         const chu = chuBuoi(ctx, main);
         return html`
         <div class="ds-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <header class="ds-cover-head"><p>${t.moiCuoi}</p><p class="ds-cover-date">${o(chu, 'cham')}</p></header>
-          <div class="ds-cover-title"><h2 class="ten" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</h2></div>
-          <div class="ds-cover-painting" aria-hidden="true">${art('sen-no', 'sen-thay')}</div>
-          <footer class="ds-cover-footer"><p>${t.inviteKicker}<br><b>${ctx.guest('Quý khách')}</b></p>
-            ${ctx.kind === 'cam-on' ? '' : html`<p class="ds-cover-place">${o(chu, 'buoi')} ${o(chu, 'gio')}<br>${o(chu, 'noi')}</p>`}
-            <div class="ds-cover-actions"><button type="button" class="nut" data-open data-ritual><span>Mở thiệp</span></button><button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button></div>
-          </footer>
+          <div class="canh-dem" aria-hidden="true">
+            <div class="troi"></div>
+            <div class="may"></div>
+            <div class="vung-trang"><i class="quang"></i><i class="tia"></i><i class="trang"></i></div>
+            <div class="bo"></div>
+            <div class="nuoc"></div>
+            <div class="nuoc-gon"></div>
+            ${lopLa('sau')}
+            <div class="hao"></div>
+            <div class="bia-sen">${art('sen-no', 'sen-thay')}</div>
+            <div class="loe-nhuy"></div>
+            ${lopLa('truoc')}
+            <i class="lieu trai"></i><i class="lieu phai"></i>
+            <div class="toi"></div>
+          </div>
+          <div class="khung-vien" aria-hidden="true">${bonGoc()}</div>
+          <div class="bia-chu">
+            <header class="bia-dau">
+              <p class="kicker" data-moc="1">${t.moiCuoi}</p>
+              <h2 class="ten" data-moc="2" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</h2>
+              <p class="ngay" data-moc="3">${o(chu, 'thu')} · ${o(chu, 'cham')}</p>
+            </header>
+            <div class="bia-san"></div>
+            <footer class="bia-chan">
+              <p class="moi" data-moc="4">${t.inviteKicker}<b>${ctx.guest('Quý khách')}</b></p>
+              <p class="buoi" data-moc="5">${ctx.kind === 'cam-on' ? '' : html`${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')}`}</p>
+              <button type="button" class="nut" data-open data-ritual><span>Mở thiệp</span></button>
+              <button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button>
+            </footer>
+          </div>
         </div>`;
       },
       mount(el, ctx) {
         theoNhom(el, ctx);
-        bia(el, ctx);
+        ctx.dsNhip = taoNhip();
+        ctx.dsHat = taoHat(ctx, ctx.dsNhip);
+        bia(el, ctx, ctx.dsNhip, ctx.dsHat);
       },
     },
 
@@ -309,7 +569,24 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        reveal(ctx, '.theme-dam-sen .sh-scene [data-vao]', { step: 0 });
+        reveal(ctx, '.theme-dam-sen .sh-scene [data-vao]', { step: 40 });
+        thiSai(ctx);
+        nghiNgoi(ctx);
+        const nhip = ctx.dsNhip || taoNhip();
+        const hat = ctx.dsHat || taoHat(ctx, nhip);
+        chamCanh(ctx, hat, damCuoi(ctx, nhip));
+        ambient(ctx, { shape: 'canh', count: 5, size: 1.6 }); // cánh sen rơi suốt thiệp, hình ở theme.css
+        ctx.on('open', () => {
+          hat.bo(h => h.loai === 'tia' || h.mai); // cánh rơi của bìa nhường chỗ cho lớp ambient
+          if (!ctx.reduced) hat.them('tia', 18, { x: innerWidth / 2, y: innerHeight * .25, luc: 380 });
+        });
+        ctx.on('rsvp', () => {
+          const nut = document.querySelector('.theme-dam-sen #xac-nhan [type=submit]');
+          if (!nut) return;
+          const r = nut.getBoundingClientRect();
+          hat.them('tia', 30, { x: r.left + r.width / 2, y: r.top + r.height / 2, luc: 260 });
+          hat.them('canh', 8, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        });
       },
     },
 
@@ -360,7 +637,7 @@ export default defineTheme({
       <div class="ds-phan">
         ${troiVat([['sen-bup', 'l', .7], ['lieu', 'r lat', .3]])}
         ${dauPhan('Kỷ niệm của chúng tôi', 'Album ảnh cưới')}
-        <div class="album" data-album-layout="editorial">${chiaAnh(ctx).album.map((src, i) => {
+        <div class="album">${chiaAnh(ctx).album.map((src, i) => {
           const chu = ctx.captions[ctx.album.indexOf(src)];
           return html`<div class="tam" data-nghieng${vao(i % 2 ? 'xoe-phai' : 'xoe-trai')}>${khungAnh(src, 'dung', chu || `Ảnh cưới ${i + 1}`, `album-${i}`)}${chu ? html`<p>${chu}</p>` : ''}</div>`;
         })}</div>

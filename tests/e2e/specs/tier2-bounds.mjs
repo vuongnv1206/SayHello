@@ -626,7 +626,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
       '/demo/constructor/',
       '/demo/valueOf/',
       '/demo/toString/foo/',
-      '/demo/hy-khoi/toString/',
+      '/demo/gio-lanh/toString/',
     ];
     for (const p of badPaths) {
       const res = await fetch(`${webUrl}${p}`, { redirect: 'follow' });

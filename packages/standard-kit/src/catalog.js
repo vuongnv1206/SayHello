@@ -3,7 +3,6 @@ import { CARD_VARIANTS } from './helpers.js';
 import { buildLookbookLayout } from './layouts/lookbook.js';
 import { buildFolioLayout } from './layouts/folio.js';
 import { buildSplitLayout } from './layouts/split.js';
-import { luaNgaTopic } from './topics/lua-nga.js';
 
 const LAYOUT_BUILDERS = {
   lookbook: buildLookbookLayout,
@@ -35,29 +34,8 @@ export function createStandardTheme({ id, name, tagline, layoutId, topic }) {
   });
 }
 
-export const STANDARD_CATALOG = [
-  {
-    id: 'lua-nga-tap-chi',
-    name: 'Lụa Ngà · Tạp Chí',
-    layoutId: 'lookbook',
-    topic: luaNgaTopic,
-    tagline: 'Ảnh đôi tràn viền kiểu tạp chí, chữ serif bất đối xứng và nhịp sáng tối hiện đại.',
-  },
-  {
-    id: 'lua-nga-co-dien',
-    name: 'Lụa Ngà · Cổ Điển',
-    layoutId: 'folio',
-    topic: luaNgaTopic,
-    tagline: 'Khung vòm viền chỉ đôi ép kim cân xứng, trang trọng cho hai gia đình.',
-  },
-  {
-    id: 'lua-nga-thanh-lich',
-    name: 'Lụa Ngà · Thanh Lịch',
-    layoutId: 'split',
-    topic: luaNgaTopic,
-    tagline: 'Bố cục chia đôi ảnh và chữ sắc nét trên mọi kích thước màn hình.',
-  },
-];
+// Bộ mẫu chuẩn hiện trống (chủ dự án bỏ hạng basic 15/12/2026). Giữ khung bố cục để dựng mẫu mới khi cần.
+export const STANDARD_CATALOG = [];
 
 export const STANDARD_THEMES = Object.fromEntries(
   STANDARD_CATALOG.map((entry) => [entry.id, createStandardTheme(entry)])

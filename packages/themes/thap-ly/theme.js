@@ -105,7 +105,9 @@ function chiaAnh(ctx) {
   groom ||= kho.shift() || '';
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { hero, groom, bride, thanks: thanks || '', album: kho };
+  const tamAnh = [...(kho)];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { hero, groom, bride, thanks: thanks || '', xen, album: tamAnh };
 }
 
 function haiNguoi(ctx) {
@@ -174,6 +176,7 @@ function troiAnh(ctx) {
 /* ---------- Bìa ---------- */
 function bia(ctx) {
   const { names: n, texts: t, guest } = ctx;
+  const { hero } = chiaAnh(ctx);
   return html`
   <div class="bia-trong" style="--dai:${doDai(n)}">
     <div class="phong" aria-hidden="true"><i class="den"></i>${chuoi(10, 'sao')}</div>
@@ -181,7 +184,7 @@ function bia(ctx) {
     <div class="bo-cuc">
       <div class="khung-the">
         <div class="the">
-          <div class="ruot" aria-hidden="true">${thapLy()}<p class="ruot-ten">${n.first} <i>&amp;</i> ${n.second}</p></div>
+          <div class="ruot${hero ? ' co-anh' : ''}" aria-hidden="true">${hero ? html`<img class="ruot-anh" src="${hero}" alt="" fetchpriority="high" decoding="async">` : thapLy()}<p class="ruot-ten">${n.first} <i>&amp;</i> ${n.second}</p></div>
           ${['trai', 'phai'].map(b => html`<div class="canh ${b}" aria-hidden="true"><div class="mat truoc">${QUAT}${QUAT}</div><div class="mat sau"></div></div>`)}
           <div class="dai" aria-hidden="true"><i></i><i></i></div>
           <div class="bien">
@@ -207,6 +210,12 @@ function bia(ctx) {
     <div class="bung" aria-hidden="true"><i class="loe"></i>${BUNG.map(b => html`<i class="${b.k}" style="--x:${b.x};--y:${b.y};--r:${b.r}deg;--s:${b.s}px;--d:${b.d}s"></i>`)}</div>
   </div>`;
 }
+
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
+});
 
 export default defineTheme({
   touch: { shape: 'sao', colors: ['#f4d9a0', '#fff4d8', '#e8a9a0'] },
@@ -412,6 +421,8 @@ export default defineTheme({
       mount: diLai,
     },
 
+    canhAnh(0),
+
     /* ===== 4. Chú rể và cô dâu: mỗi người một nền, một ảnh lớn ===== */
     {
       id: 'chu-re-co-dau', label: 'Chú rể và cô dâu',
@@ -450,6 +461,8 @@ export default defineTheme({
       mount: diLai,
     },
 
+    canhAnh(1),
+
     /* ===== 6. Thời gian và địa điểm ===== */
     {
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
@@ -487,6 +500,8 @@ export default defineTheme({
       },
       mount: diLai,
     },
+
+    canhAnh(2),
 
     /* ===== 7. Album: mỗi lúc một ảnh lớn ===== */
     {

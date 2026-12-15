@@ -172,7 +172,7 @@ const A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const call = (name, args) => callAsServer(db, name, args);
 const make = (owner, slug, published = false, content = { groom: { short: 'Minh' } }) =>
-  call('create_invitation', { p_owner: owner, p_slug: slug, p_theme: 'hy-khoi', p_palette: '', p_content: content, p_published: published });
+  call('create_invitation', { p_owner: owner, p_slug: slug, p_theme: 'gio-lanh', p_palette: '', p_content: content, p_published: published });
 
 test('tạo thiệp: slug trùng và slug sai bị từ chối', async () => {
   await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}')`);
@@ -196,7 +196,7 @@ test('chủ thiệp A không đọc hay sửa được thiệp của B', async (
   assert.deepEqual((await call('list_my_invitations', { p_owner: B })).map(i => i.slug), ['thiep-b-1']);
   assert.equal((await call('list_my_invitations', { p_owner: A })).length, 5);
   assert.deepEqual(await call('list_my_invitations', { p_owner: null }), []);
-  assert.equal((await rows("select theme from public.invitations where slug = 'thiep-b-1'"))[0].theme, 'hy-khoi');
+  assert.equal((await rows("select theme from public.invitations where slug = 'thiep-b-1'"))[0].theme, 'gio-lanh');
 });
 
 test('thiệp chưa công khai không lộ cho khách; sửa và công khai thì lộ đúng phần cần', async () => {
@@ -212,8 +212,8 @@ test('thiệp chưa công khai không lộ cho khách; sửa và công khai thì
 
 test('khách chưa đăng nhập và chủ thiệp không gọi được hàm tạo thiệp, không đọc nội dung thiệp người khác', async () => {
   for (const sql of [
-    `select public.create_invitation('${A}', 'tu-tao', 'hy-khoi', '', '{}', true)`,
-    `select public.update_invitation('${A}', 'minh-truc', 'hy-khoi', '', '{}', true)`,
+    `select public.create_invitation('${A}', 'tu-tao', 'gio-lanh', '', '{}', true)`,
+    `select public.update_invitation('${A}', 'minh-truc', 'gio-lanh', '', '{}', true)`,
     `select public.list_my_invitations('${A}')`, `select public.get_my_invitation('${A}', 'minh-truc')`,
     "select public.get_public_invitation('minh-truc')", 'select content from public.invitations',
   ]) await assert.rejects(as('anon', '', sql), /permission denied/, sql);
@@ -224,14 +224,14 @@ test('khách chưa đăng nhập và chủ thiệp không gọi được hàm t�
 
 test('nội dung thiệp phải là object và không quá lớn', async () => {
   await assert.rejects(make(B, 'qua-lon', false, { x: 'y'.repeat(13000) }), /check constraint/);
-  await assert.rejects(call('create_invitation', { p_owner: B, p_slug: 'khong-obj', p_theme: 'hy-khoi', p_palette: '', p_content: '[]', p_published: false }), /check constraint/);
+  await assert.rejects(call('create_invitation', { p_owner: B, p_slug: 'khong-obj', p_theme: 'gio-lanh', p_palette: '', p_content: '[]', p_published: false }), /check constraint/);
 });
 
 test('thiệp đầy mọi ô qua được kiểm tra thì database cũng nhận (jsonb nặng hơn JSON)', async () => {
   for (const [slug, c] of [['day-chu-viet', 'ệ'], ['day-emoji', '💍']]) {
     const s = n => c.repeat(n);
     const input = parseInvitationInput({
-      slug, theme: 'hy-khoi', published: false, groom: s(30), bride: s(30), groomFull: s(60), brideFull: s(60), city: s(40), order: 'bride-first',
+      slug, theme: 'gio-lanh', published: false, groom: s(30), bride: s(30), groomFull: s(60), brideFull: s(60), city: s(40), order: 'bride-first',
       events: Array(4).fill({ title: s(40), date: '2027-10-24T09:00', venue: s(80), address: s(120), lunar: s(40) }),
       families: ['Nhà trai', 'Nhà gái'].map(side => ({ side, father: s(40), mother: s(40), address: s(80) })),
       accounts: Array(2).fill({ bankCode: 'VCB', number: '0'.repeat(20), name: s(40) }),
@@ -285,7 +285,7 @@ test('khách và chủ thiệp đăng nhập trực tiếp không gọi được
 // ---- Tách nhận hồi âm khỏi công khai; xoá thiệp và lời chúc ----
 const C = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
 const save = (name, slug, published, accepting) =>
-  call(name, { p_owner: C, p_slug: slug, p_theme: 'hy-khoi', p_palette: '', p_content: { x: 1 }, p_published: published, p_accepting: accepting });
+  call(name, { p_owner: C, p_slug: slug, p_theme: 'gio-lanh', p_palette: '', p_content: { x: 1 }, p_published: published, p_accepting: accepting });
 const accepting = async slug => (await call('get_my_invitation', { p_owner: C, p_slug: slug })).accepting;
 
 test('khoá nhận hồi âm mà thiệp vẫn công khai; không gửi p_accepting thì giữ lựa chọn đã lưu', async () => {
@@ -340,8 +340,8 @@ test('xoá thiệp: chỉ chủ, kéo theo hồi âm và lời chúc, trả lạ
 test('khách và chủ thiệp đăng nhập trực tiếp không gọi được hàm lưu mới và hàm xoá', async () => {
   for (const role of ['anon', 'authenticated'])
     for (const sql of [
-      `select public.create_invitation('${C}', 'tu-tao', 'hy-khoi', '', '{}', true, true)`,
-      `select public.update_invitation('${C}', 'ban-nhap', 'hy-khoi', '', '{}', true, false)`,
+      `select public.create_invitation('${C}', 'tu-tao', 'gio-lanh', '', '{}', true, true)`,
+      `select public.update_invitation('${C}', 'ban-nhap', 'gio-lanh', '', '{}', true, false)`,
       `select public.delete_invitation('${C}', 'ban-nhap')`, `select public.delete_wish('${C}', 'ban-nhap', 1)`,
     ]) await assert.rejects(as(role, C, sql), /permission denied/, `${role}: ${sql}`);
 });
@@ -350,7 +350,7 @@ test('nâng cấp database đang chạy: bản nháp được mở lại nhận 
   const old = await createLocalDb(undefined, { upTo: '20261203130820' });
   try {
     await old.exec(`
-      insert into public.invitations (slug, theme, published, accepting) values ('nhap', 'hy-khoi', false, false), ('mo', 'hy-khoi', true, true);
+      insert into public.invitations (slug, theme, published, accepting) values ('nhap', 'gio-lanh', false, false), ('mo', 'gio-lanh', true, true);
       insert into public.invitations (slug, accepting) values ('cu-dong', false);
     `);
     const sql = readFileSync(new URL('../supabase/migrations/20261203130820_nhan_hoi_am_rieng_va_xoa.sql', import.meta.url), 'utf8');
@@ -363,7 +363,7 @@ test('nâng cấp database đang chạy: bản nháp được mở lại nhận 
 });
 
 test('đếm lượt xem ẩn danh và tạo/kích hoạt đơn hàng VietQR: kiểm đủ tiền, không kích hoạt hai lần', async () => {
-  assert.equal(await call('create_invitation', { p_owner: B, p_slug: 'don-vietqr', p_theme: 'hy-khoi', p_palette: '', p_content: {}, p_published: true }), 'ok');
+  assert.equal(await call('create_invitation', { p_owner: B, p_slug: 'don-vietqr', p_theme: 'gio-lanh', p_palette: '', p_content: {}, p_published: true }), 'ok');
   await call('increment_invitation_view', { p_slug: 'don-vietqr' });
   await call('increment_invitation_view', { p_slug: 'don-vietqr' });
   await call('increment_invitation_view', { p_slug: 'ban-nhap' }); // chưa công khai không tăng

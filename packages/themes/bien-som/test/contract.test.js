@@ -43,10 +43,11 @@ test('music points at a track shipped with the app', () => {
   assert.ok(fs.existsSync(file), demo.music);
 });
 
-test('bìa và màn đầu dùng chung cổng hoa và cảnh biển, để mở thiệp liền mạch', () => {
+test("bìa và màn đầu dùng chung khung ảnh tràn, để mở thiệp liền mạch", () => {
   const html = render(demo);
-  assert.equal([...html.matchAll(/class="bs-canh"/g)].length, 3); // bìa, màn đầu, lời cảm ơn
-  assert.ok([...html.matchAll(/class="bs-khung bs-cong/g)].length >= 2);
+  assert.equal([...html.matchAll(/class="bs-canh"/g)].length, 1); // chỉ lời cảm ơn còn nền trời biển
+  assert.equal([...html.matchAll(/class="bs-anh-tran"/g)].length, 2); // bìa và màn đầu cùng khung ảnh
+  assert.ok(!html.includes('囍'));
   assert.ok(html.includes('data-ritual') && html.includes('data-skip'));
 });
 

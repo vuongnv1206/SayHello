@@ -9,14 +9,14 @@ import { STANDARD_CATALOG, STANDARD_THEMES } from '../packages/standard-kit/src/
 test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu hiện hành', async () => {
   const sources = listThemeSources();
   const ids = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
-  assert.equal(sources.filter(source => source.collection.id === 'claude').length,22,'Bộ Claude có đúng 22 mẫu đã duyệt');
+  assert.equal(sources.filter(source => source.collection.id === 'claude').length,11,'Bộ Claude có đúng 11 mẫu đã duyệt');
   const readme = readFileSync('README.md', 'utf8');
   const catalog = readFileSync('docs/TEMPLATES-AND-TOPICS.md', 'utf8');
   assert.ok(readme.includes(`## Mẫu thiệp (${ids.length})`));
   assert.ok(catalog.includes(`Danh mục ${ids.length} mẫu thiệp hiện hành`));
   const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
-  const approvedSignature = new Set(['khan-voan', 'hop-nhan', 'thap-ly', 'son-mai', 'theu-tay']);
-  const approvedPremium = new Set(['hoa-giay','thanh-duong','cua-dong-duong','la-dua','trau-cau','bien-som','mam-qua','phong-thu','dam-sen','thiep-noi','men-lam','hy-khoi','vuon-trang','duong-ruoc-dau','gio-lanh','song-hy','ngoc-bich']);
+  const approvedSignature = new Set(['khan-voan', 'hop-nhan', 'thap-ly', 'son-mai']);
+  const approvedPremium = new Set(['cua-dong-duong','trau-cau','bien-som','mam-qua','phong-thu','dam-sen','gio-lanh']);
   for (const {id,dir,collection} of sources) {
     const theme = (await import(pathToFileURL(join(dir, 'theme.js')))).default;
     assert.ok(['basic', 'premium', 'signature'].includes(theme.tier), `${id}: cần khai tier`);

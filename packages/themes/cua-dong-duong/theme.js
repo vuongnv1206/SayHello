@@ -39,7 +39,9 @@ function chiaAnh(ctx) {
   groom ||= kho.shift() || '';
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { hero, groom, bride, thanks, album: kho };
+  const tamAnh = [...(kho)];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { hero, groom, bride, thanks, xen, album: tamAnh };
 }
 
 /* ---------- Hình vẽ ---------- */
@@ -187,6 +189,12 @@ const chuDe = (id, name, desc, m) => ({
     '--sh-font-display': "'Prata', Georgia, serif", '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
     '--cdd-tuong': m.tuong, '--cdd-giay': m.giay, '--cdd-dam': m.dam, '--cdd-son': m.son, '--cdd-nhan': m.nhan, '--cdd-muc': m.muc, '--cdd-chinh': m.chinh,
   },
+});
+
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
 });
 
 export default defineTheme({
@@ -372,6 +380,8 @@ export default defineTheme({
       },
     },
 
+    canhAnh(0),
+
     /* ===== 4. Chú rể và cô dâu ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
@@ -383,6 +393,8 @@ export default defineTheme({
         <div class="cdd-hai-nguoi">${ds.map((v, i) => nguoi(ctx, v, anh[v], i))}</div>`;
       },
     },
+
+    canhAnh(1),
 
     /* ===== 5. Thời gian và địa điểm: mỗi buổi lễ một tấm biển vòm ===== */
     {
@@ -418,6 +430,8 @@ export default defineTheme({
         </div>`;
       },
     },
+
+    canhAnh(2),
 
     /* ===== 6. Lịch và đếm ngược trên mảng gạch bông ===== */
     {

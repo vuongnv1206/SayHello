@@ -111,7 +111,7 @@ export function EffectsShowcase({
           className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5"
         >
           <div>
-            <span className="text-[12px] uppercase tracking-[0.22em] text-[#D9A86C]">01 · AI 2.5D</span>
+            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">01 · AI 2.5D</span>
             <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Tách nền 1 chạm</h3>
             <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Rê chuột để thấy lớp chữ &amp; khung tách khỏi chủ thể.</p>
           </div>
@@ -134,7 +134,7 @@ export function EffectsShowcase({
           className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5"
         >
           <div>
-            <span className="text-[12px] uppercase tracking-[0.22em] text-[#D9A86C]">02 · Ánh kim</span>
+            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">02 · Ánh kim</span>
             <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Ép nhũ phản quang</h3>
             <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Ánh vàng dịch chuyển theo góc nghiêng điện thoại.</p>
           </div>
@@ -153,13 +153,13 @@ export function EffectsShowcase({
         <div className="flex flex-col justify-between rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-[12px] uppercase tracking-[0.22em] text-[#D9A86C]">03 · Signature</span>
+              <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">03 · Signature</span>
               <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Ký tên lưu niệm</h3>
             </div>
             <button
               type="button"
               onClick={() => { setStrokes([]); setDraftPath(""); }}
-              className="min-h-[32px] cursor-pointer rounded-full border border-[#F4EDE1]/20 px-3 text-[12px] text-[#C9BCA6] hover:border-[#D9A86C] hover:text-[#F4EDE1]"
+              className="min-h-[32px] cursor-pointer rounded-full border border-[#F4EDE1]/20 px-3 text-[13px] text-[#C9BCA6] hover:border-[#D9A86C] hover:text-[#F4EDE1]"
             >
               Xoá nét
             </button>
@@ -196,7 +196,7 @@ export function EffectsShowcase({
 
         <div className="flex flex-col justify-between rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5">
           <div>
-            <span className="text-[12px] uppercase tracking-[0.22em] text-[#D9A86C]">04 · Audio Craft</span>
+            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">04 · Audio Craft</span>
             <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Đúng đoạn điệp khúc</h3>
             <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Tự chọn giây bắt đầu, nhạc fade-in mượt khi mở thiệp.</p>
           </div>
@@ -209,7 +209,7 @@ export function EffectsShowcase({
             >
               {playing ? "❚❚ Tạm dừng" : "▶ Nghe từ 0:15"}
             </button>
-            <span className="text-[12px] text-[#A89B86]">Fade-in 1.2s · Tự động hợp lệ trên Zalo</span>
+            <span className="text-[13px] text-[#A89B86]">Fade-in 1.2s · Tự động hợp lệ trên Zalo</span>
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@ export function EffectsShowcase({
             <div>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-[family-name:var(--font-serif)] text-[28px] font-medium">{t.name}</h3>
-                <span className="rounded-full border border-[#D9A86C]/40 px-3 py-0.5 text-[12px] text-[#D9A86C]">
+                <span className="rounded-full border border-[#D9A86C]/40 px-3 py-0.5 text-[13px] text-[#D9A86C]">
                   {t.badge}
                 </span>
               </div>

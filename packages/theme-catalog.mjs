@@ -4,7 +4,6 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('.',import.meta.url));
 export const COLLECTIONS=Object.freeze([
  {id:'claude',label:'Claude đã duyệt',creator:'Claude',folder:'themes'},
- {id:'codex-antigravity',label:'Codex / Antigravity',creator:'Codex / Antigravity',folder:'themes-standard'},
 ]);
 // WIP and prototypes are deliberately excluded from the sellable catalog.
 export function listThemeSources(){

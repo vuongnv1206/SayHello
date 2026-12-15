@@ -29,13 +29,11 @@
 .theme-son-mai .nen-do { background: #7c140e url("art/son.webp") 0 0 / 480px; }
 html[data-topic="son-do"] .theme-son-mai :is(.nen-son-chinh, .bia-trong, .sm-phu) { background-image: url("art/nen-son.webp"); }
 html[data-topic="son-do"] .theme-son-mai .nen-son-phu { background: #140b07 url("art/nen-then.webp") 0 0 / 640px; }
-html[data-topic="canh-gian"] .theme-son-mai :is(.nen-son-chinh, .bia-trong, .sm-phu) { background-image: url("art/nen-gian.webp"); }
-html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 url("art/nen-then.webp") 0 0 / 640px; }
 
 /* ---------- Chữ ---------- */
 .theme-son-mai :is(h1, h2, h3) { margin: 0; font-weight: 400; }
 .theme-son-mai p { margin: 0; }
-.theme-son-mai .nho { font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--vang-nhat); }
+.theme-son-mai .nho { font-size: 14px; font-weight: 600; color: var(--vang-nhat); }
 /* chữ thếp vàng: vân lá vàng và vệt sáng chạy theo cú lướt hoặc con trỏ (--lx) */
 .theme-son-mai .sm-vang {
   color: var(--vang-nhat);
@@ -111,7 +109,7 @@ html[data-topic="canh-gian"] .theme-son-mai .nen-son-phu { background: #140b07 u
 .theme-son-mai :is(.da-cham, .dang-mai, .xong) .bia-doi { opacity: 0; }
 html[data-motion="lite"] .theme-son-mai .bia-doi { display: none; }
 @media (min-width: 900px) { .theme-son-mai .bia-doi { font-size: 36px; } }
-.theme-son-mai .bia-ngay { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 14px; color: var(--nga); text-transform: uppercase; letter-spacing: .1em; }
+.theme-son-mai .bia-ngay { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 14px; color: var(--nga); }
 .theme-son-mai .bia-ngay b { font: 600 20px/1.3 'Noto Serif Display', serif; font-variant-numeric: lining-nums; }
 .theme-son-mai .bia-tam {
   position: relative; flex: 1 1 0; min-height: 190px; width: min(100%, 560px);
@@ -227,8 +225,6 @@ html:not([data-motion="lite"]) .theme-son-mai .sh-gate.is-open .bia-tam { animat
 .theme-son-mai .sm-anh.trang img { object-position: 50% 62%; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.05); }
 html[data-topic="son-do"] .theme-son-mai .sm-anh.trang { border-radius: 0; clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
 html[data-topic="son-do"] .theme-son-mai .sm-anh.trang .long { border-radius: 0; clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
-html[data-topic="canh-gian"] .theme-son-mai .sm-anh.trang { aspect-ratio: 5 / 6; border-radius: 999px 999px 10px 10px; }
-html[data-topic="canh-gian"] .theme-son-mai .sm-anh.trang .long { border-radius: 999px 999px 4px 4px; }
 
 /* ngày cưới trên mảnh vỏ trứng, được mài ra */
 .theme-son-mai .sm-ngay {
@@ -236,7 +232,7 @@ html[data-topic="canh-gian"] .theme-son-mai .sm-anh.trang .long { border-radius:
   color: var(--muc); background: #f2ead8 url("art/trung-sang.webp") 0 0 / 300px;
   border-radius: 68px; border: 3px solid var(--vang); box-shadow: inset 0 0 0 3px #f2ead8, inset 0 0 0 4px #9a6d22, 0 12px 26px rgba(0, 0, 0, .55);
 }
-.theme-son-mai .sm-ngay .thu { font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.theme-son-mai .sm-ngay .thu { font-size: 14px; font-weight: 600; }
 .theme-son-mai .sm-ngay b { font: 600 52px/1.05 'Noto Serif Display', serif; color: #8f1b12; font-variant-numeric: lining-nums; }
 .theme-son-mai .sm-ngay .thang { font-size: 15px; font-weight: 500; }
 .theme-son-mai .sm-che-ngay { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s; cursor: grab; }
@@ -248,7 +244,6 @@ html:not([data-motion="lite"]) .theme-son-mai .sm-ngay.sang { animation: sm-ngay
   .theme-son-mai .sm-mo-dau { padding: 28px 40px 56px; align-items: center; }
   .theme-son-mai .dau { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; width: min(100%, 1160px); min-height: calc(100svh - 90px); margin: auto; gap: 30px; padding: 44px; }
   .theme-son-mai .dau-trang { width: min(100%, 520px); padding: 28px 44px 56px; }
-  html[data-topic="canh-gian"] .theme-son-mai .dau-trang { width: min(100%, 470px); }
   .theme-son-mai .dau-chu { max-width: 500px; }
   .theme-son-mai .dau-chu h1 { font-size: min(88px, calc(760px / var(--dai, 10))); }
   .theme-son-mai .dau.khong-anh { grid-template-columns: 1fr; }
@@ -382,7 +377,6 @@ html[data-motion="lite"] .theme-son-mai .canh { transform: none; }
 .theme-son-mai .che i { position: absolute; inset: 0; background: url("art/vang.webp") 0 0 / 260px; opacity: .55;
   -webkit-mask: linear-gradient(transparent 34%, #000 48%, transparent 60%) 0 calc((1 - var(--mai, 1)) * 100%) / 100% 300% no-repeat; mask: linear-gradient(transparent 34%, #000 48%, transparent 60%) 0 calc((1 - var(--mai, 1)) * 100%) / 100% 300% no-repeat; }
 html[data-topic="son-do"] .theme-son-mai .che { background: #64100c url("art/nen-son.webp") 0 0 / 520px; }
-html[data-topic="canh-gian"] .theme-son-mai .che { background: #3a1c0a url("art/nen-gian.webp") 0 0 / 520px; }
 .theme-son-mai .che.cho-mai { display: block; }
 .theme-son-mai .chu-anh { padding: 14px 8px 2px; text-align: center; font: italic 500 26px/1.35 'Noto Serif Display', Georgia, serif; color: var(--vang-nhat); }
 .theme-son-mai .tam-hac { position: absolute; z-index: 4; width: 34%; max-width: 280px; right: -14px; top: -52px; }
@@ -462,7 +456,7 @@ html[data-topic="canh-gian"] .theme-son-mai .che { background: #3a1c0a url("art/
 .theme-son-mai .co-chu p { text-wrap: balance; }
 .theme-son-mai .co-chu b { color: var(--vang-nhat); font-weight: 600; }
 .theme-son-mai .co-chu .ky { font: 400 34px/1.5 'Style Script', cursive; color: var(--vang-nhat); }
-.theme-son-mai .co-chu .co-ngay { font-size: 14px; letter-spacing: .08em; color: var(--sh-muted); }
+.theme-son-mai .co-chu .co-ngay { font-size: 14px; color: var(--sh-muted); }
 .theme-son-mai .co-tranh { max-width: 620px; margin: 30px auto 0; }
 @media (min-width: 880px) {
   .theme-son-mai .co { grid-template-columns: 1fr 1fr; align-items: center; }
@@ -486,7 +480,7 @@ html[data-topic="canh-gian"] .theme-son-mai .che { background: #3a1c0a url("art/
 .theme-son-mai .sh-cho.sh-hien { transition-delay: calc(var(--tre, 0ms) + var(--thu, 0) * 30ms); }
 /* nút gửi không mờ dần khi chờ diễn lại */
 .theme-son-mai form .sh-btn { transition: transform .2s, filter .2s; }
-.theme-son-mai [data-vao="gian"].sh-cho:not(.sh-hien) { translate: 0 0; filter: blur(5px); letter-spacing: .3em; }
+.theme-son-mai [data-vao="gian"].sh-cho:not(.sh-hien) { translate: 0 0; filter: blur(5px); }
 /* cắt chữ ở phần tử con: cắt ngay khối quan sát thì trình duyệt coi như khối chưa ló lên */
 .theme-son-mai [data-vao="mai-chu"].sh-cho > * { clip-path: inset(-30% 108% -30% -8%); }
 .theme-son-mai [data-vao="mai-chu"].sh-hien > * { clip-path: inset(-30% -8% -30% -8%); transition: clip-path 1.1s calc(var(--thu, 0) * 60ms) cubic-bezier(.45, .1, .2, 1); }
@@ -561,3 +555,25 @@ html[data-motion="lite"] .theme-son-mai *, html[data-motion="lite"] .theme-son-m
 .theme-son-mai .tam-anh.chan .tam-hac { left: -34px; right: auto; top: auto; bottom: 94px; width: 38%; }
 /* tên hai chữ không dính nhau */
 .theme-son-mai :is(.bien h3, .co-chu .ky) { word-spacing: .14em; }
+
+/* Cảnh ảnh tràn màn xen giữa các mục */
+.theme-son-mai .sh-scene:is(#anh-1, #anh-2, #anh-3) { padding: 0; min-height: 0; }
+.theme-son-mai .thx-xen { width: 100%; margin: 0; overflow: hidden; }
+.theme-son-mai .thx-xen img { display: block; width: 100%; height: min(78svh, 760px); object-fit: cover; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .theme-son-mai .thx-xen img { height: min(86svh, 820px); } }
+@keyframes son-mai-xen-zoom { from { scale: 1.14; } to { scale: 1; } }
+html:not([data-motion="lite"]) .theme-son-mai .thx-xen img { animation: son-mai-xen-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+
+/* Tranh sơn mài thay bằng ảnh cặp đôi nằm dưới lớp sơn */
+.theme-son-mai .bia-tranh .bia-anh { flex: none; width: min(100cqw, 70cqh); aspect-ratio: 1320 / 1350; object-fit: cover; object-position: 50% 30%; display: block; }
+.theme-son-mai .bia-tranh .bia-anh + .buc { display: none; }
+
+/* ===== Remake 15/12: tiết chế. Sơn then đen, vỏ trứng và một nét vàng mảnh; bỏ lá vàng nứt, hoa góc, viền ngọc, ô lục giác ===== */
+.theme-son-mai .sm-goc { display: none; }
+.theme-son-mai .sm-vien { height: 22px; margin: 0 0 30px; background: linear-gradient(90deg, transparent, var(--vang) 18%, var(--vang) 82%, transparent) 50% 50% / 100% 1px no-repeat; }
+.theme-son-mai :is(.canh, .hoanh) { border: 1px solid var(--vang); background-image: none; background-color: var(--sm-tam); box-shadow: 0 16px 30px rgba(0, 0, 0, .5); }
+.theme-son-mai .buoi.chinh .hoanh { background-image: none; background-color: #6a100b; }
+.theme-son-mai .buoi.chinh .moc { background-image: none; background-color: #e4bd68; }
+.theme-son-mai .la-vang { background: #f2ead8 url("art/trung-sang.webp") 0 0 / 300px; box-shadow: 0 0 0 1px var(--vang), 0 18px 36px rgba(0, 0, 0, .5); }
+.theme-son-mai .sh-cd .u { clip-path: none; border: 1px solid var(--vang); border-radius: 3px; }
+.theme-son-mai .sh-form .sh-btn { background-image: none; background-color: #dcb55e; color: #2a1608; border: 1px solid #f3d98f; }

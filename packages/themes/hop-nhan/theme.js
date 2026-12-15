@@ -9,10 +9,10 @@
 import {
   defineTheme, html, br, splitText, plain,
   rsvpForm, wishForm, wishList, calendar, countdown,
-  reveal, mapUrl, qrUrl, parts,
+  reveal, perform, ambient, hoverFx, mapUrl, qrUrl, parts, canhCuon,
 } from '@sayhello/engine';
-import { khoiTaoBia, khacLongNhan, NGHI_THUC } from './nhan.js';
-
+import { khoiTaoBia, theoDoiNhanLan, khacLongNhan, NGHI_THUC } from './nhan.js';
+import { banTho } from './ban-tho.js';
 
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = p => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
@@ -96,7 +96,7 @@ function theoNhom(root, ctx) {
 }
 
 /* ---------- 3 chủ đề nhung (KHÔNG tím, KHÔNG đỏ tràn lan) ---------- */
-const FONTS = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap';
 const chuDe = (id, name, desc, { dam, dam2, dam3, sang, sang2, inkLight, inkDark, gold, goldLo }) => ({
   id,
   name,
@@ -121,7 +121,7 @@ const chuDe = (id, name, desc, { dam, dam2, dam3, sang, sang2, inkLight, inkDark
     '--sh-accent-ink': '#fffdf7',
     '--sh-foil': gold,
     '--sh-soft': 'rgba(230, 195, 108, 0.48)',
-    '--sh-font-display': "'Spectral', Georgia, serif",
+    '--sh-font-display': "'Cormorant Garamond', Georgia, serif",
     '--sh-font-body': "'Be Vietnam Pro', system-ui, sans-serif",
   },
 });
@@ -237,13 +237,46 @@ export default defineTheme({
         const mono = `${dauChu(n.first)} & ${dauChu(n.second)}`;
         return html`
         <div class="hn-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <div class="hn-cover-picture" aria-hidden="true"><span class="hn-photo-closed"></span><span class="hn-photo-open"></span></div>
-          <div class="hn-cover-content"><p class="hn-cover-label">${t.moiCuoi}</p>
+          <span class="hn-goc tl" aria-hidden="true"></span>
+          <span class="hn-goc tr" aria-hidden="true"></span>
+          <span class="hn-goc bl" aria-hidden="true"></span>
+          <span class="hn-goc br" aria-hidden="true"></span>
+
+          <header class="b-dau">
+            <p class="hn-nhan">${t.moiCuoi}</p>
             <h2>${ten2(ctx)}</h2>
-            <p class="hn-cover-date">${o(chu, 'cham')}</p>
-            <p class="hn-cover-invite">${t.inviteKicker}<br><b>${ctx.guest('Quý khách')}</b></p>
-            ${ctx.kind === 'cam-on' ? '' : html`<p class="hn-cover-place">${o(chu, 'buoi')} ${o(chu, 'gio')}<br>${o(chu, 'noi')} ${o(chu, 'tp')}</p>`}
-            <div class="hn-cover-actions"><button type="button" class="hn-nut vang" data-open data-ritual>Mở thiệp</button><button type="button" class="hn-nut chu" data-skip>Xem thiệp ngay</button></div>
+            <p class="b-ngay">${o(chu, 'thu')}<span>|</span>${o(chu, 'cham', 'b')}</p>
+          </header>
+
+          <div class="b-san">
+            <div class="san-hop">
+              <div class="vong-nen" aria-hidden="true"></div>
+              <div class="hop-box" aria-hidden="true">
+                <div class="lop hop-than"></div>
+                <div class="hop-nhan-doi"></div>
+                <div class="hop-nap-wrap">
+                  <div class="lop nap-ngoai">
+                    <span class="monogram-nap" aria-hidden="true">${mono}</span>
+                  </div>
+                  <div class="lop nap-trong"></div>
+                </div>
+                <button type="button" class="khoa-dong" tabindex="-1" aria-label="Mở khóa hộp nhẫn"></button>
+              </div>
+              <div class="cum-hoa" aria-hidden="true"></div>
+              <button type="button" class="cham-hop" aria-label="Chạm hoặc kéo lên để bật nắp hộp nhẫn">Chạm để bật nắp hộp nhẫn</button>
+            </div>
+          </div>
+
+          <div class="b-chan">
+            <p class="b-moi">${t.inviteKicker}</p>
+            <p class="b-khach">${ctx.guest('Quý khách')}</p>
+            ${ctx.kind === 'cam-on' ? '' : ctx.announce
+              ? html`<p class="b-noi">${o(chu, 'buoi')} · ${o(chu, 'tp')}</p>`
+              : html`<p class="b-noi">${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}</p>`}
+            <div class="b-nut">
+              <button type="button" class="hn-nut vang dai" data-open data-ritual>Mở thiệp</button>
+              <button type="button" class="hn-nut chu" data-skip>Xem thiệp ngay</button>
+            </div>
           </div>
         </div>`;
       },
@@ -264,10 +297,14 @@ export default defineTheme({
         const cungNgay = e => e?.lunar && String(e.date).slice(0, 10) === String(date).slice(0, 10);
         const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
         const { hero } = chiaAnh(ctx);
-        return html`
-        <div class="hn-boc" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}" data-re="${ctx.names.groom}" data-dau="${ctx.names.bride}" data-ngay="${chu.cham}">
-          ${hero ? html`<figure class="hn-hero"><img src="${hero}" alt="Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}" loading="lazy"></figure>` : ''}
-          <div class="md-chu">
+        const hop = html`<div class="hn-hop-dich" aria-hidden="true">
+            <div class="vong-nen"></div>
+            <div class="nap-mo-sau"></div>
+            <div class="hop-than-mo"></div>
+            <div class="nhan-trong-mo"></div>
+            <div class="cum-hoa"></div>
+          </div>`;
+        const chuMo = html`<div class="md-chu">
             <p class="hn-nhan hn-r"${vao(0)}>${t.ceremony}</p>
             <h1 class="hn-r"${vao(1)}>${ten2(ctx)}</h1>
             <div class="md-ngay hn-r"${vao(2)}>
@@ -278,8 +315,15 @@ export default defineTheme({
             ${am ? html`<p class="md-am hn-r"${vao(3)}>${am}</p>` : ''}
             <p class="md-moi hn-r"${vao(4)}>${t.inviteKicker} <b>${ctx.guest('quý khách')}</b> ${t.inviteLine}</p>
             ${ctx.has('rsvp') ? html`<p><a class="hn-nut vang" href="#xac-nhan">Xác nhận tham dự</a></p>` : ''}
-          </div>
-        </div>`;
+          </div>`;
+        // Có ảnh đôi: camera đi vào hộp, tròng nhẫn mở dần thành ảnh cưới toàn khung (cuộn để mở)
+        const noi = hero ? html`<div class="sh-canh-khung">
+            <div class="hn-iris" aria-hidden="true"><img src="${hero}" alt="" decoding="async"></div>
+            <div class="hn-hop-cam sh-lop">${hop}</div>
+            ${chuMo}
+          </div>` : html`${hop}${chuMo}`;
+        return html`
+        <div class="hn-boc${hero ? ' hn-canh' : ''}" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}" data-re="${ctx.names.groom}" data-dau="${ctx.names.bride}" data-ngay="${chu.cham}">${noi}</div>`;
       },
       mount(el, ctx) {
         theoNhom(el, ctx);
@@ -290,7 +334,14 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        reveal(ctx, '.theme-hop-nhan .sh-scene .hn-r', { step: 0 });
+        reveal(ctx, '.theme-hop-nhan .sh-scene .hn-r', { step: 70 });
+        perform(ctx, '.theme-hop-nhan', { colors: ['#fff4c4', '#ecc66c', '#d4a64a'] });
+        ambient(ctx, { shape: 'canh', colors: ['#fff9ec', '#f5e4bc', '#ecc66c'], direction: 'down', count: 14, size: 0.9 });
+        hoverFx(ctx, '.theme-hop-nhan .khung-da, .theme-hop-nhan .khay-anh', { tilt: 5 });
+        theoDoiNhanLan(ctx);
+        banTho(ctx);
+        const canh = el.querySelector('.hn-canh');
+        if (canh) { (el.closest('.sh-scene') || el).classList.add('hn-scene-canh'); canhCuon(ctx, canh, { giu: 1.5 }); }
       },
     },
 
@@ -422,7 +473,7 @@ export default defineTheme({
       render: ctx => html`
       <div class="hn-boc">
         ${dauMuc('Khoảnh khắc', 'Album ảnh kỷ niệm')}
-        <div class="album-luoi" data-album-layout="editorial">
+        <div class="album-luoi">
           ${chiaAnh(ctx).album.map((src, i) => {
             const chu = ctx.captions[ctx.album.indexOf(src)];
             return html`

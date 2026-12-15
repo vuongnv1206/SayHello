@@ -17,32 +17,23 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["hop-nhan", "hoa-giay", "thanh-duong", "cua-dong-duong", "la-dua", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy", "ngoc-bich"];
+const FEATURED = ["hop-nhan", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "bien-som": ["sang", "tuong-tac"],
   "mam-qua": ["truyen-thong", "tuong-tac"],
+  "son-mai": ["truyen-thong", "tuong-tac"],
   "phong-thu": ["sang", "tuong-tac"],
   "dam-sen": ["sang", "truyen-thong"],
-  "trau-cau": ["truyen-thong", "tuong-tac"],
   "hop-nhan": ["truyen-thong", "tuong-tac"],
-  "hoa-giay": ["truyen-thong", "tuong-tac"],
-  "thanh-duong": ["truyen-thong", "tuong-tac"],
   "cua-dong-duong": ["truyen-thong", "tuong-tac"],
-  "la-dua": ["truyen-thong", "tuong-tac"],
-  "son-mai": ["truyen-thong", "tuong-tac"],
-  "thiep-noi": ["sang", "tuong-tac"],
-  "theu-tay": ["sang", "truyen-thong", "tuong-tac"],
-  "men-lam": ["sang", "truyen-thong"],
-  "hy-khoi": ["truyen-thong"],
-  "vuon-trang": ["sang"],
+  "trau-cau": ["truyen-thong", "tuong-tac"],
   "thap-ly": ["tuong-tac"],
   "khan-voan": ["sang", "tuong-tac"],
-  "duong-ruoc-dau": ["truyen-thong", "tuong-tac"],
   "gio-lanh": ["truyen-thong", "tuong-tac"],
-  "song-hy": ["truyen-thong"],
-  "ngoc-bich": ["sang"],
 };
-const ORDERED = [...THEME_LIST].sort((a, b) => {
+// Mẫu tạm gỡ khỏi danh mục bán (giữ gói để thiệp đã bán vẫn mở được)
+const HIDDEN: string[] = [];
+const ORDERED = [...THEME_LIST].filter((t) => !HIDDEN.includes(t.id)).sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
 });

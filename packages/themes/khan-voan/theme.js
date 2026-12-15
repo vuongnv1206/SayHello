@@ -34,7 +34,9 @@ function chiaAnh(ctx) {
   const thieu = ['groom', 'bride'].filter(ten => !o[ten]);
   if (con.length >= thieu.length) for (const ten of thieu) o[ten] = con.shift() || '';
   if (!o.thanks && con.length > 1) o.thanks = con.pop();
-  return { ...o, album: con };
+  const tamAnh = [...(con)];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { ...o, xen, album: tamAnh };
 }
 
 /* ---------- Hai người và gia đình ---------- */
@@ -303,6 +305,12 @@ const bang = (id, name, themeColor, swatch, [ngoc, nga, phan, hong, dam, muc, va
   },
 });
 
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
+});
+
 export default defineTheme({
   touch: { shape: 'tim', colors: ['#d98a94', '#f3c6c6', '#c9a04e'] },
   id: 'khan-voan',
@@ -497,6 +505,8 @@ export default defineTheme({
       },
     },
 
+    canhAnh(0),
+
     /* ===== 4. Chú rể và cô dâu ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
@@ -505,6 +515,8 @@ export default defineTheme({
         return html`${thuTu(ctx).map((vai, i) => nguoi(ctx, vai, anh[vai], i))}`;
       },
     },
+
+    canhAnh(1),
 
     /* ===== 5. Thời gian và địa điểm ===== */
     {
@@ -536,6 +548,8 @@ export default defineTheme({
         </div>` : html`<p class="kv-loi kv-troi">${ngayDu(parts(ctx.date))}${ctx.city ? ` tại ${ctx.city}` : ''}</p>`}`;
       },
     },
+
+    canhAnh(2),
 
     /* ===== 6. Lịch tháng và đếm ngược ===== */
     {

@@ -33,7 +33,9 @@ function chiaAnh(ctx) {
   groom ||= kho.shift() || '';
   bride ||= kho.shift() || '';
   if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { hero, groom, bride, thanks, album: kho };
+  const tamAnh = [...(kho)];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { hero, groom, bride, thanks, xen, album: tamAnh };
 }
 
 // Gia đình của chú rể hoặc cô dâu theo chữ "trai", "gái"; không ghi rõ bên thì theo thứ tự tên
@@ -97,7 +99,6 @@ function theoNhom(root, ctx) {
 const SON = {
   'then-vang': { mau: '#140b07', anh: 'nen-then' },
   'son-do': { mau: '#64100c', anh: 'nen-son' },
-  'canh-gian': { mau: '#3a1c0a', anh: 'nen-gian' },
 };
 const lopSon = ctx => () => SON[ctx.topic] || SON['then-vang'];
 
@@ -342,6 +343,12 @@ const chuDe = (id, name, desc, swatch, themeColor, m) => ({
   },
 });
 
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
+});
+
 export default defineTheme({
   id: 'son-mai',
   name: 'Sơn Mài',
@@ -376,7 +383,6 @@ export default defineTheme({
   topics: [
     chuDe('then-vang', 'Then và vàng', 'Sơn then nâu đen, vàng thếp, khuôn ảnh trăng tròn.', ['#140b07', '#d9a94c', '#efe6d2'], '#0a0503', { tuong: '#070302', tam: '#140b07', son: '#7c140e' }),
     chuDe('son-do', 'Son thắm', 'Nền son đỏ trên tường then, khuôn ảnh bát giác.', ['#64100c', '#ecc66c', '#140b07'], '#1c0504', { tuong: '#120403', tam: '#5c0e0a', son: '#2c0705' }),
-    chuDe('canh-gian', 'Cánh gián', 'Sơn cánh gián nâu hổ phách, khuôn ảnh cửa vòm.', ['#3a1c0a', '#e8bd62', '#8f1b12'], '#150a03', { tuong: '#150a03', tam: '#391b09', son: '#7c140e' }),
   ],
   defaults: {
     texts: {
@@ -430,6 +436,7 @@ export default defineTheme({
       render: ctx => {
         const { texts: t, main, events } = ctx;
         const chu = chuBuoi(ctx, main);
+        const { hero } = chiaAnh(ctx);
         return html`
         <div class="sm-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
           <span class="bia-ben trai" aria-hidden="true">${art('truc')}</span>
@@ -443,6 +450,7 @@ export default defineTheme({
             <div class="bia-trong">
               <div class="bia-tranh">
                 <h2 style="--dai:${coTen(ctx)}">${haiTen(ctx)}</h2>
+                ${hero ? html`<img class="bia-anh" src="${hero}" alt="" fetchpriority="high" decoding="async">` : ''}
                 <div class="buc" aria-hidden="true">${['nen', 'hac-1', 'hac-2', 'sen'].map(k => html`<span class="sm-a a-tranh-${k}"></span>`)}</div>
               </div>
               <div class="sm-phu" aria-hidden="true">${art('hy')}</div>
@@ -509,6 +517,8 @@ export default defineTheme({
       },
     },
 
+    canhAnh(0),
+
     /* ===== Chú rể và cô dâu ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
@@ -524,6 +534,8 @@ export default defineTheme({
         </div>`;
       },
     },
+
+    canhAnh(1),
 
     /* ===== Thời gian và địa điểm ===== */
     {
@@ -549,6 +561,8 @@ export default defineTheme({
         </div>`;
       },
     },
+
+    canhAnh(2),
 
     /* ===== Album: mỗi khung nhìn một tấm, mài ra theo cú lướt ===== */
     {

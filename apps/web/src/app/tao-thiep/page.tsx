@@ -9,10 +9,14 @@ import type { ThemeCategory } from "@/lib/theme-types";
 
 export const metadata: Metadata = { title: "Tạo thiệp · SayHello", robots: { index: false } };
 
-const FEATURED = ["hop-nhan", "hoa-giay", "thanh-duong", "cua-dong-duong", "la-dua", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "son-mai", "thiep-noi", "theu-tay", "men-lam", "hy-khoi", "vuon-trang", "thap-ly", "khan-voan", "duong-ruoc-dau", "gio-lanh", "song-hy", "ngoc-bich"];
+const FEATURED = ["hop-nhan", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
+
+// Mẫu tạm gỡ khỏi danh mục bán (giữ gói để thiệp đã bán vẫn mở được)
+const HIDDEN: string[] = [];
 
 export default function CreatePage() {
   const themes: ThemeChoice[] = [...THEME_LIST]
+    .filter((t) => !HIDDEN.includes(t.id))
     .sort((a, b) => {
       const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
       return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);

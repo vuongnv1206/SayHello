@@ -106,3 +106,30 @@
 - Kiểm tra: `npm test` đã đạt tại thời điểm trước sửa cuối Hộp Nhẫn; chạy lại 30 contract của ba pilot sau cập nhật đều đạt. Build, typecheck đạt. Preview từng pilot đều đạt 14/14 ca (bảng màu, viewport, form, lite, nhóm khách, nghi thức). Kết quả này không thay nghiệm thu bằng mắt.
 - Còn lại: chạy `tests/remake-pilots.mjs` với server review mới; kiểm cover-fit, API/couple/media/smoke trên bản tích hợp; kiểm full-page/chuyển động và chữ dài sau sửa cuối; làm mới poster/xem trước; soi thiết bị thật/Zalo. Ảnh screenshot cũ trong `after/` có thể trước lần đổi tên demo/sửa cuối CSS.
 - Tiếp tục bằng Node 24 đang có ở nvm (môi trường mặc định vẫn là Node 14); chạy `node tests/theme-review.mjs --serve` để xem ba mẫu. Chỉ mở rộng 19 mẫu sau phản hồi về ba pilot.
+
+## 15/12/2026 — Đợt remake VIP: kết quả và chấm điểm thật
+
+- **Đã làm lại:** Trầu Cau, Cổng Lá Dừa, Vườn Trắng (bỏ tranh vẽ máy, ảnh đôi là vai chính, mỗi mẫu một hành vi chạy xuyên thiệp: dây trầu mọc theo lướt, ghe trôi trên sóng, hoa leo hai trụ cổng vườn). Bìa mới cho Song Hỷ, Mâm Quả, Hộp Nhẫn. Thêu Tay bỏ vành tròn che người, ảnh dọc viền chỉ khâu. Thiệp Nổi bỏ nhân vật hoạt hình khi đã có ảnh thật. Thánh Đường ẩn khỏi trang chủ và trang tạo thiệp (`HIDDEN`), gói giữ để thiệp đã bán còn mở được.
+- **Engine:** thêm `anhSang` (lớp ánh sáng theo con trỏ), `.sh-dolly` (zoom chậm), token chuyển cảnh `--sh-ease-*`, `--sh-dur-*`.
+- **Chấm điểm (thang 10, VIP là 8+):** chưa mẫu nào đạt. Cao nhất 6,5 (Đầm Sen, Vườn Trắng, Trầu Cau); Lá Dừa, Biển Sớm 6; Thêu Tay 5,5; Mâm Quả/Hộp Nhẫn/Song Hỷ 5 đến 5,5; Hoa Giấy, Cửa Đông Dương, Mên Lam, Đường Rước Dâu, Ngọc Bích, Phong Thư khoảng 5; Thập Lý, Hỷ Khối 4,5; Thiệp Nổi, Sơn Mài 4. Ba lỗi chính: dùng chung một khuôn ở thân thiệp, hành vi theo chủ đề còn mỏng, chưa có ảnh vật liệu thật (giấy dó, lụa, nhung).
+- **e2e (e2e7):** lỗi còn lại đều ở mẫu basic chưa đụng tới: `lua-nga-*` (nhóm khách `?n=khong-co` hiện ghi chú; tương phản), `hy-do` (tương phản nút bìa), hành trình khách Ấm Trà, Báo Chí, Hỷ Đỏ (nút sao chép số tài khoản không hiện). Chưa đối chiếu với HEAD nên chưa biết lỗi có sẵn hay không.
+- **Chưa làm:** ảnh vật liệu thật; chuyển cảnh nối bìa với thân; Hỷ Khối và Sơn Mài (đỏ tràn cảnh); kiểm Zalo và thiết bị thật; chủ dự án duyệt.
+
+### 15/12/2026 (tối) — Hỷ Khối, Sơn Mài và dọn lỗi e2e
+- e2e đầy đủ 577/577 sau khi sửa: `lua-nga` (nhóm demo `khong-co` → `ban-be`), `am-tra`/`bao-chi`/`hy-do` (gắn `data-gift-open` cho nút mở phong bao), `hy-do` (tương phản nút bảng thông tin nhanh, nhãn album, lịch bảng Sơn Châu).
+- Hỷ Khối: bìa hai cánh cửa son khép hờ, ảnh cổng nhà lộ ngay từ đầu thay vì bị cửa che kín; mở thì cánh trượt hẳn ra. Bỏ hoạt ảnh opacity của form để đo tương phản không bị lệch giữa chừng. 14/14 preview, contract 11/11. **Vẫn chấm 5/10**: khung thân trang chưa khác công thức chung.
+- Sơn Mài (signature): đã có hành vi riêng (mài lớp sơn để lộ ảnh). Khi khách có ảnh, bìa đã ẩn tranh bóng người mặc định. Chưa làm lại; cần chụp trạng thái có ảnh thật rồi mới quyết định sửa gì. Giữ điểm 4/10.
+- Thêu Tay: bỏ hoa thêu đỏ ở góc các nền đậm.
+
+### 15/12/2026 (đêm) — Chủ dự án chốt xoá mẫu
+- Xoá **Song Hỷ**, **Hoa Giấy** (gộp ý vào Cửa Đông Dương) và cả hạng **basic** (7 mẫu: Ấm Trà, Báo Chí, Cuộn Phim, Hỷ Đỏ, Lụa Ngà ×3). Còn **20 mẫu premium/signature**. `packages/themes-standard/` xoá; `packages/standard-kit/` giữ khung bố cục, `STANDARD_CATALOG` trống. Bản sao lưu ngoài repo: scratchpad `backup-basic/`; mọi thứ khác còn trong git HEAD.
+- Thêm primitive `canhCuon` (cảnh điện ảnh theo cuộn) và áp cho Trầu Cau, Lá Dừa, Vườn Trắng.
+- Chưa xác nhận: Thập Lý, Biển Sớm, Thánh Đường, Thiệp Nổi còn yếu, chờ chủ dự án quyết.
+- Smoke test chạy trên server cũ báo "4 lỗi" chưa rõ chi tiết; cần chạy lại trên bản mới.
+- **Hoàn lại ba pilot 14/12** (Hộp Nhẫn, Mâm Quả, Đầm Sen) về bản `d6c8440`. Bản pilot bỏ mất vật chủ đề (hộp nhẫn thành khung tròn, mâm quả thành áo dài trên mắc, đầm sen mất bông sen lớn) nên "xấu hơn standard, không liên quan chủ đề" (chủ dự án 15/12). Bài học: mẫu premium phải giữ vật chủ đề ở bìa; không thay vật bằng ảnh/khung chung.
+- **Lọc còn 11 mẫu (giữ lại Sơn Mài theo lời chủ dự án sau đó) (chủ dự án, 15/12/2026):** giữ Giờ Lành 7.5, Khăn Voan 7, Phong Thư 7, Cửa Đông Dương 6.5, Hộp Nhẫn 6.5, Thập Lý 6.5, Đầm Sen 6.5, Biển Sớm 6, Mâm Quả 6, Trầu Cau 6. Xoá Mên Lam, Đường Rước Dâu, Vườn Trắng, Thêu Tay, Lá Dừa, Hỷ Khối, Sơn Mài, Ngọc Bích, Thiệp Nổi, Thánh Đường (5–5.5 và dưới). Sao lưu ngoài repo: scratchpad `backup-removed-10/`. ID dùng trong test thay `hy-khoi` → `gio-lanh`.
+- **Xoá bảng màu/topic cringe:** Cánh gián (Hỷ Khối, Sơn Mài) và Huyết dụ (Hỷ Khối); cả hai mẫu này sau đó bị xoá.
+- Hộp Nhẫn: đang dựng cảnh điện ảnh (camera vào hộp, tròng nhẫn mở thành ảnh) — **chưa hoàn tất**, ảnh tròng chưa hiện đúng khi cuộn.
+- **Sơn Mài remake tiết chế (15/12):** giữ sơn then đen, đôi hạc vỏ trứng và cơ chế mài sơn; bỏ lá vàng nứt ở khung/lịch/đếm ngược, hoa góc, viền ngọc, ô lục giác. Lịch và đếm ngược dùng vỏ trứng, một nét vàng mảnh; nút gửi lời chúc màu vàng phẳng. 10/10 preview, contract 4/4. Chưa làm cảnh ghim điện ảnh cho mẫu này.
+- **Kiểm tra 15/12 đêm (11 mẫu):** e2e đầy đủ **224/224** (server do e2e tự dựng), `npm test` (137/97/31), `lint`, `typecheck`, `npm run build` đạt; smoke 136 ca đạt (một lần Chromium crash giữa chừng ở son-mai lite, chạy lại 3 mẫu cuối đạt). Chưa kiểm Zalo/thiết bị thật, chưa commit.
+- Sửa sau khi hoàn lại ba pilot: Hộp Nhẫn (màu chữ tên thẻ cảnh điện ảnh, nền bìa đặc), Đầm Sen (vòng đếm ngược nền đặc, nhãn bảng đêm, accent tím mận → hồng gạch), Mâm Quả (chữ 13px).

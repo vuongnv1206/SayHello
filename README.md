@@ -7,7 +7,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ```text
 apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/     Bộ máy thiệp (JS thuần, không React)
-packages/themes/     22 mẫu Claude đã duyệt chất lượng cao cấp
+packages/themes/     11 mẫu Claude giữ lại (cao cấp)
 packages/themes-standard/ 3 mẫu Codex/Antigravity đang hoàn thiện
 packages/standard-kit/ 3 mẫu Lụa Ngà dùng layout và topic chung
 packages/themes-wip/ 18 mẫu chưa tích hợp; không quét vào danh mục
@@ -19,43 +19,25 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (29)
+## Mẫu thiệp (11)
 
 Đang [remake sâu 22 mẫu gốc](docs/de-xuat/remake-22-mau.md), bắt đầu Mâm Quả, Đầm Sen và Hộp Nhẫn. Đây là công việc đang triển khai, chưa phải 22 mẫu đã nghiệm thu lại. Review độc lập: `node tests/theme-review.mjs --serve`; ghi nhận hiện trạng: `node tests/theme-review.mjs --capture test-results/remake/before`.
 
-Cả 29 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(17 mẫu chưa tích hợp đang được thiết kế lại; `packages/themes-wip/` còn giữ bản làm việc đã tích hợp nguồn local.)*
+Cả 11 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(17 mẫu chưa tích hợp đang được thiết kế lại; `packages/themes-wip/` còn giữ bản làm việc đã tích hợp nguồn local.)*
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
-| Thiệp Cưới Giấy Ngà `bao-chi` | Mở nếp thiệp; ấn phẩm cưới, ảnh lớn và phong bao | `giay-bao`, `vogue-do`, `monochrome` |
-| Cuộn Phim `cuon-phim` | Kéo cuộn phim 35mm; khung phim và minh hoạ cưới | `ho-phach`, `re-oliu`, `den-trang` |
-| Hỷ Đỏ `hy-do` | Mở thiệp song hỷ; lụa đỏ và hoa nét vàng | `hy-do`, `ruou-vang`, `son-chau` |
-| Ấm Trà `am-tra` | Nghiêng ấm, mở lời mời; phong bao mừng cưới | `tra-sen`, `bach-tra`, `hong-tra` |
 | Biển Sớm `bien-som` | Chạm để mở, nắng dâng và voan vén ra | `binh-minh`, `ngoc-bich`, `hoang-hon` |
 | Ô Cửa Đông Dương `cua-dong-duong` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
 | Đầm Sen `dam-sen` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
-| Đường Rước Dâu `duong-ruoc-dau` | Bản đồ bung nếp, xe hoa chạy | `son-kem`, `reu-co`, `man-do` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
-| Hiên Hoa Giấy `hoa-giay` | Kéo mở cửa hiên hoa giấy | `nang-hoi-an`, `xom-hoa-cam`, `hien-hoa-trang` |
 | Hộp Nhẫn Nhung `hop-nhan` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` |
-| Hỷ Khối `hy-khoi` | Mở cổng son thếp vàng | `son-son`, `huyet-du`, `canh-gian` |
 | Khăn Voan `khan-voan` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
-| Cổng Lá Dừa `la-dua` | Chạm để mở, rèm lá dừa tách sang hai bên | `dua-non`, `nuoc-lon`, `nang-vang` |
 | Mâm Quả `mam-qua` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
-| Men Lam `men-lam` | Xoay đĩa, nét lam loang dần | `lam-co`, `men-ngoc`, `men-nau` |
-| Thanh Lịch Ngọc Bích `ngoc-bich` | Mở khung đôi thanh lịch | `ngoc-bich`, `xanh-than`, `hong-tram` |
+| Trầu Cau `trau-cau` | Chạm để mở, ảnh đôi trọn màn hình, dây trầu mảnh mọc theo trang | `ngoc-non`, `mam-dong`, `luc-kham` |
 | Phong Thư `phong-thu` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
-| Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do`, `canh-gian` |
-| Song Hỷ Gốc `song-hy` | Tách tấm thiệp đỏ làm đôi | `do-vang`, `ruou-vang`, `do-cam` |
-| Thánh Đường `thanh-duong` | Chạm để mở cửa và bước vào thánh đường | `troi-xanh`, `xo-thom`, `sam-panh` |
 | Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
-| Thêu Tay `theu-tay` | Kéo kim, hoa thêu quanh khung | `lua-nga`, `lua-dao`, `lua-xanh` |
-| Thiệp Nổi `thiep-noi` | Lật bìa, cảnh cưới dựng nổi | `nang-mai`, `hong-gach`, `troi-trong` |
-| Trầu Cau `trau-cau` | Chạm để mở cơi trầu, lá xoè quạt | `ngoc-non`, `mam-dong`, `luc-kham` |
-| Vườn Trắng `vuon-trang` | Cổng vườn mở ra | `vuon-xanh`, `chieu-hong`, `dem-lam` |
-| Lụa Ngà · Tạp Chí `lua-nga-tap-chi` | Mở trang bìa tạp chí | `lua-nga`, `xanh-da`, `than-chi` |
-| Lụa Ngà · Cổ Điển `lua-nga-co-dien` | Mở hai cánh thiệp | `lua-nga`, `xanh-da`, `than-chi` |
-| Lụa Ngà · Thanh Lịch `lua-nga-thanh-lich` | Mở khung đôi thanh lịch | `lua-nga`, `xanh-da`, `than-chi` |
+| Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do` |
 
 ## Chạy và kiểm thử
 
@@ -113,7 +95,7 @@ Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để 
 - `TASKS.md` — Việc đang mở, thứ tự ưu tiên và tiêu chí hoàn thành.
 - `PROGRESS.md` — Hiện trạng, kết quả kiểm thử và lịch sử các cột mốc.
 - `CHI-DAO.md` — Trang điều hướng tới bộ 6 tài liệu chuẩn.
-- `TEMPLATES-AND-TOPICS.md` — Danh mục 28 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
+- `TEMPLATES-AND-TOPICS.md` — Danh mục 11 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
 - `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu mới, chuyển động, thiệp báo hỷ và kiểm thử.
 - `CLAUDE-HANDOFF.md` — Mục lục nhanh cho tác tử làm việc trên kho mã.
 - `de-xuat/` — Tư liệu brainstorm lịch sử và đề xuất mở rộng sản phẩm.
@@ -127,7 +109,7 @@ Chỉ sửa bản chính trong `packages/themes/<id>/` (Claude/Cao cấp) hoặc
 - Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
 - Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
 - Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
-- Giá dùng nguồn duy nhất `theme.tier`: **6 basic / 22 premium** (28 mẫu hiện hành); `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
+- Giá dùng nguồn duy nhất `theme.tier`: **10 premium/signature, không còn mẫu basic** (chủ dự án bỏ hạng basic 15/12/2026); `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
 - Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
 - Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.
 
@@ -135,8 +117,8 @@ Chỉ sửa bản chính trong `packages/themes/<id>/` (Claude/Cao cấp) hoặc
 
 | Bộ | Nguồn thực hiện | Thư mục chính | Giá | Trạng thái |
 |---|---|---|---|---|
-| Cao cấp | Claude, 22 mẫu chủ dự án đã duyệt | `packages/themes/` | `premium` → `PRICE_PER_PREMIUM_INVITE` | Giữ bộ 22 mẫu gốc |
-| Tiêu chuẩn | Codex / Antigravity, 6 mẫu hiện tại | `packages/themes-standard/` + `packages/standard-kit/` | `basic` → `PRICE_PER_INVITE` | Không gộp với bộ Claude; cần hoàn thiện ảnh và kiểm tra tích hợp |
+| Cao cấp | Claude, 11 mẫu chủ dự án giữ lại | `packages/themes/` | `premium`/`signature` → `PRICE_PER_PREMIUM_INVITE` | Lọc từ 22 xuống 11 (15/12/2026; giữ thêm Sơn Mài theo chủ dự án) |
+| Tiêu chuẩn | Đã bỏ hết 7 mẫu (Ấm Trà, Báo Chí, Cuộn Phim, Hỷ Đỏ, Lụa Ngà ×3) | `packages/standard-kit/` (chỉ còn khung bố cục, catalog trống) | `basic` → `PRICE_PER_INVITE` | Chủ dự án chốt xoá 15/12/2026; dựng lại khi cần |
 | Đang làm | Các mẫu chưa đạt | `packages/themes-wip/` | Không niêm yết | Không quét vào danh mục bán |
 
 Giá Premium phải lớn hơn giá tiêu chuẩn. Phong cách Thanh lịch/Đặc sắc là bộ lọc thẩm mỹ, tách khỏi bộ sản phẩm và mức giá. ID/URL cũ giữ nguyên khi chuyển thư mục.

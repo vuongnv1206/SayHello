@@ -30,7 +30,7 @@ write(join(dir, 'package.json'), JSON.stringify({
   exports: { '.': './theme.js', './demo.json': './demo.json' }, dependencies: { '@sayhello/engine': '*' },
 }, null, 2) + '\n');
 
-const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'hy-khoi', 'demo.json'), 'utf8'));
+const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'gio-lanh', 'demo.json'), 'utf8'));
 Object.assign(demo, {
   slug: `demo-${id}`,
   music: `/assets/music/${track}.mp3`,

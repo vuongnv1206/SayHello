@@ -188,7 +188,7 @@ try {
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 404);
   });
   await step('lời cảm ơn Ngọc Bích dùng đúng tên/thứ tự, kể cả tên chứa ký tự HTML', async () => {
-    for (const theme of ['ngoc-bich']) {
+    for (const theme of ['gio-lanh']) {
       for (const order of ['groom-first', 'bride-first']) {
         const errors = [];
         const capture = message => { if (message.type() === 'error') errors.push(message.text()); };

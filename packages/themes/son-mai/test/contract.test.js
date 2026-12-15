@@ -18,7 +18,7 @@ test('son-mai contract: required features are placed in scenes, cover opens fast
   assert.ok(theme.gateMs <= 900);
   assert.ok(theme.moment?.verbLabel);
   assert.ok(theme.tagline);
-  assert.ok(theme.palettes.length >= 3);
+  assert.ok(theme.palettes.length >= 2);
 });
 
 test('renderDocument: every palette, stripped optional data, XSS and prototype keys', () => {

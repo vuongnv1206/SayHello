@@ -16,6 +16,8 @@ export { hoverFx, burst } from './hover.js';
 export { touchFx, TOUCH_SHAPES } from './touch.js';
 export { depth25d } from './depth25d.js';
 export { foilFx } from './foil.js';
+export { anhSang, LIGHT_TONES } from './light.js';
+export { canhCuon } from './canh-cuon.js';
 export { sanitizeKeepsake, KEEPSAKE_STAMPS } from './keepsake.js';
 export { noiCanh } from './handoff.js';
 export { renderDocument } from './render.js';

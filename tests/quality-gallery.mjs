@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {discoverThemes} from './e2e/lib/registries.mjs';
 const catalog=await discoverThemes(),premium=catalog.filter(t=>t.tier==='premium'),standard=catalog.filter(t=>t.tier==='basic');
-assert.equal(premium.length,22);
+assert.equal(premium.length,11);
 const browser=await chromium.launch();
 try{for(const width of [390,1440]){
  const page=await browser.newPage({viewport:{width,height:900}});await page.goto('http://localhost:3000/');

@@ -47,7 +47,9 @@ export function chiaAnh(ctx) {
   const groom = lay(ctx.img('groom', 1));
   const bride = lay(ctx.img('bride', 2));
   const thanks = lay(ctx.img('thanks', ctx.album.length - 1));
-  return { hero, groom, bride, thanks, album: [...new Set(ctx.album)].filter(s => !daDung.has(s)).slice(0, 12) };
+  const tamAnh = [...([...new Set(ctx.album)].filter(s => !daDung.has(s)).slice(0, 12))];
+  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  return { hero, groom, bride, thanks, xen, album: tamAnh };
 }
 
 /* ---------- Nét vẽ (chuỗi tĩnh tự dựng) ---------- */
@@ -321,6 +323,12 @@ function cungGio(ds) {
   </svg>`;
 }
 
+// Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
+const canhAnh = i => ({
+  id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
+  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
+});
+
 export default defineTheme({
   touch: { shape: 'canh', colors: ['#f6a58f', '#ffd37a', '#ffe9e0'] },
   id: 'gio-lanh',
@@ -536,6 +544,8 @@ export default defineTheme({
       mount(el, ctx) { hien(el, ctx); },
     },
 
+    canhAnh(0),
+
     /* ===== 4. Chú rể, cô dâu và hai nhà ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
@@ -546,6 +556,8 @@ export default defineTheme({
       },
       mount(el, ctx) { hien(el, ctx); },
     },
+
+    canhAnh(1),
 
     /* ===== 5. Thời gian và địa điểm: mặt trời trên cung giờ ===== */
     {
@@ -613,6 +625,8 @@ export default defineTheme({
         chon(buoiMoi(ctx, nut));
       },
     },
+
+    canhAnh(2),
 
     /* ===== 6. Ngày cưới: lịch và đếm ngược ===== */
     {

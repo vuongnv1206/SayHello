@@ -39,7 +39,7 @@ const json = { 'Content-Type': 'application/json', Origin: BASE };
 const newestLink = email => gateway.outbox.findLast(m => m.email === email).link;
 
 const form = (slug, over = {}) => ({
-  slug, theme: 'hy-khoi', palette: '', published: true, groom: 'Nhật Minh', bride: 'Thanh Trúc', city: 'Huế',
+  slug, theme: 'gio-lanh', palette: '', published: true, groom: 'Nhật Minh', bride: 'Thanh Trúc', city: 'Huế',
   events: [{ title: 'Lễ thành hôn', date: '2027-10-24T09:00', venue: 'Tư gia nhà gái', address: '' }, { title: 'Tiệc cưới', date: '2027-10-24T17:30', venue: 'Nhà hàng Bên Sông', address: '12 Lê Lợi' }],
   main: 1, accounts: [{ who: 'Chú rể', bankCode: 'VCB', number: '0000000000', name: 'Doan Nhat Minh' }, { who: 'Cô dâu', bankCode: '', number: '', name: '' }],
   ...over,
@@ -115,8 +115,8 @@ try {
       assert.deepEqual(visibleIds, catalog.filter(entry => entry.tier === tier).map(entry => entry.id).sort(), `Bộ lọc ${title} phải theo phân hạng từng mẫu`);
     }
     await quality.getByRole('button', { name: /^Tất cả hạng/ }).click();
-    await ownerPage.locator('input[name=theme][value=hy-khoi]').waitFor({ state: 'attached' });
-    await ownerPage.locator('label:has(input[name=theme][value=hy-khoi])').click();
+    await ownerPage.locator('input[name=theme][value=gio-lanh]').waitFor({ state: 'attached' });
+    await ownerPage.locator('label:has(input[name=theme][value=gio-lanh])').click();
     await ownerPage.fill('#groom', 'Nhật Minh');
     await ownerPage.fill('#bride', 'Thanh Trúc');
     await ownerPage.fill('#t0', 'Tiệc cưới');
@@ -130,7 +130,7 @@ try {
     await ownerPage.getByText('Nhật Minh & Thanh Trúc').waitFor();
     await shot(ownerPage, 'quan-ly');
     const [row] = await rows("select slug, theme, published, accepting, content->'groom'->>'short' as groom from public.invitations where owner_id is not null");
-    assert.deepEqual(row, { slug: 'nhat-minh-thanh-truc', theme: 'hy-khoi', published: true, accepting: true, groom: 'Nhật Minh' });
+    assert.deepEqual(row, { slug: 'nhat-minh-thanh-truc', theme: 'gio-lanh', published: true, accepting: true, groom: 'Nhật Minh' });
   });
 
   await step('địa chỉ trùng, dữ liệu sai và yêu cầu từ trang khác đều bị từ chối', async () => {
@@ -177,7 +177,7 @@ try {
     const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
     const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
     const page = await guest.newPage();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
         headers: json,
         data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },
@@ -215,7 +215,7 @@ try {
     };
     const anHoi = { title: 'Lễ ăn hỏi', date: '2027-02-01T09:00', venue: 'Tư gia nhà gái', address: 'Huế' };
     const trangThai = async path => (await guest.request.get(`${BASE}/t/thiep-moi/${path}`)).status();
-    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'hy-khoi', 'vuon-trang', 'thap-ly', 'khan-voan', 'duong-ruoc-dau', 'gio-lanh', 'song-hy', 'son-mai', 'thiep-noi', 'theu-tay', 'men-lam', 'bien-som', 'trau-cau', 'hop-nhan', 'hoa-giay', 'thanh-duong', 'cua-dong-duong', 'la-dua']) {
+    for (const theme of ['mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
       await luu(theme, content.events);
       assert.equal(await trangThai('an-hoi/'), 404, `${theme}: chưa khai lễ ăn hỏi`);
       await luu(theme, [anHoi, ...content.events.map((e, i) => ({ ...e, main: i === 0 }))].slice(0, 4));
