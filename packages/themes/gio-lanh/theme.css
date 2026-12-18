@@ -428,6 +428,19 @@ html.sh-locked .theme-gio-lanh .sh-scene { visibility: hidden; }
 /* Cung giờ: mặt trời mọc từ chân trời tới giờ lễ */
 .theme-gio-lanh .sh-cho.x-cung { opacity: 1; translate: none; }
 .theme-gio-lanh .x-cung.sh-hien .gl-kim { transition: transform 1.5s cubic-bezier(.45, 0, .2, 1) .15s; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="lite"]) .theme-gio-lanh .gl-selected.sh-hien .gl-kim {
+    transition: transform var(--flight) cubic-bezier(.22,.65,.25,1);
+  }
+  html:not([data-motion="lite"]) .theme-gio-lanh .gl-dong-ho.sh-hien .gl-mat-troi::before {
+    animation: gl-sunrise 1.8s ease-out both;
+  }
+  html:not([data-motion="lite"]) .theme-gio-lanh .gl-diem.dang {
+    animation: gl-halo .5s ease-out var(--flight,1.65s);
+  }
+}
+@keyframes gl-sunrise { from { transform: rotate(-45deg) scale(.75); } to { transform: rotate(0) scale(1); } }
+@keyframes gl-halo { from { stroke-width: 2; } 50% { stroke-width: 17; stroke-opacity: .5; } to { stroke-width: 2; stroke-opacity: 0; } }
 .theme-gio-lanh .x-cung.sh-cho:not(.sh-hien) .gl-kim { transform: rotate(-178deg); transition-duration: .3s; }
 /* Tờ lịch: dấu ngày cưới nở ra sau cùng */
 .theme-gio-lanh .gl-to-lich.sh-cho .is-day i { transition: scale .6s cubic-bezier(.3, 1.7, .5, 1) .55s, rotate .9s var(--luc) .55s; }

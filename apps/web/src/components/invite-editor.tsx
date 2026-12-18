@@ -389,7 +389,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
       <section aria-labelledby="h-mau">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Phân hạng chất lượng">
-          {([['all','Tất cả hạng'],['signature','Signature'],['premium','Cao cấp'],['basic','Tiêu chuẩn']] as const).map(([id,title]) => (
+          {([['all','Tất cả hạng'],['signature','VIP'],['premium','Premium'],['basic','Standard']] as const).map(([id,title]) => (
             <button key={id} type="button" aria-pressed={qualityTier === id} onClick={() => setQualityTier(id)} className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[14px] ${qualityTier === id ? 'border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]' : 'border-[#F4EDE1]/20 text-[#C9BCA6]'}`}>
               {title} ({id === 'all' ? themes.length : themes.filter(t => t.tier === id).length})
             </button>
@@ -451,7 +451,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
                 <span className={`mt-2.5 block px-1 pb-1 text-[14px] font-medium leading-tight ${active ? "text-[#D9A86C]" : "text-[#F4EDE1]"}`}>
                   {t.name}
                 </span>
-                <span className="block px-1 pb-2 text-[13px] text-[#C9BCA6]">{t.tier === 'premium' ? 'Cao cấp' : 'Tiêu chuẩn'}</span>
+                <span className="block px-1 pb-2 text-[13px] text-[#C9BCA6]">{t.tier === 'signature' ? 'VIP' : t.tier === 'premium' ? 'Premium' : 'Standard'}</span>
                 <span
                   aria-hidden="true"
                   className={`absolute right-3.5 top-3.5 grid h-6 w-6 place-items-center rounded-full bg-[#D9A86C] text-[13px] font-bold text-[#1A140F] shadow-md ${active ? "" : "hidden"}`}

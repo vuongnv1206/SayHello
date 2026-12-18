@@ -474,6 +474,11 @@ export default defineTheme({
           if (ctx.reduced) return ctx.open();
           if (dang || ctx.opened) return;
           dang = true;
+          if (document.documentElement.dataset.glEdition === 'standard') {
+            el.classList.add('gl-quick-open');
+            setTimeout(() => ctx.open(), 460);
+            return;
+          }
           const r = (e?.currentTarget || cua).getBoundingClientRect();
           const x = e?.clientX || r.left + r.width / 2, y = e?.clientY || r.top + r.height / 2;
           burst(ctx, x, y, { colors: MAU, count: 22, size: 10, spread: 150 });
@@ -608,7 +613,15 @@ export default defineTheme({
         const nut = [...el.querySelectorAll('.gl-chon button')], the = [...el.querySelectorAll('.gl-buoi')];
         const ho = el.querySelector('.gl-dong-ho'), gio = el.querySelector('.gl-tam-gio'), le = el.querySelector('.gl-tam-le');
         if (!nut.length) return;
+        let current;
         const chon = b => {
+          if (current === b) return;
+          if (current && !ctx.reduced) {
+            const travel = Math.abs(Number(current.dataset.goc) - Number(b.dataset.goc));
+            ho.style.setProperty('--flight', Math.round(Math.min(950, 360 + travel * 6)) + 'ms');
+            ho.classList.add('gl-selected');
+          }
+          current = b;
           ho.style.setProperty('--goc', b.dataset.goc);
           gio.textContent = b.dataset.gio;
           le.textContent = b.dataset.le;

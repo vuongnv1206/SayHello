@@ -55,7 +55,7 @@ export function EffectsShowcase({
 
   const TIER_CARDS = [
     {
-      name: "Tiêu chuẩn",
+      name: "Standard",
       price: prices.standard,
       badge: "Thanh lịch & Nhanh gọn",
       items: [
@@ -65,23 +65,23 @@ export function EffectsShowcase({
       ],
     },
     {
-      name: "Cao cấp",
+      name: "Premium",
       price: prices.premium,
       badge: "Phổ biến nhất",
       highlight: true,
       items: [
-        "Đầy đủ tính năng gói Tiêu chuẩn",
+        "Đầy đủ tính năng gói Standard",
         "AI tách nền 1 chạm + Ảnh chiều sâu 2.5D",
         "Ánh kim / Ép nhũ phản quang theo góc nghiêng",
         "Chọn đoạn điệp khúc & nhạc fade-in khi mở bìa",
       ],
     },
     {
-      name: "Signature",
+      name: "VIP",
       price: prices.signature,
       badge: "Đỉnh cao nghệ thuật",
       items: [
-        "Đủ bộ hiệu ứng Cao cấp + WebGL / 3D riêng",
+        "Đủ bộ hiệu ứng Premium + WebGL / 3D riêng",
         "Khách ký tên tay SVG & đóng dấu lưu niệm",
         "In chữ ký & dấu triện vào Sổ Lưu Bút PDF",
       ],
@@ -153,7 +153,7 @@ export function EffectsShowcase({
         <div className="flex flex-col justify-between rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">03 · Signature</span>
+              <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">03 · VIP</span>
               <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Ký tên lưu niệm</h3>
             </div>
             <button

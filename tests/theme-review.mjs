@@ -22,6 +22,12 @@ const types = { '.css':'text/css', '.js':'text/javascript', '.json':'application
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   const send = (code, type, body) => { res.writeHead(code, {'Content-Type':type}); res.end(body); };
+  const studio = join(root,'docs/collections/design-briefs/full');
+  const files = {'/gio-lanh/':'tiers.html','/tiers.css':'tiers.css','/tiers.js':'tiers.js','/tranh.png':'tranh.png'};
+  if(Object.hasOwn(files,url.pathname)){
+    const file = files[url.pathname];
+    return send(200,types[extname(file)] || 'text/html; charset=utf-8',readFileSync(join(studio,file)));
+  }
   const match = /^\/demo\/([^/]+)\/$/.exec(url.pathname);
   if (match && entries.has(match[1])) {
     const {id, theme, demo} = entries.get(match[1]);
@@ -35,7 +41,12 @@ const server = http.createServer((req,res) => {
     if (fixture === 'bride-first') data.order = 'bride-first';
     if (fixture === 'two-photos') data.images = {album:[demo.images.hero,demo.images.bride]};
     if (fixture === 'duplicate') data.images = {hero:demo.images.hero,groom:demo.images.hero,bride:demo.images.hero,thanks:demo.images.hero,album:[demo.images.hero,demo.images.bride,demo.images.hero]};
-    return send(200,'text/html; charset=utf-8',renderDocument(theme,data,{assetBase:`/_e/themes/${id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined}));
+    let html = renderDocument(theme,data,{assetBase:`/_e/themes/${id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    const edition=url.searchParams.get('edition');
+    if(id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
+      html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);
+    }
+    return send(200,'text/html; charset=utf-8',html);
   }
   if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review 22 mẫu</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
   if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
@@ -46,7 +57,7 @@ const server = http.createServer((req,res) => {
   }
   send(404,'text/plain','Not found');
 });
-await new Promise(ok=>server.listen(mode==='--serve'?4318:0,'127.0.0.1',ok));
+await new Promise(ok=>server.listen(mode==='--serve'?Number(process.env.REVIEW_PORT || 4318):0,'127.0.0.1',ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 console.log(base);
 if (mode === '--capture') {

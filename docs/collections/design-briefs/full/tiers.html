@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giờ Lành · Ba trải nghiệm</title>
+<style>body{background:#f6efdf;color:#57271d;text-align:center;margin:0;font:16px/1.5 Georgia}main{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:12px}article{width:min(390px,100%)}iframe{width:100%;border:none;height:78svh;background:#52180e}a{color:inherit;font-size:23px}select,button{font:15px system-ui;padding:10px;border:1px solid #965b38;background:transparent;color:inherit}p{margin:6px auto 12px}button{cursor:pointer}</style>
+<h1>Giờ Lành</h1><p>Bản thử · Chọn tên để xem riêng</p><select aria-label="Bảng màu"><option value="nang-mat">Nắng mật</option><option value="son-tham">Son thắm</option><option value="dao-phai">Đào phai</option></select> <button>Mở cả ba thiệp</button><main></main>
+<script>
+const color=document.querySelector('select')
+function draw(open=false){
+ document.querySelector('main').innerHTML=['Standard','Premium','VIP'].map((name,i)=>{
+ const url='/demo/gio-lanh/?edition='+name.toLowerCase()+'&topic='+color.value+(open?'&open=1':'')
+ return '<article><a href="'+url+'">'+name+' ↗</a><p>'+['Lời mời đôi mình, đồng hồ và album','Thêm bộ tranh và lời riêng của hai người','Thêm cảnh cuộn và ánh sáng theo giờ lễ'][i]+'</p><iframe title="'+name+'" src="'+url+'"></iframe></article>'
+ }).join('')
+}
+draw()
+color.onchange=()=>draw()
+document.querySelector('button').onclick=()=>draw(true)
+</script></html>

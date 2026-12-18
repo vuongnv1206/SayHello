@@ -1,0 +1,25 @@
+// Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
+const profiles: Record<string, string> = {
+  "bien-som": "hiện đại xanh biển trắng ảnh ngoài trời bãi biển resort sóng",
+  "cua-dong-duong": "hoài cổ xanh ngọc kem áo dài tư gia sân vườn mở cửa",
+  "dam-sen": "truyền thống hồng xanh lá áo dài ngoài trời hồ sen hoa nở",
+  "gio-lanh": "truyền thống đỏ vàng áo dài tư gia gia tiên xoay mặt trời",
+  "hop-nhan": "sang trọng xanh đậm vàng chân dung studio khách sạn mở hộp",
+  "khan-voan": "lãng mạn hồng trắng chân dung studio nhà hàng vén voan",
+  "mam-qua": "truyền thống đỏ vàng áo dài tư gia ăn hỏi mở tráp",
+  "phong-thu": "cổ điển xanh lam trắng chân dung nhà hàng mở thư",
+  "son-mai": "mỹ nghệ đen vàng ảnh tối studio đại sảnh mài tranh",
+  "thap-ly": "sang trọng đỏ rượu vàng ảnh đêm khách sạn tiệc tối rót ly",
+  "trau-cau": "truyền thống xanh lá áo dài tư gia sân vườn rước dâu",
+}
+
+function normalize(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d")
+}
+
+export function matchesTheme(item: {id: string; name: string; tagline: string; variants: {name: string}[]}, query: string) {
+  const motion = ["khan-voan", "son-mai", "thap-ly", "gio-lanh"].includes(item.id)
+    ? "chuyển động nổi bật" : "chuyển động nhẹ"
+  const text = normalize([item.name, item.tagline, profiles[item.id], motion, ...item.variants.map(v => v.name)].join(" "))
+  return normalize(query).trim().split(/\s+/).every(word => text.includes(word))
+}

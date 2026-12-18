@@ -1,0 +1,78 @@
+.gl-story{background:var(--gl-kem);color:var(--gl-nau);padding:64px 6%;text-align:center}
+.gl-story h2,.gl-story figcaption{font:italic 36px/1.2 Georgia,serif;color:var(--gl-nau)}
+.gl-story p{max-width:34ch;margin:18px auto;font:18px/1.6 Georgia,serif}
+.gl-diptych{max-width:750px;margin:40px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}
+.gl-diptych figure{margin:0}.gl-diptych figcaption{font-size:28px;margin-top:20px}
+.gl-paint{background:url(/tranh.png) 0 0/201% 201%;aspect-ratio:1;outline:1px solid var(--gl-mat);outline-offset:5px}
+.gl-paint.tea{background-position:left bottom;border-radius:50% 50% 0 0}
+.gl-paint.walk{background-position:right bottom;border-radius:50% 50% 0 0}
+.gl-passage{--open:1;--travel:1;--sign:1;--rise:0;background:var(--gl-nau);height:255svh}
+.gl-stage{height:100svh;position:sticky;top:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(var(--gl-nau),var(--gl-son) 48%,var(--gl-nau))}
+.gl-theatre{position:relative;width:min(100%,60svh);height:100%;isolation:isolate}
+.gl-window{position:absolute;top:43%;left:50%;width:81%;aspect-ratio:1;translate:-50% -50%;scale:calc(.92 + .18 * var(--open));perspective:850px}
+.gl-window .kiss,.leaf,.ring,.gl-day,.gl-sky,.gl-flight{position:absolute;inset:0;pointer-events:none}
+.gl-window .kiss{border-radius:50%;outline:none;scale:calc(.83 + .17 * var(--open))}
+.leaf{width:50%;background:url(/tranh.png) 66.666% 0/402% 201%;transform-origin:left;transform:rotateY(calc(-96deg * var(--open)));border:1px solid var(--gl-mat);border-radius:999px 0 0 999px;box-shadow:inset -6px 0 14px #39110855;backface-visibility:hidden}
+.leaf.east{left:50%;background-position:right top;transform-origin:right;transform:rotateY(calc(96deg * var(--open)));border-radius:0 999px 999px 0}
+.ring{inset:-3%;border:3px double var(--gl-mat-sang);border-radius:50%;outline:1px solid var(--gl-mat);outline-offset:5px;transform:rotate(calc(var(--travel) * 115deg))}
+.ring:before{content:"";position:absolute;inset:-4%;background:repeating-conic-gradient(var(--gl-mat-sang) 0 .45deg,transparent .45deg 5deg);mask:radial-gradient(closest-side,transparent 95%,black 96% 99%,transparent 100%)}
+.gl-day{overflow:hidden}
+.gl-disc{position:absolute;top:calc(17% - 4% * var(--rise));left:calc(10% + var(--travel) * 64%);width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff7cd,#ffd16b);box-shadow:0 0 42px 15px #fab95a66}
+.gl-disc:after{content:"";position:absolute;inset:-140%;border-radius:50%;background:repeating-conic-gradient(#f6c97840 0 1deg,transparent 1deg 8deg);mask:radial-gradient(transparent 24%,black 26%,transparent 70%);rotate:calc(var(--travel) * 70deg)}
+.gl-inscription{position:absolute;bottom:12%;width:100%;text-align:center;color:var(--gl-kem-sang);z-index:1}
+.gl-inscription span{display:block;letter-spacing:.12em;font:14px/2 var(--sh-font-body)}
+.gl-inscription strong{display:block;font:italic clamp(22px,7vw,34px)/1.4 var(--sh-font-display);opacity:var(--sign);translate:0 calc(20px - var(--sign) * 20px)}
+.gl-hills{position:absolute;bottom:-1px;left:-10%;width:120%;translate:calc(6% - var(--travel) * 12%) 0;opacity:.85}
+.gl-sky .cloud,.gl-sky .crane,.gl-flight .crane{position:absolute}
+.gl-sky .cloud{width:42%;left:calc(-28% + var(--travel) * 16%);top:59%}
+.gl-sky .cloud:nth-child(2){left:calc(79% - var(--travel) * 10%);top:19%;width:34%;scale:-1 1}
+.gl-sky .crane{width:24%;top:calc(12% - var(--rise) * 6%);left:calc(75% - var(--travel) * 70%);rotate:-12deg}
+.gl-sky .crane:last-child{width:19%;top:calc(16% - var(--rise) * 5%);left:calc(98% - var(--travel) * 74%)}
+.gl-flight{z-index:9;overflow:hidden;visibility:hidden}
+.gl-flight .crane{width:27%;top:46%;left:43%}
+.gl-flight .crane+ .crane{top:56%;left:60%;width:20%}
+.gl-return{height:95px;display:flex;align-items:center;justify-content:center}
+.gl-return .crane{width:100px}
+.gl-return .crane+ .crane{scale:-1 1}
+.gl-quick-open{animation:quick-gl .46s ease-in both}
+@keyframes quick-gl{to{opacity:0;transform:scale(1.04)}}
+.time-trace{fill:none;stroke:var(--gl-kem-sang);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--hour,0));opacity:0}
+@media(max-width:500px){.theme-gio-lanh #thoi-gian h2{font-size:clamp(23px,7vw,32px)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]):not([data-gl-edition=standard]) .gl-dong-ho.sh-hien .time-trace{opacity:1;transition:stroke-dashoffset var(--flight,1.5s) cubic-bezier(.22,.65,.25,1)}
+ html:not([data-motion=lite]) .gl-diptych{perspective:1000px}
+ html:not([data-motion=lite]) .gl-diptych figure.seen .gl-paint{animation:print-in 1.05s cubic-bezier(.2,.7,.2,1) both;transform-origin:left}
+ html:not([data-motion=lite]) .gl-diptych figure.seen .walk{transform-origin:right;animation-name:print-back}
+ html:not([data-motion=lite]) .gl-diptych figure.seen :is(p,figcaption){animation:ink-in .8s .35s both}
+ html:not([data-motion=lite]) .dang-mo .gl-flight{visibility:visible}
+ html:not([data-motion=lite]) .dang-mo .gl-flight .crane{animation:flight 1.35s .24s both}
+ html:not([data-motion=lite]) .dang-mo .gl-flight .crane+ .crane{animation-delay:.45s}
+ html:not([data-motion=lite]) .crane .canh-sau{transform-origin:115px 70px;animation:wing 1.6s ease-in-out infinite alternate}
+ html:not([data-motion=lite]) .gl-return.seen .crane{animation:return-gl 1.45s ease-out both}
+ html[data-gl-edition=vip]:not([data-motion=lite]) #thoi-gian{transition:background-color .9s}
+ html[data-gl-edition=vip]:not([data-motion=lite]) #thoi-gian[data-light=early]{background-color:#843921}
+ html[data-gl-edition=vip]:not([data-motion=lite]) #thoi-gian[data-light=noon]{background-color:#974221}
+ html[data-gl-edition=vip]:not([data-motion=lite]) #thoi-gian[data-light=late]{background-color:#571d1a}
+}
+@keyframes print-in{from{opacity:.1;transform:perspective(900px) rotateY(58deg) translateY(25px)}}
+@keyframes print-back{from{opacity:.1;transform:perspective(900px) rotateY(-58deg) translateY(25px)}}
+@keyframes ink-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes wing{to{transform:rotate(21deg) scaleY(.64)}}
+@keyframes flight{0%{opacity:0;transform:translate(60%,50%) scale(.5)}25%{opacity:1}100%{transform:translate(-380%,-330%) scale(1.5)}}
+@keyframes return-gl{from{opacity:0;transform:translate(120%,35%) rotate(14deg)}}
+html[data-motion=lite] .gl-passage{height:100svh}
+@media(prefers-reduced-motion:reduce){.gl-passage{height:100svh}.gl-quick-open{animation:none}}
+.gl-sky .cloud{filter:drop-shadow(0 5px 8px #38120466)}
+.gl-sky .cloud path:first-child{fill:var(--gl-mat-sang);stroke:var(--gl-mat)}
+.gl-sky .branch{position:absolute;width:37%;left:-9%;top:16%;translate:calc(-10% + var(--travel)*23%) 0;rotate:15deg}
+.gl-sky .branch:last-child{left:auto;right:-7%;top:53%;scale:-1 -1}
+.gl-inscription em{position:absolute;inset:auto 0 0;opacity:calc(1 - var(--sign));font:italic 25px/1.4 var(--sh-font-display)}
+html[data-gl-edition] .sh-roi{opacity:.42}
+html[data-gl-edition=standard] .sh-roi{display:none}
+.gl-diptych .gl-paint{box-shadow:0 9px 24px #55200022}
+.gl-story .gl-paint{overflow:hidden;position:relative}
+html:not([data-motion=lite]) .gl-diptych .seen .gl-paint:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffefa74a,transparent 70%);animation:glint 1.6s ease-out both}
+@keyframes glint{from{translate:-100%}to{translate:100%}}
+@media(prefers-reduced-motion:reduce){html .gl-diptych .gl-paint:after{display:none}}
+@media(max-aspect-ratio: 3/5){.gl-inscription{bottom:16%}}
+@media(max-height:500px){.gl-inscription strong,.gl-inscription em{font-size:18px}.gl-inscription span{font-size:11px}.gl-inscription{bottom:6%}}

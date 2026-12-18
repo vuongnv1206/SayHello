@@ -1,0 +1,15 @@
+# 18/12/2026 · Đang nghiên cứu và phác thảo
+[Quyết định](MASTER-PLAN.md) · [120 đề xuất](CATALOG.md) · [11 đánh giá](reviews/BASELINE.md) · [9 hướng thử](design-briefs/PILOT.md) · [So bìa](design-briefs/compare.html)
+
+- Cả 11 ID hiện có giữ nguyên, chưa nghiệm thu theo chuẩn mới. Đã chụp 320, 390, 1440 và phản biện ảnh tĩnh ở 390. Chưa có video, kiểm tra thiết bị thật hay đánh giá người dùng.
+- Hồng Thiệp, Thư Tay và Giờ Lành có ba phác thảo bìa mỗi mẫu. Chưa chọn hướng. Sáu mẫu khác ở mức ý tưởng. Cửa Đông Dương gác mở rộng.
+- Tiếp theo đối chiếu hình tham chiếu, thay tên dài, dựng cả thân với cùng dữ liệu, kiểm tra sáu trạng thái và bản tĩnh. Lưu quyết định trước khi code. Kiểm tra lại hình ảnh và lỗi lặp của 11 mẫu. Chưa mở các đợt 30/60/90/120.
+- Đã có bốn skill dự án, công cụ so ảnh và tìm kiếm trong gallery. Cần kiểm thử luồng web thực tế, tạo thiệp, giá và thiệp cũ trước phát hành.
+
+## Cập nhật sau vòng phác thảo
+Hồng Thiệp, Thư Tay và Giờ Lành đã có [bản tương tác toàn trang](design-briefs/full/index.html) và [phản biện](design-briefs/full/REVIEW.md). Ưu tiên bản này khi xem thay cho compare.html. Chưa duyệt phát hành.
+
+## Giờ Lành · ba hạng trên nền mẫu cũ
+- Chốt hướng ở MASTER-PLAN.md. Đây là bản thử qua máy chủ review. Với Node 24, chạy `node tests/theme-review.mjs --serve gio-lanh` rồi mở /gio-lanh/ trên địa chỉ được in ra. Có thể đặt REVIEW_PORT=4320. Không mở tiers.html trực tiếp.
+- Standard có lời mời và đồng hồ gốc. Premium thêm hai trang tranh và lời riêng. VIP thêm cảnh cuộn qua cổng đến chân dung, đổi ánh sáng theo buổi. Cả ba có album engine, ba phối màu, chưa tách SKU, chưa thay giá. Đã chỉnh nhịp đồng hồ trong theme gốc. Bản full/gio-lanh.html là nghiên cứu cũ, không dùng làm hướng chính.
+- Hồng Thiệp và Thư Tay ở full/ có thêm lời riêng và album ảnh lớn, dải chọn, vuốt, toàn màn hình. Lời và tranh minh họa trong bản thử là dữ liệu giả lập. Chưa nối trình biên tập, không tự sinh nội dung cho khách. Kiểm tra Chrome 320/390, chưa có Zalo thật.

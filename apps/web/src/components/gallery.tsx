@@ -1,6 +1,6 @@
 "use client";
 
-// Bộ sưu tập 13 mẫu trên trang chủ: lọc nhanh theo phong cách, bật xem bản Báo Hỷ, so sánh 2 mẫu cạnh nhau và nối mạch sang /tao-thiep/.
+import { matchesTheme } from "@/lib/theme-search";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Phone, useNames, type TryNamesState } from "@/components/showcase";
 import type { ThemeCategory } from "@/lib/theme-types";
@@ -37,9 +37,9 @@ const FILTERS: [FilterId, string][] = [
 ];
 
 const COLLECTION_LABELS: Record<GalleryItem["collection"], string> = {
-  standard: "Phân khúc Tiêu chuẩn",
-  premium: "Phân khúc Cao cấp",
-  signature: "Phân khúc Signature",
+  standard: "Phân khúc Standard",
+  premium: "Phân khúc Premium",
+  signature: "Phân khúc VIP",
 };
 
 export const HANDOFF_STORAGE_KEY = "sayhello:chon-mau";
@@ -149,6 +149,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
   const [announceMode, setAnnounceMode] = useState(false);
+  const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
 
@@ -158,8 +159,8 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   );
 
   const visible = useMemo(
-    () => (filter === "all" ? byCategory : byCategory.filter((t) => t.tags.includes(filter))),
-    [byCategory, filter]
+    () => byCategory.filter(t => (filter === "all" || t.tags.includes(filter)) && matchesTheme(t, search)),
+    [byCategory, filter, search]
   );
 
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
@@ -192,8 +193,11 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap gap-3" role="group" aria-label="Bộ sản phẩm và mức giá">
-        {([['all','Tất cả'],['signature','Signature'],['premium','Cao cấp'],['standard','Tiêu chuẩn']] as const).map(([id,label]) => (
+      <input type="search" value={search} aria-label="Tìm mẫu thiệp" placeholder="Tìm mẫu, màu, kiểu ảnh hoặc nơi tổ chức"
+        className="mt-8 w-full rounded-xl border border-white/30 bg-transparent px-4 py-3 text-[#F4EDE1] placeholder:text-[#C9BCA6]"
+        onChange={event => {setSearch(event.target.value);setPage(1);setShowAll(false);}} />
+      <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label="Bộ sản phẩm và mức giá">
+        {([['all','Tất cả'],['signature','VIP'],['premium','Premium'],['standard','Standard']] as const).map(([id,label]) => (
           <button key={id} type="button" aria-pressed={collection === id} onClick={() => {setCollection(id);setPage(1);setShowAll(false);}} className={`min-h-[44px] rounded-full border px-5 py-2 ${collection === id ? 'border-[#D9A86C] bg-[#D9A86C]/15 text-[#F4EDE1]' : 'border-white/20 text-[#C9BCA6]'}`}>
             {label} ({id === 'all' ? themes.length : themes.filter(t => t.collection === id).length})
           </button>
@@ -261,6 +265,11 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-3">
+        {!visible.length && <p role="status" className="col-span-full py-5 text-[#F4EDE1]">
+          Chưa có mẫu phù hợp. <button type="button" className="underline" onClick={() => {
+            setSearch(""); setCollection("all"); setCategory("all"); setFilter("all"); setPage(1);
+          }}>Xem lại tất cả mẫu</button>
+        </p>}
         {displayed.map((entry, index) => {
           const isPicked = picked.includes(entry.id);
           const demoHref = announceMode && entry.hasAnnounce ? `/demo/${entry.id}/bao-hy/` : `/demo/${entry.id}/`;
