@@ -1,12 +1,6 @@
 import { html, parts, mapUrl, ambient, rsvpForm, wishForm, wishList, calendar, qrUrl } from '@sayhello/engine';
 
 export const directions = {
-  'cua-dong-duong': ['house','family','portraits','events','album'],
-  'dam-sen': ['pond','events','portraits','family','album'],
-  'hop-nhan': ['promise','portraits','family','album','events'],
-  'khan-voan': ['veil','portraits','album','family','events'],
-  'thap-ly': ['night','events','album','portraits','family'],
-  'trau-cau': ['ritual','family','events','portraits','album'],
 };
 
 function photo(src, alt = '') {

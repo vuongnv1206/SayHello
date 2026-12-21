@@ -22,6 +22,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "son-mai-vip": ["truyen-thong", "tuong-tac"],
   "son-mai": ["truyen-thong", "tuong-tac"],
   "phong-thu": ["sang", "tuong-tac"],
+  "dam-sen-v2": ["sang", "truyen-thong"],
   "dam-sen": ["sang", "truyen-thong"],
   "hong-thiep": ["truyen-thong"],
   "thu-tay": ["sang"],

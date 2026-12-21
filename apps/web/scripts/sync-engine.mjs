@@ -56,7 +56,7 @@ if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
 
 const sources = listThemeSources();
 // Các phiên bản dùng chung ảnh và dữ liệu mẫu, nhưng có module và hạng riêng.
-for (const [baseId, edition] of [['gio-lanh','standard'], ['gio-lanh','vip'], ['son-mai','vip']]) {
+for (const [baseId, edition] of [['gio-lanh','standard'], ['gio-lanh','vip'], ['son-mai','vip'], ['dam-sen','v2']]) {
   const base = sources.find(source => source.id === baseId);
   sources.push({ ...base, id: baseId + '-' + edition, edition });
 }

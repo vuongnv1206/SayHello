@@ -30,6 +30,8 @@ import gioLanhVipTheme from "../../../../packages/themes/gio-lanh/vip.js";
 import gioLanhVipDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import sonMaiVipTheme from "../../../../packages/themes/son-mai/vip.js";
 import sonMaiVipDemo from "../../../../packages/themes/son-mai/vip.json";
+import damSenV2Theme from "../../../../packages/themes/dam-sen/v2.js";
+import damSenV2Demo from "../../../../packages/themes/dam-sen/v2.json";
 
 export const THEMES: Record<string, ThemeRegistryEntry> = {
   "bien-som": {
@@ -157,6 +159,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: { ...sonMaiVipDemo, slug: "demo-son-mai-vip" } as unknown as ThemeDemoData,
     assetBase: "/_e/themes/son-mai/",
     preview: "/_e/themes/son-mai/vip-cover.jpg",
+  },
+  "dam-sen-v2": {
+    id: "dam-sen-v2",
+    collection: "premium",
+    creator: "Claude",
+    theme: damSenV2Theme as unknown as ThemeSpec,
+    demo: { ...damSenV2Demo, slug: "demo-dam-sen-v2" } as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/dam-sen/",
+    preview: "/_e/themes/dam-sen/v2-cover.jpg",
   },
   "hong-thiep": {
     id: "hong-thiep",

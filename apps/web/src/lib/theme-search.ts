@@ -6,6 +6,7 @@ const profiles: Record<string, string> = {
   "tap-chi-cuoi": "ảnh cưới hiện đại tạp chí thời trang",
   "bien-som": "hiện đại xanh biển trắng ảnh ngoài trời bãi biển resort sóng",
   "cua-dong-duong": "hoài cổ xanh ngọc kem áo dài tư gia sân vườn mở cửa",
+  "dam-sen-v2": "bình minh lễ cưới hồ sen đèn sen trăng truyền thống",
   "dam-sen": "truyền thống hồng xanh lá áo dài ngoài trời hồ sen hoa nở",
   "gio-lanh": "truyền thống đỏ vàng áo dài tư gia gia tiên xoay mặt trời",
   "hop-nhan": "sang trọng xanh đậm vàng chân dung studio khách sạn mở hộp",
