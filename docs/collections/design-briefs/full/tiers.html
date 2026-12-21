@@ -1,15 +1,95 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giờ Lành · Ba trải nghiệm</title>
-<style>body{background:#f6efdf;color:#57271d;text-align:center;margin:0;font:16px/1.5 Georgia}main{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:12px}article{width:min(390px,100%)}iframe{width:100%;border:none;height:78svh;background:#52180e}a{color:inherit;font-size:23px}select,button{font:15px system-ui;padding:10px;border:1px solid #965b38;background:transparent;color:inherit}p{margin:6px auto 12px}button{cursor:pointer}</style>
-<h1>Giờ Lành</h1><p>Bản thử · Chọn tên để xem riêng</p><select aria-label="Bảng màu"><option value="nang-mat">Nắng mật</option><option value="son-tham">Son thắm</option><option value="dao-phai">Đào phai</option></select> <button>Mở cả ba thiệp</button><main></main>
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giờ Lành · Ba trải nghiệm</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6efdf;color:#57271d;text-align:center;margin:0;font:16px/1.5 Georgia,serif}
+header{padding:12px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+h1{font:italic 30px Georgia;margin:0 18px 0 0}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:14px;justify-content:center;padding:0 12px}
+iframe{width:100%;border:none;height:calc(100svh - 160px);min-height:510px;background:#52180e}
+a{color:inherit;font-size:23px;text-underline-offset:4px}
+select,button{font:15px system-ui;padding:10px 14px;border:1px solid #965b38;background:transparent;color:inherit}
+p{margin:3px auto 12px}button{cursor:pointer}#play,button:hover{background:#752818;color:#fff2d8}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:980px){main{grid-template-columns:minmax(0,420px)}header{gap:6px}h1{width:100%}}
+</style>
+<header>
+<h1>Giờ Lành</h1>
+<select aria-label="Bảng màu"><option value="nang-mat">Nắng mật</option><option value="son-tham">Son thắm</option><option value="dao-phai">Đào phai</option></select>
+<button id="play">Mở cả ba thiệp</button>
+<button data-scene=".gl-story">Xem cuộn tranh</button>
+<button data-scene=".gl-dong-ho">Đồng hồ</button>
+<button data-scene=".gl-passage">Xem cảnh VIP</button>
+</header>
+<main></main>
 <script>
 const color=document.querySelector('select')
+const play=document.querySelector('#play')
+const main=document.querySelector('main')
+const buttons=[...document.querySelectorAll('button')]
+const versions=[
+ ['Standard','Mở nhanh, xem ngay giờ lễ'],
+ ['Premium','Vầng nắng xoay, đôi tranh lụa trải theo cuộn'],
+ ['VIP','Đôi hạc, cổng cưới và ánh chiều']
+]
 function draw(open=false){
- document.querySelector('main').innerHTML=['Standard','Premium','VIP'].map((name,i)=>{
- const url='/demo/gio-lanh/?edition='+name.toLowerCase()+'&topic='+color.value+(open?'&open=1':'')
- return '<article><a href="'+url+'">'+name+' ↗</a><p>'+['Lời mời đôi mình, đồng hồ và album','Thêm bộ tranh và lời riêng của hai người','Thêm cảnh cuộn và ánh sáng theo giờ lễ'][i]+'</p><iframe title="'+name+'" src="'+url+'"></iframe></article>'
+ main.innerHTML=versions.map(([name,desc])=>{
+  const url='/demo/gio-lanh/?edition='+name.toLowerCase()+'&topic='+color.value+(open?'&open=1':'')
+  return '<article><a href="'+url+'">'+name+' ↗</a><p>'+desc+'</p><iframe title="'+name+'" src="'+url+'"></iframe></article>'
  }).join('')
+ return Promise.all([...main.querySelectorAll('iframe')].map(frame=>new Promise(resolve=>{
+  frame.onload=()=>resolve(frame)
+ })))
 }
+function showPassage(frame, selector){
+ const win=frame.contentWindow
+ const scene=frame.contentDocument.querySelector(selector)
+ const story=selector==='.gl-story'
+ const top=scene.getBoundingClientRect().top+win.scrollY-(story?win.innerHeight*.42:0)
+ const path=story?scene.offsetHeight-win.innerHeight*.46:scene.offsetHeight-scene.firstElementChild.offsetHeight
+ const move=y=>win.scrollTo({top:y,behavior:'instant'})
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){move(top+(story?win.innerHeight*.42:0));return}
+ move(top)
+ if(path<=1)return
+ const stop=new AbortController()
+ for(const type of ['touchstart','wheel','pointerdown','keydown'])win.addEventListener(type,()=>stop.abort(),{signal:stop.signal})
+ const start=performance.now()
+ function tick(now){
+  if(!frame.isConnected||stop.signal.aborted)return
+  const u=Math.max(0,Math.min(1,(now-start-400)/(story?8200:4600)))
+  move(top+path*u)
+  if(u<1)requestAnimationFrame(tick)
+  else stop.abort()
+ }
+ requestAnimationFrame(tick)
+}
+async function preview(scene){
+ buttons.forEach(b=>b.disabled=true)
+ color.disabled=true
+ try{
+  const frames=await draw(Boolean(scene))
+  if(scene==='.gl-passage'||scene==='.gl-story'){
+   const target=frames[scene==='.gl-story'?1:2]
+   target.scrollIntoView({block:'center'})
+   if(scene==='.gl-story')frames.forEach(f=>showPassage(f,scene))
+   else showPassage(target,scene)
+  }
+  else for(const frame of frames){
+   const doc=frame.contentDocument
+   if(scene)doc.querySelector(scene).scrollIntoView({block:scene==='.gl-story'?'start':'center',behavior:'instant'})
+   else doc.querySelector('.gl-mo').click()
+  }
+  if(scene==='.gl-dong-ho')window.scrollTo(0,0)
+  play.textContent='Phát lại mở thiệp'
+ }finally{
+  buttons.forEach(b=>b.disabled=false)
+  color.disabled=false
+ }
+}
+color.onchange=()=>{draw();play.textContent='Mở cả ba thiệp'}
+buttons.forEach(button=>button.onclick=()=>preview(button.dataset.scene))
 draw()
-color.onchange=()=>draw()
-document.querySelector('button').onclick=()=>draw(true)
 </script></html>

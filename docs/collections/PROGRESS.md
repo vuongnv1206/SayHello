@@ -13,3 +13,11 @@ Hồng Thiệp, Thư Tay và Giờ Lành đã có [bản tương tác toàn tran
 - Chốt hướng ở MASTER-PLAN.md. Đây là bản thử qua máy chủ review. Với Node 24, chạy `node tests/theme-review.mjs --serve gio-lanh` rồi mở /gio-lanh/ trên địa chỉ được in ra. Có thể đặt REVIEW_PORT=4320. Không mở tiers.html trực tiếp.
 - Standard có lời mời và đồng hồ gốc. Premium thêm hai trang tranh và lời riêng. VIP thêm cảnh cuộn qua cổng đến chân dung, đổi ánh sáng theo buổi. Cả ba có album engine, ba phối màu, chưa tách SKU, chưa thay giá. Đã chỉnh nhịp đồng hồ trong theme gốc. Bản full/gio-lanh.html là nghiên cứu cũ, không dùng làm hướng chính.
 - Hồng Thiệp và Thư Tay ở full/ có thêm lời riêng và album ảnh lớn, dải chọn, vuốt, toàn màn hình. Lời và tranh minh họa trong bản thử là dữ liệu giả lập. Chưa nối trình biên tập, không tự sinh nội dung cho khách. Kiểm tra Chrome 320/390, chưa có Zalo thật.
+
+## Giờ Lành Premium · vòng kiểm tra chuyển động
+Mở trang so sánh /gio-lanh/ trên máy chủ review. Chọn Mở cả ba thiệp, sau đó Xem cuộn tranh. Bìa chung → Standard mở nhanh 460ms, Premium vệt nắng xoay theo vành giờ → cổng cưới → hai họ → Trà sớm và Nắng chiều trải theo tay cuộn → đồng hồ và hồi âm. Bản tĩnh hiển thị đủ tranh.
+Phản biện Chrome 320/390/1280: lần đầu thanh cuộn đi quá sớm, đã dời điểm bắt đầu xuống khi tranh vào màn và cho cuộn ngược. Kiểm tra chạm kép, bỏ qua, giảm chuyển động, ngắt tự cuộn, video đối chiếu test-results/so-sanh-premium.mp4. Bản thử vẫn dùng tranh demo, chưa kiểm chứng ảnh khách, Zalo hoặc Safari thật, chưa phát hành.
+
+## Giờ Lành Premium · album, hồi âm và kết
+Bản thử /demo/gio-lanh/?edition=premium trên máy chủ review. Album giữ thao tác vuốt và phóng to của engine. Tranh mới trải ngang, mặt trời trượt theo vị trí, hiển thị số ảnh. Phiếu hồi âm kẻ viền, gấp phong thư và đóng dấu Hỷ sau khi nhận trạng thái is-sent. Hoàng hôn đi theo cuộn và đôi hạc mở ra hai phía. Ẩn lời chúc nổi khi đang đọc phiếu và khi cảnh kết xuất hiện.
+Đã xem toàn tuyến bìa → hai họ → tranh → đồng hồ → lịch → album → hồi âm → mừng cưới → lời chúc → cảm ơn. Đã sửa chồng ảnh và lời chúc che thông báo. Chrome 320/390/1280, ba màu, thử chọn ảnh liên tục, phóng to, đóng, gửi trống và hợp lệ, giảm chuyển động. Dữ liệu thử cục bộ. Chưa kiểm thử backend thật, Safari, Zalo và album ảnh người dùng. Video cục bộ test-results/gio-lanh-premium-full.mp4.

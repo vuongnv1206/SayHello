@@ -76,3 +76,88 @@ html:not([data-motion=lite]) .gl-diptych .seen .gl-paint:after{content:"";positi
 @media(prefers-reduced-motion:reduce){html .gl-diptych .gl-paint:after{display:none}}
 @media(max-aspect-ratio: 3/5){.gl-inscription{bottom:16%}}
 @media(max-height:500px){.gl-inscription strong,.gl-inscription em{font-size:18px}.gl-inscription span{font-size:11px}.gl-inscription{bottom:6%}}
+
+/* Premium: follow the sun around the existing seal, then unroll the silk prints. */
+.hour-bezel{position:absolute;inset:5%;border-radius:50%;pointer-events:none;z-index:4;opacity:0}
+.hour-runner,.hour-flare{position:absolute;inset:0;border-radius:50%}
+.hour-runner:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -115deg,transparent,#ffd786 26%,#fff8cc 32%,transparent 32%);mask:radial-gradient(closest-side,transparent 97%,black 98%)}
+.hour-runner i{position:absolute;top:0;left:50%;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fffce3;border-radius:50%;box-shadow:0 0 4px 3px #ffc769,0 0 18px 8px #fdb449}
+.hour-runner i:before,.hour-runner i:after{content:"";position:absolute;inset:-95% 45%;background:linear-gradient(transparent,#fff,transparent)}
+.hour-runner i:after{rotate:90deg}
+.hour-flare{border:1px solid #ffe9a1;box-shadow:0 0 14px #fec95688,inset 0 0 15px #ffd5758a}
+.premium.gl-story{background:linear-gradient(90deg,#a6743114,transparent 20% 80%,#a6743114),var(--gl-kem)}
+.premium .gl-diptych{gap:54px;max-width:800px}
+.premium figure{--unfold:1;--beam:1;min-width:0;padding:0 4%}
+.premium figure small{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;font:600 12px/1.6 var(--sh-font-body);color:var(--gl-nau);margin-bottom:18px}
+.premium figure small:before,.premium figure small:after{content:"";height:1px;width:16%;background:var(--gl-mat)}
+.silk-scroll{position:relative;isolation:isolate}
+.premium .silk-scroll .gl-paint{border-radius:0;outline:none;border:5px double var(--gl-mat-sang);box-shadow:0 8px 20px #3a10002b}
+.silk-scroll:before,.silk-rod{content:"";position:absolute;left:-3%;width:106%;height:12px;border-radius:3px;z-index:1;background:linear-gradient(90deg,#70410c,#ffdf87 2%,#955709 4%,transparent 4% 96%,#955709 96%,#ffdf87 98%,#70410c),linear-gradient(#36150a,#b37138 30%,#743214 60%,#2b130d);box-shadow:0 3px 5px #3e150044}
+.silk-scroll:before{top:-6px}
+.silk-rod{top:100%;margin-top:-6px}
+.premium .gl-diptych figcaption{margin-top:30px;font-family:var(--sh-font-display)}
+.premium .gl-diptych p{max-width:29ch;margin-top:10px;font-style:italic}
+@media(prefers-reduced-motion:no-preference){
+ html[data-gl-edition=premium]:not([data-motion=lite]) .dang-mo .hour-bezel{animation:bezel-in 1.25s both}
+ html[data-gl-edition=premium]:not([data-motion=lite]) .dang-mo .hour-runner{animation:hour-turn 1.2s cubic-bezier(.38,0,.22,1) both}
+ html[data-gl-edition=premium]:not([data-motion=lite]) .dang-mo .hour-flare{animation:hour-ripple .75s .56s both}
+ html[data-gl-edition=premium]:not([data-motion=lite]) .dang-mo .gl-hat{display:none}
+ html:not([data-motion=lite]) .premium .silk-scroll .gl-paint{clip-path:inset(0 0 calc(92% - 92% * var(--unfold)) 0)}
+ html:not([data-motion=lite]) .premium .silk-rod{top:calc(8% + 92% * var(--unfold))}
+ html:not([data-motion=lite]) .premium .silk-scroll .gl-paint:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 28%,#ffedbb55 48%,transparent 65%);transform:translateX(calc(-115% + 235% * var(--beam)))}
+ html:not([data-motion=lite]) .premium figure :is(figcaption,p){translate:0 calc(18px - var(--unfold) * 18px);opacity:clamp(0,calc(var(--unfold) * 3 - 1.8),1)}
+ html[data-gl-edition=premium]:not([data-motion=lite]) .gl-dong-ho:before{content:"";position:absolute;inset:-6% 0 0;pointer-events:none;background:radial-gradient(ellipse at 50% 72%,#ffb84940,transparent 64%);opacity:var(--unfold,1)}
+}
+@keyframes bezel-in{0%,100%{opacity:0}12%,80%{opacity:1}}
+@keyframes hour-turn{from{transform:rotate(-125deg)}to{transform:rotate(235deg)}}
+@keyframes hour-ripple{from{opacity:0;scale:.95}25%{opacity:1}to{opacity:0;scale:1.38}}
+
+/* The same gilt edges carry through the album, the reply and the horizon. */
+html[data-gl-edition=premium] #album-cuoi .sh-album-lon{
+ border:4px double var(--gl-mat);border-radius:2px;
+ outline:1px solid var(--gl-mat-dam);outline-offset:3px;background:var(--gl-nau);
+}
+.silk-track{display:flex;align-items:center;gap:22px;padding:20px 12px 0;color:var(--gl-nau);font:italic 18px/1.3 var(--sh-font-display);font-variant-numeric:tabular-nums}
+.silk-track i{height:1px;flex:1;background:var(--gl-mat);position:relative}
+.silk-track i:after{content:"";position:absolute;left:calc(100% * var(--position,0));top:50%;translate:-50% -50%;width:14px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff6c1,var(--gl-mat) 60%,var(--gl-son));box-shadow:0 0 0 2px var(--gl-kem),0 0 0 3px var(--gl-mat),0 0 15px #eea743}
+.silk-post{display:none;justify-content:center;pointer-events:none}
+.reading-dusk .sh-loi-noi,.reading-reply .sh-loi-noi{visibility:hidden}
+html[data-gl-edition=premium] #xac-nhan .gl-to{position:relative}
+html[data-gl-edition=premium] #xac-nhan .gl-to:before,
+html[data-gl-edition=premium] #xac-nhan .gl-to:after{
+ content:"";position:absolute;pointer-events:none;inset:7px;border:1px solid var(--gl-mat-dam);
+ clip-path:polygon(0 0,100% 0,100% 22px,0 22px);transform-origin:top center
+}
+html[data-gl-edition=premium] #xac-nhan .gl-to:after{transform:rotate(180deg);transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ html[data-gl-edition=premium]:not([data-motion=lite]) #xac-nhan .gl-to.seen:before,
+ html[data-gl-edition=premium]:not([data-motion=lite]) #xac-nhan .gl-to.seen:after{animation:ink-border 1s .2s both}
+}
+@keyframes ink-border{from{clip-path:inset(0 50% 100%)}to{clip-path:inset(0 0 calc(100% - 22px))}}
+.silk-post.sealed{display:flex;padding:16px 0 2px}
+.silk-post i{width:82px;height:49px;background:linear-gradient(32deg,#a22c1f 49%,transparent 50%),linear-gradient(-32deg,#922114 49%,#651709 50%);box-shadow:0 4px 9px #52180844;position:relative;border:1px solid #b78336;perspective:180px}
+.silk-post i:before{content:"";position:absolute;inset:0;background:linear-gradient(#ca4a2d,#a22616);clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top}
+.silk-post span{display:grid;place-items:center;position:absolute;width:30px;height:30px;left:25px;top:10px;background:radial-gradient(#ffe8ad,#dc9c3e);border:2px double #ab6c25;border-radius:50%;font:18px serif;color:#842513}
+html[data-gl-edition=premium] #xac-nhan form.sh-xong{animation:none}
+.theme-gio-lanh .gl-lan.silk-dusk{height:clamp(195px,31svh,300px);isolation:isolate;position:relative;background:radial-gradient(ellipse at 50% 95%,var(--gl-son),transparent 68%)}
+.theme-gio-lanh .silk-dusk:before,.theme-gio-lanh .silk-dusk:after{display:none}
+.theme-gio-lanh .silk-dusk i{width:124px;height:124px;top:43%;margin-left:-62px;transform:none!important}
+.silk-dusk>svg:first-of-type{position:absolute;inset:auto 0 0;width:100%;height:58%;z-index:1}
+.silk-dusk .dusk-bird{position:absolute;width:min(23%,115px);left:13%;top:20%}
+.silk-dusk .dusk-bird:last-child{left:66%;top:7%;width:min(18%,90px);scale:-1 1}
+@media(prefers-reduced-motion:no-preference){
+ html[data-gl-edition=premium]:not([data-motion=lite]) #album-cuoi .sh-album-lon img.on{z-index:1;animation:silk-photo .76s cubic-bezier(.24,.66,.23,1) both;opacity:1;transition:transform 5s ease-out}
+ html[data-gl-edition=premium]:not([data-motion=lite]) #album-cuoi .sh-album-lon img:not(.on){transition:opacity .15s .65s}
+ html[data-gl-edition=premium]:not([data-motion=lite]) #album-cuoi .sh-album-lon:after{z-index:2}
+ html:not([data-motion=lite]) .silk-track i:after{transition:left .72s cubic-bezier(.24,.66,.23,1)}
+ html:not([data-motion=lite]) .sealed i{animation:silk-letter .5s ease-out both}
+ html:not([data-motion=lite]) .sealed i:before{animation:silk-fold .48s .2s both}
+ html:not([data-motion=lite]) .sealed span{animation:silk-stamp .42s .54s both}
+ html:not([data-motion=lite]) .silk-dusk i{translate:0 calc(-62% + 77% * var(--unfold,1))}
+ html:not([data-motion=lite]) .silk-dusk .dusk-bird{translate:calc(100% - 100% * var(--unfold,1)) calc(90% - 90% * var(--unfold,1))}
+ html:not([data-motion=lite]) .silk-dusk .canh-sau{transform-origin:115px 70px;animation:wing 2.3s ease-in-out infinite alternate}
+}
+@keyframes silk-photo{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes silk-letter{from{opacity:0;transform:translateY(10px) scale(.85)}}
+@keyframes silk-fold{from{transform:rotateX(164deg)}to{transform:rotateX(0)}}
+@keyframes silk-stamp{0%{opacity:0;transform:scale(1.8) rotate(-18deg)}75%{opacity:1;transform:scale(.94)}100%{transform:none}}

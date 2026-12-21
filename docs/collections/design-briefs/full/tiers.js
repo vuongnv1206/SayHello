@@ -41,12 +41,142 @@ choose()
 const reveal=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}
 },{threshold:.15})
-scene.querySelectorAll('figure').forEach(figure=>reveal.observe(figure))
+if(edition!=='premium')scene.querySelectorAll('figure').forEach(figure=>reveal.observe(figure))
 function motif(selector,cls){
  const node=q(selector).cloneNode(true)
  node.setAttribute('class',cls)
  node.removeAttribute('style')
  return node
+}
+if(edition==='premium'){
+ // A second hand on the cover becomes the moving light on the two scrolls.
+ const bezel=document.createElement('div')
+ bezel.className='hour-bezel'
+ bezel.setAttribute('aria-hidden','true')
+ bezel.innerHTML='<div class="hour-runner"><i></i></div><div class="hour-flare"></div>'
+ cover.querySelector('.gl-cua').append(bezel)
+ const sheets=[...scene.querySelectorAll('figure')]
+ for(const [i,sheet] of sheets.entries()){
+  const image=sheet.querySelector('.gl-paint')
+  const scroll=document.createElement('div')
+  scroll.className='silk-scroll'
+  image.before(scroll)
+  scroll.append(image)
+  const roller=document.createElement('i')
+  roller.className='silk-rod'
+  roller.setAttribute('aria-hidden','true')
+  scroll.append(roller)
+  const time=document.createElement('small')
+  time.textContent=i?'Nắng chiều':'Trà sớm'
+  sheet.prepend(time)
+ }
+ const scenes=[...sheets,clock]
+ const closing=q('#cam-on .gl-lan')
+ if(closing){
+  closing.classList.add('silk-dusk')
+  closing.setAttribute('aria-hidden','true')
+  closing.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 400 130" preserveAspectRatio="none">
+    <path fill="var(--gl-son)" d="M0 15 Q40 5 96 51 T187 72 T296 44 T400 15 V130 H0Z"/>
+    <path fill="var(--gl-nau)" d="M0 43 Q46 32 100 76 T231 87 T400 31 V130 H0Z"/>
+    <path fill="var(--gl-nau-sau)" d="M0 62 Q95 93 132 106 T280 97 T400 60 V130 H0Z"/>
+    <path stroke="var(--gl-mat-sang)" fill="none" d="M142 93h118m-95 6h61m-24 7h37m-49 7h20"/>
+  </svg>`)
+  for(let i=0;i<2;i++)closing.append(motif('svg.gl-hac','gl-hac dusk-bird'))
+  new IntersectionObserver(([entry])=>{
+   root.classList.toggle('reading-dusk',entry.isIntersecting)
+  }).observe(closing)
+  scenes.push(closing)
+ }
+ const reply=q('#xac-nhan form[data-sh="rsvp"]')
+ if(reply){
+  reveal.observe(reply.parentElement)
+  new IntersectionObserver(([entry])=>{
+   root.classList.toggle('reading-reply',entry.isIntersecting)
+  }).observe(reply)
+  const stamp=document.createElement('div')
+  stamp.className='silk-post'
+  stamp.setAttribute('aria-hidden','true')
+  stamp.innerHTML='<i><span>囍</span></i>'
+  reply.querySelector('[type=submit]').after(stamp)
+  // The engine marks success only after the backend resolves.
+  const reset=()=>{
+   stamp.classList.remove('sealed')
+   reply.classList.remove('is-sent','sh-xong')
+  }
+  reply.addEventListener('submit',reset,true)
+  new MutationObserver(()=>{
+   if(reply.classList.contains('is-sent')){
+    stamp.classList.add('sealed')
+   }
+  }).observe(reply,{attributes:true,attributeFilter:['class']})
+  reply.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(input=>{
+   input.addEventListener('change',()=>{
+    if(!still()&&input.checked)input.closest('label')?.animate([
+     {transform:'scale(.98)'},{transform:'scale(1)'}
+    ],{duration:260,easing:'ease-out'})
+   })
+  })
+ }
+ // The engine builds the viewer after the original album markup is mounted.
+ function decorateAlbum(){
+  const viewer=q('#album-cuoi .sh-album-lon')
+  if(!viewer)return
+  const photos=[...viewer.querySelectorAll('img')]
+  if(photos.length<2)return
+  const rail=document.createElement('div')
+  rail.className='silk-track'
+  rail.innerHTML='<i aria-hidden="true"></i><span></span>'
+  viewer.after(rail)
+  function sync(){
+   const index=photos.findIndex(img=>img.classList.contains('on'))
+   if(index<0)return
+   set(rail,'position',index/(photos.length-1))
+   rail.lastElementChild.textContent=(index+1)+' / '+photos.length
+  }
+  sync()
+  new MutationObserver(sync).observe(viewer,{subtree:true,attributes:true,attributeFilter:['class']})
+ }
+ const album=q('#album-cuoi')
+ if(album?.querySelector('.sh-album-lon'))decorateAlbum()
+ else if(album){
+  const ready=new MutationObserver(()=>{
+   if(!album.querySelector('.sh-album-lon'))return
+   ready.disconnect()
+   decorateAlbum()
+  })
+  ready.observe(album,{childList:true,subtree:true})
+ }
+ const active=new Set()
+ let scheduled=false
+ function paint(){
+  scheduled=false
+  const instant=still()
+  const h=innerHeight
+  const bounds=[...active].map(el=>[el,el.getBoundingClientRect()])
+  for(const [el,rect] of bounds){
+   // Start after the upper rod enters and finish before the caption is read.
+   const t=instant?1:el===closing
+    ?ease((h-rect.top)/rect.height)
+    :ease((h*.86-rect.top)/Math.min(h*.58,rect.height*.88))
+   set(el,'unfold',t)
+   set(el,'beam',instant?1:clamp((h-rect.top)/(h+rect.height)))
+  }
+ }
+ function queue(){
+  if(!scheduled&&active.size){scheduled=true;requestAnimationFrame(paint)}
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting)active.add(entry.target)
+   else active.delete(entry.target)
+  }
+  queue()
+ },{rootMargin:'120px'})
+ scenes.forEach(el=>observer.observe(el))
+ addEventListener('scroll',queue,{passive:true})
+ addEventListener('resize',queue)
+ reduced.addEventListener('change',queue)
+ new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['data-motion']})
 }
 if(vip){
  const crane=()=>motif('svg.gl-hac','gl-hac crane')
