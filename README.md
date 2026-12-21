@@ -19,9 +19,9 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (13)
+## Mẫu thiệp (15)
 
-Hai mẫu Standard trong packages/standard-kit gồm `linh-lan` và `tap-chi-cuoi`. Hộp Nhẫn dành cho thiệp cũ.
+Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Bảy mẫu khác vẫn phục vụ thiệp cũ.
 
 Đang [remake sâu 22 mẫu gốc](docs/de-xuat/remake-22-mau.md), bắt đầu Mâm Quả, Đầm Sen và Hộp Nhẫn. Đây là công việc đang triển khai, chưa phải 22 mẫu đã nghiệm thu lại. Review độc lập: `node tests/theme-review.mjs --serve`; ghi nhận hiện trạng: `node tests/theme-review.mjs --capture test-results/remake/before`.
 
@@ -29,7 +29,7 @@ Cả 11 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
-| Biển Sớm `bien-som` | Chạm để mở, nắng dâng và voan vén ra | `binh-minh`, `ngoc-bich`, `hoang-hon` |
+| Biển Sớm `bien-som` | Sóng mở sang ảnh đôi, lịch trình và hướng dẫn từng điểm hẹn | `binh-minh`, `ngoc-bich`, `hoang-hon` |
 | Ô Cửa Đông Dương `cua-dong-duong` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
 | Đầm Sen `dam-sen` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
 | Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |

@@ -127,6 +127,20 @@ export function bindServices(root, ctx) {
     root.querySelectorAll('img[data-sh=qr]').forEach(img => { img.src = img.src.replace(/addInfo=[^&]*/, `addInfo=${note}`); });
   }
 
+  // Keep bank details and copying usable even when an external QR image fails.
+  root.querySelectorAll('[data-qr-panel]').forEach(panel => {
+    const img = panel.querySelector('img[data-sh=qr]');
+    const note = panel.querySelector('[role=status]');
+    const update = () => {
+      const failed = img.complete && !img.naturalWidth;
+      img.hidden = failed;
+      note.hidden = !failed;
+    };
+    img.addEventListener('error', update);
+    img.addEventListener('load', update);
+    update();
+  });
+
   // Đếm ngược
   const cds = [...root.querySelectorAll('[data-sh=countdown]')];
   if (cds.length) {

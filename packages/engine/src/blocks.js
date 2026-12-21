@@ -18,7 +18,7 @@ const isClosed = ctx => ctx.data?.accepting === false;
 const closedNote = ctx => (isClosed(ctx) ? html`<p class="sh-closed" role="status">${ctx.say('closed')}</p>` : '');
 
 // note/wish: false để bỏ ô ghi chú, ô lời chúc (mẫu có chỗ viết lời chúc riêng, form gọn còn ≤ 3 ô chính)
-export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
+export function rsvpForm(ctx, { yes, no, submit, eventLabel, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
   const { say, data: d, events } = ctx, r = d.rsvp || {};
   const max = maxGuests || r.maxGuests || 5;
   const sideList = sides || r.sides || ['Khách nhà trai', 'Khách nhà gái'];
@@ -36,7 +36,7 @@ export function rsvpForm(ctx, { yes, no, submit, cls = '', maxGuests, sides, not
     </div>
     ${events.length > 1 && r.pickEvents !== false ? html`
     <fieldset class="sh-pick" data-when-attend><legend>${say('pickEvents')}</legend>
-      ${events.map((e, i) => html`<label data-ev="${i}"><input type="checkbox" name="ev" value="${i}" checked><span>${e.title}</span></label>`)}
+      ${events.map((e, i) => html`<label data-ev="${i}"><input type="checkbox" name="ev" value="${i}" checked><span>${eventLabel ? eventLabel(e) : e.title}</span></label>`)}
     </fieldset>` : ''}
     ${r.note !== false && note ? noteField(noteLabel, notePlaceholder) : ''}
     ${wish ? html`<label class="sh-field"><span>Lời chúc (không bắt buộc)</span><textarea name="wish" maxlength="500" rows="2" placeholder="${say('wishPh')}"></textarea></label>` : ''}

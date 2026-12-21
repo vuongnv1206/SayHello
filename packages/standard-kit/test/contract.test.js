@@ -55,3 +55,28 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
+
+test('Thư Tay chỉ in nội dung thư đã thoát HTML trên thiệp mời', () => {
+  const theme = STANDARD_THEMES['thu-tay'];
+  const demo = STANDARD_DEMOS['thu-tay'];
+  const data = { ...demo, texts: { letter: 'Hẹn ở Huế!\n<script>test()</script>' } };
+  const page = renderDocument(theme, data);
+  assert.match(page, /Hẹn ở Huế!<br\s*\/?>&lt;script&gt;/);
+  assert.doesNotMatch(page, /<script>test\(\)<\/script>/);
+  for (const kind of ['bao-hy', 'an-hoi', 'cam-on']) {
+    const variant = renderDocument(theme, { ...data, kind, events: kind === 'an-hoi' ? [demo.engagementEvent] : demo.events });
+    assert.doesNotMatch(variant, /Hẹn ở Huế!/);
+  }
+});
+
+test('Hồng Thiệp đặt gia đình theo thứ tự đôi cưới, vẫn có lời mời khi thiếu ảnh', () => {
+  const theme = STANDARD_THEMES['hong-thiep'];
+  const demo = STANDARD_DEMOS['hong-thiep'];
+  for (const order of ['bride-first', 'groom-first']) {
+    const page = renderDocument(theme, { ...demo, order, images: {} });
+    const intro = page.slice(page.indexOf('class="pp-families"'), page.indexOf('class="pp-invite"'));
+    assert.ok(intro.includes('Nhà gái') && intro.includes('Nhà trai'));
+    assert.equal(intro.indexOf('Nhà gái') < intro.indexOf('Nhà trai'), order === 'bride-first');
+    assert.match(page, /href="#su-kien"/);
+  }
+});

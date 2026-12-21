@@ -132,7 +132,6 @@ const AN = `<span class="gl-an"><svg viewBox="0 0 120 120" aria-hidden="true" fo
 // Tia nắng sau đĩa, vẽ bằng SVG để quay mượt
 const TIA = `<i class="gl-tia"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs><radialGradient id="glb-t" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="200"><stop offset=".5" stop-opacity="1"/><stop offset=".97" stop-opacity="0"/></radialGradient></defs><path fill="url(#glb-t)" d="${vong(30, i => `M200 200L${diem((i * TAU) / 30 - .04, 204)}L${diem((i * TAU) / 30 + .04, 204)}Z`)}"/></svg></i>`;
 
-const hacRoi = cls => `<svg class="gl-hac ${cls}" viewBox="0 0 200 120" aria-hidden="true" focusable="false">${HAC}</svg>`;
 
 /* ---------- Tên hai người ---------- */
 const coTen = ctx => `--n:${Math.max(7, ctx.names.first.length, ctx.names.second.length)}`;
@@ -336,7 +335,7 @@ const canhAnh = i => ({
 });
 
 export default defineTheme({
-  touch: { shape: 'canh', colors: ['#f6a58f', '#ffd37a', '#ffe9e0'] },
+  touch: false,
   id: 'gio-lanh',
   name: 'Giờ Lành',
   version: '2.0.0',
@@ -345,14 +344,14 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#2a0d08',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap',
-  tagline: 'Đĩa mặt trời thếp vàng xoay mở trong cửa trăng, nắng đưa khách tới đúng giờ lành.',
+  tagline: 'Từ ánh bình minh đến chiều muộn, cung mặt trời đánh dấu giờ đón khách của từng buổi lễ.',
   gateMs: 700,
   moment: {
     id: 'open-moon-gate',
     verb: 'open',
-    verbLabel: 'Xoay mở mặt trời thếp vàng',
+    verbLabel: 'Mở thiệp',
     trigger: 'click',
-    durationMs: 1800,
+    durationMs: 460,
     easing: 'cubic-bezier(.6,0,.3,1)',
     reducedFallback: 'instant-fade',
   },
@@ -480,7 +479,7 @@ export default defineTheme({
           if (ctx.reduced) return ctx.open();
           if (dang || ctx.opened) return;
           dang = true;
-          if (document.documentElement.dataset.glEdition === 'standard') {
+          if (!document.documentElement.dataset.glEdition || document.documentElement.dataset.glEdition === 'standard') {
             el.classList.add('gl-quick-open');
             setTimeout(() => ctx.open(), 460);
             return;
@@ -515,11 +514,12 @@ export default defineTheme({
       id: 'mo-dau', label: 'Thiệp cưới', provides: ['when', 'where'],
       render: ctx => {
         const ds = cacLe(ctx), { hero } = chiaAnh(ctx);
+        const venue = ctx.data.images?.venue ? ctx.img('venue') : '';
         return html`
         ${raw(dinhMau('glh'))}
         <div class="gl-dau">
           <div class="gl-dau-khung gl-x x-dau">
-            <div class="gl-dau-troi" data-cuon="dau">${khungDau(ctx, hero, `Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}`)}</div>
+            <div class="gl-dau-troi" data-cuon="dau">${khungDau(ctx, venue || hero, venue ? 'Nơi tổ chức lễ cưới' : `Ảnh cưới của ${ctx.names.first} và ${ctx.names.second}`)}</div>
             ${hoaKhung}
           </div>
           <div class="gl-dau-chu">${chuDau(ctx, ds, false)}</div>
@@ -675,12 +675,12 @@ export default defineTheme({
     {
       id: 'album-cuoi', label: 'Album ảnh cưới', provides: ['album'], when: ctx => chiaAnh(ctx).album.length > 0,
       render: ctx => html`
-        <h2 class="gl-x">${ctx.texts.albumTitle}</h2>
+        <h2 class="gl-x" data-album-layout="editorial">${ctx.texts.albumTitle}</h2>
         ${chiaAnh(ctx).album.map((src, i) => html`
         <div class="gl-trang-anh k${i % 3}">
-          <i class="gl-hao" data-cuon="xoay" aria-hidden="true"></i>
-          <figure class="gl-khung gl-x x-no"><span class="gl-lot"><img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy" data-cuon="anh"></span></figure>
-          ${raw(SVG_NHANH(`gl-x x-hoa ${i % 2 ? 'phai' : 'trai'}`))}
+          <figure class="gl-print"><img src="${src}" alt="${ctx.captions[ctx.album.indexOf(src)] || `Ảnh cưới ${i + 1}`}" loading="lazy">
+            ${ctx.captions[ctx.album.indexOf(src)] ? html`<figcaption>${ctx.captions[ctx.album.indexOf(src)]}</figcaption>` : ''}
+          </figure>
         </div>`)}`,
       mount(el, ctx) { hien(el, ctx); },
     },
@@ -691,11 +691,11 @@ export default defineTheme({
       render: ctx => html`
         <div class="gl-khoi">
           <div class="gl-tua">
-            ${raw(hacRoi('gl-x x-trai hac-moi'))}
+
             <h2 class="gl-x">${ctx.texts.rsvpTitle}</h2>
             <p class="gl-loi gl-x">${ctx.texts.rsvpLead || html`Xin ${ctx.guest('quý khách')} cho chúng tôi biết trước để được đón tiếp chu đáo.`}</p>
           </div>
-          <div class="gl-to gl-x x-phong">${rsvpForm(ctx, { submit: ctx.texts.rsvpSubmit, wish: false })}</div>
+          <div class="gl-to gl-x x-phong">${rsvpForm(ctx, { eventLabel: e => html`<b>${gioPhut(e.date)}</b> ${e.title}${parts(e.date) ? html` · ${parts(e.date).dd}/${parts(e.date).mm}` : ''}`, submit: ctx.texts.rsvpSubmit, wish: false })}</div>
         </div>`,
       mount(el, ctx) { hien(el, ctx); },
     },
@@ -707,16 +707,14 @@ export default defineTheme({
         <div class="gl-khoi">
           <h2 class="gl-x">${ctx.texts.giftTitle}</h2>
           <div class="accounts">
-            ${ctx.accounts.map((a, i) => {
+            ${ctx.accounts.map(a => {
               const qr = qrUrl(a, 'Mung cuoi');
               return html`
-              <article class="gl-tk gl-x ${i % 2 ? 'x-lat-phai' : 'x-lat-trai'}">
-                <header><span aria-hidden="true">${raw(SVG_HY)}</span>${a.who ? html`<h3>${a.who}</h3>` : ''}</header>
-                ${qr ? html`<img data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" width="200" height="200" loading="lazy">` : ''}
-                ${a.bank ? html`<p class="gl-nh">${a.bank}</p>` : ''}
-                ${a.number ? html`<p class="gl-stk">${a.number}</p>` : ''}
-                ${a.name ? html`<p>${a.name}</p>` : ''}
-                ${a.number ? html`<button type="button" data-sh="copy" data-copy="${a.number}">Chép số</button>` : ''}
+              <article class="sun-gift">
+                <h3>${a.who || a.name || a.bank || 'Người nhận'}</h3>
+                <div class="pay-bank">${a.bank ? html`<p>${a.bank}</p>` : ''}${a.number ? html`<strong>${a.number}</strong>` : ''}${a.name ? html`<p>${a.name}</p>` : ''}</div>
+                ${a.number ? html`<button type="button" aria-label="Chép số tài khoản ${a.who || a.name || a.bank}" data-sh="copy" data-copy="${a.number}">Chép số</button>` : ''}
+                ${qr ? html`<details name="sun-qr"><summary>Xem mã QR</summary>${qr ? html`<div data-qr-panel><img data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" width="224" height="224" loading="lazy"><p role="status" hidden>Chưa tải được mã QR.</p></div>` : ''}</details>` : ''}
               </article>`;
             })}
           </div>

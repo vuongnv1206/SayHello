@@ -17,12 +17,12 @@ try {
    };
    await go('tier=standard');
    await openGate(page);
-   // Keeping the authored album must preserve the full engine viewer and keys.
-   assert.equal(await page.locator('.sh-album-dai').count(),0,'no thumbnail strip');
+   // The shared viewer collects all photos and supplies a thumbnail strip.
+   assert.equal(await page.locator('.sh-album-dai').count(),1);
    const images=page.locator('.sh-scene img.sh-anh-xem');
    const srcs=await images.evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
    assert.equal(new Set(srcs).size,srcs.length,'every authored photo occurs once');
-   const album=page.locator('.sh-scene[data-album] img.sh-anh-xem').first();
+   const album=page.locator('.sh-scene[data-album] .sh-album-lon').first();
    assert.ok(await album.count(),'album still contains real photos');
    await album.focus();await page.keyboard.press('Enter');
    const viewer=page.locator('dialog.sh-xem[open]');await viewer.waitFor();
@@ -43,16 +43,25 @@ try {
     if(fixture==='two-photos')assert.equal(photos.length,2);
     if(fixture==='bride-first') {
      const people=await page.locator(id==='hop-nhan'?'#doi-lua':'#hai-nguoi').innerText();
-     assert.ok(people.indexOf('Cô dâu') < people.indexOf('Chú rể'));
+     const names=people.toLocaleLowerCase('vi');
+     assert.ok(names.includes('thanh trúc') && names.indexOf('thanh trúc') < names.indexOf('nhật minh'),people);
     }
     passed++;
    }
    // Live form interaction stays useful without decorative animation.
    if(id==='mam-qua'){
     await go('open=1&tier=lite');
-    const buttons=page.locator('.le-mon');
-    for(const button of await buttons.all())await button.click();
-    assert.match(await page.locator('.mam-le-loi').textContent(),/Đủ năm/);
+    const links=page.locator('#hai-nguoi .mq-hen');
+    assert.equal(await links.count(),2);
+    await links.first().click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'mq-le-1');
+    await go('open=1&tier=lite&n=nha-gai');
+    assert.equal(await page.locator('.mq-hen:visible').count(),2);
+    assert.equal(await page.locator('.tg-lich:visible').count(),0);
+    assert.equal(await page.locator('.buoi:visible').count(),1);
+    await page.locator('.buoi:visible .mq-tra-loi').click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'xac-nhan');
+    assert.equal(await page.locator('.mq-hen[href="#mq-le-1"]:visible').count(),0);
     passed++;
    }
    if(id==='hop-nhan'){
@@ -65,14 +74,14 @@ try {
    console.log(`PASS ${id}: viewer, fixtures, keyboard, interaction`);
   } finally {await session.ctx.close();}
  }
- // Existing carousel themes are unaffected by the opt-in editorial marker.
+ // Postage prints use the shared viewer without duplicating the carousel.
  const old=await createSafeContext(browser,{webUrl:base,viewport:{width:390,height:844}});
  try{
   const {page}=await old.newTrackedPage();
   await page.goto(`${base}/demo/phong-thu/?open=1&tier=lite`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.documentElement.classList.contains('sh-ready'));
-  assert.equal(await page.locator('.sh-album-dai').count(),1);
-  passed++;console.log('PASS existing carousel unchanged');
+  assert.equal(await page.locator('.sh-album-dai').count(),0);
+  assert.ok(await page.locator('.con-tem img.sh-anh-xem').count()); passed++;console.log('PASS postage prints');
  }finally{await old.ctx.close();}
  console.log(`Passed ${passed} scenarios`);
 } finally {await browser.close();}

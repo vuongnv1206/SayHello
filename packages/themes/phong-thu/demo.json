@@ -1,6 +1,12 @@
 {
   "slug": "demo-phong-thu",
-  "engagementEvent": {"title":"Lễ ăn hỏi","date":"2027-09-19T09:00:00+07:00","venue":"Tư gia nhà gái","address":"Phường Kim Long, Thành phố Huế","lunar":"Nhằm ngày 19 tháng 8 năm Đinh Mùi"},
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-09-19T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Phường Kim Long, Thành phố Huế",
+    "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi"
+  },
   "groom": {
     "short": "Nhật Minh",
     "full": "Đoàn Nhật Minh"
@@ -65,22 +71,22 @@
     }
   ],
   "images": {
-    "hero": "images/anh7.jpg",
-    "groom": "images/anh4.jpg",
-    "bride": "images/anh5.jpg",
-    "venue": "images/anh8.jpg",
-    "thanks": "images/anh6.jpg",
+    "hero": "images/postcards/anh7.jpg",
+    "groom": "images/postcards/anh4.jpg",
+    "bride": "images/postcards/anh5.jpg",
+    "venue": "images/postcards/anh8.jpg",
+    "thanks": "images/postcards/anh6.jpg",
     "album": [
-      "images/anh1.jpg",
-      "images/anh2.jpg",
-      "images/anh3.jpg"
+      "images/postcards/anh1.jpg",
+      "images/postcards/anh2.jpg",
+      "images/postcards/anh3.jpg"
     ],
     "captions": [
-      "Ngày đầu gặp gỡ",
-      "Một chiều bên nhau",
-      "Lời hẹn trăm năm"
+      "Bên hiên nhà",
+      "Bàn tiệc bên vịnh",
+      "Nhật Minh và Thanh Trúc"
     ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "images/postcards/anh1.jpg"
   },
   "music": "/assets/music/binh-minh.mp3",
   "accounts": [

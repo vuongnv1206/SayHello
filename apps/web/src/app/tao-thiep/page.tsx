@@ -4,22 +4,16 @@ import type { Metadata } from "next";
 import { BANKS, FX_PRESETS, MUSIC_TRACKS, REVEAL_STYLES } from "@sayhello/engine";
 import { CoupleShell, Heading } from "@/components/couple-ui";
 import { InviteEditor, type ThemeChoice } from "@/components/invite-editor";
-import { THEME_LIST, getThemeVariants } from "@/lib/themes";
+import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 
 export const metadata: Metadata = { title: "Tạo thiệp · SayHello", robots: { index: false } };
 
-const FEATURED = ["linh-lan", "tap-chi-cuoi", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
 
 export default function CreatePage() {
-  const themes: ThemeChoice[] = [...THEME_LIST]
-    .sort((a, b) => {
-      const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
-      return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
-    })
-    .map((entry) => ({
+  const themes: ThemeChoice[] = themeChoices.map(({ entry, archived }) => ({
       id: entry.id,
-      archived: entry.id === "hop-nhan",
+      archived,
       name: entry.theme.name,
       tier: entry.theme.tier as "basic" | "premium" | "signature",
       poster: existsSync(join(process.cwd(), "public", "posters", `${entry.id}.jpg`)) ? `/posters/${entry.id}.jpg` : entry.preview,

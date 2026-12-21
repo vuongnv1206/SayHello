@@ -7,7 +7,6 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { discoverThemes } from './e2e/lib/registries.mjs';
 import { createLocalDb, startGateway, LOCAL_KEY } from '../supabase/local.mjs';
 
 const WEB = join(fileURLToPath(new URL('..', import.meta.url)), 'apps', 'web');
@@ -106,23 +105,29 @@ try {
   });
 
   await step('tạo thiệp bằng giao diện: chọn mẫu, điền thông tin, địa chỉ tự gợi ý', async () => {
-    await ownerPage.goto(`${BASE}/tao-thiep/`);
+    await ownerPage.goto(BASE + '/');
+    const demos = await ownerPage.locator('a[href^="/demo/"]').evaluateAll(links => [...new Set(links.map(link => link.pathname.split('/')[2]))].sort());
+    assert.deepEqual(demos, ['bien-som', 'gio-lanh', 'hong-thiep', 'linh-lan', 'mam-qua', 'phong-thu', 'tap-chi-cuoi', 'thu-tay']);
+    await ownerPage.goto(BASE + '/tao-thiep/?mau=dam-sen');
     const quality = ownerPage.getByRole('group', { name: 'Phân hạng chất lượng' });
-    const catalog = await discoverThemes();
-    for (const [tier, title] of [['basic', 'Standard'], ['premium', 'Premium'], ['signature', 'VIP']]) {
+    const expected = { basic: ['hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay'], premium: ['bien-som', 'gio-lanh', 'mam-qua', 'phong-thu'] };
+    assert.equal(await quality.getByRole('button', { name: /^VIP/ }).count(), 0);
+    assert.deepEqual(await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(i => i.value)), Object.values(expected).flat());
+    for (const [tier, title] of [['basic', 'Standard'], ['premium', 'Premium']]) {
       await quality.getByRole('button', { name: new RegExp(`^${title}`) }).click();
       const visibleIds = await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(input => input.value).sort());
-      assert.deepEqual(visibleIds, catalog.filter(entry => entry.id !== 'hop-nhan' && entry.tier === tier).map(entry => entry.id).sort(), `Bộ lọc ${title} phải theo phân hạng từng mẫu`);
+      assert.deepEqual(visibleIds, expected[tier], `Bộ lọc ${title} phải theo phân hạng từng mẫu`);
     }
     await quality.getByRole('button', { name: /^Tất cả hạng/ }).click();
-    for (const id of ['linh-lan', 'tap-chi-cuoi']) {
+    for (const id of ['hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'mam-qua', 'bien-som']) {
       await ownerPage.locator('label:has(input[name=theme][value=' + id + '])').click();
       assert.equal(await ownerPage.locator('input[name=theme]:checked').inputValue(), id);
       const preview = await owner.request.post(BASE + '/api/xem-thu/', {
-        headers: json, data: form('xem-thu', { theme: id, groom: 'Quang Vinh', bride: 'Hồng Nga' }),
+        headers: json, data: form('xem-thu', { theme: id, letter: 'Cùng ngồi lại bên nhau.\nHẹn gặp nhé!', groom: 'Quang Vinh', bride: 'Hồng Nga' }),
       });
       assert.equal(preview.status(), 200);
       const markup = await preview.text();
+      assert.equal(markup.includes('Cùng ngồi lại bên nhau.'), id === 'thu-tay');
       assert.ok(markup.includes('theme-' + id) && markup.includes('Quang Vinh') && markup.includes('Hồng Nga'));
       assert.ok(markup.includes('"apiUrl":""') && markup.includes('"slug":"xem-thu"'));
     }
@@ -188,15 +193,30 @@ try {
     const [{ content }] = await rows("select content from public.invitations where slug = 'thiep-moi'");
     const guest = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
     const page = await guest.newPage();
-    for (const theme of ['linh-lan', 'tap-chi-cuoi', 'mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
+    for (const theme of ['hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
       const saved = await owner.request.put(`${BASE}/api/cua-toi/thiep/thiep-moi/`, {
         headers: json,
-        data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts },
+        data: { ...form('thiep-moi', { theme, groom: content.groom.short, bride: content.bride.short }), groomFull: content.groom.full, brideFull: content.bride.full, order: content.order, families: content.families, events: content.events.map(e => ({ ...e, arrival: "Qua lối gỗ bên phải.", date: e.date.slice(0, 16) })), voice: content.voice, music: content.music, ...content.texts, letter: "Mình còn nhớ hôm ấy.\nHẹn nhau ở Huế nhé!" },
       });
       assert.equal(saved.status(), 200, await saved.text());
-      await page.goto(`${BASE}/t/thiep-moi/?open=1`);
+      if (theme === 'bien-som') {
+        await ownerPage.goto(BASE + '/tao-thiep/?sua=thiep-moi');
+        await ownerPage.waitForFunction(() => document.querySelector('#arrival-0')?.value === 'Qua lối gỗ bên phải.');
+      }
+      if (theme === 'thu-tay') {
+        await ownerPage.goto(BASE + '/tao-thiep/?sua=thiep-moi');
+        await ownerPage.waitForFunction(() => document.querySelector('#letter')?.value === 'Mình còn nhớ hôm ấy.\nHẹn nhau ở Huế nhé!');
+      }
+      if (theme === 'dam-sen' || theme === 'thap-ly') {
+        await ownerPage.goto(BASE + '/tao-thiep/?sua=thiep-moi');
+        await ownerPage.locator('input[name=theme][value=' + theme + ']:checked').waitFor({ state: 'attached' });
+        assert.equal(await ownerPage.locator('input[name=theme]').count(), 9);
+      }
+      await page.goto(BASE + '/t/thiep-moi/?open=1');
       await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
       const text = await page.evaluate(() => document.body.textContent);
+      assert.equal(text.includes('Qua lối gỗ bên phải.'), theme === 'bien-som');
+      assert.equal(text.includes('Mình còn nhớ hôm ấy.'), theme === 'thu-tay');
       for (const part of ['Phạm Nguyễn Hoàng Gia Bảo', 'Nguyễn Thị Ngọc Khánh Vy', 'Đỗ Thị Lan', 'Nhằm ngày 6 tháng 2 năm Đinh Mùi', 'Cảm ơn cả nhà đã thương hai đứa mình.', 'Tên của bạn']) assert.ok(text.includes(part), `${theme}: thiếu ${part}`);
       assert.equal(await page.getAttribute('#sh-audio', 'src'), '/assets/music/hop-nhac.mp3', theme);
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); } });
@@ -206,6 +226,7 @@ try {
       const baoHy = await guest.request.get(`${BASE}/t/thiep-moi/bao-hy/`);
       assert.equal(baoHy.status(), 200, theme);
       const trang = await baoHy.text();
+      assert.doesNotMatch(trang, /Mình còn nhớ hôm ấy/);
       assert.match(trang, /Nguyễn Thị Ngọc Khánh Vy/, theme);
       const lo = /data-sh="(rsvp|qr|copy)"|Xác nhận tham dự|Nhà hàng Bên Sông/.exec(trang);
       assert.equal(lo, null, `${theme}: ${lo && trang.slice(lo.index - 300, lo.index + 100)}`);
@@ -226,7 +247,7 @@ try {
     };
     const anHoi = { title: 'Lễ ăn hỏi', date: '2027-02-01T09:00', venue: 'Tư gia nhà gái', address: 'Huế' };
     const trangThai = async path => (await guest.request.get(`${BASE}/t/thiep-moi/${path}`)).status();
-    for (const theme of ['linh-lan', 'tap-chi-cuoi', 'mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
+    for (const theme of ['hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'mam-qua', 'phong-thu', 'dam-sen', 'gio-lanh', 'thap-ly', 'khan-voan', 'bien-som', 'hop-nhan', 'cua-dong-duong']) {
       await luu(theme, content.events);
       assert.equal(await trangThai('an-hoi/'), 404, `${theme}: chưa khai lễ ăn hỏi`);
       await luu(theme, [anHoi, ...content.events.map((e, i) => ({ ...e, main: i === 0 }))].slice(0, 4));

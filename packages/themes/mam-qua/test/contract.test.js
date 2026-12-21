@@ -15,7 +15,7 @@ const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_
 const body = page => page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
 const scene = (page, id) => new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`).exec(page)?.[0] || '';
 const gate = page => page.slice(page.indexOf('id="bia"'), page.indexOf('<section'));
-const photos = page => [...body(page).replace(gate(body(page)), '').matchAll(/<img src="([^"]+\.jpg)"/g)].map(m => m[1]);
+const photos = page => [...body(page).replace(gate(body(page)), '').matchAll(/<img src="([^"]+\.(?:jpg|webp))"/g)].map(m => m[1]);
 const text = page => body(page).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('mam-qua contract: required features sit in scenes, headings are plain wedding words', () => {
@@ -26,17 +26,19 @@ test('mam-qua contract: required features sit in scenes, headings are plain wedd
   assert.ok(theme.tagline);
   assert.ok(theme.palettes.length >= 3);
   const page = render(demo);
-  for (const title of ['Hai họ nên duyên', 'Chú rể và cô dâu', 'Thời gian và địa điểm', 'Album ảnh cưới', 'Xác nhận tham dự', 'Mừng cưới', 'Sổ lời chúc', 'Lời cảm ơn']) {
+  for (const title of ['Chú rể và cô dâu', 'Thời gian và địa điểm', 'Album ảnh cưới', 'Xác nhận tham dự', 'Mừng cưới', 'Sổ lời chúc', 'Lời cảm ơn']) {
     assert.match(body(page), new RegExp(`<h2><span>${title}</span></h2>`), title);
   }
+  assert.match(scene(page, 'hai-nguoi'), /Hai họ nên duyên/);
   assert.match(scene(page, 'thiep'), /href="#xac-nhan">Xác nhận tham dự</);
 });
 
-test('cover: a covered tray with a long opening ritual and a skip button', () => {
+test('cover: an illustrated fruit tray with an opening ritual and a skip button', () => {
   const cover = gate(render(demo));
   assert.match(cover, /<button[^>]*\bdata-open\b[^>]*\bdata-ritual\b[^>]*>Mở thiệp</);
   assert.match(cover, /<button[^>]*\bdata-skip\b[^>]*>Xem thiệp ngay</);
-  assert.match(cover, /class="t-khan"/);
+  assert.match(cover, /class="trap mq-tranh"/);
+  assert.match(css, /atelier\.webp/);
   assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
 });
 
@@ -115,7 +117,7 @@ test('each photo appears once; gift block uses the engine QR and copy services',
     assert.ok(shown.length);
     assert.equal(new Set(shown).size, shown.length, shown.join(' '));
   }
-  assert.equal(photos(render(demo)).length, 6);
+  assert.equal(photos(render(demo)).length, 8);
   const gift = scene(render(demo), 'mung-cuoi');
   assert.match(gift, /<img[^>]*data-sh="qr"/);
   assert.match(gift, /data-sh="copy" data-copy="0000000000">Chép số</);
@@ -138,4 +140,26 @@ test('demo data: fake accounts, every referenced file ships with the theme', () 
   const dir = path.join(PKG_DIR, 'images');
   const files = fs.readdirSync(dir);
   assert.equal(new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex'))).size, files.length);
+});
+
+test('household links follow explicit venues even when the bride is first', () => {
+  const page = render({ ...demo, order: 'bride-first' });
+  const people = scene(page, 'hai-nguoi');
+  const [bride, groom] = people.split('<article class="nguoi">').slice(1);
+  assert.match(bride, /href="#mq-le-0"/);
+  assert.doesNotMatch(bride, /href="#mq-le-1"/);
+  assert.match(groom, /href="#mq-le-1"/);
+  assert.doesNotMatch(groom, /href="#mq-le-0"/);
+  assert.doesNotMatch(people, /href="#mq-le-2"/);
+  assert.equal(scene(page, 'lich-moi').match(/class="mq-hen"/g).length, 3);
+  assert.match(scene(page, 'thoi-gian'), /class="tg-lich" data-ev="2"/);
+});
+
+test('one shared reception and ambiguous venues never assign a household', () => {
+  const one = render({ ...demo, events: [demo.events[2]] });
+  assert.equal(scene(one, 'lich-moi'), '');
+  assert.doesNotMatch(scene(one, 'hai-nguoi'), /mq-hen/);
+  assert.equal(scene(one, 'thoi-gian').match(/class="buoi/g).length, 1);
+  const events = demo.events.map(e => ({ ...e, venue: 'Tư gia nhà trai và nhà gái' }));
+  assert.doesNotMatch(scene(render({ ...demo, events }), 'hai-nguoi'), /mq-hen/);
 });

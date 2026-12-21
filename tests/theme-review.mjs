@@ -18,7 +18,14 @@ const entries = new Map(await Promise.all(sources.map(async x => [x.id, {
   ...x, theme: (await import(pathToFileURL(join(x.dir, 'theme.js')).href)).default,
   demo: JSON.parse(readFileSync(join(x.dir, 'demo.json'), 'utf8')),
 }])));
-const types = { '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
+// Standard Kit uses the same generated entry points as the web app (run sync-engine first).
+if (selected.length) {
+  const { STANDARD_THEMES, STANDARD_DEMOS } = await import('../packages/standard-kit/src/index.js');
+  for (const id of selected) if (Object.hasOwn(STANDARD_THEMES, id)) {
+    entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
+  }
+}
+const types = { '.ttf':'font/ttf', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   const send = (code, type, body) => { res.writeHead(code, {'Content-Type':type}); res.end(body); };
@@ -50,7 +57,7 @@ const server = http.createServer((req,res) => {
   }
   if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review 22 mẫu</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
   if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
-  const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir])];
+  const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir]),['/_e/',join(root,'apps/web/public/_e')]];
   for (const [prefix, base] of mounts) if (url.pathname.startsWith(prefix)) {
     const file = resolve(base,decodeURIComponent(url.pathname.slice(prefix.length)));
     if (file.startsWith(resolve(base)+sep) && existsSync(file) && statSync(file).isFile()) return send(200,types[extname(file)]||'application/octet-stream',readFileSync(file));

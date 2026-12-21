@@ -65,17 +65,19 @@
     }
   ],
   "images": {
-    "hero": "images/anh2.jpg",
-    "groom": "images/anh1.jpg",
-    "bride": "images/anh3.jpg",
-    "thanks": "images/anh6.jpg",
+    "hero": "images/hero.webp",
+    "groom": "images/groom.webp",
+    "bride": "images/bride.webp",
+    "thanks": "images/thanks.webp",
     "album": [
-      "images/anh4.jpg",
-      "images/anh5.jpg"
+      "images/street.webp",
+      "images/tea.webp",
+      "images/table.webp",
+      "images/gate.webp"
     ],
     "captions": [
-      "Ngày mình hẹn",
-      "Về chung một nhà"
+      "Phố cũ",
+      "Chén trà đầu tiên"
     ],
     "preview": "images/xem-truoc.jpg"
   },

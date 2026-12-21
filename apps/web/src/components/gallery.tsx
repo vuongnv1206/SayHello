@@ -197,7 +197,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         className="mt-8 w-full rounded-xl border border-white/30 bg-transparent px-4 py-3 text-[#F4EDE1] placeholder:text-[#C9BCA6]"
         onChange={event => {setSearch(event.target.value);setPage(1);setShowAll(false);}} />
       <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label="Bộ sản phẩm và mức giá">
-        {([['all','Tất cả'],['signature','VIP'],['premium','Premium'],['standard','Standard']] as const).map(([id,label]) => (
+        {([['all','Tất cả'],['signature','VIP'],['premium','Premium'],['standard','Standard']] as const).filter(([id]) => id === 'all' || themes.some(t => t.collection === id)).map(([id,label]) => (
           <button key={id} type="button" aria-pressed={collection === id} onClick={() => {setCollection(id);setPage(1);setShowAll(false);}} className={`min-h-[44px] rounded-full border px-5 py-2 ${collection === id ? 'border-[#D9A86C] bg-[#D9A86C]/15 text-[#F4EDE1]' : 'border-white/20 text-[#C9BCA6]'}`}>
             {label} ({id === 'all' ? themes.length : themes.filter(t => t.collection === id).length})
           </button>

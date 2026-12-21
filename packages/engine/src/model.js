@@ -78,7 +78,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   if (kind) {
     d.texts = { ...d.texts, ...theme[spec.key].texts };
     // Lời riêng cặp đôi viết cho thiệp mời không dùng lại ở thiệp khác
-    delete d.texts.rsvpLead; delete d.texts.thanksCustom;
+    delete d.texts.letter; delete d.texts.rsvpLead; delete d.texts.thanksCustom;
     d.accounts = []; d.guestGroups = [];
     delete d.title; delete d.description;
     const le = announceEvent(d.events);

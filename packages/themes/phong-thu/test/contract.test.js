@@ -137,6 +137,15 @@ test('demo data: fake accounts, every referenced file ships with the theme', () 
   for (const file of [hero, groom, bride, thanks, preview, ...album]) assert.ok(file && fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
   const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir);
+  const files = fs.readdirSync(dir, { recursive: true }).filter(f => fs.statSync(path.join(dir, f)).isFile());
   assert.equal(new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex'))).size, files.length);
+});
+
+test('insert preserves the handwritten caption and the closing links return to real sections', () => {
+  const page = body(render(demo));
+  assert.ok(page.includes(`<figcaption>${demo.images.captions[0]}</figcaption>`));
+  for (const id of ['thoi-gian', 'xac-nhan']) {
+    assert.ok(scene(page, 'cam-on').includes(`href="#${id}"`));
+    assert.ok(scene(page, id));
+  }
 });

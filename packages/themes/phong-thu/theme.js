@@ -58,7 +58,7 @@ const dauSap = (ctx, cls = '', { tach = false, nut = false, rieng = '' } = {}) =
   const mat = k => html`<span class="sap-mat ${k}">${chu}<span class="sap-sang"></span></span>`;
   const ruot = tach ? html`${mat('nua-t')}${mat('nua-p')}` : mat('');
   return nut
-    ? html`<button type="button" class="sap ${cls}" aria-label="Bẻ dấu sáp để mở thiệp">${ruot}</button>`
+    ? html`<button type="button" class="sap ${cls}" aria-label="Mở phong thư">${ruot}</button>`
     : html`<span class="sap ${cls}" aria-hidden="true">${ruot}</span>`;
 };
 // Phong bì: lớp lót, thư (nội dung tuỳ chỗ), túi trước, chữ trên túi, nắp lật 3D, phần phụ (ruy băng, dấu, hoa)
@@ -103,41 +103,23 @@ function theoNhom(root, ctx) {
 }
 
 /* ---------- Cảnh mở phong bì ---------- */
-const NGHI_THUC = 3320;
+const NGHI_THUC = 1120;
 const tam = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
 function bia(el, ctx) {
   const khung = el.querySelector('.bia');
   const hat = taoHat(ctx);
-  const bungTai = (x, tuy) => { if (x) hat.bung(...tam(x), tuy); };
   let hen = [];
   const sau = (ms, f) => hen.push(setTimeout(f, ms));
   const xoaHen = () => { hen.forEach(clearTimeout); hen = []; };
   const vaoThiep = () => { xoaHen(); ctx.open(); };
   hat.nen(2);
   ctx.on('open', () => hat.nen(innerWidth > 900 ? 40 : 22));
-  const sap = el.querySelector('.sap-bia');
-  // dấu sáp đóng xuống: hạt vàng bắn ra đúng lúc chạm giấy
-  if (!ctx.reduced) sau(1750, () => bungTai(sap, { so: 22, loai: ['sang', 'sang', 'manh'], luc: 230, roi: 90, co: [6, 15], doi: [.5, 1.2] }));
-  // Tờ thiệp vừa rút lên lớn dần che kín màn hình, rồi tan vào trang thiệp
-  const phuGiay = () => {
-    const the = el.querySelector('.pb-bia .the')?.getBoundingClientRect();
-    const p = el.querySelector('.phu-giay');
-    if (!the?.width || !p?.animate) return;
-    Object.assign(p.style, { left: `${the.left}px`, top: `${the.top}px`, width: `${the.width}px`, height: `${the.height}px` });
-    const k = Math.max(innerWidth / the.width, innerHeight / the.height) * 1.35;
-    const dich = `translate(${innerWidth / 2 - the.left - the.width / 2}px,${innerHeight / 2 - the.top - the.height / 2}px)`;
-    p.animate([{ opacity: 0, transform: 'none' }, { opacity: 1, offset: .18 }, { opacity: 1, transform: `${dich} scale(${k})`, offset: .72 }, { opacity: 0, transform: `${dich} scale(${k * 1.04})` }], { duration: 1150, fill: 'both', easing: 'cubic-bezier(.6,0,.2,1)' });
-  };
   const mo = () => {
     if (ctx.reduced || !khung) return vaoThiep();
     if (khung.classList.contains('mo')) return;
     xoaHen();
     khung.classList.add('mo');
-    sau(240, () => bungTai(sap, { so: 34, loai: ['manh', 'manh', 'sang'], luc: 360, roi: 520, co: [7, 18], doi: [.6, 1.3] }));
-    sau(1080, () => bungTai(el.querySelector('.pb-bia'), { so: 52, luc: 520, roi: 190, goc0: 3.5, quet: 2.4, co: [11, 26], doi: [1.4, 3] }));
-    sau(1750, () => bungTai(el.querySelector('.pb-bia .the'), { so: 30, loai: ['sang'], luc: 300, roi: 20, co: [8, 24], doi: [.6, 1.5] }));
-    sau(2500, phuGiay);
     sau(NGHI_THUC, vaoThiep);
   };
   el.querySelectorAll('[data-open], .pb-bia').forEach(x => x.addEventListener('click', mo));
@@ -211,7 +193,6 @@ function manDau(ctx) {
   const chu = chuBuoi(ctx, main);
   const { hero } = chiaAnh(ctx);
   const noiDung = html`
-    <span class="tia" aria-hidden="true"></span>
     ${hero ? html`
     <div class="dau-bi pt-r" data-troi${vao('bi')}>
       ${phongBi({
@@ -289,11 +270,18 @@ const bang = (id, name, m) => ({
 // Cảnh ảnh tràn màn xen giữa các mục: thiệp dài hơn và ảnh cưới xuất hiện đều suốt lúc lướt
 const canhAnh = i => ({
   id: `anh-${i + 1}`, label: 'Ảnh cưới', when: ctx => Boolean(chiaAnh(ctx).xen[i]),
-  render: ctx => html`<figure class="thx-xen"><img src="${chiaAnh(ctx).xen[i]}" alt="Ảnh cưới ${i + 1}" loading="lazy"></figure>`,
+  render: ctx => {
+    const src = chiaAnh(ctx).xen[i];
+    const note = ctx.captions[ctx.album.indexOf(src)];
+    return html`<figure class="thx-xen">
+      <img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy">
+      ${note ? html`<figcaption>${note}</figcaption>` : ''}
+    </figure>`;
+  },
 });
 
 export default defineTheme({
-  touch: { shape: 'tim', colors: ['#ecd394', '#d9707a', '#fff6e0'] },
+  touch: false,
   id: 'phong-thu',
   name: 'Phong Thư',
   version: '1.0.0',
@@ -388,8 +376,6 @@ export default defineTheme({
         const { hero } = chiaAnh(ctx);
         return html`
         <div class="bia vao" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <span class="tia" aria-hidden="true"></span>
-          <span class="vien-bia" aria-hidden="true"></span>
           <header class="b-dau">
             <p class="kicker">${t.moiCuoi}</p>
             <h2 style="--dai:${coTen(ctx)}">${tenDoi(ctx, 'doi')}</h2>
@@ -397,19 +383,17 @@ export default defineTheme({
           </header>
           <div class="b-khu">
             <div class="bo">
-              <div class="lop lop-sau">${hoa('nhanh', 'h1')}${hoa('nhanh', 'h2')}${hoa('cau', 'h3')}</div>
               <div class="noi-len">
                 ${phongBi({
                   cls: 'pb-bia',
                   thu: html`<div class="the${hero ? ' co-anh' : ''}" aria-hidden="true">${hero ? html`<img class="the-anh" src="${hero}" alt="" fetchpriority="high" decoding="async">` : ''}${hoa('nhanh', 'the-hoa')}${tenDoi(ctx, 'the-ten')}</div>`,
-                  mat: html`<p class="moi"><span>${ctx.announce ? 'Báo tin vui tới' : t.inviteKicker}</span><b>${khach}</b></p>`,
-                  phu: html`${lua()}<span class="no" aria-hidden="true"></span><span class="chan-dong" aria-hidden="true"></span>${dauSap(ctx, 'sap-bia', { tach: true, nut: true })}`,
+                  phu: dauSap(ctx, 'sap-bia', { tach: true, nut: true }),
                 })}
               </div>
-              <div class="lop lop-truoc">${hoa('goc', 'f1')}${hoa('doi', 'f2')}${hoa('hong', 'f3')}${hoa('cau', 'f4')}</div>
             </div>
           </div>
           <footer class="b-chan">
+              <p class="moi"><span>${ctx.announce ? 'Báo tin vui tới' : t.inviteKicker}</span><b>${khach}</b></p>
             ${ctx.kind === 'cam-on' ? '' : html`<p class="b-noi">${o(chu, 'buoi')} <b>${o(chu, 'gio')}</b><span>${o(chu, 'noi')}</span></p>`}
             <button type="button" class="nut" data-open data-ritual><span>Mở thiệp</span></button>
             <button type="button" class="nut-chu" data-skip>Xem thiệp ngay</button>
@@ -531,7 +515,7 @@ export default defineTheme({
       render: ctx => html`
       <div class="pt-phan p-album">
         ${tieu('Kỷ niệm', 'Album ảnh cưới')}
-        <div class="tem-anh">${chiaAnh(ctx).album.map((src, i) => {
+        <div class="tem-anh" data-album-layout="editorial">${chiaAnh(ctx).album.map((src, i) => {
           const chu = ctx.captions[ctx.album.indexOf(src)];
           return html`<figure class="con-tem pt-r"${vao('xoe')}><div>${anh(src, chu || `Ảnh cưới ${i + 1}`)}${chu ? html`<figcaption>${chu}</figcaption>` : ''}</div></figure>`;
         })}</div>
@@ -548,7 +532,7 @@ export default defineTheme({
         <div class="tui-thu pt-r"${vao('rut')}>
           <div class="to-giay phieu">
             <p class="phieu-dan">${ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
-            ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
+            ${rsvpForm(ctx, { eventLabel: e => html`${e.title} <em>${gioCua(e.date)}</em>`, yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi hồi âm', wish: false })}
           </div>
           <span class="tui-mieng" aria-hidden="true"></span>
         </div>
@@ -560,19 +544,19 @@ export default defineTheme({
       id: 'mung-cuoi', label: 'Mừng cưới', provides: ['gift'], when: ctx => ctx.has('gift'),
       render: ({ accounts, texts: t }) => html`
       <div class="pt-phan p-qua">
-        ${tieu('Quà mừng', 'Mừng cưới')}
+        ${tieu('', 'Mừng cưới')}
         <p class="loi-dan">${t.giftLead}</p>
         <div class="accounts">${accounts.map(a => {
           const qr = qrUrl(a, 'Mung cuoi');
           return html`
-          <article class="tk pt-r"${vao('tha')}><div class="buu-thiep">
-            ${a.who ? html`<h3>${a.who}</h3>` : ''}
-            ${qr ? html`<img class="qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" loading="lazy" width="190" height="190">` : ''}
-            ${a.bank ? html`<p>${a.bank}</p>` : ''}
-            ${a.number ? html`<p class="stk">${a.number}</p>` : ''}
-            ${a.name ? html`<p>${a.name}</p>` : ''}
-            ${a.number ? html`<button type="button" class="nut nut-nho" data-sh="copy" data-copy="${a.number}">Chép số</button>` : ''}
-          </div></article>`;
+          <article class="mail-gift">
+            <details name="mail-qr"><summary><small>Gửi tới</small><b>${a.who || a.name || a.bank || 'Người nhận'}</b></summary>
+              <div class="mail-inside"><div class="pay-bank">${a.bank ? html`<p>${a.bank}</p>` : ''}${a.number ? html`<strong>${a.number}</strong>` : ''}${a.name ? html`<p>${a.name}</p>` : ''}</div>
+                ${qr ? html`<div data-qr-panel><img data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" width="224" height="224" loading="lazy"><p role="status" hidden>Chưa tải được mã QR.</p></div>` : ''}
+                ${a.number ? html`<button type="button" aria-label="Chép số tài khoản ${a.who || a.name || a.bank}" class="nut nut-nho" data-sh="copy" data-copy="${a.number}">Chép số</button>` : ''}
+              </div>
+            </details>
+          </article>`;
         })}</div>
       </div>`,
     },
@@ -610,6 +594,7 @@ export default defineTheme({
             <p>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
             <p class="ky" style="--dai:${coTen(ctx)}">${tenDoi(ctx, 'doi')}</p>
             <p class="co-ngay">${ngayDu(parts(date))}</p>
+            <nav class="pt-return" aria-label="Xem lại thiệp"><a href="#thoi-gian">Xem lại lịch</a>${ctx.has('rsvp') ? html`<a href="#xac-nhan">Hồi âm</a>` : ''}</nav>
           </div>
         </div>`;
       },

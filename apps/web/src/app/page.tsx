@@ -5,7 +5,7 @@ import { NamesProvider, Phone, TryNames } from "@/components/showcase";
 import { EffectsShowcase } from "@/components/effects-showcase";
 import { Gallery, type GalleryItem, type GalleryTag } from "@/components/gallery";
 import { paymentConfig } from "@/lib/payment";
-import { THEME_LIST, getThemeVariants } from "@/lib/themes";
+import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 import Link from "next/link";
 
@@ -16,14 +16,14 @@ const serif = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-// Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["linh-lan", "tap-chi-cuoi", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "bien-som": ["sang", "tuong-tac"],
   "mam-qua": ["truyen-thong", "tuong-tac"],
   "son-mai": ["truyen-thong", "tuong-tac"],
   "phong-thu": ["sang", "tuong-tac"],
   "dam-sen": ["sang", "truyen-thong"],
+  "hong-thiep": ["truyen-thong"],
+  "thu-tay": ["sang"],
   "linh-lan": ["sang"],
   "tap-chi-cuoi": ["sang", "tuong-tac"],
   "cua-dong-duong": ["truyen-thong", "tuong-tac"],
@@ -32,12 +32,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "khan-voan": ["sang", "tuong-tac"],
   "gio-lanh": ["truyen-thong", "tuong-tac"],
 };
-// Mẫu tạm gỡ khỏi danh mục bán (giữ gói để thiệp đã bán vẫn mở được)
-const HIDDEN = ["hop-nhan"];
-const ORDERED = [...THEME_LIST].filter((t) => !HIDDEN.includes(t.id)).sort((a, b) => {
-  const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
-  return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);
-});
+const ORDERED = themeChoices.filter(t => !t.archived).map(t => t.entry);
 
 const STEPS = [
   ["01", "Chọn mẫu", "Mỗi mẫu là một cách mở thiệp riêng, không phải cùng một khung đổi màu."],

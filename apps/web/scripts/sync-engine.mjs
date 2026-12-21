@@ -22,7 +22,7 @@ const copy = (src, dest) =>
         const name = basename(p);
         return name !== 'test' && name !== 'tools' && name !== 'node_modules';
       }
-      return ALLOWED.has(extname(p));
+      return ALLOWED.has(extname(p)) || /(?:garamond|vibes)\.ttf$|(?:ebgaramond|greatvibes)-OFL\.txt$/.test(basename(p));
     },
   });
 

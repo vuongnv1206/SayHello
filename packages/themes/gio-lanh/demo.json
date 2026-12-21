@@ -1,6 +1,12 @@
 {
   "slug": "demo-gio-lanh",
-  "engagementEvent": {"title":"Lễ ăn hỏi","date":"2027-09-19T09:00:00+07:00","venue":"Tư gia nhà gái","address":"Phường Kim Long, Thành phố Huế","lunar":"Nhằm ngày 19 tháng 8 năm Đinh Mùi"},
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-09-19T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Phường Kim Long, Thành phố Huế",
+    "lunar": "Nhằm ngày 19 tháng 8 năm Đinh Mùi"
+  },
   "groom": {
     "short": "Nhật Minh",
     "full": "Đoàn Nhật Minh"
@@ -65,16 +71,17 @@
     }
   ],
   "images": {
-    "hero": "images/anh1.jpg",
-    "groom": "images/anh4.jpg",
-    "bride": "images/anh5.jpg",
-    "thanks": "images/anh6.jpg",
+    "hero": "images/sunrise/anh1.jpg",
+    "groom": "images/sunrise/anh4.jpg",
+    "bride": "images/sunrise/anh5.jpg",
+    "thanks": "images/sunrise/anh6.jpg",
     "album": [
-      "images/anh1.jpg",
-      "images/anh2.jpg",
-      "images/anh3.jpg"
+      "images/sunrise/anh7.jpg",
+      "images/sunrise/anh3.jpg",
+      "images/sunrise/anh8.jpg"
     ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "images/sunrise/anh1.jpg",
+    "venue": "images/sunrise/anh2.jpg"
   },
   "music": "/assets/music/hop-nhac.mp3",
   "accounts": [

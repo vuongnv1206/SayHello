@@ -37,7 +37,22 @@ const garden = palette('garden', 'Vườn xanh', '#193c31', '#32553e', '#faf7ed'
 const wine = palette('wine', 'Đỏ rượu', '#461820', '#812c36', '#faf2ea', '#321b1c');
 const ink = palette('ink', 'Mực đêm', '#152438', '#253f56', '#f5f3ed', '#162337');
 
+const son = palette('son', 'Đỏ son', '#871c1b', '#9b2721', '#fff3da', '#531815');
+const plum = palette('plum', 'Mận chín', '#592038', '#852f50', '#fff3eb', '#491b30');
+const copper = palette('copper', 'Đồng đỏ', '#78321e', '#8c381f', '#fff1d5', '#512616');
+const blue = palette('blue', 'Mực lam', '#203e59', '#265780', '#fcf8eb', '#193c5e');
+
 export const STANDARD_CATALOG = [
+  {
+    id: 'hong-thiep', name: 'Hồng Thiệp', layoutId: 'scarlet',
+    tagline: 'Hai họ cùng đứng tên trên tờ mời in son, ngày thành hôn ở giữa hai nếp gấp.',
+    topic: { ...son, topics: [son, plum, copper], demo },
+  },
+  {
+    id: 'thu-tay', name: 'Thư Tay', layoutId: 'letter',
+    tagline: 'Viết lời mời của riêng hai người trên giấy kẻ dòng, kèm ảnh và chữ ký.',
+    topic: { ...blue, topics: [blue, garden, wine], voice: 'than-mat', demo },
+  },
   {
     id: 'linh-lan', name: 'Linh Lan', layoutId: 'folio',
     tagline: 'Những nhành linh lan trắng dẫn qua lời mời của hai nhà và ngày hẹn.',

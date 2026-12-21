@@ -88,17 +88,17 @@ test('one to four ceremonies: an hour chip, a dial marker and a card each; cover
   assert.doesNotThrow(() => render({ ...demo, events: [] }));
 });
 
-test('each photo appears in exactly one place; the hero photo is only previewed again inside the opening scene', () => {
+test('venue leads the body and hero stays in the gate', () => {
   const page = render(demo);
   const body = page.split('<script type="application/json" id="sh-data">')[0];
   const gateHtml = gate(page);
   const inGate = n => count(gateHtml, new RegExp(`<img[^>]*src="[^"]*anh${n}\\.jpg"`, 'g'));
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 8; i++) {
     const total = count(body, new RegExp(`<img[^>]*src="[^"]*anh${i}\\.jpg"`, 'g'));
-    assert.equal(total - inGate(i), 1, `anh${i}`);
+    assert.equal(total - inGate(i), i === 1 ? 0 : 1, `anh${i}`);
   }
   assert.equal(inGate(1), 2, 'ảnh màn đầu hiện trong cửa trăng và trong lớp nở ra');
-  for (let i = 2; i <= 6; i++) assert.equal(inGate(i), 0, `anh${i} không nằm ở bìa`);
+  for (let i = 2; i <= 8; i++) assert.equal(inGate(i), 0, `anh${i} không nằm ở bìa`);
   const few = render({ ...demo, images: { album: demo.images.album } });
   for (let i = 1; i <= 3; i++) assert.ok(count(few.split('id="sh-data"')[0], new RegExp(`<img[^>]*src="[^"]*anh${i}\\.jpg"`, 'g')) - count(gate(few), new RegExp(`<img[^>]*src="[^"]*anh${i}\\.jpg"`, 'g')) <= 1, `anh${i}`);
 });
@@ -152,12 +152,12 @@ test('animation: blocks come back with reveal() and nothing loops unboundedly in
   assert.ok(!/\.gl-x\s*\{[^}]*opacity:\s*0/.test(css));
 });
 
-test('cover opens by turning, not only fading: moon gate, ring, seal, eight blades, iris layer', () => {
+test('quick gate keeps the legacy edition layers available', () => {
   const cover = gate(render(demo));
   for (const part of ['gl-cua', 'gl-vanh', 'gl-an', 'gl-lo', 'gl-vong-sang', 'gl-hat', 'gl-khac']) assert.ok(cover.includes(part), part);
   assert.equal(count(cover, /class="gl-canh"/g), 8);
   assert.ok(css.includes('.dang-mo .gl-canh') && css.includes('rotate(86deg)'));
-  assert.ok(theme.moment.durationMs > 900 && theme.gateMs <= 900);
+  assert.ok(theme.moment.durationMs === 460 && theme.gateMs <= 900);
 });
 
 test('gio-lanh images: 7 unique files, 900x1200, no duplicates', () => {

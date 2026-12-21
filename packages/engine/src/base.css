@@ -317,3 +317,19 @@ html:not([data-motion="lite"]) .sh-dolly { animation: sh-dolly 14s var(--sh-ease
 .sh-lop-phong { scale: calc(1 + var(--cuon) * var(--dai, .16)); transform-origin: 50% var(--goc, 42%); }
 .sh-lop-mo { opacity: calc(1 - var(--cuon) * var(--mo, 1)); }
 .sh-lop-hien { opacity: calc((var(--cuon) - var(--tu, .3)) * 4); }
+
+/* Mã thanh toán luôn có lề trắng và giữ đúng tỷ lệ. */
+[data-qr-panel] { max-width:100%; margin:14px auto; }
+[data-qr-panel] img:not([hidden]) { display:block; box-sizing:border-box; background:white; padding:12px; width:min(224px,100%); height:auto; object-fit:contain; margin:auto; }
+[data-qr-panel] [hidden] { display:none !important; }
+.pay-bank { font:500 15px/1.6 var(--sh-font-body); overflow-wrap:anywhere; }
+.pay-bank strong { font-size:21px; letter-spacing:.045em; user-select:all; font-variant-numeric:tabular-nums; }
+.accounts:has(.pay-bank) summary { cursor:pointer; min-height:46px; list-style:none; }
+.accounts:has(.pay-bank) summary::-webkit-details-marker { display:none; }
+.accounts:has(.pay-bank) summary::after { content:'＋'; margin-left:12px; }
+.accounts:has(.pay-bank) details[open] summary::after { content:'−'; }
+.accounts:has(.pay-bank) button { max-width:100%; min-height:44px; overflow-wrap:anywhere; }
+@media(max-width:365px) {
+ :is(.theme-gio-lanh,.theme-phong-thu,.theme-mam-qua) .sh-row { grid-template-columns:minmax(0,1fr); }
+}
+.sh-form [data-when-attend][hidden] { display:none !important; }

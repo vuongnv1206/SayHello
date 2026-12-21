@@ -105,7 +105,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     if (!date) return fail(`Buổi ${i + 1} có ngày giờ không hợp lệ`);
     if (!venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
     const lunar = clean(e.lunar, 40);
-    events.push({ title, date, venue, address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
+    const arrival = body.theme === 'bien-som' ? clean(e.arrival, 240) : '';
+    events.push({ title, date, venue, ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];
@@ -132,6 +133,9 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const brideFirst = body.order === 'bride-first';
   const families = parseFamilies(body.families);
   if (brideFirst) families.reverse();
+  const letter = body.theme === 'thu-tay' && typeof body.letter === 'string'
+    ? body.letter.slice(0, 1600).split(/\r?\n/).map(line => clean(line, 800)).join('\n').trim()
+    : '';
   const rsvpLead = clean(body.rsvpLead, 200);
   const thanks = clean(body.thanks, 200);
   const rawStart = Number.parseInt(body.musicStart, 10);
@@ -149,7 +153,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(body.effects === false ? { effects: false } : {}),
     ...(fxPreset && fxPreset !== 'auto' ? { fxPreset } : {}),
     ...(revealStyle && revealStyle !== 'auto' ? { revealStyle } : {}),
-    ...(rsvpLead || thanks ? { texts: { ...(rsvpLead ? { rsvpLead } : {}), ...(thanks ? { thanks } : {}) } } : {}),
+    ...(letter || rsvpLead || thanks ? { texts: { ...(letter ? { letter: [...letter].slice(0, 800).join('') } : {}), ...(rsvpLead ? { rsvpLead } : {}), ...(thanks ? { thanks } : {}) } } : {}),
   };
   if (!fitsContent(content)) return fail('Nội dung thiệp quá dài, bạn rút gọn bớt lời văn hoặc địa chỉ');
 
@@ -185,6 +189,6 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
-    ...(texts ? { texts: { ...demo.texts, ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
+    ...(texts ? { texts: { ...demo.texts, ...(texts.letter ? { letter: texts.letter } : {}), ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
   };
 }

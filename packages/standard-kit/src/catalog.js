@@ -5,7 +5,11 @@ import { buildLookbookLayout } from './layouts/lookbook.js';
 import { buildFolioLayout } from './layouts/folio.js';
 import { buildSplitLayout } from './layouts/split.js';
 
+import { buildPaperLayout } from './layouts/paper.js';
+
 const LAYOUT_BUILDERS = {
+  scarlet: () => buildPaperLayout('scarlet'),
+  letter: () => buildPaperLayout('letter'),
   lookbook: buildLookbookLayout,
   folio: buildFolioLayout,
   split: buildSplitLayout,

@@ -9,13 +9,13 @@ import { lunarText } from "@sayhello/engine/lunar";
 import type { ThemeCategory } from "@/lib/theme-types";
 
 export type ThemeChoice = { archived?: boolean; id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
-type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
+type EventForm = { arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
-    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; musicStart?: number; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { rsvpLead?: string; thanks?: string };
+    order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; musicStart?: number; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { letter?: string; rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
   };
 };
@@ -116,6 +116,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
   const [effects, setEffects] = useState(true);
   const [fxPreset, setFxPreset] = useState("auto");
   const [revealStyle, setRevealStyle] = useState("auto");
+  const [letter, setLetter] = useState("");
   const [rsvpLead, setRsvpLead] = useState("");
   const [thanks, setThanks] = useState("");
   const [city, setCity] = useState("");
@@ -185,11 +186,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           setEffects(item.content.effects !== false);
           setFxPreset(item.content.fxPreset || "auto");
           setRevealStyle(item.content.revealStyle || "auto");
+          setLetter(item.content.texts?.letter || "");
           setRsvpLead(item.content.texts?.rsvpLead || "");
           setThanks(item.content.texts?.thanks || "");
           setCity(item.content.city || "");
           const list = item.content.events || [];
-          setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
+          setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, arrival: e.arrival || "", address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
           setMain(Math.max(0, list.findIndex((e) => e.main)));
           setAccounts(WHO.map((who) => {
             const a = item.content.accounts?.find((x) => x.who === who);
@@ -252,6 +254,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           if (typeof d.music === "string") setMusic(d.music);
           if (typeof d.musicStart === "number") setMusicStart(d.musicStart);
           if (typeof d.effects === "boolean") setEffects(d.effects);
+          if (typeof d.letter === "string") setLetter(d.letter);
           if (typeof d.rsvpLead === "string") setRsvpLead(d.rsvpLead);
           if (typeof d.thanks === "string") setThanks(d.thanks);
           if (typeof d.city === "string") setCity(d.city);
@@ -274,12 +277,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       try {
         window.localStorage.setItem(
           DRAFT_KEY,
-          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, rsvpLead, thanks, city, events, main, accounts })
+          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, rsvpLead, thanks, city, events, main, accounts })
         );
       } catch { /* bỏ qua */ }
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, rsvpLead, thanks, city, events, main, accounts]);
+  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, rsvpLead, thanks, city, events, main, accounts]);
 
   function clearDraft() {
     try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* bỏ qua */ }
@@ -295,6 +298,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     setMusic("");
     setMusicStart(0);
     setEffects(true);
+    setLetter("");
     setRsvpLead("");
     setThanks("");
     setCity("");
@@ -321,11 +325,11 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
       photoSlug: editing || undefined, photoRevision,
-      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events,
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks, main, events, families, accounts]
+    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -348,7 +352,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -392,7 +396,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       <section aria-labelledby="h-mau">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Phân hạng chất lượng">
-          {([['all','Tất cả hạng'],['signature','VIP'],['premium','Premium'],['basic','Standard']] as const).map(([id,title]) => (
+          {([['all','Tất cả hạng'],['signature','VIP'],['premium','Premium'],['basic','Standard']] as const).filter(([id]) => id === 'all' || themes.some(t => t.tier === id)).map(([id,title]) => (
             <button key={id} type="button" aria-pressed={qualityTier === id} onClick={() => setQualityTier(id)} className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[14px] ${qualityTier === id ? 'border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]' : 'border-[#F4EDE1]/20 text-[#C9BCA6]'}`}>
               {title} ({id === 'all' ? themes.length : themes.filter(t => t.tier === id).length})
             </button>
@@ -669,6 +673,15 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   className={field}
                 />
               </div>
+              {theme === "bien-som" && (
+                <div className="sm:col-span-2">
+                  <label htmlFor={`arrival-${i}`} className={label}>Hướng dẫn đến nơi (không bắt buộc)</label>
+                  <textarea id={`arrival-${i}`} rows={2} maxLength={240} value={e.arrival || ""}
+                    onChange={ev => patchEvent(i, { arrival: ev.target.value })}
+                    placeholder="Ví dụ, xe đón tại sảnh chính lúc 15:15. Lối xuống biển ở bên phải."
+                    className={`${field} py-3`} />
+                </div>
+              )}
             </div>
           </fieldset>
         ))}
@@ -826,6 +839,14 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             )}
           </div>
           <div className="sm:col-span-2">
+            {theme === "thu-tay" && (
+              <div className="mb-5">
+                <label htmlFor="letter" className={label}>Nội dung Thư Tay</label>
+                <textarea id="letter" rows={5} maxLength={800} value={letter} onChange={e => setLetter(e.target.value)}
+                  placeholder="Viết điều hai bạn muốn nhắn gửi…" className={`${field} py-3`} />
+                <p className="text-sm">Lời chào và chữ ký sẽ tự điền. Mọi khách nhận thiệp đều đọc được nội dung này.</p>
+              </div>
+            )}
             <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>
             <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => setRsvpLead(e.target.value)} placeholder="Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." className={`${field} py-3`} />
             <div className="mt-2 flex flex-wrap gap-1.5">

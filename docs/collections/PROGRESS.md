@@ -105,3 +105,40 @@ Chủ dự án loại hướng đặt hộp nhẫn giữa bìa. Ẩn Hộp Nhẫ
 Đã đưa Linh Lan và Tạp Chí Cưới vào Standard Kit, mỗi mẫu ba bảng màu. Tạp Chí Cưới thử ở hạng Standard dù kế hoạch ban đầu đề xuất Premium. Hai mẫu dùng chung engine, giữ nhạc, hoa, lời chúc trong sổ. Linh Lan ghép thông tin từng gia đình với chân dung và dẫn thời gian dọc cành hoa. Tạp Chí Cưới đặt ảnh ngang toàn hàng, giữ tỷ lệ ảnh và chú thích nếu có. Dùng tranh minh họa của dự án, không dùng bộ ảnh người AI Giấy Ngà.
 
 Build Next mặc định bằng Node 24.19.0, 98 kiểm thử theme và danh mục, 17 bước trên cơ sở dữ liệu tạm gồm chọn mẫu, xem thử, lưu và mở đường dẫn khách. Bằng chứng cục bộ test-results/compare-body.jpg và test-results/linh-lan-tap-chi.mp4. Cần quan sát khách hàng thật, ảnh tải lên, Safari và Zalo. Chưa phát hành lên máy chủ.
+
+## 21/12/2026 · [Rà lại 11 mẫu cũ](reviews/REVIEW-11.md)
+
+Giữ Giờ Lành và Phong Thư. Ẩn chín mẫu khỏi lựa chọn mới, giữ registry để sửa và xem thiệp cũ. Ưu tiên làm lại Mâm Quả theo nhu cầu mời hai nhà. Biển Sớm chỉ thử khi có bối cảnh cưới ven biển. Bảy mẫu còn lại gác. Chưa triển khai bản thiết kế mới hoặc phát hành.
+
+## 21/12/2026 · Mâm Quả trở lại bộ chọn Premium
+
+Sau [vòng rà 11 mẫu](reviews/REVIEW-11.md), đưa Mâm Quả vào thử trong luồng thật, giữ ID, hạng và giá. Tổng cộng 5 lựa chọn. Thiệp cũ cùng ID sẽ nhận bố cục mới. Đây là bản thử cần người thật xem và đánh giá.
+
+- Giữ mở khăn tráp và kết đậy tráp. Đổi bóng đôi lặp sang 8 tranh minh họa có sẵn từ packages/standard-kit/assets, sao chép vào gói để trình dựng độc lập tải được. Hai ảnh riêng là áo dài minh họa. Chưa có chân dung khách thật.
+- Thay trò bày lễ vật bằng lịch đón khách. Đặt cha mẹ và địa chỉ ngay dưới ảnh mỗi người theo thứ tự thiệp. Khi có nhiều lễ, chỉ nối các địa điểm ghi rõ nhà trai hoặc nhà gái (có thể có tiền tố “Tư gia” hoặc “Tại”). Tiệc chung chỉ có một thẻ chi tiết. Khách tự chọn lễ khi xác nhận. Không tự gán bên hoặc đổi dữ liệu RSVP.
+- Dùng bộ lọc nhóm hiện có cho lịch, liên kết dưới ảnh, ngày cuối thiệp và đếm ngược. Nếu nhóm không dự buổi chính thì ẩn lịch tháng và đếm ngược của buổi đó. Trên di động ưu tiên địa chỉ trước lịch tháng và bỏ tráp lớn trước biểu mẫu.
+- [So trước và sau](../../test-results/mq-final/index.html) và [video 390px](../../test-results/mam-qua.mp4). Bên trái là thiệp đủ lễ, bên phải là nhóm nhà gái bản nhẹ. Đã rà ảnh 320, 390, 1440. Ảnh so sánh chụp trước chỉnh bộ lọc ngày cho nhóm. Video quay lại sau chỉnh.
+- Node 24.19, build Next, 100 kiểm thử mẫu và danh mục, 21 kịch bản Chrome cho ba mẫu thử và album cũ. Cần thử người dùng có tìm đúng bên khi có hai địa chỉ, ảnh tải lên, Safari và Zalo. Phần album và sổ chúc còn theo cấu trúc chung. Chưa nghiệm thu hay triển khai máy chủ.
+
+## 21/12/2026 · Hồng Thiệp, Thư Tay và tranh Mâm Quả
+
+Đã đăng ký hai mẫu Standard trong packages/standard-kit, thêm poster, tìm kiếm, bộ chọn và kiểm tra lưu/mở lại. Hiện có 7 lựa chọn mới. Ba bảng màu mỗi mẫu là phối màu của cùng một thiết kế.
+
+- Hồng Thiệp dành cho cha mẹ cùng đứng tên mời. Tờ gấp mở sang bên, chữ Hỷ bằng nét vẽ, hai họ theo đúng thứ tự, tên đầy đủ hội về một ngày chung. Lịch tháng đứng trước địa chỉ, ảnh đôi đi cùng khung vòm. Cần thử tên cha mẹ dài trên giấy in son và trường hợp chỉ một bên đứng mời.
+- Thư Tay dành cho đôi muốn tự viết lời mời. Giấy gấp hai nếp, ảnh rời, dòng kẻ, chữ ký và trang hồi âm. Ô Nội dung Thư Tay trong trình tạo giữ xuống dòng, tối đa 800 ký tự, dùng chung cho khách của thiệp. Tên khách tự thay ở lời chào. Không chuyển nội dung này sang báo hỷ, ăn hỏi hoặc cảm ơn. Tránh đọc thư dài mới thấy lịch bằng nút Thông tin nhanh. Cần thử cách xưng hô với người lớn. Album và biểu mẫu còn dùng chung engine.
+- Mâm Quả dùng ô giữa của [bộ chín tranh](design-briefs/full/atelier.webp) ở bìa và kết, thay thao tác kéo khăn bằng chuyển cảnh từ tranh sang thiệp. Đã thay poster. Các ô còn lại chưa được đưa vào mẫu thật trong đợt này. Không dùng tranh tem cho Thư Tay để tách khỏi Phong Thư.
+- Phông EB Garamond và Great Vibes từ bản thử, kèm OFL trong packages/standard-kit/assets. Tranh đôi và áo dài dùng lại từ Standard Kit. [Bìa 320px](../../test-results/three-covers.jpg), [sáu phối màu](../../test-results/pp-palettes.jpg), [so hai lượt dựng 390px](../../test-results/paper2/index.html), [video hai mẫu](../../test-results/hong-thiep-thu-tay.mp4). Bìa 320px được chỉnh khoảng cách sau lượt quay và build.
+- Chrome Windows, Node 24.19. Build Next, 17 bước luồng cặp đôi trên DB tạm, 270 kiểm thử npm test. Đã thử xem album bằng bàn phím, mở nhanh địa điểm, thiếu ảnh, trùng ảnh, tên dài và đảo thứ tự gia đình. Chưa có nghiệm thu người thật, Safari, Zalo hay ảnh tải lên. Chưa triển khai lên máy chủ.
+
+## Ba mẫu cũ · vòng giản lược mở thiệp
+
+- Bỏ hiệu ứng chạm tung hạt cả ba mẫu. Vẫn giữ nhạc, hoa rơi và nút bỏ qua. Giờ Lành gốc dùng vòm chân dung, mở 460 ms, giữ cung chọn giờ. Khi có ảnh địa điểm, dùng ảnh đó ở đầu thân. Phong Thư mở 1120 ms, Mâm Quả 1060 ms. Các thời lượng này tính tới lúc gọi mở của engine.
+- Hai bộ tranh minh họa tạo bằng imagegen, mỗi bộ 8 khung, ở images/sunrise và images/postcards. Mâm Quả giữ tranh áo dài. Không suy diễn từ tranh sang chất lượng ảnh khách. Phong Thư dùng album tem, Giờ Lành trải ảnh theo chiều cuộn, Mâm Quả giữ trình chọn ảnh. Cập nhật poster 600 × 1233.
+- [Video so sánh](../../test-results/three-final.mp4) ghép khung Chrome, tốc độ minh họa, không âm thanh. [Bìa](../../test-results/covers-final.jpg). 103 kiểm thử đạt. Trình xem mở được cả ba, số ảnh khác nhau trong trình xem lần lượt 6, 7, 8. Cần thêm ảnh khách, kiểm tra Safari, Zalo, đo thời gian thực và phản biện lại phần QR, biểu mẫu còn gần nhau. Chưa nghiệm thu.
+
+## Mừng cưới và hồi âm · Giờ Lành, Mâm Quả, Phong Thư
+
+Giờ Lành cho xem giờ và ngày khi chọn lễ, chép số ngay hoặc mở QR riêng. Mâm Quả chỉ ghi bên khi địa điểm xác định được, mở phiếu theo người nhận. Phong Thư dùng dòng hồi âm có giờ, mở bưu thiếp theo tên người nhận. Không đoán tài khoản từ bên mời. QR tĩnh trên nền trắng và thông báo nếu tải lỗi. Sửa lỗi hiện trường số người khi đã cáo lỗi.
+
+[So sánh Chrome 390px](../../test-results/reply-gifts-final.jpg). Đã xem QR demo tải từ VietQR. 240 kiểm thử đạt. Chạy tests/reply-gifts.mjs với máy chủ tests/theme-review.mjs --serve để thử 3 mẫu × 2 chiều rộng, hồi âm demo, chuyển tài khoản, sao chép giả lập và QR lỗi ở 320px. Chưa xác nhận quét bằng ứng dụng ngân hàng, Safari hay Zalo.
+Phản hồi chủ dự án về Phong Thư: bìa quá màu mè. Đã bỏ hoa, nơ, viền và nền loang, giữ dấu niêm trên giấy ngà. Chuyển tên khách xuống dưới để không bị cắt khi tên đôi cưới dài. Thử mở bằng dấu niêm ở 320 và 400 px. Mâm Quả giữ ở nhóm truyền thống, cần thử mức độ khách thích bìa tráp.
