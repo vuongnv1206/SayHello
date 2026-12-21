@@ -4,7 +4,9 @@
 
 ---
 
-## 1. Danh mục 11 mẫu thiệp hiện hành (`packages/themes/`)
+## 1. Danh mục 13 mẫu thiệp hiện hành (`packages/themes/`)
+
+Hai mẫu Standard trong packages/standard-kit gồm `linh-lan` và `tap-chi-cuoi`. Hộp Nhẫn dành cho thiệp cũ.
 
 Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)

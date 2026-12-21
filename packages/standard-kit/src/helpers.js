@@ -48,18 +48,15 @@ export function giaDinh(ctx, vai) {
 export const CARD_VARIANTS = {
   announce: {
     drop: ['rsvp', 'mung-cuoi'],
-    title: 'Trân trọng báo tin',
-    note: 'Hai gia đình trân trọng báo tin lễ thành hôn của chúng mình.',
+    texts: { ceremony: 'Báo hỷ', inviteKicker: 'Trân trọng báo tin tới' },
   },
   engagement: {
     drop: ['rsvp', 'mung-cuoi'],
-    title: 'Lễ ăn hỏi',
-    note: 'Trân trọng kính mời tới dự lễ ăn hỏi của hai gia đình.',
+    texts: { ceremony: 'Lễ ăn hỏi' },
   },
   thankyou: {
     drop: ['su-kien', 'rsvp', 'mung-cuoi'],
-    title: 'Lời cảm ơn',
-    note: 'Cảm ơn gia đình và bạn bè đã hiện diện và gửi lời chúc tốt đẹp.',
+    texts: { ceremony: 'Lời cảm ơn', inviteKicker: 'Gửi tới' },
   },
 };
 
@@ -89,7 +86,7 @@ export function renderCouplePortraits(ctx, anh, cls) {
         const src = isGroom ? anh.groom : anh.bride;
         const person = (isGroom ? ctx.data?.groom : ctx.data?.bride) || {};
         const displayName = person.full || person.short || (isGroom ? ctx.names.groom : ctx.names.bride) || '';
-        const fam = giaDinh(ctx, role);
+        const fam = cls === 'sk-fl' ? giaDinh(ctx, role) : null;
         return html`
           <figure class="${cls}-card ${cls}-portrait ${cls}-r">
             ${src ? html`<div class="${cls}-portrait-img"><img src="${src}" alt="${displayName}" loading="lazy" /></div>` : ''}
@@ -97,8 +94,9 @@ export function renderCouplePortraits(ctx, anh, cls) {
               <p class="${cls}-kicker">${isGroom ? 'Chú rể' : 'Cô dâu'}</p>
               <h3 class="${cls}-portrait-name">${displayName}</h3>
               ${fam?.father || fam?.mother ? html`
-                <p class="${cls}-addr">Con ông ${fam.father || '—'} &amp; bà ${fam.mother || '—'}</p>
+                <p class="${cls}-addr"> ${[fam.father && 'Ông ' + fam.father, fam.mother && 'Bà ' + fam.mother].filter(Boolean).join(' & ')}</p>
               ` : ''}
+            ${fam?.address ? html`<p class="${cls}-addr">${br(fam.address)}</p>` : ''}
             </figcaption>
           </figure>
         `;
@@ -111,19 +109,20 @@ export function renderEvents(ctx, cls) {
   const list = ctx.events || [];
   return html`
     <div class="${cls}-events">
-      ${list.map((e) => {
+      ${list.map((e, index) => {
         const p = parts(e.date);
-        const gio = ctx.kind === 'cam-on' ? '' : gioCua(e.date);
+        const gio = ctx.announce || ctx.kind === 'cam-on' ? '' : gioCua(e.date);
         const addr = motDong(e.address);
-        const href = mapUrl(e.mapUrl || addr || e.venue);
+        const href = addr || e.venue || e.coords ? mapUrl({ ...e, label: e.venue }) : '';
         return html`
-          <article class="${cls}-card ${cls}-ev ${cls}-r" data-ev="${e.id ?? ''}">
+          <article class="${cls}-card ${cls}-ev ${cls}-r" data-ev="${index}">
             <p class="${cls}-kicker">${e.title || 'Lễ cưới'}</p>
             ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${gio ? ` · ${gio}` : ''}</p>` : ''}
             ${e.lunar ? html`<p class="${cls}-ev-lunar">${e.lunar}</p>` : ''}
             ${e.venue ? html`<p class="${cls}-ev-venue">${e.venue}</p>` : ''}
             ${addr ? html`<p class="${cls}-addr">${addr}</p>` : ''}
             ${href ? html`<a class="${cls}-link" href="${href}" target="_blank" rel="noopener">Xem bản đồ →</a>` : ''}
+            ${e.ics && !ctx.announce ? html`<a class="${cls}-link" href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>` : ''}
           </article>
         `;
       })}
@@ -132,10 +131,11 @@ export function renderEvents(ctx, cls) {
 }
 
 export function renderCountdownAndCal(ctx, cls) {
+  if (!ctx.has('countdown')) return "";
   return html`
     <div class="${cls}-cal-grid ${cls}-r">
-      <div class="${cls}-card">${countdown(ctx, { target: ctx.main?.date || ctx.date })}</div>
-      <div class="${cls}-card">${calendar(ctx, { target: ctx.main?.date || ctx.date })}</div>
+      <div class="${cls}-card">${countdown(ctx, { date: ctx.main?.date || ctx.date })}</div>
+      <div class="${cls}-card">${calendar(ctx, { date: ctx.main?.date || ctx.date })}</div>
     </div>
   `;
 }
@@ -168,11 +168,11 @@ export function renderGiftBlock(ctx, cls) {
         return html`
           <article class="${cls}-card ${cls}-gift ${cls}-r">
             <p class="${cls}-kicker">${a.who || 'Mừng cưới'}</p>
-            ${qr ? html`<img class="${cls}-qr" src="${qr}" alt="Mã QR ${a.who || ''}" width="176" height="176" loading="lazy" />` : ''}
+            ${qr ? html`<img data-sh="qr" class="${cls}-qr" src="${qr}" alt="Mã QR ${a.who || ''}" width="176" height="176" loading="lazy" />` : ''}
             <p class="${cls}-bank">${a.bank || a.bankCode || ''}</p>
             <p class="${cls}-acc">${a.number || ''}</p>
             <p class="${cls}-addr">${a.name || ''}</p>
-            ${a.number ? html`<button type="button" class="${cls}-copy" data-copy="${a.number}">Sao chép số tài khoản</button>` : ''}
+            ${a.number ? html`<button type="button" class="${cls}-copy" data-sh="copy" data-copy="${a.number}">Sao chép số tài khoản</button>` : ''}
           </article>
         `;
       })}

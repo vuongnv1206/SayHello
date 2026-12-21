@@ -32,6 +32,7 @@ export function buildLookbookLayout(topic) {
           return html`
             <div class="${cls}-bia" data-sk-bia>
               ${anh.hero ? html`<img class="${cls}-bia-bg" src="${anh.hero}" alt="" aria-hidden="true" />` : ''}
+              <div class="issue-title" aria-hidden="true">${ctx.kind ? ctx.texts.ceremony : 'Ngày cưới'}</div>
               <div class="${cls}-bia-scrim" aria-hidden="true"></div>
               <div class="${cls}-bia-in">
                 <p class="${cls}-kicker-light">${t.ceremony || 'Lễ thành hôn'}</p>
@@ -62,7 +63,7 @@ export function buildLookbookLayout(topic) {
         render(ctx) {
           const { names: n, main, texts: t, city } = ctx;
           const dp = parts(main?.date || ctx.date);
-          const gio = ctx.kind === 'cam-on' ? '' : gioCua(main?.date || ctx.date);
+          const gio = ['cam-on','bao-hy'].includes(ctx.kind) ? '' : gioCua(main?.date || ctx.date);
           const anh = chiaAnh(ctx);
           return html`
             <div class="${cls}-sec ${cls}-hero">
@@ -76,7 +77,7 @@ export function buildLookbookLayout(topic) {
                   ${dp ? html`<p class="${cls}-hero-when ${cls}-r">${ngayDu(dp)}${gio ? ` · ${gio}` : ''}</p>` : ''}
                   ${main?.lunar ? html`<p class="${cls}-ev-lunar ${cls}-r">${main.lunar}</p>` : ''}
                   ${main?.venue || city ? html`<p class="${cls}-addr ${cls}-r">${[main?.venue, city].filter(Boolean).join(' · ')}</p>` : ''}
-                  <div class="${cls}-ornament ${cls}-r">${topic.ornament || ''}</div>
+                  <div class="${cls}-ornament ${cls}-r">${anh.album.length ? html`<a href="#album">Xem bộ ảnh ↓</a>` : ''}</div>
                 </div>
                 ${anh.hero ? html`<figure class="${cls}-hero-frame ${cls}-r"><img src="${anh.hero}" alt="${n.first} và ${n.second}" /></figure>` : ''}
               </div>
@@ -84,6 +85,14 @@ export function buildLookbookLayout(topic) {
           `;
         },
         mount(_el, ctx) {
+          const photos = document.querySelectorAll('.sk-lb-album-item img');
+          for (const photo of photos) {
+            const fit = () => {
+              photo.parentElement.classList.toggle('landscape', photo.naturalWidth > photo.naturalHeight);
+            };
+            if (photo.complete) fit();
+            else photo.addEventListener('load', fit, { once: true });
+          }
           ambient(ctx, { shape: 'canh', colors, count: 12, size: 0.85 });
           reveal(ctx, `.theme-${ctx.theme.id} .sh-scene .${cls}-r`, { step: 70 });
           perform(ctx, `.theme-${ctx.theme.id}`, { colors });
@@ -100,7 +109,7 @@ export function buildLookbookLayout(topic) {
             <div class="${cls}-band-alt">
               <div class="${cls}-sec">
                 <p class="${cls}-kicker ${cls}-r">Hai gia đình</p>
-                <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.group?.greeting || 'Trân trọng báo tin')}</h2>
+                <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : 'Trân trọng kính mời')}</h2>
                 ${ctx.group?.note ? html`<p class="${cls}-lead ${cls}-r">${ctx.group.note}</p>` : ''}
                 ${renderFamilies(ctx, cls)}
                 ${renderCouplePortraits(ctx, anh, cls)}
@@ -118,7 +127,7 @@ export function buildLookbookLayout(topic) {
           return html`
             <div class="${cls}-sec">
               <p class="${cls}-kicker ${cls}-r">Thời gian &amp; Địa điểm</p>
-              <h2 class="${cls}-h2 ${cls}-r">Chương trình ngày cưới</h2>
+              <h2 class="${cls}-h2 ${cls}-r">${ctx.kind ? ctx.texts.ceremony : 'Chương trình ngày cưới'}</h2>
               ${renderEvents(ctx, cls)}
               ${renderCountdownAndCal(ctx, cls)}
             </div>
@@ -138,10 +147,11 @@ export function buildLookbookLayout(topic) {
               <div class="${cls}-sec">
                 <p class="${cls}-kicker ${cls}-r">Khoảnh khắc</p>
                 <h2 class="${cls}-h2 ${cls}-r">Album ảnh cưới</h2>
-                <div class="${cls}-editorial-album">
+                <div data-album-layout="editorial" class="${cls}-editorial-album">
                   ${album.map((src, i) => html`
                     <figure class="${cls}-album-item ${i % 2 === 0 ? `${cls}-wide` : `${cls}-tall`} ${cls}-r">
                       <img src="${src}" alt="Ảnh cưới ${i + 1}" loading="lazy" />
+                      ${ctx.captions[ctx.album.indexOf(src)] ? html`<figcaption>${ctx.captions[ctx.album.indexOf(src)]}</figcaption>` : ''}
                     </figure>
                   `)}
                 </div>
@@ -210,7 +220,7 @@ export function buildLookbookLayout(topic) {
               <div class="${cls}-sec ${cls}-finale">
                 ${anh.thanks ? html`<figure class="${cls}-finale-img ${cls}-r"><img src="${anh.thanks}" alt="Cảm ơn" loading="lazy" /></figure>` : ''}
                 <h2 class="${cls}-h2-light ${cls}-r">${t.thankHeading || 'Trân trọng cảm ơn'}</h2>
-                <p class="${cls}-finale-note ${cls}-r">${t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
+                <p class="${cls}-finale-note ${cls}-r">${t.thanksCustom || t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
                 <p class="${cls}-sign ${cls}-r">${n.first} &amp; ${n.second}</p>
               </div>
             </div>

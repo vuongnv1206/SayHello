@@ -97,3 +97,11 @@ Xem [danh sách tương tác](design-briefs/full/collection.html). Từ gốc d�
 - Chín bản thử thay hướng cũ dùng atelier.webp do ImageGen tạo. Biển Sớm lấy biển và buồm làm chủ đạo, Khăn Voan dùng vải ren, Trầu Cau dùng lá và quả. Cửa Đông Dương gắn với căn nhà có ý nghĩa trong lời kể minh họa. Đầm Sen, Mâm Quả, Phong Thư, Sơn Mài và Tháp Ly có tranh riêng, sắp lại trình tự theo nghi thức. Giờ Lành dùng bản ba hạng đã làm. Hộp Nhẫn chỉ tính một lần.
 - Đã rà 15 bản trên Chrome, ảnh ở 390, tương tác ở 320, tắt nhạc, bật hoa khi giảm chuyển động và chọn người nhận. Sáu bản mới thử cả album, hồi âm và thay bộ tranh. 97 bài kiểm thử gốc và danh mục đạt. Video cục bộ test-results/three-craft.mp4 quay trước khi thêm nút đổi bên nhận quà, không thu âm. Ảnh test-results/covers15.jpg và matrix.jpg.
 - Điểm yếu chung còn lại là lịch, biểu mẫu và album dùng lại nhiều cấu trúc. Hướng mới cần đánh giá bỏ bìa và thử ảnh khách trước khi tính độc lập. Chưa thay thiết kế mặc định của thiệp phát hành. Cần kiểm tra thiết bị thật và nối luồng tạo thiệp trước nghiệm thu.
+
+## Chọn mẫu qua phần thân và tích hợp trình tạo
+
+Chủ dự án loại hướng đặt hộp nhẫn giữa bìa. Ẩn Hộp Nhẫn khỏi gallery và bộ chọn mới, giữ registry cho thiệp cũ. Thêu Tay tiếp tục ở bản thử. Che bìa và bỏ màu khi đánh giá. Nếu chỉ thay tranh là có thể đổi tên mẫu, cần xem lại lý do khách chọn mẫu. Khả năng giúp cặp đôi kể chuyện bằng ảnh và giúp khách tìm đúng lễ là hai giả thuyết cần quan sát khi dùng thật.
+
+Đã đưa Linh Lan và Tạp Chí Cưới vào Standard Kit, mỗi mẫu ba bảng màu. Tạp Chí Cưới thử ở hạng Standard dù kế hoạch ban đầu đề xuất Premium. Hai mẫu dùng chung engine, giữ nhạc, hoa, lời chúc trong sổ. Linh Lan ghép thông tin từng gia đình với chân dung và dẫn thời gian dọc cành hoa. Tạp Chí Cưới đặt ảnh ngang toàn hàng, giữ tỷ lệ ảnh và chú thích nếu có. Dùng tranh minh họa của dự án, không dùng bộ ảnh người AI Giấy Ngà.
+
+Build Next mặc định bằng Node 24.19.0, 98 kiểm thử theme và danh mục, 17 bước trên cơ sở dữ liệu tạm gồm chọn mẫu, xem thử, lưu và mở đường dẫn khách. Bằng chứng cục bộ test-results/compare-body.jpg và test-results/linh-lan-tap-chi.mp4. Cần quan sát khách hàng thật, ảnh tải lên, Safari và Zalo. Chưa phát hành lên máy chủ.

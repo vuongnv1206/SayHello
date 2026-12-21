@@ -19,7 +19,9 @@ tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và 
 docs/                Tài liệu hiện hành
 ```
 
-## Mẫu thiệp (11)
+## Mẫu thiệp (13)
+
+Hai mẫu Standard trong packages/standard-kit gồm `linh-lan` và `tap-chi-cuoi`. Hộp Nhẫn dành cho thiệp cũ.
 
 Đang [remake sâu 22 mẫu gốc](docs/de-xuat/remake-22-mau.md), bắt đầu Mâm Quả, Đầm Sen và Hộp Nhẫn. Đây là công việc đang triển khai, chưa phải 22 mẫu đã nghiệm thu lại. Review độc lập: `node tests/theme-review.mjs --serve`; ghi nhận hiện trạng: `node tests/theme-review.mjs --capture test-results/remake/before`.
 

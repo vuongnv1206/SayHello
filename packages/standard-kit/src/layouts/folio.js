@@ -4,7 +4,6 @@ import {
   ngayDu,
   gioCua,
   pad2,
-  renderFamilies,
   renderCouplePortraits,
   renderEvents,
   renderCountdownAndCal,
@@ -28,15 +27,13 @@ export function buildFolioLayout(topic) {
         render(ctx) {
           const { names: n, main, texts: t } = ctx;
           const dp = parts(main?.date || ctx.date);
-          const chuCai = (s) => (String(s || '').trim().split(/\s+/).pop() || 'M')[0];
-          const mono = `${chuCai(n.first)} & ${chuCai(n.second)}`.toUpperCase();
           return html`
             <div class="${cls}-bia" data-sk-bia>
               <div class="${cls}-wing ${cls}-wing-l" aria-hidden="true"></div>
               <div class="${cls}-wing ${cls}-wing-r" aria-hidden="true"></div>
               <div class="${cls}-arch">
                 ${topic.corner ? html`<span class="${cls}-corner ${cls}-c-tl">${topic.corner}</span><span class="${cls}-corner ${cls}-c-tr">${topic.corner}</span>` : ''}
-                <p class="${cls}-mono">${mono}</p>
+                <div class="lily-spray" aria-hidden="true"></div>
                 <p class="${cls}-kicker">${t.ceremony || 'Lễ thành hôn'}</p>
                 <h1 class="${cls}-bia-title"><span class="${cls}-np">${n.first}</span><span class="${cls}-amp"> &amp; </span><span class="${cls}-np">${n.second}</span></h1>
                 ${dp ? html`<p class="${cls}-bia-date">${pad2(dp.d)} · ${pad2(dp.mo)} · ${dp.y}</p>` : ''}
@@ -65,7 +62,7 @@ export function buildFolioLayout(topic) {
         render(ctx) {
           const { names: n, main, texts: t, city } = ctx;
           const dp = parts(main?.date || ctx.date);
-          const gio = ctx.kind === 'cam-on' ? '' : gioCua(main?.date || ctx.date);
+          const gio = ['cam-on','bao-hy'].includes(ctx.kind) ? '' : gioCua(main?.date || ctx.date);
           const anh = chiaAnh(ctx);
           return html`
             <div class="${cls}-sec ${cls}-sheet-wrap">
@@ -84,7 +81,7 @@ export function buildFolioLayout(topic) {
         },
         mount(_el, ctx) {
           ambient(ctx, { shape: 'canh', colors, count: 10, size: 0.8 });
-          reveal(ctx, `.theme-${ctx.theme.id} .sh-scene .${cls}-r`, { step: 70 });
+          reveal(ctx, `.theme-${ctx.theme.id} .sh-scene .${cls}-r`, { step: 48 });
           perform(ctx, `.theme-${ctx.theme.id}`, { colors });
           hoverFx(ctx, `.theme-${ctx.theme.id} .sh-scene .${cls}-card`, { tilt: 3 });
         },
@@ -97,10 +94,10 @@ export function buildFolioLayout(topic) {
           const anh = chiaAnh(ctx);
           return html`
             <div class="${cls}-sec ${cls}-center">
-              <p class="${cls}-kicker ${cls}-r">Hai gia đình</p>
-              <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.group?.greeting || 'Trân trọng báo tin')}</h2>
+              <p class="${cls}-kicker ${cls}-r">Gia đình hai bên</p>
+              <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : 'Trân trọng kính mời')}</h2>
               ${ctx.group?.note ? html`<p class="${cls}-lead ${cls}-r">${ctx.group.note}</p>` : ''}
-              ${renderFamilies(ctx, cls)}
+
               ${renderCouplePortraits(ctx, anh, cls)}
             </div>
           `;
@@ -203,7 +200,7 @@ export function buildFolioLayout(topic) {
               <div class="${cls}-sheet">
                 ${anh.thanks ? html`<figure class="${cls}-arch-photo ${cls}-r"><img src="${anh.thanks}" alt="Cảm ơn" loading="lazy" /></figure>` : ''}
                 <h2 class="${cls}-h2 ${cls}-r">${t.thankHeading || 'Trân trọng cảm ơn'}</h2>
-                <p class="${cls}-lead ${cls}-r">${t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
+                <p class="${cls}-lead ${cls}-r">${t.thanksCustom || t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
                 <p class="${cls}-sign ${cls}-r">${n.first} &amp; ${n.second}</p>
               </div>
             </div>

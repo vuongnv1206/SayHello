@@ -8,7 +8,7 @@ import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 import type { ThemeCategory } from "@/lib/theme-types";
 
-export type ThemeChoice = { id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
+export type ThemeChoice = { archived?: boolean; id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
 type EventForm = { title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
@@ -89,8 +89,10 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   );
 }
 
-export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyles = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][]; revealStyles?: [string, string][] }) {
+export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], revealStyles = [] }: { themes: ThemeChoice[]; banks: [string, string][]; tracks: [string, string][]; fxPresets?: [string, string][]; revealStyles?: [string, string][] }) {
   const [editing, setEditing] = useState<string | null>(null);
+  const [originalTheme, setOriginalTheme] = useState("");
+  const themes = useMemo(() => catalog.filter(t => !t.archived || t.id === originalTheme), [catalog, originalTheme]);
   const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
   const [themeCategory, setThemeCategory] = useState<"all" | ThemeCategory>("all");
@@ -160,6 +162,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
             setSlug(`${item.slug}-2`.slice(0, 64));
             setSlugTouched(true);
           }
+          setOriginalTheme(item.theme);
           setTheme(item.theme);
           setPalette(item.palette);
           setPublished(item.published);
@@ -220,7 +223,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
 
     if (handoff) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ đọc được đường dẫn và sessionStorage ở trình duyệt
-      if (handoff.mau && themes.some((t) => t.id === handoff.mau)) setTheme(handoff.mau);
+      if (handoff.mau && catalog.some((t) => !t.archived && t.id === handoff.mau)) setTheme(handoff.mau);
       if (handoff.chu) setGroom(handoff.chu.slice(0, 30));
       if (handoff.dau) setBride(handoff.dau.slice(0, 30));
       if (handoff.ngay && /^\d{4}-\d{2}-\d{2}$/.test(handoff.ngay)) {
@@ -237,7 +240,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
       if (rawDraft) {
         const d = JSON.parse(rawDraft);
         if (d && typeof d === "object") {
-          if (typeof d.theme === "string" && themes.some((t) => t.id === d.theme)) setTheme(d.theme);
+          if (typeof d.theme === "string" && catalog.some((t) => !t.archived && t.id === d.theme)) setTheme(d.theme);
           if (typeof d.palette === "string") setPalette(d.palette);
           if (typeof d.groom === "string") setGroom(d.groom);
           if (typeof d.bride === "string") setBride(d.bride);
@@ -260,7 +263,7 @@ export function InviteEditor({ themes, banks, tracks, fxPresets = [], revealStyl
       }
     } catch { /* bỏ qua lỗi storage */ }
     setReady(true);
-  }, [themes]);
+  }, [catalog]);
 
   // Tự lưu bản nháp cục bộ khi đang tạo mới (không ghi đè khi sửa hoặc nhân bản)
   useEffect(() => {

@@ -17,14 +17,15 @@ const serif = Cormorant_Garamond({
 });
 
 // Mẫu nổi bật đứng trước; mẫu mới thêm tự xếp sau theo thứ tự tên
-const FEATURED = ["hop-nhan", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
+const FEATURED = ["linh-lan", "tap-chi-cuoi", "cua-dong-duong", "trau-cau", "bien-som", "mam-qua", "phong-thu", "dam-sen", "thap-ly", "khan-voan", "gio-lanh", "son-mai"];
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "bien-som": ["sang", "tuong-tac"],
   "mam-qua": ["truyen-thong", "tuong-tac"],
   "son-mai": ["truyen-thong", "tuong-tac"],
   "phong-thu": ["sang", "tuong-tac"],
   "dam-sen": ["sang", "truyen-thong"],
-  "hop-nhan": ["truyen-thong", "tuong-tac"],
+  "linh-lan": ["sang"],
+  "tap-chi-cuoi": ["sang", "tuong-tac"],
   "cua-dong-duong": ["truyen-thong", "tuong-tac"],
   "trau-cau": ["truyen-thong", "tuong-tac"],
   "thap-ly": ["tuong-tac"],
@@ -32,7 +33,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "gio-lanh": ["truyen-thong", "tuong-tac"],
 };
 // Mẫu tạm gỡ khỏi danh mục bán (giữ gói để thiệp đã bán vẫn mở được)
-const HIDDEN: string[] = [];
+const HIDDEN = ["hop-nhan"];
 const ORDERED = [...THEME_LIST].filter((t) => !HIDDEN.includes(t.id)).sort((a, b) => {
   const rank = (id: string) => (FEATURED.includes(id) ? FEATURED.indexOf(id) : FEATURED.length);
   return rank(a.id) - rank(b.id) || a.id.localeCompare(b.id);

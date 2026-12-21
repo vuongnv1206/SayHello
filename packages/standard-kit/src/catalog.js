@@ -1,3 +1,4 @@
+import { STANDARD_CATALOG } from './collection.js';
 import { defineTheme } from '@sayhello/engine';
 import { CARD_VARIANTS } from './helpers.js';
 import { buildLookbookLayout } from './layouts/lookbook.js';
@@ -34,8 +35,7 @@ export function createStandardTheme({ id, name, tagline, layoutId, topic }) {
   });
 }
 
-// Bộ mẫu chuẩn hiện trống (chủ dự án bỏ hạng basic 15/12/2026). Giữ khung bố cục để dựng mẫu mới khi cần.
-export const STANDARD_CATALOG = [];
+export { STANDARD_CATALOG };
 
 export const STANDARD_THEMES = Object.fromEntries(
   STANDARD_CATALOG.map((entry) => [entry.id, createStandardTheme(entry)])

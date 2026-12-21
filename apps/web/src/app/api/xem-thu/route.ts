@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     if (user) photoDemo = withPhotos(entry.demo, raw.photoSlug, await listPhotos(raw.photoSlug, user.id) || []);
   }
   const data = normalized.ok
-    ? buildInviteData(photoDemo, normalized.value.content, { slug: "xem-thu", apiUrl: "" })
+    ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu"), apiUrl: "" }
     : { ...entry.demo, apiUrl: "" };
 
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);

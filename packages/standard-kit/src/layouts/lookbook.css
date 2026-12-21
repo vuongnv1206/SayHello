@@ -71,7 +71,7 @@ body {
   font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.08; margin: 0 0 14px; font-weight: 600;
 }
 .sk-lb-hero-name em { font-style: italic; font-weight: 400; color: var(--sk-accent); }
-.sk-lb-np { display: inline-block; white-space: nowrap; }
+.sk-lb-np { display: inline-block; white-space: normal; max-width: 100%; text-wrap:balance; }
 .sk-lb-hero-when { font-size: 17px; font-weight: 600; margin: 4px 0; }
 .sk-lb-ev-lunar { font-size: 15px; font-style: italic; color: var(--sk-muted); margin: 4px 0; }
 .sk-lb-addr { font-size: 15px; color: var(--sk-muted); margin: 6px 0 0; line-height: 1.6; }
@@ -143,3 +143,47 @@ html:not([data-motion='lite']) .sk-lb-r.sh-hien { opacity: 1; transform: none; t
   .sk-lb-editorial-album { grid-template-columns: 1fr; }
   .sk-lb-album-item.sk-lb-wide, .sk-lb-album-item.sk-lb-tall { grid-column: span 1; }
 }
+
+/* A print spread, with real captions kept together with their photographs. */
+.theme-tap-chi-cuoi {overflow-wrap:anywhere;--sh-accent:var(--sk-accent);--sh-accent-ink:#fff;--sh-soft:#a19886;--sh-ink:var(--sk-ink)}
+.issue-title {position:relative;z-index:1;align-self:start;font:italic clamp(48px,13vw,112px)/1.04 Georgia,serif;letter-spacing:-.045em;text-shadow:0 1px 10px #0007}
+.sk-lb-bia {grid-template-rows:auto 1fr}
+.sk-lb-bia-in {align-self:end;text-align:left;padding:18px 0}
+.sk-lb-bia-bg {object-position:center}
+.sk-lb-bia-scrim {background:linear-gradient(#180d1055,transparent 30%,#180d10db 84%)}
+.sk-lb-card,.sk-lb-album-item {border:0;box-shadow:none;border-radius:0;background:transparent;min-width:0}
+.sk-lb-card {padding:18px 0;text-align:left;border-top:1px solid currentColor}
+.sk-lb-portrait-img,.sk-lb-hero-frame,.sk-lb-finale-img {border-radius:0}
+.sk-lb-portrait:nth-child(2) {margin-top:50px}
+.sk-lb-ev-time {font:italic 24px/1.3 Georgia,serif}
+.sk-lb-editorial-album {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 12px;align-items:center}
+.sk-lb-editorial-album .sk-lb-album-item {grid-column:span 6}
+.sk-lb-editorial-album .sk-lb-album-item:nth-child(3n+1) {grid-column:1/-1}
+.sk-lb-editorial-album .sk-lb-album-item:nth-child(3n) {margin-top:45px}
+.sk-lb-editorial-album img {aspect-ratio:auto;height:auto}
+.sk-lb-editorial-album figcaption {font:italic 17px/1.4 Georgia,serif;margin-top:10px}
+.sk-lb-finale .sk-lb-sign {border-top:1px solid;padding-top:24px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) .sk-lb-bia.mo {transform-origin:left;transform:perspective(1200px) rotateY(-70deg)}
+ html:not([data-motion=lite]) .sk-lb-album-item.sh-hien img {animation:print-reveal 1s ease-out}
+ @keyframes print-reveal {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @supports (animation-timeline:view()){
+  html:not([data-motion=lite]) .sk-lb-album-item:nth-child(3n) {animation:page-offset linear both;animation-timeline:view()}
+  @keyframes page-offset {from{transform:translateY(24px)}to{transform:translateY(-26px)}}
+ }
+}
+
+.sk-lb-link + .sk-lb-link {margin-left:16px}
+.sk-lb-editorial-album .sk-lb-album-item.landscape,
+.sk-lb-editorial-album .sk-lb-album-item:last-child:nth-child(3n+2) {grid-column:1/-1;margin-top:0}
+.sk-lb-ornament a {color:var(--sk-accent);text-underline-offset:5px}
+.sk-lb-form-box :is(.sh-btn,.sh-choice span,.sh-pick span,input,select,textarea) {border-radius:0}
+.sk-lb-form-box .sh-btn {font-family:Georgia,serif;font-size:20px}
+.sk-lb-form-box .sh-field>span {letter-spacing:.04em}
+.sk-lb-hero-frame img,.sk-lb-portrait-img img,.sk-lb-finale-img img {aspect-ratio:auto;height:auto}
+.sk-lb-portrait-name {text-align:left}
+.sk-lb-portrait {margin-inline:0}
+.sk-lb-ev .sk-lb-kicker {font:italic 28px Georgia,serif;letter-spacing:0;text-transform:none}
+
+/* Keep wishes in the guestbook while the invitation is being read. */
+.sh-loi-noi {display:none}
