@@ -33,11 +33,15 @@ test('mam-qua contract: required features sit in scenes, headings are plain wedd
   assert.match(scene(page, 'thiep'), /href="#xac-nhan">Xác nhận tham dự</);
 });
 
-test('cover: an illustrated fruit tray with an opening ritual and a skip button', () => {
+test('cover: couple portrait with an opening ritual and a skip button', () => {
   const cover = gate(render(demo));
   assert.match(cover, /<button[^>]*\bdata-open\b[^>]*\bdata-ritual\b[^>]*>Mở thiệp</);
   assert.match(cover, /<button[^>]*\bdata-skip\b[^>]*>Xem thiệp ngay</);
-  assert.match(cover, /class="trap mq-tranh"/);
+  assert.match(cover, /class="mq-portrait"/);
+  assert.ok(cover.includes(demo.images.hero));
+  assert.doesNotMatch(cover, /mq-tranh|mq-offering/);
+  assert.match(scene(render(demo), 'hai-nguoi'), /mq-offering/);
+  assert.doesNotMatch(scene(render(demo), 'cam-on'), /co-trap/);
   assert.match(css, /atelier\.webp/);
   assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
 });

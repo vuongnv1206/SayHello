@@ -1,10 +1,4 @@
-// Mẫu "Mâm Quả": tráp ăn hỏi sơn son phủ khăn đỏ trên nền xanh ngọc.
-//   Bìa: tráp trầu cau còn đậy khăn, đặt trong vòng lá giữa hai cành cau.
-//   Bấm mở thiệp để chuyển từ tranh mâm quả sang ảnh cưới.
-//   Thiệp: ảnh tròn như mâm quả, hai họ, chú rể và cô dâu sau khăn nhung, thời gian và địa điểm, album,
-//   xác nhận (thiệp rút lên từ tráp), mừng cưới, sổ lời chúc, lời cảm ơn bên tranh mâm quả.
-// Tranh trong art/ vẽ bằng prototypes/mam-qua/tools/. Bản nhẹ đứng yên.
-// Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
+// Mâm Quả: chân dung đôi mở thiệp, lễ vật gắn với hai gia đình.
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
@@ -22,15 +16,15 @@ function chiaAnh(ctx) {
   const dung = new Set();
   const nhan = s => (s && !dung.has(s) ? (dung.add(s), s) : '');
   let hero = nhan(rieng('hero'));
-  let groom = nhan(rieng('groom'));
-  let bride = nhan(rieng('bride'));
+  const groom = nhan(rieng('groom'));
+  const bride = nhan(rieng('bride'));
   let thanks = nhan(rieng('thanks'));
   const kho = [...new Set(ctx.album)].filter(s => !dung.has(s));
   hero ||= kho.shift() || '';
-  groom ||= kho.shift() || '';
-  bride ||= kho.shift() || '';
-  if (!thanks && kho.length > 1) thanks = kho.pop();
-  return { hero, groom, bride, thanks, album: kho };
+  if (!thanks && kho.length) thanks = kho.pop();
+  // Nếu chỉ có một ảnh đôi, dùng lại ở lời cảm ơn thay vì tạo album một ảnh.
+  if (!thanks && !kho.length) return { hero, groom, bride, thanks: hero, album: [] };
+  return { hero, groom, bride, thanks, album: hero ? [...kho, hero] : kho };
 }
 
 // Gia đình của chú rể hoặc cô dâu theo chữ "trai", "gái"; không ghi rõ bên thì theo thứ tự tên
@@ -43,8 +37,6 @@ function giaDinh(ctx, vai) {
 /* ---------- Mảnh dùng chung ---------- */
 const art = (ten, cls = '', them = '') => html`<span class="mq-a a-${ten} ${cls}" aria-hidden="true"${them}></span>`;
 const sau = k => html` data-sau="${k}"`;
-const chuot = k => html` data-chuot="${k}"`;
-const lap = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 // Mọi khối [data-vao] được reveal() của bộ máy diễn lại mỗi lần lướt tới; --thu là thứ tự trễ
 const vao = (kieu, thu = 0) => html` data-vao="${kieu}" style="--thu:${thu}"`;
 const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="mq-tu">${w}</span>`);
@@ -55,35 +47,13 @@ const gau = () => html`<div class="gau" aria-hidden="true"><i></i></div>`;
 const gam = k => html`<span class="nen-gam" aria-hidden="true"${sau(k)}></span>`;
 const tia = () => html`<span class="tia" aria-hidden="true"></span>`;
 const canh = (ben, k) => html`<div class="canh ${ben}" aria-hidden="true"${k ? sau(k) : ''}>${art('canh')}</div>`;
-const vienMam = () => html`<div class="vien-mam" aria-hidden="true"><i></i></div>`;
 const dauMuc = (nho, to, kieu) => html`
   <header class="dau-muc">
     <p class="nho mq-r"${vao('gian-chu')}>${nho}</p>
     <div class="mq-r"${vao(kieu, 1)}><h2><span>${to}</span></h2></div>
     <div class="gach mq-r" aria-hidden="true"${vao('keo-gach', 2)}><i></i></div>
   </header>`;
-const khungAnh = (src, alt, cls) => html`<figure class="khung ${cls}"><div class="long"><img src="${src}" alt="${alt}" loading="lazy"${sau(-0.05)}></div></figure>`;
-const tuaTreo = ds => html`<div class="day-tua" aria-hidden="true">${ds.map(([x, dai, tre]) => html`<span style="--x:${x}%;--dai:${dai}px;--tre:${tre}s"><i></i>${art('tua')}</span>`)}</div>`;
-
-/* ---------- Tráp: một cấu trúc nhiều lớp, dùng cho bìa, phần xác nhận và lời cảm ơn ---------- */
-// Đường cắt theo nửa dưới miệng tráp để trầu cau nằm trong lòng
-const MIENG = (() => {
-  const nua = lap(19, i => { const a = i / 18 * Math.PI; return `${((650 + 456 * Math.cos(a)) / 13).toFixed(1)}% ${((455 + 217 * Math.sin(a)) / 12).toFixed(1)}%`; });
-  return `polygon(-30% -80%, 130% -80%, 130% 37.9%, ${nua.join(', ')}, -30% 37.9%)`;
-})();
-const LAP_LANH = [[50, 38], [44, 33], [57, 42], [23, 47], [30, 41], [77, 47], [70, 40], [36, 57], [64, 57], [50, 62], [15, 62], [85, 61], [50, 14], [38, 22]];
-const lapLanh = () => LAP_LANH.map(([x, y], i) => html`<b style="left:${x}%;top:${y}%;--tre:${((i * 1.37) % 4.6).toFixed(2)}s"></b>`);
-const trap = ({ trau = false, khan = true, nap = true } = {}) => html`
-  <div class="trap" aria-hidden="true">
-    <div class="t-bong"></div>
-    ${art('trap-sau', 't-lop t-sau')}
-    <div class="t-loe"><i></i><i></i></div>
-    <div class="t-ruot" style="clip-path:${MIENG}">${trau ? art('trau-cau', 'trau') : ''}</div>
-    ${art('trap-truoc', 't-lop t-truoc')}
-    <div class="t-loe tren"><i></i></div>
-    ${nap ? html`<div class="t-nap">${art('trap-nap', 't-lop')}<div class="anh-loang"><i></i></div></div>` : ''}
-    ${khan ? html`<div class="t-khan"><div class="t-tho">${art('trap-khan', 't-lop')}<div class="anh-loang"><i></i></div><div class="lap-lanh">${lapLanh()}</div></div></div>` : ''}
-  </div>`;
+const khungAnh = (src, alt, cls) => html`<figure class="khung ${cls}"><div class="long"><img src="${src}" alt="${alt}" loading="lazy"></div></figure>`;
 
 /* ---------- Ngày giờ nơi của buổi chính ---------- */
 function chuBuoi(ctx, e) {
@@ -118,42 +88,25 @@ function theoNhom(root, ctx) {
   khung.querySelectorAll('[data-o]').forEach(el => { el.textContent = chu[el.dataset.o] ?? ''; });
 }
 
-/* ---------- Cảnh mở tráp ---------- */
-const NGHI_THUC = 1060;
-const tam = (el, fx = .5, fy = .5) => { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
+const NGHI_THUC = 620;
 
 function bia(el, ctx) {
   const khung = el.querySelector('.mq-bia');
-  let hen = [];
-  const vaoThiep = () => { hen.forEach(clearTimeout); hen = []; ctx.open(); };
-  const sauKhi = (ms, f) => hen.push(setTimeout(f, ms));
   const hat = taoHat(ctx);
-  hat.nen(2);
-  ctx.on('open', () => hat.nen(innerWidth > 900 ? 28 : 16));
+  ctx.on('open', () => hat.nen(innerWidth > 900 ? 10 : 5));
+  let timer;
+  const vaoThiep = () => {
+    clearTimeout(timer);
+    if (!ctx.opened) ctx.open();
+  };
   el.querySelector('[data-skip]')?.addEventListener('click', vaoThiep);
-  const mo = e => {
+  const mo = () => {
     if (ctx.reduced || !khung) return vaoThiep();
     if (khung.classList.contains('mo')) return;
     khung.classList.add('mo');
-    const t = khung.querySelector('.trap');
-    if (e?.clientX) hat.bung(e.clientX, e.clientY, { so: 14, loai: ['vang'], luc: 200 });
-    sauKhi(NGHI_THUC - 240, () => khung.classList.add('mq-tan'));
-    sauKhi(NGHI_THUC, vaoThiep);
+    timer = setTimeout(vaoThiep, NGHI_THUC);
   };
-  el.querySelectorAll('[data-open], .cham').forEach(nut => nut.addEventListener('click', mo));
-  reChuot(el, ctx);
-  return hat;
-}
-
-// Rê chuột trên bìa: các lớp trôi lệch nhau
-function reChuot(g, ctx) {
-  if (ctx.reduced || typeof matchMedia !== 'function' || !matchMedia('(pointer: fine)').matches) return;
-  const ds = [...g.querySelectorAll('[data-chuot]')].map(x => [x, +x.dataset.chuot]);
-  g.addEventListener('pointermove', e => {
-    if (ctx.reduced) return;
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    ds.forEach(([lop, k]) => { lop.style.translate = `${(x * k).toFixed(1)}px ${(y * k * .7).toFixed(1)}px`; });
-  });
+  el.querySelectorAll('[data-open], .mq-portrait').forEach(nut => nut.addEventListener('click', mo));
 }
 
 /* ---------- Chuyển động khi lướt ---------- */
@@ -187,45 +140,14 @@ function nghiNgoi(ctx) {
 }
 
 
-// Vài kiểu xuất hiện có thêm hạt bung đúng lúc khối vừa vào
-const BUNG = {
-  'khui-trap': [900, .5, .4, { so: 46, luc: 330 }],
-  'dong-dau': [650, .5, .5, { so: 18, loai: ['vang'], luc: 200 }],
-  'hoa-no': [500, .5, .5, { so: 16, loai: ['canh', 'vang'], luc: 220 }],
-  'day-trap': [1500, .5, .45, { so: 34, loai: ['vang', 'canh', 'la'], luc: 280 }],
-};
-function bungKhiVao(ctx, hat) {
-  if (ctx.reduced || typeof MutationObserver === 'undefined') return;
-  const truoc = new WeakMap();
-  const xem = new MutationObserver(ds => ds.forEach(({ target: x }) => {
-    const hien = x.classList.contains('sh-hien');
-    if (hien === Boolean(truoc.get(x))) return;
-    truoc.set(x, hien);
-    const b = BUNG[x.dataset.vao];
-    if (hien && b) setTimeout(() => { if (x.classList.contains('sh-hien')) hat.bung(...tam(x, b[1], b[2]), b[3]); }, b[0]);
-  }));
-  document.querySelectorAll('.theme-mam-qua .sh-scene [data-vao]').forEach(x => {
-    if (BUNG[x.dataset.vao]) xem.observe(x, { attributes: true, attributeFilter: ['class'] });
-  });
-}
-
-/* ---------- Màn đầu: ảnh tròn như mâm quả, tên, ngày ---------- */
 function manDau(ctx) {
   const { texts: t, main, events, names: n, date } = ctx;
   const chu = chuBuoi(ctx, main);
-  const { hero } = chiaAnh(ctx);
   const cungNgay = e => e?.lunar && String(e.date).slice(0, 10) === String(date).slice(0, 10);
   const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
   return html`
   <div class="mq-phan dem mq-mo-dau" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-    ${gam(0.12)}${tia()}${canh('trai', 0.22)}${canh('phai', 0.3)}
-    <div class="md${hero ? '' : ' khong-anh'}">
-      ${hero ? html`
-      <div class="md-anh mq-r"${vao('mo-tron')}>
-        ${vienMam()}
-        ${khungAnh(hero, `Ảnh cưới của ${n.first} và ${n.second}`, 'tron')}
-        ${art('cum-trai', 'cum trai', sau(-0.07))}${art('cum-phai', 'cum phai', sau(-0.12))}
-      </div>` : ''}
+    <div class="md khong-anh">
       <div class="md-chu">
         <p class="nho mq-r"${vao('gian-chu', 1)}>${t.ceremony}</p>
         <div class="mq-r"${vao('viet', 2)}><h1 style="--dai:${coTen(ctx)}">${ten2(ctx)}</h1></div>
@@ -256,7 +178,7 @@ function loiTat(e, i) {
   </a>`;
 }
 
-/* ---------- Chú rể, cô dâu: ảnh lộ dần khi kéo khăn nhung ---------- */
+/* ---------- Chú rể, cô dâu: chân dung từng nhà ---------- */
 function nguoi(ctx, vai, src, i) {
   const p = ctx.data[vai] || {};
   const ten = p.full || p.short;
@@ -266,10 +188,8 @@ function nguoi(ctx, vai, src, i) {
   <article class="nguoi">
     ${f ? html`<p class="mq-ben">${f.side || (vai === "groom" ? "Nhà trai" : "Nhà gái")}</p>` : ""}
     ${src ? html`
-    <div class="nguoi-anh mq-r"${vao('keo-khan', i)}>
+    <div class="nguoi-anh mq-r"${vao('chan-dung', i)}>
       ${khungAnh(src, `Ảnh ${nhan.toLowerCase()} ${ten}`, 'vom')}
-      <div class="man" aria-hidden="true"></div>
-      ${art(i ? 'cum-phai' : 'cum-trai', 'cum', sau(-0.08))}
     </div>` : ''}
     <p class="nho vai mq-r"${vao('gian-chu', i)}>${nhan}</p>
     <div class="mq-r"${vao('viet', i + 1)}><h3><span>${p.short}</span></h3></div>
@@ -321,10 +241,10 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#051f21',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Gelasio:ital,wght@0,400..700;1,400..600&display=swap',
-  tagline: 'Gặp hai gia đình bên mâm quả và tìm giờ đón khách của từng nhà.',
+  tagline: 'Chân dung đôi trên nền son, lời mời của hai gia đình và lịch đón khách từng nhà.',
   gateMs: 700,
   moment: {
-    id: 'mo-trap',
+    id: 'mo-chan-dung',
     verb: 'unveil',
     verbLabel: 'Mở thiệp mâm quả',
     trigger: 'click',
@@ -335,7 +255,7 @@ export default defineTheme({
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },
   slots: {
     images: {
-      hero: { aspect: '1:1', label: 'Ảnh tròn đầu thiệp' },
+      hero: { aspect: '1:1', label: 'Ảnh bìa đôi cưới' },
       groom: { aspect: '3:4', label: 'Ảnh chú rể' },
       bride: { aspect: '3:4', label: 'Ảnh cô dâu' },
       thanks: { aspect: '3:4', label: 'Ảnh ở lời cảm ơn' },
@@ -394,28 +314,24 @@ export default defineTheme({
   },
 
   scenes: [
-    /* ===== 1. Bìa: tráp còn đậy khăn ===== */
+    /* ===== 1. Bìa chân dung ===== */
     {
       id: 'bia', kind: 'gate',
       render: ctx => {
         const { texts: t, main, events } = ctx;
+        const { hero } = chiaAnh(ctx);
         const chu = chuBuoi(ctx, main);
         return html`
         <div class="mq-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <span class="nen-gam" aria-hidden="true"${chuot(-6)}></span>
-          ${tia()}
-          ${['trai', 'phai'].map(b => html`<div class="canh ${b}" aria-hidden="true"${chuot(18)}>${art('canh')}</div>`)}
-          ${tuaTreo([[6, 70, 0], [94, 70, -2.1], [30, 24, -1.2], [70, 24, -3]])}
           <header class="b-dau">
             <p class="nho">${t.moiCuoi}</p>
             <h2 style="--dai:${coTen(ctx)}">${ten2(ctx)}</h2>
             <p class="b-ngay"><span>${o(chu, 'thu')}</span>${o(chu, 'cham', 'b')}</p>
           </header>
           <div class="b-san">
-            <div class="san"${chuot(8)}>
-              <div class="trap mq-tranh" aria-hidden="true"></div>
-              <button type="button" class="cham" aria-label="Chạm vào mâm quả để mở thiệp"></button>
-            </div>
+            ${hero ? html`<button type="button" class="mq-portrait" aria-label="Mở thiệp của ${ctx.names.first} và ${ctx.names.second}">
+              <img src="${hero}" alt="" fetchpriority="high">
+            </button>` : html`<span class="mq-monogram" aria-hidden="true">囍</span>`}
           </div>
           <div class="b-chan">
             <p class="b-moi">${t.inviteKicker}</p>
@@ -426,12 +342,11 @@ export default defineTheme({
               <button type="button" class="nut chu" data-skip>Xem thiệp ngay</button>
             </div>
           </div>
-          <div class="chop" aria-hidden="true"></div>
         </div>`;
       },
       mount(el, ctx) {
         theoNhom(el, ctx);
-        ctx.mqHat = bia(el, ctx);
+        bia(el, ctx);
       },
     },
 
@@ -451,12 +366,6 @@ export default defineTheme({
         reveal(ctx, '.theme-mam-qua .sh-scene .mq-r', { step: 40 });
         troi(ctx);
         nghiNgoi(ctx);
-        const hat = ctx.mqHat || taoHat(ctx);
-        bungKhiVao(ctx, hat);
-        ctx.on('rsvp', () => {
-          const nut = document.querySelector('.theme-mam-qua #xac-nhan [type=submit]');
-          if (nut) hat.bung(...tam(nut), { so: 50, loai: ['giay', 'vang', 'canh'], luc: 330 });
-        });
       },
     },
 
@@ -475,7 +384,7 @@ export default defineTheme({
         const anh = chiaAnh(ctx);
         return html`
         <div class="mq-phan nga">
-          ${gau()}${canh('trai', 0.18)}
+          <div class="mq-offering" aria-hidden="true"></div>
           ${dauMuc(ctx.families.length > 1 ? 'Hai họ nên duyên' : 'Đôi uyên ương', thuTu(ctx)[0] === 'groom' ? 'Chú rể và cô dâu' : 'Cô dâu và chú rể', 'hoa-no')}
           <div class="doi">${thuTu(ctx).map((v, i) => nguoi(ctx, v, anh[v], i))}</div>
         </div>`;
@@ -494,7 +403,7 @@ export default defineTheme({
         const chinh = events.length ? events.indexOf(main) : 0;
         return html`
         <div class="mq-phan ngoc">
-          ${gau()}${gam(0.1)}${tuaTreo([[5, 90, -.4], [95, 120, -2.4]])}
+          ${gau()}${gam(0.1)}
           ${dauMuc('Ngày lành tháng tốt', 'Thời gian và địa điểm', 'tha-xuong')}
           <div class="tg">
             <div class="tg-lich" data-ev="${chinh}">
@@ -525,7 +434,7 @@ export default defineTheme({
       </div>`,
     },
 
-    /* ===== 7. Xác nhận tham dự: thiệp rút lên từ tráp ===== */
+    /* ===== 7. Xác nhận tham dự ===== */
     {
       id: 'xac-nhan', label: 'Xác nhận tham dự', provides: ['rsvp'],
       render: ctx => html`
@@ -578,7 +487,7 @@ export default defineTheme({
       </div>`,
     },
 
-    /* ===== 10. Lời cảm ơn: đậy tráp, phủ khăn ===== */
+    /* ===== 10. Lời cảm ơn ===== */
     {
       id: 'cam-on', kind: 'finale', label: 'Lời cảm ơn',
       render: ctx => {
@@ -588,14 +497,13 @@ export default defineTheme({
         <div class="mq-phan dem mq-cam-on">
           ${gau()}${tia()}
           <div class="co${thanks ? '' : ' khong-anh'}">
-            ${thanks ? html`<div class="co-anh mq-r"${vao('mo-tron')}>${khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'vom')}</div>` : ''}
+            ${thanks ? html`<div class="co-anh mq-r"${vao('chan-dung')}>${khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'vom')}</div>` : ''}
             <div class="co-chu">
               <div class="mq-r"${vao('viet', 1)}><h2><span>Lời cảm ơn</span></h2></div>
               <p class="mq-r"${vao('noi-len', 2)}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
               <p class="ky mq-r"${vao('noi-len', 3)}>${n.first} &amp; ${n.second}</p>
               <p data-ev="${ctx.events.indexOf(ctx.main)}" class="co-ngay mq-r"${vao('noi-len', 4)}>${ngayDu(parts(date))}</p>
             </div>
-            <div class="co-trap mq-r" aria-hidden="true"${vao('day-trap')}><div class="san"><div class="trap mq-tranh"></div></div></div>
           </div>
         </div>`;
       },

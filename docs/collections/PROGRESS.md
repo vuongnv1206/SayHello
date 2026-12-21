@@ -146,3 +146,9 @@ Phản hồi chủ dự án về Phong Thư: bìa quá màu mè. Đã bỏ hoa, 
 ## Biển Sớm · [rà tám mẫu với bộ tranh remake](reviews/REVIEW-8.md)
 
 Chỉ đưa Biển Sớm trở lại Premium. Tổng cộng 8 mẫu được chọn mới. Giữ bảy mẫu khác trong registry cho thiệp cũ. Bộ tranh có bảy ô ứng với tám mẫu rà lần này. Dùng tranh thuyền ở bìa và sáu tranh minh họa mới ở thân. Đã thêm hướng dẫn từng điểm hẹn, lối tắt từ đầu thiệp, giờ trên phiếu xác nhận và sửa lọc bản đồ theo nhóm. Cần thử với khách đi xa và địa điểm thật trước khi nghiệm thu.
+
+## Mâm Quả · hướng C theo quyết định chủ dự án
+
+Lấy ảnh đôi làm bìa. Nếu thiếu ảnh dùng chữ Hỷ. Mở bằng ảnh hoặc nút trong 620 ms, bỏ qua được. Lời mời dẫn thẳng đến lịch đón khách, hình tráp nhỏ chỉ nằm trên phần giới thiệu hai họ. Tranh chân dung mới là minh họa imagegen dựa trên hero.webp và thanks.webp. Khi thiếu chân dung riêng, giữ tên và gia đình, tránh tự gán vai cho ảnh album. Khép thiệp bằng ảnh đôi. Giữ lời chúc trong sổ, bỏ thông báo che nội dung. Đã đồng bộ poster.
+
+[Toàn trang](../../test-results/mq-c-mam-qua_390.png) · [Video không tiếng](../../test-results/mam-qua-c.mp4). Chrome 320, 390, 400, 1440, kiểm tra tỷ lệ bìa với ảnh thử ngang và dọc ở 360. Đã thử nhóm khách, ảnh ít, tên dài, album, hồi âm và sao chép giả lập. Chưa thử ảnh thật của khách hay Zalo và Safari trên điện thoại. Ảnh rất ngang chiếm ít chiều cao. Chưa nghiệm thu phát hành.

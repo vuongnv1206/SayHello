@@ -66,8 +66,8 @@
   ],
   "images": {
     "hero": "images/hero.webp",
-    "groom": "images/groom.webp",
-    "bride": "images/bride.webp",
+    "groom": "images/groom-portrait.webp",
+    "bride": "images/bride-portrait.webp",
     "thanks": "images/thanks.webp",
     "album": [
       "images/street.webp",
@@ -79,7 +79,7 @@
       "Phố cũ",
       "Chén trà đầu tiên"
     ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "images/hero.webp"
   },
   "music": "/assets/music/dao-buoc.mp3",
   "accounts": [
