@@ -22,8 +22,13 @@ button:disabled{opacity:.6;cursor:wait}
 <button id="play">Mở cả ba thiệp</button>
 <button data-scene=".gl-story">Xem cuộn tranh</button>
 <button data-scene=".gl-dong-ho">Đồng hồ</button>
-<select id="chapter" aria-label="Đến phần trong bản Premium">
- <option value="">Đến phần Premium…</option>
+<select id="edition" aria-label="Chọn bản để xem từng phần">
+ <option value="2">VIP</option>
+ <option value="1">Premium</option>
+ <option value="0">Standard</option>
+</select>
+<select id="chapter" aria-label="Đến phần trong thiệp">
+ <option value="">Đến phần…</option>
  <option value="#hai-nguoi">Hai họ</option>
  <option value="#album-cuoi">Album</option>
  <option value="#xac-nhan">Hồi âm</option>
@@ -35,13 +40,13 @@ button:disabled{opacity:.6;cursor:wait}
 </header>
 <main></main>
 <script>
-const color=document.querySelector('select')
+const color=document.querySelector('[aria-label="Bảng màu"]')
 const play=document.querySelector('#play')
 const main=document.querySelector('main')
 const chapter=document.querySelector('#chapter')
 chapter.onchange=()=>{
  if(!chapter.value)return
- const target=new URL(main.querySelectorAll('iframe')[1].src)
+ const target=new URL(main.querySelectorAll('iframe')[document.querySelector('#edition').value].src)
  target.searchParams.set('open','1')
  target.hash=chapter.value
  location.assign(target)
@@ -50,7 +55,7 @@ const buttons=[...document.querySelectorAll('button')]
 const versions=[
  ['Standard','Mở nhanh, xem ngay giờ lễ'],
  ['Premium','Vầng nắng xoay, đôi tranh lụa trải theo cuộn'],
- ['VIP','Đôi hạc, cổng cưới và ánh chiều']
+ ['VIP','Đĩa chạm hạc, cửa trăng và chiều trên sông']
 ]
 function draw(open=false){
  main.innerHTML=versions.map(([name,desc])=>{

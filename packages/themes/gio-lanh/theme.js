@@ -249,6 +249,12 @@ function toaSang(el, ctx) {
   // Màn đầu laptop đã có sẵn trong lớp nở ra: chữ hiện dần theo vòng, rồi màn đầu thật hiện tức thì ở dưới (không diễn lại)
   lo.querySelector('.gl-dau-chu')?.animate?.([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], nhip);
   if (laMay()) document.querySelectorAll('#mo-dau .gl-x').forEach(x => x.classList.add('sh-hien'));
+  if (document.documentElement.dataset.glEdition === 'vip') {
+    // Crossfade the aligned photograph, without a second expanding aperture.
+    lo.style.clipPath = 'none';
+    lo.animate?.([{ opacity: 0 }, { opacity: 1, offset: .72 }, { opacity: 1 }], nhip);
+    return;
+  }
   lo.animate?.([
     { clipPath: `circle(${r0 * .94}px at ${x}px ${y}px)`, opacity: 0 },
     { clipPath: `circle(${r0 * 1.1}px at ${x}px ${y}px)`, opacity: 1, offset: .2 },
@@ -477,6 +483,12 @@ export default defineTheme({
           if (document.documentElement.dataset.glEdition === 'standard') {
             el.classList.add('gl-quick-open');
             setTimeout(() => ctx.open(), 460);
+            return;
+          }
+          if (document.documentElement.dataset.glEdition === 'vip') {
+            el.classList.add('dang-mo');
+            setTimeout(() => toaSang(el, ctx), 1220);
+            setTimeout(() => ctx.open(), 1900);
             return;
           }
           const r = (e?.currentTarget || cua).getBoundingClientRect();

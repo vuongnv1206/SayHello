@@ -27,3 +27,17 @@ Bản thử /demo/gio-lanh/?edition=premium trên máy chủ review. Album giữ
 - Từng tài khoản nằm trong một phong bao riêng. Thông tin và nút chép số lấy từ engine. Khi mã đang tải hoặc lỗi, hiển thị trạng thái. Căn giữa mã, ẩn lớp hoa rơi khi xem phong bao mở. Đã tải ảnh VietQR bằng dữ liệu demo, chưa xác minh chuyển tiền.
 - Sổ giấy có dải đánh dấu, lật trang và số thứ tự. Giữ các phần tử lời chúc do engine tạo kể cả quà đính kèm. Đã thử sổ trống, hai lời chúc cục bộ, lật hai chiều.
 - Rà lại từ bìa tới hoàng hôn qua Chrome. Kiểm tra tên dài 320px, nhà gái trước và giảm chuyển động 390px, thiếu thông tin hai họ và tài khoản 1280px. Đã sửa lỗi thiếu nút chọn buổi lễ làm dừng script. 14 kiểm thử theme và danh mục đạt. Video cục bộ test-results/gio-lanh-premium-v2.mp4. Chưa nghiệm thu trên Zalo, Safari, dữ liệu khách hoặc backend thật. Hồ sơ chỉ là bản thử Premium.
+
+## Giờ Lành VIP · vòng 1 sau khi chốt bản thử Premium
+Chủ dự án thích hạc cũ và muốn bỏ cảm giác hiệu ứng AI đại trà lúc mở. Giữ nét vẽ SVG hạc khảm nguyên bản. Trước đó có hạc bay trùng đôi hạc trên đĩa, cánh hoa che giờ, cánh đĩa và ấn son bị ẩn. Bản VIP mở bằng đĩa tám cánh, ấn Hỷ và cửa cưới, bỏ lớp hạc nhân bản cùng hạt bắn khi chạm. Giữ nút mở nhanh. Không thêm nhãn bán hay đổi giá.
+Trình tự thử: mặt đĩa → qua cổng → hai họ và tranh mở theo vòng tròn → chọn giờ và ánh sáng cầu sáu nhịp → cửa trăng mở theo cuộn → lịch, album chuyển theo khẩu độ tròn → hồi âm, mừng cưới và sổ chúc dùng lại tính năng Premium → mặt trời hạ sau cầu. Nút Xem cảnh VIP chạy thử trên /gio-lanh/. Video thử cục bộ test-results/gio-lanh-vip.mp4.
+Đã kiểm tra khung 320/390/1280, giảm chuyển động, nhà gái trước, dữ liệu dài và trống, cuộn hai chiều. Sửa chữ chồng tại điểm chuyển cảnh, tránh hạc ngang mặt và lời chúc che tranh. Bản thử dùng tên, ngày, tranh và khung cảnh Huế minh họa. Chưa dùng làm mẫu phát hành. Cần nối dữ liệu thật, làm rõ phương án ngoài Huế, thử ảnh khách, Zalo, Safari và điện thoại thật.
+
+## Giờ Lành VIP · vòng 2
+Đính chính phản hồi vòng 1. Hạc nét mảnh trong ảnh người dùng gửi chính là mẫu cần bỏ. VIP thay bằng hạc khảm tạo với ImageGen, lưu tại packages/themes/gio-lanh/art/hac-kham.webp. Giữ chuyển động có nguyên nhân, tránh chớp trắng khi vào cổng.
+Cảnh cuộn có lớp cửa trước, cầu và chân dung trong cửa trăng. Nửa sau dùng dải ảnh tròn, ấn hồi âm, khay sơn chọn từng người nhận, sổ chúc lật từng trang và cảnh mặt trời lặn. Biểu mẫu còn chia sẻ cấu trúc Premium và chữ hơi mờ khi vừa cuộn tới. Cần xem lại với ảnh thật và trên điện thoại trước khi duyệt.
+Đã kiểm tra Chrome giả lập 320/390/1280, đổi hai tài khoản mẫu và tình huống lỗi tải QR. Video cục bộ test-results/gio-lanh-vip-v2.mp4, ảnh test-results/vip-inlay.jpg. Chưa phát hành.
+
+## Giờ Lành VIP · vòng 3
+Mở thiệp bằng chuyển động nghiêng của tám cánh đĩa, giữ nhịp đi vào cổng và bỏ quầng chớp. Hồi âm dùng tờ giấy kem trên nền sơn nâu, lựa chọn tham dự đặt cạnh nhau và đóng ấn khi gửi thành công. Bỏ blur chữ lúc cuộn và dành khoảng trống cho nút nổi trên màn nhỏ.
+Đã thử Chrome 320/390/1280, cả hai lựa chọn tham dự và từ chối, kiểm tra 14 bài test. Video toàn thiệp ở test-results/gio-lanh-vip-review.mp4 ghi trước chỉnh sửa cuối về blur. Ảnh hồi âm sau chỉnh sửa ở test-results/gio-lanh-vip-rsvp.jpg. Còn cần kiểm chứng ảnh khách và Zalo/Safari trên thiết bị thật trước khi nghiệm thu.
