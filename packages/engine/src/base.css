@@ -250,7 +250,8 @@ html[data-motion="lite"] .sh-scene .sh-album-lon img { transition: none; transfo
 @keyframes sh-loi-noi { 0% { opacity: 0; translate: -24px 14px; } 7% { opacity: .94; translate: 0 0; } 88% { opacity: .94; translate: 0 -4px; } 100% { opacity: 0; translate: 0 -18px; } }
 html[data-fx="off"] .sh-loi-noi, html.sh-locked .sh-loi-noi, html.sh-dang-xem .sh-loi-noi, html[data-motion="lite"] .sh-loi-noi { display: none; }
 html:has(.sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .sh-loi-noi { display: none; }
-@media (max-width: 679px), (max-height: 640px) { .sh-loi-noi p:not(:last-child) { display: none; } }
+/* Màn hình nhỏ dành trọn chiều rộng cho thiệp. Khách đọc lời chúc trong sổ. */
+@media (max-width: 679px), (max-height: 640px) { .sh-loi-noi { display: none; } }
 
 /* Ảnh chiều sâu 2.5D (depth25d.js) */
 :where(.sh-pair) { position: relative; }

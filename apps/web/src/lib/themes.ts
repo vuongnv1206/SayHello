@@ -8,15 +8,11 @@ export function getThemeVariants(entry: (typeof THEME_LIST)[number]) {
   return topics;
 }
 
-// Chỉ áp dụng cho trang chủ và bộ chọn mới. Giữ đầy đủ registry cho thiệp cũ.
-const archived = new Set([
-  // Tạm gác
-  "cua-dong-duong", "dam-sen", "hop-nhan", "khan-voan", "son-mai", "thap-ly", "trau-cau",
-]);
-
-const featured = ["hong-thiep", "linh-lan", "tap-chi-cuoi", "thu-tay", "bien-som", "gio-lanh", "mam-qua", "phong-thu"];
-const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
+// Danh sách mẫu được chọn mới, theo thứ tự hiển thị. Registry vẫn phục vụ thiệp cũ.
+const activeThemeIds = ["hong-thiep", "linh-lan", "tap-chi-cuoi", "thu-tay", "bien-som", "gio-lanh", "mam-qua", "phong-thu"];
+const activeThemeRanks = new Map(activeThemeIds.map((id, index) => [id, index]));
+const rank = (id: string) => activeThemeRanks.get(id) ?? activeThemeIds.length;
 
 export const themeChoices = [...THEME_LIST]
   .sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id))
-  .map(entry => ({ entry, archived: archived.has(entry.id) }));
+  .map(entry => ({ entry, archived: !activeThemeRanks.has(entry.id) }));

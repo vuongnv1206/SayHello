@@ -1,3 +1,30 @@
+# Danh mục hiện hành
+
+## Rà chuyển động và tiến độ remake 11 mẫu
+
+Đã cập nhật trong ứng dụng 4/11 mẫu cũ. Giờ Lành giữ đồng hồ chọn lễ, Phong Thư giản lược bìa và dùng album tem, Mâm Quả chuyển trọng tâm sang ảnh đôi và lịch đón khách, Biển Sớm dẫn đường theo từng điểm hẹn. Bảy mẫu còn lại đang gác theo [đánh giá từng mẫu](reviews/REVIEW-8.md). Bản phác thảo remake trong phòng mẫu chưa thay thế thiệp cũ.
+
+Đã mở và cuộn cả 8 mẫu đang cho chọn trên Chromium với dữ liệu demo ở 390 px và 320 px giảm chuyển động. Lời chúc nổi che lịch, biểu mẫu và đoạn kết. Đã ẩn lớp nổi khi chiều rộng dưới 680 px hoặc chiều cao dưới 641 px, giữ sổ lời chúc. Kiểm tra lại 16 trường hợp không thấy tràn ngang hoặc ảnh đã tải bị lỗi. Ảnh cục bộ [trước](../../test-results/review8.jpg) và [sau](../../test-results/review8-final.jpg) theo thứ tự bảng dưới. Chưa chấm điểm nghiệm thu.
+
+Mốc code 5c9c12d có 8 mẫu cho khách chọn mới và 7 mẫu giữ trong registry để phục vụ thiệp cũ. Đây là trạng thái trong ứng dụng, còn việc nghiệm thu và phát hành được theo dõi riêng. Các mục bên dưới ghi lịch sử và có thể nêu số lượng tại các mốc trước.
+
+| Mẫu | Hạng trong ứng dụng | Trọng tâm kiểm tra tiếp |
+| --- | --- | --- |
+| Hồng Thiệp | Standard | Tên cha mẹ dài và trường hợp một bên đứng mời. |
+| Linh Lan | Standard | Ảnh cưới thật trong khung vòm, album và độ rõ của lịch lễ. |
+| Tạp Chí Cưới | Standard | Bố cục biên tập với ảnh ngang, dọc và album ít ảnh. |
+| Thư Tay | Standard | Lời mời dài, cách xưng hô và lối tắt đến lịch lễ. |
+| Biển Sớm | Premium | Chỉ đường theo nhóm khách, nhiều địa điểm và ảnh cưới thật. |
+| Giờ Lành | Premium | Nhịp mở và lựa chọn giờ lễ. Bản thử ba hạng tiếp tục được theo dõi riêng. |
+| Mâm Quả | Premium | Bìa ảnh đôi, trường hợp thiếu chân dung và đường dẫn theo bên mời. |
+| Phong Thư | Premium | Tên dài trên bìa, cách mở bằng dấu niêm và luồng hồi âm. |
+
+Mẫu giữ cho thiệp cũ gồm Cửa Đông Dương, Đầm Sen, Hộp Nhẫn, Khăn Voan, Sơn Mài, Tháp Ly và Trầu Cau.
+
+Kiểm tra sau pull trên Windows với Node 24.22.1: build Next.js thành công, 272 bài `npm test` và 17 bước `npm run test:couple` đạt. Luồng Chromium dùng cơ sở dữ liệu tạm, gồm chọn mẫu, lưu, mở link khách, hồi âm và quản lý thiệp. Đã kiểm tra thứ tự 8 mẫu đang mở và 7 mẫu lưu trong registry.
+
+Đang chuẩn bị cho mốc 30 mẫu đã duyệt. Ưu tiên nghiệm thu nhóm Standard đang cho chọn và Giờ Lành Premium qua luồng tạo → lưu → mở thiệp → hồi âm, với ảnh ngang, ảnh dọc, thiếu ảnh và tên dài. Kiểm tra Safari iOS, Zalo và điện thoại thật. Chấm lại bìa, thân, chuyển động, nhạc, hoa rơi và album theo tiêu chí từng hạng. Sau vòng này, chọn đợt mẫu mới theo nhu cầu còn thiếu và theo dõi số mẫu đã duyệt riêng với số mẫu kỹ thuật.
+
 # 18/12/2026 · Đang nghiên cứu và phác thảo
 [Quyết định](MASTER-PLAN.md) · [120 đề xuất](CATALOG.md) · [11 đánh giá](reviews/BASELINE.md) · [9 hướng thử](design-briefs/PILOT.md) · [So bìa](design-briefs/compare.html)
 

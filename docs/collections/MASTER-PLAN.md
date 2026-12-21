@@ -7,7 +7,7 @@ Một chủ đề được yêu thích có thể bán ở nhiều hạng. Giờ 
 
 Ưu tiên Hồng Thiệp, Thư Tay, Giờ Lành. Chủ dự án thích tranh minh họa đã dựng, thích Giờ Lành cũ hơn bản thử mới. 11 mẫu cũ có thể chấm lại, cải tiến hoặc loại nếu yếu. Ghi lại quyết định sau từng lượt phản biện. Chuẩn thiệp dài, album và chuyển động bên dưới áp dụng cả Standard. Số phối màu là đề xuất thiết kế, không phải chỉ tiêu.
 
-Mục tiêu 120 thiết kế độc lập đang hoạt động, có thể phát triển 2–4 phối màu hoặc phiên bản mỹ thuật mỗi mẫu, khoảng 300–400 lựa chọn. Không cộng biến thể vào số mẫu. 11 mẫu đang bán phải qua vòng đánh giá mới.
+Mục tiêu 120 thiết kế độc lập đang hoạt động, có thể phát triển 2–4 phối màu hoặc phiên bản mỹ thuật mỗi mẫu, khoảng 300–400 lựa chọn. Không cộng biến thể vào số mẫu. Xem [danh mục hiện hành và bước kế tiếp](PROGRESS.md#danh-mục-hiện-hành) trước khi chọn mẫu cho đợt mới.
 
 **Không chia đều theo chủ đề, không ấn định hạng theo tên.** Một nhóm có thể đóng góp 0 mẫu. Một phong cách được nhiều cặp đôi lựa chọn có thể đi rất sâu nếu từng thiết kế thật sự khác nhau. Các con số 60 Standard, 40 Premium, 20 VIP chỉ lưu để so với giả định xuất phát. Không hạ tiêu chuẩn để lấp chỗ trống.
 
