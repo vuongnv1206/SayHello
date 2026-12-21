@@ -1,0 +1,56 @@
+.revision {--gold:var(--paper)}
+.plate {background:url(atelier.webp) var(--column) var(--row)/303% 303%;width:min(76%,300px);aspect-ratio:1;margin:auto}
+.revision header .plate {margin:0}
+.revision header {gap:16px;justify-content:center}
+.revision header h1 {font:italic clamp(33px,9.5vw,48px)/1.13 eb}
+.revision header h1 i {display:inline;font-size:.65em;margin-inline:.35em}
+.revision header:after {outline:0}
+.revision .keepsake p {font:italic 23px/1.5 eb}
+.revision .keepsake h2 {margin-top:32px}
+.revision .voices .art {margin-bottom:28px}
+.revision footer .plate {margin-top:32px;width:95px;border-radius:50%}
+.revision .chosen {color:var(--dark)}
+.bien-som header .plate {width:122%;margin-top:-58px;clip-path:ellipse(84% 96% at 42% 0)}
+.bien-som .keepsake .plate {width:100%;aspect-ratio:1.6;background-size:303% 485%;border-radius:50% 50% 0 0}
+.bien-som .event {text-align:left;display:flex;gap:16px}
+.bien-som .event time {font-size:30px}
+.cua-dong-duong header .plate {border-radius:48% 48% 0 0;outline:1px solid #9e7736;outline-offset:6px;transform-origin:left}
+.cua-dong-duong .keepsake {text-align:left;background:var(--dark);color:var(--paper)}
+.cua-dong-duong .keepsake .plate {float:right;width:43%;margin:12px 0 12px 16px}
+.cua-dong-duong .reader>.art {border-radius:48% 48% 0 0}
+.dam-sen header .plate {border-radius:50%;outline:1px solid #9da882;outline-offset:9px}
+.dam-sen .keepsake,.dam-sen .voices {background:#e7efdc}
+.dam-sen .keepsake .plate {width:100%;border-radius:70% 25%}
+.dam-sen .voices .art {border-radius:50%;width:75%;margin-inline:auto}
+.khan-voan header .plate {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:-1;background-size:auto 303%}
+.khan-voan header {isolation:isolate}
+.khan-voan header:before {content:"";position:absolute;inset:13% 9%;background:#fff9efea;border-radius:48% 48% 0 0;z-index:0}
+.khan-voan header>*:not(.plate) {position:relative}
+.khan-voan header h1 {font:44px gv;max-width:7ch}
+.khan-voan header h1 i {display:block}
+.khan-voan .keepsake .plate {border-radius:50%;width:52%}
+.khan-voan .voices blockquote {font:28px gv}
+.mam-qua header,.son-mai header,.thap-ly header {background:var(--dark);color:var(--paper)}
+:is(.mam-qua,.son-mai,.thap-ly) header .open {background:var(--paper);color:var(--ink)}
+.mam-qua header .plate {border:5px double #d49a56;border-radius:50%}
+.mam-qua .keepsake .plate {width:56%;border-radius:50%}
+.mam-qua .family {padding:22px 0;border-block:3px double}
+.phong-thu header {align-items:flex-start;text-align:left;padding:54px 11%}
+.phong-thu header .plate {align-self:flex-end;width:51%;transform:rotate(6deg)}
+.phong-thu header:after {outline:1px dashed}
+.phong-thu .keepsake {text-align:left;font-size:24px}
+.phong-thu .keepsake .plate {width:32%;float:right;margin:0 0 16px 20px}
+.phong-thu .keepsake p {line-height:36px;background:repeating-linear-gradient(transparent 0 35px,#47645444 35px 36px)}
+.son-mai header .plate {width:94%;border-radius:50%;outline:1px solid #c99f63;outline-offset:4px}
+.son-mai .keepsake {background:#1e1212;color:#edcb8d}
+.son-mai .keepsake .plate {width:95%;clip-path:polygon(0 0,32% 0,32% 100%,34% 100%,34% 0,66% 0,66% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
+.thap-ly header .plate {width:92%;mask-image:linear-gradient(transparent,#000 9% 91%,transparent)}
+.thap-ly .keepsake .plate {width:90%;border-radius:48% 48% 0 0}
+.thap-ly .reception dt {font-size:32px}
+.trau-cau header .plate {border-radius:66% 10%;transform:rotate(-6deg)}
+.trau-cau .keepsake .plate {width:62%;border-radius:12% 64%}
+.trau-cau .family {display:block}
+.trau-cau .family div {border:0;border-bottom:1px solid;padding:24px}
+.phong-thu header h1 {text-wrap:balance}
+.phong-thu header h1 i {display:block;margin-left:24%}
+.revision .keepsake {display:flow-root}

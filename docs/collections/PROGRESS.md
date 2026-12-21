@@ -86,3 +86,14 @@ Chrome 320 giảm chuyển động và 390 thông thường đã thử mở, alb
 
 ## Chuẩn tương tác cho mọi mẫu
 Bổ sung nhạc nền và hoa rơi cho mọi mẫu theo yêu cầu mới. Khách chủ động mở thiệp để phát nhạc, có thể tắt từng hiệu ứng. Tôn trọng giảm chuyển động. Trắng Ngà, Linh Lan và Tạp Chí Cưới có thêm tranh phố cũ, áo dài, trà, lời kể minh họa và giờ đón khách. 11 mẫu cũ đều được phép thiết kế lại, kể cả nhóm từng đề xuất gác. Giữ tương thích dữ liệu thiệp đang dùng.
+
+## Đợt thủ công và 11 bản cũ
+
+Xem [danh sách tương tác](design-briefs/full/collection.html). Từ gốc dự án chạy python -m http.server 4344 --bind 127.0.0.1 và mở /docs/collections/design-briefs/full/collection.html trên cổng 4344. Mục Giờ Lành dùng máy chủ review với REVIEW_PORT=4339 và node tests/theme-review.mjs --serve. Các mẫu là phương án thiết kế cho dữ liệu giả lập, không ghi dữ liệu khách.
+
+- Thêu Tay dùng tranh ImageGen theu.webp, vòng chỉ và hai áo dài so le. Chuyển cảnh khi cuộn điều khiển góc xoay khung. Cần kiểm chứng cảm giác đường kim trên màn hình thực.
+- Hộp Nhẫn dùng lớp hộp và nhẫn trong kho gốc. Nắp quay theo bản lề khi mở và theo tiến độ cuộn khi đến đoạn trao nhẫn. Cần thử thêm tên dài và khung thấp.
+- Thiệp Nổi dùng cửa hai cánh và lớp giấy bật lên. Cảnh giữa mở phối cảnh khác bìa. Mép gấp còn phẳng khi nhìn trực diện.
+- Chín bản thử thay hướng cũ dùng atelier.webp do ImageGen tạo. Biển Sớm lấy biển và buồm làm chủ đạo, Khăn Voan dùng vải ren, Trầu Cau dùng lá và quả. Cửa Đông Dương gắn với căn nhà có ý nghĩa trong lời kể minh họa. Đầm Sen, Mâm Quả, Phong Thư, Sơn Mài và Tháp Ly có tranh riêng, sắp lại trình tự theo nghi thức. Giờ Lành dùng bản ba hạng đã làm. Hộp Nhẫn chỉ tính một lần.
+- Đã rà 15 bản trên Chrome, ảnh ở 390, tương tác ở 320, tắt nhạc, bật hoa khi giảm chuyển động và chọn người nhận. Sáu bản mới thử cả album, hồi âm và thay bộ tranh. 97 bài kiểm thử gốc và danh mục đạt. Video cục bộ test-results/three-craft.mp4 quay trước khi thêm nút đổi bên nhận quà, không thu âm. Ảnh test-results/covers15.jpg và matrix.jpg.
+- Điểm yếu chung còn lại là lịch, biểu mẫu và album dùng lại nhiều cấu trúc. Hướng mới cần đánh giá bỏ bìa và thử ảnh khách trước khi tính độc lập. Chưa thay thiết kế mặc định của thiệp phát hành. Cần kiểm tra thiết bị thật và nối luồng tạo thiệp trước nghiệm thu.

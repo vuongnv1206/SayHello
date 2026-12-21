@@ -45,3 +45,28 @@ function mountAtmosphere() {
   sync()
 }
 mountAtmosphere()
+function mountGiftPreview() {
+  const gift = document.querySelector('#reply details')
+  if (!gift) return
+  const accounts = [
+    ['Minh Anh','Vietcombank','0000 0000 01'],
+    ['Quang Huy','Techcombank','0000 0000 02']
+  ]
+  gift.innerHTML = '<summary>Mừng cưới</summary><div class="recipients"></div><output aria-live="polite"></output><small>Thông tin minh họa</small>'
+  const output = gift.querySelector('output')
+  const group = gift.querySelector('.recipients')
+  for (const [name,bank,number] of accounts) {
+    const button = document.createElement('button')
+    button.textContent = name
+    button.onclick = () => {
+      for (const item of group.children) item.setAttribute('aria-pressed',String(item === button))
+      output.textContent = name + ' · ' + bank + ' · ' + number
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        output.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350})
+      }
+    }
+    group.append(button)
+  }
+  group.firstChild.click()
+}
+mountGiftPreview()

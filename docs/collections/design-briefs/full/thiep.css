@@ -99,3 +99,8 @@ form>label:first-child,form>label:has(textarea),form button,output{grid-column:1
  45% {transform:translate(-30px,48vh) rotate(155deg) rotateY(65deg)}
  to {transform:translate(12px,110vh) rotate(370deg) rotateY(180deg)}
 }
+.recipients {display:flex;gap:6px;margin-top:16px}
+.recipients button {flex:1;min-height:46px;padding:6px;border:1px solid var(--ink);background:none;color:var(--ink)}
+.recipients [aria-pressed=true] {background:var(--dark);color:var(--paper)}
+#reply details output {overflow-wrap:anywhere}
+#reply details small {letter-spacing:.06em}
