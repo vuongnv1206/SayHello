@@ -5,41 +5,50 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ## Cấu trúc
 
 ```text
-apps/web/            Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
-packages/engine/     Bộ máy thiệp (JS thuần, không React)
-packages/themes/     11 mẫu Claude giữ lại (cao cấp)
-packages/themes-standard/ 3 mẫu Codex/Antigravity đang hoàn thiện
-packages/standard-kit/ 3 mẫu Lụa Ngà dùng layout và topic chung
-packages/themes-wip/ 18 mẫu chưa tích hợp; không quét vào danh mục
-apps/web/public/assets/anh-cuoi/ Ảnh demo được chọn theo tông, dùng chung khi phù hợp
-assets/anh-minh-hoa/ Ảnh minh hoạ mặc định để dựng mẫu và bản thử
-prototypes/          Bản thử tĩnh gốc của các mẫu và thử nghiệm mới (mở thẳng index.html)
-supabase/            6 migration PostgreSQL (hồi âm, lời chúc, thiệp cặp đôi, xem khách, đơn hàng/lượt xem, ảnh riêng/danh sách gửi khách) và database chạy thử trên máy (local.mjs)
-tests/               smoke.mjs, guest-api.mjs, couple-flow.mjs, db.test.mjs và bộ kiểm thử Playwright e2e/
-docs/                Tài liệu hiện hành
+apps/web/              Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
+packages/engine/       Bộ máy thiệp (JS thuần, không React)
+packages/themes/       11 mẫu gốc (premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
+packages/standard-kit/ 4 mẫu Standard dùng chung khung bố cục (hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
+packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
+apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
+assets/anh-minh-hoa/   10 bộ ảnh minh hoạ mặc định để dựng mẫu
+supabase/              6 migration PostgreSQL và database chạy thử trên máy (local.mjs - PGlite)
+tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts.mjs, db.test.mjs, catalog.test.mjs, preview-theme.mjs, theme-review.mjs và e2e/
+docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
 ```
 
 ## Mẫu thiệp (15)
 
-Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Giờ Lành có ba lựa chọn trong trình tạo. `gio-lanh-standard` dùng hạng basic, `gio-lanh` tiếp tục dùng premium và `gio-lanh-vip` dùng signature. Có 10 lựa chọn từ 8 chủ đề, cộng 7 ID phục vụ thiệp cũ.
+Nguồn gồm **11 mẫu** trong `packages/themes/` và **4 mẫu Standard** trong `packages/standard-kit/` (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), tạo thành **10 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
-Đang [remake sâu 22 mẫu gốc](docs/de-xuat/remake-22-mau.md), bắt đầu Mâm Quả, Đầm Sen và Hộp Nhẫn. Đây là công việc đang triển khai, chưa phải 22 mẫu đã nghiệm thu lại. Review độc lập: `node tests/theme-review.mjs --serve`; ghi nhận hiện trạng: `node tests/theme-review.mjs --capture test-results/remake/before`.
+Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-Các mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
+### Đang mở bán (10 lựa chọn từ 8 chủ đề)
 
-| Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
-|---|---|---|
-| Biển Sớm `bien-som` | Sóng mở sang ảnh đôi, lịch trình và hướng dẫn từng điểm hẹn | `binh-minh`, `ngoc-bich`, `hoang-hon` |
-| Ô Cửa Đông Dương `cua-dong-duong` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
-| Đầm Sen `dam-sen` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
-| Giờ Lành `gio-lanh` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
-| Hộp Nhẫn Nhung `hop-nhan` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` |
-| Khăn Voan `khan-voan` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
-| Mâm Quả `mam-qua` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
-| Trầu Cau `trau-cau` | Chạm để mở, ảnh đôi trọn màn hình, dây trầu mảnh mọc theo trang | `ngoc-non`, `mam-dong`, `luc-kham` |
-| Phong Thư `phong-thu` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
-| Tháp Ly `thap-ly` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
-| Sơn Mài `son-mai` | Mài sơn hiện tranh | `then-vang`, `son-do` |
+| Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
+|---|---|---|---|
+| Hồng Thiệp `hong-thiep` | `basic` | Mở nếp thiệp son | `son`, `plum`, `copper` |
+| Thư Tay `thu-tay` | `basic` | Mở phong thư giấy kẻ dòng | `blue`, `garden`, `wine` |
+| Linh Lan `linh-lan` | `basic` | Mở cánh thiệp hoa linh lan | `garden`, `ink`, `wine` |
+| Tạp Chí Cưới `tap-chi-cuoi` | `basic` | Mở bìa tạp chí | `wine`, `ink`, `garden` |
+| Giờ Lành · Standard `gio-lanh-standard` | `basic` | Mở tờ lời mời giấy sáng | `nang-mat`, `son-tham`, `dao-phai` |
+| Biển Sớm `bien-som` | `premium` | Chạm để mở, sóng quét lên rồi rút | `binh-minh`, `ngoc-bich`, `hoang-hon` |
+| Giờ Lành `gio-lanh` | `premium` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
+| Mâm Quả `mam-qua` | `premium` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
+| Phong Thư `phong-thu` | `premium` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
+| Giờ Lành · VIP `gio-lanh-vip` | `signature` | Mở đĩa tám cánh & cửa trăng | `nang-mat`, `son-tham`, `dao-phai` |
+
+### Lưu trữ phục vụ thiệp cũ (7 mẫu)
+
+| Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
+|---|---|---|---|
+| Ô Cửa Đông Dương `cua-dong-duong` | `premium` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
+| Đầm Sen `dam-sen` | `premium` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
+| Trầu Cau `trau-cau` | `premium` | Chạm để mở thiệp | `ngoc-non`, `mam-dong`, `luc-kham` |
+| Hộp Nhẫn Nhung `hop-nhan` | `signature` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` |
+| Khăn Voan `khan-voan` | `signature` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
+| Sơn Mài `son-mai` | `signature` | Mài sơn hiện tranh | `then-vang`, `son-do` |
+| Tháp Ly `thap-ly` | `signature` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
 
 ## Chạy và kiểm thử
 
@@ -48,80 +57,39 @@ npm install                       # cài phụ thuộc toàn repo
 npx playwright install chromium   # trình duyệt cho kiểm thử (một lần)
 
 npm run dev                       # http://localhost:3000
-npm test                          # unit test engine + hợp đồng 46 mẫu + db test
+npm test                          # unit test engine + hợp đồng 15 mẫu nguồn + db & catalog test
 npm run lint && npm run typecheck
 npm run build
 npm run test:smoke                # mở thử mọi mẫu ở :3000
 npm run test:e2e                  # bộ Playwright đầy đủ
 npm run test:api                  # hồi âm: thiệp -> API -> database (sau khi build)
-npm run test:media                # ảnh riêng, chuyển thiết bị, quyền và giá cả 46 mẫu (sau khi build)
+npm run test:media                # ảnh riêng, chuyển thiết bị, quyền và giá (sau khi build)
 npm run test:couple               # luồng cặp đôi đầy đủ: đăng nhập -> tạo/sửa/xoá thiệp -> xem khách (sau khi build)
 ```
 
 ## Thiệp của cặp đôi
 
-Đăng nhập bằng liên kết email (`/dang-nhap/`), tạo và sửa thiệp ở `/tao-thiep/`, khách mở ở `/t/<slug>/`. Ngoài tên, buổi lễ (tự điền ngày âm lịch theo ngày dương) và tài khoản mừng cưới, có các trường tuỳ chọn: họ tên đầy đủ, thứ tự nhà trai hoặc nhà gái trước, hai gia đình, cách xưng hô (`trang-trong` / `than-mat`), nhạc nền, lời mời xác nhận và lời cảm ơn.
+Đăng nhập bằng liên kết email (`/dang-nhap/`), tạo và sửa thiệp ở `/tao-thiep/`, khách mở ở `/t/<slug>/`. Ngoài tên, buổi lễ (tự điền ngày âm lịch theo ngày dương) và tài khoản mừng cưới, cặp đôi có thể chỉnh họ tên đầy đủ, thứ tự nhà trai hoặc nhà gái trước, hai gia đình, cách xưng hô (`trang-trong` / `than-mat`), nhạc nền, lời mời xác nhận, lời cảm ơn và tải ảnh cưới riêng (`wedding-photos`).
 
-Ở `/quan-ly/`, cặp đôi xoá được thiệp (gõ lại địa chỉ để xác nhận), **nhân bản thiệp** (tạo nhanh bản riêng cho nhà trai/nhà gái), ẩn hoặc xoá vĩnh viễn lời chúc, và tải bảng hồi âm CSV. Khi sửa thiệp có thể khoá nhận hồi âm (`accepting`) mà vẫn để thiệp công khai (`published`). Trong `/tao-thiep/` có khung **xem trước trực tiếp** (chuyển nhanh Thiệp mời / Báo hỷ), tự lưu bản nháp cục bộ, nghe thử nhạc nền và gợi ý lời văn 1 chạm.
+Ở `/quan-ly/`, cặp đôi xoá thiệp (gõ lại slug để xác nhận), **nhân bản thiệp**, ẩn hoặc xoá vĩnh viễn lời chúc, khoá nhận hồi âm (`accepting`) mà vẫn để thiệp công khai (`published`), và tải CSV hồi âm. Trang `/quan-ly/<slug>/` có **ước tính mâm cỗ**, **in sổ lưu bút PDF**, và công cụ **Gửi thiệp cho khách** (link chung, link riêng `?k=&n=`, mã QR, lời nhắc, lưu DB kèm `revision` chống ghi đè).
 
-Trang khách mời (`/quan-ly/<slug>/`) có **ước tính đặt mâm cỗ** theo từng buổi lễ và nhóm khách (6/10 người mỗi mâm), **in sổ lưu bút kỷ niệm** (lưu PDF), và mục **Gửi thiệp cho khách**: link chung, link riêng theo tên và nhóm (`?k=&n=`, hỗ trợ dán từ Excel/Google Sheets), mã QR tải về được, in tờ mã QR, nút chép lời mời, đánh dấu khách đã hồi âm và lọc khách chưa hồi âm kèm nút chép lời nhắc. Danh sách tên/nhóm lưu trên DB sau khi bấm **Lưu danh sách**, hỗ trợ chuyển dữ liệu localStorage cũ và chống xung đột giữa thiết bị. Link thiệp đã công khai kèm ảnh xem trước (`/t/<slug>/anh/`) mang tên hai người và ngày cưới khi gửi qua Zalo, Messenger.
+## Nhận hồi âm và chạy database cục bộ
 
-**Thiệp báo hỷ** (`/t/<slug>/bao-hy/`, mẫu xem ở `/demo/<mẫu>/bao-hy/`) dành cho người được báo tin nhưng không mời tiệc: cùng mẫu, giữ bìa và hình, chỉ ghi lễ thành hôn (hoặc lễ vu quy), có sổ lời chúc, không có phiếu hồi âm và mừng cưới.
-
-Mọi thiệp có hiệu ứng theo chuột và chạm (lướt qua rắc hạt, hoa đang rơi né ra, click bung một nắm) và nút ✦ để khách bật/tắt; cặp đôi cũng tắt được trong trình sửa thiệp. Bản nhẹ (`?tier=lite`) và chế độ giảm chuyển động không chạy hiệu ứng.
-
-**Thiệp ăn hỏi** (`/t/<slug>/an-hoi/`) cần khai buổi Lễ ăn hỏi hoặc Lễ đính hôn; **thiệp cảm ơn** ở `/t/<slug>/cam-on/`. Trang `/admin/` duyệt đơn qua API yêu cầu email đã xác minh thuộc `ADMIN_EMAILS`.
-
-## Nhận hồi âm và lời chúc
-
-Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi dữ liệu thiệp khai `apiUrl: "/api/thiep"`; không khai thì chỉ lưu trên máy khách. Chỉ thiệp có trong bảng `invitations` (và bật công khai + nhận hồi âm) mới được nhận.
-
-**Thử trên máy (không cần Docker):**
+Thiệp gửi hồi âm tới `/api/thiep/<slug>/` khi khai `apiUrl: "/api/thiep"`. Để thử trên máy mà không cần Docker:
 
 ```bash
 cp apps/web/.env.example apps/web/.env.local
-npm run db:local                  # Postgres chạy trong Node, cổng 54321, có sẵn thiệp "thiep-thu"
+npm run db:local                  # Postgres chạy trong Node (PGlite), cổng 54321, có sẵn "thiep-thu"
 npm run dev                       # ở cửa sổ khác
 ```
 
-**Dự án thật:** tạo dự án Supabase, chạy `npx supabase link` rồi `npm run db:push`; đặt `SUPABASE_URL` và `SUPABASE_SECRET_KEY` trong Vercel. Khoá bí mật chỉ nằm ở máy chủ.
+## Tài liệu
 
-Triển khai Vercel: `vercel.json` ở gốc repo đã cấu hình sẵn, để **Root Directory** là thư mục gốc.
-
-## Tài liệu (`docs/`)
-
-- `PRD.md` — Sản phẩm đang xây dựng, đối tượng sử dụng và phạm vi tính năng.
-- `ARCHITECTURE.md` — Cấu trúc mã nguồn, luồng dựng trang, API và CI.
-- `DESIGN.md` — Hệ thiết kế thiệp (token `--sh-*`, chuẩn chữ Việt) và giao diện web cặp đôi.
-- `RULES.md` — Quy trình git, ràng buộc mã nguồn, bảo mật.
-- `TASKS.md` — Việc đang mở, thứ tự ưu tiên và tiêu chí hoàn thành.
-- `PROGRESS.md` — Hiện trạng, kết quả kiểm thử và lịch sử các cột mốc.
-- `CHI-DAO.md` — Trang điều hướng tới bộ 6 tài liệu chuẩn.
-- `TEMPLATES-AND-TOPICS.md` — Danh mục 11 mẫu hiện hành, chuẩn chống sến và rubric 4 tiêu chí.
-- `TAO-MAU-MOI.md` — Hướng dẫn tạo mẫu mới, chuyển động, thiệp báo hỷ và kiểm thử.
-- `CLAUDE-HANDOFF.md` — Mục lục nhanh cho tác tử làm việc trên kho mã.
-- `de-xuat/` — Tư liệu brainstorm lịch sử và đề xuất mở rộng sản phẩm.
-
-## Xem thử remake dùng chung engine
-
-Chỉ sửa bản chính trong `packages/themes/<id>/` (Claude/Cao cấp) hoặc `packages/themes-standard/<id>/` (Codex–Antigravity/Tiêu chuẩn). Duyệt bằng `node tests/preview-theme.mjs <thư-mục-mẫu> --shots test-results/review`; không tạo thêm bản `remake-*` khi đã có mẫu chính.
-
-## Ảnh riêng, danh sách gửi khách và giá (07/12/2026)
-
-- Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
-- Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
-- Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
-- Giá lấy theo `theme.tier` trong registry. Xem bảng phân hạng bên dưới.
-- Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
-- Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.
-
-## Bộ sản phẩm và giá
-
-| Bộ | Nguồn thực hiện | Thư mục chính | Giá | Trạng thái |
-|---|---|---|---|---|
-| Standard | 5 lựa chọn | `packages/standard-kit/`, `packages/themes/gio-lanh/` | basic → PRICE_PER_INVITE | Đang mở |
-| Premium | 4 lựa chọn | `packages/themes/` | premium → PRICE_PER_PREMIUM_INVITE | Đang mở |
-| VIP | Giờ Lành | `packages/themes/gio-lanh/` | signature → PRICE_PER_SIGNATURE_INVITE | Đang mở |
-| Đang làm | Các mẫu chưa đạt | `packages/themes-wip/` | Không niêm yết | Không quét vào danh mục bán |
-
-Giá Premium phải lớn hơn giá tiêu chuẩn. Phong cách Thanh lịch/Đặc sắc là bộ lọc thẩm mỹ, tách khỏi bộ sản phẩm và mức giá. ID/URL cũ giữ nguyên khi chuyển thư mục.
+- [docs/PRD.md](docs/PRD.md) — Phạm vi sản phẩm và phân khúc
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Kiến trúc monorepo, sync-engine, API và DB
+- [docs/DESIGN.md](docs/DESIGN.md) — Chuẩn thiết kế, token `--sh-*`, Anti-Cringe & Quality Gates
+- [docs/TEMPLATES-AND-TOPICS.md](docs/TEMPLATES-AND-TOPICS.md) — Danh mục 15 mẫu nguồn và 10 lựa chọn bán
+- [docs/TAO-MAU-MOI.md](docs/TAO-MAU-MOI.md) — Hướng dẫn tạo mẫu và chủ đề mới
+- [docs/RULES.md](docs/RULES.md) — Quy tắc git, kỹ thuật và bảo mật
+- [docs/PROGRESS.md](docs/PROGRESS.md) — Hiện trạng và kết quả kiểm thử mới nhất
+- [docs/TASKS.md](docs/TASKS.md) — Việc đang mở và ưu tiên tiếp theo

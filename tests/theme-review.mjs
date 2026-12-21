@@ -1,6 +1,7 @@
 // Local renderer for visual review, without Next.js or writes to customer data.
 // node tests/theme-review.mjs --capture test-results/remake/before [theme ids...]
 // node tests/theme-review.mjs --serve [theme ids...] (port 4318)
+import { remake, directions } from './remake/remake.mjs';
 import http from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { join, resolve, extname, sep } from 'node:path';
@@ -38,9 +39,18 @@ const server = http.createServer((req,res) => {
   const send = (code, type, body) => { res.writeHead(code, {'Content-Type':type}); res.end(body); };
   const studio = join(root,'docs/collections/design-briefs/full');
   const files = {'/gio-lanh/':'tiers.html','/tiers.css':'tiers.css','/tiers.js':'tiers.js','/tranh.png':'tranh.png'};
-  if(Object.hasOwn(files,url.pathname)){
+  if(Object.hasOwn(files,url.pathname) && existsSync(join(studio,files[url.pathname]))){
     const file = files[url.pathname];
     return send(200,types[extname(file)] || 'text/html; charset=utf-8',readFileSync(join(studio,file)));
+  }
+  if (url.pathname === '/remake.mjs' || url.pathname === '/remake.css') {
+    return send(200, url.pathname.endsWith('css') ? 'text/css' : 'text/javascript', readFileSync(join(root,'tests/remake',url.pathname.slice(1))));
+  }
+  const module = /^\/remake\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
+  if (module && Object.hasOwn(directions, module[1])) {
+    const base = '/_e/themes/' + module[1];
+    if (module[2] === 'css') return send(200,'text/css','@import "/remake.css";');
+    return send(200,'text/javascript','import theme from "' + base + '/theme.js"; import {remake} from "/remake.mjs"; export default remake(theme);');
   }
   const match = /^\/demo\/([^/]+)\/$/.exec(url.pathname);
   if (match && entries.has(match[1])) {
@@ -55,14 +65,15 @@ const server = http.createServer((req,res) => {
     if (fixture === 'bride-first') data.order = 'bride-first';
     if (fixture === 'two-photos') data.images = {album:[demo.images.hero,demo.images.bride]};
     if (fixture === 'duplicate') data.images = {hero:demo.images.hero,groom:demo.images.hero,bride:demo.images.hero,thanks:demo.images.hero,album:[demo.images.hero,demo.images.bride,demo.images.hero]};
-    let html = renderDocument(theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
+    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
-    if(id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
+    if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);
     }
     return send(200,'text/html; charset=utf-8',html);
   }
-  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review mẫu thiệp</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
+  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review mẫu thiệp</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/${Object.hasOwn(directions,x.id) ? '?remake' : ''}">${x.theme.name}</a></p>`).join('')}`);
   if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
   const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir]),['/_e/',join(root,'apps/web/public/_e')]];
   for (const [prefix, base] of mounts) if (url.pathname.startsWith(prefix)) {
