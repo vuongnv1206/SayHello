@@ -161,3 +161,72 @@ html[data-gl-edition=premium] #xac-nhan form.sh-xong{animation:none}
 @keyframes silk-letter{from{opacity:0;transform:translateY(10px) scale(.85)}}
 @keyframes silk-fold{from{transform:rotateX(164deg)}to{transform:rotateX(0)}}
 @keyframes silk-stamp{0%{opacity:0;transform:scale(1.8) rotate(-18deg)}75%{opacity:1;transform:scale(.94)}100%{transform:none}}
+
+/* Two rings on one silk thread. */
+html[data-gl-edition=premium] #hai-nguoi .gl-nha{
+ position:relative;margin:38px auto 0;padding:29px 14px 22px;border:0;
+ background:linear-gradient(90deg,transparent,#f2c57b26,transparent);
+ border-bottom:1px solid var(--gl-mat)
+}
+.kin-thread{position:absolute;inset:-12px 0 auto;height:24px;display:flex;justify-content:center;align-items:center}
+.kin-thread:before,.kin-thread:after{content:"";flex:1;height:1px;background:var(--gl-mat);margin-inline:10px}
+.kin-thread i{width:24px;height:24px;border-radius:50%;border:3px double var(--gl-mat-dam)}
+.kin-thread i+i{margin-left:-8px;border-color:var(--gl-son)}
+html[data-gl-edition=premium] #hai-nguoi .gl-nha h3{font-size:26px;margin-bottom:10px}
+html[data-gl-edition=premium] #hai-nguoi .gl-nha p{line-height:1.7}
+html[data-gl-edition=premium] #hai-nguoi .gl-dia-chi{font-size:15px;font-style:italic}
+html[data-gl-edition=premium] #mung-cuoi .accounts{align-items:start}
+html[data-gl-edition=premium] #mung-cuoi .gl-tk{padding:0;background:var(--gl-kem-sang);border-radius:5px;box-shadow:0 9px 24px #2f090627}
+html[data-gl-edition=premium] :is(#mung-cuoi,#loi-chuc) [hidden]{display:none!important}
+html[data-gl-edition=premium] #mung-cuoi .packet{
+ display:grid;position:relative;isolation:isolate;justify-items:center;align-content:center;gap:7px;min-height:210px;
+ width:100%;margin:0;padding:26px 12px 20px;color:#fff3d6;border:0;outline:1px solid #edbe7580;outline-offset:-9px;
+ background:linear-gradient(30deg,#66180d 0%,transparent 50%),linear-gradient(-30deg,#59160d,transparent 53%),var(--gl-son)
+}
+html[data-gl-edition=premium] #mung-cuoi .packet:focus-visible{outline:3px solid white}
+.packet:before,.packet:after{content:"";inset:0;position:absolute;z-index:-1;pointer-events:none}
+.packet:before{background:repeating-linear-gradient(45deg,#ffc9790d 0 1px,transparent 1px 9px);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.packet:after{background:linear-gradient(#efb95822,transparent 85%),var(--gl-son);clip-path:polygon(0 0,100% 0,100% 4%,50% 49%,0 4%);transform-origin:top;filter:brightness(1.12)}
+.packet-seal{display:grid;place-items:center;position:relative;width:62px;height:62px;border-radius:50%;font:36px serif;color:#852111;background:linear-gradient(120deg,#d29238,#ffebb4 42%,#dda247);border:4px double #ac6629;box-shadow:0 4px 9px #27040066}
+.packet-name{font:600 29px/1.3 var(--sh-font-display)}
+.packet-action{font:500 14px/1.6 var(--sh-font-body);color:#ffe6ae}
+.packet[aria-expanded=true]:after{transform:perspective(400px) rotateX(90deg)}
+.packet-details{padding:18px 10px 24px;text-align:center;overflow-wrap:anywhere}
+html[data-gl-edition=premium] #mung-cuoi .packet-details img{display:block;margin-inline:auto}
+html:has(.accounts.in-reading .packet[aria-expanded=true]) .sh-roi{visibility:hidden}
+.packet-details .qr-note{font:italic 16px/1.6 Georgia,serif;margin-bottom:12px}
+html[data-gl-edition=premium] #loi-chuc .silk-book{
+ position:relative;
+ background:linear-gradient(90deg,#a9713444,transparent 7%),var(--gl-kem-sang);
+ box-shadow:inset 4px 0 var(--gl-son),0 3px #e4c895,0 5px var(--gl-kem-sang),0 7px #d3ad74,0 12px 25px #4719081f;
+ padding:28px 22px 18px 30px;align-self:start;overflow-wrap:anywhere
+}
+.book-ribbon{position:absolute;top:0;right:18px;width:30px;height:50px;background:linear-gradient(90deg,var(--gl-son),#952211);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);font:19px/36px serif;text-align:center;color:#ffdc90}
+html[data-gl-edition=premium] .silk-book .sh-empty{padding:28px 0 10px}
+html[data-gl-edition=premium] .silk-book .sh-wish b{display:block;padding-right:40px}
+html[data-gl-edition=premium] .silk-book:before{content:"";position:absolute;left:7px;top:20px;height:104px;width:10px;background:radial-gradient(circle,#884322 2px,#deb574 3px,transparent 4px) 0 0/10px 26px}
+html[data-gl-edition=premium] .silk-book .sh-wish{
+ background:none;box-shadow:none;padding:0;min-height:145px;translate:none
+}
+html[data-gl-edition=premium] .silk-book .sh-wish b{font:italic 600 26px/1.35 var(--sh-font-display)}
+html[data-gl-edition=premium] .silk-book .sh-wish p{
+ margin:14px 0 22px;font:18px/32px Georgia,serif;white-space:pre-wrap;color:var(--gl-nau);
+ background:repeating-linear-gradient(transparent 0 31px,#ad793529 31px 32px)
+}
+.book-nav{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid var(--gl-mat);padding-top:8px;font:italic 16px Georgia;color:var(--gl-nau)}
+.book-nav button{font:600 14px var(--sh-font-body);min-height:44px;background:none;border:0;color:var(--gl-son);cursor:pointer}
+.book-nav button:disabled{opacity:.5;cursor:default}
+html:has(.in-reading) .sh-loi-noi{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) .seen .kin-thread:before,html:not([data-motion=lite]) .seen .kin-thread:after{animation:kin-line .95s .2s both}
+ html:not([data-motion=lite]) .seen .kin-thread i{animation:kin-join .8s .32s both}
+ html:not([data-motion=lite]) .seen .kin-thread i+i{animation-name:kin-join-right}
+ html:not([data-motion=lite]) .packet:after{transition:transform .44s ease}
+ html:not([data-motion=lite]) .packet[aria-expanded=true] .packet-seal{animation:break-seal .6s both}
+ html:not([data-motion=lite]) .packet-details:not([hidden]){animation:pull-card .58s cubic-bezier(.21,.63,.2,1) both}
+}
+@keyframes kin-line{from{scale:0 1}}
+@keyframes kin-join{from{translate:-42px 0;opacity:0}}
+@keyframes kin-join-right{from{translate:42px 0;opacity:0}}
+@keyframes break-seal{50%{scale:1.12;rotate:-14deg}100%{scale:.92}}
+@keyframes pull-card{from{clip-path:inset(0 0 100%);transform:translateY(-25px)}to{clip-path:inset(0);transform:none}}

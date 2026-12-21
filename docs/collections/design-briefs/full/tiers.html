@@ -22,6 +22,15 @@ button:disabled{opacity:.6;cursor:wait}
 <button id="play">Mở cả ba thiệp</button>
 <button data-scene=".gl-story">Xem cuộn tranh</button>
 <button data-scene=".gl-dong-ho">Đồng hồ</button>
+<select id="chapter" aria-label="Đến phần trong bản Premium">
+ <option value="">Đến phần Premium…</option>
+ <option value="#hai-nguoi">Hai họ</option>
+ <option value="#album-cuoi">Album</option>
+ <option value="#xac-nhan">Hồi âm</option>
+ <option value="#mung-cuoi">Mừng cưới</option>
+ <option value="#loi-chuc">Sổ lời chúc</option>
+ <option value="#cam-on">Lời cảm ơn</option>
+</select>
 <button data-scene=".gl-passage">Xem cảnh VIP</button>
 </header>
 <main></main>
@@ -29,6 +38,14 @@ button:disabled{opacity:.6;cursor:wait}
 const color=document.querySelector('select')
 const play=document.querySelector('#play')
 const main=document.querySelector('main')
+const chapter=document.querySelector('#chapter')
+chapter.onchange=()=>{
+ if(!chapter.value)return
+ const target=new URL(main.querySelectorAll('iframe')[1].src)
+ target.searchParams.set('open','1')
+ target.hash=chapter.value
+ location.assign(target)
+}
 const buttons=[...document.querySelectorAll('button')]
 const versions=[
  ['Standard','Mở nhanh, xem ngay giờ lễ'],

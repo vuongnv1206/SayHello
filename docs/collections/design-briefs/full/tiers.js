@@ -34,7 +34,8 @@ function choose(){
  title.getAnimations().forEach(a=>a.cancel())
  title.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
 }
-new MutationObserver(choose).observe(q('.gl-chon'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
+const choices=q('.gl-chon')
+if(choices)new MutationObserver(choose).observe(choices,{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
 choose()
 
 // Artwork remains readable before the observer and when motion is disabled.
@@ -232,4 +233,107 @@ if(vip){
  reduced.addEventListener('change',schedule)
  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-motion']})
  render()
+}
+
+// Premium keeps the engine's original family order, bank details and wish nodes.
+if(edition==='premium'){
+ const make=(tag,cls,text)=>{
+  const node=document.createElement(tag)
+  node.className=cls
+  if(text)node.textContent=text
+  return node
+ }
+ const families=document.querySelectorAll('#hai-nguoi .gl-nha')
+ for(const family of families){
+  const thread=make('div','kin-thread')
+  thread.setAttribute('aria-hidden','true')
+  thread.innerHTML='<i></i><i></i>'
+  family.prepend(thread)
+  reveal.observe(family)
+ }
+ const gift=q('#mung-cuoi .accounts')
+ if(gift){
+  for(const [i,card] of [...gift.querySelectorAll('.gl-tk')].entries()){
+   const recipient=card.querySelector('h3')?.textContent||card.querySelector('.gl-stk')?.textContent||String(i+1)
+   const button=make('button','packet')
+   button.type='button'
+   const seal=make('span','packet-seal','囍')
+   seal.setAttribute('aria-hidden','true')
+   const hint=make('span','packet-action')
+   button.append(seal,make('span','packet-name',recipient),hint)
+   const details=make('div','packet-details')
+   details.id='premium-account-'+i
+   button.setAttribute('aria-controls',details.id)
+   const header=card.querySelector('header')
+   for(const el of [...card.children])if(el!==header)details.append(el)
+   header.hidden=true
+   card.append(button,details)
+   const setOpen=open=>{
+    button.setAttribute('aria-expanded',String(open))
+    details.hidden=!open
+    hint.textContent=open?'Thu gọn ↑':'Mở phong bao ↓'
+   }
+   setOpen(false)
+   button.onclick=()=>setOpen(details.hidden)
+   const qr=details.querySelector('img[data-sh=qr]')
+   if(qr){
+    const note=make('p','qr-note')
+    note.setAttribute('role','status')
+    qr.after(note)
+    const refresh=()=>{
+     qr.hidden=qr.complete&&!qr.naturalWidth
+     note.hidden=qr.complete&&qr.naturalWidth>0
+     note.textContent=qr.complete?'Chưa tải được mã QR.':'Đang tải mã QR…'
+    }
+    qr.addEventListener('error',refresh)
+    qr.addEventListener('load',refresh)
+    refresh()
+   }
+  }
+ }
+ const list=q('#loi-chuc [data-sh=wishes]')
+ if(list){
+  const book=list.parentElement
+  book.classList.add('silk-book')
+  const ribbon=make('span','book-ribbon','囍')
+  ribbon.setAttribute('aria-hidden','true')
+  book.prepend(ribbon)
+  const nav=make('div','book-nav')
+  const prev=make('button','','← Trước')
+  const next=make('button','','Sau →')
+  prev.type=next.type='button'
+  const number=make('span','')
+  number.setAttribute('aria-live','polite')
+  nav.append(prev,number,next)
+  list.after(nav)
+  let current=0
+  let turn
+  function page(n,direction){
+   const pages=[...list.querySelectorAll('.sh-wish')]
+   const total=pages.length
+   nav.hidden=total<2
+   current=Math.min(Math.max(n,0),Math.max(0,total-1))
+   pages.forEach((el,i)=>el.hidden=i!==current)
+   prev.disabled=current===0
+   next.disabled=current>=total-1
+   number.textContent=total?(current+1)+' / '+total:''
+   turn?.cancel()
+   if(direction&&total&&!still()&&typeof pages[current].animate==='function'){
+    const sheet=pages[current]
+    sheet.style.transformOrigin=direction>0?'left':'right'
+    turn=sheet.animate([
+     {transform:'perspective(850px) rotateY('+(direction*57)+'deg)',opacity:.25},
+     {transform:'perspective(850px) rotateY(0deg)',opacity:1}
+    ],{duration:540,easing:'cubic-bezier(.18,.64,.26,1)'})
+   }
+  }
+  prev.onclick=()=>page(current-1,-1)
+  next.onclick=()=>page(current+1,1)
+  page(0,0)
+  new MutationObserver(()=>page(0,-1)).observe(list,{childList:true})
+ }
+ const reading=new IntersectionObserver(entries=>{
+  for(const e of entries)e.target.classList.toggle('in-reading',e.isIntersecting)
+ })
+ document.querySelectorAll('#mung-cuoi .accounts,#loi-chuc .gl-khoi').forEach(el=>reading.observe(el))
 }

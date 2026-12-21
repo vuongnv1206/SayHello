@@ -21,3 +21,9 @@ Phản biện Chrome 320/390/1280: lần đầu thanh cuộn đi quá sớm, đ�
 ## Giờ Lành Premium · album, hồi âm và kết
 Bản thử /demo/gio-lanh/?edition=premium trên máy chủ review. Album giữ thao tác vuốt và phóng to của engine. Tranh mới trải ngang, mặt trời trượt theo vị trí, hiển thị số ảnh. Phiếu hồi âm kẻ viền, gấp phong thư và đóng dấu Hỷ sau khi nhận trạng thái is-sent. Hoàng hôn đi theo cuộn và đôi hạc mở ra hai phía. Ẩn lời chúc nổi khi đang đọc phiếu và khi cảnh kết xuất hiện.
 Đã xem toàn tuyến bìa → hai họ → tranh → đồng hồ → lịch → album → hồi âm → mừng cưới → lời chúc → cảm ơn. Đã sửa chồng ảnh và lời chúc che thông báo. Chrome 320/390/1280, ba màu, thử chọn ảnh liên tục, phóng to, đóng, gửi trống và hợp lệ, giảm chuyển động. Dữ liệu thử cục bộ. Chưa kiểm thử backend thật, Safari, Zalo và album ảnh người dùng. Video cục bộ test-results/gio-lanh-premium-full.mp4.
+
+## Giờ Lành Premium · hai họ, mừng cưới, sổ lời chúc
+- Bản review ở /gio-lanh/ có danh sách đến từng phần Premium. Hai nhẫn gặp trên đường chỉ khi mỗi nhà xuất hiện. Giữ thứ tự, danh xưng và địa chỉ theo dữ liệu.
+- Từng tài khoản nằm trong một phong bao riêng. Thông tin và nút chép số lấy từ engine. Khi mã đang tải hoặc lỗi, hiển thị trạng thái. Căn giữa mã, ẩn lớp hoa rơi khi xem phong bao mở. Đã tải ảnh VietQR bằng dữ liệu demo, chưa xác minh chuyển tiền.
+- Sổ giấy có dải đánh dấu, lật trang và số thứ tự. Giữ các phần tử lời chúc do engine tạo kể cả quà đính kèm. Đã thử sổ trống, hai lời chúc cục bộ, lật hai chiều.
+- Rà lại từ bìa tới hoàng hôn qua Chrome. Kiểm tra tên dài 320px, nhà gái trước và giảm chuyển động 390px, thiếu thông tin hai họ và tài khoản 1280px. Đã sửa lỗi thiếu nút chọn buổi lễ làm dừng script. 14 kiểm thử theme và danh mục đạt. Video cục bộ test-results/gio-lanh-premium-v2.mp4. Chưa nghiệm thu trên Zalo, Safari, dữ liệu khách hoặc backend thật. Hồ sơ chỉ là bản thử Premium.
