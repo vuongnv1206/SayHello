@@ -125,7 +125,10 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
     date: d.date, city: d.city || '',
     events, main,
-    places: (d.places || []).map(p => ({ ...p, url: mapUrl(p) })),
+    places: (d.places || []).map(p => {
+      const stop = events.find(e => e.arrival && e.venue && e.address && e.address === p.address && e.title === p.label);
+      return { ...p, url: mapUrl(stop ? { ...p, address: [stop.venue, p.address].join(', ') } : p) };
+    }),
     story: d.story || [], families: d.families || [], accounts: d.accounts || [],
     album, captions: images.captions || [],
     // Ảnh theo ô (hero, groom, bride, thanks...), thiếu thì lấy ảnh thứ i trong album

@@ -194,7 +194,7 @@ html[data-motion="lite"] .sh-roi { display: none; }
 html[data-motion="lite"] :where(*, *::before, *::after) { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 
 /* Buổi lễ không thuộc nhóm khách (?n=) bị ẩn: thắng mọi display của mẫu */
-[data-ev][hidden] { display: none !important; }
+[data-ev][hidden], [data-evs][hidden] { display: none !important; }
 :where(.sh-group-note) { position: fixed; left: 12px; right: 12px; top: max(12px, env(safe-area-inset-top)); z-index: 45; display: flex; gap: 8px; align-items: flex-start; padding: 12px 8px 12px 16px; border-radius: 14px; background: var(--sh-panel); color: var(--sh-ink); border: 1px solid var(--sh-soft); box-shadow: 0 10px 30px #0006; }
 :where(.sh-group-note[hidden], html.sh-locked .sh-group-note) { display: none; }
 :where(.sh-group-note p) { margin: 0; flex: 1; font-size: 15px; }

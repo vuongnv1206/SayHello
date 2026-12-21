@@ -95,9 +95,17 @@ export function calendar(ctx, { date = ctx.date, cls = '' } = {}) {
 }
 
 // Chỉ số các buổi lễ diễn ra tại một địa điểm (khớp địa chỉ hoặc tên), để lọc theo nhóm khách
-const eventsAt = (events, place) => events
-  .map((e, i) => ((place.address && e.address === place.address) || (place.label && e.title === place.label) ? i : null))
-  .filter(i => i !== null).join(' ');
+function eventsAt(events, place) {
+  // Nhiều điểm đón có thể nằm trên cùng một đường. Ưu tiên khớp cả tên lẫn địa chỉ.
+  const exact = [], fallback = [];
+  events.forEach((e, i) => {
+    const sameAddress = place.address && place.address === (e.address || e.venue);
+    const sameTitle = place.label && place.label === e.title;
+    if (sameAddress && sameTitle) exact.push(i);
+    if (sameAddress || sameTitle) fallback.push(i);
+  });
+  return (exact.length ? exact : fallback).join(' ');
+}
 
 // Ngăn kéo "Thông tin nhanh": luôn có trên mọi thiệp, kể cả mẫu lạ nhất. Người lớn tuổi, trình đọc màn hình
 // và người bật giảm chuyển động vẫn xem được giờ, đường đi và xác nhận ngay.
@@ -116,6 +124,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
           ${e.lunar ? html`<span class="sh-dim">${e.lunar}</span>` : ''}
           ${e.venue ? html`<span>${e.venue}</span>` : ''}
           ${e.address ? html`<span class="sh-dim">${br(e.address)}</span>` : ''}
+          ${e.arrival && !ctx.kind ? html`<span>${e.arrival}</span>` : ''}
           <span class="sh-links">${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">${say('addCalendar')}</a>` : ''}${e.ics ? html`<a href="${e.ics}" download="le-cuoi-${i + 1}.ics" data-sh="ics">${say('saveIcs')}</a>` : ''}</span>
         </li>`)}
       </ul>

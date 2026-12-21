@@ -142,3 +142,7 @@ Giờ Lành cho xem giờ và ngày khi chọn lễ, chép số ngay hoặc mở
 
 [So sánh Chrome 390px](../../test-results/reply-gifts-final.jpg). Đã xem QR demo tải từ VietQR. 240 kiểm thử đạt. Chạy tests/reply-gifts.mjs với máy chủ tests/theme-review.mjs --serve để thử 3 mẫu × 2 chiều rộng, hồi âm demo, chuyển tài khoản, sao chép giả lập và QR lỗi ở 320px. Chưa xác nhận quét bằng ứng dụng ngân hàng, Safari hay Zalo.
 Phản hồi chủ dự án về Phong Thư: bìa quá màu mè. Đã bỏ hoa, nơ, viền và nền loang, giữ dấu niêm trên giấy ngà. Chuyển tên khách xuống dưới để không bị cắt khi tên đôi cưới dài. Thử mở bằng dấu niêm ở 320 và 400 px. Mâm Quả giữ ở nhóm truyền thống, cần thử mức độ khách thích bìa tráp.
+
+## Biển Sớm · [rà tám mẫu với bộ tranh remake](reviews/REVIEW-8.md)
+
+Chỉ đưa Biển Sớm trở lại Premium. Tổng cộng 8 mẫu được chọn mới. Giữ bảy mẫu khác trong registry cho thiệp cũ. Bộ tranh có bảy ô ứng với tám mẫu rà lần này. Dùng tranh thuyền ở bìa và sáu tranh minh họa mới ở thân. Đã thêm hướng dẫn từng điểm hẹn, lối tắt từ đầu thiệp, giờ trên phiếu xác nhận và sửa lọc bản đồ theo nhóm. Cần thử với khách đi xa và địa điểm thật trước khi nghiệm thu.

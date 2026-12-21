@@ -383,6 +383,9 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         if (demoEventsCount >= 2) {
           const hiddenQuickEvents = await page.$$eval('#sh-quick [data-ev]', els => els.filter(e => e.hidden).length);
           assert.ok(hiddenQuickEvents >= 1, `${theme.id}: expected non-group [data-ev] to be hidden`);
+          const visibleExcludedMaps = await page.$eval('#sh-quick [data-evs][hidden]', links =>
+            links.filter(link => getComputedStyle(link).display !== 'none').length);
+          assert.equal(visibleExcludedMaps, 0, theme.id + ': bản đồ ngoài nhóm vẫn hiện');
         }
 
         // Case normalization check (?n=NHA-GAI)

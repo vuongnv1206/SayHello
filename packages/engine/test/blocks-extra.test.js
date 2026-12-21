@@ -29,3 +29,18 @@ test('quickInfo: mỗi đường đi ghi các buổi dùng địa điểm đó',
   const evs = [...toStr(quickInfo(ctx, { rsvpScene: 'x' })).matchAll(/data-evs="([^"]*)"/g)].map(m => m[1]);
   assert.deepEqual(evs, ['1', '0', '']);
 });
+
+test('quickInfo: cùng tên đường nhưng hai điểm đón khác nhau', () => {
+  const events = ['Đón khách', 'Lễ cưới'].map((title, i) => ({
+    title, venue: i ? 'Bãi biển' : 'Khách sạn', address: 'Đường biển',
+    date: '2027-10-24T16:00:00+07:00', arrival: 'Lối vào số ' + i,
+  }));
+  const ctx = buildContext({ defaults: {} }, {
+    groom: { short: 'A' }, bride: { short: 'B' }, events, date: events[0].date,
+    places: events.map(e => ({ label: e.title, address: e.address })),
+  });
+  const out = toStr(quickInfo(ctx, { rsvpScene: 'x' }));
+  assert.deepEqual([...out.matchAll(/data-evs="([^"]*)"/g)].map(m => m[1]), ['0', '1']);
+  assert.match(out, /Lối vào số 1/);
+  assert.notEqual(ctx.places[0].url, ctx.places[1].url);
+});

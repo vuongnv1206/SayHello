@@ -429,3 +429,74 @@ html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-bia-chu { opaci
 .theme-bien-som .bs-xen { width: 100%; margin: 0; overflow: hidden; }
 .theme-bien-som .bs-xen img { display: block; width: 100%; height: min(78svh, 760px); object-fit: cover; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { .theme-bien-som .sh-scene:is(#anh-1, #anh-2, #anh-3) { padding-inline: 0; } .theme-bien-som .bs-xen img { height: min(86svh, 820px); } }
+
+/* Bìa và ảnh đôi nối nhau bằng cùng đường sóng. */
+.theme-bien-som .bs-trong { background: url("images/coast/sail.webp") center 56% / cover; }
+.theme-bien-som .bs-trong::after { content: none; }
+.theme-bien-som .bs-bia { height:auto; }
+.theme-bien-som .sh-gate { overflow-y:auto; }
+.theme-bien-som .bs-bia-chu { align-content:center; }
+.theme-bien-som .bs-bia-chu .bs-doi { font-weight:500; letter-spacing:-.025em; }
+.theme-bien-som .bs-bia-chu .bs-kicker { text-transform:uppercase; font:600 12px/1.6 var(--sh-font-body); letter-spacing:.2em; }
+.theme-bien-som .bs-mo-thiep::after { content:"→"; display:grid; place-items:center; background:none; font:24px/1 Georgia,serif; }
+.theme-bien-som .bs-am:empty, .theme-bien-som [data-ev][hidden], .theme-bien-som #lich:has(.bs-ngay-chinh[hidden]) { display:none!important; }
+.theme-bien-som .bs-lo-trinh { width:min(100%,480px); margin:18px 0; }
+.theme-bien-som .bs-lo-trinh a {
+  display:grid; grid-template-columns:64px minmax(0,1fr) 20px; gap:12px; align-items:center;
+  padding:14px 0; border-top:1px solid var(--sh-soft); color:var(--sh-ink);
+  text-decoration:none; font:500 18px/1.3 'Fraunces',Georgia,serif; overflow-wrap:anywhere;
+}
+.theme-bien-som .bs-lo-trinh a b { font-variant-numeric:lining-nums tabular-nums; color:var(--sh-accent); }
+.theme-bien-som .bs-lo-trinh small { display:block; margin-top:4px; font:400 14px/1.45 var(--sh-font-body); }
+.theme-bien-som .bs-lo-trinh a:hover span:first-of-type { text-decoration:underline; }
+.theme-bien-som .bs-ds-le { display:grid; gap:0; width:min(100%,740px); margin:auto; }
+.theme-bien-som .bs-buoi-le {
+  position:relative; width:100%; padding-left:clamp(22px,5vw,42px); border-left:1px solid var(--sh-accent);
+  scroll-margin-top:60px;
+}
+.theme-bien-som .bs-buoi-le::before {
+  position:absolute; content:""; width:13px; height:13px; border-radius:50%; left:-7px; top:35px;
+  background:var(--bs-san-ho); outline:5px solid var(--sh-bg);
+}
+.theme-bien-som .bs-buoi-le:focus { outline:0; }
+.theme-bien-som .bs-buoi-le:focus::before { box-shadow:0 0 0 8px var(--bs-san-ho); }
+.theme-bien-som .bs-buoi-le .bs-le { border:0; padding:24px 0 36px; }
+.theme-bien-som .bs-le .bs-den {
+  border-left:3px solid var(--bs-san-ho); background:var(--bs-nuoc); color:var(--sh-ink);
+  padding:14px 16px; margin:12px 0; font:400 16px/1.55 var(--sh-font-body);
+}
+.theme-bien-som .bs-le .bs-lien { justify-content:flex-start; gap:8px; }
+.theme-bien-som .bs-lien a { padding-inline:14px; font-size:14px; }
+.theme-bien-som .bs-ngay-chinh { width:min(100%,520px); }
+.theme-bien-som .bs-xen img { height:auto; max-height:88svh; object-position:center 55%; }
+.theme-bien-som .sh-album-lon { aspect-ratio:1; border-radius:0; background:var(--sh-bg); }
+.theme-bien-som .sh-album-lon img { object-fit:contain; }
+.theme-bien-som .sh-album-lon img.on { transform:none; }
+@media (min-width:900px) and (min-aspect-ratio:1/1) {
+  .theme-bien-som .bs-dau { grid-template-rows:auto; }
+  .theme-bien-som .bs-dau .bs-anh-tran img { position:absolute; inset:0; }
+  .theme-bien-som .bs-bia .bs-trong { background-size:cover; }
+  .theme-bien-som .bs-dau-chu { padding-block:42px; }
+}
+@media (max-height:650px) and (max-aspect-ratio:1/1) {
+  .theme-bien-som .bs-bia-chu .bs-doi { font-size:31px; }
+  .theme-bien-som .bs-bia-chu .bs-hai-nut { margin:0; }
+}
+.theme-bien-som #cam-on .bs-canh {
+  background:linear-gradient(transparent 0%,var(--sh-bg) 45%,var(--sh-bg) 80%,transparent);
+}
+.theme-bien-som #cam-on .bs-canh i { z-index:-1; opacity:.5; }
+.theme-bien-som #cam-on :is(.bs-loi,.bs-ky,.bs-ngay-ket),.theme-bien-som .sh-scene#cam-on .bs-tieu h2 {
+  background:none; padding:0; border:0;
+}
+.theme-bien-som #cam-on .bs-ky { align-items:flex-start; }
+.theme-bien-som .bs-ngay-chinh { margin:auto; }
+.theme-bien-som .bs-ngay-chinh .bs-lich { margin-bottom:24px; }
+.theme-bien-som .bs-buoi-le .bs-le .bs-lien { margin-top:12px; }
+.theme-bien-som .bs-dau .bs-anh-tran img { object-position:50% 38%; }
+.theme-bien-som .bs-lo-trinh a:focus-visible { outline:2px solid var(--sh-accent); }
+.theme-bien-som .bs-dau .bs-nut { margin-block:10px 26px; }
+@media(max-width:359px) {
+  .theme-bien-som .bs-bia .bs-trong { background-position:center 47%; }
+  .theme-bien-som .bs-lo-trinh a { grid-template-columns:52px minmax(0,1fr) 14px; }
+}

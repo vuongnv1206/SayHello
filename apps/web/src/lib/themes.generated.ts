@@ -33,7 +33,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: bienSomTheme as unknown as ThemeSpec,
     demo: bienSomDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/bien-som/",
-    preview: "/_e/themes/bien-som/images/xem-truoc.jpg",
+    preview: "/_e/themes/bien-som/images/coast/sail.webp",
   },
   "cua-dong-duong": {
     id: "cua-dong-duong",
@@ -87,7 +87,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: mamQuaTheme as unknown as ThemeSpec,
     demo: mamQuaDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/mam-qua/",
-    preview: "/_e/themes/mam-qua/images/xem-truoc.jpg",
+    preview: "/_e/themes/mam-qua/images/hero.webp",
   },
   "phong-thu": {
     id: "phong-thu",

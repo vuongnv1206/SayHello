@@ -30,12 +30,25 @@ test('renderDocument: every palette, stripped optional data, XSS and prototype k
   assert.doesNotThrow(() => render(demo, { topic: '__proto__' }));
 });
 
-test('bien-som images: 7 unique files, no duplicates', () => {
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
+test('bộ tranh biển đủ bìa, ảnh đôi, chân dung, album và kết', () => {
+  const { hero, groom, bride, thanks, preview, album } = demo.images;
+  const files = [hero, groom, bride, thanks, preview, ...album];
   assert.equal(files.length, 7);
-  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
-  assert.equal(hashes.size, files.length);
+  assert.ok(css.includes(preview));
+  const hashes = files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(PKG_DIR, f))).digest('hex'));
+  assert.equal(new Set(hashes).size, files.length);
+});
+
+test('điểm hẹn có đường dẫn, hướng dẫn riêng và tách hai địa điểm cùng tên đường', () => {
+  const page = render(demo);
+  for (const [index, e] of demo.events.entries()) {
+    assert.ok(page.includes('href="#bs-hen-' + index + '"'));
+    assert.ok(page.includes('id="bs-hen-' + index + '"'));
+    assert.ok(page.includes(e.arrival));
+    assert.ok(page.includes(encodeURIComponent(e.venue + ', ' + e.address)));
+  }
+  assert.ok(!render({ ...demo, kind: 'bao-hy' }).includes(demo.events[0].arrival));
+  assert.ok(!render({ ...demo, events: [{ ...demo.events[0], arrival: '<script>bad()</script>' }] }).includes('<script>bad()</script>'));
 });
 
 test('music points at a track shipped with the app', () => {

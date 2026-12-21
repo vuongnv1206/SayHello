@@ -1,28 +1,14 @@
-// Mẫu "Biển Sớm": đường chân trời. Ảnh cưới tràn khung, mép dưới ảnh là đường sóng, cả thiệp đọc theo một buổi sáng.
-//   Bìa: ảnh đôi tràn khung, tên lệch trái. Chạm để mở: một con sóng quét lên rồi rút, ảnh bìa là chính ảnh đầu thiệp.
-//   Thiệp: lời mời và hai họ, chú rể và cô dâu trong khung vòm, tên khắc trên cát, buổi lễ, lịch, album, hồi âm,
-//   mừng cưới, sổ lời chúc (chai thả ra biển), lời cảm ơn. Dải bờ biển dọc mép trên có hai người đi dọc thiệp.
-// Hình trong art/ vẽ bằng tools/ve-anh.mjs. Bản nhẹ: đứng yên.
-// Ảnh dùng: images.hero, images.groom, images.bride, images.thanks, album[] (mỗi ảnh chỉ một chỗ).
-import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, perform, parallax, hoverFx, mapUrl, qrUrl, parts, plain, noiCanh } from '@sayhello/engine';
-import { loiDi, timChan, baiCat, ganBaiCat, thaChai, ganDauChan } from './bai-cat.js';
-import { duongDi } from './duong-di.js';
+// Biển Sớm · sóng rút từ tranh buồm sang ảnh đôi, lịch trình theo từng điểm hẹn.
+import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, parallax, mapUrl, qrUrl, parts, plain } from '@sayhello/engine';
+import { loiDi, thaChai, ganDauChan } from './bai-cat.js';
 
 const doDai = s => [...String(s).normalize('NFC')].length;
 const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = p => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
 const gioCua = iso => { const p = parts(iso); return p && /T[0-9]{2}:/.test(iso) ? `${p.h}:${p.mi}` : ''; };
-const NANG = ['#8fbcf0', '#ffffff', '#cfe7f3', '#4f93dc'];
 
 // Thứ tự hai người theo thiệp (nhà trai hoặc nhà gái đứng trước)
 const thuTu = ctx => (ctx.data.order === 'bride-first' ? ['bride', 'groom'] : ['groom', 'bride']);
-
-// Gia đình của chú rể hoặc cô dâu theo chữ "trai", "gái"; không ghi rõ bên thì theo thứ tự tên
-function giaDinh(ctx, vai) {
-  const ben = x => String(x?.side || '').normalize('NFC');
-  if (ctx.families.some(x => /trai|gái/i.test(ben(x)))) return ctx.families.find(x => (vai === 'groom' ? /trai/i : /gái/i).test(ben(x))) || null;
-  return ctx.families[thuTu(ctx).indexOf(vai)] || null;
-}
 
 // Mỗi ảnh một chỗ: khung đầu, chú rể, cô dâu, lời cảm ơn lấy ảnh riêng; album chỉ gồm những ảnh còn lại
 function chiaAnh(ctx) {
@@ -46,7 +32,7 @@ function chiaAnh(ctx) {
 // Khung vòm viền mảnh cho chân dung và album
 const khung = (ruot, cls = '') => html`<div class="bs-khung bs-vom ${cls}"><div class="bs-long">${ruot}</div></div>`;
 const khungAnh = (src, alt, cls = '', ngay = false) => khung(html`<img src="${src}" alt="${alt}" loading="${ngay ? 'eager' : 'lazy'}">`, `co-anh ${cls}`);
-// Ảnh tràn khung của bìa và màn đầu: cùng một kích thước và vị trí để bìa mở ra thành chính màn đầu
+// Mép sóng giữ nguyên vị trí từ tranh bìa sang ảnh đôi.
 const anhTran = (src, alt, cls) => html`<figure class="${cls}">${src ? html`<img src="${src}" alt="${alt}" loading="eager" decoding="async">` : html`<i class="bs-trong" aria-hidden="true"></i>`}<svg class="bs-mep" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24C46 6 96 6 150 21S250 38 304 20S368 8 400 18V40H0Z"/></svg></figure>`;
 // Nền trời và biển dùng ở lời cảm ơn
 const canh = () => html`<div class="bs-canh" aria-hidden="true"><i class="bs-troi"></i><i class="bs-bien"></i></div>`;
@@ -70,6 +56,7 @@ function chuBuoi(ctx, e) {
   const tp = ctx.city && !noi.includes(ctx.city) ? ctx.city : '';
   const gio = gioCua(when);
   return {
+    am: e?.lunar || '',
     thu: p?.weekday || '',
     cham: p ? `${p.dd} · ${p.mm} · ${p.y}` : '',
     so: p ? String(p.d) : '',
@@ -101,7 +88,7 @@ function theoNhom(root, ctx) {
   });
 }
 
-/* ---------- Bìa: chạm là mở, sóng quét lên rồi rút, ảnh bìa là chính ảnh đầu thiệp ---------- */
+/* ---------- Bìa và ảnh đầu nối nhau qua chuyển động của sóng ---------- */
 const NGHI_THUC = 880;
 function donSong(el, ctx) {
   const bia = el.querySelector('.bs-bia');
@@ -124,7 +111,7 @@ function donSong(el, ctx) {
 /* ---------- Buổi sáng trôi dần tới chiều: nền các mục đổi sắc theo mức cuộn (--bs-gio từ 0 tới 1) ---------- */
 function gioTroi(ctx) {
   if (ctx.reduced || typeof window === 'undefined') return;
-  const root = document.documentElement;
+  const root = document.body;
   let cho = 0;
   const dat = () => {
     cho = 0;
@@ -164,16 +151,12 @@ function nguoi(ctx, vai, src, i) {
   const p = ctx.data[vai] || {};
   const ten = p.full || p.short;
   const nhan = vai === 'groom' ? 'Chú rể' : 'Cô dâu';
-  const f = giaDinh(ctx, vai);
-  const con = [f?.father ? `ông ${f.father}` : '', f?.mother ? `bà ${f.mother}` : ''].filter(Boolean).join(' và ');
   return html`
   <article class="bs-nguoi ${i ? 'dao' : ''}">
     ${src ? html`<div class="bs-r r-xoay">${khungAnh(src, `${nhan} ${ten}`, 'nho')}</div>` : ''}
     <div class="bs-nguoi-chu bs-r r-len">
       <p class="bs-kicker">${nhan}</p>
       <p class="bs-ho-ten">${ten}</p>
-      ${con ? html`<p>Con của ${con}</p>` : ''}
-      ${f?.address ? html`<p class="bs-que">${br(f.address)}</p>` : ''}
     </div>
   </article>`;
 }
@@ -191,7 +174,6 @@ const chuDe = (id, name, desc, m) => ({
 });
 
 export default defineTheme({
-  touch: { shape: 'canh', colors: ['#8fbcf0', '#ffd45c', '#ffffff'] },
   id: 'bien-som',
   name: 'Biển Sớm',
   version: '1.0.0',
@@ -200,7 +182,7 @@ export default defineTheme({
   voice: 'trang-trong',
   themeColor: '#e2f1fd',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap',
-  tagline: 'Đường chân trời buổi sáng: chạm một cái, sóng quét lên và ảnh cưới hiện ra.',
+  tagline: 'Một ngày cưới bên biển, từ điểm đón khách qua lễ ngoài trời đến bàn tiệc.',
   gateMs: 600,
   moment: {
     id: 'song-quet',
@@ -212,9 +194,9 @@ export default defineTheme({
     reducedFallback: 'instant-fade',
   },
   topics: [
-    chuDe('binh-minh', 'Biển xanh', 'Trời xanh sáng, biển ngọc lam, cát trắng tinh khôi và hoa sứ.', { dam: '#1368B4', nuoc: '#EDF6FC', bg: '#FDFCF9', surface: '#FFFFFF', ink: '#172E47', accent: '#0D4E8B', la: '#165E8A', vai2: '#F3F7FA', nhan: '#264D73' }),
-    chuDe('ngoc-bich', 'Biển ngọc', 'Biển xanh ngọc trong veo, cát trắng và hoa sứ thanh khiết.', { dam: '#0B7E94', nuoc: '#E5F5F7', bg: '#FCFDFC', surface: '#FFFFFF', ink: '#123842', accent: '#085E6E', la: '#0D6A68', vai2: '#EFF7F7', nhan: '#1B5662' }),
-    chuDe('hoang-hon', 'Chiều lam', 'Trời chiều dịu mát, biển xanh thẫm dần, cát trắng ngà.', { dam: '#2A5594', nuoc: '#EEF1FA', bg: '#FDFBF7', surface: '#FFFFFF', ink: '#202A44', accent: '#1F4480', la: '#30507E', vai2: '#F6F3EE', nhan: '#3F537B' }),
+    chuDe('binh-minh', 'Biển xanh', 'Mực xanh biển trên giấy trắng, ngày cưới in màu san hô.', { dam: '#1368B4', nuoc: '#EDF6FC', bg: '#FDFCF9', surface: '#FFFFFF', ink: '#172E47', accent: '#0D4E8B', la: '#165E8A', vai2: '#F3F7FA', nhan: '#264D73' }),
+    chuDe('ngoc-bich', 'Biển ngọc', 'Màu nước ngọc và nền cát nhạt.', { dam: '#0B7E94', nuoc: '#E5F5F7', bg: '#FCFDFC', surface: '#FFFFFF', ink: '#123842', accent: '#085E6E', la: '#0D6A68', vai2: '#EFF7F7', nhan: '#1B5662' }),
+    chuDe('hoang-hon', 'Hoàng hôn', 'Mực nâu đỏ trên nền cát hồng cuối ngày.', { dam: '#914728', nuoc: '#fae8dc', bg: '#fffbf4', surface: '#fffdf9', ink: '#492719', accent: '#813919', la: '#834320', vai2: '#faeee4', nhan: '#643621' }),
   ],
   features: { when: 'required', where: 'required', rsvp: 'required', map: 'optional', album: 'optional', gift: 'optional', guestbook: 'optional', countdown: 'optional', story: 'off' },
   slots: {
@@ -272,16 +254,15 @@ export default defineTheme({
   },
 
   scenes: [
-    /* ===== 1. Bìa: ảnh đôi tràn khung, sóng quét lên khi mở ===== */
+    /* ===== 1. Bìa tranh buồm ===== */
     {
       id: 'bia', kind: 'gate',
       render: ctx => {
-        const { texts: t, main, events, names: n } = ctx;
+        const { texts: t, main, events } = ctx;
         const chu = chuBuoi(ctx, main);
-        const { hero } = chiaAnh(ctx);
         return html`
         <div class="bs-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          ${anhTran(hero, `Ảnh cưới của ${n.first} và ${n.second}`, 'bs-anh-tran')}
+          ${anhTran("", "", "bs-anh-tran")}
           <i class="bs-song" aria-hidden="true"></i>
           <div class="bs-bia-chu">
             <p class="bs-kicker">${t.moiCuoi}</p>
@@ -302,7 +283,7 @@ export default defineTheme({
       },
     },
 
-    /* ===== 2. Màn đầu: cùng ảnh, cùng vị trí với bìa ===== */
+    /* ===== 2. Màn đầu: ảnh đôi và các điểm hẹn ===== */
     {
       id: 'thiep', label: 'Thiệp mời', provides: ['when', 'where'],
       render: ctx => {
@@ -317,30 +298,30 @@ export default defineTheme({
             <p class="bs-kicker bs-r r-len">${t.dauTrang || t.ceremony}</p>
             <h1 class="bs-doi bs-r r-theu" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</h1>
             <p class="bs-lich-dau bs-r r-len">${o(chu, 'thu')}${o(chu, 'so', 'b')}<span>${o(chu, 'thang')} <br>${o(chu, 'nam')}</span></p>
-            ${am ? html`<p class="bs-am bs-r r-len">${am}</p>` : ''}
+            <p class="bs-am bs-r r-len" data-o="am">${am}</p>
             ${dongBuoi(ctx, chu, 'bs-noi-dau bs-r r-len')}
+            ${ctx.kind || !events.length ? '' : html`<nav class="bs-lo-trinh" aria-label="Điểm hẹn">
+              ${events.map((e,i) => html`<a href="#bs-hen-${i}" data-ev="${i}"><b>${gioCua(e.date)}</b><span>${e.title}<small>${e.venue}</small></span><span aria-hidden="true">↓</span></a>`)}
+            </nav>`}
             ${!ctx.has('rsvp') ? '' : html`<p><a class="bs-nut" href="#xac-nhan">Xác nhận tham dự</a></p>`}
           </div>
         </div>`;
       },
       mount(el, ctx) {
         theoNhom(el, ctx);
-        el.querySelector('a.bs-nut')?.addEventListener('click', e => {
-          const dich = ctx.scene('xac-nhan');
+        el.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+          const dich = document.getElementById(link.hash.slice(1));
           if (!dich) return;
           e.preventDefault();
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
-        });
+        }));
         ambient(ctx, { shape: 'canh', colors: ['#ffffff', '#cfe7f3', '#8fbcf0'], count: 12, size: 1.1 });
         reveal(ctx, '.theme-bien-som .sh-scene .bs-r', { step: 100 });
-        perform(ctx, '.theme-bien-som', { colors: NANG });
         ganDauChan(ctx);
         thaChai(ctx);
-        duongDi(ctx);
         gioTroi(ctx);
         tamDung(ctx);
-        hoverFx(ctx, '.theme-bien-som .sh-scene .bs-nhan-vai:not(.bs-dau-chu)', { tilt: 5 });
       },
     },
 
@@ -357,8 +338,8 @@ export default defineTheme({
           <p class="bs-kinh bs-r r-len">${t.inviteKicker}<b>${ctx.guest('Quý khách')}</b>${t.inviteLine}</p>
           ${tieuDe(t.ceremony)}
           <p class="bs-cap bs-r r-theu"><span>${n.firstFull}</span> <i>&amp;</i> <span>${n.secondFull}</span></p>
-          ${p ? html`<p class="bs-ngay-lon bs-r r-len">${ngayDu(p)}</p>` : ''}
-          ${am ? html`<p class="bs-am bs-r r-len">${am}</p>` : ''}
+          ${p ? html`<p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-ngay-lon bs-r r-len">${ngayDu(p)}</p>` : ''}
+          ${am ? html`<p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-am bs-r r-len">${am}</p>` : ''}
           <p class="bs-loi bs-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           ${families.length ? html`<div class="bs-hai-ho">${families.slice(0, 2).map(bangNha)}</div>` : ''}
         </div>`;
@@ -381,22 +362,17 @@ export default defineTheme({
 
     canhAnh(1),
 
-    /* ===== Bãi cát khắc tên: khách vẽ lên rồi sóng cuốn đi ===== */
-    {
-      id: 'tren-cat', label: 'Tên đôi trên cát',
-      render: ctx => html`
-        ${tieuDe('Ngày chung đôi', 'Quý khách vẽ tặng đôi uyên ương một trái tim trên cát nhé.')}
-        ${baiCat(ctx)}`,
-      mount(el, ctx) { ganBaiCat(el, ctx); },
-    },
 
     /* ===== 5. Thời gian và địa điểm: mỗi buổi lễ một nhãn vải khâu viền ===== */
     {
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
       render: ctx => {
         const { events, places, date, city } = ctx;
-        const duong = e => places.find(p => p.address && p.address === e.address)?.url
-          || (e.address || e.venue ? mapUrl({ address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') }) : '');
+        // Cùng một con đường có thể có nhiều lối vào, ưu tiên toạ độ của đúng điểm hẹn.
+        const duong = e => {
+          const pin = places.find(p => p.coords && p.address === e.address && p.label === e.title);
+          return mapUrl({ coords: e.coords || pin?.coords, address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') });
+        };
         const ds = events.length ? events : [{ title: 'Lễ thành hôn', date, venue: city }];
         return html`
         ${loiDi(1)}
@@ -405,7 +381,7 @@ export default defineTheme({
           ${ds.map((e, i) => {
             const p = parts(e.date), url = events.length ? duong(e) : '';
             return html`
-          <div class="bs-buoi-le" data-ev="${i}">
+          <div class="bs-buoi-le" id="bs-hen-${i}" tabindex="-1" data-ev="${i}">
             <article class="bs-nhan-vai bs-le bs-r ${i % 2 ? 'r-phai' : 'r-trai'}${e.main ? ' chinh' : ''}">
               <h3>${e.title}</h3>
               ${gioCua(e.date) ? html`<p class="bs-gio">${gioCua(e.date)}</p>` : ''}
@@ -413,6 +389,7 @@ export default defineTheme({
               ${e.lunar ? html`<p class="bs-am">${e.lunar}</p>` : ''}
               ${e.venue ? html`<p class="bs-noi-le">${e.venue}</p>` : ''}
               ${e.address ? html`<p>${br(e.address)}</p>` : ''}
+              ${e.arrival && !ctx.kind ? html`<p class="bs-den">${e.arrival}</p>` : ''}
               <p class="bs-lien">
                 ${url ? html`<a class="di" href="${url}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
                 ${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">Lưu vào lịch</a>` : ''}
@@ -432,6 +409,7 @@ export default defineTheme({
       render: ctx => {
         const p = parts(ctx.date);
         return html`
+        <div class="bs-ngay-chinh" data-ev="${ctx.events.indexOf(ctx.main)}">
         ${tieuDe('Ngày trọng đại', ngayDu(p))}
         <div class="bs-nhan-vai bs-lich bs-r r-len">
           ${calendar(ctx)}
@@ -439,7 +417,7 @@ export default defineTheme({
         ${!ctx.has('countdown') ? '' : html`<div class="bs-dem">
           <p class="bs-r r-len">Cùng đếm ngược đến ngày vui</p>
           ${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}
-        </div>`}`;
+        </div>`}</div>`;
       },
     },
 
@@ -463,7 +441,10 @@ export default defineTheme({
         ${loiDi(2)}
         ${tieuDe('Xác nhận tham dự', ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
         <div class="bs-nhan-vai bs-giay">
-          ${rsvpForm(ctx, { yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
+          ${rsvpForm(ctx, {
+            yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false,
+            eventLabel: e => html`<b>${gioCua(e.date)}</b> ${e.title}`,
+          })}
         </div>`,
     },
 
@@ -509,9 +490,7 @@ export default defineTheme({
         ${tieuDe('Lời cảm ơn')}
         <p class="bs-loi bs-r r-len">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
         <p class="bs-doi bs-ky bs-r r-theu" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
-        <div class="bs-tim" aria-hidden="true">${timChan()}</div>
-        <div class="bs-het bs-r r-len"></div>
-        <p class="bs-ngay-ket bs-r r-len">${ngayDu(parts(date))}</p>`;
+        <p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-ngay-ket bs-r r-len">${ngayDu(parts(date))}</p>`;
       },
     },
   ],

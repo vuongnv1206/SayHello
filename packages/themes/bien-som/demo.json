@@ -16,7 +16,7 @@
     "full": "Huỳnh Thanh Trúc"
   },
   "order": "groom-first",
-  "city": "Huế",
+  "city": "Đà Nẵng",
   "date": "2027-10-24T17:30:00+07:00",
   "families": [
     {
@@ -34,41 +34,54 @@
   ],
   "events": [
     {
+      "title": "Đón khách",
+      "date": "2027-10-24T15:00:00+07:00",
+      "venue": "Sảnh khách sạn",
+      "address": "Đường Võ Nguyên Giáp, Đà Nẵng",
+      "arrival": "Xe đón tại cửa chính lúc 15:15. Nếu tự đi, bạn có thể đến thẳng bãi biển."
+    },
+    {
       "title": "Lễ thành hôn",
-      "date": "2027-10-24T09:00:00+07:00",
-      "venue": "Tư gia nhà gái",
-      "address": "Phường Kim Long, Thành phố Huế",
-      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+      "date": "2027-10-24T16:00:00+07:00",
+      "venue": "Bãi biển Mỹ Khê",
+      "address": "Đường Võ Nguyên Giáp, Đà Nẵng",
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi",
+      "arrival": "Từ lối xuống biển, đi theo cầu gỗ đến cổng hoa trắng."
     },
     {
       "title": "Tiệc cưới",
       "date": "2027-10-24T17:30:00+07:00",
-      "venue": "Nhà hàng Bên Sông",
-      "address": "12 Lê Lợi, Thành phố Huế",
+      "venue": "Sân vườn ven biển",
+      "address": "Đường Hoàng Sa, Đà Nẵng",
       "main": true,
-      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi"
+      "lunar": "Nhằm ngày 25 tháng 9 năm Đinh Mùi",
+      "arrival": "Sau lễ có xe đưa khách đến tiệc. Nếu trời mưa, tiệc chuyển vào sảnh bên cạnh."
     }
   ],
   "places": [
     {
-      "label": "Tiệc cưới",
-      "address": "12 Lê Lợi, Thành phố Huế"
+      "label": "Đón khách",
+      "address": "Đường Võ Nguyên Giáp, Đà Nẵng"
     },
     {
       "label": "Lễ thành hôn",
-      "address": "Phường Kim Long, Thành phố Huế"
+      "address": "Đường Võ Nguyên Giáp, Đà Nẵng"
+    },
+    {
+      "label": "Tiệc cưới",
+      "address": "Đường Hoàng Sa, Đà Nẵng"
     }
   ],
   "images": {
-    "hero": "images/anh1.jpg",
-    "groom": "images/anh4.jpg",
-    "bride": "images/anh5.jpg",
-    "thanks": "images/anh6.jpg",
+    "hero": "images/coast/hero.webp",
+    "bride": "images/coast/bride.webp",
+    "groom": "images/coast/groom.webp",
+    "thanks": "images/coast/thanks.webp",
     "album": [
-      "images/anh2.jpg",
-      "images/anh3.jpg"
+      "images/coast/walk.webp",
+      "images/coast/dinner.webp"
     ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "images/coast/sail.webp"
   },
   "music": "/assets/music/binh-minh.mp3",
   "accounts": [
@@ -93,9 +106,10 @@
       "label": "Họ nhà gái",
       "greeting": "Trân trọng kính mời họ nhà gái",
       "events": [
-        0
+        1,
+        2
       ],
-      "note": "Xe đón họ nhà gái xuất phát lúc 7:00"
+      "note": "Hẹn gặp gia đình tại cổng hoa bên biển."
     }
   ]
 }
