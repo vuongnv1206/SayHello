@@ -56,7 +56,7 @@ html[data-motion=lite] .gl-passage{height:100svh}
 .gl-sky .branch:last-child{left:auto;right:-7%;top:53%;scale:-1 -1}
 .gl-inscription em{position:absolute;inset:auto 0 0;opacity:clamp(0,calc(1 - 2.2 * var(--sign)),1);font:italic 25px/1.4 var(--sh-font-display)}
 html[data-gl-edition] .sh-roi{opacity:.42}
-html[data-gl-edition=standard] .sh-roi{display:none}
+html[data-gl-edition=standard] .sh-roi{opacity:.52}
 .gl-diptych .gl-paint{box-shadow:0 9px 24px #55200022}
 .gl-story .gl-paint{overflow:hidden;position:relative}
 html:not([data-motion=lite]) .gl-diptych .seen .gl-paint:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffefa74a,transparent 70%);animation:glint 1.6s ease-out both}
@@ -221,7 +221,7 @@ html:has(.in-reading) .sh-loi-noi{visibility:hidden}
 
 /* VIP restores the engraved iris hidden by the simplified base theme. */
 html[data-gl-edition=vip] #bia :is(.gl-an,.gl-canh){display:block}
-html[data-gl-edition=vip] :is(.sh-roi,.gl-hat,.gl-vet-sang){display:none}
+html[data-gl-edition=vip] :is(.gl-hat,.gl-vet-sang){display:none}
 html[data-gl-edition=vip] #bia.dang-mo .gl-khac{animation:engraving .82s .22s both}
 html[data-gl-edition=vip] #bia.dang-mo .gl-an{animation:release .62s .16s both}
 html[data-gl-edition=vip] #bia .gl-canh{transition:transform .92s cubic-bezier(.6,.04,.22,1) calc(.39s + var(--i)*12ms)}

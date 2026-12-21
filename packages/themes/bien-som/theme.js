@@ -332,7 +332,7 @@ export default defineTheme({
           dich.scrollIntoView({ behavior: ctx.reduced ? 'auto' : 'smooth' });
           dich.focus({ preventScroll: true });
         });
-        ambient(ctx, { shape: 'bot', colors: ['#ffffff', '#cfe7f3', '#8fbcf0'], count: 12, size: 1.1 });
+        ambient(ctx, { shape: 'canh', colors: ['#ffffff', '#cfe7f3', '#8fbcf0'], count: 12, size: 1.1 });
         reveal(ctx, '.theme-bien-som .sh-scene .bs-r', { step: 100 });
         perform(ctx, '.theme-bien-som', { colors: NANG });
         ganDauChan(ctx);

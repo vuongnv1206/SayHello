@@ -21,7 +21,7 @@ const intro=letter?
 '<section class="note">'+ornament('nhanh','branch')+'<h2>Gửi anh chị,</h2><p>Chủ nhật này, chúng em tổ chức lễ cưới tại Hà Nội. Chúng em xin mời anh chị đến dùng bữa cùng hai gia đình.</p><p>Tiệc bắt đầu lúc 11 giờ 30. Nếu đến sớm một chút, mình sẽ có thêm thời gian trò chuyện và chụp ảnh cùng nhau.</p><div class="signature">Minh Anh & Quang Huy</div></section><section class="fold">'+art(0)+family+'</section>':
 sun?'<section class="dawn"><small>Buổi sáng · Lễ gia tiên</small><h2>Chín giờ sáng</h2>'+art(2)+'<p>Hai gia đình trân trọng báo tin<br>lễ thành hôn của</p><h3>'+title+'</h3>'+family+'</section>':
 '<section class="parents">'+family+'<p>Trân trọng báo tin lễ thành hôn<br>của hai con chúng tôi</p>'+art(0)+'<h2>'+title+'</h2><small>'+day+'</small></section>'
-const event=(time,label,venue,address)=>'<div class="event"><time>'+time+'</time><div><h3>'+label+'</h3><b>'+venue+'</b><p>'+address+'</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', Hà Nội')+'">Chỉ đường ↗</a></div></div>'
+const event=(time,label,venue,address)=>'<div class="event"><time>'+time+'</time><div><h3>'+label+'</h3><b>'+venue+'</b><p>'+address+'</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address)+'">Chỉ đường ↗</a></div></div>'
 const events=event('09:00','Lễ thành hôn','Tư gia nhà trai','18 Phan Đình Phùng, Hà Nội')+event('11:30','Tiệc cưới','Khách sạn Melia Hà Nội','44 Lý Thường Kiệt, Hà Nội')
 const calendar='<div class="month"><b>Tháng Tư &nbsp; 2027</b><div class="days">'+['T2','T3','T4','T5','T6','T7','CN','','','',...Array.from({length:30},(_,i)=>i+1)].map(n=>'<span class="'+(n===18?'chosen':'')+'">'+n+'</span>').join('')+'</div></div>'
 const countdown='<p id="remaining"></p>'
@@ -91,8 +91,104 @@ for(const [target,move] of [[strip.firstElementChild,d=>slide(at+d)],[$('dialog 
  }
  target.addEventListener('click',e=>{if(swiped&&e.detail){swiped=false;e.stopImmediatePropagation()}},true)
 }
-slide(0)
+slide(sun ? 0 : letter ? 2 : 1)
 const voices=document.createElement('section')
 voices.className='voices'
 voices.innerHTML='<h2>'+ (letter?'Đôi dòng gửi nhau':sun?'Trước giờ lành':'Lời của đôi mình')+'</h2><blockquote>“Em mong trong album cưới, mình có một tấm ảnh thật đông đủ với cả hai nhà.”<cite>Minh Anh</cite></blockquote><blockquote>“Anh muốn được cùng em đi từng bàn, chào từng người đã đến với chúng mình.”<cite>Quang Huy</cite></blockquote>'
 $('.album').before(voices)
+if (!sun) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const header = $('header')
+  const inside = $('#inside')
+  const album = $('.album')
+  $('.prints').remove()
+  $('.link').textContent = 'Xem toàn màn hình'
+  $('.open').onclick = async () => {
+    if (header.classList.contains('opening')) return
+    header.classList.add('opening')
+    if (!reduced.matches) {
+      const timing = {duration: 760, easing: 'cubic-bezier(.35,0,.16,1)'}
+      const movements = letter ? [
+        ['.paper', 'translateY(-21%) rotate(0deg)'],
+        ['.flap', 'translateY(32%)'],
+        ['.seal', 'translate(-50%,-50%) rotate(-18deg)']
+      ] : [
+        ['.left', 'translateX(-70%)'],
+        ['.right', 'translateX(70%)'],
+        ['.hy', 'perspective(420px) rotateY(85deg)']
+      ]
+      await Promise.all(movements.map(([selector, transform]) => {
+        const target = $(selector)
+        return target.animate([{transform:getComputedStyle(target).transform}, {transform}], timing).finished
+      }))
+    }
+    header.classList.remove('opening')
+    inside.scrollIntoView({behavior:'instant'})
+    $('nav a').focus({preventScroll:true})
+  }
+
+  const book = document.createElement('section')
+  book.className = 'guestbook'
+  book.innerHTML = '<h2>' + (letter ? 'Thư gửi đôi mình' : 'Sổ lời chúc') +
+    '</h2><details><summary>Viết lời chúc riêng</summary><form><label>Tên người gửi<input required maxlength="80" name="author"></label>' +
+    '<label>Lời chúc<textarea name="message" required maxlength="500" rows="3"></textarea></label>' +
+    '<button>Gửi lời chúc</button></form></details><div aria-live="polite"></div>'
+  $('#reply').after(book)
+  const wishes = book.querySelector('form')
+  const notes = book.querySelector('div')
+  function addWish(author, message) {
+    const note = document.createElement('blockquote')
+    note.textContent = message
+    const signature = document.createElement('cite')
+    signature.textContent = author
+    note.append(signature)
+    notes.prepend(note)
+    if (!reduced.matches) note.animate([
+      {transform:letter ? 'rotate(-4deg) translateY(-16px)' : 'scaleY(.85)',opacity:0},
+      {transform:'none',opacity:1}
+    ],{duration:460,easing:'ease-out'})
+  }
+  function validate(field) {
+    field.setCustomValidity(field.value.trim() ? '' : 'Vui lòng nhập nội dung.')
+    field.oninput = () => field.setCustomValidity('')
+    return field.reportValidity()
+  }
+  wishes.onsubmit = event => {
+    event.preventDefault()
+    const {author,message} = wishes.elements
+    if (!validate(author) || !validate(message)) return
+    addWish(author.value.trim(),message.value.trim())
+    message.value = ''
+    wishes.closest('details').open = false
+  }
+  const confirm = form.onsubmit
+  form.onsubmit = event => {
+    event.preventDefault()
+    const {guest,wish} = form.elements
+    if (!validate(guest)) return
+    confirm(event)
+    wishes.elements.author.value = guest.value
+    if (wish.value.trim()) {
+      addWish(guest.value.trim(),wish.value.trim())
+      wish.value = ''
+    }
+    form.classList.add('answered')
+  }
+  form.oninput = () => {
+    form.classList.remove('answered')
+    form.querySelector('output').textContent = ''
+  }
+  $('nav').insertAdjacentHTML('beforeend','<a href="#album">Album</a>')
+  album.id = 'album'
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      if (reduced.matches) continue
+      const first = letter ? {transform:'perspective(800px) rotateX(-12deg) translateY(14px)'} :
+        {clipPath:'inset(0 46% 0 46%)'}
+      entry.target.animate([first, {transform:'none',clipPath:'inset(0)'}],{duration:680,easing:'ease-out'})
+    }
+  },{threshold:.15})
+  document.querySelectorAll('.reader > .art, .month, footer .art, .parents .art, .note p').forEach(node => observer.observe(node))
+}

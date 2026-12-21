@@ -41,3 +41,48 @@ Cảnh cuộn có lớp cửa trước, cầu và chân dung trong cửa trăng.
 ## Giờ Lành VIP · vòng 3
 Mở thiệp bằng chuyển động nghiêng của tám cánh đĩa, giữ nhịp đi vào cổng và bỏ quầng chớp. Hồi âm dùng tờ giấy kem trên nền sơn nâu, lựa chọn tham dự đặt cạnh nhau và đóng ấn khi gửi thành công. Bỏ blur chữ lúc cuộn và dành khoảng trống cho nút nổi trên màn nhỏ.
 Đã thử Chrome 320/390/1280, cả hai lựa chọn tham dự và từ chối, kiểm tra 14 bài test. Video toàn thiệp ở test-results/gio-lanh-vip-review.mp4 ghi trước chỉnh sửa cuối về blur. Ảnh hồi âm sau chỉnh sửa ở test-results/gio-lanh-vip-rsvp.jpg. Còn cần kiểm chứng ảnh khách và Zalo/Safari trên thiết bị thật trước khi nghiệm thu.
+
+## Quyết định thiết kế trước mốc 30
+
+Đã rà 11 mẫu theo thứ tự thư mục packages/themes, khung Chrome 390 × 844, giảm chuyển động. Ảnh cục bộ test-results/audit11.jpg gồm bìa, đoạn đầu, khoảng giữa và đoạn cuối. Ba cột cuối là Giờ Lành cùng dữ liệu. Đây là đề xuất cho kho mới. Các thiệp đã phát hành vẫn dùng được.
+
+| Mẫu | Đề xuất | Căn cứ và việc cần làm |
+|---|---|---|
+| Biển Sớm | Gác | Bìa và đầu thiệp cùng bó hoa xanh, khó nhận ra đám cưới biển. Chỉ mở lại khi có cảnh biển và bố cục cho ảnh ngang. |
+| Cửa Đông Dương | Gác | Cửa xanh chuyển vào sân nhà khá rõ nhưng phần lễ dựa nhiều vào khung hoa. Chờ nhu cầu cưới tại nhà cổ. |
+| Đầm Sen | Nâng cấp | Hoa sen nhận diện tốt, lặp ở bìa, tên và lịch. Giảm số bông, để khoảng thoáng cho ảnh và dùng mặt hồ nối cảnh. |
+| Giờ Lành | Giữ | Mốc giờ và quỹ đạo mặt trời dẫn tới từng lễ. Kiểm chứng ba hạng với dữ liệu khách trước phát hành. |
+| Hộp Nhẫn | Nâng cấp | Hộp nhung và nhẫn hợp nghi lễ. Thân chia ô chữ nhật tối liên tục, cần đưa chi tiết chế tác vào album và hồi âm. |
+| Khăn Voan | Nâng cấp | Khung voan hồng riêng ở bìa nhưng bó hoa ở phần tên gần Biển Sớm. Dùng độ trong của vải dẫn vào chân dung. |
+| Mâm Quả | Giữ | Tráp đỏ, hoa quả và mảng son xuyên suốt. Giữ trọng tâm lễ hỏi để tách khỏi Hồng Thiệp. |
+| Phong Thư | Giữ | Phong bì niêm sáp và tem theo từng buổi lễ có liên kết. So mù với Thư Tay trước khi tính thêm mẫu. |
+| Sơn Mài | Nâng cấp | Tranh đôi trên nền đen đỏ nổi bật, lịch và khung chữ phẳng. Cần thử độ sâu khảm qua chuyển động và ở chế độ tĩnh. |
+| Tháp Ly | Nâng cấp | Rót ly nhận diện tốt nhưng xuất hiện muộn sau nơ và hoa. Đưa nghi thức nâng ly lên bìa, bớt đốm sáng. |
+| Trầu Cau | Gác | Cổng mái ngói gần Giờ Lành, lịch xanh còn chung chung. Cần câu chuyện trầu cau ở cả mở, lễ và kết. |
+
+### Giờ Lành
+
+Chốt hướng Standard đọc thẳng vào ngày và từng buổi lễ, Premium kể bằng tranh, chân dung và ánh sáng, VIP mở đĩa tám cánh rồi qua cửa trăng, khay son và sổ lật trang. Standard và Premium còn gần nhau ở bìa tĩnh. Tính một chủ đề. Chỉ xét độc lập khi qua so sánh thân, cách dùng ảnh và tương tác. Bản phân hạng chạy ở máy chủ review, cần nối luồng tạo thiệp, thử ảnh thật, Zalo, Safari và đánh giá người thật.
+
+### Hồng Thiệp và Thư Tay
+
+Bản thử toàn trang tại design-briefs/full. Hồng Thiệp mở chữ Hỷ, hai họ đi trước lời mời, lịch son, ảnh vòm, đóng ấn và kết hình vòm đảo. Thư Tay rút giấy khỏi bì, thư có chữ ký, ảnh rời, lời riêng, lịch hẹn, hồi âm trên giấy và ảnh tròn kết thư. Thử 320 và 390 px, giảm chuyển động và bình thường. Dữ liệu minh họa, lời chúc chỉ tồn tại trong phiên xem, mừng cưới là chỗ giữ thông tin. Cần ảnh thật và tích hợp engine để xét phát hành.
+
+### Lộ trình
+
+Giữ 3 hướng, sửa 5, gác 3. Thử tiếp Trắng Ngà, Linh Lan và Tạp Chí Cưới để bổ sung cưới tối giản, hoa và ảnh thật. Đo số lần sửa sau phản biện, thử che tên, bỏ màu và bỏ bìa trước khi lập danh sách sản xuất 30 mẫu. Chỉ đếm thiết kế đã nghiệm thu.
+
+## Đợt thử Trắng Ngà, Linh Lan, Tạp Chí Cưới
+
+Mở [bảng so sánh](design-briefs/full/spring-board.html). Dùng chung Minh Anh, Quang Huy và hai buổi lễ để so sánh. Tranh đôi từ tranh.png của bản thử, linh-lan.webp do ImageGen tạo, phông EB Garamond và Great Vibes có OFL trong thư mục. Thử thay bốn ảnh cục bộ ở cuối mỗi mẫu. Ảnh và lời chúc chỉ tồn tại trong trang. Mừng cưới là phần giữ chỗ, chưa có dữ liệu giao dịch.
+
+| Hướng | Cặp đôi và cách khách đọc | Quyết định |
+|---|---|---|
+| Trắng Ngà | Cặp đôi ít ảnh muốn đặt tên và gia đình trước. Khách đọc giờ theo cột rồi đến lịch, lời riêng, album. | Thử Standard. Giữ chữ lồng và khoảng trắng. Kiểm tra thêm tên dài, tránh đơn điệu ở thân. |
+| Linh Lan | Tiệc vườn, hoa trắng. Bó hoa dẫn tới chân dung hai nhà, lời riêng, ảnh, lịch và hồi âm. | Thử Standard. So thêm với Khăn Voan, hạn chế lặp hoa. |
+| Tạp Chí Cưới | Cặp đôi có bộ ảnh biên tập. Bìa chân dung, lời hẹn trên trang tối, album theo lưới, giờ lễ và sổ chúc. | Thử Premium. Cần bộ ảnh cưới có quyền sử dụng để duyệt nhịp ảnh và kiểu cắt. |
+
+Chrome 320 giảm chuyển động và 390 thông thường đã thử mở, album, từ chối tham dự, lời chúc kèm hồi âm và lời chúc riêng, thay ảnh bằng dữ liệu minh họa. Còn dùng chung phần biểu mẫu, cần nối engine, thử Safari và Zalo. Chưa tính vào 30 mẫu đạt chuẩn.
+
+## Chuẩn tương tác cho mọi mẫu
+Bổ sung nhạc nền và hoa rơi cho mọi mẫu theo yêu cầu mới. Khách chủ động mở thiệp để phát nhạc, có thể tắt từng hiệu ứng. Tôn trọng giảm chuyển động. Trắng Ngà, Linh Lan và Tạp Chí Cưới có thêm tranh phố cũ, áo dài, trà, lời kể minh họa và giờ đón khách. 11 mẫu cũ đều được phép thiết kế lại, kể cả nhóm từng đề xuất gác. Giữ tương thích dữ liệu thiệp đang dùng.

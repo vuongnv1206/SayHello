@@ -492,7 +492,7 @@ export default defineTheme({
         });
         reveal(ctx, '.theme-son-mai .sh-scene .sm-r', { step: 30 });
         perform(ctx, '.theme-son-mai', { colors: VANG });
-        ambient(ctx, { shape: 'giay', colors: VANG, count: 15 });
+        ambient(ctx, { shape: 'canh', colors: VANG, count: 15 });
         hoverFx(ctx, '.theme-son-mai .sm-nghieng', { tilt: 5 });
         anhSang(ctx);
         maiNgay(ctx);
