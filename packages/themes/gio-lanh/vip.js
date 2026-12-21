@@ -1,4 +1,34 @@
-import premium from './theme.js';
+import { html, parts } from '@sayhello/engine';
+import premium, { chiaAnh, cacLe, buoiMoi } from './theme.js';
+
+function cover(ctx) {
+  const photo = chiaAnh(ctx).hero;
+  return html`<div class="dusk">
+    ${photo ? html`<img src="${photo}" alt="" fetchpriority="high">` : ''}
+    <div class="dusk-invite">
+      <p>${ctx.texts.coverTitle}</p>
+      <h1>${ctx.names.first} <i>&amp;</i> ${ctx.names.second}</h1>
+      ${cacLe(ctx).map(({ e: event, i: index, chinh }) => {
+        const date = parts(event.date);
+        return date ? html`<time data-ev="${index}" datetime="${event.date}"${chinh ? html` data-chinh` : ''}>${date.dd} · ${date.mm} · ${date.y}</time>` : '';
+      })}
+      <p>${ctx.texts.kinhMoi} <strong>${ctx.guest('Quý khách')}</strong></p>
+      <button type="button" data-open>${ctx.texts.open}</button>
+    </div>
+  </div>`;
+}
+
+function openCover(el, ctx) {
+  const dates = [...el.querySelectorAll('time')];
+  const main = buoiMoi(ctx, dates);
+  dates.forEach(date => { date.hidden = date !== main; });
+  el.querySelector('button').onclick = () => {
+    if (ctx.reduced || el.classList.contains('dusk-opening')) return ctx.open();
+    el.classList.add('dusk-opening');
+    setTimeout(ctx.open, 620);
+  };
+}
+
 
 function bindBook(el, ctx) {
   const list = el.querySelector('[data-sh="wishes"]');
@@ -51,7 +81,9 @@ function bindBook(el, ctx) {
 
 export default {
   ...premium,
-  scenes: premium.scenes.map(scene => scene.id === 'loi-chuc' ? {
+  scenes: premium.scenes.map(scene => scene.kind === 'gate' ? {
+    ...scene, render: cover, mount: openCover,
+  } : scene.id === 'loi-chuc' ? {
     ...scene,
     mount(el, ctx) {
       scene.mount(el, ctx);
@@ -62,7 +94,7 @@ export default {
   id: 'gio-lanh-vip',
   name: 'Giờ Lành · VIP',
   tier: 'signature',
-  tagline: 'Tám cánh đĩa mở vào chân dung, ánh sáng chuyển theo giờ lễ và đôi hạc khảm khép lại ngày cưới.',
-  gateMs: 2100,
-  moment: { ...premium.moment, durationMs: 1900 },
+  tagline: 'Ánh chiều trên ảnh đôi, ánh sáng chuyển theo giờ lễ và đôi hạc khảm khép lại ngày cưới.',
+  gateMs: 550,
+  moment: { ...premium.moment, id: 'dusk-portrait', durationMs: 620 },
 };

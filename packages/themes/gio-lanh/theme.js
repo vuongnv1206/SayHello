@@ -29,14 +29,14 @@ const ngayCham = iso => { const p = parts(iso); return p ? `${p.weekday} · ${p.
 const hoa = s => s.charAt(0).toLocaleUpperCase('vi') + s.slice(1);
 const tenMoc = s => hoa(String(s || '').replace(/^lễ\s+/i, '').trim());
 
-function cacLe(ctx) {
+export function cacLe(ctx) {
   const nguon = ctx.events.length ? ctx.events : [{ title: 'Lễ thành hôn', date: ctx.date }];
   const chinh = ctx.events.length ? ctx.events.indexOf(ctx.main) : 0;
   return nguon.map((e, i) => ({ e, i, chinh: i === Math.max(0, chinh), le: e.title || 'Lễ thành hôn', gio: gioPhut(e.date) }));
 }
 const theoGio = ds => [...ds].sort((a, b) => String(a.e.date).localeCompare(String(b.e.date)));
 // Nhóm khách (?n=): lấy buổi chính nếu được mời, không thì buổi muộn nhất trong các buổi được mời
-const buoiMoi = (ctx, phanTu) => {
+export const buoiMoi = (ctx, phanTu) => {
   const hien = phanTu.filter(x => !x.hidden);
   return hien.find(x => x.hasAttribute('data-chinh')) || hien[hien.length - 1] || phanTu[0];
 };
