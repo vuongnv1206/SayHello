@@ -19,11 +19,11 @@ docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
 
 ## Mẫu thiệp (16)
 
-Nguồn gồm **12 mẫu** trong `packages/themes/` và **4 mẫu Standard** trong `packages/standard-kit/` (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **13 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
+Nguồn gồm **12 mẫu** trong `packages/themes/` và **4 mẫu Standard** trong `packages/standard-kit/` (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **14 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
 Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-### Đang mở bán (13 lựa chọn từ 11 chủ đề)
+### Đang mở bán (14 lựa chọn từ 12 chủ đề)
 
 | Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **th
 | Phong Thư `phong-thu` | `premium` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
 | Giờ Lành · VIP `gio-lanh-vip` | `signature` | Mở đĩa tám cánh & cửa trăng | `nang-mat`, `son-tham`, `dao-phai` |
 | Sơn Mài · VIP `son-mai-vip` | `signature` | Mở tranh dưới trăng | Son và vàng |
+| Dạ Yến `da-yen` | `signature` | Chân dung dưới ánh đèn pha lê | Nhung đỏ và vàng |
 | Đầm Sen · Bình minh `dam-sen-v2` | `premium` | Gợn sóng đón bình minh | Ngà và xanh hồ |
 
 ### Lưu trữ phục vụ thiệp cũ (7 mẫu)

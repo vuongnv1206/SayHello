@@ -26,6 +26,11 @@ if (selected.length) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }
 }
+if (!selected.length || selected.includes('da-yen')) {
+  const theme = (await import('../packages/themes/thap-ly/da-yen.js')).default;
+  const demo = JSON.parse(readFileSync('packages/themes/thap-ly/da-yen.json', 'utf8'));
+  entries.set(theme.id, { id:theme.id, theme, demo });
+}
 if (!selected.length || selected.includes('dam-sen-v2')) {
   const theme = (await import('../packages/themes/dam-sen/v2.js')).default;
   const demo = JSON.parse(readFileSync('packages/themes/dam-sen/v2.json', 'utf8'));
