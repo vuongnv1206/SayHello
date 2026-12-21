@@ -5,7 +5,6 @@ export const directions = {
   'dam-sen': ['pond','events','portraits','family','album'],
   'hop-nhan': ['promise','portraits','family','album','events'],
   'khan-voan': ['veil','portraits','album','family','events'],
-  'son-mai': ['panel','family','album','portraits','events'],
   'thap-ly': ['night','events','album','portraits','family'],
   'trau-cau': ['ritual','family','events','portraits','album'],
 };

@@ -26,6 +26,11 @@ if (selected.length) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }
 }
+if (!selected.length || selected.includes('son-mai-vip')) {
+  const theme = (await import('../packages/themes/son-mai/vip.js')).default;
+  const demo = JSON.parse(readFileSync('packages/themes/son-mai/vip.json', 'utf8'));
+  entries.set(theme.id, { id: theme.id, theme, demo });
+}
 for (const edition of ['standard', 'vip']) {
   const id = 'gio-lanh-' + edition;
   if (selected.length && !selected.includes(id)) continue;
@@ -56,6 +61,7 @@ const server = http.createServer((req,res) => {
   if (match && entries.has(match[1])) {
     const {id, theme, demo} = entries.get(match[1]);
     const data = structuredClone(demo);
+    const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
     if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
     if (fixture === 'long') {
@@ -63,8 +69,8 @@ const server = http.createServer((req,res) => {
       data.events.forEach(e => {e.address = 'Đường ven sông, khu phố có địa chỉ rất dài\nPhường Kim Long, Thành phố Huế';});
     }
     if (fixture === 'bride-first') data.order = 'bride-first';
-    if (fixture === 'two-photos') data.images = {album:[demo.images.hero,demo.images.bride]};
-    if (fixture === 'duplicate') data.images = {hero:demo.images.hero,groom:demo.images.hero,bride:demo.images.hero,thanks:demo.images.hero,album:[demo.images.hero,demo.images.bride,demo.images.hero]};
+    if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
+    if (fixture === 'duplicate') data.images = {hero:sample.hero,groom:sample.hero,bride:sample.hero,thanks:sample.hero,album:[sample.hero,sample.bride,sample.hero]};
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
     let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');

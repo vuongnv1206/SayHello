@@ -28,6 +28,8 @@ import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/standard.
 import gioLanhStandardDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import gioLanhVipTheme from "../../../../packages/themes/gio-lanh/vip.js";
 import gioLanhVipDemo from "../../../../packages/themes/gio-lanh/demo.json";
+import sonMaiVipTheme from "../../../../packages/themes/son-mai/vip.js";
+import sonMaiVipDemo from "../../../../packages/themes/son-mai/vip.json";
 
 export const THEMES: Record<string, ThemeRegistryEntry> = {
   "bien-som": {
@@ -146,6 +148,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: { ...gioLanhVipDemo, slug: "demo-gio-lanh-vip" } as unknown as ThemeDemoData,
     assetBase: "/_e/themes/gio-lanh/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "son-mai-vip": {
+    id: "son-mai-vip",
+    collection: "signature",
+    creator: "Claude",
+    theme: sonMaiVipTheme as unknown as ThemeSpec,
+    demo: { ...sonMaiVipDemo, slug: "demo-son-mai-vip" } as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/son-mai/",
+    preview: "/_e/themes/son-mai/vip-cover.jpg",
   },
   "hong-thiep": {
     id: "hong-thiep",

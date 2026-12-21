@@ -8,7 +8,7 @@
 
 Toàn bộ mẫu nguồn nằm tại `packages/themes/` (11 mẫu) và `packages/standard-kit/` (4 mẫu `basic`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-vip` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
 
-- **10 lựa chọn đang mở bán** (từ 8 chủ đề): `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `thu-tay`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`.
+- **11 lựa chọn đang mở bán** (từ 9 chủ đề): `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `thu-tay`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`, `son-mai-vip`.
 - **7 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
 
 Mọi mẫu đều hỗ trợ:
@@ -17,7 +17,7 @@ Mọi mẫu đều hỗ trợ:
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt `✦`** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
 - **Bản đứng yên hoàn chỉnh** cho `?tier=lite` và `prefers-reduced-motion`
 
-### 1.1. Nhóm đang mở bán (10 lựa chọn)
+### 1.1. Nhóm đang mở bán (11 lựa chọn)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ Mọi mẫu đều hỗ trợ:
 | **Mâm Quả** `mam-qua` | `packages/themes/` · `premium` | `700ms` | Mở thiệp mâm quả | `ngoc-son`, `lam-trieu`, `luc-tram` | Tráp ăn hỏi đỏ mở ra giữa vòng lá, đồ hoạ tráp đa lớp `art/*.webp`, trọng tâm ảnh đôi. |
 | **Phong Thư** `phong-thu` | `packages/themes/` · `premium` | `700ms` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` | Phong bì giấy ngà niêm dấu sáp; bẻ dấu, lật nắp và rút tờ thiệp giữa hoa. |
 | **Giờ Lành · VIP** `gio-lanh-vip` | `packages/themes/gio-lanh` · `signature` | `550ms` | Mở đĩa tám cánh & cửa trăng | `nang-mat`, `son-tham`, `dao-phai` | Đĩa tám cánh, hạc khảm, ánh sáng đổi theo giờ lễ, album so le, phiếu hồi âm & sổ lật trang. |
+| **Sơn Mài · VIP** `son-mai-vip` | `packages/themes/son-mai` · `signature` | `420ms` | Mở tranh dưới trăng | Son và vàng | Lịch tuần, album và song ngư, phong bao, sổ ký tên. |
 
 ### 1.2. Nhóm lưu trữ phục vụ thiệp cũ (7 mẫu)
 

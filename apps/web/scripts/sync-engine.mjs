@@ -56,9 +56,9 @@ if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
 
 const sources = listThemeSources();
 // Các phiên bản dùng chung ảnh và dữ liệu mẫu, nhưng có module và hạng riêng.
-for (const edition of ['standard', 'vip']) {
-  const base = sources.find(source => source.id === 'gio-lanh');
-  sources.push({ ...base, id: 'gio-lanh-' + edition, edition });
+for (const [baseId, edition] of [['gio-lanh','standard'], ['gio-lanh','vip'], ['son-mai','vip']]) {
+  const base = sources.find(source => source.id === baseId);
+  sources.push({ ...base, id: baseId + '-' + edition, edition });
 }
 const themeIds = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
 
@@ -75,8 +75,8 @@ for (const {id,dir:srcDir,collection,edition} of sources) {
   const moduleName = edition ? edition + '.js' : 'theme.js';
   if (edition) {
     mkdirSync(dest, { recursive: true });
-    writeFileSync(join(dest, 'theme.js'), "export { default } from '../gio-lanh/" + moduleName + "';\n");
-    writeFileSync(join(dest, 'theme.css'), '@import "../gio-lanh/theme.css";\n');
+    writeFileSync(join(dest, 'theme.js'), "export { default } from '../" + sourceId + "/" + moduleName + "';\n");
+    writeFileSync(join(dest, 'theme.css'), `@import "../${sourceId}/${existsSync(join(srcDir, edition + ".css")) ? edition : "theme"}.css";\n`);
   } else {
     copy(srcDir, dest);
   }
@@ -85,7 +85,8 @@ for (const {id,dir:srcDir,collection,edition} of sources) {
   const mod = (await import(pathToFileURL(join(srcDir, moduleName)).href)).default;
   if (!['basic', 'premium', 'signature'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic, premium hoặc signature`);
   const collectionOf = mod.tier === 'signature' ? 'signature' : mod.tier === 'premium' ? 'premium' : 'standard';
-  const demo = JSON.parse(readFileSync(join(srcDir, 'demo.json'), 'utf8'));
+  const demoFile = edition && existsSync(join(srcDir, edition + '.json')) ? edition + '.json' : 'demo.json';
+  const demo = JSON.parse(readFileSync(join(srcDir, demoFile), 'utf8'));
   if (edition) demo.slug = "demo-" + id;
   const assetBase = `/_e/themes/${sourceId}/`;
   const preview = resolvePreview(sourceId, demo);
@@ -127,7 +128,7 @@ for (const {id,dir:srcDir,collection,edition} of sources) {
   const ident = toIdent(id);
   tsImports.push(
     `import ${ident}Theme from "../../../../packages/${collection.folder}/${sourceId}/${moduleName}";`,
-    `import ${ident}Demo from "../../../../packages/${collection.folder}/${sourceId}/demo.json";`
+    `import ${ident}Demo from "../../../../packages/${collection.folder}/${sourceId}/${demoFile}";`
   );
   tsEntries.push(
     `  "${id}": {\n    id: "${id}",\n    collection: "${collectionOf}",\n    creator: "${collection.creator}",\n    theme: ${ident}Theme as unknown as ThemeSpec,\n    demo: ${edition ? `{ ...${ident}Demo, slug: "demo-${id}" }` : ident + "Demo"} as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
