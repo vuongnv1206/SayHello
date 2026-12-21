@@ -815,3 +815,27 @@ html:not([data-motion="lite"]) .theme-phong-thu .p-canh:not(.sh-canh-tinh) .pb-m
 .theme-phong-thu .bia .b-chan .moi b { font:500 22px/1.25 var(--f-to); max-height:none; text-wrap:balance; }
 @media(max-height:700px) { .theme-phong-thu .bia .b-dau h2 { font-size:clamp(22px,4.6svh,32px); } }
 .theme-phong-thu .pb-bia .pb-mat { display:none; }
+
+.theme-phong-thu .phieu textarea { line-height: 28px; background-image: repeating-linear-gradient(transparent 0 27px,#48678726 27px 28px); }
+.theme-phong-thu .pt-return { border-top: 1px dashed currentColor; padding-top: 16px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-phong-thu .con-tem > div {
+      animation: tem-dan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes tem-dan { from { rotate: -4deg; scale: .91; } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-phong-thu .phieu {
+      animation: thu-tra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes thu-tra { from { translate: 0 22px; } }
+  }
+}

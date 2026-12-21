@@ -6,7 +6,7 @@
 
 ## 1. Danh mục 15 mẫu thiệp hiện hành
 
-Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Bảy mẫu khác vẫn phục vụ thiệp cũ.
+Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Giờ Lành có ba lựa chọn trong trình tạo. `gio-lanh-standard` dùng hạng basic, `gio-lanh` tiếp tục dùng premium và `gio-lanh-vip` dùng signature. Có 10 lựa chọn từ 8 chủ đề, cộng 7 ID phục vụ thiệp cũ.
 
 Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua `apps/web/scripts/sync-engine.mjs`, hỗ trợ đủ:
 - **3 bảng màu / chủ đề** (`/demo/<id>/<topic>/`)
@@ -47,7 +47,7 @@ Toàn bộ 25 mẫu dưới đây đều được đồng bộ tự động qua 
 | 27 | **Lụa Ngà · Cổ Điển** `lua-nga-co-dien` | `folio` · `550ms` | Mở hai cánh thiệp | `lua-nga`, `xanh-da`, `than-chi` | Bộ **Standard Kit (`Layout × Topic`)**: khung vòm viền chỉ đôi ép kim cân xứng, trang trọng cho hai gia đình. |
 | 28 | **Lụa Ngà · Thanh Lịch** `lua-nga-thanh-lich` | `split` · `480ms` | Mở khung đôi thanh lịch | `lua-nga`, `xanh-da`, `than-chi` | Bộ **Standard Kit (`Layout × Topic`)**: bố cục chia đôi ảnh và chữ sắc nét trên mọi màn hình. |
 
-*(Tất cả 25 mẫu đều mặc định giọng `trang-trong`, nhưng cặp đôi có thể chuyển sang `than-mat` qua `invite.voice` trong trình tạo/sửa thiệp `/tao-thiep/`. 18 mẫu chưa tích hợp đang được thiết kế lại trong `packages/themes-wip/` (thư mục này còn giữ bản làm việc Ấm Trà/Hỷ Đỏ/Báo Chí; ba ứng viên không phù hợp đã xoá) theo chuẩn [HOC-THIET-KE.md](HOC-THIET-KE.md).)*
+
 
 ---
 

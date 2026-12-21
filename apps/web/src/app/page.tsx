@@ -30,6 +30,8 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "trau-cau": ["truyen-thong", "tuong-tac"],
   "thap-ly": ["tuong-tac"],
   "khan-voan": ["sang", "tuong-tac"],
+  "gio-lanh-standard": ["truyen-thong"],
+  "gio-lanh-vip": ["truyen-thong", "tuong-tac"],
   "gio-lanh": ["truyen-thong", "tuong-tac"],
 };
 const ORDERED = themeChoices.filter(t => !t.archived).map(t => t.entry);

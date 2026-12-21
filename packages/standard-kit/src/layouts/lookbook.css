@@ -187,3 +187,20 @@ html:not([data-motion='lite']) .sk-lb-r.sh-hien { opacity: 1; transform: none; t
 
 /* Keep wishes in the guestbook while the invitation is being read. */
 .sh-loi-noi {display:none}
+
+.theme-tap-chi-cuoi :is(#rsvp,#luu-but) .sk-lb-h2 {
+  text-align: left; border-top: 2px solid; padding-top: .45em; letter-spacing: -.035em;
+}
+.theme-tap-chi-cuoi .sk-lb-ev-time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.theme-tap-chi-cuoi .sk-lb-ev { border-bottom: 1px solid currentColor; padding-bottom: 22px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-tap-chi-cuoi :is(.sk-lb-album-item,.sk-lb-finale-img) img {
+      animation: tap-chi-lat linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes tap-chi-lat { from { clip-path: inset(0 24% 0 0); } to { clip-path: inset(0); } }
+  }
+}

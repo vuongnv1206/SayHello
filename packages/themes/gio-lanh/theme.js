@@ -8,6 +8,8 @@
 import { defineTheme, html, br, raw, rsvpForm, wishForm, wishList, countdown, calendar, ambient, reveal, qrUrl, mapUrl, parts, burst, hoverFx, perform, dragOpen, parallax } from '@sayhello/engine';
 
 /* ---------- Bảng màu: nâu đỏ sâu, đỏ san hô, cam đào, vàng mật, kem ---------- */
+const isVip = () => document.body.classList.contains('theme-gio-lanh-vip') ||
+  document.documentElement.dataset.glEdition === 'vip';
 const bang = m => Object.fromEntries(Object.entries(m).map(([k, v]) => [`--gl-${k}`, v]));
 const NANG_MAT = bang({ 'nau': '#4a1a12', 'nau-sau': '#2a0d08', 'son': '#ac3520', 'san': '#dd6544', 'dao': '#f6b189', 'dao-nhat': '#fce0ca', 'mat': '#e8aa42', 'mat-sang': '#fbdc96', 'mat-dam': '#74480a', 'kem': '#fdf2e1', 'kem-sang': '#fffaf0' });
 const SON_THAM = bang({ 'nau': '#420d0c', 'nau-sau': '#230505', 'son': '#951a16', 'san': '#c93629', 'dao': '#f0a68c', 'dao-nhat': '#fbdbcd', 'mat': '#dca23a', 'mat-sang': '#f7d88c', 'mat-dam': '#734305', 'kem': '#fcefdf', 'kem-sang': '#fff8ee' });
@@ -248,7 +250,7 @@ function toaSang(el, ctx) {
   // Màn đầu laptop đã có sẵn trong lớp nở ra: chữ hiện dần theo vòng, rồi màn đầu thật hiện tức thì ở dưới (không diễn lại)
   lo.querySelector('.gl-dau-chu')?.animate?.([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], nhip);
   if (laMay()) document.querySelectorAll('#mo-dau .gl-x').forEach(x => x.classList.add('sh-hien'));
-  if (document.documentElement.dataset.glEdition === 'vip') {
+  if (isVip()) {
     // Crossfade the aligned photograph, without a second expanding aperture.
     lo.style.clipPath = 'none';
     lo.animate?.([{ opacity: 0 }, { opacity: 1, offset: .72 }, { opacity: 1 }], nhip);
@@ -479,12 +481,12 @@ export default defineTheme({
           if (ctx.reduced) return ctx.open();
           if (dang || ctx.opened) return;
           dang = true;
-          if (!document.documentElement.dataset.glEdition || document.documentElement.dataset.glEdition === 'standard') {
+          if (!isVip() && document.documentElement.dataset.glEdition !== 'premium') {
             el.classList.add('gl-quick-open');
             setTimeout(() => ctx.open(), 460);
             return;
           }
-          if (document.documentElement.dataset.glEdition === 'vip') {
+          if (isVip()) {
             el.classList.add('dang-mo');
             setTimeout(() => toaSang(el, ctx), 1220);
             setTimeout(() => ctx.open(), 1900);
@@ -634,6 +636,10 @@ export default defineTheme({
             ho.classList.add('gl-selected');
           }
           current = b;
+          const hour = parseInt(b.dataset.gio, 10);
+          if (Number.isFinite(hour) && isVip()) {
+            ho.parentElement.style.backgroundColor = hour < 12 ? 'var(--gl-nau)' : 'var(--gl-nau-sau)';
+          }
           ho.style.setProperty('--goc', b.dataset.goc);
           gio.textContent = b.dataset.gio;
           le.textContent = b.dataset.le;

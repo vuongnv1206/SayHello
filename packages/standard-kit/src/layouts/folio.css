@@ -190,3 +190,30 @@ html:not([data-motion='lite']) .sk-fl-r.sh-hien { opacity: 1; transform: none; t
 
 /* Keep wishes in the guestbook while the invitation is being read. */
 .sh-loi-noi {display:none}
+
+.theme-linh-lan :is(#rsvp,#luu-but) .sh-form {
+  padding: 24px 16px; border: 1px solid color-mix(in srgb,currentColor 24%,transparent);
+  border-radius: 42px 42px 6px 6px;
+}
+.theme-linh-lan .sk-fl-ev-venue { font-style: italic; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-linh-lan .sk-fl-ev {
+      animation: lan-no linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes lan-no { from { translate: 0 18px; scale: .96; } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-linh-lan #cam-on img {
+      animation: lan-vom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes lan-vom { from { clip-path: inset(10% 8% 0 round 50% 50% 0 0); } to { clip-path: inset(0 round 0); } }
+  }
+}

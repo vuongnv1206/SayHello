@@ -500,3 +500,27 @@ html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-bia-chu { opaci
   .theme-bien-som .bs-bia .bs-trong { background-position:center 47%; }
   .theme-bien-som .bs-lo-trinh a { grid-template-columns:52px minmax(0,1fr) 14px; }
 }
+
+.theme-bien-som .bs-buoi-le { border-inline-start: 2px solid #5089a477; padding-inline-start: 18px; }
+.theme-bien-som .bs-ngay-ket { font-variant-numeric: tabular-nums; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-bien-som .bs-album-grid img {
+      animation: bien-trieu linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes bien-trieu { from { clip-path: ellipse(72% 65% at 50% 26%); } to { clip-path: ellipse(100% 100% at 50% 50%); } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-bien-som .bs-buoi-le {
+      animation: bien-den linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes bien-den { from { translate: -12px 0; } }
+  }
+}

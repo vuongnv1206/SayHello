@@ -22,8 +22,8 @@ function normalize(text: string) {
 }
 
 export function matchesTheme(item: {id: string; name: string; tagline: string; variants: {name: string}[]}, query: string) {
-  const motion = ["khan-voan", "son-mai", "thap-ly", "gio-lanh"].includes(item.id)
+  const motion = ["khan-voan", "son-mai", "thap-ly", "gio-lanh", "gio-lanh-vip"].includes(item.id)
     ? "chuyển động nổi bật" : "chuyển động nhẹ"
-  const text = normalize([item.name, item.tagline, profiles[item.id], motion, ...item.variants.map(v => v.name)].join(" "))
+  const text = normalize([item.name, item.tagline, profiles[item.id.startsWith('gio-lanh-') ? 'gio-lanh' : item.id], motion, ...item.variants.map(v => v.name)].join(" "))
   return normalize(query).trim().split(/\s+/).every(word => text.includes(word))
 }

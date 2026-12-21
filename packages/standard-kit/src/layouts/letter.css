@@ -58,3 +58,35 @@ body.sh {--rule:color-mix(in srgb,var(--sk-accent) 19%,transparent);background:v
   .pp-front .pp-label {font-size:11px;letter-spacing:.1em}
   .pp-front h1 {font-size:39px}
 }
+
+.theme-thu-tay .pp-events { border-left: 1px solid var(--rule); padding-left: 22px; }
+.theme-thu-tay .pp-ev { position: relative; text-align: left; }
+.theme-thu-tay .pp-ev::before {
+  content: ""; position: absolute; top: 32px; left: -27px;
+  width: 9px; aspect-ratio: 1; background: var(--sk-deep); border-radius: 50%;
+}
+.theme-thu-tay :is(#rsvp,#luu-but) textarea {
+  line-height: 28px;
+  background-image: repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-thu-tay .pp-duo figure {
+      animation: thu-anh linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes thu-anh { from { rotate: -5deg; translate: 0 20px; } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-thu-tay .pp-end .pp-main {
+      animation: thu-ket linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes thu-ket { from { rotate: 4deg; scale: .94; } }
+  }
+}

@@ -21,11 +21,11 @@ docs/                Tài liệu hiện hành
 
 ## Mẫu thiệp (15)
 
-Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Bảy mẫu khác vẫn phục vụ thiệp cũ.
+Bốn mẫu Standard trong `packages/standard-kit` gồm `hong-thiep`, `thu-tay`, `linh-lan` và `tap-chi-cuoi`. Bộ chọn mới còn có Biển Sớm, Giờ Lành, Mâm Quả và Phong Thư. Giờ Lành có ba lựa chọn trong trình tạo. `gio-lanh-standard` dùng hạng basic, `gio-lanh` tiếp tục dùng premium và `gio-lanh-vip` dùng signature. Có 10 lựa chọn từ 8 chủ đề, cộng 7 ID phục vụ thiệp cũ.
 
 Đang [remake sâu 22 mẫu gốc](docs/de-xuat/remake-22-mau.md), bắt đầu Mâm Quả, Đầm Sen và Hộp Nhẫn. Đây là công việc đang triển khai, chưa phải 22 mẫu đã nghiệm thu lại. Review độc lập: `node tests/theme-review.mjs --serve`; ghi nhận hiện trạng: `node tests/theme-review.mjs --capture test-results/remake/before`.
 
-Cả 11 mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`. *(17 mẫu chưa tích hợp đang được thiết kế lại; `packages/themes-wip/` còn giữ bản làm việc đã tích hợp nguồn local.)*
+Các mẫu hiện hành đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), hiệu ứng chạm và hoa rơi bật/tắt được, cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
 | Mẫu (`/demo/<id>/`) | Khoảnh khắc chữ ký | Bảng màu / Chủ đề |
 |---|---|---|
@@ -111,7 +111,7 @@ Chỉ sửa bản chính trong `packages/themes/<id>/` (Claude/Cao cấp) hoặc
 - Sau khi tạo thiệp, chọn Sửa thiệp → Ảnh cưới của hai bạn. Có ảnh đôi, cô dâu, chú rể, 8 ảnh album và 3 ảnh tách nền tuỳ chọn. Mỗi ảnh JPEG/PNG/WebP tối đa 4 MB, 40 megapixel; máy chủ kiểm định dạng thực, xoay đúng chiều, bỏ metadata và nén WebP tối đa 2400 px. Ảnh lưu ngay, độc lập nút Lưu thay đổi. Người dùng chuẩn bị PNG trong suốt nếu cần tách nền; chưa tự động tách nền.
 - Bucket `wedding-photos` riêng tư; metadata trong `invitation_photos`. API chủ thiệp GET/POST/DELETE `/api/cua-toi/thiep/[slug]/anh/`; đọc file qua `/api/thiep/[slug]/anh/[id]/` sau khi kiểm thiệp công khai hoặc phiên chủ. Trả no-store để không lộ ảnh sau khi ngừng công khai. Thiệp thật và xem trước ghép `withPhotos()` trước `buildInviteData()`. Khi có ảnh riêng, mọi khung dùng ảnh riêng. Nhân bản thiệp chỉ sao chép nội dung, không sao chép ảnh.
 - Danh sách tên/nhóm tại `/quan-ly/[slug]/` lưu DB sau khi bấm **Lưu danh sách**, dùng tiếp trên thiết bị khác. Bảng `invitation_contacts`, tối đa 100 KB UTF-8; GET/PUT `/api/cua-toi/thiep/[slug]/danh-sach/`, có revision chống ghi đè giữa hai thiết bị (409). Danh sách localStorage cũ được khôi phục khi DB chưa từng lưu, người dùng bấm lưu để đồng bộ.
-- Giá dùng nguồn duy nhất `theme.tier`: **10 premium/signature, không còn mẫu basic** (chủ dự án bỏ hạng basic 15/12/2026); `payment.ts` đọc registry, không có danh sách ID viết tay. Sync/build chặn mẫu thiếu tier. Giá tiền vẫn từ `PRICE_PER_INVITE` và `PRICE_PER_PREMIUM_INVITE`.
+- Giá lấy theo `theme.tier` trong registry. Xem bảng phân hạng bên dưới.
 - Migration thứ 6 tạo các bảng trên và bucket khi có schema Storage. Bảng mới bật RLS, thu quyền anon/authenticated; RPC chỉ service_role, SECURITY INVOKER và search_path rỗng. **Áp migration trước khi triển khai mã mới.** Chưa xác nhận triển khai Supabase/Vercel thật trong lần sửa này.
 - Ảnh thay thế, gỡ hoặc xoá cùng thiệp được đưa vào `photo_cleanup` bằng trigger. API thử dọn ngay; chạy `npm run photos:gc` định kỳ để thử lại khi Storage gián đoạn. Upload gián đoạn được ghi hàng đợi trước khi gửi file và có thể dọn sau một giờ. Gateway PGlite giả lập Storage bằng bytea cho kiểm thử cục bộ.
 
@@ -119,8 +119,9 @@ Chỉ sửa bản chính trong `packages/themes/<id>/` (Claude/Cao cấp) hoặc
 
 | Bộ | Nguồn thực hiện | Thư mục chính | Giá | Trạng thái |
 |---|---|---|---|---|
-| Cao cấp | Claude, 11 mẫu chủ dự án giữ lại | `packages/themes/` | `premium`/`signature` → `PRICE_PER_PREMIUM_INVITE` | Lọc từ 22 xuống 11 (15/12/2026; giữ thêm Sơn Mài theo chủ dự án) |
-| Tiêu chuẩn | Đã bỏ hết 7 mẫu (Ấm Trà, Báo Chí, Cuộn Phim, Hỷ Đỏ, Lụa Ngà ×3) | `packages/standard-kit/` (chỉ còn khung bố cục, catalog trống) | `basic` → `PRICE_PER_INVITE` | Chủ dự án chốt xoá 15/12/2026; dựng lại khi cần |
+| Standard | 5 lựa chọn | `packages/standard-kit/`, `packages/themes/gio-lanh/` | basic → PRICE_PER_INVITE | Đang mở |
+| Premium | 4 lựa chọn | `packages/themes/` | premium → PRICE_PER_PREMIUM_INVITE | Đang mở |
+| VIP | Giờ Lành | `packages/themes/gio-lanh/` | signature → PRICE_PER_SIGNATURE_INVITE | Đang mở |
 | Đang làm | Các mẫu chưa đạt | `packages/themes-wip/` | Không niêm yết | Không quét vào danh mục bán |
 
 Giá Premium phải lớn hơn giá tiêu chuẩn. Phong cách Thanh lịch/Đặc sắc là bộ lọc thẩm mỹ, tách khỏi bộ sản phẩm và mức giá. ID/URL cũ giữ nguyên khi chuyển thư mục.

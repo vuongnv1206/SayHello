@@ -24,6 +24,10 @@ import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
 import thapLyDemo from "../../../../packages/themes/thap-ly/demo.json";
 import trauCauTheme from "../../../../packages/themes/trau-cau/theme.js";
 import trauCauDemo from "../../../../packages/themes/trau-cau/demo.json";
+import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/standard.js";
+import gioLanhStandardDemo from "../../../../packages/themes/gio-lanh/demo.json";
+import gioLanhVipTheme from "../../../../packages/themes/gio-lanh/vip.js";
+import gioLanhVipDemo from "../../../../packages/themes/gio-lanh/demo.json";
 
 export const THEMES: Record<string, ThemeRegistryEntry> = {
   "bien-som": {
@@ -124,6 +128,24 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: trauCauDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/trau-cau/",
     preview: "/_e/themes/trau-cau/images/xem-truoc.jpg",
+  },
+  "gio-lanh-standard": {
+    id: "gio-lanh-standard",
+    collection: "standard",
+    creator: "Claude",
+    theme: gioLanhStandardTheme as unknown as ThemeSpec,
+    demo: { ...gioLanhStandardDemo, slug: "demo-gio-lanh-standard" } as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/gio-lanh/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "gio-lanh-vip": {
+    id: "gio-lanh-vip",
+    collection: "signature",
+    creator: "Claude",
+    theme: gioLanhVipTheme as unknown as ThemeSpec,
+    demo: { ...gioLanhVipDemo, slug: "demo-gio-lanh-vip" } as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/gio-lanh/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
   },
   "hong-thiep": {
     id: "hong-thiep",

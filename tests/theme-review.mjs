@@ -25,6 +25,13 @@ if (selected.length) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }
 }
+for (const edition of ['standard', 'vip']) {
+  const id = 'gio-lanh-' + edition;
+  if (selected.length && !selected.includes(id)) continue;
+  const theme = (await import('../packages/themes/gio-lanh/' + edition + '.js')).default;
+  const demo = JSON.parse(readFileSync('packages/themes/gio-lanh/demo.json', 'utf8'));
+  entries.set(id, { id, theme, demo: { ...demo, slug: 'demo-' + id } });
+}
 const types = { '.ttf':'font/ttf', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -48,14 +55,14 @@ const server = http.createServer((req,res) => {
     if (fixture === 'bride-first') data.order = 'bride-first';
     if (fixture === 'two-photos') data.images = {album:[demo.images.hero,demo.images.bride]};
     if (fixture === 'duplicate') data.images = {hero:demo.images.hero,groom:demo.images.hero,bride:demo.images.hero,thanks:demo.images.hero,album:[demo.images.hero,demo.images.bride,demo.images.hero]};
-    let html = renderDocument(theme,data,{assetBase:`/_e/themes/${id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    let html = renderDocument(theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:`/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);
     }
     return send(200,'text/html; charset=utf-8',html);
   }
-  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review 22 mẫu</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
+  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review mẫu thiệp</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
   if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
   const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir]),['/_e/',join(root,'apps/web/public/_e')]];
   for (const [prefix, base] of mounts) if (url.pathname.startsWith(prefix)) {

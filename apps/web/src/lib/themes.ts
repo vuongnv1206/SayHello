@@ -9,7 +9,7 @@ export function getThemeVariants(entry: (typeof THEME_LIST)[number]) {
 }
 
 // Danh sách mẫu được chọn mới, theo thứ tự hiển thị. Registry vẫn phục vụ thiệp cũ.
-const activeThemeIds = ["hong-thiep", "linh-lan", "tap-chi-cuoi", "thu-tay", "bien-som", "gio-lanh", "mam-qua", "phong-thu"];
+const activeThemeIds = ["hong-thiep", "linh-lan", "tap-chi-cuoi", "thu-tay", "gio-lanh-standard", "bien-som", "gio-lanh", "mam-qua", "phong-thu", "gio-lanh-vip"];
 const activeThemeRanks = new Map(activeThemeIds.map((id, index) => [id, index]));
 const rank = (id: string) => activeThemeRanks.get(id) ?? activeThemeIds.length;
 

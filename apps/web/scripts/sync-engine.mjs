@@ -55,6 +55,11 @@ if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
 }
 
 const sources = listThemeSources();
+// Các phiên bản dùng chung ảnh và dữ liệu mẫu, nhưng có module và hạng riêng.
+for (const edition of ['standard', 'vip']) {
+  const base = sources.find(source => source.id === 'gio-lanh');
+  sources.push({ ...base, id: 'gio-lanh-' + edition, edition });
+}
 const themeIds = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
 
 const manifestThemes = [];
@@ -64,17 +69,26 @@ if (STANDARD_CATALOG.length) {
   tsImports.push('import { getStandardTheme, STANDARD_DEMOS } from "../../../../packages/standard-kit/src/index.js";');
 }
 
-for (const {id,dir:srcDir,collection} of sources) {
+for (const {id,dir:srcDir,collection,edition} of sources) {
   const dest = join(OUT, 'themes', id);
-  copy(srcDir, dest);
+  const sourceId = basename(srcDir);
+  const moduleName = edition ? edition + '.js' : 'theme.js';
+  if (edition) {
+    mkdirSync(dest, { recursive: true });
+    writeFileSync(join(dest, 'theme.js'), "export { default } from '../gio-lanh/" + moduleName + "';\n");
+    writeFileSync(join(dest, 'theme.css'), '@import "../gio-lanh/theme.css";\n');
+  } else {
+    copy(srcDir, dest);
+  }
   rmSync(join(dest, 'node_modules'), { recursive: true, force: true });
 
-  const mod = (await import(pathToFileURL(join(srcDir, 'theme.js')).href)).default;
+  const mod = (await import(pathToFileURL(join(srcDir, moduleName)).href)).default;
   if (!['basic', 'premium', 'signature'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic, premium hoặc signature`);
   const collectionOf = mod.tier === 'signature' ? 'signature' : mod.tier === 'premium' ? 'premium' : 'standard';
   const demo = JSON.parse(readFileSync(join(srcDir, 'demo.json'), 'utf8'));
-  const assetBase = `/_e/themes/${id}/`;
-  const preview = resolvePreview(id, demo);
+  if (edition) demo.slug = "demo-" + id;
+  const assetBase = `/_e/themes/${sourceId}/`;
+  const preview = resolvePreview(sourceId, demo);
 
   const serializeTopics = list =>
     (Array.isArray(list) ? list : []).map(t => ({
@@ -112,11 +126,11 @@ for (const {id,dir:srcDir,collection} of sources) {
 
   const ident = toIdent(id);
   tsImports.push(
-    `import ${ident}Theme from "../../../../packages/${collection.folder}/${id}/theme.js";`,
-    `import ${ident}Demo from "../../../../packages/${collection.folder}/${id}/demo.json";`
+    `import ${ident}Theme from "../../../../packages/${collection.folder}/${sourceId}/${moduleName}";`,
+    `import ${ident}Demo from "../../../../packages/${collection.folder}/${sourceId}/demo.json";`
   );
   tsEntries.push(
-    `  "${id}": {\n    id: "${id}",\n    collection: "${collectionOf}",\n    creator: "${collection.creator}",\n    theme: ${ident}Theme as unknown as ThemeSpec,\n    demo: ${ident}Demo as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
+    `  "${id}": {\n    id: "${id}",\n    collection: "${collectionOf}",\n    creator: "${collection.creator}",\n    theme: ${ident}Theme as unknown as ThemeSpec,\n    demo: ${edition ? `{ ...${ident}Demo, slug: "demo-${id}" }` : ident + "Demo"} as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
   );
 }
 

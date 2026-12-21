@@ -145,7 +145,7 @@ ${extraFont && extraFont !== themeFont ? html`<link rel="preload" as="style" hre
 <script>${raw(earlyScript)}</script>
 <noscript><style>.sh-gate{display:none}html.sh-locked,html.sh-locked body{overflow:auto}</style></noscript>
 </head>
-<body class="sh theme-${theme.id}">
+<body class="sh theme-${theme.id}${theme.baseTheme ? ' theme-' + theme.baseTheme : ''}">
 ${scenes}
 ${kind && kind !== 'an-hoi' ? '' : quickInfo(ctx, { rsvpScene })}
 <aside class="sh-group-note" data-sh="group-note" role="note" hidden><p></p><button type="button" class="sh-x" aria-label="${ctx.say('close')}">×</button></aside>

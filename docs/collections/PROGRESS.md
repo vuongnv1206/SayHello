@@ -1,5 +1,13 @@
 # Danh mục hiện hành
 
+## Ba hạng Giờ Lành trong trình tạo
+
+Giờ Lành có ba lựa chọn trong trình tạo. `gio-lanh-standard` dùng hạng basic, `gio-lanh` tiếp tục dùng premium và `gio-lanh-vip` dùng signature. Có 10 lựa chọn từ 8 chủ đề, cộng 7 ID phục vụ thiệp cũ.
+
+Standard dùng bìa giấy sáng, lịch ngay sau lời mời và album lưới. Premium giữ ID cũ, chân dung vòm, đồng hồ và album cuộn. VIP có đĩa tám cánh, ánh sáng đổi theo giờ lễ, album so le, phiếu hồi âm và sổ chuyển trang. Các bản dùng cùng dữ liệu của đôi cưới. [So sánh cục bộ](../../test-results/ten.jpg) gồm 8 mẫu ban đầu, sau đó là Giờ Lành Standard và VIP.
+
+Đợt này chỉnh lịch, ảnh, phần hồi âm và chuyển động theo từng mẫu. Đã thử 390 px thường và 320 px giảm chuyển động trên Chromium với dữ liệu minh họa. Cần kiểm tra ảnh khách hàng, Safari iOS và Zalo trước khi duyệt mỹ thuật. Các ghi chép bên dưới phản ánh từng vòng trước.
+
 ## Rà chuyển động và tiến độ remake 11 mẫu
 
 Đã cập nhật trong ứng dụng 4/11 mẫu cũ. Giờ Lành giữ đồng hồ chọn lễ, Phong Thư giản lược bìa và dùng album tem, Mâm Quả chuyển trọng tâm sang ảnh đôi và lịch đón khách, Biển Sớm dẫn đường theo từng điểm hẹn. Bảy mẫu còn lại đang gác theo [đánh giá từng mẫu](reviews/REVIEW-8.md). Bản phác thảo remake trong phòng mẫu chưa thay thế thiệp cũ.
@@ -15,7 +23,7 @@ Mốc code 5c9c12d có 8 mẫu cho khách chọn mới và 7 mẫu giữ trong r
 | Tạp Chí Cưới | Standard | Bố cục biên tập với ảnh ngang, dọc và album ít ảnh. |
 | Thư Tay | Standard | Lời mời dài, cách xưng hô và lối tắt đến lịch lễ. |
 | Biển Sớm | Premium | Chỉ đường theo nhóm khách, nhiều địa điểm và ảnh cưới thật. |
-| Giờ Lành | Premium | Nhịp mở và lựa chọn giờ lễ. Bản thử ba hạng tiếp tục được theo dõi riêng. |
+| Giờ Lành | Premium | Nhịp mở và lựa chọn giờ lễ. So với hai hạng mới ở cùng lịch lễ. |
 | Mâm Quả | Premium | Bìa ảnh đôi, trường hợp thiếu chân dung và đường dẫn theo bên mời. |
 | Phong Thư | Premium | Tên dài trên bìa, cách mở bằng dấu niêm và luồng hồi âm. |
 

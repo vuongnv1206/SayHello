@@ -589,3 +589,27 @@ html[data-motion="lite"] .theme-mam-qua *, html[data-motion="lite"] .theme-mam-q
 }
 /* Lời chúc nằm trong sổ, không che chân dung và giờ lễ. */
 body.theme-mam-qua .sh-loi-noi, body:has(.theme-mam-qua) .sh-loi-noi { display:none; }
+
+.theme-mam-qua .mq-hen:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.theme-mam-qua #xac-nhan .sh-form { border-block: 3px double #bd9458; padding-block: 24px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-mam-qua .mq-hen {
+      animation: mq-gio linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes mq-gio { from { translate: 0 14px; } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-mam-qua #cam-on img {
+      animation: mq-hop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes mq-hop { from { clip-path: inset(0 16%); } to { clip-path: inset(0); } }
+  }
+}
