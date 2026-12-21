@@ -1,0 +1,1198 @@
+/* Mẫu Đào Xuân v2 — Kiến trúc Sách Mở Hai Mặt (layout: split) */
+:root {
+  --dx-paper: #fbf6ee;
+  --dx-paper-2: #f3e9dc;
+  --dx-card: #fffbf5;
+  --dx-ink: #2a1e1c;
+  --dx-ink-soft: #5b4641;
+  --dx-wood: #2f1f1d;
+  --dx-wood-2: #211513;
+  --dx-accent: #9e4a47;
+  --dx-accent-deep: #7c322f;
+  --dx-blossom: #ebd0c9;
+  --dx-sage: #495a44;
+  --dx-brass: #735629;
+  --dx-line: rgba(42, 30, 28, 0.16);
+  --dx-line-light: rgba(251, 246, 238, 0.22);
+}
+
+.theme-dao-xuan {
+  --dx-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --dx-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --sh-panel: var(--dx-card);
+  --sh-ink: var(--dx-ink);
+
+  background-color: var(--dx-paper);
+  color: var(--dx-ink);
+  font-family: var(--dx-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+.theme-dao-xuan .sh-scene {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--dx-paper);
+  padding: clamp(44px, 6vw, 80px) 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+
+.theme-dao-xuan .sh-scene#thiep {
+  padding-top: clamp(20px, 4vw, 56px);
+}
+
+.theme-dao-xuan .sh-scene#thoi-gian {
+  padding: 0;
+  background-color: var(--dx-wood);
+  border-bottom: none;
+}
+
+.theme-dao-xuan .sh-scene#chuyen-tinh,
+.theme-dao-xuan .sh-scene#xac-nhan,
+.theme-dao-xuan .sh-scene#loi-chuc {
+  background-color: var(--dx-paper-2);
+  background-image: url("art/nen-lua.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.theme-dao-xuan .dx-folio {
+  width: min(680px, 100% - 32px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Reveal chuyển động (.sh-cho / .sh-hien) ---------- */
+.theme-dao-xuan .sh-scene .dx-r.sh-cho {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(.22, .61, .36, 1) var(--tre, 0ms), transform 0.6s cubic-bezier(.22, .61, .36, 1) var(--tre, 0ms);
+}
+.theme-dao-xuan .sh-scene .dx-r.sh-hien {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Tiêu đề chương đánh số La Mã ---------- */
+.theme-dao-xuan .dx-chap {
+  margin-bottom: clamp(24px, 4vw, 38px);
+}
+.theme-dao-xuan .dx-chap-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.theme-dao-xuan .dx-roman {
+  font-family: var(--dx-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dx-accent-deep);
+  min-width: 24px;
+}
+.theme-dao-xuan .dx-chap-line {
+  width: 34px;
+  height: 1px;
+  background-color: var(--dx-brass);
+  opacity: 0.65;
+}
+.theme-dao-xuan .dx-kicker {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dx-sage);
+  font-weight: 500;
+  margin: 0;
+}
+.theme-dao-xuan .dx-chap h2 {
+  font-family: var(--dx-serif);
+  font-size: clamp(30px, 4.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--dx-ink);
+  margin: 0;
+}
+.theme-dao-xuan .dx-chap-light .dx-roman,
+.theme-dao-xuan .dx-chap-light .dx-kicker {
+  color: var(--dx-blossom);
+}
+.theme-dao-xuan .dx-chap-light h2 {
+  color: var(--dx-paper);
+}
+
+/* ---------- 1. Bìa: Hai cánh cửa chớp gỗ Hà Nội mở bản lề 3D ---------- */
+.theme-dao-xuan .dx-gate {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px 16px;
+  background-color: var(--dx-wood);
+  perspective: 1400px;
+}
+.theme-dao-xuan .dx-gate-back {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.06);
+  transition: transform 0.8s cubic-bezier(.22, .61, .36, 1);
+  z-index: 0;
+}
+.theme-dao-xuan .dx-gate-back-plain {
+  background-color: var(--dx-paper-2);
+}
+.theme-dao-xuan .dx-gate.is-opening .dx-gate-back {
+  transform: scale(1);
+}
+
+.theme-dao-xuan .dx-doors {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 2;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.theme-dao-xuan .dx-door {
+  position: relative;
+  height: 100%;
+  background-color: var(--dx-paper);
+  background-image: url("art/nen-lua.webp");
+  background-size: cover;
+  box-shadow: inset 0 0 0 14px var(--dx-paper-2), inset 0 0 0 15px rgba(115, 86, 41, 0.32);
+  transition: transform 0.8s cubic-bezier(.22, .61, .36, 1), opacity 0.6s ease 0.25s;
+}
+.theme-dao-xuan .dx-door-l {
+  transform-origin: left center;
+  border-right: 1px solid rgba(115, 86, 41, 0.42);
+}
+.theme-dao-xuan .dx-door-r {
+  transform-origin: right center;
+  border-left: 1px solid rgba(115, 86, 41, 0.42);
+}
+.theme-dao-xuan .dx-louver {
+  position: absolute;
+  inset: 28px;
+  border: 1px solid rgba(115, 86, 41, 0.22);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 16px,
+    rgba(115, 86, 41, 0.06) 16px 17px
+  );
+}
+.theme-dao-xuan .dx-gate.is-opening .dx-door-l {
+  transform: rotateY(-82deg);
+  opacity: 0.2;
+}
+.theme-dao-xuan .dx-gate.is-opening .dx-door-r {
+  transform: rotateY(82deg);
+  opacity: 0.2;
+}
+
+.theme-dao-xuan .dx-gate-branch {
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: min(440px, 78vw);
+  aspect-ratio: 16 / 9;
+  background-image: url("art/canh-dao.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right top;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.7s ease;
+}
+.theme-dao-xuan .dx-gate.is-opening .dx-gate-branch {
+  opacity: 0;
+  transform: translate(28px, -18px);
+}
+
+.theme-dao-xuan .dx-gate-plaque {
+  position: relative;
+  z-index: 4;
+  width: min(380px, 88vw);
+  padding: clamp(26px, 5vw, 40px) clamp(20px, 4.5vw, 34px);
+  text-align: center;
+  background-color: var(--dx-card);
+  border: 1px solid rgba(115, 86, 41, 0.44);
+  outline: 1px solid rgba(115, 86, 41, 0.18);
+  outline-offset: -8px;
+  box-shadow: 0 24px 56px rgba(42, 30, 28, 0.16);
+  transition: opacity 0.38s ease, transform 0.5s ease;
+}
+.theme-dao-xuan .dx-gate.is-opening .dx-gate-plaque {
+  opacity: 0;
+  transform: scale(0.94);
+}
+.theme-dao-xuan .dx-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--dx-paper-2);
+  border: 1px solid rgba(158, 74, 71, 0.36);
+  color: var(--dx-accent);
+  margin-bottom: 12px;
+}
+.theme-dao-xuan .dx-gate-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dx-sage);
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+.theme-dao-xuan .dx-gate-names {
+  font-family: var(--dx-serif);
+  font-size: clamp(30px, calc(11vw - var(--dai, 10) * 0.5px), 44px);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--dx-ink);
+  margin: 0 0 14px;
+}
+.theme-dao-xuan .dx-gate-names .dx-n1,
+.theme-dao-xuan .dx-gate-names .dx-n2 {
+  display: block;
+}
+.theme-dao-xuan .dx-gate-names .dx-amp {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.64em;
+  color: var(--dx-accent);
+  margin: 2px 0;
+}
+.theme-dao-xuan .dx-gate-date {
+  font-family: var(--dx-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--dx-brass);
+  margin: 0 0 4px;
+}
+.theme-dao-xuan .dx-gate-meta {
+  font-size: 14px;
+  color: var(--dx-ink-soft);
+  margin: 0 0 22px;
+}
+.theme-dao-xuan .dx-gate-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.theme-dao-xuan .dx-btn-open {
+  min-width: 192px;
+  min-height: 46px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+  font-family: var(--dx-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.theme-dao-xuan .dx-btn-open:hover {
+  background-color: var(--dx-accent-deep);
+}
+.theme-dao-xuan .dx-btn-skip {
+  background: none;
+  border: none;
+  color: var(--dx-ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* ---------- Sân khấu Sách Mở Hai Mặt (Desktop >= 960px) ---------- */
+.theme-dao-xuan .dx-stage {
+  display: none;
+}
+
+.theme-dao-xuan .dx-mob-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  background-color: var(--dx-card);
+  border-bottom: 1px solid var(--dx-line);
+  scrollbar-width: none;
+}
+.theme-dao-xuan .dx-mob-nav::-webkit-scrollbar {
+  display: none;
+}
+.theme-dao-xuan .dx-mob-nav .dx-nav-a {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--dx-ink-soft);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.theme-dao-xuan .dx-mob-nav .dx-nav-a.is-on {
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+}
+
+@media (min-width: 960px) {
+  .theme-dao-xuan .sh-scene {
+    margin-left: 44%;
+    width: 56%;
+  }
+  .theme-dao-xuan .dx-mob-nav,
+  .theme-dao-xuan .dx-mob-arch {
+    display: none;
+  }
+  .theme-dao-xuan .dx-stage {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 44%;
+    height: 100svh;
+    z-index: 10;
+    background-color: var(--dx-wood);
+    color: var(--dx-paper);
+    border-right: 1px solid rgba(115, 86, 41, 0.35);
+    padding: 24px 26px 64px;
+    flex-direction: column;
+  }
+  html.sh-locked .theme-dao-xuan .dx-stage {
+    visibility: hidden;
+  }
+  .theme-dao-xuan .dx-stage-art {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 16px;
+  }
+  .theme-dao-xuan .dx-stage-frame {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    border-radius: 999px 999px 12px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(251, 246, 238, 0.24);
+    background-color: var(--dx-wood-2);
+  }
+  .theme-dao-xuan .dx-stage-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 26%;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 0.65s ease, transform 0.9s ease;
+  }
+  .theme-dao-xuan .dx-stage-slide.is-on {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .theme-dao-xuan .dx-stage-shade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36%;
+    background: linear-gradient(to top, rgba(24, 16, 14, 0.86), transparent);
+    pointer-events: none;
+  }
+  .theme-dao-xuan .dx-stage-caption-bar {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    z-index: 2;
+  }
+  .theme-dao-xuan .dx-stage-num {
+    font-family: var(--dx-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dx-blossom);
+  }
+  .theme-dao-xuan .dx-stage-cap {
+    margin: 0;
+    font-family: var(--dx-serif);
+    font-style: italic;
+    font-size: 16px;
+    color: #fffaf5;
+  }
+  .theme-dao-xuan .dx-stage-foot {
+    flex: 0 0 auto;
+  }
+  .theme-dao-xuan .dx-stage-prog {
+    height: 2px;
+    background-color: rgba(251, 246, 238, 0.18);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .theme-dao-xuan .dx-stage-prog i {
+    display: block;
+    height: 100%;
+    background-color: var(--dx-blossom);
+    transition: width 0.45s ease;
+  }
+  .theme-dao-xuan .dx-stage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .theme-dao-xuan .dx-stage-nav .dx-nav-a {
+    font-size: 13px;
+    color: rgba(251, 246, 238, 0.78);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .theme-dao-xuan .dx-stage-nav .dx-nav-a span {
+    font-family: var(--dx-serif);
+    color: var(--dx-blossom);
+    margin-right: 3px;
+  }
+  .theme-dao-xuan .dx-stage-nav .dx-nav-a.is-on,
+  .theme-dao-xuan .dx-stage-nav .dx-nav-a:hover {
+    color: #fffaf5;
+    border-bottom-color: var(--dx-blossom);
+  }
+}
+
+/* ---------- 2. Chương I: Tờ mời biên tập ---------- */
+.theme-dao-xuan .dx-hero-folio {
+  padding-top: 8px;
+}
+.theme-dao-xuan .dx-hero-branch {
+  position: absolute;
+  top: -28px;
+  right: -24px;
+  width: min(340px, 65vw);
+  aspect-ratio: 16 / 9;
+  background-image: url("art/canh-dao.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right top;
+  pointer-events: none;
+  opacity: 0.92;
+  z-index: 1;
+}
+.theme-dao-xuan .dx-mob-arch {
+  position: relative;
+  margin: 0 auto 16px;
+  max-width: 300px;
+  border-radius: 999px 999px 12px 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  max-height: 220px;
+  border: 1px solid rgba(115, 86, 41, 0.36);
+  background-color: var(--dx-paper-2);
+}
+.theme-dao-xuan .dx-mob-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.theme-dao-xuan .dx-monogram {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background-color: var(--dx-card);
+  border: 1px solid rgba(115, 86, 41, 0.4);
+  padding: 6px 12px;
+  font-family: var(--dx-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dx-accent);
+}
+.theme-dao-xuan .dx-monogram i {
+  font-style: normal;
+  margin: 0 4px;
+  color: var(--dx-brass);
+}
+
+.theme-dao-xuan .dx-hero-editorial {
+  position: relative;
+  z-index: 2;
+}
+.theme-dao-xuan .dx-hero-names {
+  font-family: var(--dx-serif);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 10px 0 22px;
+  color: var(--dx-ink);
+}
+.theme-dao-xuan .dx-hero-names > span {
+  display: block;
+}
+.theme-dao-xuan .dx-hero-names .dx-tu {
+  display: inline;
+}
+.theme-dao-xuan .dx-hero-names .dx-amp {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.56em;
+  color: var(--dx-accent);
+  margin: 2px 0;
+}
+
+.theme-dao-xuan .dx-when-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--dx-line);
+  border-bottom: 1px solid var(--dx-line);
+  margin-bottom: 22px;
+}
+.theme-dao-xuan .dx-when-label {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dx-brass);
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.theme-dao-xuan .dx-when-val {
+  font-family: var(--dx-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--dx-ink);
+  margin: 0;
+}
+.theme-dao-xuan .dx-hero-lunar,
+.theme-dao-xuan .dx-hero-place {
+  font-size: 14px;
+  color: var(--dx-ink-soft);
+  margin: 3px 0 0;
+}
+.theme-dao-xuan .dx-hero-lunar {
+  font-style: italic;
+  color: var(--dx-sage);
+}
+
+.theme-dao-xuan .dx-cd-wrap .sh-cd {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+.theme-dao-xuan .dx-cd-wrap .sh-cd > div {
+  padding: 10px 6px;
+  background-color: var(--dx-card);
+  border: 1px solid var(--dx-line);
+  text-align: center;
+}
+.theme-dao-xuan .dx-cd-wrap .sh-cd b {
+  display: block;
+  font-family: var(--dx-serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dx-accent);
+  line-height: 1.1;
+}
+.theme-dao-xuan .dx-cd-wrap .sh-cd span {
+  font-size: 13px;
+  color: var(--dx-ink-soft);
+  opacity: 1;
+}
+
+.theme-dao-xuan .dx-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.theme-dao-xuan .dx-btn-solid,
+.theme-dao-xuan .dx-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.theme-dao-xuan .dx-btn-solid {
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+}
+.theme-dao-xuan .dx-btn-solid:hover {
+  background-color: var(--dx-accent-deep);
+}
+.theme-dao-xuan .dx-btn-ghost {
+  border: 1px solid var(--dx-accent);
+  color: var(--dx-accent);
+  background-color: transparent;
+}
+
+/* ---------- 3. Chương II: Hai bên gia đình ---------- */
+.theme-dao-xuan .dx-couple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.theme-dao-xuan .dx-person-btn {
+  background-color: var(--dx-card);
+  border: 1px solid var(--dx-line);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-dao-xuan .dx-person-btn:hover,
+.theme-dao-xuan .dx-person-btn:focus-visible {
+  border-color: var(--dx-accent);
+  box-shadow: 0 12px 28px rgba(42, 30, 28, 0.09);
+  outline: none;
+}
+.theme-dao-xuan .dx-portrait {
+  margin: 0 0 14px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--dx-paper-2);
+}
+.theme-dao-xuan .dx-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.theme-dao-xuan .dx-portrait-empty {
+  display: grid;
+  place-items: center;
+  font-family: var(--dx-serif);
+  font-size: 52px;
+  color: var(--dx-accent);
+}
+.theme-dao-xuan .dx-role {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dx-sage);
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+.theme-dao-xuan .dx-person-meta h3 {
+  font-family: var(--dx-serif);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--dx-ink);
+}
+.theme-dao-xuan .dx-family {
+  border-top: 1px solid var(--dx-line);
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--dx-ink-soft);
+}
+.theme-dao-xuan .dx-family p {
+  margin: 2px 0;
+}
+.theme-dao-xuan .dx-family span {
+  color: var(--dx-ink);
+  font-weight: 500;
+}
+
+/* ---------- 4. Chương III: Nhật ký kiểu sổ biên tập ---------- */
+.theme-dao-xuan .dx-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--dx-line);
+}
+.theme-dao-xuan .dx-ledger-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+.theme-dao-xuan .dx-ledger-idx {
+  display: block;
+  font-family: var(--dx-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--dx-accent);
+  line-height: 1;
+}
+.theme-dao-xuan .dx-ledger-date p {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dx-brass);
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+.theme-dao-xuan .dx-ledger-body h3 {
+  font-family: var(--dx-serif);
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--dx-ink);
+}
+.theme-dao-xuan .dx-ledger-body p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--dx-ink-soft);
+}
+
+/* ---------- 5. Chương IV: Thời gian & địa điểm (mực gỗ sâu) ---------- */
+.theme-dao-xuan .dx-dark-band {
+  background-color: var(--dx-wood);
+  color: var(--dx-paper);
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+.theme-dao-xuan .dx-ev-list {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.theme-dao-xuan .dx-ev-card {
+  background-color: var(--dx-card);
+  color: var(--dx-ink);
+  padding: 20px 22px;
+  border: 1px solid rgba(115, 86, 41, 0.35);
+}
+.theme-dao-xuan .dx-ev-card.is-main {
+  border-left: 4px solid var(--dx-accent);
+}
+.theme-dao-xuan .dx-ev-top {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.theme-dao-xuan .dx-ev-time {
+  font-family: var(--dx-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--dx-accent);
+  white-space: nowrap;
+}
+.theme-dao-xuan .dx-ev-card h3 {
+  font-family: var(--dx-serif);
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.theme-dao-xuan .dx-ev-date {
+  font-size: 15px;
+  margin: 0;
+}
+.theme-dao-xuan .dx-ev-lunar {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dx-sage);
+  margin: 2px 0 0;
+}
+.theme-dao-xuan .dx-ev-where {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--dx-line);
+}
+.theme-dao-xuan .dx-ev-venue {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 2px;
+}
+.theme-dao-xuan .dx-ev-addr {
+  font-size: 14px;
+  color: var(--dx-ink-soft);
+  margin: 0;
+}
+.theme-dao-xuan .dx-ev-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.theme-dao-xuan .dx-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--dx-accent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dx-accent);
+  text-decoration: none;
+}
+.theme-dao-xuan .dx-cal-box {
+  background-color: var(--dx-card);
+  color: var(--dx-ink);
+  padding: 22px;
+  border: 1px solid rgba(115, 86, 41, 0.42);
+}
+.theme-dao-xuan .dx-cal-label {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dx-accent);
+  text-align: center;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+/* ---------- 6. Chương V: Băng album vuốt ngang ---------- */
+.theme-dao-xuan .dx-reel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.theme-dao-xuan .dx-reel-head .dx-chap {
+  margin-bottom: 18px;
+}
+.theme-dao-xuan .dx-reel-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.theme-dao-xuan .dx-reel-count {
+  font-family: var(--dx-serif);
+  font-size: 16px;
+  color: var(--dx-brass);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.theme-dao-xuan .dx-reel-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--dx-accent);
+  background-color: var(--dx-card);
+  color: var(--dx-accent);
+  font-size: 16px;
+  cursor: pointer;
+}
+.theme-dao-xuan .dx-reel-arrow:hover {
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+}
+.theme-dao-xuan .dx-reel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+.theme-dao-xuan .dx-reel-item {
+  flex: 0 0 min(82%, 440px);
+  scroll-snap-align: start;
+  margin: 0;
+}
+.theme-dao-xuan .dx-album-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(115, 86, 41, 0.34);
+  background-color: var(--dx-paper-2);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: pointer;
+}
+.theme-dao-xuan .dx-album-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.theme-dao-xuan .dx-album-btn:hover img {
+  transform: scale(1.03);
+}
+.theme-dao-xuan .dx-reel-item figcaption {
+  font-family: var(--dx-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--dx-ink-soft);
+  margin-top: 8px;
+}
+.theme-dao-xuan .dx-reel-item figcaption span {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--dx-accent);
+  margin-right: 6px;
+}
+
+/* ---------- 7. Chương VI: Thư xác nhận ---------- */
+.theme-dao-xuan .dx-letter-sheet {
+  background-color: var(--dx-card);
+  border: 1px solid rgba(115, 86, 41, 0.42);
+  outline: 1px solid rgba(115, 86, 41, 0.16);
+  outline-offset: -8px;
+  padding: clamp(22px, 4.5vw, 36px);
+}
+.theme-dao-xuan .dx-lead {
+  color: var(--dx-ink-soft);
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+.theme-dao-xuan .sh-form {
+  color: var(--dx-ink);
+}
+.theme-dao-xuan .sh-form label,
+.theme-dao-xuan .sh-form legend {
+  color: var(--dx-ink);
+}
+.theme-dao-xuan .sh-form input,
+.theme-dao-xuan .sh-form select,
+.theme-dao-xuan .sh-form textarea {
+  background-color: var(--dx-paper);
+  color: var(--dx-ink);
+  border: 1px solid var(--dx-line);
+  border-radius: 6px;
+  font-family: var(--dx-sans);
+  font-size: 16px;
+}
+.theme-dao-xuan .sh-form input::placeholder,
+.theme-dao-xuan .sh-form textarea::placeholder {
+  color: var(--dx-ink-soft);
+  opacity: 0.9;
+}
+.theme-dao-xuan .sh-form .sh-pick span,
+.theme-dao-xuan .sh-form .sh-choices span,
+.theme-dao-xuan .sh-form .sh-check span,
+.theme-dao-xuan .sh-form label span {
+  background-color: var(--dx-paper);
+  color: var(--dx-ink);
+  border-color: var(--dx-line);
+}
+.theme-dao-xuan .sh-form input:checked + span {
+  background-color: var(--dx-accent) !important;
+  color: #fffaf5 !important;
+  border-color: var(--dx-accent) !important;
+}
+.theme-dao-xuan .sh-form button[type="submit"] {
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 46px;
+}
+
+/* ---------- 8. Chương VII: Mừng cưới ---------- */
+.theme-dao-xuan .dx-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.theme-dao-xuan .dx-gift-card {
+  background-color: var(--dx-card);
+  border: 1px solid rgba(158, 74, 71, 0.34);
+  border-top: 5px solid var(--dx-accent);
+  padding: 24px 20px;
+  text-align: center;
+}
+.theme-dao-xuan .dx-gift-tab {
+  display: inline-block;
+  color: var(--dx-accent);
+  margin-bottom: 8px;
+}
+.theme-dao-xuan .dx-gift-card h3 {
+  font-family: var(--dx-serif);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.theme-dao-xuan .dx-gift-bank p {
+  margin: 2px 0;
+  color: var(--dx-ink-soft);
+  font-size: 15px;
+}
+.theme-dao-xuan .dx-gift-bank strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--dx-ink);
+  margin: 6px 0;
+}
+.theme-dao-xuan .dx-copy-btn {
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--dx-accent);
+  background-color: transparent;
+  color: var(--dx-accent);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.theme-dao-xuan .dx-qr-details {
+  margin-top: 12px;
+}
+.theme-dao-xuan .dx-qr-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--dx-sage);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.theme-dao-xuan .dx-qr-panel img {
+  margin: 10px auto 0;
+  border: 1px solid var(--dx-line);
+  background-color: #fff;
+  padding: 8px;
+}
+
+/* ---------- 9. Chương VIII: Sổ lời chúc ---------- */
+.theme-dao-xuan .dx-wish-stack {
+  display: grid;
+  gap: 20px;
+}
+.theme-dao-xuan .dx-wish-form,
+.theme-dao-xuan .dx-wish-list {
+  background-color: var(--dx-card);
+  border: 1px solid var(--dx-line);
+  padding: 22px;
+}
+
+/* ---------- 10. Chương IX: Lời cảm ơn ---------- */
+.theme-dao-xuan .dx-finale-arch {
+  margin: 0 0 24px;
+  max-width: 340px;
+  border-radius: 999px 999px 12px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(115, 86, 41, 0.36);
+  aspect-ratio: 3 / 4;
+}
+.theme-dao-xuan .dx-finale-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (min-width: 960px) {
+  .theme-dao-xuan .dx-finale-arch {
+    display: none;
+  }
+}
+.theme-dao-xuan .dx-finale-text {
+  font-size: 17px;
+  color: var(--dx-ink-soft);
+  margin: 0 0 20px;
+}
+.theme-dao-xuan .dx-finale-names {
+  font-family: var(--dx-serif);
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 600;
+  color: var(--dx-ink);
+  margin: 0 0 6px;
+}
+.theme-dao-xuan .dx-finale-names i {
+  font-style: italic;
+  color: var(--dx-accent);
+  font-weight: 400;
+}
+.theme-dao-xuan .dx-finale-date {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dx-brass);
+  margin: 0 0 22px;
+}
+.theme-dao-xuan .dx-finale-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.theme-dao-xuan .dx-finale-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--dx-accent);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--dx-accent);
+  text-decoration: none;
+}
+
+/* ---------- Mobile (< 640px) ---------- */
+@media (max-width: 640px) {
+  .theme-dao-xuan .dx-when-strip,
+  .theme-dao-xuan .dx-couple-grid {
+    grid-template-columns: 1fr;
+  }
+  .theme-dao-xuan .dx-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .theme-dao-xuan .dx-finale-arch {
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Ngăn kéo thông tin nhanh (#sh-quick) ---------- */
+.theme-dao-xuan .sh-quick {
+  background-color: var(--dx-card);
+  color: var(--dx-ink);
+  border: 1px solid var(--dx-line);
+}
+.theme-dao-xuan .sh-quick-events li {
+  background-color: var(--dx-paper);
+  border: 1px solid var(--dx-line);
+}
+.theme-dao-xuan .sh-quick a:not(.sh-btn) {
+  color: var(--dx-accent-deep);
+}
+.theme-dao-xuan .sh-quick a.sh-btn {
+  background-color: var(--dx-accent);
+  color: #fffaf5;
+}
+.theme-dao-xuan .sh-quick-btn {
+  background-color: var(--dx-wood);
+  color: var(--dx-paper);
+}
+
+/* ---------- Bản nhẹ (?tier=lite) & giảm chuyển động ---------- */
+html[data-motion="lite"] .theme-dao-xuan *,
+html[data-motion="lite"] .theme-dao-xuan *::before,
+html[data-motion="lite"] .theme-dao-xuan *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="lite"] .theme-dao-xuan .sh-scene .dx-r {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dao-xuan *,
+  .theme-dao-xuan *::before,
+  .theme-dao-xuan *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .theme-dao-xuan .sh-scene .dx-r {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

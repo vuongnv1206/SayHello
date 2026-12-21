@@ -8,6 +8,8 @@ import cuaDongDuongTheme from "../../../../packages/themes/cua-dong-duong/theme.
 import cuaDongDuongDemo from "../../../../packages/themes/cua-dong-duong/demo.json";
 import damSenTheme from "../../../../packages/themes/dam-sen/theme.js";
 import damSenDemo from "../../../../packages/themes/dam-sen/demo.json";
+import daoXuanTheme from "../../../../packages/themes/dao-xuan/theme.js";
+import daoXuanDemo from "../../../../packages/themes/dao-xuan/demo.json";
 import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
 import gioLanhDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import hopNhanTheme from "../../../../packages/themes/hop-nhan/theme.js";
@@ -60,6 +62,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: damSenDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/dam-sen/",
     preview: "/_e/themes/dam-sen/images/xem-truoc.jpg",
+  },
+  "dao-xuan": {
+    id: "dao-xuan",
+    collection: "standard",
+    creator: "Claude",
+    theme: daoXuanTheme as unknown as ThemeSpec,
+    demo: daoXuanDemo as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/dao-xuan/",
+    preview: "/_e/themes/dao-xuan/images/preview.webp",
   },
   "gio-lanh": {
     id: "gio-lanh",

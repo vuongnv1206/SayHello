@@ -22,8 +22,8 @@ test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu h
   const ids = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
   assert.equal(
     sources.filter(source => source.collection.id === 'claude').length,
-    11,
-    'Bộ Claude có đúng 11 mẫu đã duyệt',
+    12,
+    'Bộ Claude có đúng 12 mẫu đã duyệt',
   );
 
   const readme = readFileSync('README.md', 'utf8');

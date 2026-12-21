@@ -7,7 +7,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ```text
 apps/web/              Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/       Bộ máy thiệp (JS thuần, không React)
-packages/themes/       11 mẫu gốc (premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
+packages/themes/       12 mẫu gốc (basic, premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
 packages/standard-kit/ 4 mẫu Standard dùng chung khung bố cục (hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
 packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
@@ -17,13 +17,13 @@ tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts
 docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
 ```
 
-## Mẫu thiệp (15)
+## Mẫu thiệp (16)
 
-Nguồn gồm **11 mẫu** trong `packages/themes/` và **4 mẫu Standard** trong `packages/standard-kit/` (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **12 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
+Nguồn gồm **12 mẫu** trong `packages/themes/` và **4 mẫu Standard** trong `packages/standard-kit/` (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **13 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
 Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-### Đang mở bán (12 lựa chọn từ 10 chủ đề)
+### Đang mở bán (13 lựa chọn từ 11 chủ đề)
 
 | Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
 |---|---|---|---|
@@ -31,6 +31,7 @@ Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **th
 | Thư Tay `thu-tay` | `basic` | Mở phong thư giấy kẻ dòng | `blue`, `garden`, `wine` |
 | Linh Lan `linh-lan` | `basic` | Mở cánh thiệp hoa linh lan | `garden`, `ink`, `wine` |
 | Tạp Chí Cưới `tap-chi-cuoi` | `basic` | Mở bìa tạp chí | `wine`, `ink`, `garden` |
+| Đào Xuân `dao-xuan` | `basic` | Mở cửa chớp giấy dó hai mặt | `giay-do`, `moc-thanh`, `chu-sa` |
 | Giờ Lành · Standard `gio-lanh-standard` | `basic` | Mở tờ lời mời giấy sáng | `nang-mat`, `son-tham`, `dao-phai` |
 | Biển Sớm `bien-som` | `premium` | Chạm để mở, sóng quét lên rồi rút | `binh-minh`, `ngoc-bich`, `hoang-hon` |
 | Giờ Lành `gio-lanh` | `premium` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |

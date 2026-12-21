@@ -1,0 +1,133 @@
+{
+  "slug": "demo-dao-xuan",
+  "engagementEvent": {
+    "title": "Lễ ăn hỏi",
+    "date": "2027-02-26T09:00:00+07:00",
+    "venue": "Tư gia nhà gái",
+    "address": "Phường Nhật Tân, Quận Tây Hồ, Hà Nội",
+    "lunar": "Nhằm ngày 21 tháng 1 năm Đinh Mùi"
+  },
+  "groom": {
+    "short": "Quang Huy",
+    "full": "Trần Quang Huy"
+  },
+  "bride": {
+    "short": "Minh Khuê",
+    "full": "Phạm Minh Khuê"
+  },
+  "order": "groom-first",
+  "city": "Hà Nội",
+  "date": "2027-02-28T17:30:00+07:00",
+  "families": [
+    {
+      "side": "Nhà trai",
+      "father": "Trần Đức Thắng",
+      "mother": "Nguyễn Thị Phương Lan",
+      "address": "Phường Quảng An,\nQuận Tây Hồ, Hà Nội"
+    },
+    {
+      "side": "Nhà gái",
+      "father": "Phạm Hoàng Nam",
+      "mother": "Lê Thu Hà",
+      "address": "Phường Nhật Tân,\nQuận Tây Hồ, Hà Nội"
+    }
+  ],
+  "events": [
+    {
+      "title": "Lễ vu quy",
+      "date": "2027-02-28T07:30:00+07:00",
+      "venue": "Tư gia nhà gái",
+      "address": "Ngõ 399 Âu Cơ, Nhật Tân, Tây Hồ, Hà Nội",
+      "lunar": "Nhằm ngày 23 tháng 1 năm Đinh Mùi"
+    },
+    {
+      "title": "Lễ thành hôn",
+      "date": "2027-02-28T09:30:00+07:00",
+      "venue": "Tư gia nhà trai",
+      "address": "Phố Đặng Thai Mai, Quảng An, Tây Hồ, Hà Nội",
+      "lunar": "Nhằm ngày 23 tháng 1 năm Đinh Mùi"
+    },
+    {
+      "title": "Tiệc cưới",
+      "date": "2027-02-28T17:30:00+07:00",
+      "venue": "Nhà vườn Vườn Đào",
+      "address": "268 Lạc Long Quân, Tây Hồ, Hà Nội",
+      "main": true,
+      "lunar": "Nhằm ngày 23 tháng 1 năm Đinh Mùi"
+    }
+  ],
+  "places": [
+    {
+      "label": "Tiệc cưới",
+      "address": "268 Lạc Long Quân, Tây Hồ, Hà Nội"
+    },
+    {
+      "label": "Lễ vu quy",
+      "address": "Ngõ 399 Âu Cơ, Nhật Tân, Tây Hồ, Hà Nội"
+    },
+    {
+      "label": "Lễ thành hôn",
+      "address": "Phố Đặng Thai Mai, Quảng An, Tây Hồ, Hà Nội"
+    }
+  ],
+  "story": [
+    {
+      "date": "Xuân 2023",
+      "title": "Buổi gặp bên vườn đào",
+      "text": "Hai đứa quen nhau trong một buổi sáng dạo phố Quảng An, khi hàng đào phai vừa chớm nụ sau cơn mưa phùn tháng Giêng."
+    },
+    {
+      "date": "Thu 2025",
+      "title": "Chén trà đầu tiên thưa chuyện",
+      "text": "Giữa hương cốm mới và tiếng gió hồ Tây, đôi bên gia đình ngồi lại bên nhau, gửi lời chúc cho một chặng đường dài."
+    },
+    {
+      "date": "Xuân 2027",
+      "title": "Về chung một mái nhà",
+      "text": "Đúng mùa hoa đào trở lại Nhật Tân, chúng tôi chọn ngày lành để mời người thân, bạn bè tới chung vui ngày cưới."
+    }
+  ],
+  "images": {
+    "hero": "images/hero.webp",
+    "groom": "images/groom.webp",
+    "bride": "images/bride.webp",
+    "thanks": "images/thanks.webp",
+    "album": [
+      "images/tea.webp",
+      "images/walk.webp",
+      "images/still.webp"
+    ],
+    "captions": [
+      "Chén trà ấm ngày dạm ngõ",
+      "Lối đá cũ dưới tán đào phai",
+      "Góc bàn gỗ và nhánh xuân"
+    ],
+    "preview": "images/preview.webp"
+  },
+  "music": "/assets/music/binh-minh.mp3",
+  "accounts": [
+    {
+      "who": "Chú rể",
+      "bank": "Vietcombank",
+      "bankCode": "VCB",
+      "number": "0000000000",
+      "name": "TRAN QUANG HUY"
+    },
+    {
+      "who": "Cô dâu",
+      "bank": "Techcombank",
+      "bankCode": "TCB",
+      "number": "0000000000",
+      "name": "PHAM MINH KHUE"
+    }
+  ],
+  "guestGroups": [
+    {
+      "id": "nha-gai",
+      "label": "Họ nhà gái",
+      "greeting": "Trân trọng kính mời họ nhà gái",
+      "events": [0],
+      "note": "Xe đón họ nhà gái xuất phát lúc 7:00 tại đầu ngõ 399 Âu Cơ."
+    }
+  ]
+}

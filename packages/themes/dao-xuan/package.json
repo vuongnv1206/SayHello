@@ -1,0 +1,14 @@
+{
+  "name": "@sayhello/theme-dao-xuan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mẫu Đào Xuân — thiệp cưới hoa đào Nhật Tân trên giấy dó và bình phong mở xuân",
+  "type": "module",
+  "exports": {
+    ".": "./theme.js",
+    "./demo.json": "./demo.json"
+  },
+  "dependencies": {
+    "@sayhello/engine": "*"
+  }
+}
