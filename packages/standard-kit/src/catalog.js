@@ -1,3 +1,4 @@
+import { buildKeepsake } from './layouts/keepsakes.js';
 import { buildCorrespondence } from './layouts/correspondence.js';
 import { buildEdition } from './layouts/edition.js';
 import { STANDARD_CATALOG } from './collection.js';
@@ -10,6 +11,8 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  journal: () => buildKeepsake(true),
+  route: () => buildKeepsake(false),
   postcard: () => buildCorrespondence(true),
   mono: () => buildCorrespondence(false),
   aodai: () => buildEdition('aodai'),

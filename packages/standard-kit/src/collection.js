@@ -84,7 +84,11 @@ const homeDemo = {...gardenDemo, date:demo.date, city:'Hà Nội',
  {title:'Lễ thành hôn',date:'2027-04-18T09:00:00+07:00',venue:'Tư gia nhà gái',address:'18 Phan Đình Phùng, Hà Nội'},
  {title:'Tiệc cưới',date:'2027-04-18T11:30:00+07:00',venue:'Tư gia nhà trai',address:'44 Lý Thường Kiệt, Hà Nội',main:true},
 ]};
+const linen=palette('linen','Vải lanh','#653344','#814358','#faf4ea','#402831');
+const river=palette('river','Xanh sông','#174b50','#23676b','#f8f7ef','#173b40');
 export const STANDARD_CATALOG = [
+ {id:'so-luu-niem',name:'Sổ Lưu Niệm',layoutId:'journal',tagline:'Lật từng trang ảnh và viết lời chúc vào sổ của hai người.',topic:{...linen,topics:[linen,moss,blue],demo:gardenDemo}},
+ {id:'ban-do-hen-uoc',name:'Bản Đồ Hẹn Ước',layoutId:'route',tagline:'Chọn buổi lễ, tìm đường đến nơi hẹn và hồi âm cho hai nhà.',topic:{...river,topics:[river,clay,fern],demo:editionDemo}},
  {id:'buu-thiep-que-nha',name:'Bưu Thiếp Quê Nhà',layoutId:'postcard',tagline:'Lời mời hai họ, nơi đón khách và những tấm ảnh mang theo ngày về.',topic:{...hometown,topics:[hometown,fern,clay],demo:homeDemo}},
  {id:'den-trang',name:'Đen Trắng',layoutId:'mono',tagline:'Ảnh cưới và tên đôi trên giấy sáng, nhịp đen trắng xuyên suốt lời mời.',topic:{...silverPrint,topics:[silverPrint,carbon,warmPrint],demo:filmDemo}},
   {id:'ao-dai', name:'Áo Dài', layoutId:'aodai', tagline:'Ảnh áo dài và lời mời hai họ, trang trọng như ngày lễ gia tiên.', topic:{...silk,topics:[silk,pearl,moss],demo:aoDemo}},

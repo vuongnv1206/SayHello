@@ -1,5 +1,7 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
+ "so-luu-niem": "sổ ảnh lời chúc lật trang hồi ức",
+ "ban-do-hen-uoc": "đường đi nhiều buổi lễ bản đồ địa điểm",
  "buu-thiep-que-nha": "bưu thiếp quê nhà tư gia gia đình giấy quê lá vườn ngói cũ",
  "den-trang": "đen trắng đơn sắc nhiếp ảnh mực đen bạc ảnh giấy ấm",
   "ao-dai": "áo dài lụa đỏ hai họ gia tiên truyền thống",

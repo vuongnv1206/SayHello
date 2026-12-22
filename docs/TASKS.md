@@ -43,3 +43,34 @@ Duyệt ba mẫu mới bằng ảnh của các đôi khác nhau. Hỏi đôi cư
 Hoàn thiện đợt Áo Dài, Hồng Trắng, Lễ Đường. Lễ Đường dùng hai cánh mở trước ảnh, trục dọc nối nghi lễ, lịch đánh số, album vòm và phần kết cùng trục. Không thêm biểu tượng tôn giáo hoặc nội dung nghi lễ tự bịa. Áo Dài thêm phần lời chúc theo giấy in và chuyển động thông tin mừng cưới. Hồng Trắng giữ nét hoa và chuyển động mềm. Đã xem toàn trang Chromium 320/390/1440, kiểm thử liên quan đạt. Chưa nghiệm thu Safari iOS và Zalo thiết bị thật. Phân khúc vẫn là đề xuất trước khi khách duyệt.
 
 Đợt tiếp theo đã dựng Bưu Thiếp Quê Nhà và Đen Trắng, xem hồ sơ REVIEW-POSTCARD-MONO.md. Tổng 22 lựa chọn từ 20 chủ đề trong mã, còn 10 hướng để đạt 30 chủ đề. Quyết định mới nhất thay các hạng thử nghiệm ở trên. Năm bản gần nhất đều Standard. Tổng 12 Standard, 7 Premium và 3 VIP. Xem AGENTS.md trước đợt tiếp theo.
+
+## Rà soát từ 20 lên 30 chủ đề
+
+Danh mục trong code sau đợt này có 24 lựa chọn, 22 chủ đề nếu hai mẫu mới được duyệt. Có 14 Standard, 7 Premium, 3 VIP và 7 mã lưu trữ. Chưa có dữ liệu chuyển đổi. Đây là thứ tự thử nghiệm theo nhu cầu giả định.
+
+- Sổ Lưu Niệm dành cho khách muốn giữ lời chúc cùng ảnh. So với Thư Tay và Cuộn Phim, khách lật trang, nhảy đến sổ và để lại lời ngay sau album. Bìa mở từ gáy trong 900 ms, trang lật 520 ms, phần cuối đóng lại bằng màu bìa. Khi giảm chuyển động vẫn có nút chuyển và chỉ số trang. Hướng sổ ký tên được chọn thay cho ảnh ghép hoặc thư dài.
+- Bản Đồ Hẹn Ước dành cho nhiều buổi ở nhiều nơi. So với Bưu Thiếp Quê Nhà, lịch tương tác đứng trước hai họ, khách chọn giờ và địa chỉ, mở bản đồ và hồi âm ngay. Chọn danh sách điểm hẹn có chỉ đường, gác bản đồ địa lý tự vẽ và câu chuyện hành trình thiếu dữ liệu. Đường nét trên bìa mở trong 900 ms, nối các ảnh đánh số và trở lại ở cuối. Đây là ký hiệu trang trí. Chỉ liên kết bản đồ sử dụng vị trí thật. Việc xem địa điểm độc lập với xác nhận sẽ tham dự.
+- Hai bản ở Standard. Đã kiểm tra Chromium, lật trang, chọn lễ, nhóm khách một lễ, album, RSVP, mở thông tin mừng cưới và lời chúc demo. Chưa nghiệm thu thiết bị thật. Thử lại với bộ ảnh khách, đặc biệt kích thước ảnh ngang trong sổ.
+
+| Ưu tiên thử cho 8 chỗ còn lại | Điều kiện giữ |
+|---|---|
+| Thiệp Nổi | Mô hình giấy dựng được không gian lễ và mở tiếp vào phần thân. Cần storyboard trước khi chọn VIP. |
+| Thêu Tay | Mũi chỉ tạo chữ, đường nối hai họ và hoàn tất ở chữ ký, làm mới hoàn toàn. |
+| Rừng Thông | Thể hiện được tiệc trên đồi và cách tới nơi, kiểm tra trùng Tiệc Dưới Tán Cây. |
+| Gốm Men Lam | Thử minh họa nét cọ riêng cho từng đoạn, loại nếu chỉ còn viền xanh. |
+| Kính Màu | Ánh sáng dẫn nhịp đọc, thử với nhiều sắc da và nền ảnh. |
+| Voan Lụa | So với Khăn Voan lưu trữ, loại nếu lớp voan chỉ có ở bìa. |
+| Vườn Cam | Ưu tiên thấp vì trùng tiệc vườn. Cần lý do gắn với lễ cưới thực. |
+| Sân Nhà | Dễ trùng Bưu Thiếp Quê Nhà. Nếu trùng, thay bằng hướng báo hỷ riêng cho đôi tổ chức xa quê. |
+
+### Năm chủ đề đã có Standard
+
+Giữ nguyên mã và giá các bản hiện tại. Đề xuất dưới đây chưa triển khai, không cộng vào số chủ đề.
+
+| Chủ đề | Hạng đáng thử | Khác biệt phải chứng minh |
+|---|---|---|
+| Lễ Đường | Premium trước, VIP sau | Cùng một trục không gian qua cửa, hàng ghế, nơi làm lễ, bàn ký tên. VIP cần dựng phối cảnh và ánh sáng có chiều sâu, kèm bản tĩnh. |
+| Đen Trắng | Premium | Đôi cưới chọn các cặp ảnh đối thoại, có trang đôi và chú thích, chuyển ảnh giữ điểm nhìn. |
+| Áo Dài | Premium | Hai tà áo định hình bố cục hai gia đình, đường may nối lịch lễ tới lời cảm ơn. So với Thêu Tay trước khi tách sản phẩm. |
+| Bưu Thiếp Quê Nhà | Có điều kiện | Ảnh và ghi chú thực của từng nhà. Gộp nếu chỉ thêm chỉ đường giống Bản Đồ Hẹn Ước. |
+| Hồng Trắng | Giữ Standard | Cần bộ minh họa hoa riêng có ý nghĩa gắn với đôi cưới trước khi thử thêm hạng. |
