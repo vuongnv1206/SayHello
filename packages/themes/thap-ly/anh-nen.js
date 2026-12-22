@@ -1,3 +1,4 @@
+import {withPages} from '../../standard-kit/src/editions/pages.js';
 import {html,parts} from '@sayhello/engine';
 import original from './da-yen.js';
 
@@ -48,5 +49,5 @@ const wrap = s => {
     default:return s;
   }
 };
-export default {...original,id:'da-yen-anh-nen',name:'Dạ Yến · Ánh nến',tier:'premium',
- tagline:'Từ ngọn nến đầu tiên đến lời hẹn tại bàn tiệc.', scenes:original.scenes.map(wrap)};
+export default withPages({...original,id:'da-yen-anh-nen',name:'Dạ Yến · Ánh nến',tier:'premium',
+ tagline:'Từ ngọn nến đầu tiên đến lời hẹn tại bàn tiệc.', scenes:original.scenes.map(wrap)});

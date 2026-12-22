@@ -17,7 +17,7 @@ function door(side) {
 }
 export default edition(base,'hong-thiep-song-hy','Hồng Thiệp · Song Hỷ','premium',{
   bia:{render:ctx=>html`<div class="two-leaves">${door('left')}${door('right')}${scene(base,'bia').render(ctx)}</div>`},
-  album:{render:ctx=>prints(chiaAnh(ctx).album,'Ảnh ngày chung đôi'),mount:bindPrints},
+  album:{render:ctx=>prints(chiaAnh(ctx).album,ctx.texts.albumTitle || 'Ảnh cưới'),mount:bindPrints},
   rsvp:{render:ctx=>html`<div class="reply-leaf">${tickets(ctx)}${scene(base,'rsvp').render(ctx)}</div>`},
   'cam-on':{render:ctx=>html`<div class="two-leaves">${door('left')}${door('right')}${scene(base,'cam-on').render(ctx)}</div>`}
 },{gateMs:1240,moment:{...base.moment,id:'double-leaf',durationMs:1200,verbLabel:'Mở hai cánh hồng thiệp'}});

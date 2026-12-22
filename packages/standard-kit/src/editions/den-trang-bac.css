@@ -1,20 +1,20 @@
 @import "../layouts/mono.css";
 @import "./shared.css";
-.proof-cover .mono-front{background:#171716;padding:16px 7%}
+.proof-cover .mono-front{background:#f7f3ea;padding:16px 7%}
 .proof-cover .mono-front img{max-height:45svh;object-fit:contain}
 .proof-cover .ed-front{border-inline:1px solid var(--rule)}
 .sh-scene .ed-photo img,.sh-gate .ed-photo img,.darkroom img{filter:grayscale(1) contrast(1.07)}
 .exposure{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px;font:16px var(--roman)}
-.exposure input{width:min(36vw,220px);height:44px;accent-color:#d6c7aa;cursor:ew-resize}
+.exposure input{width:min(36vw,220px);height:44px;accent-color:#875e4e;cursor:ew-resize}
 .darkroom .rail figure img{grid-area:1/1}
 .darkroom img.silver-print{pointer-events:none;filter:none;clip-path:inset(0 calc(100% - var(--exposed,0%)) 0 0)}
-.darkroom{background:#151515;color:#f4f1e9;text-align:center;padding-bottom:48px}
+.darkroom{background:#f3ede3;color:#51443f;text-align:center;padding-bottom:48px}
 .darkroom .folio{padding-bottom:0}
 .darkroom .folio h2{font-style:italic}
-.colour{font:18px var(--roman);padding:13px 24px;min-height:48px;background:transparent;color:inherit;border:1px solid #fffa;cursor:pointer}
-.darkroom .rail figure{padding:8px;background:#f6f1e6}
+.colour{font:18px var(--roman);padding:13px 24px;min-height:48px;background:transparent;color:inherit;border:1px solid #a89380;cursor:pointer}
+.darkroom .rail figure{padding:8px;background:#fffdf8}
 .ed-pair .ed-photo{border:8px solid #fff}
-.ed-end{background:#151515;color:#f9f9f5}
+.ed-end{background:#f3ede3;color:#51443f}
 .ed-end .ed-photo{border:9px solid #fff}
 #luu-but .sh-wish{padding-block:28px;border-top:1px solid}
 @media(prefers-reduced-motion:no-preference){
@@ -22,3 +22,10 @@
  html:not([data-motion=lite]) .is-open .mono-front img{animation:negative .55s both}
  @keyframes negative{to{filter:grayscale(1) brightness(2.5);scale:1.05}}
 }
+body.sh{--sk-deep:#6b5045;--sk-bg:#fffdf8;--sk-ink:#423933;--sk-accent:#805841;--sh-accent:#805841}
+.ed-page:has([data-sh="rsvp"]){background:#f3ede3;color:#423933;--sh-soft:#af948b;--rule:#b19a87;--sh-ink:#423933;--sh-muted:#69584e;--sh-accent:#795341;--sh-accent-ink:#fff}
+.ed-page:has([data-sh="rsvp"]) .sh-form{color:#423933}
+.ed-page:has([data-sh="rsvp"]) .sh-form :is(input:not([type=radio],[type=checkbox]),textarea,select){color:#423933;background:#fffdf8}
+.ed-page:has([data-sh="rsvp"]) .sh-form :is(input,textarea)::placeholder{color:#69584e}
+.ed-page:has([data-sh="rsvp"]) .sh-btn,.ed-front button{background:#795341;color:white}
+.wedding-print img{filter:grayscale(1) sepia(.12)}

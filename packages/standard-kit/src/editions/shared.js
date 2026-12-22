@@ -1,10 +1,12 @@
+import {pictures} from '../layouts/edition.js';
+import {withPages} from './pages.js';
 import {html,parts} from '@sayhello/engine';
 import {gioCua,ngayDu,renderEvents,renderCountdownAndCal} from '../helpers.js';
 
 // Only override the scenes with edition-specific art or mechanics.
 export function edition(base,id,name,tier,changes,extras={}) {
-  return {...base,id,name,tier,...extras,
-    scenes:base.scenes.map(s=>({...s,...changes[s.id]}))};
+  return withPages({...base,id,name,tier,...extras,
+    scenes:base.scenes.map(s=>({...s,...changes[s.id]}))});
 }
 export function scene(base,id) {
   return base.scenes.find(s=>s.id===id);
@@ -66,4 +68,9 @@ export function bindPrints(el,ctx,onChange) {
     if(step)select(Math.min(rail.children.length-1,Math.max(0,Math.round(rail.scrollLeft/step))));
   },{passive:true});
   select(0);
+}
+
+export function coverFirst(ctx,style){
+  const {hero,album}=pictures(ctx,style);
+  return album.includes(hero)?[hero,...album.filter(src=>src!==hero)]:album;
 }

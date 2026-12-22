@@ -26,3 +26,22 @@ for(const [id,source] of editions){
   })
  }
 }
+
+for(const [id,source] of editions){
+ test(id+' / personal pages',async()=>{
+  const path=customFiles.get(id)||'standard-kit/src/editions/'+id
+  const theme=(await import('../packages/'+path+'.js')).default
+  const data=structuredClone(STANDARD_DEMOS[source]||JSON.parse(readFileSync(source,'utf8')))
+  const render=()=>renderDocument(theme,data,{themeUrl:'/editions/'+id+'/'})
+  data.images={album:[]}
+  data.story=[]
+  assert.doesNotMatch(render(),/id="(?:ky-niem|anh-doi)"/)
+  data.story=[{title:'Kỷ niệm của chúng mình',text:'Chiều tháng tư <b>năm ấy</b>'}]
+  assert.match(render(),/Chiều tháng tư &lt;b&gt;/)
+  data.images.album=Array.from({length:9},(_,i)=>'/photo-'+i+'.webp')
+  const page=render()
+  assert.match(page,/id="ky-niem"/)
+  assert.match(page,/id="anh-doi"/)
+  assert.doesNotMatch(page,/Hẹn nhau dưới tán cây/)
+ })
+}

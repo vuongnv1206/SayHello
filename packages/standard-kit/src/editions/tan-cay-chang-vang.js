@@ -1,6 +1,6 @@
 import {html} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
-import {pictures} from '../layouts/edition.js';
+import {coverFirst} from './shared.js';
 import {edition,scene,prints,bindPrints} from './shared.js';
 const base=STANDARD_THEMES['tiec-duoi-tan-cay'];
 function garland(){
@@ -21,7 +21,7 @@ export default edition(base,'tan-cay-chang-vang','Dưới Tán Cây · Chạng v
    render:ctx=>html`<div class="grove">${eventScene.render(ctx)}
    </div>`
  },
- album:{render:ctx=>html`<div class="twilight">${garland()}${prints(pictures(ctx,'canopy').album,'Dưới tán cây')}</div>`,mount:bindPrints},
+ album:{render:ctx=>html`<div class="twilight">${garland()}${prints(coverFirst(ctx,'canopy'),ctx.texts.albumTitle || 'Ảnh cưới')}</div>`,mount:bindPrints},
  rsvp:{render:ctx=>html`<div class="terrace">${garland()}${reception.render(ctx)}</div>`},
  'cam-on':{render:ctx=>html`<div class="nightfall">${garland()}${scene(base,'cam-on').render(ctx)}</div>`}
 });

@@ -49,6 +49,10 @@ mkdirSync(OUT, { recursive: true });
 copy(join(PKG, 'engine', 'src'), join(OUT, 'engine'));
 if (existsSync(join(PKG, 'standard-kit', 'src'))) {
   copy(join(PKG, 'standard-kit', 'src'), join(OUT, 'standard-kit'));
+  // Same relative module path for cross-theme imports in Node and browser previews.
+  const bridge = join(OUT, 'standard-kit', 'src', 'editions');
+  mkdirSync(bridge, { recursive: true });
+  writeFileSync(join(bridge, 'pages.js'), "export {withPages} from '../../editions/pages.js';\n");
 }
 if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
   copy(join(PKG, 'standard-kit', 'assets'), join(OUT, 'standard-kit', 'assets'));

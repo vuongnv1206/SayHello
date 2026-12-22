@@ -26,3 +26,7 @@ Mở cửa sổ khác chạy `node tests/editions-review.mjs`. Mở test-results
 Đã xem trang dài, khung hình mở và video cuộn đồng thời hai nhóm bốn thiệp trên Chromium. Video ghép từ ảnh chụp để so bố cục, được ghi trước khi thêm thanh kéo Đen Trắng. Dùng bản chạy để đánh giá tốc độ. Kiểm tra tự động gồm mở, album hoặc mục lục, gửi RSVP và lời chúc demo, giảm chuyển động ở 390 px, tên dài và dữ liệu trống ở 320 px, hai ảnh ở 1440 px.
 
 Ưu tiên thử cùng cặp đôi ở Cuộn Phim và Đen Trắng. So phần hồi âm và sổ chúc của Hồng Thiệp với bản gốc vì còn dùng chung cấu trúc. Đối chiếu Đầm Sen với v2 khi tắt chuyển động. Chưa nghiệm thu khách hàng, thiết bị thật, Zalo hoặc ghi dữ liệu production. Trước khi bán cần duyệt ảnh, hạng, poster, bộ lọc và luồng tạo thiệp.
+
+### Điều chỉnh ảnh và độ dài
+
+Tám bản 3–10 có thêm hai vị trí dàn ảnh, dùng chú thích và dữ liệu story nếu có. Mỗi trang ảnh chỉ hiện khi có đủ ảnh riêng. Trang kỷ niệm có thể chỉ có nội dung khách viết. Tạp Chí Cưới dùng bộ sunrise và tranh tĩnh vật thay cho bộ giay-nga. Đen Trắng chuyển nền giấy ngà, giữ thanh kéo ảnh. Đã bỏ cách đặt tiêu đề theo chủ đề trong nội dung mời. Xem AGENTS.md. Đợt tiếp theo cần thử ảnh khách theo từng tỷ lệ và kiểm tra các trang ít ảnh trên điện thoại thật.

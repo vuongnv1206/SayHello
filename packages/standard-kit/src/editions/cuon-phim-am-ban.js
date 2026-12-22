@@ -1,12 +1,12 @@
 import {html} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
-import {pictures} from '../layouts/edition.js';
+import {coverFirst} from './shared.js';
 import {edition,scene,prints,bindPrints} from './shared.js';
 const base=STANDARD_THEMES['cuon-phim'];
-const reel=ctx=>pictures(ctx,'film').album;
+const reel=ctx=>coverFirst(ctx,'film');
 export default edition(base,'cuon-phim-am-ban','Cuộn Phim · Bản in','premium',{
   album:{
-    render:ctx=>html`<div class="negative">${prints(reel(ctx),'Những thước phim')}
+    render:ctx=>html`<div class="negative">${prints(reel(ctx),ctx.texts.albumTitle || 'Ảnh cưới')}
        <div class="frame-number"><output aria-live="polite"></output>
        <button data-choose type="button">Chọn làm ảnh kết</button></div>
     </div>`,

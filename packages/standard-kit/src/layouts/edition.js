@@ -119,11 +119,11 @@ export function buildEdition(style) {
       ${aisle && id === 'rsvp' && ctx.main ? html`<p class="ed-note" data-ev="${ctx.events.indexOf(ctx.main)}">${ctx.main.venue}<br>${gioCua(ctx.main.date)} · ${date(ctx)}</p>` : ''}
       ${render(ctx)}</div>`,
   });
-  const album = section('album',film ? 'Những thước phim' : 'Album ảnh cưới',ctx => html`
+  const album = section('album','Album ảnh cưới',ctx => html`
     <div class="ed-album" data-album-layout="editorial">
       ${pictures(ctx, style).album.map((src,i) => photo(src,'Ảnh cưới '+(i+1),'ed-in',ctx.captions[ctx.album.indexOf(src)] || (film ? index(i) : '')))}
     </div>`, {provides:['album'],when:ctx=>pictures(ctx, style).album.length>0});
-  const schedule = section('su-kien',aisle ? 'Ngày thành hôn' : garden ? 'Hẹn nhau dưới tán cây' : 'Lịch cưới',ctx => html`
+  const schedule = section('su-kien',aisle ? 'Ngày thành hôn' : 'Lịch cưới',ctx => html`
     ${renderEvents(ctx,'ed')}
     <div data-ev="${ctx.events.indexOf(ctx.main)}">${renderCountdownAndCal(ctx,'ed')}</div>`,
     {provides:['when','where','map','countdown']});

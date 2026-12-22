@@ -1,13 +1,13 @@
 import {html} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
-import {pictures} from '../layouts/edition.js';
+import {coverFirst} from './shared.js';
 import {edition,scene,prints,bindPrints} from './shared.js';
 const base=STANDARD_THEMES['den-trang'];
 export default edition(base,'den-trang-bac','Đen Trắng · Bạc ảnh','premium',{
   bia:{render:ctx=>html`<div class="proof-cover">${scene(base,'bia').render(ctx)}</div>`},
   album:{
     render:ctx=>html`<div class="darkroom">
-      ${prints(pictures(ctx,'mono').album,'Chân dung ngày cưới')}
+      ${prints(coverFirst(ctx,'mono'),ctx.texts.albumTitle || 'Ảnh cưới')}
       <label class="exposure">Đen trắng <input type="range" min="0" max="100" value="0"
         aria-label="Phần ảnh hiện màu gốc"> Màu gốc</label>
       <button class="colour" type="button" aria-pressed="false">Xem ảnh màu</button>

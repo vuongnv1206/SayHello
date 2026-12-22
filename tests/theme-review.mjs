@@ -100,10 +100,33 @@ const server = http.createServer((req,res) => {
   if (match && entries.has(match[1])) {
     const {id, theme, demo} = entries.get(match[1]);
     const data = structuredClone(demo);
+    if(id==='tap-chi-an-pham'){
+      const pic=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';
+      data.images={hero:pic(1),preview:pic(1),bride:pic(5),groom:pic(4),thanks:pic(6),album:[3,7,8,2].map(pic)};
+    }
+    if(id==='da-yen-anh-nen'||id==='dam-sen-mat-ho'){
+      data.images.album.push(...['street','gate','table'].map(k=>'/_e/standard-kit/assets/'+k+'.webp').filter(src=>!data.images.album.includes(src)));
+    }
+    if(editions.has(id)){
+      // The additional stills are preview fixtures only. Never substitute them for guest photos.
+      const coast=n=>'/_e/themes/bien-som/images/coast/'+n+'.webp';
+      const home=n=>'/_e/themes/dao-xuan/images/'+n+'.webp';
+      const sun=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';
+      const kit=n=>'/_e/standard-kit/assets/'+n+'.webp';
+      const details={
+        'tap-chi-an-pham':[kit('table'),home('still'),kit('street')],
+        'hong-thiep-song-hy':[sun(7),sun(8),home('still')],
+        'tan-cay-chang-vang':[sun(7),kit('table'),sun(8)],
+        'da-yen-anh-nen':[sun(7),sun(8),home('still')],
+        'dam-sen-mat-ho':[sun(2),sun(7),sun(8)],
+      };
+      const album=data.images.album;
+      data.images.album=[album[0],...(details[id]||['sail','walk','dinner'].map(coast)),...album.slice(1)];
+    }
     const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
     // Internal comparison only. Keep this synthetic photo set out of published demos.
-    if (fixture === 'common' || (id === 'tap-chi-an-pham' && !fixture)) {
+    if (fixture === 'common') {
       const photo = key => '/assets/anh-cuoi/giay-nga/giay-nga-' + key + '.webp';
       data.images = {
         hero: photo('hero'), preview: photo('hero'), bride: photo('bride'),

@@ -55,3 +55,10 @@ Phản hồi về album và bìa Lễ Đường, Thiệp Nổi. Ưu tiên dải 
 ## Quyết định danh mục sau đợt rà ảnh chung
 
 Đọc docs/CATALOG-AUDIT.md trước khi đổi danh mục. A giữ, B giữ độc lập làm nhóm phổ biến, C giữ bản hiện tại và thử các hạng riêng khi remake, D tiếp tục lưu trữ. Không dùng đề xuất gộp ban đầu để rút mẫu. Thiệp Nổi thử bản ảnh dựng ở mã riêng, không dùng lại nhà giấy hay bó hoa đặt trên đế.
+
+## Ảnh và lời trong thiệp
+
+- Ảnh minh họa dùng tranh có nét cọ và chất giấy như bộ sunrise của Giờ Lành. Tránh chân dung giả ảnh chụp. Ảnh thật của khách là nội dung chính khi tạo thiệp.
+- Ưu tiên giấy sáng cho nền thiệp. Đen Trắng giữ ảnh đơn sắc và cách đối chiếu màu gốc. Tránh các mảng nền đen lớn.
+- Tên chủ đề dành cho danh mục. Tiêu đề trong thiệp gọi đúng nội dung, chẳng hạn “Lịch cưới”, “Ảnh cưới”. Không tự suy diễn nơi tổ chức hoặc câu chuyện của đôi uyên ương từ tên mẫu.
+- Dành chỗ cho trang ảnh, chú thích và kỷ niệm do khách cung cấp. Bỏ trang trống khi ít ảnh. Rà ảnh lặp liền nhau khi cuộn, kiểm tra với bộ ảnh khác và giữ album dễ vuốt.

@@ -1,0 +1,16 @@
+.wedding-print{max-width:720px;margin:auto;padding:clamp(32px,8vw,78px) 7%;box-sizing:border-box;overflow-wrap:anywhere}
+.wedding-print figure{margin:0}
+.wedding-print img{width:100%;height:auto;max-height:85svh;object-fit:contain;display:block}
+.wedding-print article{max-width:34em;margin:32px auto;text-align:left}
+.wedding-print article p,.wedding-print figcaption{white-space:pre-line;font-size:17px;line-height:1.65;margin:12px 0}
+.wedding-print small{font-size:15px}
+.wedding-print.diptych{display:grid;gap:24px}
+.diptych figure{width:79%}
+.diptych figure+figure{justify-self:end}
+.diptych figure:only-child{width:100%}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  html:not([data-motion=lite]) .wedding-print figure{animation:print-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+  @keyframes print-arrival{from{translate:0 24px;opacity:.5}to{translate:none;opacity:1}}
+ }
+}

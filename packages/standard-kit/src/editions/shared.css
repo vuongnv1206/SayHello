@@ -1,3 +1,4 @@
+@import "./pages.css";
 .folio{max-width:860px;margin:auto;text-align:center;padding:56px 0;overflow:hidden;overflow-wrap:anywhere}
 .folio h2{font:400 clamp(32px,7vw,50px)/1.15 var(--roman,Georgia,serif);margin:0 12px 28px}
 .rail,.contacts{display:flex;position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}

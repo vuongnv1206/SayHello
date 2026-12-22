@@ -1,3 +1,4 @@
+import {withPages} from '../../standard-kit/src/editions/pages.js';
 import { html } from '@sayhello/engine';
 import pond from './v2.js';
 
@@ -100,11 +101,11 @@ function waterGate(scene){
     open.addEventListener('click',()=>water.classList.add('sail'));
   }};
 }
-export default {...pond,id:'dam-sen-mat-ho',name:'Đầm Sen · Mặt hồ',tier:'signature',
+export default withPages({...pond,id:'dam-sen-mat-ho',name:'Đầm Sen · Mặt hồ',tier:'signature',
   tagline:'Mở mặt hồ ban mai, ngắm ảnh đôi phản chiếu trên nước và gửi lời chúc khi lên đèn.',
   scenes:pond.scenes.map(s=>{
     if(s.id==='bia')return waterGate(s);
     if(s.id==='album')return {...s,render:spread,mount:lakeAlbum};
     if(s.id==='cam-on')return {...s,render:c=>html`<div class="afterglow">${s.render(c)}</div>`};
     return s;
-  })};
+  })});

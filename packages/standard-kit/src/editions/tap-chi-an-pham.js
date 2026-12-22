@@ -11,15 +11,17 @@ const wedding=edition(base,'tap-chi-an-pham','Tạp Chí Cưới · Ấn phẩm'
     </nav>`},
   album:{render:ctx=>{
     const {album}=chiaAnh(ctx);
+    // Editorial pages are read vertically. Keep each photograph on exactly one page.
+    const spreadPhotos=album.length>=3?album.filter((_,i)=>i===0||i>=4):album;
     return html`<div class="spreads" data-album-layout="editorial">
       <header><span>${ctx.names.pair}</span><i>Ảnh cưới</i></header>
-      ${album.map((src,i)=>html`<figure class="spread sk-lb-r">
+      ${spreadPhotos.map((src,i)=>html`<figure class="spread sk-lb-r">
         <img src="${src}" alt="${ctx.captions[ctx.album.indexOf(src)] || 'Ảnh cưới '+(i+1)}" loading="lazy">
         <figcaption><i>${String(i+1).padStart(2,'0')}</i> ${ctx.captions[ctx.album.indexOf(src)] || ''}</figcaption>
       </figure>`)}
     </div>`;
   }}
 });
-const order=['bia','mo-man','hai-gia-dinh','album','su-kien','rsvp','mung-cuoi','luu-but','cam-on'];
+const order=['bia','mo-man','hai-gia-dinh','ky-niem','album','su-kien','rsvp','mung-cuoi','anh-doi','luu-but','cam-on'];
 wedding.scenes.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 export default wedding;
