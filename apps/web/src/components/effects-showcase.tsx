@@ -108,7 +108,7 @@ export function EffectsShowcase({
           <div
             onPointerMove={onDepthMove}
             onPointerLeave={() => setDepth({ x: 0, y: 0 })}
-            className="flex flex-col justify-between rounded-[4px] border border-line bg-elevated p-5"
+            className="flex flex-col justify-between rounded-[6px] border border-line bg-elevated p-5"
             style={{ boxShadow: "var(--shadow-card)" }}
           >
             <div>
@@ -119,7 +119,7 @@ export function EffectsShowcase({
                 Rê chuột để thấy chữ nền và khung ảnh chuyển động theo hai lớp riêng.
               </p>
             </div>
-            <div className="relative mt-5 h-36 overflow-hidden rounded-[4px] border border-line bg-gradient-to-br from-[#2B2019] to-[#14100D]">
+            <div className="relative mt-5 h-36 overflow-hidden rounded-[6px] border border-line bg-gradient-to-br from-[#2B2019] to-[#14100D]">
               <div
                 className="absolute inset-0 flex items-center justify-center font-[family-name:var(--font-serif)] text-[32px] italic text-[#E6C28B]/45 transition-transform duration-150 motion-reduce:transition-none"
                 style={{ transform: `translate3d(${(-depth.x * 6).toFixed(1)}px, ${(-depth.y * 6).toFixed(1)}px, 0)` }}
@@ -135,7 +135,7 @@ export function EffectsShowcase({
 
           <div
             onPointerMove={onFoilMove}
-            className="flex flex-col justify-between rounded-[4px] border border-line bg-elevated p-5"
+            className="flex flex-col justify-between rounded-[6px] border border-line bg-elevated p-5"
             style={{ boxShadow: "var(--shadow-card)" }}
           >
             <div>
@@ -147,7 +147,7 @@ export function EffectsShowcase({
               </p>
             </div>
             <div
-              className="mt-5 flex h-36 items-center justify-center rounded-[4px] border border-[#DCA969]/40 text-center"
+              className="mt-5 flex h-36 items-center justify-center rounded-[6px] border border-[#DCA969]/40 text-center"
               style={{
                 background: `radial-gradient(circle 140px at ${foil.x}% ${foil.y}%, rgba(255,232,175,0.36), rgba(217,168,108,0.12) 55%, #1A1410 85%)`,
               }}
@@ -159,7 +159,7 @@ export function EffectsShowcase({
           </div>
 
           <div
-            className="flex flex-col justify-between rounded-[4px] border border-line bg-elevated p-5"
+            className="flex flex-col justify-between rounded-[6px] border border-line bg-elevated p-5"
             style={{ boxShadow: "var(--shadow-card)" }}
           >
             <div className="flex items-start justify-between gap-2">
@@ -177,7 +177,7 @@ export function EffectsShowcase({
                   setStrokes([]);
                   setDraftPath("");
                 }}
-                className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-[4px] border border-line-strong px-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
+                className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-[6px] border border-line-strong px-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
               >
                 Xoá nét
               </button>
@@ -201,7 +201,7 @@ export function EffectsShowcase({
                 activeStroke.current = [];
                 setDraftPath("");
               }}
-              className="mt-4 h-36 w-full cursor-crosshair touch-none rounded-[4px] border border-dashed border-line-strong bg-[#FAF6EE]"
+              className="mt-4 h-36 w-full cursor-crosshair touch-none rounded-[6px] border border-dashed border-line-strong bg-[#FAF6EE]"
             >
               {strokes.map((d, i) => (
                 <path key={i} d={d} fill="none" stroke="#2D2218" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -213,7 +213,7 @@ export function EffectsShowcase({
           </div>
 
           <div
-            className="flex flex-col justify-between rounded-[4px] border border-line bg-elevated p-5"
+            className="flex flex-col justify-between rounded-[6px] border border-line bg-elevated p-5"
             style={{ boxShadow: "var(--shadow-card)" }}
           >
             <div>
@@ -224,12 +224,12 @@ export function EffectsShowcase({
                 Chọn sẵn giây bắt đầu để nhạc vang lên êm ái ngay khi khách mở bìa.
               </p>
             </div>
-            <div className="mt-5 flex h-36 flex-col items-center justify-center gap-3 rounded-[4px] border border-line bg-subtle p-4">
+            <div className="mt-5 flex h-36 flex-col items-center justify-center gap-3 rounded-[6px] border border-line bg-subtle p-4">
               <audio ref={audioRef} src="/assets/music/binh-minh.mp3" preload="none" onEnded={() => setPlaying(false)} />
               <button
                 type="button"
                 onClick={toggleDemoAudio}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
               >
                 {playing ? "❚❚ Tạm dừng" : "▶ Nghe từ 0:15"}
               </button>
@@ -257,7 +257,7 @@ export function EffectsShowcase({
           {TIER_CARDS.map((t) => (
             <div
               key={t.name}
-              className={`flex flex-col justify-between rounded-[4px] border p-6 ${
+              className={`flex flex-col justify-between rounded-[6px] border p-6 ${
                 t.highlight
                   ? "border-accent bg-elevated ring-1 ring-accent/30"
                   : "border-line bg-elevated/80"
@@ -268,7 +268,7 @@ export function EffectsShowcase({
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-[family-name:var(--font-serif)] text-[30px] font-medium text-ink">{t.name}</h3>
                   <span
-                    className={`rounded-[4px] px-3 py-1 text-[13px] font-medium ${
+                    className={`rounded-[6px] px-3 py-1 text-[13px] font-medium ${
                       t.highlight
                         ? "bg-accent text-accent-ink"
                         : "border border-line bg-subtle text-ink-muted"
@@ -291,7 +291,7 @@ export function EffectsShowcase({
               </div>
               <a
                 href="#mau"
-                className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-[4px] text-[14px] font-semibold transition-colors ${
+                className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-[6px] text-[14px] font-semibold transition-colors ${
                   t.highlight
                     ? "bg-accent text-accent-ink hover:bg-accent-hover"
                     : "border border-line-strong bg-subtle/60 text-ink hover:border-accent hover:text-accent"
@@ -328,7 +328,7 @@ export function EffectsShowcase({
             ].map(([q, a]) => (
               <details
                 key={q}
-                className="group rounded-[4px] border border-line bg-elevated p-4 open:border-accent/50"
+                className="group rounded-[6px] border border-line bg-elevated p-4 open:border-accent/50"
               >
                 <summary className="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   <span>{q}</span>

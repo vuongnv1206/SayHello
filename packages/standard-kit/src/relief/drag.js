@@ -15,14 +15,14 @@ export function bindFoldDrag(stage, strip, move, reduced) {
   stage.addEventListener('dragstart', e => e.preventDefault());
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
-    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, threshold:Math.min(70,stage.clientWidth*.17) };
+    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, threshold:Math.min(42,stage.clientWidth*.11) };
   });
   stage.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.active) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
-      if (Math.abs(dx) < Math.abs(dy)*1.2) { drag = null; return; }
+      if (Math.abs(dx) < Math.abs(dy)*1.0) { drag = null; return; }
       stage.setPointerCapture(e.pointerId);
       drag.active = true;
       stage.classList.add('dragging');

@@ -2,52 +2,99 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { NamesProvider, Phone, TryNames } from "@/components/showcase";
 import { EffectsShowcase } from "@/components/effects-showcase";
-import { Gallery, type GalleryItem, type GalleryTag } from "@/components/gallery";
+import { Gallery, type GalleryItem, type WeddingStyle, type ColorTone } from "@/components/gallery";
 import { SiteHeader } from "@/components/site-header";
 import { paymentConfig } from "@/lib/payment";
 import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 import Link from "next/link";
 
-const THEME_TAGS: Record<string, GalleryTag[]> = {
-  "le-duong-premium": ["sang"],
-  "le-duong-vip": ["tuong-tac"],
-  "thiep-noi-anh-vip": ["tuong-tac"],
-  "lich-ban": ["sang","tuong-tac"],
-  "hoa-ep": ["sang"],
-  "so-luu-niem": ["tuong-tac"],
-  "ban-do-hen-uoc": ["sang", "tuong-tac"],
-  "buu-thiep-que-nha": ["truyen-thong", "tuong-tac"],
-  "den-trang-bac": ["sang", "tuong-tac"],
-  "cuon-phim-am-ban": ["sang", "tuong-tac"],
-  "tan-cay-chang-vang": ["sang", "tuong-tac"],
-  "tap-chi-an-pham": ["sang", "tuong-tac"],
-  "den-trang": ["sang", "tuong-tac"],
-  "ao-dai": ["truyen-thong", "tuong-tac"],
-  "hong-trang": ["sang"],
-  "le-duong": ["sang", "tuong-tac"],
-  "bien-som": ["sang", "tuong-tac"],
-  "mam-qua": ["truyen-thong", "tuong-tac"],
-  "da-yen": ["tuong-tac"],
-  "son-mai-vip": ["truyen-thong", "tuong-tac"],
-  "son-mai": ["truyen-thong", "tuong-tac"],
-  "phong-thu": ["sang", "tuong-tac"],
-  "dam-sen-v2": ["sang", "truyen-thong"],
-  "dam-sen": ["sang", "truyen-thong"],
+const THEME_STYLES: Record<string, WeddingStyle[]> = {
+  "le-duong-premium": ["toi-gian", "tiec-toi"],
+  "le-duong-vip": ["tiec-toi"],
+  "thiep-noi-anh-vip": ["tap-chi", "toi-gian"],
+  "thiep-noi-vip": ["tiec-toi"],
+  "lich-ban": ["toi-gian", "tap-chi"],
+  "hoa-ep": ["hoa-la", "toi-gian"],
+  "so-luu-niem": ["toi-gian", "tap-chi"],
+  "ban-do-hen-uoc": ["toi-gian"],
+  "buu-thiep-que-nha": ["truyen-thong"],
+  "den-trang-bac": ["tap-chi", "toi-gian"],
+  "den-trang": ["tap-chi", "toi-gian"],
+  "ao-dai": ["truyen-thong"],
+  "hong-trang": ["hoa-la", "toi-gian"],
+  "le-duong": ["toi-gian"],
+  "trang-nga": ["toi-gian"],
+  "cuon-phim-am-ban": ["tap-chi"],
+  "cuon-phim": ["tap-chi"],
+  "tan-cay-chang-vang": ["hoa-la", "tiec-toi"],
+  "tiec-duoi-tan-cay": ["hoa-la", "tiec-toi"],
   "hong-thiep": ["truyen-thong"],
-  "trang-nga": ["sang"],
-  "cuon-phim": ["sang", "tuong-tac"],
-  "tiec-duoi-tan-cay": ["sang", "tuong-tac"],
-  "thu-tay": ["sang"],
-  "linh-lan": ["sang"],
-  "tap-chi-cuoi": ["sang", "tuong-tac"],
-  "cua-dong-duong": ["truyen-thong", "tuong-tac"],
-  "trau-cau": ["truyen-thong", "tuong-tac"],
-  "thap-ly": ["tuong-tac"],
-  "khan-voan": ["sang", "tuong-tac"],
+  "linh-lan": ["hoa-la", "toi-gian"],
+  "tap-chi-cuoi": ["tap-chi"],
+  "tap-chi-an-pham": ["tap-chi"],
+  "thu-tay": ["toi-gian"],
+  "dao-xuan": ["hoa-la", "truyen-thong"],
   "gio-lanh-standard": ["truyen-thong"],
-  "gio-lanh-nhat-quang": ["truyen-thong", "tuong-tac"],
-  "gio-lanh": ["truyen-thong", "tuong-tac"],
+  "gio-lanh": ["truyen-thong"],
+  "gio-lanh-vip": ["truyen-thong", "tiec-toi"],
+  "gio-lanh-nhat-quang": ["truyen-thong", "tiec-toi"],
+  "bien-som": ["hoa-la", "tap-chi"],
+  "dam-sen-v2": ["truyen-thong", "hoa-la"],
+  "dam-sen": ["truyen-thong", "hoa-la"],
+  "mam-qua": ["truyen-thong"],
+  "phong-thu": ["toi-gian"],
+  "son-mai-vip": ["truyen-thong", "tiec-toi"],
+  "son-mai": ["truyen-thong", "tiec-toi"],
+  "da-yen": ["tiec-toi"],
+  "cua-dong-duong": ["truyen-thong"],
+  "trau-cau": ["truyen-thong", "hoa-la"],
+  "thap-ly": ["tiec-toi"],
+  "khan-voan": ["toi-gian"],
+};
+
+const THEME_TONES: Record<string, ColorTone[]> = {
+  "le-duong-premium": ["trang-kem", "toi-anh-kim"],
+  "le-duong-vip": ["toi-anh-kim", "trang-kem"],
+  "thiep-noi-anh-vip": ["trang-kem", "do-son"],
+  "thiep-noi-vip": ["trang-kem", "toi-anh-kim"],
+  "lich-ban": ["trang-kem", "do-son"],
+  "hoa-ep": ["trang-kem", "hong-phan"],
+  "so-luu-niem": ["trang-kem", "xanh"],
+  "ban-do-hen-uoc": ["xanh", "trang-kem"],
+  "buu-thiep-que-nha": ["trang-kem", "do-son", "xanh"],
+  "den-trang-bac": ["trang-kem", "hong-phan"],
+  "den-trang": ["trang-kem", "toi-anh-kim"],
+  "ao-dai": ["do-son", "trang-kem"],
+  "hong-trang": ["trang-kem", "hong-phan"],
+  "le-duong": ["trang-kem"],
+  "trang-nga": ["trang-kem"],
+  "cuon-phim-am-ban": ["trang-kem", "toi-anh-kim"],
+  "cuon-phim": ["trang-kem"],
+  "tan-cay-chang-vang": ["xanh", "toi-anh-kim"],
+  "tiec-duoi-tan-cay": ["xanh", "toi-anh-kim"],
+  "hong-thiep": ["do-son"],
+  "linh-lan": ["trang-kem", "xanh"],
+  "tap-chi-cuoi": ["trang-kem", "toi-anh-kim"],
+  "tap-chi-an-pham": ["trang-kem", "do-son"],
+  "thu-tay": ["trang-kem"],
+  "dao-xuan": ["hong-phan", "trang-kem"],
+  "gio-lanh-standard": ["do-son", "trang-kem"],
+  "gio-lanh": ["do-son", "toi-anh-kim"],
+  "gio-lanh-vip": ["do-son", "toi-anh-kim"],
+  "gio-lanh-nhat-quang": ["do-son", "toi-anh-kim"],
+  "bien-som": ["xanh", "trang-kem"],
+  "dam-sen-v2": ["hong-phan", "xanh"],
+  "dam-sen": ["hong-phan", "xanh"],
+  "mam-qua": ["do-son"],
+  "phong-thu": ["trang-kem", "xanh"],
+  "son-mai-vip": ["toi-anh-kim", "do-son"],
+  "son-mai": ["toi-anh-kim", "do-son"],
+  "da-yen": ["toi-anh-kim"],
+  "cua-dong-duong": ["xanh", "trang-kem"],
+  "trau-cau": ["xanh", "do-son"],
+  "thap-ly": ["do-son", "toi-anh-kim"],
+  "khan-voan": ["hong-phan", "trang-kem"],
 };
 
 const ORDERED = themeChoices.filter((t) => !t.archived).map((t) => t.entry);
@@ -81,7 +128,8 @@ export default function HomePage() {
     poster: posterOf(entry.id, entry.preview),
     hasAnnounce: Boolean(entry.theme.announce),
     category: (entry.theme.category || "doc-ban") as ThemeCategory,
-    tags: THEME_TAGS[entry.id] || ["truyen-thong"],
+    styles: THEME_STYLES[entry.id] || ["toi-gian"],
+    tones: THEME_TONES[entry.id] || ["trang-kem"],
     variants: getThemeVariants(entry).map((v) => ({
       id: v.id,
       name: v.name || v.id,
@@ -106,13 +154,13 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#mau"
-                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-accent px-7 text-[15px] font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[6px] bg-accent px-7 text-[15px] font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover"
               >
                 Khám phá {ORDERED.length} mẫu thiệp
               </a>
               <Link
                 href="/tao-thiep/"
-                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] border border-line-strong bg-elevated/70 px-7 text-[15px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[6px] border border-line-strong bg-elevated/70 px-7 text-[15px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Tạo thiệp ngay
               </Link>

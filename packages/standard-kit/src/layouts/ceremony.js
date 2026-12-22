@@ -116,6 +116,23 @@ export function buildCeremony(style){
    if(photos.length<2)return;
    const nav=el.querySelector('.browse');
    nav.hidden=false;
+   if(relief){
+     const out=nav.querySelector('output');
+     const prevBtn=document.createElement('button');
+     prevBtn.type='button';
+     prevBtn.className='turn-btn';
+     prevBtn.setAttribute('aria-label','Ảnh trước');
+     prevBtn.textContent='‹';
+     const nextBtn=document.createElement('button');
+     nextBtn.type='button';
+     nextBtn.className='turn-btn';
+     nextBtn.setAttribute('aria-label','Ảnh sau');
+     nextBtn.textContent='›';
+     out.before(prevBtn);
+     out.after(nextBtn);
+     prevBtn.addEventListener('click',()=>move(-1));
+     nextBtn.addEventListener('click',()=>move(1));
+   }
    let active=0;
    const strip=document.createElement('div');
    {
@@ -143,7 +160,7 @@ export function buildCeremony(style){
      const selected=strip.children[active];
      strip.scrollTo({left:selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
      if(paper){
-       photos[active].style.transformOrigin=relief?'center bottom':dir<0?'right':'left';
+       photos[active].style.transformOrigin=relief?'center center':dir<0?'right':'left';
      }
      if(relief){
        const stage=el.querySelector('.ed-album');
@@ -178,7 +195,7 @@ export function buildCeremony(style){
          {duration:300,easing:'ease-in',fill:'forwards'}).onfinish=()=>leaf.remove();
      }
      if(dir&&!ctx.reduced)motion=photos[active].animate([
-       {transform:relief?'perspective(850px) rotateX(39deg) scale(.94)':paper?'perspective(1000px) rotateY('+dir*68+'deg)':vip?'translateX('+Math.sign(dir)*10+'%) scale(.93)':'translateY(10px)',opacity:.2},
+       {transform:relief?'perspective(1100px) rotateY('+Math.sign(dir)*52+'deg) scale(.94)':paper?'perspective(1000px) rotateY('+dir*68+'deg)':vip?'translateX('+Math.sign(dir)*10+'%) scale(.93)':'translateY(10px)',opacity:.2},
        {transform:'none',opacity:1}
      ],{duration:480,delay:paper&&!relief?270:0,fill:'backwards',easing:'ease-out'});
    };

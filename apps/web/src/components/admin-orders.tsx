@@ -50,7 +50,7 @@ export function AdminOrders() {
 
   if (error && !items) {
     return (
-      <p role="alert" className="rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
+      <p role="alert" className="rounded-[6px] border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
         {error}
       </p>
     );
@@ -70,7 +70,7 @@ export function AdminOrders() {
         Quản trị viên: <strong className="font-medium text-ink">{email}</strong>
       </p>
       {error && (
-        <p role="alert" className="mb-4 rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">
+        <p role="alert" className="mb-4 rounded-[6px] border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">
           {error}
         </p>
       )}
@@ -85,7 +85,7 @@ export function AdminOrders() {
                   <span className="font-mono text-[17px] font-semibold text-accent">{order.code}</span>
                   <span className="font-mono text-[13px] text-ink-muted">/t/{order.slug}/</span>
                   {order.promo_code && (
-                    <span className="rounded-[4px] border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[13px] text-accent">
+                    <span className="rounded-[6px] border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[13px] text-accent">
                       {order.promo_code}
                     </span>
                   )}

@@ -20,7 +20,7 @@ function resolveColors(colors) {
 }
 
 // Số hạt: màn rộng (>= 900px) tự thêm hạt và phóng nhẹ để không bị loãng.
-export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction = 'down', count = 16, size = 1 } = {}) {
+export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction = 'down', count = 22, size = 1 } = {}) {
   let layer = null, g = null, raf = 0, parts = [], palette = [], W = 0, H = 0, last = 0, time = 0;
   const up = direction === 'up';
   const ptr = { x: -999, y: -999, t: -1e9 };
@@ -136,8 +136,9 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     document.body.append(layer);
     palette = resolveColors(colors);
     resize();
-    // Ít hạt hơn một chút so với keyframe cũ vì mỗi hạt lớn hơn và có độ sâu; màn rộng thêm hạt
-    const total = W >= 900 ? Math.round(count * 1.8) : count;
+    // Tăng nhẹ mật độ hạt để hoa rơi đầy đặn và tự nhiên hơn; màn rộng thêm hạt
+    const boosted = Math.max(10, Math.round(count * 1.45));
+    const total = W >= 900 ? Math.round(boosted * 1.65) : boosted;
     parts = Array.from({ length: total }, () => make(true, layer.dataset.shape, scaleOf()));
     last = performance.now();
     addEventListener('resize', resize);

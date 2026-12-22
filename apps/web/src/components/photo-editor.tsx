@@ -16,9 +16,9 @@ const slots = [
 ];
 
 const CROP_STYLES: Record<CropMode, string> = {
-  full: "mb-3 max-h-64 max-w-full rounded-[4px] object-contain",
-  portrait: "mb-3 aspect-[3/4] w-44 rounded-[4px] border border-line object-cover object-top",
-  landscape: "mb-3 aspect-[4/3] w-64 max-w-full rounded-[4px] border border-line object-cover object-center",
+  full: "mb-3 max-h-64 max-w-full rounded-[6px] object-contain",
+  portrait: "mb-3 aspect-[3/4] w-44 rounded-[6px] border border-line object-cover object-top",
+  landscape: "mb-3 aspect-[4/3] w-64 max-w-full rounded-[6px] border border-line object-cover object-center",
 };
 
 export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange: () => void }) {
@@ -231,10 +231,10 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
             )}
           </div>
           {cutout && (
-            <div className="mt-3 rounded-[4px] border border-accent/30 bg-black/25 p-2.5">
+            <div className="mt-3 rounded-[6px] border border-accent/30 bg-black/25 p-2.5">
               <p className="mb-1.5 text-[13px] text-accent">Bản tách nền 2.5D sẵn sàng:</p>
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh cutout phục vụ qua API kiểm tra quyền */}
-              <img src={cutout.url} alt={`${name} tách nền`} className="max-h-36 max-w-full rounded-[4px] object-contain" />
+              <img src={cutout.url} alt={`${name} tách nền`} className="max-h-36 max-w-full rounded-[6px] object-contain" />
             </div>
           )}
           {busy === slot && <p role="status" className="mt-2 text-[13px] text-accent">Đang lưu ảnh…</p>}
@@ -252,7 +252,7 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
         <p className="text-[14px] text-ink-muted">
           JPEG, PNG hoặc WebP, tối đa 4 MB mỗi ảnh. Ảnh được lưu ngay sau khi tải lên.
         </p>
-        <div className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Xem trước khung cắt ảnh">
+        <div className="inline-flex items-center gap-1 rounded-[6px] border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Xem trước khung cắt ảnh">
           {(
             [
               ["full", "Toàn ảnh"],
@@ -265,7 +265,7 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
               type="button"
               aria-pressed={cropMode === mode}
               onClick={() => setCropMode(mode)}
-              className={`min-h-[34px] cursor-pointer rounded-[4px] px-2.5 font-medium transition-colors ${
+              className={`min-h-[34px] cursor-pointer rounded-[6px] px-2.5 font-medium transition-colors ${
                 cropMode === mode ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
