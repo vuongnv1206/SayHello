@@ -39,7 +39,7 @@ export function ConfirmLogin() {
   if (!error) {
     return (
       <div className={`${card} flex flex-col items-center py-10 text-center`} role="status">
-        <div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent-soft text-accent">
+        <div className="mb-5 grid h-14 w-14 place-items-center rounded-[4px] border border-accent/30 bg-accent-soft text-accent">
           <span aria-hidden="true" className="h-6 w-6 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
         </div>
         <p className="font-[family-name:var(--font-serif)] text-[26px] leading-tight text-ink">Đang xác thực tài khoản</p>
@@ -50,7 +50,7 @@ export function ConfirmLogin() {
 
   return (
     <div className={card} role="alert">
-      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-danger-border bg-danger-soft text-danger">
+      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-[4px] border border-danger-border bg-danger-soft text-danger">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
           <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -59,7 +59,7 @@ export function ConfirmLogin() {
       <h2 className="font-[family-name:var(--font-serif)] text-[28px] leading-tight text-ink">
         Không thể xác nhận liên kết
       </h2>
-      <p className="mt-2.5 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[15px] leading-relaxed text-danger">
+      <p className="mt-2.5 rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[15px] leading-relaxed text-danger">
         {error}
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">

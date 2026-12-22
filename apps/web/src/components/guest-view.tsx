@@ -15,13 +15,13 @@ const fold = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 function Status({ yes }: { yes: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[13px] font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-0.5 text-[13px] font-medium ${
         yes
           ? "border-accent/40 bg-accent-soft text-accent"
           : "border-line-strong bg-subtle text-ink-muted"
       }`}
     >
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${yes ? "bg-accent" : "bg-ink-soft"}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-[4px] ${yes ? "bg-accent" : "bg-ink-soft"}`} />
       {yes ? "Đến" : "Không đến"}
     </span>
   );
@@ -113,7 +113,7 @@ export function GuestView() {
     return (
       <>
         {back}
-        <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
+        <p role="alert" className="rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
           {error}
         </p>
       </>
@@ -139,7 +139,7 @@ export function GuestView() {
     <>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         {back}
-        <span className="mb-5 inline-flex items-center rounded-lg border border-line bg-subtle/60 px-3 py-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">
+        <span className="mb-5 inline-flex items-center rounded-[4px] border border-line bg-subtle/60 px-3 py-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">
           /t/{slug}/
         </span>
       </div>
@@ -165,14 +165,14 @@ export function GuestView() {
               </h2>
               <p className="mt-1 text-[14px] text-ink-muted">Tính từ các khách đã xác nhận tham dự.</p>
             </div>
-            <div className="inline-flex rounded-full border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Số người mỗi mâm">
+            <div className="inline-flex rounded-[4px] border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Số người mỗi mâm">
               {([6, 10] as const).map((size) => (
                 <button
                   key={size}
                   type="button"
                   aria-pressed={tableSize === size}
                   onClick={() => setTableSize(size)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-medium transition-colors ${
+                  className={`cursor-pointer rounded-[4px] px-3.5 py-1.5 font-medium transition-colors ${
                     tableSize === size ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -258,21 +258,21 @@ export function GuestView() {
                     type="button"
                     aria-label="Xoá tìm kiếm"
                     onClick={() => setQuery("")}
-                    className="mr-1.5 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-white/10 hover:text-ink"
+                    className="mr-1.5 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ink-muted hover:bg-white/10 hover:text-ink"
                   >
                     ×
                   </button>
                 )}
               </div>
 
-              <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-line bg-subtle p-1" role="group" aria-label="Lọc theo tham dự">
+              <div className="inline-flex flex-wrap gap-1.5 rounded-[4px] border border-line bg-subtle p-1" role="group" aria-label="Lọc theo tham dự">
                 {FILTERS.map(([id, text]) => (
                   <button
                     key={id}
                     type="button"
                     aria-pressed={filter === id}
                     onClick={() => setFilter(id)}
-                    className={`inline-flex min-h-[38px] cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-all ${
+                    className={`inline-flex min-h-[38px] cursor-pointer items-center rounded-[4px] px-4 text-[13px] font-medium transition-all ${
                       filter === id
                         ? "bg-accent text-accent-ink shadow-sm"
                         : "text-ink-muted hover:text-ink"
@@ -355,7 +355,7 @@ export function GuestView() {
           )}
         </div>
         {notice && (
-          <p role="alert" className="mt-3 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-[14px] text-danger">
+          <p role="alert" className="mt-3 rounded-[4px] border border-danger-border bg-danger-soft px-4 py-2.5 text-[14px] text-danger">
             {notice}
           </p>
         )}
@@ -369,7 +369,7 @@ export function GuestView() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <b className="text-[16px] font-medium text-ink [overflow-wrap:anywhere]">{w.name}</b>
                     {w.hidden && (
-                      <span className="rounded-full border border-line-strong bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-ink-muted">
+                      <span className="rounded-[4px] border border-line-strong bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-ink-muted">
                         Đang ẩn
                       </span>
                     )}

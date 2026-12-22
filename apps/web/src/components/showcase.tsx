@@ -20,10 +20,15 @@ export function NamesProvider({ children }: { children: ReactNode }) {
 const hasNames = (n: TryNamesState) => Boolean(n.chu.trim() || n.dau.trim() || n.ngay);
 
 // Đường dẫn thiệp xem thử: có tên/ngày khách nhập thì dựng riêng ở /thu/, không thì dùng thiệp mẫu dựng sẵn
-function previewUrl(id: string, names: TryNamesState, announce = false) {
+function previewUrl(id: string, names: TryNamesState, announce = false, variant = "") {
   if (announce) return `/demo/${id}/bao-hy/?k=${encodeURIComponent("Khách mời")}`;
-  if (!hasNames(names)) return `/demo/${id}/?k=${encodeURIComponent("Khách mời")}`;
+  if (!hasNames(names)) {
+    return variant
+      ? `/demo/${id}/${encodeURIComponent(variant)}/?k=${encodeURIComponent("Khách mời")}`
+      : `/demo/${id}/?k=${encodeURIComponent("Khách mời")}`;
+  }
   const query = new URLSearchParams({ k: "Khách mời" });
+  if (variant) query.set("topic", variant);
   for (const [key, value] of Object.entries(names)) if (value.trim()) query.set(key, value.trim());
   return `/thu/${id}/?${query}`;
 }
@@ -118,7 +123,7 @@ function WeddingDatePicker({
         Ngày cưới
       </span>
       <div
-        className={`relative flex min-h-[48px] items-center rounded-xl border transition-all duration-150 ${
+        className={`relative flex min-h-[48px] items-center rounded-[4px] border transition-all duration-150 ${
           open
             ? "border-accent ring-2 ring-[var(--accent-ring)]"
             : "border-line-strong hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]"
@@ -133,7 +138,7 @@ function WeddingDatePicker({
           aria-haspopup="dialog"
           aria-controls={dialogId}
           onClick={toggleOpen}
-          className="flex min-h-[46px] flex-1 cursor-pointer items-center gap-2.5 rounded-xl px-3.5 text-left text-[15px] focus:outline-none"
+          className="flex min-h-[46px] flex-1 cursor-pointer items-center gap-2.5 rounded-[4px] px-3.5 text-left text-[15px] focus:outline-none"
         >
           <svg
             aria-hidden="true"
@@ -157,7 +162,7 @@ function WeddingDatePicker({
               onChange("");
               setOpen(false);
             }}
-            className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+            className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
               <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -177,14 +182,14 @@ function WeddingDatePicker({
           id={dialogId}
           role="dialog"
           aria-label="Lịch chọn ngày cưới"
-          className="absolute right-0 top-full z-40 mt-2 w-[min(320px,calc(100vw-2.5rem))] rounded-2xl border border-line-strong bg-elevated p-4 text-ink shadow-xl"
+          className="absolute right-0 top-full z-40 mt-2 w-[min(320px,calc(100vw-2.5rem))] rounded-[4px] border border-line-strong bg-elevated p-4 text-ink shadow-xl"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <button
               type="button"
               aria-label="Tháng trước"
               onClick={() => shiftMonth(-1)}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-subtle text-ink transition-colors hover:border-accent"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border border-line bg-subtle text-ink transition-colors hover:border-accent"
             >
               ‹
             </button>
@@ -192,7 +197,7 @@ function WeddingDatePicker({
               <span className="font-[family-name:var(--font-serif)] text-[22px] font-medium text-ink">
                 {MONTHS[view.m - 1]}
               </span>
-              <div className="flex items-center rounded-lg border border-line bg-subtle px-1.5 py-0.5 text-[14px] font-medium text-accent tabular-nums">
+              <div className="flex items-center rounded-[4px] border border-line bg-subtle px-1.5 py-0.5 text-[14px] font-medium text-accent tabular-nums">
                 <button
                   type="button"
                   aria-label="Năm trước"
@@ -216,7 +221,7 @@ function WeddingDatePicker({
               type="button"
               aria-label="Tháng sau"
               onClick={() => shiftMonth(1)}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-subtle text-ink transition-colors hover:border-accent"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border border-line bg-subtle text-ink transition-colors hover:border-accent"
             >
               ›
             </button>
@@ -249,7 +254,7 @@ function WeddingDatePicker({
                     setOpen(false);
                     triggerRef.current?.focus();
                   }}
-                  className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-xl text-[14px] transition-colors ${
+                  className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-[4px] text-[14px] transition-colors ${
                     isSelected
                       ? "bg-accent font-semibold text-accent-ink"
                       : isToday
@@ -270,7 +275,7 @@ function WeddingDatePicker({
                 onChange("");
                 setOpen(false);
               }}
-              className="min-h-[40px] cursor-pointer rounded-lg px-3 text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+              className="min-h-[40px] cursor-pointer rounded-[4px] px-3 text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
             >
               Xoá ngày
             </button>
@@ -284,7 +289,7 @@ function WeddingDatePicker({
                 setView({ y: now.getFullYear(), m: now.getMonth() + 1 });
                 setOpen(false);
               }}
-              className="min-h-[40px] cursor-pointer rounded-lg px-3 font-medium text-accent transition-colors hover:bg-accent-soft"
+              className="min-h-[40px] cursor-pointer rounded-[4px] px-3 font-medium text-accent transition-colors hover:bg-accent-soft"
             >
               Hôm nay
             </button>
@@ -313,7 +318,7 @@ function TextControl({
         {label}
       </label>
       <div
-        className="relative flex min-h-[48px] items-center rounded-xl border border-line-strong transition-all duration-150 hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]"
+        className="relative flex min-h-[48px] items-center rounded-[4px] border border-line-strong transition-all duration-150 hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]"
         style={{ background: "var(--surface-input)" }}
       >
         <input
@@ -330,7 +335,7 @@ function TextControl({
             type="button"
             aria-label={`Xoá ${label.toLowerCase()}`}
             onClick={() => onChange("")}
-            className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+            className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
               <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -392,7 +397,7 @@ export function TryNames() {
           <button
             type="button"
             onClick={() => set(EMPTY)}
-            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
+            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
           >
             Đặt lại
           </button>
@@ -412,6 +417,7 @@ export function Phone({
   className = "",
   compact = false,
   announce = false,
+  variant = "",
 }: {
   id: string;
   name: string;
@@ -419,6 +425,7 @@ export function Phone({
   className?: string;
   compact?: boolean;
   announce?: boolean;
+  variant?: string;
 }) {
   const { names } = useContext(NamesContext);
   const [live, setLive] = useState("");
@@ -433,7 +440,7 @@ export function Phone({
     return () => watch.disconnect();
   }, []);
 
-  const targetUrl = previewUrl(id, names, announce);
+  const targetUrl = previewUrl(id, names, announce, variant);
   const needsRefresh = Boolean(live && live !== targetUrl);
 
   return (
@@ -474,7 +481,7 @@ export function Phone({
           <button
             type="button"
             onClick={() => setLive("")}
-            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong bg-elevated px-4 font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong bg-elevated px-4 font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Đóng
           </button>
@@ -482,7 +489,7 @@ export function Phone({
             <button
               type="button"
               onClick={() => setLive(targetUrl)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-accent bg-accent-soft px-4 font-medium text-accent transition-colors hover:bg-accent hover:text-accent-ink"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-accent bg-accent-soft px-4 font-medium text-accent transition-colors hover:bg-accent hover:text-accent-ink"
             >
               Cập nhật tên mới
             </button>
@@ -491,7 +498,7 @@ export function Phone({
             href={targetUrl}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-4 font-medium text-accent-ink transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-[44px] items-center rounded-[4px] bg-accent px-4 font-medium text-accent-ink transition-colors hover:bg-accent-hover"
           >
             Toàn màn hình
           </a>
@@ -502,7 +509,7 @@ export function Phone({
             <button
               type="button"
               onClick={() => setLive(targetUrl)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-elevated px-4 text-[13px] font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[4px] border border-line-strong bg-elevated px-4 text-[13px] font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
             >
               <span aria-hidden="true" className="text-[12px]">▶</span>
               Chạm để xem thử

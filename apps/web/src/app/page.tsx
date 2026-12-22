@@ -100,13 +100,13 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#mau"
-                className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-accent px-7 text-[15px] font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-accent px-7 text-[15px] font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover"
               >
                 Khám phá {ORDERED.length} mẫu thiệp
               </a>
               <Link
                 href="/tao-thiep/"
-                className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-line-strong bg-elevated/70 px-7 text-[15px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] border border-line-strong bg-elevated/70 px-7 text-[15px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Tạo thiệp ngay
               </Link>

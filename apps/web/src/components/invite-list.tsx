@@ -73,7 +73,7 @@ function ActivateDialog({ item, onClose }: { item: Item; onClose: () => void }) 
   }
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="h-kich-hoat" className="m-auto w-[min(94vw,460px)] rounded-2xl border border-line-strong bg-elevated p-6 text-ink shadow-2xl backdrop:bg-black/70">
+    <dialog ref={ref} onClose={onClose} aria-labelledby="h-kich-hoat" className="m-auto w-[min(94vw,460px)] rounded-[4px] border border-line-strong bg-elevated p-6 text-ink shadow-2xl backdrop:bg-black/70">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[13px] font-medium text-accent">Thanh toán từng thiệp</p>
@@ -81,7 +81,7 @@ function ActivateDialog({ item, onClose }: { item: Item; onClose: () => void }) 
         </div>
         <button type="button" onClick={() => ref.current?.close()} className={`${ghost} !px-4 text-[13px]`}>Đóng</button>
       </div>
-      {error && <p role="alert" className="mt-4 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">{error}</p>}
       {loading && !order && (
         <div className="mt-6 flex items-center gap-3 text-[15px] text-ink-muted">
           <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
@@ -91,8 +91,8 @@ function ActivateDialog({ item, onClose }: { item: Item; onClose: () => void }) 
       {order && (
         <div className="mt-4 flex flex-col items-center text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- mã VietQR chuyển khoản */}
-          <img src={order.qrUrl} alt={`Mã VietQR đơn ${order.code}`} width={260} height={320} className="w-[240px] rounded-2xl border border-line bg-white p-2 shadow-md" />
-          <dl className="mt-4 grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-line bg-subtle/70 p-4 text-left text-[14px]">
+          <img src={order.qrUrl} alt={`Mã VietQR đơn ${order.code}`} width={260} height={320} className="w-[240px] rounded-[4px] border border-line bg-white p-2 shadow-md" />
+          <dl className="mt-4 grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[4px] border border-line bg-subtle/70 p-4 text-left text-[14px]">
             <dt className="text-ink-muted">Số tiền</dt>
             <dd className="font-semibold text-accent">
               {vnd(order.amount)}
@@ -168,7 +168,7 @@ function DeleteDialog({ item, onClose, onDeleted }: { item: Item; onClose: () =>
   }
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="h-xoa" className="m-auto w-[min(92vw,460px)] rounded-2xl border border-line-strong bg-elevated p-6 text-ink shadow-2xl backdrop:bg-black/70">
+    <dialog ref={ref} onClose={onClose} aria-labelledby="h-xoa" className="m-auto w-[min(92vw,460px)] rounded-[4px] border border-line-strong bg-elevated p-6 text-ink shadow-2xl backdrop:bg-black/70">
       <form onSubmit={submit}>
         <h2 id="h-xoa" className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-ink">Xoá thiệp</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
@@ -228,7 +228,7 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
 
   if (error) {
     return (
-      <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
+      <p role="alert" className="rounded-[4px] border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
         {error}
       </p>
     );
@@ -246,9 +246,9 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-elevated px-4 py-3.5 shadow-[var(--shadow-card)] sm:px-5">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-line bg-elevated px-4 py-3.5 shadow-[var(--shadow-card)] sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-accent/35 bg-accent-soft text-[15px] font-semibold text-accent">
+          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-[4px] border border-accent/35 bg-accent-soft text-[15px] font-semibold text-accent">
             {initial}
           </span>
           <div className="min-w-0">
@@ -258,14 +258,14 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
         </div>
         <div className="flex items-center gap-2">
           {items.length > 0 && items.length < limit && (
-            <a href="/tao-thiep/" className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover">
+            <a href="/tao-thiep/" className="inline-flex min-h-[44px] items-center rounded-[4px] bg-accent px-4 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover">
               + Tạo thiệp mới
             </a>
           )}
           <button
             type="button"
             onClick={logout}
-            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
+            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
           >
             Đăng xuất
           </button>
@@ -274,7 +274,7 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
 
       {items.length === 0 ? (
         <div className={`${card} py-12 text-center`}>
-          <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent-soft text-accent">
+          <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-[4px] border border-accent/30 bg-accent-soft text-accent">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-7 w-7">
               <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" strokeWidth="1.5" />
               <path d="M8 8.5H16M8 12.5H13M8 16.5H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -302,7 +302,7 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
                       width={600}
                       height={1233}
                       loading="lazy"
-                      className="aspect-[600/1233] w-[96px] shrink-0 self-start rounded-xl border border-line object-cover object-top shadow-md sm:w-[116px]"
+                      className="aspect-[600/1233] w-[96px] shrink-0 self-start rounded-[4px] border border-line object-cover object-top shadow-md sm:w-[116px]"
                     />
                   )}
                   <div className="min-w-0 flex-1">
@@ -312,18 +312,18 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
                       </h2>
                       <div className="flex flex-wrap items-center gap-2">
                         {item.published && item.accepting === false && (
-                          <span className="inline-flex items-center rounded-full border border-danger-border bg-danger-soft px-3 py-1 text-[13px] font-medium text-danger">
+                          <span className="inline-flex items-center rounded-[4px] border border-danger-border bg-danger-soft px-3 py-1 text-[13px] font-medium text-danger">
                             Đã khoá hồi âm
                           </span>
                         )}
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium ${
+                          className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1 text-[13px] font-medium ${
                             item.published
                               ? "border-accent/35 bg-accent-soft text-accent"
                               : "border-line bg-subtle text-ink-muted"
                           }`}
                         >
-                          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${item.published ? "bg-accent" : "bg-ink-soft"}`} />
+                          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-[4px] ${item.published ? "bg-accent" : "bg-ink-soft"}`} />
                           {item.published ? "Đã công khai" : "Chưa công khai"}
                         </span>
                       </div>
@@ -335,15 +335,15 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
                     </p>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
-                      <span className="inline-flex items-center rounded-lg border border-line bg-subtle px-3 py-1 font-medium text-ink">
+                      <span className="inline-flex items-center rounded-[4px] border border-line bg-subtle px-3 py-1 font-medium text-ink">
                         {item.rsvp_count} xác nhận · {item.wish_count} lời chúc
                       </span>
                       {typeof item.views_count === "number" && item.views_count > 0 && (
-                        <span className="inline-flex items-center rounded-lg border border-line bg-subtle px-3 py-1 tabular-nums text-ink-muted">
+                        <span className="inline-flex items-center rounded-[4px] border border-line bg-subtle px-3 py-1 tabular-nums text-ink-muted">
                           {item.views_count.toLocaleString("vi-VN")} lượt mở
                         </span>
                       )}
-                      <span className="inline-flex items-center rounded-lg border border-line bg-elevated px-3 py-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">
+                      <span className="inline-flex items-center rounded-[4px] border border-line bg-elevated px-3 py-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">
                         /t/{item.slug}/
                       </span>
                     </div>
@@ -351,7 +351,7 @@ export function InviteList({ themes, limit, paymentEnabled = false }: { themes: 
                     <div className="mt-5 flex flex-wrap gap-2.5 border-t border-line pt-4">
                       <a
                         href={`/t/${item.slug}/`}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
                       >
                         {item.published ? "Mở thiệp" : "Xem thử"}
                       </a>

@@ -106,12 +106,12 @@ export function LivePreview({
           <p className="text-[15px] font-semibold text-ink">{themeName}</p>
         </div>
         {hasAnnounce && (
-          <div className="inline-flex rounded-full border border-line bg-subtle p-0.5 text-[13px]" role="group" aria-label="Chế độ xem trước">
+          <div className="inline-flex rounded-[4px] border border-line bg-subtle p-0.5 text-[13px]" role="group" aria-label="Chế độ xem trước">
             <button
               type="button"
               aria-pressed={kind === "thiep"}
               onClick={() => { setKind("thiep"); setActive(true); }}
-              className={`min-h-[36px] cursor-pointer rounded-full px-3 font-medium transition-colors ${
+              className={`min-h-[36px] cursor-pointer rounded-[4px] px-3 font-medium transition-colors ${
                 kind === "thiep" ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -121,7 +121,7 @@ export function LivePreview({
               type="button"
               aria-pressed={kind === "bao-hy"}
               onClick={() => { setKind("bao-hy"); setActive(true); }}
-              className={`min-h-[36px] cursor-pointer rounded-full px-3 font-medium transition-colors ${
+              className={`min-h-[36px] cursor-pointer rounded-[4px] px-3 font-medium transition-colors ${
                 kind === "bao-hy" ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -153,14 +153,14 @@ export function LivePreview({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={poster} alt="" className="h-full w-full object-cover object-top opacity-80 transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.03]" />
                 <span className="absolute inset-0 bg-black/35" aria-hidden="true" />
-                <span className="relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink shadow-lg">
+                <span className="relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink shadow-lg">
                   {loading ? "Đang dựng..." : "Bật xem trước"}
                 </span>
               </button>
             )}
             {active && loading && (
               <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-                <span className="rounded-full bg-elevated/95 px-3 py-1 text-[13px] font-medium text-accent shadow">
+                <span className="rounded-[4px] bg-elevated/95 px-3 py-1 text-[13px] font-medium text-accent shadow">
                   Đang cập nhật...
                 </span>
               </div>

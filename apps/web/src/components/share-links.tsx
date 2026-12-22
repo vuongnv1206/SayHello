@@ -99,7 +99,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
     return (
       <div className="mt-3 flex flex-col items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh QR dựng tại chỗ dạng data URL */}
-        <img src={qrImage(link)} alt={`Mã QR thiệp ${name ? `gửi ${name}` : "chung"}`} width={220} height={220} className="rounded-xl bg-white" />
+        <img src={qrImage(link)} alt={`Mã QR thiệp ${name ? `gửi ${name}` : "chung"}`} width={220} height={220} className="rounded-[4px] bg-white" />
         <a className={ghost} href={qrImage(link)} download={`qr-${slug}${name ? `-${names.indexOf(name) + 1}` : ""}.svg`}>Tải mã QR</a>
       </div>
     );
@@ -166,7 +166,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-[16px] font-medium text-ink [overflow-wrap:anywhere]">{name}</p>
                     {group && (
-                      <span className="rounded-full border border-line-strong bg-subtle/70 px-2.5 py-0.5 text-[13px] text-ink-muted">
+                      <span className="rounded-[4px] border border-line-strong bg-subtle/70 px-2.5 py-0.5 text-[13px] text-ink-muted">
                         {group}
                       </span>
                     )}

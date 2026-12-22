@@ -44,20 +44,22 @@ const COLLECTION_LABELS: Record<GalleryItem["collection"], string> = {
 
 export const HANDOFF_STORAGE_KEY = "sayhello:chon-mau";
 
-function buildCreateHref(themeId: string, names: TryNamesState) {
+function buildCreateHref(themeId: string, names: TryNamesState, palette = "") {
   const query = new URLSearchParams({ mau: themeId });
+  if (palette) query.set("mau-sac", palette);
   if (names.chu.trim()) query.set("chu", names.chu.trim());
   if (names.dau.trim()) query.set("dau", names.dau.trim());
   if (names.ngay) query.set("ngay", names.ngay);
   return `/tao-thiep/?${query}`;
 }
 
-function saveHandoff(themeId: string, names: TryNamesState) {
+function saveHandoff(themeId: string, names: TryNamesState, palette = "") {
   try {
     window.sessionStorage.setItem(
       HANDOFF_STORAGE_KEY,
       JSON.stringify({
         mau: themeId,
+        palette,
         chu: names.chu.trim(),
         dau: names.dau.trim(),
         ngay: names.ngay,
@@ -89,7 +91,7 @@ function CompareDialog({
       ref={ref}
       onClose={onClose}
       aria-labelledby="h-so-sanh"
-      className="m-auto max-h-[92vh] w-[min(96vw,880px)] overflow-y-auto rounded-3xl border border-line-strong bg-elevated p-5 text-ink shadow-2xl backdrop:bg-black/70 sm:p-8"
+      className="m-auto max-h-[92vh] w-[min(96vw,880px)] overflow-y-auto rounded-[4px] border border-line-strong bg-elevated p-5 text-ink shadow-2xl backdrop:bg-black/70 sm:p-8"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
@@ -101,7 +103,7 @@ function CompareDialog({
         <button
           type="button"
           onClick={() => ref.current?.close()}
-          className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
         >
           Đóng
         </button>
@@ -109,11 +111,11 @@ function CompareDialog({
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {pair.map((item) => (
-          <div key={item.id} className="flex flex-col items-center rounded-2xl border border-line bg-subtle/50 p-5">
+          <div key={item.id} className="flex flex-col items-center rounded-[4px] border border-line bg-subtle/50 p-5">
             <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} />
             <div className="mt-5 flex items-center gap-2">
               <h3 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-ink">{item.name}</h3>
-              <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 text-[13px] font-medium text-accent">
+              <span className="rounded-[4px] border border-accent/35 bg-accent-soft px-2.5 py-0.5 text-[13px] font-medium text-accent">
                 {COLLECTION_LABELS[item.collection]}
               </span>
             </div>
@@ -126,12 +128,12 @@ function CompareDialog({
                 {item.variants.map((v) => (
                   <li key={v.id}>
                     <a
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3 text-[13px] text-ink transition-colors hover:border-accent"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-line-strong bg-elevated px-3 text-[13px] text-ink transition-colors hover:border-accent"
                       href={`/demo/${item.id}/${encodeURIComponent(v.id)}/`}
                     >
                       <span
                         aria-hidden="true"
-                        className="h-3 w-3 rounded-full border border-line-strong"
+                        className="h-3 w-3 rounded-[4px] border border-line-strong"
                         style={{ background: v.swatch[0] || "#f7f2e9" }}
                       />
                       {v.name}
@@ -144,13 +146,13 @@ function CompareDialog({
               <a
                 href={buildCreateHref(item.id, names)}
                 onClick={() => saveHandoff(item.id, names)}
-                className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                className="inline-flex min-h-[44px] items-center rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
               >
                 Dùng mẫu này
               </a>
               <a
                 href={announce && item.hasAnnounce ? `/demo/${item.id}/bao-hy/` : `/demo/${item.id}/`}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] items-center rounded-[4px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Mở toàn màn hình
               </a>
@@ -175,6 +177,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
   const byCategory = useMemo(
     () => themes.filter((t) => (collection === "all" || t.collection === collection) && (category === "all" || t.category === category)),
@@ -218,10 +221,10 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
   return (
     <>
-      <div className="mt-7 space-y-3 rounded-2xl border border-line bg-elevated p-3.5 sm:p-4" style={{ boxShadow: "var(--shadow-card)" }}>
+      <div className="mt-7 space-y-3 rounded-[4px] border border-line bg-elevated p-3.5 sm:p-4" style={{ boxShadow: "var(--shadow-card)" }}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div
-            className="relative flex min-h-[46px] flex-1 items-center rounded-xl border border-line-strong transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]"
+            className="relative flex min-h-[46px] flex-1 items-center rounded-[4px] border border-line-strong transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]"
             style={{ background: "var(--surface-input)" }}
           >
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="ml-3.5 h-[18px] w-[18px] shrink-0 text-ink-soft">
@@ -265,7 +268,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                       setPage(1);
                       setShowAll(false);
                     }}
-                    className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-medium transition-colors ${
+                    className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[4px] px-4 text-[14px] font-medium transition-colors ${
                       active
                         ? "bg-accent text-accent-ink"
                         : "border border-line bg-subtle/70 text-ink-muted hover:border-accent/60 hover:text-ink"
@@ -295,7 +298,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                       setPage(1);
                       setShowAll(false);
                     }}
-                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[4px] px-3.5 text-[13px] font-medium transition-colors ${
                       active
                         ? "border border-accent bg-accent-soft text-accent"
                         : "border border-line text-ink-muted hover:border-line-strong hover:text-ink"
@@ -323,7 +326,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                       setPage(1);
                       setShowAll(false);
                     }}
-                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-[4px] px-3.5 text-[13px] font-medium transition-colors ${
                       active
                         ? "bg-ink text-canvas"
                         : "border border-line text-ink-muted hover:border-line-strong hover:text-ink"
@@ -337,7 +340,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             </div>
           </div>
 
-          <label className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2.5 self-start rounded-full border border-line bg-subtle/60 px-4 text-[13px] font-medium text-ink transition-colors hover:border-accent sm:self-auto">
+          <label className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2.5 self-start rounded-[4px] border border-line bg-subtle/60 px-4 text-[13px] font-medium text-ink transition-colors hover:border-accent sm:self-auto">
             <input
               type="checkbox"
               checked={announceMode}
@@ -372,11 +375,11 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
         {!visible.length && (
-          <div role="status" className="col-span-full rounded-2xl border border-line bg-elevated p-8 text-center">
+          <div role="status" className="col-span-full rounded-[4px] border border-line bg-elevated p-8 text-center">
             <p className="text-[16px] text-ink">Chưa có mẫu thiệp khớp với bộ lọc hiện tại.</p>
             <button
               type="button"
-              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink hover:bg-accent-hover"
+              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink hover:bg-accent-hover"
               onClick={() => {
                 setSearch("");
                 setCollection("all");
@@ -392,11 +395,16 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
 
         {displayed.map((entry) => {
           const isPicked = picked.includes(entry.id);
-          const demoHref = announceMode && entry.hasAnnounce ? `/demo/${entry.id}/bao-hy/` : `/demo/${entry.id}/`;
+          const activeVariant = selectedVariants[entry.id] || "";
+          const demoHref = announceMode && entry.hasAnnounce
+            ? `/demo/${entry.id}/bao-hy/`
+            : activeVariant
+              ? `/demo/${entry.id}/${encodeURIComponent(activeVariant)}/`
+              : `/demo/${entry.id}/`;
           return (
             <article
               key={entry.id}
-              className="flex flex-col items-center rounded-3xl border border-line bg-elevated/70 p-5 sm:border-transparent sm:bg-transparent sm:p-0"
+              className="flex flex-col items-center rounded-[4px] border border-line bg-elevated/70 p-5 sm:border-transparent sm:bg-transparent sm:p-0"
             >
               <div className="w-full max-w-[248px] transition-transform duration-300 motion-reduce:transition-none sm:max-w-[282px] sm:hover:-translate-y-1.5">
                 <Phone
@@ -404,6 +412,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                   name={entry.name}
                   poster={entry.poster}
                   announce={announceMode && entry.hasAnnounce}
+                  variant={activeVariant}
                 />
               </div>
 
@@ -414,7 +423,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                       {entry.name}
                     </h3>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px]">
-                      <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-medium text-accent">
+                      <span className="rounded-[4px] bg-accent-soft px-2.5 py-0.5 font-medium text-accent">
                         {COLLECTION_LABELS[entry.collection]}
                       </span>
                       {entry.verbLabel && <span className="text-ink-muted">{entry.verbLabel}</span>}
@@ -424,7 +433,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                     type="button"
                     aria-pressed={isPicked}
                     onClick={() => togglePick(entry.id)}
-                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-full border px-3 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-[4px] border px-3 text-[13px] font-medium transition-colors ${
                       isPicked
                         ? "border-accent bg-accent-soft text-accent"
                         : "border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
@@ -437,38 +446,51 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                 <p className="text-[14px] leading-relaxed text-ink-muted">{entry.tagline}</p>
 
                 {entry.variants.length > 0 && (
-                  <ul className="flex flex-wrap gap-1.5 pt-0.5" aria-label={`Bảng màu của mẫu ${entry.name}`}>
-                    {entry.variants.map((variant) => (
-                      <li key={variant.id}>
-                        <a
-                          href={`/demo/${entry.id}/${encodeURIComponent(variant.id)}/`}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-elevated px-3 text-[13px] text-ink-muted transition-colors hover:border-accent hover:text-ink"
+                  <div className="flex flex-wrap gap-1.5 pt-0.5" role="group" aria-label={`Chọn bảng màu cho mẫu ${entry.name}`}>
+                    {entry.variants.map((variant) => {
+                      const isSelected = activeVariant === variant.id;
+                      return (
+                        <button
+                          key={variant.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() =>
+                            setSelectedVariants((prev) => ({
+                              ...prev,
+                              [entry.id]: prev[entry.id] === variant.id ? "" : variant.id,
+                            }))
+                          }
+                          className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[4px] border px-3 text-[13px] transition-colors ${
+                            isSelected
+                              ? "border-accent bg-accent-soft font-medium text-accent"
+                              : "border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
+                          }`}
                         >
                           <span
                             aria-hidden="true"
-                            className="inline-block h-3 w-3 shrink-0 rounded-full border border-line-strong"
+                            className="inline-block h-3 w-3 shrink-0 rounded-[4px] border border-line-strong"
                             style={{
                               background: `linear-gradient(135deg, ${variant.swatch[0] || "#D9A86C"} 50%, ${variant.swatch[1] || "#8E1B2C"} 50%)`,
                             }}
                           />
                           {variant.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
 
                 <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                   <a
-                    href={buildCreateHref(entry.id, names)}
-                    onClick={() => saveHandoff(entry.id, names)}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                    href={buildCreateHref(entry.id, names, activeVariant)}
+                    onClick={() => saveHandoff(entry.id, names, activeVariant)}
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-[4px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
                   >
                     Dùng mẫu này
                   </a>
                   <a
                     href={demoHref}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     {announceMode && entry.hasAnnounce ? "Xem báo hỷ" : "Xem mẫu"}
                   </a>
@@ -497,49 +519,60 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       </div>
 
       {totalPages > 1 && (
-        <nav aria-label="Phân trang mẫu thiệp" className="mt-12 flex flex-wrap items-center justify-center gap-2">
-          {!showAll && (
-            <>
-              <button
-                type="button"
-                disabled={safePage <= 1}
-                onClick={() => goToPage(safePage - 1)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Trước
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+        <nav
+          aria-label="Phân trang mẫu thiệp"
+          className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row"
+        >
+          <p className="text-[14px] text-ink-muted tabular-nums">
+            {showAll
+              ? `Đang hiển thị tất cả ${visible.length} mẫu`
+              : `Trang ${safePage} / ${totalPages} (${visible.length} mẫu)`}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {!showAll && (
+              <>
                 <button
-                  key={num}
                   type="button"
-                  aria-current={num === safePage ? "page" : undefined}
-                  onClick={() => goToPage(num)}
-                  className={`inline-flex h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full px-3 text-[14px] font-medium transition-colors ${
-                    num === safePage
-                      ? "bg-accent text-accent-ink"
-                      : "border border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
-                  }`}
+                  disabled={safePage <= 1}
+                  onClick={() => goToPage(safePage - 1)}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {num}
+                  Trước
                 </button>
-              ))}
-              <button
-                type="button"
-                disabled={safePage >= totalPages}
-                onClick={() => goToPage(safePage + 1)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Sau
-              </button>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line bg-subtle px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
-          >
-            {showAll ? "Thu gọn theo trang" : `Xem tất cả (${visible.length})`}
-          </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    aria-current={num === safePage ? "page" : undefined}
+                    onClick={() => goToPage(num)}
+                    className={`inline-flex h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[4px] px-3 text-[14px] font-medium tabular-nums transition-colors ${
+                      num === safePage
+                        ? "border border-accent bg-accent text-accent-ink"
+                        : "border border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
+                    }`}
+                  >
+                    {num}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => goToPage(safePage + 1)}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Sau
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong bg-subtle px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              {showAll ? "Thu gọn theo trang" : `Xem tất cả (${visible.length})`}
+            </button>
+          </div>
         </nav>
       )}
 
@@ -547,7 +580,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         <div
           role="region"
           aria-label="Thanh so sánh mẫu"
-          className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-elevated px-4 py-3 text-[14px] text-ink shadow-2xl"
+          className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-[4px] border border-accent/40 bg-elevated px-4 py-3 text-[14px] text-ink shadow-2xl"
         >
           <span className="text-ink-muted">
             So sánh:{" "}
@@ -561,7 +594,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
               type="button"
               disabled={!comparePair}
               onClick={() => setComparing(true)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45"
             >
               So sánh ngay
             </button>
@@ -571,7 +604,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                 setPicked([]);
                 setComparing(false);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong px-4 text-[13px] font-medium text-ink-muted hover:border-accent hover:text-ink"
+              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[4px] border border-line-strong px-4 text-[13px] font-medium text-ink-muted hover:border-accent hover:text-ink"
             >
               Bỏ chọn
             </button>
