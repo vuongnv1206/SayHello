@@ -344,6 +344,42 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/tap-chi-cuoi/",
     preview: "/_e/standard-kit/assets/hero.webp",
   },
+  "den-trang-bac": {
+    id: "den-trang-bac",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("den-trang-bac") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["den-trang-bac"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/den-trang-bac/",
+    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
+  },
+  "cuon-phim-am-ban": {
+    id: "cuon-phim-am-ban",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("cuon-phim-am-ban") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["cuon-phim-am-ban"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/cuon-phim-am-ban/",
+    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
+  },
+  "tan-cay-chang-vang": {
+    id: "tan-cay-chang-vang",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("tan-cay-chang-vang") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["tan-cay-chang-vang"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/tan-cay-chang-vang/",
+    preview: "/_e/themes/dao-xuan/images/walk.webp",
+  },
+  "tap-chi-an-pham": {
+    id: "tap-chi-an-pham",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("tap-chi-an-pham") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["tap-chi-an-pham"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/tap-chi-an-pham/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);

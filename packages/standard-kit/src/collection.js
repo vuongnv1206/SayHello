@@ -22,7 +22,7 @@ const demo = {
   music: '/assets/music/dao-buoc.mp3',
 };
 
-function palette(id, name, deep, accent, bg, ink) {
+export function palette(id, name, deep, accent, bg, ink) {
   return {
     id, name, themeColor: bg, swatch: [deep, accent, bg],
     vars: {

@@ -32,11 +32,10 @@ async function check(id){
    assert.equal(await p.locator('#cam-on .ed-photo img').first().getAttribute('src'),await p.locator('.rail img').last().evaluate(i=>i.src))
   }
   if(id==='den-trang-bac'){
-   const slide=p.locator('.exposure input')
-   await slide.fill('50')
-   assert.match(await p.locator('.silver-print').evaluate(i=>getComputedStyle(i).clipPath),/50%/)
-   await p.locator('.colour').click()
-   assert.equal(await p.locator('.colour').getAttribute('aria-pressed'),'true')
+   assert.equal(await p.locator('#album input[type=range]').count(),0)
+   await p.locator('.rail img').last().click()
+   await p.locator('dialog.sh-xem[open]').waitFor()
+   await p.keyboard.press('Escape')
   }
   for(const key of ['rsvp','wish']){
    const form=p.locator('form[data-sh='+key+']')

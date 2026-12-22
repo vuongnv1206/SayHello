@@ -30,11 +30,11 @@ export function tickets(ctx) {
   </div>`;
 }
 // Native horizontal scrolling, arrow keys, clickable proofs and full-resolution lightbox.
-export function prints(list,title,cls='') {
+export function prints(list,title,cls='',captions=[]) {
   return html`<div class="folio ${cls}" data-album-layout="editorial">
     <h2>${title}</h2>
     <div class="rail" tabindex="0" role="region" aria-label="${title}">
-      ${list.map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" loading="lazy"></figure>`)}
+      ${list.map((src,i)=>html`<figure><img src="${src}" alt="${captions[i] || 'Ảnh cưới '+(i+1)}" data-caption="${captions[i] || ''}" loading="lazy"></figure>`)}
     </div>
     ${list.length>1 ? html`<div class="contacts" data-no-zoom>${list.map((src,i)=>html`
       <button type="button" aria-label="Xem ảnh ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`)}</div>`:''}

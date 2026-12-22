@@ -1,41 +1,32 @@
+import {palette} from '../collection.js';
 import {html} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
-import {coverFirst} from './shared.js';
-import {edition,scene,prints,bindPrints} from './shared.js';
+import {coverFirst,edition,scene,prints,bindPrints} from './shared.js';
 const base=STANDARD_THEMES['den-trang'];
-export default edition(base,'den-trang-bac','Đen Trắng · Bạc ảnh','premium',{
+const topics=[
+  palette('ngoc-trai','Ngọc Trai','#795341','#996e58','#fffcf6','#493c35'),
+  palette('hong-phan','Hồng Phấn','#864758','#aa6376','#fff4f5','#603844'),
+  palette('la-oi','Lá Ổi','#435e4e','#627f68','#f5f9f1','#344c40'),
+  palette('su-xanh','Sứ Xanh','#405f77','#547c93','#f2f8fc','#354c5d'),
+];
+export default edition(base,'den-trang-bac','Sắc Ảnh','basic',{
   bia:{render:ctx=>html`<div class="proof-cover">${scene(base,'bia').render(ctx)}</div>`},
   album:{
-    render:ctx=>html`<div class="darkroom">
-      ${prints(coverFirst(ctx,'mono'),ctx.texts.albumTitle || 'Ảnh cưới')}
-      <label class="exposure">Đen trắng <input type="range" min="0" max="100" value="0"
-        aria-label="Phần ảnh hiện màu gốc"> Màu gốc</label>
-      <button class="colour" type="button" aria-pressed="false">Xem ảnh màu</button>
-    </div>`,
+    render(ctx){
+      const images=coverFirst(ctx,'mono');
+      return html`<div class="photo-book">
+        ${prints(images,ctx.texts.albumTitle || 'Ảnh cưới','',images.map(src=>ctx.captions[ctx.album.indexOf(src)]))}
+        <p class="print-caption" aria-live="polite"></p>
+      </div>`;
+    },
     mount(el,ctx){
-      const slide=el.querySelector('.exposure input');
-      const button=el.querySelector('.colour');
-      const colour=document.createElement('img');
-      colour.alt='';
-      colour.setAttribute('data-no-zoom','');
-      colour.className='silver-print';
-      function apply(){
-        const value=slide.valueAsNumber;
-        el.style.setProperty('--exposed',value+'%');
-        slide.setAttribute('aria-valuetext',value+'% màu gốc');
-        button.setAttribute('aria-pressed',String(value===100));
-        button.textContent=value===100?'Xem ảnh đen trắng':'Xem ảnh màu';
-      }
-      bindPrints(el,ctx,(_,frame)=>{
-        colour.src=frame.querySelector('img').src;
-        frame.append(colour);
+      const label=el.querySelector('.print-caption');
+      const images=el.querySelectorAll('.rail img');
+      bindPrints(el,ctx,i=>{
+        const caption=images[i].dataset.caption;
+        const count=images.length>1 ? (i+1)+' / '+images.length : '';
+        label.textContent=[caption,count].filter(Boolean).join('  ·  ');
       });
-      slide.oninput=apply;
-      button.onclick=()=>{
-        slide.value=slide.value==='100'?'0':'100';
-        apply();
-      };
-      apply();
     }
   }
-});
+}, {topics,defaultTopic:topics[0].id,themeColor:topics[0].themeColor});

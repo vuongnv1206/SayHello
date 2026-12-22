@@ -56,7 +56,7 @@ test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu h
     assert.ok(lock.packages['node_modules/@sayhello/standard-kit'], 'Lockfile thiếu link @sayhello/standard-kit');
     for (const { id } of STANDARD_CATALOG) {
       const theme = STANDARD_THEMES[id];
-      assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip'].includes(id) ? 'signature' : ['le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(id) ? 'premium' : 'basic', id);
+      assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip'].includes(id) ? 'signature' : ['tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(id) ? 'premium' : 'basic', id);
       assert.ok(readme.includes('`' + id + '`'), `README thiếu ${id}`);
       assert.ok(catalog.includes('`' + id + '`'), `Danh mục thiếu ${id}`);
       for (const kind of ['announce', 'engagement', 'thankyou']) {

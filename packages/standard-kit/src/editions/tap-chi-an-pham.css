@@ -21,6 +21,6 @@ body.sh{--sh-font-display:Press,Georgia,serif}
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
  .spread img{animation:print-in linear both;animation-timeline:view();animation-range:entry 0% entry 68%}
- @keyframes print-in{from{clip-path:inset(0 0 75%);filter:grayscale(1)}to{clip-path:inset(0);filter:none}}
+ @keyframes print-in{from{clip-path:inset(0 0 75%)}to{clip-path:inset(0);filter:none}}
  }
 }

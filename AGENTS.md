@@ -59,6 +59,6 @@ Phản hồi về album và bìa Lễ Đường, Thiệp Nổi. Ưu tiên dải 
 ## Ảnh và lời trong thiệp
 
 - Ảnh minh họa dùng tranh có nét cọ và chất giấy như bộ sunrise của Giờ Lành. Tránh chân dung giả ảnh chụp. Ảnh thật của khách là nội dung chính khi tạo thiệp.
-- Ưu tiên giấy sáng cho nền thiệp. Đen Trắng giữ ảnh đơn sắc và cách đối chiếu màu gốc. Tránh các mảng nền đen lớn.
+- Ưu tiên giấy sáng cho nền thiệp. Giữ màu gốc ảnh khách và tranh minh họa từ bìa đến lời cảm ơn, kể cả lúc chuyển cảnh. Sắc Ảnh dùng album vuốt ngang và dải ảnh nhỏ, bỏ thanh kéo so màu. Tránh các mảng nền đen lớn.
 - Tên chủ đề dành cho danh mục. Tiêu đề trong thiệp gọi đúng nội dung, chẳng hạn “Lịch cưới”, “Ảnh cưới”. Không tự suy diễn nơi tổ chức hoặc câu chuyện của đôi uyên ương từ tên mẫu.
 - Dành chỗ cho trang ảnh, chú thích và kỷ niệm do khách cung cấp. Bỏ trang trống khi ít ảnh. Rà ảnh lặp liền nhau khi cuộn, kiểm tra với bộ ảnh khác và giữ album dễ vuốt.

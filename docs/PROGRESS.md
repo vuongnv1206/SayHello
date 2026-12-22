@@ -8,7 +8,8 @@
 - Thiệp Nổi đã push ở 07a0d1d. Album gấp có thể kéo bằng chuột, vuốt ngang hoặc lướt trackpad mà vẫn cuộn dọc qua thiệp được.
 - Giờ Lành VIP · Nhật Quang (gio-lanh-nhat-quang) đã có bản thử riêng từ bìa đến kết. Không thay gio-lanh hay gio-lanh-vip. Xem kịch bản và lệnh chạy ở GIO-LANH-VIP.md.
 - Nhật Quang đã push ở 70ba08d. Đã thử mở thiệp, đổi ánh sáng theo giờ, lời chúc và QR. Tiếp tục đối chiếu Premium trên Zalo và Safari iOS với lịch khác ngày.
-- Đã triển khai theo thứ tự 3–10 ở chế độ xem nội bộ. Xem [EDITIONS.md](EDITIONS.md) để chạy tám bản và xem các điểm cần duyệt. Giữ nguyên 27 lựa chọn và 7 bản lưu trữ. Bước kế tiếp là đối chiếu bản cũ với bản mới bằng ảnh khách có quyền dùng, duyệt hạng rồi mới nối registry, poster, lọc và tạo thiệp.
+- Đã đưa Sắc Ảnh (Standard), Cuộn Phim · Bản in, Dưới Tán Cây · Chạng vạng và Tạp Chí Cưới · Ấn phẩm (Premium) vào trình tạo. Ba mã cũ den-trang, cuon-phim, tiec-duoi-tan-cay giữ cho thiệp đã tạo. Có 28 lựa chọn từ 23 chủ đề, 10 mã lưu trữ. Không đổi giá.
+- Xem EDITIONS.md để chạy kiểm thử. Ưu tiên kiểm tra trên iPhone và Zalo với ảnh do khách tải lên, rà phản hồi sau khi phát hành. Chưa duyệt Lễ Đường · Chương trình lễ, Hồng Thiệp · Song Hỷ, Dạ Yến · Ánh nến và Đầm Sen · Mặt hồ.
 
 ## Ghi chép trước đợt rà danh mục
 

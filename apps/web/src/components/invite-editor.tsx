@@ -9,6 +9,15 @@ import { lunarText } from "@sayhello/engine/lunar";
 import type { ThemeCategory } from "@/lib/theme-types";
 
 export type ThemeChoice = { archived?: boolean; id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
+// Apply successors only to new drafts and old gallery links. Saved invitations retain their IDs.
+const successors = new Map([
+  ["den-trang", "den-trang-bac"], ["cuon-phim", "cuon-phim-am-ban"],
+  ["tiec-duoi-tan-cay", "tan-cay-chang-vang"],
+]);
+function choiceForDraft(catalog: ThemeChoice[], id: string) {
+  const target = successors.get(id) ?? id;
+  return catalog.find(t => !t.archived && t.id === target);
+}
 type EventForm = { arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
@@ -225,7 +234,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* bỏ qua */ }
 
     if (handoff) {
-      const matchedTheme = handoff.mau ? catalog.find((t) => !t.archived && t.id === handoff.mau) : undefined;
+      const matchedTheme = handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
       if (matchedTheme) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ đọc được đường dẫn và sessionStorage ở trình duyệt
         setTheme(matchedTheme.id);
@@ -249,8 +258,11 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       if (rawDraft) {
         const d = JSON.parse(rawDraft);
         if (d && typeof d === "object") {
-          if (typeof d.theme === "string" && catalog.some((t) => !t.archived && t.id === d.theme)) setTheme(d.theme);
-          if (typeof d.palette === "string") setPalette(d.palette);
+          const choice = choiceForDraft(catalog, d.theme);
+          if (choice) {
+            setTheme(choice.id);
+            if (choice.topics.some(v => v.id === d.palette)) setPalette(d.palette);
+          }
           if (typeof d.groom === "string") setGroom(d.groom);
           if (typeof d.bride === "string") setBride(d.bride);
           if (typeof d.groomFull === "string") setGroomFull(d.groomFull);

@@ -22,7 +22,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     const theme = STANDARD_THEMES[entry.id];
     const demo = STANDARD_DEMOS[entry.id];
     assert.ok(theme, `${entry.id}: thiếu theme`);
-    assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip'].includes(entry.id) ? 'signature' : ['le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
+    assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip'].includes(entry.id) ? 'signature' : ['tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
     assert.equal(theme.category, 'hien-dai', `${entry.id}: phải là category hien-dai`);
     assert.ok(theme.topics.length >= 3, `${entry.id}: cần đủ 3 chủ đề`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
@@ -52,7 +52,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
@@ -100,3 +100,19 @@ for (const id of ['trang-nga', 'cuon-phim', 'tiec-duoi-tan-cay']) {
     assert.doesNotMatch(render({ kind:'bao-hy' }), /class="ed-hour"/);
   });
 }
+
+test('Sắc Ảnh keeps one print clean and provides thumbnails only for multiple photos',()=>{
+ const id='den-trang-bac'
+ const theme=STANDARD_THEMES[id]
+ const data=structuredClone(STANDARD_DEMOS[id])
+ data.images.album=['/one.jpg']
+ const single=renderDocument(theme,data)
+ assert.match(single,/class="rail"/)
+ assert.doesNotMatch(single,/class="contacts"|class="exposure"/)
+ data.images.album.push('/two.jpg')
+ const multiple=renderDocument(theme,data)
+ assert.match(multiple,/class="contacts"/)
+ assert.doesNotMatch(multiple,/class="exposure"|class="colour"/)
+ assert.equal(theme.tier,'basic')
+ assert.equal(theme.topics.length,4)
+})
