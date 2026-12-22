@@ -4,13 +4,13 @@ import {renderDocument} from '@sayhello/engine';
 import theme from '../da-yen.js';
 import demo from '../da-yen.json' with {type:'json'};
 
-test('Dạ Yến có sảnh đèn, thẻ tên và bàn nến, không ép khách dùng hình ly',()=>{
+test('Dạ Yến có bìa nhung, thẻ tên và dải ảnh cưới, không ép khách dùng hình ly hay nến',()=>{
   const page=renderDocument(theme,demo);
   assert.equal(theme.id,'da-yen');
   assert.equal(theme.tier,'signature');
   assert.deepEqual([...theme.fallback],[]);
-  for(const cls of ['chandelier','cipher','candles','place-name','farewell'])assert.ok(page.includes('class="'+cls+'"'));
-  assert.doesNotMatch(page,/class="(tower|cheers)"|thap-day.webp|ly-trai.webp/);
+  for(const cls of ['cover-crest','cipher','place-name','dy-reel','farewell'])assert.ok(page.includes('class="'+cls+'"'));
+  assert.doesNotMatch(page,/class="(tower|cheers|candles|chandelier)"|thap-day.webp|ly-trai.webp/);
 });
 test('Không lặp ảnh và giữ thứ tự bìa, album, ảnh kết',()=>{
   const page=renderDocument(theme,{...demo,images:{hero:'/portrait.jpg',album:['/portrait.jpg','/album.jpg','/end.jpg'],thanks:'/end.jpg'}});

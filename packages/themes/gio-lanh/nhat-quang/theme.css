@@ -13,19 +13,27 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .sh-scene :is(p,h2,h3,figure),.sun-cover :is(h1,p){margin:0}
 .sh-scene h2,.sun-cover h1,.gl-ten-rieng,.evening h3,.dedication h3{font:400 clamp(36px,9vw,56px)/1.1 Sun,Georgia,serif;text-wrap:balance}
 .sh-scene h2{margin-bottom:24px}
-.sh-gate{background:var(--night);color:var(--paper);overflow:auto}
+.sh-gate{background:radial-gradient(ellipse at 50% 28%,color-mix(in srgb,var(--sky) 46%,var(--night)),var(--night) 72%);color:var(--paper);overflow:auto}
 .sun-cover{
- width:min(100%,560px);min-height:100svh;margin:auto;padding:38px 24px;display:flex;
- flex-direction:column;justify-content:center;align-items:center;gap:clamp(13px,2.5svh,28px)
+ position:relative;width:min(100%,560px);min-height:100svh;margin:auto;padding:42px 28px;display:flex;
+ flex-direction:column;justify-content:center;align-items:center;gap:clamp(11px,2.2svh,22px)
 }
+.sun-cover::before{
+ content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+ outline:1px solid color-mix(in srgb,var(--gold) 16%,transparent);outline-offset:4px;border-radius:6px;pointer-events:none
+}
+.cover-head{display:grid;gap:4px;justify-items:center}
+.cover-hour{font:italic clamp(24px,5.5vw,32px)/1 Sun,Georgia,serif;color:var(--gold);letter-spacing:.06em;padding:4px 16px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
 .label,.gl-nguoi .gl-nhan{font:500 12px/1.5 system-ui;letter-spacing:.21em;text-transform:uppercase}
 .sun-cover .label,.sun-cover time,.daylight .label,.sun-cover i,.daylight i,.evening i{color:var(--gold)}
 .sun-cover p b{display:block;font-weight:400;font-size:25px}
 .sun-cover button,.hours button,.gl-pages button{min-height:46px;font:500 15px/1.3 system-ui;border:0;padding:13px 25px;cursor:pointer;background:var(--gold);color:#371b17}
-.portal{width:min(72vw,39svh,400px);aspect-ratio:1;position:relative;margin:14px 0 0;border-radius:50%;background:var(--sky)}
-.portal>img{display:block;border-radius:50%;width:100%;height:100%;object-fit:cover}
-.orbit{position:absolute;inset:-11px;border:1px solid #ffdc967d;border-radius:50%;transform:rotate(var(--hour-angle))}
-.orbit:after{content:"";position:absolute;top:50%;right:0;translate:50% -50%;border-radius:50%;width:16px;height:16px;background:#ffe7ae;box-shadow:0 0 15px #efad57}
+.sun-cover button{border-radius:6px;padding:12px 32px;border:1px solid color-mix(in srgb,var(--gold) 80%,white);outline:1px solid color-mix(in srgb,var(--gold) 40%,transparent);outline-offset:3px;box-shadow:0 12px 28px -10px rgb(0 0 0 / .55)}
+.portal{width:min(68vw,36svh,350px);aspect-ratio:6/7;position:relative;margin:8px 0 4px;border-radius:50% 50% 6px 6px / 40% 40% 6px 6px;background:var(--sky);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 18px 40px -14px rgb(0 0 0 / .55)}
+.portal>img{display:block;border-radius:inherit;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.astrolabe{position:absolute;inset:-14px -10px -8px;width:calc(100% + 20px);height:calc(100% + 22px);color:var(--gold);pointer-events:none}
+.orbit{position:absolute;inset:-8px;border:1px solid #ffdc9652;border-radius:inherit;transform:rotate(var(--hour-angle))}
+.orbit:after{content:"";position:absolute;top:50%;right:0;translate:50% -50%;border-radius:50%;width:12px;height:12px;background:#ffe7ae;box-shadow:0 0 12px #efad57}
 .portal .horizon{position:absolute;inset:auto 0 19%;width:100%}
 .daylight{padding:clamp(42px,8svh,95px) 0 0;color:var(--paper);background:linear-gradient(0deg,var(--sky),var(--night) 90%)}
 .daylight h2{padding:14px 22px 0}
@@ -63,10 +71,12 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .gl-nha p,.gl-ho-ten{font-size:17px}
 #album-cuoi,.evening{background:var(--night);color:var(--paper)}
 .gallery{padding:56px 0;max-width:880px;margin:auto}
-.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;padding-inline:10%}
-.reel figure{flex:0 0 100%;scroll-snap-align:center}
-.reel img{height:min(54svh,104vw,600px);width:100%;object-fit:contain;display:block}
-.proofs{margin:22px auto 0;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:5px 18px}
+.reel{display:flex;overflow-x:auto;gap:14px;scrollbar-width:none;padding-inline:9%;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.reel.dragging,.proofs.dragging{cursor:grabbing}
+.reel figure{flex:0 0 min(84%,460px)}
+.reel img{height:min(48svh,92vw,440px);width:100%;object-fit:cover;object-position:center 30%;display:block;border-radius:6px;-webkit-user-drag:none;user-select:none}
+.proofs{margin:22px auto 0;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:5px 18px;scrollbar-width:none;cursor:grab}
+.proofs::-webkit-scrollbar,.reel::-webkit-scrollbar{display:none}
 .proofs button{flex:none;background:none;border:1px solid transparent;padding:3px;cursor:pointer}
 .proofs button[aria-pressed=true]{border-color:var(--gold)}
 .proofs img{display:block;width:48px;height:58px;object-fit:cover;pointer-events:none}
@@ -125,7 +135,7 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .sh-scene .sh-wish b{display:block;color:var(--sky);margin-bottom:12px}
 .sun-gift .pay-bank{margin-top:12px}
 .sh-scene .appointment:empty{display:none}
-.sh-scene [hidden]{display:none!important}
+.sh-scene [hidden],.sun-cover [hidden]{display:none!important}
 @keyframes evening-print{from{clip-path:inset(18% 8% 0 round 50% 50% 0 0)}to{clip-path:inset(0)}}
 @keyframes unveil{from{clip-path:inset(30% 0 0 round 60% 60% 0 0)}to{clip-path:inset(0)}}
 @keyframes sundown{from{transform:translateY(-10px)}to{transform:none}}
@@ -151,7 +161,7 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 }
 .horizon .hills{opacity:.58}
 .horizon .sun-arm{filter:drop-shadow(0 2px 4px #63380d70)}
-.sun-cover .portal:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);opacity:0}
+.sun-cover .portal:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--gold);opacity:0}
 .sun-gift{padding:0;text-align:left;border-top:var(--rule)}
 .gift-fold{border-bottom:var(--rule)}
 .sun-gift summary{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;padding:22px 6px;list-style:none}

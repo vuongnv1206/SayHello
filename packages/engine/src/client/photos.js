@@ -114,9 +114,8 @@ export function bindPhotos(data, ctx, doc = document) {
   }
 }
 
-// Album ảnh cưới: một ảnh lớn, dải ảnh nhỏ bên dưới, vuốt để đổi, chạm ảnh lớn để xem toàn màn hình.
-// Thay phần xếp ảnh của cảnh album ở mọi mẫu, gom đủ mọi ảnh của thiệp. Ảnh tự chuyển chậm khi đang
-// nhìn tới, khách chạm vào là dừng tự chuyển. Bản đứng yên: không tự chuyển, không phóng.
+// Album ảnh cưới: dây chuyền cuộn phim trôi ngang mượt mà, dải ảnh nhỏ bên dưới,
+// kéo/vuốt 1:1 theo tay và chạm vào ảnh để xem toàn màn hình.
 function albumLon(doc, ctx, list, indexOf, open) {
   const scene = doc.querySelector('.sh-scene[data-album]');
   // Editorial themes keep their large, individually placed photos. The same
@@ -137,65 +136,169 @@ function albumLon(doc, ctx, list, indexOf, open) {
   const box = doc.createElement('div');
   box.className = 'sh-album';
   box.setAttribute('data-no-zoom', '');
-  box.innerHTML = `<button type="button" class="sh-album-lon" aria-label="Xem ảnh toàn màn hình"></button>
+  box.innerHTML = `<div class="sh-album-track" role="region" aria-label="Album ảnh cưới"></div>
 <div class="sh-album-dai" role="group" aria-label="Chọn ảnh"></div>
+<div class="sh-album-nav">
+  <button type="button" class="sh-album-btn sh-album-prev" aria-label="Ảnh trước">‹</button>
+  <output class="sh-album-dem" aria-live="polite">1 / ${list.length}</output>
+  <button type="button" class="sh-album-btn sh-album-next" aria-label="Ảnh sau">›</button>
+</div>
 <p class="sh-album-goi">Chạm vào ảnh để xem toàn màn hình</p>`;
-  const lon = box.querySelector('.sh-album-lon'), dai = box.querySelector('.sh-album-dai');
-  const anh = list.map((src, i) => {
+  const track = box.querySelector('.sh-album-track');
+  const dai = box.querySelector('.sh-album-dai');
+  const dem = box.querySelector('.sh-album-dem');
+
+  const slides = list.map((src, i) => {
+    const fig = doc.createElement('figure');
+    fig.className = 'sh-album-slide';
     const a = doc.createElement('img');
+    a.src = src;
     a.alt = `Ảnh cưới ${i + 1} trên ${list.length}`;
-    a.dataset.src = src;
+    a.loading = i < 3 ? 'eager' : 'lazy';
     a.draggable = false;
-    lon.append(a);
-    return a;
+    fig.append(a);
+    fig.addEventListener('click', () => {
+      if (Date.now() < suppressUntil) return;
+      pauseTemp();
+      open(i);
+    });
+    track.append(fig);
+    return fig;
   });
+
   const nho = list.map((src, i) => {
     const b = doc.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Ảnh ${i + 1}`);
     const a = doc.createElement('img');
-    a.src = src; a.alt = ''; a.loading = 'lazy';
+    a.src = src; a.alt = ''; a.loading = 'lazy'; a.draggable = false;
     b.append(a);
-    b.addEventListener('click', () => { dung(); show(i); });
+    b.addEventListener('click', () => {
+      if (Date.now() < suppressUntil) return;
+      pauseTemp();
+      jumpTo(i);
+    });
     dai.append(b);
     return b;
   });
-  const nap = i => { const a = anh[(i + list.length) % list.length]; if (!a.getAttribute('src')) a.src = a.dataset.src; };
-  let at = -1, hen = 0, thay = false, khach = false;
-  const show = i => {
-    const moi = (i + list.length) % list.length;
+
+  let at = -1, visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+
+  const syncUI = moi => {
     if (moi === at) return;
-    nap(moi); nap(moi + 1); nap(moi - 1);
-    anh[at]?.classList.remove('on');
     nho[at]?.removeAttribute('aria-current');
     at = moi;
-    anh[at].classList.add('on');
-    nho[at].setAttribute('aria-current', 'true');
-    // chỉ cuộn dải ảnh nhỏ, không kéo cả trang
-    dai.scrollTo({ left: nho[at].offsetLeft - (dai.clientWidth - nho[at].offsetWidth) / 2, behavior: ctx.reduced ? 'auto' : 'smooth' });
+    nho[at]?.setAttribute('aria-current', 'true');
+    if (dem) dem.textContent = `${at + 1} / ${list.length}`;
+    const sel = nho[at];
+    if (sel && !dai.classList.contains('dragging')) {
+      dai.scrollTo({ left: sel.offsetLeft - (dai.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'auto' : 'smooth' });
+    }
   };
-  const lap = () => {
-    clearTimeout(hen);
-    box.classList.toggle('tu-chay', thay && !khach && !ctx.reduced);
-    if (!thay || khach || ctx.reduced) return;
-    hen = setTimeout(() => { if (!doc.hidden && !doc.querySelector('dialog.sh-xem[open]')) show(at + 1); lap(); }, 4200);
+
+  const jumpTo = i => {
+    const target = (i + list.length) % list.length;
+    const fig = slides[target];
+    const left = fig.offsetLeft - (track.clientWidth - fig.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced ? 'auto' : 'smooth' });
+    syncUI(target);
   };
-  const dung = () => { khach = true; lap(); };
-  let x0 = null, vuot = false;
-  lon.addEventListener('pointerdown', e => { x0 = e.clientX; vuot = false; });
-  lon.addEventListener('pointerup', e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0;
-    x0 = null;
-    if (Math.abs(dx) > 36) { vuot = true; dung(); show(at + (dx < 0 ? 1 : -1)); }
+
+  const detectActive = () => {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    slides.forEach((fig, i) => {
+      const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    syncUI(best);
+  };
+
+  const pauseTemp = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    if (!ctx.reduced) {
+      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+    }
+  };
+
+  const bindDrag = el => {
+    let drag = null;
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      pauseTemp();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true;
+        el.setPointerCapture?.(e.pointerId);
+        el.classList.add('dragging');
+      }
+      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { moved } = drag;
+      drag = null;
+      el.classList.remove('dragging');
+      if (moved) suppressUntil = Date.now() + 360;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('touchstart', pauseTemp, { passive: true });
+  };
+
+  bindDrag(track);
+  bindDrag(dai);
+  track.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  track.addEventListener('mouseleave', () => {
+    if (!ctx.reduced) {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200);
+    }
   });
-  lon.addEventListener('click', () => { if (vuot) { vuot = false; return; } dung(); open(at); });
+  let rafScroll = 0;
+  track.addEventListener('scroll', () => {
+    if (rafScroll) return;
+    rafScroll = requestAnimationFrame(() => { rafScroll = 0; detectActive(); });
+  }, { passive: true });
+
+  box.querySelector('.sh-album-prev').addEventListener('click', () => { pauseTemp(); jumpTo(at - 1); });
+  box.querySelector('.sh-album-next').addEventListener('click', () => { pauseTemp(); jumpTo(at + 1); });
+
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
+    last = now;
+    if (ctx.reduced || !visible || paused || doc.hidden || doc.querySelector('dialog.sh-xem[open]')) return;
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 4) return;
+    carry += 0.45 * dt;
+    if (carry >= 1) {
+      const step = Math.floor(carry);
+      carry -= step;
+      track.scrollLeft = track.scrollLeft + step >= max - 1 ? 0 : track.scrollLeft + step;
+    }
+  };
 
   khoi[0].before(box);
   for (const el of khoi) { el.hidden = true; el.style.display = 'none'; }
-  show(Math.max(0, indexOf(imgs[0])));
-  if (globalThis.IntersectionObserver) new IntersectionObserver(es => { thay = es[0].isIntersecting; lap(); }, { threshold: .4 }).observe(lon);
-  ctx.on('motion', lap);
+  syncUI(Math.max(0, indexOf(imgs[0])));
+  if (globalThis.IntersectionObserver) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.25 }).observe(track);
+  }
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
   return true;
 }
 

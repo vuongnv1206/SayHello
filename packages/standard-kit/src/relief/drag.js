@@ -1,61 +1,139 @@
-// Only take over horizontal drags. Vertical scroll and pinch zoom stay native.
-export function bindFoldDrag(stage, strip, move, reduced) {
-  let drag, suppressUntil = 0;
-  const reset = (event, cancelled = false) => {
-    if (!drag || drag.id !== event.pointerId) return;
-    const { active, dx, threshold } = drag;
-    drag = null;
-    if (!active) return;
-    suppressUntil = performance.now() + 400;
-    stage.classList.remove('dragging');
-    stage.style.removeProperty('--slide');
-    stage.style.removeProperty('--yaw');
-    if (!cancelled && Math.abs(dx) >= threshold) move(dx < 0 ? 1 : -1);
-  };
-  stage.addEventListener('dragstart', e => e.preventDefault());
-  stage.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, threshold:Math.min(42,stage.clientWidth*.11) };
+// Silky continuous horizontal filmstrip: 1:1 mouse/touch drag on both main stage and thumbnail strip,
+// plus gentle continuous requestAnimationFrame glide that pauses on hover/touch/lightbox.
+export function enableDragScroll(track, onInteract) {
+  if (!track) return;
+  let drag = null;
+  let suppressUntil = 0;
+
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('pointerdown', e => {
+    onInteract?.();
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startLeft: track.scrollLeft,
+      moved: false,
+    };
   });
-  stage.addEventListener('pointermove', e => {
+
+  track.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.active) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
-      if (Math.abs(dx) < Math.abs(dy)*1.0) { drag = null; return; }
-      stage.setPointerCapture(e.pointerId);
-      drag.active = true;
-      stage.classList.add('dragging');
+    const dx = e.clientX - drag.startX;
+    if (!drag.moved && Math.abs(dx) > 6) {
+      drag.moved = true;
+      track.setPointerCapture?.(e.pointerId);
+      track.classList.add('dragging');
     }
-    drag.dx = dx;
-    if (reduced) return;
-    const ratio = Math.max(-1, Math.min(1, dx / stage.clientWidth));
-    stage.style.setProperty('--slide', (ratio * 35) + '%');
-    stage.style.setProperty('--yaw', (ratio * 36) + 'deg');
+    if (drag.moved) {
+      track.scrollLeft = drag.startLeft - dx;
+    }
   });
-  stage.addEventListener('pointerup', e => reset(e));
-  for (const type of ['pointercancel','lostpointercapture']) {
-    stage.addEventListener(type, e => {
-      // Touch transfers implicit capture from the image to the spread.
-      if (type === 'pointercancel' || e.target === stage) reset(e,true);
-    });
-  }
-  stage.addEventListener('click', e => {
+
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { moved } = drag;
+    drag = null;
+    track.classList.remove('dragging');
+    if (moved) suppressUntil = performance.now() + 360;
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('touchstart', () => onInteract?.(), { passive: true });
+  track.addEventListener('wheel', e => {
+    onInteract?.();
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth + 2) {
+      // Allow vertical wheel on thumbnail strip without hijacking main page scroll
+      if (track.classList.contains('view-strip') || track.classList.contains('sh-album-dai') || track.classList.contains('dy-thumbs')) {
+        e.preventDefault();
+        track.scrollLeft += e.deltaY;
+      }
+    }
+  }, { passive: false });
+
+  track.addEventListener('click', e => {
     if (e.detail && performance.now() < suppressUntil) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }
-  },true);
+  }, true);
+}
 
-  // One change per horizontal trackpad gesture, ignoring inertial wheel events.
-  let total = 0, last = -Infinity, moved = false;
-  stage.addEventListener('wheel', e => {
-    if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    if (e.timeStamp - last > 180) { total = 0; moved = false; }
-    last = e.timeStamp;
-    total += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-    if (!moved && Math.abs(total) > 38) { moved = true; move(Math.sign(total)); }
-  }, { passive:false });
-  strip.setAttribute('aria-label','Chọn ảnh cưới');
+export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
+  let visible = false;
+  let paused = false;
+  let resumeTimer = 0;
+  let raf = 0;
+  let last = 0;
+  let carry = 0;
+
+  const pauseTemporarily = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    if (!ctx.reduced) {
+      resumeTimer = setTimeout(() => {
+        paused = false;
+        last = performance.now();
+      }, 2800);
+    }
+  };
+
+  enableDragScroll(stage, pauseTemporarily);
+  enableDragScroll(strip, pauseTemporarily);
+  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  stage.addEventListener('mouseleave', () => {
+    if (!ctx.reduced) {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200);
+    }
+  });
+
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
+    last = now;
+    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    const max = stage.scrollWidth - stage.clientWidth;
+    if (max <= 4) return;
+    carry += 0.45 * dt;
+    if (carry >= 1) {
+      const step = Math.floor(carry);
+      carry -= step;
+      stage.scrollLeft = stage.scrollLeft + step >= max - 1 ? 0 : stage.scrollLeft + step;
+    }
+  };
+
+  if (globalThis.IntersectionObserver) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.25 }).observe(stage);
+  }
+
+  let rafScroll = 0;
+  stage.addEventListener('scroll', () => {
+    if (rafScroll) return;
+    rafScroll = requestAnimationFrame(() => {
+      rafScroll = 0;
+      onActiveChange?.();
+    });
+  }, { passive: true });
+
+  ctx.on?.('motion', ({ motion }) => {
+    if (motion === 'lite') {
+      paused = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  });
+
+  return { pause: pauseTemporarily };
+}
+
+export function bindFoldDrag(stage, strip, move, reduced) {
+  return bindFilmstrip(stage, strip, null, { reduced });
 }

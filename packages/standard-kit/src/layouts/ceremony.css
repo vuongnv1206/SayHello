@@ -9,10 +9,14 @@
 .ed-sign i{margin-inline:10px}
 .scene-art{width:min(60%,260px);margin:auto;padding-top:55px}
 .scene-art+.ed-page{padding-top:24px}
-.browse:not([hidden]){display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:-30px;padding:0 16px 54px;font:20px var(--roman)}
-.browse button{background:none;cursor:pointer;border:none;border-bottom:1px solid var(--rule);color:inherit;min-height:46px;font:inherit}
-.exhibit:has(.browse:not([hidden])) .ed-album{display:block;max-width:570px;margin:auto}
-.exhibit:has(.browse:not([hidden])) .ed-album img{height:min(54svh,84vw,580px);object-fit:contain}
+.browse:not([hidden]){display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;padding:0 16px 46px;font:20px var(--roman)}
+.browse button{background:none;cursor:pointer;border:1px solid var(--rule);border-radius:6px;color:inherit;min-width:44px;min-height:44px;padding:0 12px;font:500 20px/1 system-ui;display:inline-grid;place-items:center;transition:background-color .18s ease,border-color .18s ease}
+.browse button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.exhibit:has(.browse:not([hidden])) .ed-album{display:flex;align-items:center;gap:14px;overflow-x:auto;padding:8px 9%;max-width:100%;width:100%;margin:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.exhibit:has(.browse:not([hidden])) .ed-album::-webkit-scrollbar{display:none}
+.exhibit:has(.browse:not([hidden])) .ed-album.dragging,.exhibit .view-strip.dragging{cursor:grabbing}
+.exhibit:has(.browse:not([hidden])) .ed-album figure{flex:0 0 min(82%,460px);aspect-ratio:4/3;margin:0;overflow:hidden}
+.exhibit:has(.browse:not([hidden])) .ed-album img{width:100%;height:100%;object-fit:cover;object-position:center 30%;-webkit-user-drag:none;user-select:none}
 .ed-gifts details[open] .ed-slip{padding-top:20px}
 .ed-page .sh-wish{font:22px/1.5 var(--roman)}
 .ed-page .sh-wish b{font-weight:500;font-style:italic}
@@ -21,12 +25,12 @@
 @media(max-width:355px){.ed-page .sh-row{display:block}}
 @media(prefers-reduced-motion:reduce){.sh-gate::before,.sh-gate::after{animation:none!important}}
 html[data-motion=lite] .sh-gate::before,html[data-motion=lite] .sh-gate::after{animation:none!important}
-.exhibit .view-strip{position:relative;display:flex;align-items:center;overflow-x:auto;max-width:600px;gap:8px;margin:-24px auto 40px;padding:8px 16px;justify-content:safe center;scrollbar-width:thin}
-.exhibit .view-strip button{flex:none;cursor:pointer;background:none;padding:3px;border:1px solid transparent;color:inherit;opacity:.72}
+.exhibit .view-strip{position:relative;display:flex;align-items:center;overflow-x:auto;max-width:600px;gap:8px;margin:12px auto 6px;padding:8px 16px;justify-content:safe center;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.exhibit .view-strip::-webkit-scrollbar{display:none}
+.exhibit .view-strip button{flex:none;cursor:pointer;background:none;padding:3px;border:1px solid transparent;border-radius:6px;color:inherit;opacity:.68;transition:opacity .2s ease,border-color .2s ease}
 .exhibit .view-strip button[aria-pressed=true]{border-color:currentColor;opacity:1}
-.exhibit .view-strip img{display:block;width:clamp(52px,15vw,76px);height:74px;object-fit:cover;pointer-events:none}
+.exhibit .view-strip img{display:block;width:clamp(52px,15vw,76px);height:64px;object-fit:cover;border-radius:4px;pointer-events:none;-webkit-user-drag:none}
 .exhibit .browse{font:italic 19px var(--roman);padding-top:0}
-.exhibit:has(.browse:not([hidden])) .ed-album{touch-action:pan-y pinch-zoom}
 .exhibit .ed-album figure[hidden]{display:none!important}
 .exhibit .ed-album figcaption:has(span:only-child){padding:0}
 .exhibit .ed-album img{display:block;margin:auto}

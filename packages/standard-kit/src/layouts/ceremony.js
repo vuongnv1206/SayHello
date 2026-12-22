@@ -1,4 +1,4 @@
-import { bindFoldDrag } from '../relief/drag.js';
+import { bindFilmstrip } from '../relief/drag.js';
 import {html,parts} from '@sayhello/engine';
 import {gioCua,ngayDu} from '../helpers.js';
 
@@ -114,110 +114,80 @@ export function buildCeremony(style){
  byId.album.mount=(el,ctx)=>{
    const photos=[...el.querySelectorAll('.ed-album figure')];
    if(photos.length<2)return;
+   const stage=el.querySelector('.ed-album');
    const nav=el.querySelector('.browse');
    nav.hidden=false;
-   if(relief){
-     const out=nav.querySelector('output');
-     const prevBtn=document.createElement('button');
-     prevBtn.type='button';
-     prevBtn.className='turn-btn';
-     prevBtn.setAttribute('aria-label','Ảnh trước');
-     prevBtn.textContent='‹';
-     const nextBtn=document.createElement('button');
-     nextBtn.type='button';
-     nextBtn.className='turn-btn';
-     nextBtn.setAttribute('aria-label','Ảnh sau');
-     nextBtn.textContent='›';
-     out.before(prevBtn);
-     out.after(nextBtn);
-     prevBtn.addEventListener('click',()=>move(-1));
-     nextBtn.addEventListener('click',()=>move(1));
-   }
+   const out=nav.querySelector('output');
+   const prevBtn=document.createElement('button');
+   prevBtn.type='button';
+   prevBtn.className='turn-btn';
+   prevBtn.setAttribute('aria-label','Ảnh trước');
+   prevBtn.textContent='‹';
+   const nextBtn=document.createElement('button');
+   nextBtn.type='button';
+   nextBtn.className='turn-btn';
+   nextBtn.setAttribute('aria-label','Ảnh sau');
+   nextBtn.textContent='›';
+   out.before(prevBtn);
+   out.after(nextBtn);
+
    let active=0;
    const strip=document.createElement('div');
-   {
-     strip.className='view-strip';
-     nav.before(strip);
-     photos.forEach((fig,i)=>{
-       const button=document.createElement('button');
-       button.type='button';
-       button.setAttribute('aria-label','Xem ảnh '+(i+1));
-       const thumb=fig.querySelector('img').cloneNode();
-       thumb.alt='';thumb.loading='lazy';
-       thumb.removeAttribute('tabindex');
-       button.append(thumb);
-       button.addEventListener('click',()=>move(i-active));
-       strip.append(button);
-     });
-   }
-   let motion;
-   const move=dir=>{
-     motion?.cancel();
-     el.querySelector('.turning')?.remove();
-     active=(active+dir+photos.length)%photos.length;
-     photos.forEach((fig,i)=>{fig.hidden=i!==active;});
+   strip.className='view-strip';
+   strip.setAttribute('aria-label','Chọn ảnh cưới');
+   nav.before(strip);
+   photos.forEach((fig,i)=>{
+     fig.hidden=false;
+     const button=document.createElement('button');
+     button.type='button';
+     button.setAttribute('aria-label','Xem ảnh '+(i+1));
+     const thumb=fig.querySelector('img').cloneNode();
+     thumb.alt='';thumb.loading='lazy';
+     thumb.removeAttribute('tabindex');
+     button.append(thumb);
+     button.addEventListener('click',()=>{ ctrl.pause(); jumpTo(i); });
+     strip.append(button);
+   });
+
+   const syncUI=index=>{
+     active=Math.max(0,Math.min(photos.length-1,index));
      Array.from(strip.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)));
      const selected=strip.children[active];
-     strip.scrollTo({left:selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
-     if(paper){
-       photos[active].style.transformOrigin=relief?'center center':dir<0?'right':'left';
+     if(selected && !strip.classList.contains('dragging')){
+       strip.scrollTo({left:selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
      }
-     if(relief){
-       const stage=el.querySelector('.ed-album');
-       for(const step of [-1,1]){
-         const side=step<0?'before':'after';
-         let wing=stage.querySelector('.wing-'+side);
-         if(!wing){
-           wing=document.createElement('button');
-           wing.type='button';
-           wing.className='wing wing-'+side;
-           wing.setAttribute('aria-label',step<0?'Ảnh trước':'Ảnh sau');
-           wing.append(new Image());
-           wing.firstChild.alt='';
-           wing.addEventListener('click',()=>move(step));
-           stage.append(wing);
-         }
-         const adjacent=photos[(active+step+photos.length)%photos.length];
-         wing.firstChild.src=adjacent.querySelector('img').src;
-         wing.hidden=photos.length===2 && step<0;
-       }
-     }
-     nav.querySelector('output').textContent=(active+1)+' / '+photos.length;
-     if(dir&&!ctx.reduced&&paper&&!relief){
-       const leaf=photos[(active-dir+photos.length)%photos.length].cloneNode(true);
-       leaf.hidden=false;
-       leaf.classList.remove('sh-cho','sh-hien');
-       leaf.classList.add('turning');
-       leaf.inert=true;
-       leaf.style.transformOrigin=dir<0?'left':'right';
-       el.querySelector('.ed-album').append(leaf);
-       leaf.animate([{transform:'none'},{transform:'perspective(1000px) rotateY('+dir*90+'deg)'}],
-         {duration:300,easing:'ease-in',fill:'forwards'}).onfinish=()=>leaf.remove();
-     }
-     if(dir&&!ctx.reduced)motion=photos[active].animate([
-       {transform:relief?'perspective(1100px) rotateY('+Math.sign(dir)*52+'deg) scale(.94)':paper?'perspective(1000px) rotateY('+dir*68+'deg)':vip?'translateX('+Math.sign(dir)*10+'%) scale(.93)':'translateY(10px)',opacity:.2},
-       {transform:'none',opacity:1}
-     ],{duration:480,delay:paper&&!relief?270:0,fill:'backwards',easing:'ease-out'});
+     out.textContent=(active+1)+' / '+photos.length;
    };
-   const stage=el.querySelector('.ed-album');
-   if(relief) bindFoldDrag(stage,strip,move,ctx.reduced);
-   else {
-     let start;
-     stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
-     stage.addEventListener('touchend',e=>{
-       if(!start)return;
-       const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
-       start=null;
-       if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);
-     },{passive:true});
-   }
+
+   const jumpTo=index=>{
+     const targetIdx=(index+photos.length)%photos.length;
+     const fig=photos[targetIdx];
+     const left=fig.offsetLeft-(stage.clientWidth-fig.offsetWidth)/2;
+     stage.scrollTo({left:Math.max(0,left),behavior:ctx.reduced?'instant':'smooth'});
+     syncUI(targetIdx);
+   };
+
+   const detectActive=()=>{
+     const center=stage.scrollLeft+stage.clientWidth/2;
+     let best=0, bestDist=Infinity;
+     photos.forEach((fig,i)=>{
+       const d=Math.abs(fig.offsetLeft+fig.offsetWidth/2-center);
+       if(d<bestDist){bestDist=d;best=i;}
+     });
+     if(best!==active) syncUI(best);
+   };
+
+   const ctrl=bindFilmstrip(stage,strip,detectActive,ctx);
+   prevBtn.addEventListener('click',()=>{ ctrl.pause(); jumpTo(active-1); });
+   nextBtn.addEventListener('click',()=>{ ctrl.pause(); jumpTo(active+1); });
    strip.addEventListener('keydown',e=>{
      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
      e.preventDefault();
-     move(e.key==='ArrowRight'?1:-1);
+     ctrl.pause();
+     jumpTo(active+(e.key==='ArrowRight'?1:-1));
      strip.children[active].focus({preventScroll:true});
    });
-   move(0);
+   syncUI(0);
  };
  for(const id of ['su-kien','doi-lua','luu-but','rsvp','mung-cuoi','cam-on']){
    const render=byId[id].render;

@@ -1,6 +1,75 @@
 import { html, br, parts, mapUrl, qrUrl, wishForm, wishList, reveal, ambient, calendar, countdown } from '@sayhello/engine';
 import original from '../vip.js';
-import { cacLe, buoiMoi, chiaAnh, gocCung } from '../theme.js';
+import { cacLe, buoiMoi, chiaAnh, gocCung, gioPhut } from '../theme.js';
+
+function bindFilmstrip(stage, strip, onActiveChange, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+  const pause = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+  };
+  const dragEl = el => {
+    if (!el) return;
+    let drag = null;
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      pause();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; el.setPointerCapture?.(e.pointerId); el.classList.add('dragging'); }
+      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { moved } = drag;
+      drag = null;
+      el.classList.remove('dragging');
+      if (moved) suppressUntil = performance.now() + 360;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('touchstart', pause, { passive: true });
+    el.addEventListener('click', e => {
+      if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  };
+  dragEl(stage);
+  dragEl(strip);
+  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  stage.addEventListener('mouseleave', () => {
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200); }
+  });
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
+    last = now;
+    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    const max = stage.scrollWidth - stage.clientWidth;
+    if (max <= 4) return;
+    carry += 0.45 * dt;
+    if (carry >= 1) {
+      const step = Math.floor(carry);
+      carry -= step;
+      stage.scrollLeft = stage.scrollLeft + step >= max - 1 ? 0 : stage.scrollLeft + step;
+    }
+  };
+  if (globalThis.IntersectionObserver) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }, { threshold: 0.25 }).observe(stage);
+  }
+  let rafScroll = 0;
+  stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
+  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
+  return { pause };
+}
 
 const scenes = Object.fromEntries(original.scenes.map(scene => [scene.id, scene]));
 const day = date => {
@@ -31,14 +100,31 @@ function sky(ctx) {
 
 function gate(ctx) {
   const {hero} = chiaAnh(ctx);
+  const mainEvent = ctx.main || ctx.events[0];
+  const hour = gioPhut(mainEvent?.date || ctx.date);
   return html`<div class="sun-cover">
-    <p class="label">${ctx.texts.coverTitle}</p>
-    <div class="portal">${hero ? html`<img src="${hero}" alt="${ctx.names.pair}" fetchpriority="high">` : sky(ctx)}
+    <div class="cover-head">
+      <p class="label">${ctx.texts.coverTitle}</p>
+      ${hour && !ctx.announce ? html`<p class="cover-hour">${hour}</p>` : ''}
+    </div>
+    <div class="portal">
+      <svg class="astrolabe" viewBox="0 0 240 280" fill="none" aria-hidden="true">
+        <path d="M22 272V120A98 98 0 0 1 218 120V272" stroke="currentColor" stroke-width=".9" stroke-opacity=".55"/>
+        <path d="M32 272V120A88 88 0 0 1 208 120V272" stroke="currentColor" stroke-width=".5" stroke-opacity=".35"/>
+        ${Array.from({length:13},(_,i)=>{
+          const a = Math.PI + (i/12)*Math.PI;
+          const x1 = (120 + 98*Math.cos(a)).toFixed(1), y1 = (120 + 98*Math.sin(a)).toFixed(1);
+          const r2 = i%3===0 ? 108 : 103;
+          const x2 = (120 + r2*Math.cos(a)).toFixed(1), y2 = (120 + r2*Math.sin(a)).toFixed(1);
+          return html`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${i%3===0 ? 1.2 : .65}" stroke-opacity=".7"/>`;
+        })}
+      </svg>
+      ${hero ? html`<img src="${hero}" alt="${ctx.names.pair}" fetchpriority="high">` : sky(ctx)}
       <span class="orbit" aria-hidden="true"></span>
     </div>
     <h1>${pair(ctx)}</h1>
     ${cacLe(ctx).map(({e,i,chinh})=>html`<time data-ev="${i}"${chinh ? html` data-chinh` : ''}>${day(e.date)}</time>`)}
-    <p>${ctx.texts.kinhMoi} <b>${ctx.guest('Quý khách')}</b></p>
+    <p class="cover-guest">${ctx.texts.kinhMoi} <b>${ctx.guest('Quý khách')}</b></p>
     <button data-open type="button">${ctx.texts.open}</button>
   </div>`;
 }
@@ -161,16 +247,18 @@ function mountAlbum(el,ctx) {
     if(active) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
   };
   const jump = i => reel.scrollTo({left:reel.children[i].offsetLeft-reel.children[0].offsetLeft,behavior:ctx.reduced?'instant':'smooth'});
-  thumbs.forEach((btn,i)=>btn.onclick=()=>jump(i));
-  reel.addEventListener('scroll',()=>{
+  const strip = el.querySelector('.proofs');
+  const ctrl = bindFilmstrip(reel, strip, () => {
     const step=reel.children[1]?.offsetLeft-reel.children[0].offsetLeft;
     const fraction = reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth);
     el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
     if(step)select(Math.max(0,Math.min(thumbs.length-1,Math.round(reel.scrollLeft/step))));
-  },{passive:true});
+  }, ctx);
+  thumbs.forEach((btn,i)=>btn.onclick=()=>{ ctrl.pause(); jump(i); });
   reel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
+    ctrl.pause();
     const i=thumbs.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
     jump(Math.max(0, Math.min(thumbs.length-1, i+(e.key==='ArrowRight'?1:-1))));
   });

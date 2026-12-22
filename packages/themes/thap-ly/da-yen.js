@@ -1,6 +1,75 @@
 import base from './theme.js';
 import {defineTheme,html,parts,mapUrl,rsvpForm,qrUrl,wishForm,wishList} from '@sayhello/engine';
 
+function bindFilmstrip(stage, strip, onActiveChange, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+  const pause = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+  };
+  const dragEl = el => {
+    if (!el) return;
+    let drag = null;
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      pause();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; el.setPointerCapture?.(e.pointerId); el.classList.add('dragging'); }
+      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { moved } = drag;
+      drag = null;
+      el.classList.remove('dragging');
+      if (moved) suppressUntil = performance.now() + 360;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('touchstart', pause, { passive: true });
+    el.addEventListener('click', e => {
+      if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  };
+  dragEl(stage);
+  dragEl(strip);
+  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  stage.addEventListener('mouseleave', () => {
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200); }
+  });
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
+    last = now;
+    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    const max = stage.scrollWidth - stage.clientWidth;
+    if (max <= 4) return;
+    carry += 0.45 * dt;
+    if (carry >= 1) {
+      const step = Math.floor(carry);
+      carry -= step;
+      stage.scrollLeft = stage.scrollLeft + step >= max - 1 ? 0 : stage.scrollLeft + step;
+    }
+  };
+  if (globalThis.IntersectionObserver) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }, { threshold: 0.25 }).observe(stage);
+  }
+  let rafScroll = 0;
+  stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
+  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
+  return { pause };
+}
+
 const fan=()=>html`<svg class="fan" aria-hidden="true" viewBox="0 0 180 56" fill="none" stroke="currentColor">
  <path d="M0 51H180M12 47H168M36 47L46 33H55L63 20H71L79 10H85L90 2L95 10H101L109 20H117L125 33H134L144 47M90 47V3M90 47L79 10M90 47L63 20M90 47L46 33M90 47L101 10M90 47L117 20M90 47L134 33"/>
 </svg>`;
@@ -8,12 +77,6 @@ const fan=()=>html`<svg class="fan" aria-hidden="true" viewBox="0 0 180 56" fill
 function gate(el,c){
   sizePortrait(el);
   const page=el.querySelector('.poster');
-  queueMicrotask(()=>{
-    const more=el.ownerDocument.querySelector('.sh-xem-het');
-    const gallery=el.ownerDocument.querySelector('.album .prints');
-    if(more && gallery)gallery.after(more);
-  });
-
   const times=[...page.querySelectorAll('time:not([hidden])')];
   const main=times.find(t=>t.dataset.main==='true')||times.at(-1);
   times.forEach(t=>t.hidden=t!==main);
@@ -29,7 +92,7 @@ function gate(el,c){
     if(c.reduced||timer)return finish();
     page.classList.add('waltz');
     btn.textContent='Xem ngay';
-    timer=setTimeout(finish,960);
+    timer=setTimeout(finish,760);
   };
 }
 
@@ -66,39 +129,69 @@ function curate(c){
 function album(c){
   const {album}=curate(c);
   return html`<div class="album">${fan()}<h2>${c.texts.albumTitle || 'Ảnh cưới'}</h2>
-    <div class="prints" data-album-layout="editorial">${album.map(src=>{
+    <div class="dy-reel" data-album-layout="editorial" tabindex="0" aria-label="Album ảnh cưới">${album.map(src=>{
       const caption=c.captions[c.album.indexOf(src)];
-      return html`<figure><img src="${src}" alt="${caption||c.names.pair}" loading="lazy">
+      return html`<figure class="dy-slide"><img src="${src}" alt="${caption||c.names.pair}" loading="lazy">
         ${caption?html`<figcaption>${caption}</figcaption>`:''}</figure>`;
-    })}</div></div>`;
+    })}</div>
+    ${album.length > 1 ? html`
+      <div class="dy-thumbs" data-no-zoom aria-label="Chọn ảnh cưới">${album.map((src,i)=>html`<button type="button" aria-label="Xem ảnh ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`)}</div>
+      <div class="dy-nav" data-no-zoom>
+        <button type="button" class="dy-prev" aria-label="Ảnh trước">‹</button>
+        <output aria-live="polite">1 / ${album.length}</output>
+        <button type="button" class="dy-next" aria-label="Ảnh sau">›</button>
+      </div>
+    ` : ''}</div>`;
 }
 
-function hangPhotos(el){
-  const photos=[...el.querySelectorAll('.prints img')];
-  for(const img of photos){
-    function measure(){
-      const ratio=img.naturalWidth/img.naturalHeight;
-      img.parentElement.classList.toggle('wide',ratio>1.12);
+function hangPhotos(el, ctx){
+  const stage = el.querySelector('.dy-reel');
+  const thumbsWrap = el.querySelector('.dy-thumbs');
+  const slides = [...el.querySelectorAll('.dy-slide')];
+  const thumbs = [...el.querySelectorAll('.dy-thumbs button')];
+  const out = el.querySelector('.dy-nav output');
+  if (!stage || slides.length < 2) return;
+
+  let active = 0;
+  const syncUI = idx => {
+    active = Math.max(0, Math.min(slides.length - 1, idx));
+    thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+    const sel = thumbs[active];
+    if (sel && thumbsWrap && !thumbsWrap.classList.contains('dragging')) {
+      thumbsWrap.scrollTo({ left: sel.offsetLeft - (thumbsWrap.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'instant' : 'smooth' });
     }
-    if(img.complete)measure();
-    else img.addEventListener('load',measure,{once:true});
-  }
-}
+    if (out) out.textContent = `${active + 1} / ${slides.length}`;
+  };
 
-function chandelier(){
-  return html`<svg viewBox="0 0 400 104" class="chandelier" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
-    <path d="M0 8Q116 93 200 0Q284 93 400 8M0 4Q111 75 200 0Q289 75 400 4M200 0V80"/>
-    ${[16,43,72,104,135,164,184,200,216,236,265,296,328,357,384].map(x=>{
-      const dx=Math.abs(200-x);
-      const y=dx===0?78:dx<40?54-dx/2:Math.round(49-Math.pow(dx-100,2)*.0042);
-      return html`<g><line x1="${x}" y1="0" x2="${x}" y2="${y}"/>
-        <g transform="translate(${x} ${y})"><circle r="1.5" fill="currentColor"/><path d="M0 4L3 12L0 19L-3 12Z" fill="#fcd395"/></g></g>`;
-    })}
-  </svg>`;
-}
+  const jumpTo = idx => {
+    const targetIdx = (idx + slides.length) % slides.length;
+    const fig = slides[targetIdx];
+    const left = fig.offsetLeft - (stage.clientWidth - fig.offsetWidth) / 2;
+    stage.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced ? 'instant' : 'smooth' });
+    syncUI(targetIdx);
+  };
 
-function candles(){
-  return html`<div class="candles" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  const detectActive = () => {
+    const center = stage.scrollLeft + stage.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    slides.forEach((fig, i) => {
+      const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    if (best !== active) syncUI(best);
+  };
+
+  const ctrl = bindFilmstrip(stage, thumbsWrap, detectActive, ctx);
+  thumbs.forEach((b, i) => b.addEventListener('click', () => { ctrl.pause(); jumpTo(i); }));
+  el.querySelector('.dy-prev')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active - 1); });
+  el.querySelector('.dy-next')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active + 1); });
+  stage.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    ctrl.pause();
+    jumpTo(active + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  syncUI(0);
 }
 
 function dates(c){
@@ -136,14 +229,15 @@ function placeCard(el){
 const scene=(id,render,provides=[],when)=>({id,kind:'content',render,provides,when});
 export default defineTheme({
   ...base,id:'da-yen',name:'Dạ Yến',baseTheme:base.id,fonts:'',topics:[],palettes:[],
-  tagline:'Chân dung đôi dưới ánh đèn pha lê, thiệp mời ép kim và bàn tiệc thắp nến.',
-  moment:{...base.moment,id:'evening',verb:'tap',trigger:'tap',durationMs:960,verbLabel:'Thắp sáng sảnh tiệc'},
+  tagline:'Chân dung đôi trên nền nhung rượu vang trầm, thiệp mời ép kim vàng mảnh và dải ảnh cưới.',
+  moment:{...base.moment,id:'evening',verb:'tap',trigger:'tap',durationMs:760,verbLabel:'Mở thiệp dạ tiệc'},
   slots:{images:{...base.slots.images,hero:{label:'Ảnh bìa',aspect:'3:4'},thanks:{label:'Ảnh cuối thiệp',aspect:'3:4'}}},
   announce:{...base.announce,drop:['thoi-gian']},
   thankyou:{...base.thankyou,drop:['thoi-gian']},
   touch:false,gateMs:380,scenes:[
     {...scene('bia',c=>html`<div class="poster">
-      ${chandelier()}<small>${c.announce?'Thiệp báo hỷ':c.texts.bia||'Thiệp mời thành hôn'}</small>
+      <div class="cover-crest"><span>${c.names.first.trim().split(/\s+/).at(-1).slice(0,1)}</span><i>&amp;</i><span>${c.names.second.trim().split(/\s+/).at(-1).slice(0,1)}</span></div>
+      <small>${c.announce?'Thiệp báo hỷ':c.texts.bia||'Thiệp mời thành hôn'}</small>
       <div class="portrait">${curate(c).cover?html`<img src="${curate(c).cover}" alt="${c.names.pair}" fetchpriority="high">`:initials(c)}</div>
       <div class="headline"><h1>${c.names.first} <em>&amp;</em> ${c.names.second}</h1>
       ${dates(c)}<p>${c.kind?c.texts.coverInvite:'Kính mời'} · ${c.guest('Quý khách')}</p></div>
@@ -157,7 +251,7 @@ export default defineTheme({
     scene('hai-nha',family,[],c=>c.families.length),
     scene('thoi-gian',acts,['when','where','map'],c=>c.events.length),
     {id:'album',kind:'content',provides:['album'],render:album,mount:hangPhotos,when:c=>curate(c).album.length},
-    {...scene('xac-nhan',c=>html`<div class="supper">${candles()}<div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
+    {...scene('xac-nhan',c=>html`<div class="place-wrap"><div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
       <div class="reply"><h2>Hồi âm</h2>
       ${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { card, field, fieldGroup, ghost, label, primary, subCard } from "@/components/couple-styles";
+import { WeddingDateTimePicker } from "@/components/datetime-picker";
 import { HANDOFF_STORAGE_KEY } from "@/components/gallery";
 import { LivePreview, type LivePreviewPayload } from "@/components/live-preview";
 import { PhotoEditor } from "@/components/photo-editor";
@@ -711,13 +712,11 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
 
               <div>
                 <label htmlFor={`d${i}`} className={label}>Ngày và giờ</label>
-                <input
+                <WeddingDateTimePicker
                   id={`d${i}`}
-                  type="datetime-local"
                   required
                   value={e.date}
-                  onChange={(ev) => patchDate(i, ev.target.value)}
-                  className={`${field} `}
+                  onChange={(next) => patchDate(i, next)}
                 />
               </div>
 

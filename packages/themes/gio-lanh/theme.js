@@ -108,14 +108,10 @@ const CANH = vong(SO_CANH, k => {
   return `<span class="gl-canh" style="--i:${k};--x:${so2(Math.cos(huong) * 68)}%;--y:${so2(Math.sin(huong) * 68)}%"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="${hinh}" transform="translate(5 6)" class="bong-do"/><path d="${hinh}" fill="url(#glb-${k % 2 ? 'b' : 'a'})"/><path d="${chi(0)}" class="gon-sang"/><path d="${chi(.11)}" class="gon-sam"/><path d="${chi(.2)}" class="gon-mo"/></svg></span>`;
 });
 
-// Mặt chạm trên đĩa: đôi hạc xoay vần, hai cành hoa, mây, vòng tia
+// Mặt chạm tinh giản trên đĩa: vòng tròn đồng tâm và vạch chia giờ mảnh, bỏ hạc/mây rườm rà
 const MAT_CHAM = `<svg class="gl-khac" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
 <g class="net"><circle cx="200" cy="200" r="167"/><circle cx="200" cy="200" r="161" class="cham"/><circle cx="200" cy="200" r="79"/><circle cx="200" cy="200" r="73" class="cham"/>
 <path d="${vong(48, i => `M${diem((i * TAU) / 48, 80)}L${diem((i * TAU) / 48, i % 2 ? 88 : 96)}`)}"/></g>
-${[0, 180].map(g => `<g transform="rotate(${g} 200 200)">
-<g class="hac" transform="translate(132 104) rotate(-20) scale(.72) translate(-105 -60)">${HAC}</g>
-<g transform="translate(262 56) rotate(8) scale(.78)">${NHANH}</g>
-<g class="may-net" transform="translate(40 196) rotate(-80) scale(.34) translate(-118 -50)"><path d="${MAY_D}"/><path d="${MAY_XOAN}" class="ho"/></g></g>`).join('')}
 </svg>`;
 
 // Vành đồng hồ thếp vàng quanh cửa trăng
