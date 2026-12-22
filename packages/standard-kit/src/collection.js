@@ -64,7 +64,17 @@ const gardenDemo = { ...editionDemo, events: [
   album: ['walk','still','tea','preview'].map(orchard), thanks: orchard('thanks'),
 }};
 
+const pearl = palette('pearl','Ngọc Trai','#4c4241','#877068','#fffaf4','#3e3432');
+const silk = palette('silk','Lụa Đỏ','#731f2d','#953147','#fff6ed','#4a2426');
+const moss = palette('moss','Rêu Cổ','#324439','#5b7153','#f7f5ec','#2d392c');
+const rose = palette('rose','Hồng Phấn','#70444b','#94616a','#fff7f3','#483236');
+const chapel = palette('chapel','Đá Vôi','#48433b','#80735c','#f7f5ee','#37352f');
+const aoDemo = {...editionDemo, images:{preview:picture('hero'),hero:picture('hero'),bride:picture('bride'),groom:picture('groom'),album:['gate','tea','street','table'].map(picture),thanks:picture('thanks')}};
+const chapelDemo = {...filmDemo,images:{...filmDemo.images,hero:coast(1),preview:coast(1),album:[3,7,8,2].map(coast)}};
 export const STANDARD_CATALOG = [
+  {id:'ao-dai', name:'Áo Dài', layoutId:'aodai', tier:'premium', tagline:'Ảnh áo dài và lời mời hai họ, trang trọng như ngày lễ gia tiên.', topic:{...silk,topics:[silk,pearl,moss],demo:aoDemo}},
+  {id:'hong-trang', name:'Hồng Trắng', layoutId:'rose', tagline:'Sắc giấy sáng, nét hoa thanh và những bức ảnh ngày thành hôn.', topic:{...pearl,topics:[pearl,rose,moss],demo:filmDemo}},
+  {id:'le-duong', name:'Lễ Đường', layoutId:'aisle', tier:'premium', tagline:'Lời mời dẫn đến nơi hai người cùng bước vào ngày thành hôn.', topic:{...chapel,topics:[chapel,pearl,moss],demo:chapelDemo}},
   { id:'trang-nga', name:'Trắng Ngà', layoutId:'ivory',
     tagline:'Tên đôi in trên giấy ngà, lịch cưới và hồi âm cùng một nếp giấy.',
     topic:{ ...ivory, topics:[ivory,silver,wine], demo:editionDemo } },

@@ -1196,3 +1196,5 @@ html[data-motion="lite"] .theme-dao-xuan .sh-scene .dx-r {
     transform: none !important;
   }
 }
+
+@media(max-width:480px){.theme-dao-xuan .dx-gate-branch{width:54vw;opacity:.65}}

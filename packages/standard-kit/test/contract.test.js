@@ -22,7 +22,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     const theme = STANDARD_THEMES[entry.id];
     const demo = STANDARD_DEMOS[entry.id];
     assert.ok(theme, `${entry.id}: thiếu theme`);
-    assert.equal(theme.tier, ['cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
+    assert.equal(theme.tier, ['ao-dai', 'le-duong', 'cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
     assert.equal(theme.category, 'hien-dai', `${entry.id}: phải là category hien-dai`);
     assert.ok(theme.topics.length >= 3, `${entry.id}: cần đủ 3 chủ đề`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
@@ -52,7 +52,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['film','canopy'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['film','canopy','rose','aisle'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 

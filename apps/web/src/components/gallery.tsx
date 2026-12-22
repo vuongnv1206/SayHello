@@ -117,6 +117,9 @@ function CompareDialog({
               <p className="mt-1 text-[13px] uppercase tracking-[0.14em] text-[#D9A86C]">{item.verbLabel}</p>
             )}
             <p className="mt-2 text-center text-[14px] font-light leading-relaxed text-[#C9BCA6]">{item.tagline}</p>
+<ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label={"Bảng màu của " + item.name}>
+{item.variants.map(v => <li key={v.id}><a className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs text-[#E9DFCD] hover:border-white/60 focus-visible:outline-2" href={"/demo/" + item.id + "/" + encodeURIComponent(v.id) + "/"}><span aria-hidden="true" className="h-3 w-3 rounded-full border border-white/25" style={{background:v.swatch[0] || '#f7f2e9'}}/>{v.name}</a></li>)}
+</ul>
             <div className="mt-4 flex flex-wrap justify-center gap-2.5">
               <a
                 href={buildCreateHref(item.id, names)}

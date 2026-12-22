@@ -9,6 +9,9 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  aodai: () => buildEdition('aodai'),
+  rose: () => buildEdition('rose'),
+  aisle: () => buildEdition('aisle'),
   ivory: () => buildEdition('ivory'),
   film: () => buildEdition('film'),
   canopy: () => buildEdition('canopy'),

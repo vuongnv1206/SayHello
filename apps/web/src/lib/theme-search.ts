@@ -1,5 +1,8 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
+  "ao-dai": "áo dài lụa đỏ hai họ gia tiên truyền thống",
+  "hong-trang": "hoa hồng trắng ngọc trai hồng phấn sáng",
+  "le-duong": "lễ đường nghi lễ đá vôi trắng ngà trang trọng",
   "hong-thiep": "chữ hỷ truyền thống hai họ đỏ son cha mẹ thiệp gấp",
   "trang-nga": "tối giản giấy ngà chữ nổi không ảnh thanh lịch",
   "cuon-phim": "nhiếp ảnh ảnh phim phóng sự màn trập album",

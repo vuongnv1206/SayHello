@@ -8,7 +8,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 apps/web/              Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/       Bộ máy thiệp (JS thuần, không React)
 packages/themes/       12 mẫu gốc (basic, premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
-packages/standard-kit/ 7 mẫu (5 Standard và 2 Premium) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
+packages/standard-kit/ 10 mẫu (6 Standard và 4 Premium) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
 packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
 assets/anh-minh-hoa/   10 bộ ảnh minh hoạ mặc định để dựng mẫu
@@ -17,13 +17,13 @@ tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts
 docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
 ```
 
-## Mẫu thiệp (19)
+## Mẫu thiệp (22)
 
-Nguồn gồm **12 mẫu** trong `packages/themes/` và **7 mẫu (5 Standard và 2 Premium)** trong `packages/standard-kit/` (`trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **17 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
+Nguồn gồm **12 mẫu** trong `packages/themes/` và **10 mẫu (6 Standard và 4 Premium)** trong `packages/standard-kit/` (`ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành xuất 3 phiên bản (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-vip` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **20 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **7 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
 Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-### Đang mở bán (17 lựa chọn từ 15 chủ đề)
+### Đang mở bán (20 lựa chọn từ 18 chủ đề)
 
 | Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
 |---|---|---|---|

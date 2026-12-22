@@ -42,7 +42,7 @@ function cover(ctx, style) {
   const n = ctx.names, t = ctx.texts, {hero} = pictures(ctx);
   const ivory = style === 'ivory', garden = style === 'canopy';
   const initials = [n.first,n.second].map(name => Array.from(String(name).trim().split(/\s+/).pop())[0]);
-  const motif = ivory ? html`<div class="press-mark" aria-hidden="true"><span>${initials[0]}</span><span>${initials[1]}</span></div>` :
+  const motif = style === 'aodai' ? photo(hero, n.pair, 'front') : style === 'rose' ? html`<svg class="rose-line" viewBox="0 0 150 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M76 162Q65 100 79 64M72 120Q33 117 38 91Q68 91 72 120M73 140Q109 135 114 111Q82 112 73 140M79 65Q49 72 47 43Q25 14 55 18Q70 -3 87 16Q118 5 116 34Q132 61 102 69Q89 79 79 65ZM79 65Q60 52 67 34Q83 18 97 37Q100 54 79 65M67 34Q53 31 55 18M97 37Q106 39 116 34"/></g></svg>` : ivory ? html`<div class="press-mark" aria-hidden="true"><span>${initials[0]}</span><span>${initials[1]}</span></div>` :
     photo(hero, n.pair, 'front');
   return html`<div class="ed-cover ${hero ? '' : 'no-photo'}">
     ${garden ? html`<div class="leaves">${branches()}${branches()}</div>` : ''}
@@ -108,25 +108,29 @@ function gifts(ctx) {
 }
 
 export function buildEdition(style) {
+  const formal = style === 'aodai', rose = style === 'rose', aisle = style === 'aisle';
   const film = style === 'film', garden = style === 'canopy';
-  const durationMs = garden ? 980 : film ? 760 : 700;
+  const durationMs = aisle ? 1000 : formal ? 850 : rose ? 800 : garden ? 980 : film ? 760 : 700;
   const section = (id, title, render, options={}) => ({
     id, label:title, ...options, render:ctx => html`<div class="ed-page">
       ${garden && id === 'su-kien' ? branches() : ''}
-      <h2 class="ed-in">${title}</h2>${render(ctx)}</div>`,
+      <h2 class="ed-in">${title}</h2>
+      ${rose && ['rsvp','luu-but'].includes(id) ? html`<div class="rose-divider" aria-hidden="true"><span></span><svg viewBox="0 0 40 50" fill="none" stroke="currentColor"><path d="M20 45V22M20 32Q4 31 5 20Q18 20 20 32M20 40Q34 38 35 28Q22 28 20 40M20 22Q6 22 10 11Q7 2 19 5Q29 -1 31 10Q37 22 20 22ZM20 22Q13 15 19 11Q29 10 20 22"/></svg><span></span></div>` : ''}
+      ${aisle && id === 'rsvp' && ctx.main ? html`<p class="ed-note" data-ev="${ctx.events.indexOf(ctx.main)}">${ctx.main.venue}<br>${gioCua(ctx.main.date)} · ${date(ctx)}</p>` : ''}
+      ${render(ctx)}</div>`,
   });
   const album = section('album',film ? 'Những thước phim' : 'Album ảnh cưới',ctx => html`
     <div class="ed-album" data-album-layout="editorial">
       ${pictures(ctx, style).album.map((src,i) => photo(src,'Ảnh cưới '+(i+1),'ed-in',ctx.captions[ctx.album.indexOf(src)] || (film ? index(i) : '')))}
     </div>`, {provides:['album'],when:ctx=>pictures(ctx, style).album.length>0});
-  const schedule = section('su-kien',garden ? 'Hẹn nhau dưới tán cây' : 'Lịch cưới',ctx => html`
+  const schedule = section('su-kien',aisle ? 'Ngày thành hôn' : garden ? 'Hẹn nhau dưới tán cây' : 'Lịch cưới',ctx => html`
     ${renderEvents(ctx,'ed')}
     <div data-ev="${ctx.events.indexOf(ctx.main)}">${renderCountdownAndCal(ctx,'ed')}</div>`,
     {provides:['when','where','map','countdown']});
-  const family = section('doi-lua','Đôi uyên ương',people);
+  const family = section('doi-lua',formal ? 'Hai họ nên duyên' : 'Đôi uyên ương',people);
   return {
     layout:'scroll', touch:false, gateMs:durationMs+30,
-    moment:{id:style,verb:'open',verbLabel:film?'Mở màn trập':garden?'Vén tán lá':'Mở nếp giấy',trigger:'click',durationMs},
+    moment:{id:style,verb:'open',verbLabel:aisle?'Mở lối vào lễ':formal?'Mở lời mời hai họ':rose?'Mở thiệp hoa':film?'Mở màn trập':garden?'Vén tán lá':'Mở nếp giấy',trigger:'click',durationMs},
     scenes:[
       {id:'bia',kind:'gate',label:'Bìa thiệp',render:ctx=>cover(ctx,style),
         mount(el,ctx){el.querySelector('[data-open]').addEventListener('click',()=>ctx.open());}},
@@ -142,7 +146,7 @@ export function buildEdition(style) {
             target.focus({preventScroll:true});
           }));
         }},
-      ...(film?[album,family,schedule]:garden?[schedule,family,album]:[family,schedule,album]),
+      ...(film?[album,family,schedule]:aisle?[schedule,album,family]:garden?[schedule,family,album]:rose?[family,album,schedule]:[family,schedule,album]),
       section('rsvp','Xác nhận tham dự',ctx=>html`
         ${garden && ctx.main ? html`<div class="ed-rsvp-info ed-in" data-ev="${ctx.events.indexOf(ctx.main)}">
           <strong>${ctx.main.venue}</strong>${gioCua(ctx.main.date)} · ${date(ctx)}
