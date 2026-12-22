@@ -86,7 +86,13 @@ const homeDemo = {...gardenDemo, date:demo.date, city:'Hà Nội',
 ]};
 const linen=palette('linen','Vải lanh','#653344','#814358','#faf4ea','#402831');
 const river=palette('river','Xanh sông','#174b50','#23676b','#f8f7ef','#173b40');
+const portico = palette('portico','Vòm Đá','#44382d','#78593d','#faf6ed','#392e24');
+const dusk = palette('dusk','Lam Chiều','#182e42','#775630','#f8f5ee','#192e40');
+const brick = palette('brick','Mái Ngói','#883d31','#934638','#fff6e8','#462b25');
 export const STANDARD_CATALOG = [
+ {id:'le-duong-premium',name:'Lễ Đường Premium',layoutId:'program',tier:'premium',tagline:'Chương trình ngày cưới trên hai trang giấy in nét khắc.',topic:{...portico,topics:[portico,moss,linen],demo:chapelDemo}},
+ {id:'le-duong-vip',name:'Lễ Đường VIP',layoutId:'hall',tier:'signature',tagline:'Qua hàng vòm đến phòng ảnh và bàn ký tên của đôi uyên ương.',topic:{...dusk,topics:[dusk,river,wine],demo:chapelDemo}},
+ {id:'thiep-noi-vip',name:'Thiệp Nổi VIP',layoutId:'popup',tier:'signature',tagline:'Mở nếp giấy, dựng mái nhà và lật từng bức ảnh ngày cưới.',topic:{...brick,topics:[brick,fern,blue],demo:gardenDemo}},
  {id:'so-luu-niem',name:'Sổ Lưu Niệm',layoutId:'journal',tagline:'Lật từng trang ảnh và viết lời chúc vào sổ của hai người.',topic:{...linen,topics:[linen,moss,blue],demo:gardenDemo}},
  {id:'ban-do-hen-uoc',name:'Bản Đồ Hẹn Ước',layoutId:'route',tagline:'Chọn buổi lễ, tìm đường đến nơi hẹn và hồi âm cho hai nhà.',topic:{...river,topics:[river,clay,fern],demo:editionDemo}},
  {id:'buu-thiep-que-nha',name:'Bưu Thiếp Quê Nhà',layoutId:'postcard',tagline:'Lời mời hai họ, nơi đón khách và những tấm ảnh mang theo ngày về.',topic:{...hometown,topics:[hometown,fern,clay],demo:homeDemo}},

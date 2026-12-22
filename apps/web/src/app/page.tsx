@@ -17,6 +17,7 @@ const serif = Cormorant_Garamond({
 });
 
 const THEME_TAGS: Record<string, GalleryTag[]> = {
+ "le-duong-premium":["sang"], "le-duong-vip":["tuong-tac"], "thiep-noi-vip":["tuong-tac"],
  "so-luu-niem": ["tuong-tac"],
  "ban-do-hen-uoc": ["sang","tuong-tac"],
  "buu-thiep-que-nha": ["truyen-thong", "tuong-tac"],

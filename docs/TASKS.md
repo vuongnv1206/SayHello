@@ -74,3 +74,7 @@ Giữ nguyên mã và giá các bản hiện tại. Đề xuất dưới đây c
 | Áo Dài | Premium | Hai tà áo định hình bố cục hai gia đình, đường may nối lịch lễ tới lời cảm ơn. So với Thêu Tay trước khi tách sản phẩm. |
 | Bưu Thiếp Quê Nhà | Có điều kiện | Ảnh và ghi chú thực của từng nhà. Gộp nếu chỉ thêm chỉ đường giống Bản Đồ Hẹn Ước. |
 | Hồng Trắng | Giữ Standard | Cần bộ minh họa hoa riêng có ý nghĩa gắn với đôi cưới trước khi thử thêm hạng. |
+
+## Đợt ba phiên bản nghi lễ
+
+Đã dựng Lễ Đường Premium, Lễ Đường VIP và Thiệp Nổi VIP. Giữ Lễ Đường Standard. Xem docs/CEREMONY-STORYBOARD.md. Có 27 lựa chọn ở mã local, gồm 14 Standard, 8 Premium, 5 VIP. Tính theo chủ đề độc lập là 23, còn 7 tới mốc 30. Đang chờ duyệt, chưa kiểm tra thiết bị thật và thanh toán production.

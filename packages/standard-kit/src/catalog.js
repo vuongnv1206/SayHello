@@ -1,3 +1,4 @@
+import { buildCeremony } from './layouts/ceremony.js';
 import { buildKeepsake } from './layouts/keepsakes.js';
 import { buildCorrespondence } from './layouts/correspondence.js';
 import { buildEdition } from './layouts/edition.js';
@@ -11,6 +12,9 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  program: () => buildCeremony("program"),
+  hall: () => buildCeremony("hall"),
+  popup: () => buildCeremony("popup"),
   journal: () => buildKeepsake(true),
   route: () => buildKeepsake(false),
   postcard: () => buildCorrespondence(true),

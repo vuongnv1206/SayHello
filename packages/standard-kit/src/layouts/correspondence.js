@@ -31,15 +31,15 @@ function cover(ctx,post) {
  </div>`;
 }
 
-function album(ctx,post){
- const pics=pictures(ctx,post?'postcard':'mono');
+function album(ctx,post,illustrated){
+ const pics=pictures(ctx,illustrated ? undefined : post?'postcard':'mono');
  return html`<div class="ed-album" data-album-layout="editorial">${pics.album.map((src,i)=>html`<figure class="ed-photo ed-in">
    <img src="${src}" alt="${'Ảnh cưới '+(i+1)}" loading="lazy">
    <figcaption><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${ctx.captions[ctx.album.indexOf(src)] || ''}</figcaption>
  </figure>`)}</div>`;
 }
 
-export function buildCorrespondence(post){
+export function buildCorrespondence(post,illustrated=false){
  const durationMs=post?900:720;
  const section=(id,title,render,options={})=>({
    id,label:title,...options,
@@ -50,14 +50,14 @@ export function buildCorrespondence(post){
    <div class="calendar-sheet" data-ev="${ctx.events.indexOf(ctx.main)}">${renderCountdownAndCal(ctx,'ed')}</div>
  `,{provides:['when','where','map','countdown']});
  const family=section('doi-lua',post?'Cô dâu và chú rể':'Cô dâu & chú rể',people);
- const photos=section('album','Album ảnh cưới',ctx=>album(ctx,post),{provides:['album'],when:ctx=>pictures(ctx,post?'postcard':'mono').album.length>0});
+ const photos=section('album','Album ảnh cưới',ctx=>album(ctx,post,illustrated),{provides:['album'],when:ctx=>pictures(ctx,illustrated ? undefined : post?'postcard':'mono').album.length>0});
  return {
   layout:'scroll',touch:false,gateMs:durationMs+30,
   moment:{id:post?'postcard':'mono',verb:'open',verbLabel:post?'Lật bưu thiếp':'Mở khung ảnh',trigger:'click',durationMs},
   scenes:[
     {id:'bia',kind:'gate',label:'Bìa thiệp',render:ctx=>cover(ctx,post),mount(el,ctx){el.querySelector('[data-open]').addEventListener('click',()=>ctx.open());}},
     {id:'mo-man',label:'Lời mời',provides:['when','where'],render:ctx=>html`<div class="ed-intro">
-      ${shot(pictures(ctx,post?'postcard':'mono').lead,ctx.names.pair,'lead ed-in')}
+      ${shot(pictures(ctx,illustrated ? undefined : post?'postcard':'mono').lead,ctx.names.pair,'lead ed-in')}
       <div class="intro-letter ed-in"><p class="ed-kicker">${ceremony(ctx)}</p>
        <p class="ed-invite">${br(invitation(ctx))}</p><h2>${pair(ctx)}</h2>
        <div data-ev="${ctx.events.indexOf(ctx.main)}"><p class="ed-date">${day(ctx)}</p>

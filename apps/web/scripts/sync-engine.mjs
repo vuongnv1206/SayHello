@@ -157,7 +157,7 @@ for (const entry of STANDARD_CATALOG) {
 
   manifestThemes.push({
     id,
-    collection: mod.tier === 'premium' ? 'premium' : 'standard',
+    collection: mod.tier === 'basic' ? 'standard' : mod.tier,
     sourceGroup: 'standard-kit',
     creator: 'Standard Kit',
     name: mod.name || id,
@@ -181,7 +181,7 @@ for (const entry of STANDARD_CATALOG) {
   });
 
   tsEntries.push(
-    `  "${id}": {\n    id: "${id}",\n    collection: "${mod.tier === 'premium' ? 'premium' : 'standard'}",\n    creator: "Standard Kit",\n    theme: getStandardTheme(${JSON.stringify(id)}) as unknown as ThemeSpec,\n    demo: STANDARD_DEMOS[${JSON.stringify(id)}] as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
+    `  "${id}": {\n    id: "${id}",\n    collection: "${mod.tier === 'basic' ? 'standard' : mod.tier}",\n    creator: "Standard Kit",\n    theme: getStandardTheme(${JSON.stringify(id)}) as unknown as ThemeSpec,\n    demo: STANDARD_DEMOS[${JSON.stringify(id)}] as unknown as ThemeDemoData,\n    assetBase: "${assetBase}",\n    preview: "${preview}",\n  },`
   );
 }
 

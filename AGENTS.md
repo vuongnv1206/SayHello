@@ -49,3 +49,5 @@ Bưu Thiếp Quê Nhà có thể phát triển thêm bản Premium nếu khách 
 So tám mặt gồm chủ đề, vật liệu, bìa, chữ, cấu trúc thân, cách dùng ảnh, tương tác và nhịp chuyển cảnh. Xem sáu trạng thái gồm bìa, mở, giới thiệu đôi, gia đình và lịch, album, hồi âm đến kết. Bổ sung storyboard cho Premium và VIP. Quy trình đi từ ý tưởng, nghiên cứu, chọn hướng, thiết kế, phản biện, lập trình, thử, đánh giá thực tế đến phát hành.
 
 Thang tham khảo gồm thẩm mỹ 20, bố cục và chữ 15, sáng tạo 15, phù hợp cưới 10, nhất quán 10, ảnh khách 10, chuyển động 10, dễ dùng 5, hiệu năng 5. Mốc đề xuất 85, 90, 95 tương ứng ba hạng. Lỗi thông tin lễ, trùng thiết kế, khó dùng hoặc lỗi thẩm mỹ nghiêm trọng phải sửa dù tổng điểm cao.
+
+Phản hồi về album và bìa Lễ Đường, Thiệp Nổi. Ưu tiên dải ảnh thu nhỏ để chọn thẳng ảnh và hỗ trợ vuốt. Không buộc khách bấm tuần tự. Chủ dự án đã loại bìa nhà hình khối đơn giản. Giữ thiết kế thân Lễ Đường khi làm lại bìa. Kiểm tra cả lúc mở và ảnh tĩnh trước khi gửi.

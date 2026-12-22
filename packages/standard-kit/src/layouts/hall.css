@@ -1,0 +1,83 @@
+@import "./ceremony.css";
+.sh-gate,.chapter-su-kien,.exhibit,.chapter-cam-on{background:var(--sk-deep);color:var(--sk-bg)}
+.nave{width:100%;overflow:hidden;color:#e9ce98;perspective:600px}
+.nave svg{display:block;width:100%}
+.ed-front .nave{width:min(100%,47svh)}
+.ed-front h1 i{color:#e9ce98}
+.ed-front button{background:var(--sk-bg);color:var(--sk-deep);border-radius:30px}
+.ed-intro .lead,.ed-pair .portrait{outline:1px solid var(--rule);outline-offset:7px}
+.ed-pair .portrait{width:72%}
+.ed-pair article:nth-child(odd){text-align:left}
+.ed-pair article:nth-child(even){text-align:right}
+.ed-pair .portrait{margin-inline:8px auto}
+.ed-pair article:nth-child(even) .portrait{margin-inline:auto 8px}
+.ed-events{display:block;max-width:620px;margin:auto}
+.ed-ev{border:0;padding:0 0 30px}
+.ed-ev:before{content:'';display:block;height:54px;width:1px;background:#e9ce98;margin:0 auto 20px}
+.ed-hour{color:#e9ce98}
+.ed-cal-grid{background:var(--sk-bg);color:var(--sk-ink);padding:24px 8px}
+.exhibit{border-top:1px solid #ffffff33}
+.exhibit figure{outline:1px solid #e9ce98;outline-offset:6px}
+.exhibit .browse{color:#e9ce98}
+.chapter-luu-but h2{font:46px/1.4 var(--pen)}
+.chapter-luu-but .sh-form{padding:22px 0;border-block:1px solid var(--rule)}
+.chapter-rsvp{background:color-mix(in srgb,var(--sk-accent) 8%,var(--sk-bg))}
+.ed-page .sh-btn{border-radius:32px}
+.ed-end .ed-photo{border:1px solid #e9ce98;padding:8px}
+.sh-gate.is-open{animation:hall-open 1.15s both}
+.is-open .ed-front>:not(.nave){animation:leave .35s both}
+
+
+
+@keyframes hall-open{58%{opacity:1}to{opacity:0}}
+@keyframes leave{to{opacity:0}}
+
+
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion=lite]) .ed-page .ed-in.sh-hien{animation:passage .95s ease-out both}
+@supports(animation-timeline:view()){
+
+
+}}
+@keyframes passage{from{opacity:.25;scale:.91}to{opacity:1;scale:1}}
+.view-strip{max-width:550px;display:flex;gap:10px;overflow:auto;margin:-24px auto 48px;padding:6px 18px;justify-content:safe center}
+.view-strip button{background:none;cursor:pointer;padding:4px;border:1px solid transparent}
+.view-strip img{width:58px;height:66px;object-fit:cover;display:block;pointer-events:none}
+.view-strip [aria-pressed=true]{border-color:#e9ce98}
+.seating{max-width:520px;padding:42px 22px 4px;margin:auto;text-align:center;font:21px/1.45 var(--roman);overflow-wrap:anywhere}
+.seating p{padding:12px 0;margin:0;border-bottom:1px solid var(--rule)}
+.seating b{color:var(--sk-accent);font-weight:500;margin-right:10px}
+.chapter-rsvp .ed-page{padding-top:30px}
+.chapter-luu-but .sh-wish{border-left:1px solid var(--rule);padding-left:20px;margin-block:24px}
+@media(min-width:920px){.chapter-rsvp{display:grid;grid-template-columns:36% 1fr;max-width:1100px;margin:auto}.seating{margin-top:100px}}
+.entrance{background:var(--sk-deep);color:var(--sk-bg)}
+.entrance .ed-intro{padding-top:48px}
+.entrance .ed-intro .lead{width:min(84%,410px);border-radius:230px 230px 0 0;outline-color:#e9ce98}
+.entrance .ed-intro h2{font:400 clamp(42px,11vw,68px)/1.24 var(--pen)}
+.entrance .ed-intro h2 i{color:#e9ce98}
+.entrance .ed-intro nav a{color:inherit}
+.entrance .ed-date{color:#e9ce98}
+.nave{aspect-ratio:360/258;perspective:440px;perspective-origin:50% 74%}
+.aisle-depth{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 74%}
+.aisle-depth svg{position:absolute;inset:0;transform-origin:50% 74%;transform:translateZ(var(--z,0px)) scale(var(--s,1))}
+.sunroom{--z:-620px;--s:.8}
+.bay-0{--z:-420px;--s:.79}
+.bay-1{--z:-240px;--s:.86}
+.bay-2{--z:-108px;--s:.92}
+.bay-3{--z:0px}
+.runner{--z:1px}
+.is-open .aisle-depth{animation:walk-in 1.15s cubic-bezier(.4,0,.65,1) both}
+@keyframes walk-in{to{transform:translateZ(368px)}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ html:not([data-motion=lite]) .scene-art .aisle-depth{animation:walk-in linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ }}
+.exhibit:has(.browse:not([hidden])) .ed-album{max-width:600px;padding:10px;border:1px solid #e9ce9880}
+.exhibit figure{outline:none}
+.exhibit .ed-album img{background:#0002}
+.exhibit .view-strip button[aria-pressed=true]{color:#e9ce98}
+.is-open .ed-front .panorama{animation:none}
+.is-open .panorama .print{animation:into-light 1.15s ease-in both}
+.is-open .panorama .wing{animation:into-light .85s ease-in both;transform-origin:50% 65%}
+@keyframes into-light{to{scale:2.3;opacity:.2}}
+.ed-front .hall{mask-image:linear-gradient(transparent,#000 12% 86%,transparent)}
