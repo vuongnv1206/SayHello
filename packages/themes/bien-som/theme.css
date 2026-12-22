@@ -232,35 +232,25 @@ html[data-topic="hoang-hon"] .theme-bien-som { --bs-u-troi: url("art/troi-hoang-
 .theme-bien-som .sh-quick-btn { background-color: var(--sh-panel); font-weight: 600; }
 
 /* ============ Chữ và khối vào khi lướt ============ */
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-r.sh-hien { transition: opacity .45s ease var(--tre, 0ms), translate .8s cubic-bezier(.22, 1, .36, 1) var(--tre, 0ms), rotate .9s cubic-bezier(.3, 1.5, .5, 1) var(--tre, 0ms), scale .9s cubic-bezier(.3, 1.4, .5, 1) var(--tre, 0ms), clip-path 1.1s cubic-bezier(.4, .1, .3, 1) var(--tre, 0ms); }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-r.sh-cho:not(.sh-hien) { opacity: 0; transition: none; }
+html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-r.sh-hien { transition:opacity .42s ease var(--tre,0ms), translate .64s ease-out var(--tre,0ms); }
+html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-r.sh-cho:not(.sh-hien) { opacity: .8; transition: none; }
 html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-len.sh-cho:not(.sh-hien) { translate: 0 calc(var(--tu, 1) * 26px); }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-trai.sh-cho:not(.sh-hien) { translate: -30px 0; }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-phai.sh-cho:not(.sh-hien) { translate: 30px 0; }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-xoay.sh-cho:not(.sh-hien) { translate: 0 calc(var(--tu, 1) * 32px); scale: .92; }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-theu { clip-path: inset(-20% -6% -20% -6%); }
-html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-theu.sh-cho:not(.sh-hien) { opacity: 1; clip-path: inset(-20% 96% -20% -6%); }
+html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-trai.sh-cho:not(.sh-hien) { translate: -10px 0; }
+html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-phai.sh-cho:not(.sh-hien) { translate: 10px 0; }
+html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-xoay.sh-cho:not(.sh-hien) { translate: 0 calc(var(--tu, 1) * 14px); }
 html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-khau.sh-cho:not(.sh-hien) { opacity: 1; }
 html:not([data-motion="lite"]) .theme-bien-som .bs-chi path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease .2s; }
 html:not([data-motion="lite"]) .theme-bien-som .bs-chi.sh-cho:not(.sh-hien) path { stroke-dashoffset: 1; }
 html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-vom.co-anh img { animation: bs-tho 14s ease-in-out infinite alternate; }
 html:not([data-motion="lite"]) .theme-bien-som .bs-khuat, html:not([data-motion="lite"]) .theme-bien-som .bs-khuat * { animation-play-state: paused !important; }
-html:not([data-motion="lite"]) .theme-bien-som h2.sh-dien { animation: bs-song .9s ease both; }
-html:not([data-motion="lite"]) .theme-bien-som .sh-cal.sh-dien .sh-cal-grid > * { animation: bs-nay .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.2s + var(--i, 0) * 20ms); }
-html:not([data-motion="lite"]) .theme-bien-som .sh-cd.sh-dien > .u { animation: bs-nay .75s cubic-bezier(.3, 1.6, .45, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-html:not([data-motion="lite"]) .theme-bien-som form.sh-dien > * { animation: bs-len .6s ease both; animation-delay: calc(var(--i, 0) * 90ms); }
 html:not([data-motion="lite"]) .theme-bien-som form.sh-xong { animation: bs-xong .7s ease; }
 .theme-bien-som .sh-scene .sh-btn { transition: transform .2s ease; }
 .theme-bien-som .sh-scene form.sh-san:not(.sh-dien) > * { transition: none; }
 @keyframes bs-tho { from { scale: 1; } to { scale: 1.05; } }
 @keyframes bs-xoay { from { rotate: -6deg; } to { rotate: 8deg; } }
-@keyframes bs-song { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
-@keyframes bs-nay { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-@keyframes bs-len { from { translate: 0 18px; scale: .97; } to { translate: 0 0; scale: 1; } }
 @keyframes bs-xong { 35% { scale: .96; } 65% { scale: 1.025; } }
 
 /* ============ Chất riêng: sóng cuốn, tên khắc trên cát, dấu chân, chai lời chúc ============ */
-.theme-bien-som .bs-song { position: absolute; left: -4%; right: -4%; bottom: 0; height: 72%; z-index: 4; pointer-events: none; background: url("art/song.webp") center top / 100% 100%; translate: 0 104%; }
 
 .theme-bien-som .sh-scene#tren-cat { background-color: var(--bs-vai2); }
 .theme-bien-som .bs-bai { position: relative; width: min(100%, 860px); height: min(56svh, 520px); min-height: 320px; margin: 0 auto; overflow: hidden; border-radius: 2px; border: 1px solid rgba(195, 154, 82, .38); background: url("art/cat.webp") 0 0 / 190px, radial-gradient(90% 80% at 50% 40%, #fffdf7, #f7f0e0); background-color: #fcf8ee; background-blend-mode: soft-light; box-shadow: 0 24px 48px -32px rgba(13, 52, 92, .22); }
@@ -292,7 +282,6 @@ html:not([data-motion="lite"]) .theme-bien-som .sh-scene .bs-buoc.sh-cho:not(.sh
 .theme-bien-som .bs-tim .bs-buoc.nho { width: 7.4%; fill: #d9a441; }
 .theme-bien-som .bs-chai-nhac { max-width: 440px; margin-top: 14px; font-style: italic; }
 
-@keyframes bs-trao { 0% { translate: 0 104%; } 52% { translate: 0 0; } 64% { translate: 0 3%; } 100% { translate: 0 108%; } }
 @keyframes bs-cuon { 0% { translate: 0 -106%; } 45% { translate: 0 -4%; } 55% { translate: 0 -8%; } 100% { translate: 0 -108%; } }
 
 /* ---------- Đường đi dọc thiệp: dải bờ biển ở mép trên (duong-di.js) ---------- */
@@ -346,7 +335,6 @@ html.sh-locked .theme-bien-som .bs-duong, html[data-motion="lite"] .theme-bien-s
 .theme-bien-som { --bs-san-ho: #b5503a; --bs-anh: 50svh; }
 .theme-bien-som :is(.bs-bia, .bs-dau) { position: relative; display: grid; grid-template-rows: var(--bs-anh) auto; width: 100%; text-align: left; background: var(--sh-bg); }
 .theme-bien-som .bs-bia { cursor: pointer; isolation: isolate; height: 100%; min-height: 100svh; overflow: hidden; transition: opacity .45s var(--sh-ease-soft); }
-.theme-bien-som .bs-bia.bs-tan { opacity: 0; }
 .theme-bien-som .bs-anh-tran { position: relative; margin: 0; overflow: hidden; background: var(--bs-nuoc); }
 .theme-bien-som .bs-anh-tran img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .theme-bien-som .bs-trong { position: absolute; inset: 0; background: var(--bs-u-troi) center bottom / cover; }
@@ -371,10 +359,6 @@ html.sh-locked .theme-bien-som .bs-duong, html[data-motion="lite"] .theme-bien-s
 .theme-bien-som .bs-nut { border-radius: 0; }
 
 /* Sóng quét lên rồi rút: chỉ transform và opacity */
-.theme-bien-som .bs-song { position: absolute; left: -4%; right: -4%; bottom: 0; height: 80%; z-index: 4; pointer-events: none; background: url("art/song.webp") center top / 100% 100%; translate: 0 104%; }
-html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-song { animation: bs-trao .88s var(--sh-ease-inout) both; }
-html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-bia-chu { opacity: 0; translate: 0 10px; transition: opacity .3s var(--sh-ease-soft), translate .3s var(--sh-ease-soft); }
-@keyframes bs-trao { 0% { translate: 0 104%; } 48% { translate: 0 0; } 100% { translate: 0 108%; } }
 .theme-bien-som .sh-scene:is(#cam-on) { background: var(--bs-nuoc); }
 .theme-bien-som .sh-scene#thiep { padding: 0; min-height: 100svh; justify-content: flex-start; align-items: stretch; background: var(--sh-bg); }
 .theme-bien-som .sh-scene#bia { padding: 0; border-top: 0; }
@@ -524,3 +508,64 @@ html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-bia-chu { opaci
     @keyframes bien-den { from { translate: -12px 0; } }
   }
 }
+
+/* Hai trang ảnh dọc bờ biển, khung giữ nguyên tỷ lệ ảnh cưới. */
+.theme-bien-som .bs-print { width:100%; margin:0; }
+.theme-bien-som .bs-print:nth-child(even) { width:86%; justify-self:end; }
+.theme-bien-som .bs-print img { display:block; width:100%; height:auto; max-height:80svh; object-fit:contain; }
+.theme-bien-som .bs-print figcaption { padding:12px 0; font-style:italic; overflow-wrap:anywhere; }
+.theme-bien-som .bs-ds-tui { display:grid; grid-template-columns:minmax(0,460px); gap:0; justify-content:start; }
+.theme-bien-som .bs-transfer { border-bottom:1px solid #759fae; overflow-wrap:anywhere; }
+.theme-bien-som .bs-transfer summary { display:flex; justify-content:space-between; align-items:center; padding:16px 0; font:500 25px/1.3 var(--sh-font-display); cursor:pointer; list-style:none; }
+.theme-bien-som .bs-transfer summary::-webkit-details-marker { display:none; }
+.theme-bien-som .bs-transfer summary::after { content:'+'; }
+.theme-bien-som .bs-transfer[open] summary::after { content:'−'; }
+.theme-bien-som .bs-slip { padding:6px 16px 24px; background:#fffdf7; color:#143e58; text-align:center; }
+.theme-bien-som .bs-slip .bs-chep { min-height:44px; margin-top:12px; }
+.theme-bien-som #xac-nhan .sh-pick span { gap:10px; }
+.theme-bien-som .bs-xen img { object-fit:contain; }
+.theme-bien-som .bs-cuoi img { height:auto; object-fit:contain; }
+body.theme-bien-som .sh-loi-noi, body:has(.theme-bien-som) .sh-loi-noi { display:none; }
+@media(min-width:900px) {
+  .theme-bien-som .bs-print:nth-child(even) { width:100%; margin-top:72px; }
+  .theme-bien-som .bs-print:only-child { grid-column:1/-1; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion="lite"]) .theme-bien-som .bs-transfer[open] .bs-slip { animation:bs-rise .32s ease-out; }
+  @supports(animation-timeline:view()) {
+    html:not([data-motion="lite"]) .theme-bien-som :is(.bs-cuoi,.bs-giay,.bs-hai-nguoi article) { animation:bs-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 75%; }
+  }
+}
+@keyframes bs-rise { from { translate:0 16px; opacity:.8; } }
+.theme-bien-som .bs-cuoi img { aspect-ratio:auto; }
+.theme-bien-som .sh-scene#mung-cuoi { min-height:0; }
+
+/* Cùng nhịp với đường chân trời ở bìa. */
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-trong {
+    transform:scale(1.035); transition:transform .8s ease-out;
+  }
+  html:not([data-motion="lite"]) .theme-bien-som .bs-bia.bs-mo .bs-bia-chu {
+    opacity:0; transition:opacity .32s ease-out;
+  }
+  html:not([data-motion="lite"]) .theme-bien-som .sh-scene .r-theu.sh-cho:not(.sh-hien) {
+    opacity:1; translate:0 7px;
+  }
+  html:not([data-motion="lite"]) .theme-bien-som .sh-cal.sh-dien .is-day {
+    animation:bs-rise .54s ease-out;
+  }
+  @supports (animation-timeline:view()) {
+    html:not([data-motion="lite"]) .theme-bien-som #cam-on .bs-canh {
+      animation:bs-tide-out linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+    html:not([data-motion="lite"]) .theme-bien-som .bs-nguoi .bs-long img {
+      animation:bs-approach linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 60%;
+    }
+  }
+}
+@keyframes bs-tide-out { from { transform:translateY(6%) scale(1.13); } to { transform:none; } }
+@keyframes bs-approach { from { scale:1.045; } to { scale:1; } }

@@ -77,3 +77,12 @@ test('đủ thiệp báo hỷ, ăn hỏi, cảm ơn và dùng đúng mã của m
   const js = fs.readFileSync(path.join(PKG_DIR, 'theme.js'), 'utf8');
   assert.ok(!/theu-tay|\btt-/.test(js + css), 'còn sót mã của mẫu khác');
 });
+
+test('Biển Sớm keeps both coastal prints and separates gift recipients', () => {
+  const page = render(demo);
+  assert.ok(page.includes('data-album-layout="editorial"'));
+  assert.equal(page.match(/class="bs-print"/g)?.length, demo.images.album.length);
+  assert.equal(page.match(/<details name="bs-recipient"/g)?.length, demo.accounts.length);
+  assert.equal(page.match(/data-qr-panel/g)?.length, demo.accounts.length);
+  assert.doesNotMatch(render({ ...demo, accounts: [] }), /<details name="bs-recipient"/);
+});
