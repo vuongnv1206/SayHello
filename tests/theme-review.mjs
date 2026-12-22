@@ -62,6 +62,15 @@ if (selected.includes('gio-lanh-nhat-quang')) {
   const demo = JSON.parse(readFileSync('packages/themes/gio-lanh/demo.json', 'utf8'));
   entries.set(theme.id, {id:theme.id, theme, demo:{...demo,slug:'demo-'+theme.id}});
 }
+import { editions, customFiles } from './edition-list.mjs';
+for(const [id,source] of editions) {
+  if(!selected.includes(id)) continue;
+  const {STANDARD_DEMOS} = await import('../packages/standard-kit/src/index.js');
+  const path = customFiles.get(id) || 'standard-kit/src/editions/'+id;
+  const theme = (await import('../packages/'+path+'.js')).default;
+  const demo = STANDARD_DEMOS[source] || JSON.parse(readFileSync(source,'utf8'));
+  entries.set(id,{id,theme,demo:{...demo,slug:'demo-'+id}});
+}
 const types = { '.ttf':'font/ttf', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -74,6 +83,12 @@ const server = http.createServer((req,res) => {
   }
   if (url.pathname === '/remake.mjs' || url.pathname === '/remake.css') {
     return send(200, url.pathname.endsWith('css') ? 'text/css' : 'text/javascript', readFileSync(join(root,'tests/remake',url.pathname.slice(1))));
+  }
+  const editionFile = /^\/editions\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
+  if(editionFile && editions.has(editionFile[1])){
+    const path='/_e/'+(customFiles.get(editionFile[1]) || 'standard-kit/editions/'+editionFile[1]);
+    return editionFile[2]==='css' ? send(200,types['.css'],'@import "'+path+'.css";') :
+      send(200,types['.js'],'export {default} from "'+path+'.js";');
   }
   const module = /^\/remake\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
   if (module && Object.hasOwn(directions, module[1])) {
@@ -88,7 +103,7 @@ const server = http.createServer((req,res) => {
     const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
     // Internal comparison only. Keep this synthetic photo set out of published demos.
-    if (fixture === 'common') {
+    if (fixture === 'common' || (id === 'tap-chi-an-pham' && !fixture)) {
       const photo = key => '/assets/anh-cuoi/giay-nga/giay-nga-' + key + '.webp';
       data.images = {
         hero: photo('hero'), preview: photo('hero'), bride: photo('bride'),
@@ -105,7 +120,7 @@ const server = http.createServer((req,res) => {
     if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
     if (fixture === 'duplicate') data.images = {hero:sample.hero,groom:sample.hero,bride:sample.hero,thanks:sample.hero,album:[sample.hero,sample.bride,sample.hero]};
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
-    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);

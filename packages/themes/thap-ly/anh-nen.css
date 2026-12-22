@@ -1,0 +1,30 @@
+@import "./da-yen.css";
+body.sh{--ink:#24191c;--cream:#fff2d9;--amber:#efcb8d;background:#180f10;--sh-accent:#702f29}
+.soir{position:relative;max-width:550px;margin:auto}
+.soir .poster{background:#211619;padding-bottom:94px}
+.soir .poster .portrait img{max-height:36svh;border-radius:48% 48% 0 0}
+.soir .chandelier{display:none}
+.tapers{height:108px;display:flex;justify-content:center;gap:clamp(22px,8vw,44px);align-items:end;pointer-events:none}
+.tapers i{display:block;width:7px;height:var(--height);background:linear-gradient(90deg,#94714b,#f3dca4 45%,#e7ca94);position:relative}
+.tapers i:before{content:"";position:absolute;bottom:calc(100% + 2px);left:0;width:8px;height:17px;background:#fff4bb;border-radius:90% 15% 60% 45%;box-shadow:0 0 15px #edb656,0 0 44px 14px #fcaa4530;transform-origin:bottom}
+.soir>.tapers{position:absolute;bottom:0;left:0;right:0}
+.place-setting .supper{display:none}
+.seat-letter{margin:0 auto;background:#fff1d6;color:#4c2820;padding:26px 15px;width:85%;outline:1px solid #b89569;outline-offset:-8px}
+.seat-letter h3{font:normal 41px Sign;margin:14px 0}
+.seat-letter p{font-size:18px;margin:6px 0}
+.sh-scene .album .prints{display:flex;position:relative;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sh-scene .album .prints figure:nth-child(n){display:block;flex:0 0 100%;opacity:1;transform:none;margin:0;scroll-snap-align:center}
+.sh-scene .album .prints img{width:100%;height:min(54svh,98vw);object-fit:contain}
+.frames{display:flex;overflow:auto;gap:6px;justify-content:safe center;margin:12px 0}
+.frames button{background:none;border:1px solid transparent;padding:3px;cursor:pointer;flex:none}
+.frames button[aria-pressed=true]{border-color:var(--amber)}
+.frames button img{display:block;width:45px;height:56px;object-fit:cover}
+.sh-scene .place-setting .reply{margin-top:32px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) .soir .tapers i:before{animation:ignite .65s calc(.07s * var(--order)) both}
+ html:not([data-motion=lite]) .soir:has(.waltz) .tapers{transition:translate .85s;translate:0 110%}
+ @keyframes ignite{from{scale:.08;opacity:0}to{scale:1;opacity:1}}
+ @supports(animation-timeline:view()){
+  html:not([data-motion=lite]) .sh-scene .tapers i:before{animation:ignite linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+ }
+}

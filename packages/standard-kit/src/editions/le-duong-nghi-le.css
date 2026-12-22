@@ -1,0 +1,32 @@
+@import "../layouts/program.css";
+@import "./shared.css";
+.agenda{max-width:800px}
+.agenda h2{font-style:italic}
+.agenda .ed-events{margin:32px auto;position:relative;grid-template-columns:1fr}
+.agenda .ed-ev{grid-template-columns:33% minmax(0,1fr);border:0;position:relative;gap:0 26px;padding:22px 0}
+.agenda .ed-ev-time{align-self:stretch;border-right:3px double var(--rule);position:relative}
+.agenda .ed-ev-time:after{content:"";position:absolute;right:-6px;top:50%;width:9px;height:9px;background:var(--sk-accent);rotate:45deg}
+.agenda .ed-kicker:before{content:attr(data-step);display:block;font:italic 24px var(--roman);color:var(--sk-accent);letter-spacing:0}
+.agenda .ed-ev-venue{font-size:26px}
+#doi-lua .ed-pair article{border-block:var(--rule) 1px solid;padding:20px 0}
+#album{background:var(--sk-deep);color:var(--sk-bg)}
+.rail figure img{border-radius:140px 140px 0 0;height:auto;max-height:65svh;object-fit:cover}
+.rail figure{flex-basis:100%}
+.rail{padding-inline:15%}
+.reply-program{padding-top:60px;background:color-mix(in srgb,var(--sk-accent) 8%,var(--sk-bg))}
+.reply-program .ed-page{padding-top:14px}
+.reply-program .ticket-lines{width:min(86%,480px);font:20px/1.35 var(--roman)}
+.reply-program .ticket-lines>div{border-bottom:1px solid var(--rule)}
+.ed-page .sh-form{border-block:3px double var(--rule);padding-block:26px}
+.recessional .scene-art{display:none}
+.recessional{border-top:1px solid var(--rule)}
+.recessional .ed-photo{border-radius:50% 50% 0 0}
+@media(prefers-reduced-motion:no-preference){
+ .agenda .ed-ev.sh-hien{animation:procession .76s both}
+ @keyframes procession{from{transform:translateY(30px);opacity:0}}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sh-gate.is-open .etch{animation:engrave .68s reverse both}
+ .recessional .ed-photo.sh-hien{animation:exit-arch 1s both}
+ @keyframes exit-arch{from{clip-path:inset(0 48%)}to{clip-path:inset(0)}}
+}

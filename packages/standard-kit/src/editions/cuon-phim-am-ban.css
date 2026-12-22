@@ -1,0 +1,26 @@
+@import "../layouts/film.css";
+@import "./shared.css";
+.front{padding-block:18px;background:#222723;position:relative}
+.negative{background:#202622;color:#fff7df;padding-bottom:36px}
+.negative .folio{padding-bottom:0}
+.negative .folio h2{font-style:italic}
+.negative .rail,.front{background-image:repeating-linear-gradient(90deg,#fff6d8 0 7px,transparent 7px 19px),repeating-linear-gradient(90deg,#fff6d8 0 7px,transparent 7px 19px);background-repeat:repeat-x;background-size:auto 6px;background-position:0 4px,0 calc(100% - 4px)}
+.negative .rail{padding-block:18px}
+.negative .rail img{height:min(82vw,61svh);object-fit:contain}
+.negative .contacts img{filter:sepia(.4);opacity:.7}
+.negative .contacts [aria-pressed=true] img{filter:none;opacity:1}
+.frame-number{display:flex;align-items:center;justify-content:center;gap:28px;font:14px monospace;color:#efc88c}
+.frame-number button{border:1px solid #efd7b288;background:none;color:inherit;padding:12px;cursor:pointer;min-height:44px}
+.ed-events{grid-template-columns:1fr}
+.ed-ev{border-left:3px double var(--sk-accent);padding:12px 0 12px 20px}
+.ed-ev .ed-ev-time{text-align:left}
+.ed-form,.ed-gifts,.sh-form{border-block:1px solid var(--rule);padding-block:24px}
+.ed-end{background:#202622;color:#fff7df}
+@media(prefers-reduced-motion:no-preference){
+ .ed-end .ed-photo.sh-hien{animation:develop 1.3s ease-out both}
+ @keyframes develop{from{filter:sepia(.9) brightness(.32)}to{filter:none}}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sh-gate.is-open .front img{animation:advance .45s both}
+ @keyframes advance{to{transform:translateX(-105%)}}
+}
