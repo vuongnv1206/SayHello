@@ -1,0 +1,221 @@
+import { html, br, parts, mapUrl, qrUrl, wishForm, wishList, reveal, ambient, calendar, countdown } from '@sayhello/engine';
+import original from '../vip.js';
+import { cacLe, buoiMoi, chiaAnh, gocCung } from '../theme.js';
+
+const scenes = Object.fromEntries(original.scenes.map(scene => [scene.id, scene]));
+const day = date => {
+  const p = parts(date);
+  return p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '';
+};
+const pair = ctx => html`<span>${ctx.names.first}</span> <i>&amp;</i> <span>${ctx.names.second}</span>`;
+const photo = (src, alt) => src ? html`<img src="${src}" alt="${alt}" loading="lazy">` : '';
+const phase = time => !time ? 'noon' : +time.split(':')[0] < 11 ? 'dawn' : +time.split(':')[0] < 15 ? 'noon' : +time.split(':')[0] < 19 ? 'dusk' : 'night';
+const byTime = ctx => cacLe(ctx).sort((a,b)=>String(a.e.date).localeCompare(String(b.e.date)));
+const photos = ctx => {
+  const {xen,album} = chiaAnh(ctx);
+  return [...xen,...album];
+};
+
+// Both the dial and the sky use the same event. Nothing here changes RSVP inputs.
+function sky(ctx) {
+  const venue = ctx.data.images?.venue && ctx.img('venue');
+  return html`<div class="horizon" data-no-zoom aria-hidden="true">
+    ${venue ? html`<img class="hills" src="${venue}" alt="">` : ''}
+    <svg viewBox="0 0 360 204" fill="none" stroke="currentColor">
+      <path d="M12 185a168 168 0 0 1 336 0M0 185H360" stroke-width=".75"/>
+      ${Array.from({length:65},(_,i)=>html`<path transform="rotate(${180*i/64} 180 185)" d="M12 185h${i%4 ? 3 : 9}" stroke-width="${i%4 ? .55 : 1.3}"/>`)}
+      <g class="sun-arm"><circle cx="348" cy="185" r="15" opacity=".45"/><circle cx="348" cy="185" r="10" fill="#fff2bf"/></g>
+    </svg>
+  </div>`;
+}
+
+function gate(ctx) {
+  const {hero} = chiaAnh(ctx);
+  return html`<div class="sun-cover">
+    <p class="label">${ctx.texts.coverTitle}</p>
+    <div class="portal">${hero ? html`<img src="${hero}" alt="${ctx.names.pair}" fetchpriority="high">` : sky(ctx)}
+      <span class="orbit" aria-hidden="true"></span>
+    </div>
+    <h1>${pair(ctx)}</h1>
+    ${cacLe(ctx).map(({e,i,chinh})=>html`<time data-ev="${i}"${chinh ? html` data-chinh` : ''}>${day(e.date)}</time>`)}
+    <p>${ctx.texts.kinhMoi} <b>${ctx.guest('Quý khách')}</b></p>
+    <button data-open type="button">${ctx.texts.open}</button>
+  </div>`;
+}
+
+function mountGate(el,ctx) {
+  const dates = [...el.querySelectorAll('time')];
+  const chosen = buoiMoi(ctx, dates);
+  dates.forEach(date=>{date.hidden = date !== chosen || date.hidden;});
+  el.querySelector('button').onclick = () => {
+    const from = el.querySelector('.portal').getBoundingClientRect();
+    const target = document.querySelector('.daylight .sun-arm circle');
+    if (!ctx.reduced && target && from.width) {
+      const to = target.getBoundingClientRect();
+      el.style.setProperty('--dx',(to.left + to.width/2 - from.left - from.width/2)+'px');
+      el.style.setProperty('--dy',(to.top + to.height/2 - from.top - from.height/2)+'px');
+    }
+    ctx.open();
+  };
+}
+
+function timetable(ctx) {
+  const list = byTime(ctx);
+  return html`<div class="daylight">
+    <p class="label">${ctx.texts.inviteTitle}</p>
+    <h2>${pair(ctx)}</h2>
+    <div class="dial">${sky(ctx)}<div class="readout" aria-live="polite"></div></div>
+    <div class="hours" role="group" aria-label="Xem từng buổi lễ">
+      ${list.map(({e,i,gio,le,chinh})=>html`<button data-ev="${i}"${chinh ? html` data-chinh` : ''} type="button" data-hour="${gio}" data-angle="${gocCung(e.date)}" data-title="${le}" data-venue="${e.venue || ''}" data-day="${day(e.date)}"><b>${ctx.announce ? '' : gio}</b>${le}</button>`)}
+    </div>
+    <div class="venues">
+      ${list.map(({e,i})=>{
+        const address = [e.venue,e.address].filter(Boolean).join(', ');
+        const place = e.address && ctx.places.find(p=>p.address===e.address);
+        const url = place?.url || (address && mapUrl({address}));
+        return html`<article data-ev="${i}">
+          <p>${day(e.date)}</p>${e.lunar ? html`<small>${e.lunar}</small>` : ''}
+          ${!ctx.announce ? html`<h3>${e.venue || ''}</h3><p>${br(e.address || '')}</p>
+          <nav>${url ? html`<a href="${url}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
+            ${e.gcal ? html`<a href="${e.gcal}" target="_blank" rel="noopener">Lưu lịch</a>` : ''}
+            ${ctx.has('rsvp') ? html`<a href="#xac-nhan">Hồi âm</a>` : ''}</nav>` : ''}
+        </article>`;
+      })}
+    </div>
+  </div>`;
+}
+
+function mountTime(el,ctx) {
+  const buttons = [...el.querySelectorAll('.hours button')].filter(b=>!b.hidden);
+
+  const choose = button => {
+    if (!button) return;
+    const {hour:gio,title:le,angle,venue,day:date} = button.dataset;
+    const phaseName = phase(gio);
+    document.body.dataset.light = phaseName;
+    const dial = el.querySelector('.horizon');
+    if (!ctx.reduced && dial.dataset.ready) {
+      dial.animate([{opacity:.72},{opacity:1}], {duration:780});
+    }
+    dial.dataset.ready = 'true';
+    document.body.style.setProperty('--sun-height',(90 - 82*Math.sin(Number(angle)*Math.PI/180))+'%');
+    for(const stamp of document.querySelectorAll('[data-sundial]')) stamp.textContent = gio || '';
+
+    document.body.style.setProperty('--sun-position', (50 + 43*Math.cos(Number(angle)*Math.PI/180))+'%');
+    document.body.style.setProperty('--hour-angle', gio ? -Number(angle)+'deg' : '-90deg');
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for(const panel of el.querySelectorAll('.venues article')) {
+      panel.hidden = panel.dataset.ev !== button.dataset.ev;
+      if(!panel.hidden && !ctx.reduced) panel.animate([{opacity:.3,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:420});
+    }
+    el.querySelector('.readout').textContent = ctx.announce ? le : gio || le;
+    for(const spot of document.querySelectorAll('[data-rendezvous]')) {
+      spot.textContent = [le,gio,date,venue].filter(Boolean).join(' · ');
+    }
+  };
+  buttons.forEach(b=>b.onclick=()=>choose(b));
+  choose(buoiMoi(ctx,buttons));
+}
+
+const lift = (el,ctx) => reveal(ctx,el.querySelectorAll('.rise,.gl-x'),{step:90});
+function opening(ctx) {
+  return html`<div class="dedication rise">
+    <p class="label">${ctx.texts.kinhMoi}</p>
+    <h2>${ctx.guest('Quý khách')}</h2>
+    <p>${ctx.announce || ctx.kind==='cam-on' ? 'Cùng chia sẻ niềm vui của' : 'Đến chung vui cùng hai gia đình và'}</p>
+    <h3>${pair(ctx)}</h3>
+    ${ctx.announce ? html`<p>${day(ctx.date)}</p>` : ''}
+  </div>`;
+}
+function album(ctx) {
+  return html`<div class="gallery rise" data-album-layout="editorial">
+    <h2>${ctx.texts.albumTitle}</h2>
+    <div class="reel" tabindex="0" aria-label="Album ảnh cưới">
+      ${photos(ctx).map((src,i)=>html`<figure>${photo(src,ctx.captions[ctx.album.indexOf(src)] || 'Ảnh cưới '+(i+1))}
+        <figcaption>${ctx.captions[ctx.album.indexOf(src)] || ''}</figcaption></figure>`)}
+    </div>
+    <div class="exposure" aria-hidden="true"></div>
+    <div class="proofs" data-no-zoom>${photos(ctx).map((src,i)=>html`<button type="button" aria-label="Xem ảnh ${i+1}">${photo(src,'')}</button>`)}</div>
+  </div>`;
+}
+function mountAlbum(el,ctx) {
+  lift(el,ctx);
+  const reel=el.querySelector('.reel'), thumbs=[...el.querySelectorAll('.proofs button')];
+  const select = index => {
+    thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+    const strip = el.querySelector('.proofs'), active = thumbs[index];
+    if(active) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
+  };
+  const jump = i => reel.scrollTo({left:reel.children[i].offsetLeft-reel.children[0].offsetLeft,behavior:ctx.reduced?'instant':'smooth'});
+  thumbs.forEach((btn,i)=>btn.onclick=()=>jump(i));
+  reel.addEventListener('scroll',()=>{
+    const step=reel.children[1]?.offsetLeft-reel.children[0].offsetLeft;
+    const fraction = reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth);
+    el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
+    if(step)select(Math.round(reel.scrollLeft/step));
+  },{passive:true});
+  reel.addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const i=thumbs.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
+    jump(Math.max(0, Math.min(thumbs.length-1, i+(e.key==='ArrowRight'?1:-1))));
+  });
+  select(0);
+}
+function closing(ctx) {
+  return html`<div class="evening">
+    ${photo(chiaAnh(ctx).thanks,ctx.names.pair)}
+    <div class="rise"><h2>${ctx.texts.thanksTitle}</h2>
+    <p>${ctx.texts.thanksCustom || ctx.texts.thanks || 'Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.'}</p>
+    <div class="last-light" aria-hidden="true"><i></i></div>
+    <h3>${pair(ctx)}</h3>
+    ${!ctx.kind ? html`<p data-rendezvous></p>` : ''}</div>
+  </div>`;
+}
+
+function gifts(ctx) {
+  return html`<div class="gl-khoi rise">
+    <h2>${ctx.texts.giftTitle}</h2>
+    <div class="gift-fold">${ctx.accounts.map(a=>{
+      const qr=qrUrl(a,'Mung cuoi');
+      return html`<details class="sun-gift" name="sun-gift">
+        <summary><span>${a.who || a.name || a.bank}</span><small>${a.bank || ''}</small></summary>
+        <div class="bank-letter">
+          ${qr ? html`<div data-qr-panel><img data-sh="qr" width="210" height="210" loading="lazy" src="${qr}" alt="Mã QR của ${a.name || a.who}"><p role="status" hidden>Chưa tải được mã QR.</p></div>` : ''}
+          <div class="pay-bank"><p>${a.name}</p><strong>${a.number}</strong>
+            ${a.number ? html`<button type="button" data-sh="copy" data-copy="${a.number}">Chép số tài khoản</button>` : ''}
+          </div>
+        </div>
+      </details>`;
+    })}</div>
+  </div>`;
+}
+function wishes(ctx) {
+  return html`<div class="guest-leaf gl-khoi">
+    <header class="rise"><span data-sundial aria-hidden="true"></span><h2>${ctx.texts.wishTitle}</h2></header>
+    <div class="gl-so-chuc gl-x">${wishList(ctx)}</div>
+    <div class="gl-to gl-x">${wishForm(ctx)}</div>
+  </div>`;
+}
+
+const replace = (id,render,mount=lift) => ({...scenes[id],render,mount});
+export default {
+  ...original, id:'gio-lanh-nhat-quang', name:'Giờ Lành VIP · Nhật Quang',
+  tagline:'Cung mặt trời theo từng buổi lễ, từ lời mời đến lời hẹn cuối.', fonts:'', gateMs:1350, moment:{...original.moment,id:'solar-arc',durationMs:1320},
+  scenes:[
+    replace('bia',gate,mountGate),
+    replace('thoi-gian',timetable,mountTime),
+    replace('mo-dau',opening,(el,ctx)=>{
+      lift(el,ctx);
+      ambient(ctx,{shape:'canh',colors:['#cd874e','#dca469'],count:5,size:.6});
+    }),
+    scenes['hai-nguoi'],
+    {...replace('album-cuoi',album,mountAlbum),when:ctx=>photos(ctx).length>0},
+    replace('lich-cuoi',ctx=>html`<div class="almanac rise">
+      <h2>${ctx.texts.dateTitle}</h2><p>${day(ctx.date)}</p>
+      ${calendar(ctx)}${countdown(ctx,{done:ctx.texts.cdDone})}</div>`),
+    {...scenes['xac-nhan'],render:ctx=>html`<a class="appointment" href="#thoi-gian" data-rendezvous></a>${scenes['xac-nhan'].render(ctx)}`},
+    replace('mung-cuoi',gifts),{...scenes['loi-chuc'],render:wishes},
+    replace('cam-on',closing)
+  ]
+};

@@ -5,7 +5,9 @@
 - A giữ 17 bản. B giữ độc lập 4 bản phổ biến. C giữ 6 bản và thử các hạng riêng. D lưu trữ 7 bản. Xem CATALOG-AUDIT.md trước khi điều chỉnh registry.
 - Thiệp Nổi Ảnh đôi (thiep-noi-anh-vip) là bản thử độc lập. Chủ dự án thích album gấp. Giữ dải ảnh nhỏ và thao tác kéo ngang. Đã thử kéo chuột, trackpad, cảm ứng mô phỏng, cuộn dọc, trả lời có/không, gửi hồi âm và lời chúc demo. Chạy tests/relief-review.mjs sau khi bật máy chủ theo CEREMONY-STORYBOARD.md.
 - Chưa đưa bản ảnh vào luồng bán. Cần thử ảnh khách có quyền dùng, Zalo, iPhone và quyết định hạng cho bản cũ trước khi phát hành. Không đổi giá.
-- Tiếp theo làm Giờ Lành VIP khác Premium từ bìa đến kết, rồi Lễ Đường Premium, Cuộn Phim, Tiệc Dưới Tán Cây, Dạ Yến. Sau đó xem xét Hồng Thiệp Premium, Tạp Chí Cưới Premium, Đen Trắng Premium và Đầm Sen VIP.
+- Thiệp Nổi đã push ở 07a0d1d. Album gấp có thể kéo bằng chuột, vuốt ngang hoặc lướt trackpad mà vẫn cuộn dọc qua thiệp được.
+- Giờ Lành VIP · Nhật Quang (gio-lanh-nhat-quang) đã có bản thử riêng từ bìa đến kết. Không thay gio-lanh hay gio-lanh-vip. Xem kịch bản và lệnh chạy ở GIO-LANH-VIP.md.
+- Việc tiếp theo là đối chiếu Nhật Quang với Premium bằng ảnh thật, thử lịch khác ngày, rà phần sổ chúc và hiệu năng chuyển cảnh trên Zalo, Safari iOS. Sau khi duyệt mới làm registry, poster, lọc và tạo thiệp. Lần lượt tiếp tục Lễ Đường Premium, Cuộn Phim, Tiệc Dưới Tán Cây, Dạ Yến. Sau đó xem xét Hồng Thiệp Premium, Tạp Chí Cưới Premium, Đen Trắng Premium và Đầm Sen VIP.
 
 ## Ghi chép trước đợt rà danh mục
 
