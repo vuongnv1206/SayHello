@@ -846,3 +846,4 @@ html[data-motion="lite"] .theme-gio-lanh-vip .gl-pages button { transition: none
   html:not([data-motion=lite]) .theme-gio-lanh-standard .stationery .appointment { animation:gl-paper .6s ease-out; }
   @keyframes gl-paper { from { translate:0 12px; opacity:.65; } }
 }
+#lich-cuoi:has(.gl-khoi[data-ev][hidden]) { display:none }

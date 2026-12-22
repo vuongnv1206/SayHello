@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { checkSharedPhotos } from '../../../test-support/photos.js';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
@@ -124,7 +124,7 @@ test('each photo appears once after the cover; gift block uses the engine QR and
   for (const data of cases) {
     const page = body(render(data));
     // Ảnh mờ sau tấm voan ở bìa chính là ảnh của màn đầu (voan vén là thấy), nên chỉ đếm từ màn đầu
-    const shown = [...page.slice(page.indexOf('id="thiep"')).matchAll(/<img src="([^"]+\.jpg)"/g)].map(m => m[1]);
+    const shown = [...page.slice(page.indexOf('id="thiep"')).matchAll(/<img src="([^"]+\.(?:jpg|webp))"/g)].map(m => m[1]);
     assert.ok(shown.length);
     assert.equal(new Set(shown).size, shown.length, shown.join(' '));
     const portraits = (scene(page, 'hai-nguoi').match(/<img /g) || []).length;
@@ -154,14 +154,7 @@ test('titles are plain wedding wording', () => {
 });
 
 test('khan-voan images: 7 unique files, no duplicates', () => {
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
-  assert.equal(files.length, 7);
-  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
-  assert.equal(hashes.size, files.length);
-  for (const src of [demo.images.hero, demo.images.groom, demo.images.bride, demo.images.thanks, ...demo.images.album, demo.images.preview]) {
-    assert.ok(fs.existsSync(path.join(PKG_DIR, src)), src);
-  }
+  checkSharedPhotos(demo.images, 7);
 });
 
 test('every decoration referenced by the stylesheet ships with the theme', () => {

@@ -56,7 +56,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: cuaDongDuongTheme as unknown as ThemeSpec,
     demo: cuaDongDuongDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/cua-dong-duong/",
-    preview: "/_e/themes/cua-dong-duong/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "dam-sen": {
     id: "dam-sen",
@@ -65,7 +65,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: damSenTheme as unknown as ThemeSpec,
     demo: damSenDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/dam-sen/",
-    preview: "/_e/themes/dam-sen/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "dao-xuan": {
     id: "dao-xuan",
@@ -74,7 +74,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: daoXuanTheme as unknown as ThemeSpec,
     demo: daoXuanDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/dao-xuan/",
-    preview: "/_e/themes/dao-xuan/images/preview.webp",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "gio-lanh": {
     id: "gio-lanh",
@@ -92,7 +92,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: hopNhanTheme as unknown as ThemeSpec,
     demo: hopNhanDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/hop-nhan/",
-    preview: "/_e/themes/hop-nhan/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "khan-voan": {
     id: "khan-voan",
@@ -101,7 +101,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: khanVoanTheme as unknown as ThemeSpec,
     demo: khanVoanDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/khan-voan/",
-    preview: "/_e/themes/khan-voan/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "mam-qua": {
     id: "mam-qua",
@@ -128,7 +128,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: sonMaiTheme as unknown as ThemeSpec,
     demo: sonMaiDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/son-mai/",
-    preview: "/_e/themes/son-mai/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "thap-ly": {
     id: "thap-ly",
@@ -137,7 +137,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: thapLyTheme as unknown as ThemeSpec,
     demo: thapLyDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thap-ly/",
-    preview: "/_e/themes/thap-ly/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "trau-cau": {
     id: "trau-cau",
@@ -146,7 +146,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: trauCauTheme as unknown as ThemeSpec,
     demo: trauCauDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/trau-cau/",
-    preview: "/_e/themes/trau-cau/images/xem-truoc.jpg",
+    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "gio-lanh-standard": {
     id: "gio-lanh-standard",
@@ -218,7 +218,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("hoa-ep") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["hoa-ep"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/hoa-ep/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "le-duong-premium": {
     id: "le-duong-premium",
@@ -245,7 +245,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("thiep-noi-anh-vip") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["thiep-noi-anh-vip"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thiep-noi-anh-vip/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "thiep-noi-vip": {
     id: "thiep-noi-vip",
@@ -254,7 +254,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("thiep-noi-vip") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["thiep-noi-vip"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/thiep-noi-vip/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "so-luu-niem": {
     id: "so-luu-niem",
@@ -263,7 +263,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("so-luu-niem") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["so-luu-niem"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/so-luu-niem/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "ban-do-hen-uoc": {
     id: "ban-do-hen-uoc",
@@ -281,7 +281,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("buu-thiep-que-nha") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["buu-thiep-que-nha"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/buu-thiep-que-nha/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "den-trang": {
     id: "den-trang",
@@ -344,7 +344,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("tiec-duoi-tan-cay") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["tiec-duoi-tan-cay"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/tiec-duoi-tan-cay/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "hong-thiep": {
     id: "hong-thiep",
@@ -407,7 +407,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("tan-cay-chang-vang") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["tan-cay-chang-vang"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/tan-cay-chang-vang/",
-    preview: "/_e/themes/dao-xuan/images/walk.webp",
+    preview: "/_e/standard-kit/assets/street.webp",
   },
   "tap-chi-an-pham": {
     id: "tap-chi-an-pham",

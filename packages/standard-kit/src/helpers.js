@@ -168,11 +168,17 @@ export function renderGiftBlock(ctx, cls) {
         return html`
           <article class="${cls}-card ${cls}-gift ${cls}-r">
             <p class="${cls}-kicker">${a.who || 'Mừng cưới'}</p>
-            ${qr ? html`<img data-sh="qr" class="${cls}-qr" src="${qr}" alt="Mã QR ${a.who || ''}" width="176" height="176" loading="lazy" />` : ''}
             <p class="${cls}-bank">${a.bank || a.bankCode || ''}</p>
             <p class="${cls}-acc">${a.number || ''}</p>
             <p class="${cls}-addr">${a.name || ''}</p>
             ${a.number ? html`<button type="button" class="${cls}-copy" data-sh="copy" data-copy="${a.number}">Sao chép số tài khoản</button>` : ''}
+            ${qr ? html`<details class="sk-transfer">
+              <summary>Xem mã QR${a.who ? ' · ' + a.who : ''}</summary>
+              <div data-qr-panel>
+                <img data-sh="qr" class="${cls}-qr" src="${qr}" alt="Mã QR ${a.who || ''}" width="176" height="176" loading="lazy" />
+                <p role="status" hidden>Chưa tải được mã QR. Bạn có thể sao chép số tài khoản ở trên.</p>
+              </div>
+            </details>` : ''}
           </article>
         `;
       })}

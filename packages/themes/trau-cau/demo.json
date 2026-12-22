@@ -60,15 +60,15 @@
     }
   ],
   "images": {
-    "hero": "images/anh1.jpg",
-    "groom": "images/anh4.jpg",
-    "bride": "images/anh5.jpg",
-    "thanks": "images/anh6.jpg",
+    "hero": "/_e/standard-kit/assets/hero.webp",
+    "groom": "/_e/standard-kit/assets/groom.webp",
+    "bride": "/_e/standard-kit/assets/bride.webp",
+    "thanks": "/_e/standard-kit/assets/thanks.webp",
     "album": [
-      "images/anh2.jpg",
-      "images/anh3.jpg"
+      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/street.webp"
     ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "/_e/standard-kit/assets/gate.webp"
   },
   "music": "/assets/music/binh-minh.mp3",
   "accounts": [

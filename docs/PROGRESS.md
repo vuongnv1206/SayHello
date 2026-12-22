@@ -2,6 +2,8 @@
 
 ## Bộ sưu tập cưới · điểm tiếp tục
 
+- Lịch Bàn và Hoa Ép đã push ở f74c778. Xem [đánh giá 30 lựa chọn](AUDIT-30.md) cho lượt sửa tiếp theo. Đã bỏ 89 ảnh cũ, không dùng lại các bộ này khi dựng demo mới. Giữ 30 lựa chọn và 25 chủ đề.
+
 - Đã đạt 30 lựa chọn trong luồng tạo mới, 25 chủ đề độc lập và 12 mã lưu trữ. Hai bản VIP đã push tại c1c71e4. Lịch Bàn và Hoa Ép đều thuộc Standard. Xem [đánh giá mốc 30](MOC-30.md).
 - Trước khi mở rộng tiếp, kiểm tra Zalo và Safari iOS, thử ảnh cưới do khách tải lên và quan sát khách tìm giờ, mở bản đồ, chọn mẫu. Chưa có dữ liệu hành vi để kết luận mẫu nào bán chạy. Giữ nguyên giá.
 

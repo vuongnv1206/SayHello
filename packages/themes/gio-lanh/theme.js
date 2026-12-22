@@ -552,12 +552,12 @@ export default defineTheme({
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
           <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           ${p ? html`
-          <div class="gl-to-ngay gl-x x-phong">
+          <div class="gl-to-ngay gl-x x-phong" data-ev="${ctx.events.indexOf(ctx.main)}">
             <span>${p.weekday}</span>
             <b>${p.dd}</b>
             <span>Tháng ${p.mo} · ${p.y}</span>
           </div>` : ''}
-          ${am ? html`<p class="gl-am gl-x">${am}</p>` : ''}
+          ${am ? html`<p class="gl-am gl-x" data-ev="${ctx.events.indexOf(ctx.main)}">${am}</p>` : ''}
         </div>`;
       },
       mount(el, ctx) { hien(el, ctx); },
@@ -666,7 +666,7 @@ export default defineTheme({
         const i = ctx.events.indexOf(ctx.main);
         return html`
         <i class="gl-mat-moc" data-cuon="len" aria-hidden="true"></i>
-        <div class="gl-khoi">
+        <div class="gl-khoi" data-ev="${i}">
           <h2 class="gl-x">${ctx.texts.dateTitle}</h2>
           <p class="gl-loi gl-x">${ngayDu(ctx.date)}</p>
           <div class="gl-to-lich gl-x x-lich">${calendar(ctx)}</div>
@@ -754,7 +754,7 @@ export default defineTheme({
           <h2 class="gl-x">${ctx.texts.thanksTitle}</h2>
           <p class="gl-loi gl-x">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce || ctx.kind === 'cam-on' ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
-          <p class="gl-ngay-cuoi gl-x">${ngayDu(ctx.date)}</p>
+          <p class="gl-ngay-cuoi gl-x" data-ev="${ctx.events.indexOf(ctx.main)}">${ngayDu(ctx.date)}</p>
         </div>
         <div class="gl-lan" aria-hidden="true"><i data-cuon="lan"></i></div>`;
       },

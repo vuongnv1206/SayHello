@@ -47,7 +47,6 @@ const silver = palette('silver', 'Mực bạc', '#283637', '#395154', '#f5f5f1',
 const sand = palette('sand', 'Cát biển', '#43372e', '#814331', '#f7f1e7', '#34271f');
 const grove = palette('grove', 'Tán olive', '#253f30', '#41603d', '#f7f6e9', '#203429');
 const coast = n => '/_e/themes/phong-thu/images/postcards/anh' + n + '.jpg';
-const orchard = n => '/_e/themes/dao-xuan/images/' + n + '.webp';
 const editionDemo = { ...demo, accounts: [
   { who:'Cô dâu', bank:'Techcombank', bankCode:'TCB', number:'0000000000', name:'NGUYEN MINH ANH' },
   { who:'Chú rể', bank:'Vietcombank', bankCode:'VCB', number:'0000000000', name:'TRAN QUANG HUY' },
@@ -60,8 +59,8 @@ const gardenDemo = { ...editionDemo, events: [
   { title:'Lễ thành hôn', date:'2027-04-18T16:30:00+07:00', venue:'Vườn nhà', address:'18 Phan Đình Phùng, Hà Nội' },
   { title:'Tiệc tối', date:'2027-04-18T18:00:00+07:00', venue:'Sân trong', address:'18 Phan Đình Phùng, Hà Nội', main:true },
 ], date:'2027-04-18T18:00:00+07:00', images:{
-  preview: orchard('walk'), hero: orchard('hero'), groom: orchard('groom'), bride: orchard('bride'),
-  album: ['walk','still','tea','preview'].map(orchard), thanks: orchard('thanks'),
+  preview: picture('street'), hero: picture('hero'), groom: picture('groom'), bride: picture('bride'),
+  album: ['street','table','tea','gate'].map(picture), thanks: picture('thanks'),
 }};
 
 const pearl = palette('pearl','Ngọc Trai','#4c4241','#877068','#fffaf4','#3e3432');
@@ -80,7 +79,7 @@ silverPrint.vars['--photo-filter']='grayscale(1)';
 const warmPrint = palette('giay-am','Giấy Ấm','#252321','#57514c','#f5f0e7','#292522');
 const homeDemo = {...gardenDemo, date:demo.date, city:'Hà Nội',
  texts:{letter:'Mời quý khách về nhà dùng bữa cơm thân mật, cùng hai gia đình mừng ngày thành hôn của'},
- images:{...gardenDemo.images,hero:orchard('walk'),preview:orchard('walk'),album:['hero','still','tea','preview'].map(orchard),captions:['','Bình hoa bên hiên','Ấm trà đón khách','Dưới cành đào']}, events:[
+ images:{...gardenDemo.images,hero:picture('street'),preview:picture('street'),album:['hero','table','tea','gate'].map(picture)}, events:[
  {title:'Lễ thành hôn',date:'2027-04-18T09:00:00+07:00',venue:'Tư gia nhà gái',address:'18 Phan Đình Phùng, Hà Nội'},
  {title:'Tiệc cưới',date:'2027-04-18T11:30:00+07:00',venue:'Tư gia nhà trai',address:'44 Lý Thường Kiệt, Hà Nội',main:true},
 ]};
@@ -97,7 +96,7 @@ const lilac=palette('tu-dinh-huong','Tử Đinh Hương','#664367','#945c92','#f
 const apricot=palette('mo-vang','Mơ Vàng','#764021','#c2692c','#fff9eb','#57382b');
 const deskDemo={...filmDemo,events:[{...filmDemo.events[0],date:'2027-04-17T09:00:00+07:00'},filmDemo.events[1]],
  images:{...filmDemo.images,album:[coast(1),coast(7),coast(2),coast(8),...['sail','walk','dinner'].map(k=>'/_e/themes/bien-som/images/coast/'+k+'.webp')]}};
-const pressedDemo={...gardenDemo,images:{...gardenDemo.images,album:[orchard('tea'),orchard('walk'),picture('table'),orchard('still'),orchard('preview')]}};
+const pressedDemo={...gardenDemo,images:{...gardenDemo.images,album:[picture('tea'),picture('street'),coast(8),picture('table'),picture('gate')]}};
 export const STANDARD_CATALOG = [
  {id:'lich-ban',name:'Lịch Bàn',layoutId:'desk',tagline:'Ảnh đôi trên tờ lịch. Chọn từng buổi lễ để xem ngày, giờ và đường đi.',topic:{...berry,topics:[berry,lake,honey],demo:deskDemo}},
  {id:'hoa-ep',name:'Hoa Ép',layoutId:'pressed',tagline:'Cánh hoa trên giấy can, chân dung vòm và những trang ảnh ghép đôi.',topic:{...blush,topics:[blush,lilac,apricot],demo:pressedDemo}},
@@ -106,7 +105,7 @@ export const STANDARD_CATALOG = [
  {id:'thiep-noi-anh-vip',name:'Thiệp Nổi · Ảnh đôi',layoutId:'relief',tier:'signature',
   tagline:'Mở hai cánh giấy, dựng ảnh đôi và vuốt qua từng trang của album gấp.',
   topic:{...brick,topics:[brick,fern,blue],demo:{...gardenDemo,images:{...gardenDemo.images,
-    album:['tea','still','thanks','preview'].map(orchard),thanks:orchard('walk')}}}},
+    album:['tea','table','thanks','gate'].map(picture),thanks:picture('street')}}}},
  {id:'thiep-noi-vip',name:'Thiệp Nổi VIP',layoutId:'popup',tier:'signature',tagline:'Mở nếp giấy, dựng mái nhà và lật từng bức ảnh ngày cưới.',topic:{...brick,topics:[brick,fern,blue],demo:gardenDemo}},
  {id:'so-luu-niem',name:'Sổ Lưu Niệm',layoutId:'journal',tagline:'Lật từng trang ảnh và viết lời chúc vào sổ của hai người.',topic:{...linen,topics:[linen,moss,blue],demo:gardenDemo}},
  {id:'ban-do-hen-uoc',name:'Bản Đồ Hẹn Ước',layoutId:'route',tagline:'Chọn buổi lễ, tìm đường đến nơi hẹn và hồi âm cho hai nhà.',topic:{...river,topics:[river,clay,fern],demo:editionDemo}},

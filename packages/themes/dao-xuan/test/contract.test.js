@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { checkSharedPhotos } from '../../../test-support/photos.js';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
@@ -84,20 +84,12 @@ test('card kinds: announce, engagement, thankyou render cleanly', () => {
 
 test('demo assets: fake accounts, unique image files, art files & music exist', () => {
   assert.ok(demo.accounts.every(a => a.number === '0000000000'));
-  const { hero, groom, bride, thanks, preview, album } = demo.images;
-  for (const file of [hero, groom, bride, thanks, preview, ...album]) {
-    assert.ok(file && fs.existsSync(path.join(PKG_DIR, file)), file);
-  }
   const artFiles = [...css.matchAll(/url\("(art\/[^"]+)"\)/g)].map(m => m[1]);
   assert.ok(artFiles.length >= 2);
   for (const file of artFiles) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
 
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir).filter(f => fs.statSync(path.join(dir, f)).isFile());
-  assert.ok(files.length >= 7);
-  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
-  assert.equal(hashes.size, files.length, 'Every file in images/ must be unique');
+  checkSharedPhotos(demo.images, 8);
 });
 
 test('empty optional data & bride-first ordering', () => {

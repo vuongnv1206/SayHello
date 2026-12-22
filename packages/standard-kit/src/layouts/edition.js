@@ -1,6 +1,17 @@
 import { html, parts, br, reveal, ambient, qrUrl, rsvpForm, wishForm, wishList } from '@sayhello/engine';
 import { giaDinh, ngayDu, gioCua, renderEvents, renderCountdownAndCal } from '../helpers.js';
 
+function whiteRose() {
+  return html`<svg class="rose-line" viewBox="0 0 108 144" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25" fill="var(--sk-bg)">
+    <path fill="none" d="M24 140Q61 104 54 49M42 116Q65 99 80 93M50 95L30 74"/>
+    <path d="M48 98Q16 92 15 77L11 78Q10 67 3 60Q42 60 48 98ZM54 107Q61 76 83 76L82 79L104 72Q92 108 54 107Z"/>
+    <path fill="none" stroke-width=".8" d="M9 64Q28 72 47 97M23 68L29 79L18 77M36 79L39 88L28 85M56 105Q76 88 97 78M75 85L70 94L85 93M85 90L92 85"/>
+    <path d="M57 66Q30 66 25 44C9 23 21 19 30 19Q32 2 51 8Q65 -2 75 13Q94 11 90 29C105 45 76 68 57 66Z"/>
+    <path d="M29 20Q31 38 62 42Q72 50 57 66Q33 59 28 38L20 31M90 29Q75 27 62 42M64 59Q85 52 85 36Q75 35 66 44M39 53Q48 56 60 50Q40 47 34 35"/>
+    <path d="M34 29Q35 16 49 14Q66 8 76 24L79 31Q61 31 57 41Q42 34 47 25Q55 13 69 26Q54 24 57 34M47 25Q40 20 38 33M74 19Q83 13 85 28"/>
+  </svg>`;
+}
+
 export function pictures(ctx, style) {
   const used = new Set();
   const unique = src => src && !used.has(src) ? (used.add(src), src) : '';
@@ -42,7 +53,10 @@ function cover(ctx, style) {
   const n = ctx.names, t = ctx.texts, {hero} = pictures(ctx);
   const ivory = style === 'ivory', garden = style === 'canopy';
   const initials = [n.first,n.second].map(name => Array.from(String(name).trim().split(/\s+/).pop())[0]);
-  const motif = style === 'aodai' ? photo(hero, n.pair, 'front') : style === 'rose' ? html`<svg class="rose-line" viewBox="0 0 150 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M76 162Q65 100 79 64M72 120Q33 117 38 91Q68 91 72 120M73 140Q109 135 114 111Q82 112 73 140M79 65Q49 72 47 43Q25 14 55 18Q70 -3 87 16Q118 5 116 34Q132 61 102 69Q89 79 79 65ZM79 65Q60 52 67 34Q83 18 97 37Q100 54 79 65M67 34Q53 31 55 18M97 37Q106 39 116 34"/></g></svg>` : ivory ? html`<div class="press-mark" aria-hidden="true"><span>${initials[0]}</span><span>${initials[1]}</span></div>` :
+  const motif = style === 'aodai' ? photo(hero, n.pair, 'front') : style === 'rose' ? html`<div class="rose-locket">
+    ${hero ? photo(hero, n.pair, 'front') : ''}
+    ${whiteRose()}
+  </div>` : ivory ? html`<div class="press-mark" aria-hidden="true"><span>${initials[0]}</span><span>${initials[1]}</span></div>` :
     photo(hero, n.pair, 'front');
   return html`<div class="ed-cover ${hero ? '' : 'no-photo'}">
     ${garden ? html`<div class="leaves">${branches()}${branches()}</div>` : ''}
@@ -115,7 +129,7 @@ export function buildEdition(style) {
     id, label:title, ...options, render:ctx => html`<div class="ed-page">
       ${garden && id === 'su-kien' ? branches() : ''}
       <h2 class="ed-in">${title}</h2>
-      ${rose && ['rsvp','luu-but'].includes(id) ? html`<div class="rose-divider" aria-hidden="true"><span></span><svg viewBox="0 0 40 50" fill="none" stroke="currentColor"><path d="M20 45V22M20 32Q4 31 5 20Q18 20 20 32M20 40Q34 38 35 28Q22 28 20 40M20 22Q6 22 10 11Q7 2 19 5Q29 -1 31 10Q37 22 20 22ZM20 22Q13 15 19 11Q29 10 20 22"/></svg><span></span></div>` : ''}
+      ${rose && ['rsvp','luu-but'].includes(id) ? html`<div class="rose-divider" aria-hidden="true"><span></span>${whiteRose()}<span></span></div>` : ''}
       ${aisle && id === 'rsvp' && ctx.main ? html`<p class="ed-note" data-ev="${ctx.events.indexOf(ctx.main)}">${ctx.main.venue}<br>${gioCua(ctx.main.date)} · ${date(ctx)}</p>` : ''}
       ${render(ctx)}</div>`,
   });
@@ -164,4 +178,3 @@ export function buildEdition(style) {
     ],
   };
 }
-

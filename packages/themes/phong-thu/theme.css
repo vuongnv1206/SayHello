@@ -839,3 +839,5 @@ html:not([data-motion="lite"]) .theme-phong-thu .p-canh:not(.sh-canh-tinh) .pb-m
     @keyframes thu-tra { from { translate: 0 22px; } }
   }
 }
+.theme-phong-thu .doi .ten {max-width:100%;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+.theme-phong-thu .dau-ten .ten {max-width:calc(100% - 1em)}

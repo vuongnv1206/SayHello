@@ -18,7 +18,9 @@
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 :where(*, *::before, *::after) { box-sizing: border-box; }
-:where(body.sh) { margin: 0; background: var(--sh-bg); color: var(--sh-ink); font-family: var(--sh-font-body); font-size: max(16px, 1rem); line-height: 1.6; min-height: 100svh; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+:where(html) { overflow-x: clip; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body.sh::-webkit-scrollbar { display: none; width: 0; height: 0; }
+:where(body.sh) { margin: 0; background: var(--sh-bg); color: var(--sh-ink); font-family: var(--sh-font-body); font-size: max(16px, 1rem); line-height: 1.6; min-height: 100svh; overflow-x: clip; scrollbar-width: none; -ms-overflow-style: none; -webkit-tap-highlight-color: transparent; }
 :where(body.sh small) { font-size: max(13px, 1em); }
 :where(img) { max-width: 100%; display: block; }
 :where(.sh-sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -334,3 +336,6 @@ html:not([data-motion="lite"]) .sh-dolly { animation: sh-dolly 14s var(--sh-ease
  :is(.theme-gio-lanh,.theme-phong-thu,.theme-mam-qua) .sh-row { grid-template-columns:minmax(0,1fr); }
 }
 .sh-form [data-when-attend][hidden] { display:none !important; }
+.sk-transfer {margin:16px auto 0;max-width:100%;text-align:center}
+.sk-transfer summary {cursor:pointer;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+.sk-transfer [role=status] {font:inherit;line-height:1.5}

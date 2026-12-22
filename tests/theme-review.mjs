@@ -10,6 +10,7 @@ import { renderDocument } from '../packages/engine/src/index.js';
 import { listThemeSources } from '../packages/theme-catalog.mjs';
 import { launchBrowser, createSafeContext } from './e2e/lib/browser.mjs';
 
+import { STANDARD_DEMOS as reviewDemos } from '../packages/standard-kit/src/index.js';
 const root = resolve('.');
 const [mode, ...args] = process.argv.slice(2);
 const output = mode === '--capture' ? resolve(args.shift()) : '';
@@ -90,7 +91,8 @@ const server = http.createServer((req,res) => {
   const match = /^\/demo\/([^/]+)\/$/.exec(url.pathname);
   if (match && entries.has(match[1])) {
     const {id, theme, demo} = entries.get(match[1]);
-    const data = structuredClone(demo);
+    const audit=url.searchParams.get('fixture')==='audit';
+    const data = structuredClone(audit ? reviewDemos['lich-ban'] : demo);
     if(id==='tap-chi-an-pham'){
       const pic=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';
       data.images={hero:pic(1),preview:pic(1),bride:pic(5),groom:pic(4),thanks:pic(6),album:[3,7,8,2].map(pic)};
@@ -101,14 +103,13 @@ const server = http.createServer((req,res) => {
     if(editions.has(id)){
       // The additional stills are preview fixtures only. Never substitute them for guest photos.
       const coast=n=>'/_e/themes/bien-som/images/coast/'+n+'.webp';
-      const home=n=>'/_e/themes/dao-xuan/images/'+n+'.webp';
       const sun=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';
       const kit=n=>'/_e/standard-kit/assets/'+n+'.webp';
       const details={
-        'tap-chi-an-pham':[kit('table'),home('still'),kit('street')],
-        'hong-thiep-song-hy':[sun(7),sun(8),home('still')],
+        'tap-chi-an-pham':[kit('table'),kit('tea'),kit('street')],
+        'hong-thiep-song-hy':[sun(7),sun(8),kit('tea')],
         'tan-cay-chang-vang':[sun(7),kit('table'),sun(8)],
-        'da-yen-anh-nen':[sun(7),sun(8),home('still')],
+        'da-yen-anh-nen':[sun(7),sun(8),kit('tea')],
         'dam-sen-mat-ho':[sun(2),sun(7),sun(8)],
       };
       const album=data.images.album;
@@ -117,13 +118,22 @@ const server = http.createServer((req,res) => {
     const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
     // Internal comparison only. Keep this synthetic photo set out of published demos.
-    if (fixture === 'common') {
+    if (fixture === 'common'||audit) {
       const photo = key => '/assets/anh-cuoi/giay-nga/giay-nga-' + key + '.webp';
       data.images = {
         hero: photo('hero'), preview: photo('hero'), bride: photo('bride'),
         groom: photo('groom'), thanks: photo('thanks'), venue: photo('bouquet'),
         album: ['walk','embrace','close','hands','bouquet'].map(photo),
       };
+    }
+    if(audit){
+      data.slug='demo-'+id;
+      data.guestGroups=[{id:'first',events:[0]}];
+      if(url.searchParams.has('long')){
+        data.groom.short='Nguyễn Hoàng Phương Nguyên';
+        data.bride.short='Trần Thị Ngọc Quỳnh Anh';
+        data.events.forEach(e=>e.address='Đường ven sông, khu phố có địa chỉ rất dài, phường Kim Long, thành phố Huế');
+      }
     }
     if (fixture === 'single-invite') data.guestGroups=[{id:'first',events:[0]}];
     if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
@@ -135,7 +145,7 @@ const server = http.createServer((req,res) => {
     if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
     if (fixture === 'duplicate') data.images = {hero:sample.hero,groom:sample.hero,bride:sample.hero,thanks:sample.hero,album:[sample.hero,sample.bride,sample.hero]};
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
-    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);

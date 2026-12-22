@@ -160,11 +160,11 @@ test('quick gate keeps the legacy edition layers available', () => {
   assert.ok(theme.moment.durationMs === 460 && theme.gateMs <= 900);
 });
 
-test('gio-lanh images: 7 unique files, 900x1200, no duplicates', () => {
-  const dir = path.join(PKG_DIR, 'images');
+test('gio-lanh images: 8 sunrise illustrations, 433x432, no duplicates', () => {
+  const dir = path.join(PKG_DIR, 'images', 'sunrise');
   const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
-  assert.equal(files.length, 7);
-  assert.ok(files.includes('xem-truoc.jpg'));
+  assert.equal(files.length, 8);
+  assert.ok(files.includes(path.basename(demo.images.preview)));
   const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
   assert.equal(hashes.size, files.length);
   for (const f of files) {
@@ -176,7 +176,7 @@ test('gio-lanh images: 7 unique files, 900x1200, no duplicates', () => {
       if (m >= 0xc0 && m <= 0xc3) { size = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
       i += 2 + len;
     }
-    assert.deepEqual(size, [900, 1200], f);
+    assert.deepEqual(size, [433, 432], f);
   }
 });
 

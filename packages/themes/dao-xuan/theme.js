@@ -521,7 +521,7 @@ export default defineTheme({
                   </div>`}
               </div>
 
-              ${ctx.announce || ctx.kind === 'cam-on' ? '' : html`<div class="dx-cd-wrap">${countdown(ctx)}</div>`}
+              ${ctx.announce || ctx.kind === 'cam-on' ? '' : html`<div class="dx-cd-wrap" data-ev="${ctx.events.indexOf(ctx.main)}">${countdown(ctx)}</div>`}
 
               ${ctx.kind ? '' : html`
                 <div class="dx-hero-cta">
@@ -646,7 +646,7 @@ export default defineTheme({
                     </article>`;
                 })}
               </div>
-              <div class="dx-cal-box dx-r">
+              <div class="dx-cal-box dx-r" data-ev="${ctx.events.indexOf(ctx.main)}">
                 <p class="dx-cal-label">Lịch tháng cưới</p>
                 ${calendar(ctx)}
               </div>
@@ -780,7 +780,7 @@ export default defineTheme({
               ${chuong('IX', 'Khép lại tập thiệp', ctx.texts.thanksTitle || 'Lời cảm ơn')}
               <p class="dx-finale-text">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${ctx.families.length ? 'hai bên gia đình' : 'chúng tôi'}.`}</p>
               <p class="dx-finale-names">${ctx.names.first} <i>&amp;</i> ${ctx.names.second}</p>
-              <p class="dx-finale-date">${ngayDu(ctx.date)}</p>
+              <p class="dx-finale-date" data-ev="${ctx.events.indexOf(ctx.main)}">${ngayDu(ctx.date)}</p>
               ${ctx.kind ? '' : html`
                 <nav class="dx-finale-nav" aria-label="Đi nhanh trong thiệp">
                   <a href="#thoi-gian">Xem giờ lễ</a>

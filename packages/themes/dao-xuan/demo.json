@@ -88,21 +88,16 @@
     }
   ],
   "images": {
-    "hero": "images/hero.webp",
-    "groom": "images/groom.webp",
-    "bride": "images/bride.webp",
-    "thanks": "images/thanks.webp",
+    "hero": "/_e/standard-kit/assets/hero.webp",
+    "groom": "/_e/standard-kit/assets/groom.webp",
+    "bride": "/_e/standard-kit/assets/bride.webp",
+    "thanks": "/_e/standard-kit/assets/thanks.webp",
     "album": [
-      "images/tea.webp",
-      "images/walk.webp",
-      "images/still.webp"
+      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/street.webp",
+      "/_e/standard-kit/assets/table.webp"
     ],
-    "captions": [
-      "Chén trà ấm ngày dạm ngõ",
-      "Lối đá cũ dưới tán đào phai",
-      "Góc bàn gỗ và nhánh xuân"
-    ],
-    "preview": "images/preview.webp"
+    "preview": "/_e/standard-kit/assets/gate.webp"
   },
   "music": "/assets/music/binh-minh.mp3",
   "accounts": [

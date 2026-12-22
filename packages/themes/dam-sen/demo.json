@@ -65,22 +65,17 @@
     }
   ],
   "images": {
-    "hero": "images/anh1.jpg",
-    "groom": "images/anh2.jpg",
-    "bride": "images/anh3.jpg",
-    "venue": "images/anh4.jpg",
-    "thanks": "images/anh5.jpg",
+    "hero": "/_e/standard-kit/assets/hero.webp",
+    "groom": "/_e/standard-kit/assets/groom.webp",
+    "bride": "/_e/standard-kit/assets/bride.webp",
+    "venue": "/_e/themes/bien-som/images/coast/dinner.webp",
+    "thanks": "/_e/standard-kit/assets/thanks.webp",
     "album": [
-      "images/anh6.jpg",
-      "images/anh7.jpg",
-      "images/anh8.jpg"
+      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/street.webp",
+      "/_e/standard-kit/assets/table.webp"
     ],
-    "captions": [
-      "Ngày đầu quen",
-      "Đêm trăng hẹn ước",
-      "Chuyến đi chung"
-    ],
-    "preview": "images/xem-truoc.jpg"
+    "preview": "/_e/standard-kit/assets/gate.webp"
   },
   "music": "/assets/music/hop-nhac.mp3",
   "accounts": [

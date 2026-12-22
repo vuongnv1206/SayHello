@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { checkSharedPhotos } from '../../../test-support/photos.js';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
@@ -15,7 +15,7 @@ const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_
 const body = page => page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
 const scene = (page, id) => new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`).exec(page)?.[0] || '';
 const gate = page => page.slice(page.indexOf('id="bia"'), page.indexOf('<section'));
-const photos = page => [...body(page).replace(gate(body(page)), '').matchAll(/<img src="([^"]+\.jpg)"/g)].map(m => m[1]);
+const photos = page => [...body(page).replace(gate(body(page)), '').matchAll(/<img src="([^"]+\.(?:jpg|webp))"/g)].map(m => m[1]);
 const text = page => body(page).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('dam-sen contract: required features sit in scenes, headings are plain wedding words', () => {
@@ -139,10 +139,6 @@ test('bride-first order puts the bride first and keeps each family with its pers
 
 test('demo data: fake accounts, every referenced file ships with the theme', () => {
   assert.ok(demo.accounts.every(a => a.number === '0000000000'));
-  const { hero, groom, bride, venue, thanks, preview, album } = demo.images;
-  for (const file of [hero, groom, bride, venue, thanks, preview, ...album]) assert.ok(file && fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir);
-  assert.equal(new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex'))).size, files.length);
+  checkSharedPhotos(demo.images, 9);
 });

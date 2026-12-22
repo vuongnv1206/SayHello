@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { checkSharedPhotos } from '../../../test-support/photos.js';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
@@ -101,12 +101,8 @@ test('hero photo is the first thing after the cover and the cover shows the gues
   assert.ok(page.includes('class="accounts"') && page.includes('data-sh="copy"') && page.includes('data-sh="qr"'));
 });
 
-test('thap-ly images: 7 unique files, no duplicates', () => {
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
-  assert.equal(files.length, 7);
-  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
-  assert.equal(hashes.size, files.length);
+test('thap-ly images: 8 unique shared files, no duplicates', () => {
+  checkSharedPhotos(demo.images, 8);
 });
 
 test('music points at a track shipped with the app', () => {

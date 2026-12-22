@@ -20,7 +20,6 @@ function release(theme,source,tagline,images){
 }
 const still=name=>'/_e/standard-kit/assets/'+name+'.webp';
 const sun=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';
-const garden=name=>'/_e/themes/dao-xuan/images/'+name+'.webp';
 const beach=name=>'/_e/themes/bien-som/images/coast/'+name+'.webp';
 function extended(id,details){
   const images=baseDemos[id].images;
@@ -35,7 +34,7 @@ release(canopy,'tiec-duoi-tan-cay','Từ vòm lá ban ngày đến ánh đèn �
   extended('tiec-duoi-tan-cay',[sun(7),still('table'),sun(8)]));
 release(magazine,'tap-chi-cuoi','Chân dung đôi, mục lục và những trang ảnh cưới có chú thích riêng.',{
   hero:sun(1),preview:sun(1),bride:sun(5),groom:sun(4),thanks:sun(6),
-  album:[sun(3),still('table'),garden('still'),still('street'),sun(7),sun(8),sun(2)]
+  album:[sun(3),still('table'),still('tea'),still('street'),sun(7),sun(8),sun(2)]
 });
 
 export function getStandardTheme(id){
