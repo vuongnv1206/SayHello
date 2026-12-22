@@ -1,0 +1,45 @@
+@import "./edition.css";
+@import "../editions/shared.css";
+.ed-front h1 span{display:inline}
+.ed-front h1 i{margin-inline:.22em}
+.ed-front h1{font-size:clamp(34px,min(10vw,6svh),62px)}
+.ed-front time{font:20px/1.25 var(--roman)}
+.ed-intro .lead{width:min(100%,500px);margin:0 auto 36px}
+.ed-intro .lead img,.ed-end .ed-photo img{max-height:75svh;object-fit:contain}
+.ed-end .ed-photo{width:min(100%,430px)}
+.ed-page .ed-hour{display:block;font:36px var(--roman);color:var(--sk-deep)}
+.collection,.station,.pair-print{position:relative}
+.collection{color:var(--sk-deep);background:color-mix(in srgb,var(--sk-accent) 9%,var(--sk-bg));padding:26px 0 46px}
+.collection .folio{padding-bottom:0}
+.collection .rail img{height:auto;max-height:62svh}
+.collection .rail figure{box-sizing:border-box;align-content:center}
+.legend{text-align:center;font:italic 18px var(--roman);overflow-wrap:anywhere;padding:0 6%;margin:0}
+.legend:empty{display:none}
+.pair-print{width:min(100%,820px);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:46px 6%;gap:10px}
+.pair-print figure{min-width:0;margin:0}
+.pair-print img{display:block;width:100%}
+.pair-print figcaption{font:italic 18px/1.4 var(--roman);overflow-wrap:anywhere;padding-top:12px}
+.ed-page .sh-form,.ed-page .ed-gifts{overflow-wrap:anywhere}
+#luu-but{background:color-mix(in srgb,var(--sk-accent) 6%,var(--sk-bg))}
+.ed-page .ed-ev a{display:inline-block;padding-block:12px}
+.ed-page .ed-ev{overflow-wrap:anywhere}
+#su-kien [hidden],.ed-front [hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .sh-gate.is-open{animation:fade-sheet var(--opening) both}
+ @keyframes fade-sheet{0%,66%{opacity:1}100%{opacity:0}}
+ @supports(animation-timeline:view()){
+  .pair-print figure{animation:develop-page linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  @keyframes develop-page{from{translate:0 10%;opacity:.5}to{translate:none;opacity:1}}
+ }
+}
+.ed-front h1,.ed-intro h2,.ed-sign{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .22em}
+.ed-front h1 span,.ed-intro h2 span,.ed-sign span{min-width:0;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.ed-front h1{font-size:clamp(27px,7.9vw,48px)}
+.ed-front h1 i{margin-inline:0}
+.ed-intro time:not([hidden]){display:grid;gap:6px;margin:28px auto;font-size:20px}
+.ed-intro time span{font:15px/1.6 system-ui}
+.ed-intro nav a{padding:12px 0;border-bottom:1px solid currentColor}
+.ed-intro h2{font-size:clamp(29px,8vw,55px)}
+@media(max-width:380px){
+ .ed-front h1,.ed-intro h2{gap:0 .15em}
+}

@@ -125,6 +125,7 @@ const server = http.createServer((req,res) => {
         album: ['walk','embrace','close','hands','bouquet'].map(photo),
       };
     }
+    if (fixture === 'single-invite') data.guestGroups=[{id:'first',events:[0]}];
     if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
     if (fixture === 'long') {
       data.groom.short = 'Nguyễn Hoàng Phương Nguyên'; data.bride.short = 'Trần Thị Ngọc Quỳnh Anh';

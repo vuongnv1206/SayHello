@@ -89,7 +89,18 @@ const river=palette('river','Xanh sông','#174b50','#23676b','#f8f7ef','#173b40'
 const portico = palette('portico','Vòm Đá','#44382d','#78593d','#faf6ed','#392e24');
 const dusk = palette('dusk','Lam Chiều','#182e42','#775630','#f8f5ee','#192e40');
 const brick = palette('brick','Mái Ngói','#883d31','#934638','#fff6e8','#462b25');
+const berry=palette('man-do','Mận Đỏ','#823b41','#a74742','#fff8ed','#502f2c');
+const lake=palette('ho-thu','Hồ Thu','#294f60','#417586','#f5faf8','#253f47');
+const honey=palette('mat-ong','Mật Ong','#734729','#956636','#fcf5e7','#593e2d');
+const blush=palette('hong-tra','Hồng Trà','#813847','#b14956','#fff7ef','#553b39');
+const lilac=palette('tu-dinh-huong','Tử Đinh Hương','#664367','#945c92','#faf5f7','#4e3948');
+const apricot=palette('mo-vang','Mơ Vàng','#764021','#c2692c','#fff9eb','#57382b');
+const deskDemo={...filmDemo,events:[{...filmDemo.events[0],date:'2027-04-17T09:00:00+07:00'},filmDemo.events[1]],
+ images:{...filmDemo.images,album:[coast(1),coast(7),coast(2),coast(8),...['sail','walk','dinner'].map(k=>'/_e/themes/bien-som/images/coast/'+k+'.webp')]}};
+const pressedDemo={...gardenDemo,images:{...gardenDemo.images,album:[orchard('tea'),orchard('walk'),picture('table'),orchard('still'),orchard('preview')]}};
 export const STANDARD_CATALOG = [
+ {id:'lich-ban',name:'Lịch Bàn',layoutId:'desk',tagline:'Ảnh đôi trên tờ lịch. Chọn từng buổi lễ để xem ngày, giờ và đường đi.',topic:{...berry,topics:[berry,lake,honey],demo:deskDemo}},
+ {id:'hoa-ep',name:'Hoa Ép',layoutId:'pressed',tagline:'Cánh hoa trên giấy can, chân dung vòm và những trang ảnh ghép đôi.',topic:{...blush,topics:[blush,lilac,apricot],demo:pressedDemo}},
  {id:'le-duong-premium',name:'Lễ Đường Premium',layoutId:'program',tier:'premium',tagline:'Chương trình ngày cưới trên hai trang giấy in nét khắc.',topic:{...portico,topics:[portico,moss,linen],demo:chapelDemo}},
  {id:'le-duong-vip',name:'Lễ Đường VIP',layoutId:'hall',tier:'signature',tagline:'Qua hàng vòm đến phòng ảnh và bàn ký tên của đôi uyên ương.',topic:{...dusk,topics:[dusk,river,wine],demo:chapelDemo}},
  {id:'thiep-noi-anh-vip',name:'Thiệp Nổi · Ảnh đôi',layoutId:'relief',tier:'signature',

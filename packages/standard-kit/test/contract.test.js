@@ -52,7 +52,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
@@ -116,3 +116,26 @@ test('Sắc Ảnh keeps one print clean and provides thumbnails only for multipl
  assert.equal(theme.tier,'basic')
  assert.equal(theme.topics.length,4)
 })
+
+for(const id of ['lich-ban','hoa-ep']){
+  test(id+' / distinct dates, guest greeting and sparse photos',()=>{
+    const theme=STANDARD_THEMES[id]
+    const demo=STANDARD_DEMOS[id]
+    const render=over=>renderDocument(theme,{...demo,...over})
+    const markup=render({})
+    assert.equal(theme.tier,'basic')
+    assert.equal(new Set(theme.topics.map(t=>t.id)).size,3)
+    assert.ok(markup.includes('data-guest'))
+    assert.ok(markup.includes('id="trang-anh"'))
+    assert.ok(markup.includes(id==='lich-ban'?'class="tear-off"':'class="posy"'))
+    assert.match(markup,/data-sh="rsvp"/)
+    assert.match(markup,/data-sh="wish"/)
+    assert.equal(markup.match(/data-qr-panel/g).length,2)
+    const sparse=render({images:{album:['/a.jpg','/a.jpg']},accounts:[]})
+    assert.doesNotMatch(sparse,/class="contacts"|id="trang-anh"|data-qr-panel/)
+    const announcement=render({kind:'bao-hy',events:[]})
+    assert.doesNotMatch(announcement,/data-sh="rsvp"|href="#rsvp"|data-qr-panel|href="#su-kien"/)
+    const thanks=render({kind:'cam-on'})
+    assert.doesNotMatch(thanks,/class="tabs"|id="su-kien"|href="#su-kien"/)
+  })
+}

@@ -1,6 +1,8 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
  "le-duong-premium":"nghi lễ chương trình nét khắc", "le-duong-vip":"đại sảnh vòm kiến trúc", "thiep-noi-anh-vip":"ảnh đôi album gấp giấy dựng nổi gia đình",
+ "lich-ban": "lịch để bàn nhiều ngày nghi lễ ảnh đôi lật giấy",
+ "hoa-ep": "hoa khô giấy can cúc cánh bướm sân vườn lãng mạn",
  "so-luu-niem": "sổ ảnh lời chúc lật trang hồi ức",
  "ban-do-hen-uoc": "đường đi nhiều buổi lễ bản đồ địa điểm",
  "buu-thiep-que-nha": "bưu thiếp quê nhà tư gia gia đình giấy quê lá vườn ngói cũ",

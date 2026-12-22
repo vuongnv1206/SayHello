@@ -1,14 +1,14 @@
-# Danh mục 34 mẫu thiệp hiện hành & Hệ chủ đề
+# Danh mục 36 mẫu thiệp hiện hành & Hệ chủ đề
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*).
 
 ---
 
-## 1. Danh mục 34 mẫu thiệp hiện hành
+## 1. Danh mục 36 mẫu thiệp hiện hành
 
-Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (13 mẫu `basic`, 6 mẫu `premium`, 3 mẫu `signature`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-nhat-quang` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
+Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (15 mẫu `basic`, 6 mẫu `premium`, 3 mẫu `signature`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-nhat-quang` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
 
-- **28 lựa chọn đang mở bán** (từ 23 chủ đề): `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
+- **30 lựa chọn đang mở bán** (từ 25 chủ đề): `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
 - **12 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `gio-lanh-vip`, `thiep-noi-vip`, `den-trang`, `cuon-phim`, `tiec-duoi-tan-cay`, `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
 
 Mọi mẫu đều hỗ trợ:
@@ -17,11 +17,13 @@ Mọi mẫu đều hỗ trợ:
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt `✦`** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
 - **Bản đứng yên hoàn chỉnh** cho `?tier=lite` và `prefers-reduced-motion`
 
-### 1.1. Nhóm đang mở bán (28 lựa chọn)
+### 1.1. Nhóm đang mở bán (30 lựa chọn)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|
 | Trắng Ngà `trang-nga` | `standard-kit` · `basic` | chuẩn | Mở nếp giấy | ivory, silver, wine | Tên đôi và lịch lễ trên giấy ngà |
+| Lịch Bàn `lich-ban` | standard-kit · basic | 1000ms | Lật tờ lịch | man-do, ho-thu, mat-ong | Chọn buổi, lịch tháng, bản đồ và đếm ngược |
+| Hoa Ép `hoa-ep` | standard-kit · basic | 1110ms | Mở giấy can | hong-tra, tu-dinh-huong, mo-vang | Ảnh vòm, cánh hoa ép và hai trang ảnh |
 | Sắc Ảnh `den-trang-bac` | standard-kit · basic | chuẩn | Album vuốt ngang | ngoc-trai, hong-phan, la-oi, su-xanh |
 | Tạp Chí Cưới · Ấn phẩm `tap-chi-an-pham` | standard-kit · premium | chuẩn | Mục lục và trang ảnh | wine, ink, garden |
 | Cuộn Phim · Bản in `cuon-phim-am-ban` | `standard-kit` · `premium` | chuẩn | Mở màn trập | silver, sand, ink | Album theo nhịp ảnh phóng sự |

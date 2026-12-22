@@ -13,6 +13,8 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "le-duong-premium": ["sang"],
   "le-duong-vip": ["tuong-tac"],
   "thiep-noi-anh-vip": ["tuong-tac"],
+  "lich-ban": ["sang","tuong-tac"],
+  "hoa-ep": ["sang"],
   "so-luu-niem": ["tuong-tac"],
   "ban-do-hen-uoc": ["sang", "tuong-tac"],
   "buu-thiep-que-nha": ["truyen-thong", "tuong-tac"],

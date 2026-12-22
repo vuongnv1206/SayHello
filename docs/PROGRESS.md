@@ -2,6 +2,11 @@
 
 ## Bộ sưu tập cưới · điểm tiếp tục
 
+- Đã đạt 30 lựa chọn trong luồng tạo mới, 25 chủ đề độc lập và 12 mã lưu trữ. Hai bản VIP đã push tại c1c71e4. Lịch Bàn và Hoa Ép đều thuộc Standard. Xem [đánh giá mốc 30](MOC-30.md).
+- Trước khi mở rộng tiếp, kiểm tra Zalo và Safari iOS, thử ảnh cưới do khách tải lên và quan sát khách tìm giờ, mở bản đồ, chọn mẫu. Chưa có dữ liệu hành vi để kết luận mẫu nào bán chạy. Giữ nguyên giá.
+
+### Các đợt trước
+
 - Đã thay hai lựa chọn VIP trong trình tạo bằng Thiệp Nổi · Ảnh đôi (thiep-noi-anh-vip) và Giờ Lành · Nhật Quang (gio-lanh-nhat-quang). Giữ thiep-noi-vip và gio-lanh-vip để đọc và sửa thiệp cũ. Không đổi giá. Xem [hồ sơ nghiệm thu](VIP-REVIEW.md).
 - Đã đưa Sắc Ảnh (Standard), Cuộn Phim · Bản in, Dưới Tán Cây · Chạng vạng và Tạp Chí Cưới · Ấn phẩm (Premium) vào trình tạo. Ba mã cũ den-trang, cuon-phim, tiec-duoi-tan-cay giữ cho thiệp đã tạo. Có 28 lựa chọn từ 23 chủ đề, 12 mã lưu trữ. Không đổi giá.
 - Xem EDITIONS.md để chạy kiểm thử. Ưu tiên kiểm tra trên iPhone và Zalo với ảnh do khách tải lên, rà phản hồi sau khi phát hành. Chưa duyệt Lễ Đường · Chương trình lễ, Hồng Thiệp · Song Hỷ, Dạ Yến · Ánh nến và Đầm Sen · Mặt hồ.

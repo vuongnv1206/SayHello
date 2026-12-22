@@ -35,7 +35,7 @@ try{
  const guest=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
  const errors=[]
  guest.on('pageerror',e=>errors.push(e.message))
- const ids=process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
+ const ids=process.env.PAGES_ONLY?['lich-ban','hoa-ep']:process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
  for(const [index,id] of ids.entries()){
   const palette=id===solar.id?solar.palettes[1].id:STANDARD_THEMES[id].topics[1].id
   const name=['An','Bình','Huy','Duy'][index]
@@ -43,7 +43,7 @@ try{
   await p.fill('#groom',name)
   await p.fill('#bride','Quỳnh')
   await p.fill('#v0','Vườn Hạ')
-  if(process.env.VIP_ONLY){
+  if(process.env.VIP_ONLY||process.env.PAGES_ONLY){
    await p.getByRole('button',{name:/Thêm buổi lễ/}).click()
    await p.fill('#t1','Tiệc cưới')
    await p.fill('#d1','2027-11-06T17:30')
@@ -85,6 +85,23 @@ try{
    }
    await strip.first().click()
    await guest.waitForTimeout(350)
+  }
+  if(process.env.PAGES_ONLY){
+   const last=guest.locator('.contacts button').last()
+   await last.click({timeout:3500})
+   await guest.locator('.contacts button:last-child[aria-pressed=true]').waitFor({timeout:3500})
+   await guest.locator('.rail img').last().click()
+   await guest.locator('dialog.sh-xem[open]').waitFor({timeout:3500})
+   await guest.keyboard.press('Escape')
+   if(id==='lich-ban'){
+    for(const index of [1,0]){
+     await guest.locator('.tabs button').nth(index).click({timeout:3500})
+     assert.equal(await guest.locator('.ed-ev:visible').count(),1)
+     assert.ok((await guest.locator('[data-sheet]:visible [data-target]').getAttribute('data-target')).startsWith(index?'2027-11-06':'2027-10-24'))
+     assert.equal(await guest.locator('[data-sheet]:visible').getAttribute('data-sheet'),String(index))
+     assert.equal(await guest.locator('input[name=ev]:checked').count(),2)
+    }
+   }
   }
   if(id==='den-trang-bac'){
    assert.equal(await guest.locator('#album input[type=range]').count(),0)

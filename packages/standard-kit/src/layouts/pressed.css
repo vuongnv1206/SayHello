@@ -1,0 +1,54 @@
+@import "./photo-pages.css";
+body.sh{--opening:1.08s;--petal:color-mix(in srgb,var(--sk-accent) 74%,#f6a6a0)}
+.ed-cover,.ed-intro,.station{background:var(--sk-bg) url(../assets/laid-paper.webp);background-blend-mode:soft-light}
+.press{position:relative;margin:12px auto 8px;width:min(70vw,37svh,400px);aspect-ratio:4/5;perspective:900px}
+.press img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 36%;border-radius:50% 50% 5px 5px;outline:1px solid var(--sk-accent);outline-offset:6px}
+.posy{position:absolute;width:54%;left:-21%;bottom:-7%;rotate:-9deg;pointer-events:none}
+.press:not(:has(img)) .posy{width:90%;left:5%;bottom:0}
+.press i{position:absolute;inset:-2%;background:#fffdf31f;transform-origin:left;border-right:1px solid #fff9e266}
+.ed-front h1{color:var(--sk-deep);font-style:italic}
+.ed-front h1 i{font-size:.72em}
+.ed-front button{background:transparent;color:var(--sk-deep);border-block:1px solid var(--sk-accent)}
+.ed-intro{max-width:720px}
+.ed-intro .lead{width:84%;rotate:-2deg;background:#fffdf8;padding:9px;box-shadow:0 3px 9px #4b291414}
+.ed-pair{align-items:start}
+.ed-pair .portrait img{border-radius:50% 50% 0 0}
+.ed-pair .portrait{width:78%}
+.collection{padding-top:70px}
+.collection>.posy,.station>.posy{width:84px;top:16px;left:50%;translate:-50%;rotate:0deg}
+.collection .rail{padding-inline:13%}
+.collection .rail figure{padding:8px;background:var(--sk-bg)}
+.collection .rail img{max-height:54svh}
+.ed-events{gap:32px}
+.ed-ev{border:0;border-top:1px solid var(--sk-accent)}
+.ed-ev-time .ed-hour{font-style:italic}
+.pair-print{padding:20px 6% 54px}
+.pair-print figure:first-child{width:175%}
+.pair-print figure+figure{margin-top:100%;padding:7px;background:var(--sk-bg);z-index:1;rotate:3deg}
+.pair-print .posy{width:27%;bottom:7%;left:9%;rotate:-30deg}
+#rsvp .station{background-color:color-mix(in srgb,var(--sk-bg) 90%,var(--sk-accent))}
+.station:has(.posy){padding-top:94px}
+.station .ed-end img{border-radius:50% 50% 0 0}
+#luu-but .sh-wish{font:italic 22px/1.6 var(--roman)}
+#luu-but .station{background-color:inherit}
+@media(prefers-reduced-motion:no-preference){
+ .is-open .press i{animation:vellum .93s ease-in-out both}
+ .is-open .press .posy{animation:release-stem .93s ease-in-out both}
+ .is-open .press img{animation:print-open 1.05s ease-in-out both}
+ @keyframes vellum{40%{background:#fff9e584}to{transform:rotateY(-145deg);opacity:0}}
+ @keyframes release-stem{to{translate:-74% 8%;rotate:-28deg;opacity:0}}
+ @keyframes print-open{to{border-radius:0;scale:1.09}}
+ @supports(animation-timeline:view()){
+  .sh-scene .posy{animation:lay-stem linear both;animation-timeline:view();animation-range:entry 0% cover 38%;transform-origin:bottom}
+  @keyframes lay-stem{from{transform:rotate(-14deg) translateY(20px);opacity:.3}to{transform:none;opacity:1}}
+ }
+}
+.press .posy{left:-16%;width:50%}
+#cam-on .station{padding:0 0 78px}
+#cam-on .posy{top:auto;bottom:28px;rotate:66deg;width:66px}
+#cam-on .ed-end{padding-bottom:64px}
+#rsvp .sh-form{padding:24px clamp(15px,5vw,38px);outline:1px solid var(--rule);outline-offset:6px;background:var(--sk-bg)}
+#luu-but textarea{font:20px/1.55 var(--roman)}
+#luu-but .sh-wish b{display:block;font:italic 26px var(--roman);color:var(--sk-deep)}
+.ed-pair article+article{margin-top:24px}
+@media(min-width:760px){.ed-pair article+article{margin-top:110px}}

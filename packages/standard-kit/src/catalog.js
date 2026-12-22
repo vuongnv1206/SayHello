@@ -1,3 +1,4 @@
+import { buildPages } from './layouts/keepsake-pages.js';
 import { buildRelief } from './relief/build.js';
 import { buildCeremony } from './layouts/ceremony.js';
 import { buildKeepsake } from './layouts/keepsakes.js';
@@ -13,6 +14,8 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  desk: () => buildPages(true),
+  pressed: () => buildPages(false),
   relief: buildRelief,
   program: () => buildCeremony("program"),
   hall: () => buildCeremony("hall"),
