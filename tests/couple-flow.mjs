@@ -109,10 +109,10 @@ try {
     await ownerPage.getByRole('button', { name: /^Xem tất cả \(/ }).click();
     await ownerPage.getByRole('button', { name: 'Thu gọn theo trang' }).waitFor();
     const demos = await ownerPage.locator('a[href^="/demo/"]').evaluateAll(links => [...new Set(links.map(link => link.pathname.split('/')[2]))].sort());
-    assert.deepEqual(demos, ['ao-dai', 'bien-som', 'cuon-phim', 'da-yen', 'dam-sen-v2', 'dao-xuan', 'gio-lanh', 'gio-lanh-standard', 'gio-lanh-vip', 'hong-thiep', 'hong-trang', 'le-duong', 'linh-lan', 'mam-qua', 'phong-thu', 'son-mai-vip', 'tap-chi-cuoi', 'thu-tay', 'tiec-duoi-tan-cay', 'trang-nga']);
+    assert.deepEqual(demos, ['ao-dai', 'bien-som', 'buu-thiep-que-nha', 'cuon-phim', 'da-yen', 'dam-sen-v2', 'dao-xuan', 'den-trang', 'gio-lanh', 'gio-lanh-standard', 'gio-lanh-vip', 'hong-thiep', 'hong-trang', 'le-duong', 'linh-lan', 'mam-qua', 'phong-thu', 'son-mai-vip', 'tap-chi-cuoi', 'thu-tay', 'tiec-duoi-tan-cay', 'trang-nga']);
     await ownerPage.goto(BASE + '/tao-thiep/?mau=dam-sen');
     const quality = ownerPage.getByRole('group', { name: 'Phân hạng chất lượng' });
-    const expected = { basic: ['dao-xuan', 'gio-lanh-standard', 'hong-thiep', 'hong-trang', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'trang-nga'], premium: ['ao-dai', 'bien-som', 'cuon-phim', 'dam-sen-v2', 'gio-lanh', 'le-duong', 'mam-qua', 'phong-thu', 'tiec-duoi-tan-cay'], signature: ['da-yen', 'gio-lanh-vip', 'son-mai-vip'] };
+    const expected = { basic: ['ao-dai','buu-thiep-que-nha','dao-xuan','den-trang','gio-lanh-standard','hong-thiep','hong-trang','le-duong','linh-lan','tap-chi-cuoi','thu-tay','trang-nga'], premium: ['bien-som','cuon-phim','dam-sen-v2','gio-lanh','mam-qua','phong-thu','tiec-duoi-tan-cay'], signature: ['da-yen', 'gio-lanh-vip', 'son-mai-vip'] };
     await quality.getByRole('button', { name: /^VIP/ }).waitFor({ state: 'visible' });
     assert.deepEqual(await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(i => i.value).sort()), Object.values(expected).flat().sort());
     for (const [tier, title] of [['basic', 'Standard'], ['premium', 'Premium'], ['signature', 'VIP']]) {
@@ -212,7 +212,7 @@ try {
       if (theme === 'dam-sen' || theme === 'thap-ly') {
         await ownerPage.goto(BASE + '/tao-thiep/?sua=thiep-moi');
         await ownerPage.locator('input[name=theme][value=' + theme + ']:checked').waitFor({ state: 'attached' });
-        assert.equal(await ownerPage.locator('input[name=theme]').count(), 21); // 20 mẫu đang bán và mẫu lưu trữ của thiệp đang sửa
+        assert.equal(await ownerPage.locator('input[name=theme]').count(), 23); // 22 mẫu đang bán và mẫu lưu trữ của thiệp đang sửa
       }
       await page.goto(BASE + '/t/thiep-moi/?open=1');
       await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));

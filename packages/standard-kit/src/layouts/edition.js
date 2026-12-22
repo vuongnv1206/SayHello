@@ -1,7 +1,7 @@
 import { html, parts, br, reveal, ambient, qrUrl, rsvpForm, wishForm, wishList } from '@sayhello/engine';
 import { giaDinh, ngayDu, gioCua, renderEvents, renderCountdownAndCal } from '../helpers.js';
 
-function pictures(ctx, style) {
+export function pictures(ctx, style) {
   const used = new Set();
   const unique = src => src && !used.has(src) ? (used.add(src), src) : '';
   const pick = key => unique(ctx.data.images?.[key] && ctx.img(key));
@@ -77,7 +77,7 @@ function invitation(ctx, style) {
   </div>`;
 }
 
-function people(ctx) {
+export function people(ctx) {
   const pics = pictures(ctx);
   const roles = ctx.data.order === 'bride-first' ? ['bride','groom'] : ['groom','bride'];
   return html`<div class="ed-pair">${roles.map(role => {
@@ -95,7 +95,7 @@ function people(ctx) {
   })}</div>`;
 }
 
-function gifts(ctx) {
+export function gifts(ctx) {
   return html`<div class="ed-gifts">${ctx.accounts.map(a => {
     const qr = qrUrl(a,'Mung cuoi');
     return html`<details name="ed-recipient"><summary>${a.who || a.name || a.bank || 'Người nhận'}</summary>

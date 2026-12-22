@@ -71,10 +71,25 @@ const rose = palette('rose','Hồng Phấn','#70444b','#94616a','#fff7f3','#4832
 const chapel = palette('chapel','Đá Vôi','#48433b','#80735c','#f7f5ee','#37352f');
 const aoDemo = {...editionDemo, images:{preview:picture('hero'),hero:picture('hero'),bride:picture('bride'),groom:picture('groom'),album:['gate','tea','street','table'].map(picture),thanks:picture('thanks')}};
 const chapelDemo = {...filmDemo,images:{...filmDemo.images,hero:coast(1),preview:coast(1),album:[3,7,8,2].map(coast)}};
+const hometown = palette('que-nha','Giấy Quê','#4b4333','#77664c','#f5efdf','#35372f');
+const fern = palette('la-vuon','Lá Vườn','#314438','#527052','#f5f3e8','#29372d');
+const clay = palette('ngoi-cu','Ngói Cũ','#6d3930','#925a48','#fbf2e6','#4d322c');
+const carbon = palette('muc-den','Mực Đen','#181818','#444444','#fafaf7','#202020');
+const silverPrint = palette('bac-anh','Bạc Ảnh','#272727','#66615e','#f0efeb','#222222');
+silverPrint.vars['--photo-filter']='grayscale(1)';
+const warmPrint = palette('giay-am','Giấy Ấm','#252321','#57514c','#f5f0e7','#292522');
+const homeDemo = {...gardenDemo, date:demo.date, city:'Hà Nội',
+ texts:{letter:'Mời quý khách về nhà dùng bữa cơm thân mật, cùng hai gia đình mừng ngày thành hôn của'},
+ images:{...gardenDemo.images,hero:orchard('walk'),preview:orchard('walk'),album:['hero','still','tea','preview'].map(orchard),captions:['','Bình hoa bên hiên','Ấm trà đón khách','Dưới cành đào']}, events:[
+ {title:'Lễ thành hôn',date:'2027-04-18T09:00:00+07:00',venue:'Tư gia nhà gái',address:'18 Phan Đình Phùng, Hà Nội'},
+ {title:'Tiệc cưới',date:'2027-04-18T11:30:00+07:00',venue:'Tư gia nhà trai',address:'44 Lý Thường Kiệt, Hà Nội',main:true},
+]};
 export const STANDARD_CATALOG = [
-  {id:'ao-dai', name:'Áo Dài', layoutId:'aodai', tier:'premium', tagline:'Ảnh áo dài và lời mời hai họ, trang trọng như ngày lễ gia tiên.', topic:{...silk,topics:[silk,pearl,moss],demo:aoDemo}},
+ {id:'buu-thiep-que-nha',name:'Bưu Thiếp Quê Nhà',layoutId:'postcard',tagline:'Lời mời hai họ, nơi đón khách và những tấm ảnh mang theo ngày về.',topic:{...hometown,topics:[hometown,fern,clay],demo:homeDemo}},
+ {id:'den-trang',name:'Đen Trắng',layoutId:'mono',tagline:'Ảnh cưới và tên đôi trên giấy sáng, nhịp đen trắng xuyên suốt lời mời.',topic:{...silverPrint,topics:[silverPrint,carbon,warmPrint],demo:filmDemo}},
+  {id:'ao-dai', name:'Áo Dài', layoutId:'aodai', tagline:'Ảnh áo dài và lời mời hai họ, trang trọng như ngày lễ gia tiên.', topic:{...silk,topics:[silk,pearl,moss],demo:aoDemo}},
   {id:'hong-trang', name:'Hồng Trắng', layoutId:'rose', tagline:'Sắc giấy sáng, nét hoa thanh và những bức ảnh ngày thành hôn.', topic:{...pearl,topics:[pearl,rose,moss],demo:filmDemo}},
-  {id:'le-duong', name:'Lễ Đường', layoutId:'aisle', tier:'premium', tagline:'Lời mời dẫn đến nơi hai người cùng bước vào ngày thành hôn.', topic:{...chapel,topics:[chapel,pearl,moss],demo:chapelDemo}},
+  {id:'le-duong', name:'Lễ Đường', layoutId:'aisle', tagline:'Lời mời dẫn đến nơi hai người cùng bước vào ngày thành hôn.', topic:{...chapel,topics:[chapel,pearl,moss],demo:chapelDemo}},
   { id:'trang-nga', name:'Trắng Ngà', layoutId:'ivory',
     tagline:'Tên đôi in trên giấy ngà, lịch cưới và hồi âm cùng một nếp giấy.',
     topic:{ ...ivory, topics:[ivory,silver,wine], demo:editionDemo } },

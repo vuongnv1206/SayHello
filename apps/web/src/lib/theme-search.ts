@@ -1,5 +1,7 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
+ "buu-thiep-que-nha": "bưu thiếp quê nhà tư gia gia đình giấy quê lá vườn ngói cũ",
+ "den-trang": "đen trắng đơn sắc nhiếp ảnh mực đen bạc ảnh giấy ấm",
   "ao-dai": "áo dài lụa đỏ hai họ gia tiên truyền thống",
   "hong-trang": "hoa hồng trắng ngọc trai hồng phấn sáng",
   "le-duong": "lễ đường nghi lễ đá vôi trắng ngà trang trọng",

@@ -1,3 +1,4 @@
+import { buildCorrespondence } from './layouts/correspondence.js';
 import { buildEdition } from './layouts/edition.js';
 import { STANDARD_CATALOG } from './collection.js';
 import { defineTheme } from '@sayhello/engine';
@@ -9,6 +10,8 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  postcard: () => buildCorrespondence(true),
+  mono: () => buildCorrespondence(false),
   aodai: () => buildEdition('aodai'),
   rose: () => buildEdition('rose'),
   aisle: () => buildEdition('aisle'),
