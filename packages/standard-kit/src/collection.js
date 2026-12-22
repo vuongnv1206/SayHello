@@ -42,7 +42,38 @@ const plum = palette('plum', 'Mận chín', '#592038', '#852f50', '#fff3eb', '#4
 const copper = palette('copper', 'Đồng đỏ', '#78321e', '#8c381f', '#fff1d5', '#512616');
 const blue = palette('blue', 'Mực lam', '#203e59', '#265780', '#fcf8eb', '#193c5e');
 
+const ivory = palette('ivory', 'Ngà ấm', '#43382b', '#725334', '#faf7ef', '#392f26');
+const silver = palette('silver', 'Mực bạc', '#283637', '#395154', '#f5f5f1', '#18292e');
+const sand = palette('sand', 'Cát biển', '#43372e', '#814331', '#f7f1e7', '#34271f');
+const grove = palette('grove', 'Tán olive', '#253f30', '#41603d', '#f7f6e9', '#203429');
+const coast = n => '/_e/themes/phong-thu/images/postcards/anh' + n + '.jpg';
+const orchard = n => '/_e/themes/dao-xuan/images/' + n + '.webp';
+const editionDemo = { ...demo, accounts: [
+  { who:'Cô dâu', bank:'Techcombank', bankCode:'TCB', number:'0000000000', name:'NGUYEN MINH ANH' },
+  { who:'Chú rể', bank:'Vietcombank', bankCode:'VCB', number:'0000000000', name:'TRAN QUANG HUY' },
+]};
+const filmDemo = { ...editionDemo, images: {
+  preview: coast(3), hero: coast(3), bride: coast(5), groom: coast(4), thanks: coast(6),
+  album: [1, 7, 8, 2].map(coast),
+}};
+const gardenDemo = { ...editionDemo, events: [
+  { title:'Lễ thành hôn', date:'2027-04-18T16:30:00+07:00', venue:'Vườn nhà', address:'18 Phan Đình Phùng, Hà Nội' },
+  { title:'Tiệc tối', date:'2027-04-18T18:00:00+07:00', venue:'Sân trong', address:'18 Phan Đình Phùng, Hà Nội', main:true },
+], date:'2027-04-18T18:00:00+07:00', images:{
+  preview: orchard('walk'), hero: orchard('hero'), groom: orchard('groom'), bride: orchard('bride'),
+  album: ['walk','still','tea','preview'].map(orchard), thanks: orchard('thanks'),
+}};
+
 export const STANDARD_CATALOG = [
+  { id:'trang-nga', name:'Trắng Ngà', layoutId:'ivory',
+    tagline:'Tên đôi in trên giấy ngà, lịch cưới và hồi âm cùng một nếp giấy.',
+    topic:{ ...ivory, topics:[ivory,silver,wine], demo:editionDemo } },
+  { id:'cuon-phim', name:'Cuộn Phim', layoutId:'film', tier:'premium',
+    tagline:'Ảnh cưới mở theo màn trập, từng khuôn hình giữ nguyên ánh sáng ban đầu.',
+    topic:{ ...silver, topics:[silver,sand,ink], demo:filmDemo } },
+  { id:'tiec-duoi-tan-cay', name:'Tiệc Dưới Tán Cây', layoutId:'canopy', tier:'premium',
+    tagline:'Từ lời mời dưới vòm lá đến ánh đèn bên bàn tiệc.',
+    topic:{ ...grove, topics:[grove,blue,copper], demo:gardenDemo } },
   {
     id: 'hong-thiep', name: 'Hồng Thiệp', layoutId: 'scarlet',
     tagline: 'Hai họ cùng đứng tên trên tờ mời in son, ngày thành hôn ở giữa hai nếp gấp.',

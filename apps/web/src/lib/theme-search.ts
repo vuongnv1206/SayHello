@@ -1,6 +1,9 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
   "hong-thiep": "chữ hỷ truyền thống hai họ đỏ son cha mẹ thiệp gấp",
+  "trang-nga": "tối giản giấy ngà chữ nổi không ảnh thanh lịch",
+  "cuon-phim": "nhiếp ảnh ảnh phim phóng sự màn trập album",
+  "tiec-duoi-tan-cay": "sân vườn ngoài trời lá cây tiệc tối",
   "thu-tay": "viết thư mực giấy chữ ký thân mật lời nhắn riêng",
   "linh-lan": "hoa trắng vườn xanh lá thiên nhiên",
   "tap-chi-cuoi": "ảnh cưới hiện đại tạp chí thời trang",

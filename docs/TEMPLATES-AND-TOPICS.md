@@ -1,14 +1,14 @@
-# Danh mục 16 mẫu thiệp hiện hành & Hệ chủ đề
+# Danh mục 19 mẫu thiệp hiện hành & Hệ chủ đề
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*).
 
 ---
 
-## 1. Danh mục 16 mẫu thiệp hiện hành
+## 1. Danh mục 19 mẫu thiệp hiện hành
 
-Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (4 mẫu `basic`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-vip` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
+Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (5 mẫu `basic` và 2 mẫu `premium`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-vip` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
 
-- **14 lựa chọn đang mở bán** (từ 12 chủ đề): `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
+- **17 lựa chọn đang mở bán** (từ 15 chủ đề): `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
 - **7 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
 
 Mọi mẫu đều hỗ trợ:
@@ -17,10 +17,13 @@ Mọi mẫu đều hỗ trợ:
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt `✦`** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
 - **Bản đứng yên hoàn chỉnh** cho `?tier=lite` và `prefers-reduced-motion`
 
-### 1.1. Nhóm đang mở bán (14 lựa chọn)
+### 1.1. Nhóm đang mở bán (17 lựa chọn)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|
+| Trắng Ngà `trang-nga` | `standard-kit` · `basic` | chuẩn | Mở nếp giấy | ivory, silver, wine | Tên đôi và lịch lễ trên giấy ngà |
+| Cuộn Phim `cuon-phim` | `standard-kit` · `premium` | chuẩn | Mở màn trập | silver, sand, ink | Album theo nhịp ảnh phóng sự |
+| Tiệc Dưới Tán Cây `tiec-duoi-tan-cay` | `standard-kit` · `premium` | chuẩn | Vén tán lá | grove, blue, copper | Đón khách trong vườn đến tiệc tối |
 | **Hồng Thiệp** `hong-thiep` | `standard-kit` · `basic` | chuẩn | Mở nếp thiệp son | `son`, `plum`, `copper` | Hai họ đứng tên trên tờ mời in son, ngày thành hôn ở giữa hai nếp gấp. |
 | **Thư Tay** `thu-tay` | `standard-kit` · `basic` | chuẩn | Mở phong thư giấy kẻ dòng | `blue`, `garden`, `wine` | Lời mời trên giấy kẻ dòng, giọng `than-mat`, kèm ảnh và chữ ký. |
 | **Linh Lan** `linh-lan` | `standard-kit` · `basic` | chuẩn | Mở cánh thiệp hoa linh lan | `garden`, `ink`, `wine` | Nhành linh lan trắng dẫn qua lời mời của hai nhà và ngày hẹn. |

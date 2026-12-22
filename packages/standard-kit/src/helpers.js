@@ -117,7 +117,7 @@ export function renderEvents(ctx, cls) {
         return html`
           <article class="${cls}-card ${cls}-ev ${cls}-r" data-ev="${index}">
             <p class="${cls}-kicker">${e.title || 'Lễ cưới'}</p>
-            ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${gio ? ` · ${gio}` : ''}</p>` : ''}
+            ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${gio && cls === 'ed' ? html`<strong class="ed-hour">${gio}</strong>` : gio ? ` · ${gio}` : ''}</p>` : ''}
             ${e.lunar ? html`<p class="${cls}-ev-lunar">${e.lunar}</p>` : ''}
             ${e.venue ? html`<p class="${cls}-ev-venue">${e.venue}</p>` : ''}
             ${addr ? html`<p class="${cls}-addr">${addr}</p>` : ''}

@@ -1,0 +1,58 @@
+@import "./edition.css";
+.ed-cover {padding-inline:0}
+.front {width:100%;background:#172021;padding:9px 0}
+.front img {max-height:33svh}
+.ed-front h1 {padding:0 16px;font-size:clamp(38px,10vw,56px);letter-spacing:-.035em}
+.ed-front h1 span:last-child,.ed-intro h2 span:last-child {font-style:italic}
+.ed-kicker,.ed-date,.ed-photo figcaption {font:500 14px/1.5 monospace;letter-spacing:.06em}
+.ed-front button {padding-inline:42px}
+.ed-intro,.ed-page {text-align:left}
+.ed-intro .lead {margin-bottom:28px}
+.ed-intro nav {justify-content:flex-start}
+.ed-intro .ed-invite,.ed-page .ed-note {margin-inline:0}
+.ed-page h2 {border-top:1px solid;padding-top:18px;font-style:italic}
+.ed-album {gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ed-album figure:nth-child(3n+1){grid-column:1/-1}
+.ed-album figure:nth-child(3n){margin-top:38px}
+.ed-album figcaption {border-bottom:1px solid var(--rule);text-align:right}
+.ed-pair article {display:flex;gap:18px;align-items:center}
+.ed-pair .portrait {flex:0 0 42%;margin:0}
+.ed-pair article:nth-child(even){flex-direction:row-reverse;text-align:right}
+.ed-ev {border-top:none}
+.ed-ev-time {text-align:right}
+.ed-page .sh-form,.ed-gifts,.ed-page .sh-wishes {margin-left:0}
+.ed-end {background:var(--sk-deep);color:var(--sk-bg);text-align:center}
+.ed-end .ed-photo {width:min(100%,680px)}
+.ed-end h2 {border:0}
+.sh-gate.is-open {animation:shutter .76s cubic-bezier(.72,0,.2,1) both}
+.sh-gate.is-open .ed-front {animation:expose .29s ease-out both}
+@keyframes expose {to{opacity:0;translate:0 -10px}}
+@keyframes shutter {0%,30%{clip-path:inset(0)}to{clip-path:inset(50% 0)}}
+.ed-page:has([data-sh="wish"]) {border-bottom:8px solid var(--sk-deep)}
+.ed-page .sh-form[data-sh="wish"] textarea {background:transparent;border-inline:0;border-top:0}
+.ed-gifts details[open] {border-block:1px solid var(--sk-ink)}
+.ed-gifts details[open] .ed-slip {display:grid;justify-items:start}
+.ed-gifts .ed-slip [data-qr-panel] {border:6px solid var(--sk-deep);margin-bottom:18px}
+.ed-slip img {display:block}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="lite"]) .ed-page .ed-in.sh-hien {animation:print-frame .8s cubic-bezier(.22,.6,.26,1) both}
+}
+@keyframes print-frame {from{clip-path:inset(0 0 85%);translate:0 16px}to{clip-path:inset(0)}}
+@media(min-width:760px){
+ .ed-page:has(.sh-form,.ed-gifts){display:grid;grid-template-columns:40% 1fr;column-gap:40px}
+ .ed-page :is(.sh-form,.ed-gifts,.sh-wishes){grid-column:2;width:100%;grid-row:1/3;margin-top:0}
+ .ed-page .sh-wishes{grid-row:auto}
+}
+.ed-gifts summary {font-style:italic}
+.ed-slip {text-align:left}
+.ed-slip img {margin:0}
+.ed-ev .ed-hour {font:500 32px/1.6 monospace}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="lite"]) .ed-page :is(.sh-form,.ed-gifts details,.ed-ev).sh-hien {animation:print-frame .66s ease-out both}
+}
+.ed-page:has([data-sh="rsvp"]) h2::before {content:"01 / ";display:block;font:12px/2 monospace;font-style:normal;letter-spacing:.14em}
+.ed-page:has([data-sh="wish"]) h2::before {content:"02 / ";display:block;font:12px/2 monospace;font-style:normal;letter-spacing:.14em}
+.ed-page .sh-form[data-sh="rsvp"] {border-top:4px solid var(--sk-ink);padding-top:24px}
+.ed-page .sh-form :is(.sh-field>span,.sh-pick legend) {font-family:monospace}
+.ed-page .sh-form[data-sh="wish"] {padding:22px 0;border-top:1px solid var(--rule)}
+.ed-page .sh-wish {border-left:3px solid var(--sk-accent);padding-left:18px;margin:22px 0}

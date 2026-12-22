@@ -22,7 +22,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     const theme = STANDARD_THEMES[entry.id];
     const demo = STANDARD_DEMOS[entry.id];
     assert.ok(theme, `${entry.id}: thiếu theme`);
-    assert.equal(theme.tier, 'basic', `${entry.id}: phải là tier basic`);
+    assert.equal(theme.tier, ['cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
     assert.equal(theme.category, 'hien-dai', `${entry.id}: phải là category hien-dai`);
     assert.ok(theme.topics.length >= 3, `${entry.id}: cần đủ 3 chủ đề`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
@@ -49,10 +49,10 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     const assetImgs = [demo.images.hero, demo.images.groom, demo.images.bride, demo.images.thanks, demo.images.preview, ...demo.images.album];
     for (const u of assetImgs) {
       const rel = u.replace(/^\/_e\/standard-kit\//, '');
-      const full = u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
+      const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['film','canopy'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
@@ -80,3 +80,23 @@ test('Hồng Thiệp đặt gia đình theo thứ tự đôi cưới, vẫn có 
     assert.match(page, /href="#su-kien"/);
   }
 });
+
+for (const id of ['trang-nga', 'cuon-phim', 'tiec-duoi-tan-cay']) {
+  test(id + ': giữ thứ tự kể chuyện, không nhân ảnh hoặc tạo người nhận giả', () => {
+    const demo = STANDARD_DEMOS[id];
+    const render = data => renderDocument(STANDARD_THEMES[id], { ...demo, ...data });
+    const page = render({});
+    const blocks = ['ed-pair', 'ed-events', 'ed-album'].sort((a,b) => page.indexOf(a) - page.indexOf(b));
+    assert.deepEqual(blocks, {
+      'trang-nga': ['ed-pair','ed-events','ed-album'],
+      'cuon-phim': ['ed-album','ed-pair','ed-events'],
+      'tiec-duoi-tan-cay': ['ed-events','ed-pair','ed-album'],
+    }[id]);
+    assert.equal(page.match(/data-qr-panel/g)?.length, demo.accounts.length);
+    const sparse = render({ accounts: [], images: { album: [demo.images.hero, demo.images.hero] } });
+    assert.doesNotMatch(sparse, /data-qr-panel|class="ed-album"|class="ed-photo portrait"/);
+    assert.match(sparse, /href="#rsvp"/);
+    assert.match(sparse, /class="ed-hour"/);
+    assert.doesNotMatch(render({ kind:'bao-hy' }), /class="ed-hour"/);
+  });
+}

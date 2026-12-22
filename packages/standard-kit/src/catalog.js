@@ -1,3 +1,4 @@
+import { buildEdition } from './layouts/edition.js';
 import { STANDARD_CATALOG } from './collection.js';
 import { defineTheme } from '@sayhello/engine';
 import { CARD_VARIANTS } from './helpers.js';
@@ -8,6 +9,9 @@ import { buildSplitLayout } from './layouts/split.js';
 import { buildPaperLayout } from './layouts/paper.js';
 
 const LAYOUT_BUILDERS = {
+  ivory: () => buildEdition('ivory'),
+  film: () => buildEdition('film'),
+  canopy: () => buildEdition('canopy'),
   scarlet: () => buildPaperLayout('scarlet'),
   letter: () => buildPaperLayout('letter'),
   lookbook: buildLookbookLayout,
@@ -15,7 +19,7 @@ const LAYOUT_BUILDERS = {
   split: buildSplitLayout,
 };
 
-export function createStandardTheme({ id, name, tagline, layoutId, topic }) {
+export function createStandardTheme({ id, name, tagline, layoutId, topic, tier = 'basic' }) {
   const build = LAYOUT_BUILDERS[layoutId];
   if (!build) throw new Error(`Layout "${layoutId}" không tồn tại trong standard-kit`);
   const built = build(topic);
@@ -23,7 +27,8 @@ export function createStandardTheme({ id, name, tagline, layoutId, topic }) {
     id,
     name,
     version: '1.0.0',
-    tier: 'basic',
+    tier,
+    touch: built.touch,
     category: 'hien-dai',
     layout: { id: built.layout },
     voice: topic.voice || 'trang-trong',
