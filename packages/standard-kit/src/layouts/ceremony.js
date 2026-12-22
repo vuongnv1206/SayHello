@@ -9,9 +9,9 @@ function engraving(){
  <path d="M5 116h310M34 111h252M44 105h232M51 39h218L160 5ZM73 34h174L160 12ZM48 44h224M55 49h210"/>
  ${[60,102,206,248].map(x=>html`<g transform="translate(${x} 50)"><path d="M-3 0h17v4H-3zM0 4v45h11V4M3 6v41M8 6v41M-3 49h17v5H-3z"/></g>`)}
  <path d="M123 104V87a37 37 0 0 1 74 0v17M129 104V87a31 31 0 0 1 62 0v17M136 104V87a24 24 0 0 1 48 0v17M160 63v41M136 87h48M143 70l17 17 17-17"/>
- <circle cx="160" cy="24" r="5"/>
+ <circle cx="160" cy="24" r="5"/><path d="M155 24h10m-5-5v10M54 47h212" stroke-width=".7"/>
  ${[0,1].map(i=>html`<g transform="translate(${320*i} 0) scale(${i?-1:1} 1)">
- <path d="M16 112V72l31-15v55M8 72l39-22v7L16 76M22 111V89a9 9 0 0 1 18 0v22M31 81v30M22 92h18M76 104V74a10 10 0 0 1 20 0v30M86 64v40M76 77h20"/>
+ <path d="M5 112Q-2 98 5 50Q13 98 5 112ZM16 112V72l31-15v55M8 72l39-22v7L16 76M22 111V89a9 9 0 0 1 18 0v22M31 81v30M22 92h18M76 104V74a10 10 0 0 1 20 0v30M86 64v40M76 77h20"/>
  </g>`)}
  </svg>`;
 }
@@ -29,7 +29,7 @@ function hall(){
  <g stroke="currentColor" fill="none">
  ${[0,6,19].map(d=>html`<path d="M${58-d} 248V146a${122+d} ${122+d} 0 0 1 ${244+2*d} 0v102"/>`)}
  ${Array.from({length:17},(_,k)=>html`<path transform="rotate(${k*10-80} 180 146)" d="M180 6v12" opacity=".55"/>`)}
- <path d="M171 6h18l-4 22h-10Z" fill="currentColor"/>
+ <path d="M174 6h12l-3 20h-6Z" fill="currentColor"/>
  ${[0,1].map(side=>html`<g transform="translate(${side*360} 0) scale(${side?-1:1} 1)">
  <path d="M32 143h34v6H32zm4 9h26v5H36zm0 80h26v6H36zm-6 9h38v7H30zM44 157v75m5-75v75m5-75v75"/>
  <path d="M0 258v-37h83v37M0 226h83M12 233h60v19H12Z" fill="var(--sk-deep)"/>
@@ -37,29 +37,75 @@ function hall(){
  <path d="M85 207q-6-3 0-12q5 8 0 12" fill="#ffedb6"/>
  </g>`)}
  </g></svg>`)}
- <svg class="runner" viewBox="0 0 360 258"><path d="M77 258L166 190h28l89 68" fill="#e7c68c"/><path d="M91 258l78-68h22l78 68" fill="#fff0cb"/><path stroke="#be965d" d="M101 258l70-68m18 0 70 68"/></svg>
+ <svg class="runner" viewBox="0 0 360 258"><path d="M112 258L171 190h18l59 68" fill="#f2d6a0"/><path d="M118 258l54-68h16l54 68" fill="#aa8154"/><path stroke="#be965d" d="M124 258l49-68m14 0 49 68"/></svg>
  </div></div>`;
 }
 
-function illustration(style){
- return html`<div class="panorama ${style}" aria-hidden="true"><div class="print"></div><div class="wing left"></div><div class="wing right"></div></div>`;
+function paperGarden(){
+ const bloom=(x,y,size,angle)=>html`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})">
+  ${[0,1,2,3,4,5,6,7].map(i=>html`<g transform="rotate(${i*45})">
+   <path d="M0 2C-7-7-26-28-16-40L-10-39L-6-43L1-41L6-45Q26-42 12-17L0 2" fill="${i%3===0?'#ebd8c1':'#fffdf4'}" stroke="#d4ba97" stroke-width=".6"/>
+   <path d="M0 0Q-8-21 1-41L6-45Q26-42 12-17Z" fill="${i%2?'#efdcc7':'#f8eddd'}"/>
+   <path d="M-4-10L-10-30M0-9L-2-32M4-12L9-35" fill="none" stroke="#dfc6a3" stroke-width=".6"/>
+  </g>`)}
+  <circle r="7" fill="#ae713b"/>
+  ${Array.from({length:13},(_,i)=>html`<circle transform="rotate(${i*360/13})" cy="-8" r="1.6" fill="#d7ac65"/>`)}
+ </g>`;
+ const spray=(x,y,a,n)=>html`<g transform="translate(${x} ${y}) rotate(${a}) scale(${n})">
+  <path d="M0 0Q-12-64 12-120" fill="none" stroke="#ab9165" stroke-width="2"/>
+  ${[-3,-5,-5,-4,-1,3,8].map((x,i)=>html`<g transform="translate(${x} ${-18-i*15}) scale(${i%2?1:-1} 1) rotate(${i*4-16})">
+   <path d="M0 0Q25-6 22-38Q3-31 0 0" fill="#c5b492"/>
+   <path d="M0 0Q14-17 22-38Q3-31 0 0" fill="#f2e6cf"/>
+  </g>`)}
+ </g>`;
+ return html`<div class="garden-cut" aria-hidden="true">
+ ${[-1,1].map(side=>html`<svg class="folio ${side<0?'verso':'recto'}" viewBox="0 0 360 212">
+   <g transform="translate(180 0) scale(${side} 1)">
+    <path fill="#af8058" d="M0 134L176 151V180L0 211Z"/>
+    <path fill="#fffaf0" d="M0 130L176 150V178L0 208Z"/>
+    <path fill="${side<0?'#e9d5b8':'#f1e1ca'}" d="M0 130L176 150L0 185Z"/>
+    <path fill="none" stroke="#b99058" stroke-width=".8" d="M0 203L166 175V158"/>
+    <path fill="#836344" opacity=".16" d="M0 152L102 167L0 190Z"/>
+   </g>
+ </svg>`)}
+ <svg viewBox="0 0 360 212" class="stems">
+  ${spray(177,183,-48,1.18)}${spray(191,182,35,1.32)}${spray(168,173,-17,1.22)}
+  <path d="M179 184Q164 114 120 95M181 185Q183 103 206 55M180 186Q215 119 252 117" fill="none" stroke="#af9267" stroke-width="3"/>
+  ${bloom(201,62,1.16,9)}${bloom(115,99,.88,20)}
+ </svg>
+ <svg class="bouquet" viewBox="0 0 360 212">
+  ${spray(177,184,-73,.9)}${spray(181,183,74,1.03)}
+  ${bloom(249,122,.72,-17)}${bloom(166,133,.94,27)}
+  <path fill="#c69c6d" d="M165 179L197 177L193 185L170 187Z"/>
+ </svg></div>`;
 }
-
 export function buildCeremony(style){
  const paper=style==='popup',vip=style==='hall';
- const art=paper?()=>illustration('popup'):vip?hall:engraving;
+ const art=paper?paperGarden:vip?hall:engraving;
  const base=buildCorrespondence(false,true);
  const byId=Object.fromEntries(base.scenes.map(s=>[s.id,s]));
- const durationMs=paper?1100:vip?1150:850;
+ const durationMs=paper?1450:vip?1150:850;
  byId.bia.render=ctx=>html`<div class="ed-cover"><div class="ed-front">
    <p class="ed-kicker">${({'bao-hy':'Báo hỷ','an-hoi':'Lễ ăn hỏi','cam-on':'Lời cảm ơn'})[ctx.kind] || ctx.texts.ceremony || 'Lễ thành hôn'}</p>
-   ${illustration(style)}
+   ${art()}
    <h1><span>${ctx.names.first}</span><i>&amp;</i><span>${ctx.names.second}</span></h1>
    <p class="ed-date">${ngayDu(parts(ctx.main?.date || ctx.date))}</p>
    <p class="ed-to">${ctx.texts.inviteKicker || 'Trân trọng kính mời'} <b>${ctx.guest('Quý khách')}</b></p>
    <button type="button" data-open>Mở thiệp</button></div></div>`;
  const intro=byId['mo-man'].render;
  byId['mo-man'].render=ctx=>html`<div class="entrance">${intro(ctx)}</div>`;
+ if(paper){
+   const events=byId['su-kien'];
+   const mount=events.mount;
+   events.mount=(el,ctx)=>{
+     // Give the hour its own fold without changing the shared event markup.
+     for(const time of el.querySelectorAll('.ed-ev-time')){
+       const hour=time.querySelector('.ed-hour');
+       if(hour)time.after(hour);
+     }
+     return mount?.call(events,el,ctx);
+   };
+ }
  const originalAlbum=byId.album.render;
  byId.album.render=ctx=>html`<div class="exhibit">${originalAlbum(ctx)}
    <div class="browse" hidden><output aria-live="polite"></output></div>
@@ -142,11 +188,11 @@ export function buildCeremony(style){
      continue;
    }
    byId[id].render=ctx=>html`<div class="chapter-${id}">
-    ${id==='cam-on'||(id==='su-kien'&&!paper)||(id==='doi-lua'&&paper)?html`<div class="scene-art ed-in">${art()}</div>`:''}
+    ${!paper&&(id==='cam-on'||id==='su-kien')?html`<div class="scene-art ed-in">${art()}</div>`:''}
     ${render(ctx)}
    </div>`;
  }
  const order=paper?['doi-lua','album','su-kien','rsvp','mung-cuoi','luu-but']:vip?['doi-lua','su-kien','album','luu-but','rsvp','mung-cuoi']:['su-kien','doi-lua','album','rsvp','mung-cuoi','luu-but'];
- return {...base,gateMs:durationMs+40,moment:{id:style,verb:'open',verbLabel:paper?'Dựng nhà giấy':vip?'Bước vào lễ đường':'Mở chương trình lễ',durationMs,trigger:'click'},
+ return {...base,gateMs:durationMs+40,moment:{id:style,verb:'open',verbLabel:paper?'Mở thiệp hoa':vip?'Bước vào lễ đường':'Mở chương trình lễ',durationMs,trigger:'click'},
    scenes:['bia','mo-man',...order,'cam-on'].map(id=>byId[id])};
 }

@@ -49,4 +49,3 @@ html:not([data-motion=lite]) .sh-hien .etch{animation:engrave 1.2s ease-out both
 .exhibit:has(.browse:not([hidden])) .ed-album{border-block:3px double var(--rule);padding-block:12px}
 .exhibit .ed-album figure{border:0;padding:0}
 .exhibit .view-strip button{border-bottom:2px solid var(--rule)}
-.ed-front .program{mask-image:radial-gradient(ellipse 72% 65%,#000 54%,transparent 100%)}

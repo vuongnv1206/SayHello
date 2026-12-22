@@ -30,18 +30,3 @@ html[data-motion=lite] .sh-gate::before,html[data-motion=lite] .sh-gate::after{a
 .exhibit .ed-album figure[hidden]{display:none!important}
 .exhibit .ed-album figcaption:has(span:only-child){padding:0}
 .exhibit .ed-album img{display:block;margin:auto}
-/* Three horizontal plates. Crop inside each print to avoid adjacent edges. */
-.panorama{position:relative;isolation:isolate;width:100%;aspect-ratio:1.77;perspective:800px;--print-y:0.2%}
-.panorama>div{position:absolute;inset:0;background:url(../assets/ceremony-art.webp) 50% var(--print-y)/auto 303% no-repeat;transform-origin:50% 100%}
-.panorama.hall{--print-y:50%;aspect-ratio:1.48;overflow:hidden}
-.panorama.popup{--print-y:99.8%;aspect-ratio:1.53}
-.panorama .left{clip-path:polygon(0 0,22% 0,15% 22%,9% 37%,14% 73%,24% 83%,31% 100%,0 100%);transform-origin:left bottom}
-.panorama .right{clip-path:polygon(100% 0,78% 0,85% 22%,91% 37%,86% 73%,76% 83%,69% 100%,100% 100%);transform-origin:right bottom}
-.program .wing{display:none}
-.ed-front .panorama{max-width:48svh}
-.ed-front .program{max-width:42svh}
-@media(prefers-reduced-motion:no-preference){
-html:not([data-motion=lite]) .sh-hien .popup .print{animation:unfold-print 1s cubic-bezier(.2,.7,.2,1) both}
-html:not([data-motion=lite]) .sh-hien .popup .wing{animation:unfold-print .8s .18s ease-out both}
-}
-@keyframes unfold-print{from{transform:rotateX(78deg);opacity:.4}to{transform:none;opacity:1}}

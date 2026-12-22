@@ -76,8 +76,3 @@ html:not([data-motion=lite]) .ed-page .ed-in.sh-hien{animation:passage .95s ease
 .exhibit figure{outline:none}
 .exhibit .ed-album img{background:#0002}
 .exhibit .view-strip button[aria-pressed=true]{color:#e9ce98}
-.is-open .ed-front .panorama{animation:none}
-.is-open .panorama .print{animation:into-light 1.15s ease-in both}
-.is-open .panorama .wing{animation:into-light .85s ease-in both;transform-origin:50% 65%}
-@keyframes into-light{to{scale:2.3;opacity:.2}}
-.ed-front .hall{mask-image:linear-gradient(transparent,#000 12% 86%,transparent)}
