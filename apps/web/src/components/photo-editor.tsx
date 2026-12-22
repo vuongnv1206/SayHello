@@ -78,8 +78,8 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
             {photo && <button type="button" className={ghost} disabled={!!busy} onClick={() => remove(photo)}>Gỡ {name.toLowerCase()}</button>}
           </div>
           {cutout && (
-            <div className="mt-3 rounded-xl border border-[#D9A86C]/25 bg-black/25 p-2.5">
-              <p className="mb-1.5 text-[13px] text-[#D9A86C]">Bản tách nền 2.5D sẵn sàng:</p>
+            <div className="mt-3 rounded-xl border border-accent/30 bg-black/25 p-2.5">
+              <p className="mb-1.5 text-[13px] text-accent">Bản tách nền 2.5D sẵn sàng:</p>
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh cutout phục vụ qua API kiểm tra quyền */}
               <img src={cutout.url} alt={`${name} tách nền`} className="max-h-36 max-w-full rounded-lg object-contain" />
             </div>
@@ -87,21 +87,21 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
           {busy === slot && <p role="status">Đang lưu ảnh…</p>}
         </div>;
       });
-  if (!slug) return <p className="text-[14px] text-[#C9BCA6]">Tạo thiệp trước, sau đó chọn Sửa thiệp để tải ảnh cưới của hai bạn.</p>;
+  if (!slug) return <p className="text-[14px] text-ink-muted">Tạo thiệp trước, sau đó chọn Sửa thiệp để tải ảnh cưới của hai bạn.</p>;
   return <div>
-    <p className="mb-4 text-[14px] text-[#C9BCA6]">JPEG, PNG hoặc WebP, tối đa 4 MB mỗi ảnh. Ảnh được lưu ngay sau khi tải lên. Khi có ảnh riêng, thiệp dùng ảnh của hai bạn cho mọi khung.</p>
+    <p className="mb-4 text-[14px] text-ink-muted">JPEG, PNG hoặc WebP, tối đa 4 MB mỗi ảnh. Ảnh được lưu ngay sau khi tải lên. Khi có ảnh riêng, thiệp dùng ảnh của hai bạn cho mọi khung.</p>
     <div className="flex flex-col gap-4">
       {renderSlots(slots.slice(0, 3))}
       <details className={subCard}>
-        <summary className="cursor-pointer text-[15px] text-[#F4EDE1]">Album ảnh cưới (tối đa 8 ảnh)</summary>
+        <summary className="cursor-pointer text-[15px] text-ink">Album ảnh cưới (tối đa 8 ảnh)</summary>
         <div className="mt-4 flex flex-col gap-4">{renderSlots(slots.slice(3, 11))}</div>
       </details>
       <details className={subCard}>
-        <summary className="cursor-pointer text-[15px] text-[#F4EDE1]">Ảnh tách nền (không bắt buộc)</summary>
-        <p className="my-3 text-[14px] text-[#C9BCA6]">Dùng cho khung có hiệu ứng người nhô ra. Bạn có thể tải PNG trong suốt đã chuẩn bị sẵn.</p>
+        <summary className="cursor-pointer text-[15px] text-ink">Ảnh tách nền (không bắt buộc)</summary>
+        <p className="my-3 text-[14px] text-ink-muted">Dùng cho khung có hiệu ứng người nhô ra. Bạn có thể tải PNG trong suốt đã chuẩn bị sẵn.</p>
         <div className="flex flex-col gap-4">{renderSlots(slots.slice(11))}</div>
       </details>
     </div>
-    {error && <p role="alert" className="mt-3 text-[#F0A08A]">{error}</p>}
+    {error && <p role="alert" className="mt-3 text-danger">{error}</p>}
   </div>;
 }

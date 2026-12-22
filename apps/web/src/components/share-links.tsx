@@ -109,12 +109,12 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   const announce = announceLink(origin, slug, "");
   return (
     <section className={`${card} mt-12`} aria-labelledby="h-share">
-      <h2 id="h-share" className="font-[family-name:var(--font-serif)] text-[28px] font-medium text-[#F4EDE1]">Gửi thiệp cho khách</h2>
-      <p className="mt-1 text-[15px] text-[#C9BCA6]">Khách chỉ mở được khi thiệp đã công khai. Lưu danh sách để dùng tiếp trên thiết bị khác.</p>
+      <h2 id="h-share" className="font-[family-name:var(--font-serif)] text-[28px] font-medium text-ink">Gửi thiệp cho khách</h2>
+      <p className="mt-1 text-[15px] text-ink-muted">Khách chỉ mở được khi thiệp đã công khai. Lưu danh sách để dùng tiếp trên thiết bị khác.</p>
 
       <div className={`${subCard} mt-5`}>
-        <p className="text-[13px] font-medium text-[#D8CCB6]">Link chung</p>
-        <p className="mt-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{general}</p>
+        <p className="text-[13px] font-medium text-ink">Link chung</p>
+        <p className="mt-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">{general}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className={ghost} onClick={() => copy("chung", general)}>{said("chung", "Chép link")}</button>
           <button type="button" className={ghost} aria-expanded={shown === ""} onClick={() => setShown(shown === "" ? null : "")}>Mã QR</button>
@@ -123,30 +123,30 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
       </div>
 
       <details className={`${subCard} mt-3`}>
-        <summary className="cursor-pointer text-[14px] font-medium text-[#D8CCB6]">Tuỳ chọn thêm: thiệp báo hỷ</summary>
-        <p className="mt-1 text-[14px] text-[#C9BCA6]">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
+        <summary className="cursor-pointer text-[14px] font-medium text-ink">Tuỳ chọn thêm: thiệp báo hỷ</summary>
+        <p className="mt-1 text-[14px] text-ink-muted">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
         {canAnnounce ? <>
-        <p className="mt-1 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{announce}</p>
+        <p className="mt-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">{announce}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className={ghost} onClick={() => copy("bao-hy", announce)}>{said("bao-hy", "Chép link báo hỷ")}</button>
           <a className={ghost} href={announce} target="_blank" rel="noopener">Xem thiệp báo hỷ</a>
         </div>
-        </> : <p className="mt-2 text-[14px] text-[#D9A86C]">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
+        </> : <p className="mt-2 text-[14px] text-accent">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
       </details>
 
-      <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-[#D9A86C]">Tên, Nhà trai</span>)</label>
+      <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-accent">Tên, Nhà trai</span>)</label>
       <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} disabled={revision === null || saving} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" className={primary} disabled={revision === null || !dirty || saving} onClick={saveList}>{saving ? "Đang lưu…" : "Lưu danh sách"}</button>
         <button type="button" className={ghost} onClick={() => copy("sao-luu", text)}>{said("sao-luu", "Chép bản sao danh sách")}</button>
         <button type="button" className={ghost} onClick={() => window.location.reload()}>Tải lại danh sách</button>
-        <p role="status" className="text-[14px] text-[#C9BCA6]">{syncMessage}</p>
+        <p role="status" className="text-[14px] text-ink-muted">{syncMessage}</p>
       </div>
 
       {entries.length > 0 && (
         <>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[14px] text-[#C9BCA6]">{entries.length} khách · {done.size} đã hồi âm</p>
+            <p className="text-[14px] text-ink-muted">{entries.length} khách · {done.size} đã hồi âm</p>
             <button type="button" className={primary} onClick={() => copy("tat-ca", entries.map((e) => `${e.name}\t${guestLink(origin, slug, e.name, e.group)}`).join("\n"))}>
               {said("tat-ca", "Chép cả danh sách")}
             </button>
@@ -157,20 +157,20 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
             </button>
             <button type="button" className={ghost} disabled={!listed.length} onClick={printSheet}>{copied === "chan:in" ? "Trình duyệt chặn cửa sổ in" : "In tờ mã QR"}</button>
           </div>
-          <p className="mt-2 text-[13px] text-[#A89B86]">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm. Dán trực tiếp từ Excel/Google Sheets 2 cột (Tên &amp; Nhóm) sẽ tự gắn tham số lọc buổi.</p>
+          <p className="mt-2 text-[13px] text-ink-muted">Hồi âm được ghép theo tên: khách sửa tên khi gửi phiếu thì vẫn nằm trong nhóm chưa hồi âm. Dán trực tiếp từ Excel/Google Sheets 2 cột (Tên &amp; Nhóm) sẽ tự gắn tham số lọc buổi.</p>
           <ul className="mt-4 grid gap-3" aria-label="Link riêng từng khách">
             {listed.map(({ name, group }) => {
               const link = guestLink(origin, slug, name, group);
               return (
                 <li key={name} className={subCard}>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[16px] font-medium text-[#F4EDE1] [overflow-wrap:anywhere]">{name}</p>
+                    <p className="text-[16px] font-medium text-ink [overflow-wrap:anywhere]">{name}</p>
                     {group && (
-                      <span className="rounded-full border border-[#F4EDE1]/14 bg-white/[0.04] px-2.5 py-0.5 text-[13px] text-[#C9BCA6]">
+                      <span className="rounded-full border border-line-strong bg-subtle/70 px-2.5 py-0.5 text-[13px] text-ink-muted">
                         {group}
                       </span>
                     )}
-                    {done.has(name) && <span className="text-[13px] text-[#D9A86C]">· Đã hồi âm</span>}
+                    {done.has(name) && <span className="text-[13px] text-accent">· Đã hồi âm</span>}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>

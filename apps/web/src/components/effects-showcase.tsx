@@ -59,9 +59,9 @@ export function EffectsShowcase({
       price: prices.standard,
       badge: "Thanh lịch & Nhanh gọn",
       items: [
-        "Mở thiệp mượt ≤ 450ms, bản nhẹ cho Zalo",
-        "Hoa rơi & hạt ánh sáng né chạm tay",
-        "RSVP theo buổi, QR mừng cưới, lịch Google/ICS",
+        "Mở thiệp mượt dưới 450ms, có bản nhẹ cho Zalo",
+        "Hoa rơi và hạt sáng né chạm tay, có nút tắt",
+        "RSVP theo từng buổi, QR mừng cưới, lưu lịch Google/ICS",
       ],
     },
     {
@@ -71,187 +71,238 @@ export function EffectsShowcase({
       highlight: true,
       items: [
         "Đầy đủ tính năng gói Standard",
-        "AI tách nền 1 chạm + Ảnh chiều sâu 2.5D",
-        "Ánh kim / Ép nhũ phản quang theo góc nghiêng",
-        "Chọn đoạn điệp khúc & nhạc fade-in khi mở bìa",
+        "Tách nền ảnh 1 chạm và hiệu ứng chiều sâu 2.5D",
+        "Hiệu ứng ép nhũ ánh kim phản quang theo góc nghiêng",
+        "Chọn đúng đoạn điệp khúc và nhạc vào êm khi mở bìa",
       ],
     },
     {
       name: "VIP",
       price: prices.signature,
-      badge: "Đỉnh cao nghệ thuật",
+      badge: "Trải nghiệm đặc biệt",
       items: [
-        "Đủ bộ hiệu ứng Premium + WebGL / 3D riêng",
-        "Khách ký tên tay SVG & đóng dấu lưu niệm",
-        "In chữ ký & dấu triện vào Sổ Lưu Bút PDF",
+        "Đủ bộ hiệu ứng Premium cùng chuyển cảnh chiều sâu riêng",
+        "Khách ký tên tay lưu niệm và đóng dấu ngay trên thiệp",
+        "Xuất chữ ký và lời chúc thành Sổ Lưu Bút bản in PDF",
       ],
     },
   ];
 
   return (
-    <section
-      id="hieu-ung"
-      aria-labelledby="h-hieu-ung"
-      className="mx-auto w-full max-w-6xl border-t border-[#F4EDE1]/10 px-5 py-16 sm:px-8"
-    >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-[13px] uppercase tracking-[0.34em] text-[#D9A86C]">Trải nghiệm thủ công số</p>
-        <h2 id="h-hieu-ung" className="mt-3 font-[family-name:var(--font-serif)] text-[clamp(34px,5.5vw,52px)] font-medium leading-tight">
-          Vì sao SayHello khác biệt
-        </h2>
-        <p className="mt-3 text-[15px] font-light leading-relaxed text-[#C9BCA6]">
-          Không chỉ là ảnh ghép trên web — chạm thử 4 lớp hiệu ứng trực tiếp dưới đây.
-        </p>
-      </div>
-
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <div
-          onPointerMove={onDepthMove}
-          onPointerLeave={() => setDepth({ x: 0, y: 0 })}
-          className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5"
-        >
-          <div>
-            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">01 · AI 2.5D</span>
-            <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Tách nền 1 chạm</h3>
-            <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Rê chuột để thấy lớp chữ &amp; khung tách khỏi chủ thể.</p>
-          </div>
-          <div className="relative mt-5 h-36 overflow-hidden rounded-2xl border border-[#F4EDE1]/12 bg-gradient-to-br from-[#2B2019] to-[#120E0C]">
-            <div
-              className="absolute inset-0 flex items-center justify-center font-[family-name:var(--font-serif)] text-[34px] italic text-[#D9A86C]/35 transition-transform duration-150"
-              style={{ transform: `translate3d(${(-depth.x * 6).toFixed(1)}px, ${(-depth.y * 6).toFixed(1)}px, 0)` }}
-            >
-              Minh &amp; Trúc
-            </div>
-            <div
-              className="absolute inset-x-6 bottom-0 top-5 rounded-t-full border border-[#D9A86C]/50 bg-gradient-to-t from-[#D9A86C]/25 to-[#F4EDE1]/12 shadow-lg transition-transform duration-150"
-              style={{ transform: `translate3d(${(depth.x * 11).toFixed(1)}px, ${(depth.y * 11).toFixed(1)}px, 0)` }}
-            />
-          </div>
+    <>
+      <section
+        id="hieu-ung"
+        aria-labelledby="h-hieu-ung"
+        className="mx-auto w-full max-w-6xl border-t border-line px-5 py-16 sm:px-8"
+      >
+        <div className="max-w-xl">
+          <h2 id="h-hieu-ung" className="font-[family-name:var(--font-serif)] text-[clamp(32px,5vw,48px)] font-medium leading-tight text-ink">
+            Chạm thử chất liệu trên tấm thiệp
+          </h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+            Bốn lớp tương tác thật được dùng trực tiếp trong thiệp cưới SayHello — rê chuột, ký tay hoặc nghe thử ngay bên dưới.
+          </p>
         </div>
 
-        <div
-          onPointerMove={onFoilMove}
-          className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5"
-        >
-          <div>
-            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">02 · Ánh kim</span>
-            <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Ép nhũ phản quang</h3>
-            <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Ánh vàng dịch chuyển theo góc nghiêng điện thoại.</p>
-          </div>
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           <div
-            className="mt-5 flex h-36 items-center justify-center rounded-2xl border border-[#D9A86C]/35 text-center"
-            style={{
-              background: `radial-gradient(circle 140px at ${foil.x}% ${foil.y}%, rgba(255,232,175,0.34), rgba(217,168,108,0.08) 55%, #16110E 85%)`,
-            }}
-          >
-            <span className="font-[family-name:var(--font-serif)] text-[28px] tracking-[0.18em] text-[#F4EDE1]">
-              SONG HỶ
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-between rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">03 · VIP</span>
-              <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Ký tên lưu niệm</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => { setStrokes([]); setDraftPath(""); }}
-              className="min-h-[32px] cursor-pointer rounded-full border border-[#F4EDE1]/20 px-3 text-[13px] text-[#C9BCA6] hover:border-[#D9A86C] hover:text-[#F4EDE1]"
-            >
-              Xoá nét
-            </button>
-          </div>
-          <svg
-            viewBox="0 0 280 100"
-            aria-label="Vẽ chữ ký thử"
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-              activeStroke.current = [svgPoint(e)];
-            }}
-            onPointerMove={(e) => {
-              if (!activeStroke.current.length) return;
-              const pt = svgPoint(e);
-              activeStroke.current.push(pt);
-              const pts = activeStroke.current;
-              setDraftPath(`M${pts[0][0]} ${pts[0][1]} ${pts.slice(1).map(([x, y]) => `L${x} ${y}`).join(" ")}`);
-            }}
-            onPointerUp={() => {
-              if (draftPath) setStrokes((prev) => [...prev.slice(-6), draftPath]);
-              activeStroke.current = [];
-              setDraftPath("");
-            }}
-            className="mt-4 h-36 w-full cursor-crosshair touch-none rounded-2xl border border-dashed border-[#D9A86C]/35 bg-[#FAF6EE]/95"
-          >
-            {strokes.map((d, i) => (
-              <path key={i} d={d} fill="none" stroke="#2D2218" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-            {draftPath && (
-              <path d={draftPath} fill="none" stroke="#8E1B2C" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            )}
-          </svg>
-        </div>
-
-        <div className="flex flex-col justify-between rounded-3xl border border-[#F4EDE1]/12 bg-[#1A1512] p-5">
-          <div>
-            <span className="text-[13px] uppercase tracking-[0.22em] text-[#D9A86C]">04 · Audio Craft</span>
-            <h3 className="mt-1.5 font-[family-name:var(--font-serif)] text-[24px] leading-snug">Đúng đoạn điệp khúc</h3>
-            <p className="mt-1.5 text-[14px] font-light text-[#C9BCA6]">Tự chọn giây bắt đầu, nhạc fade-in mượt khi mở thiệp.</p>
-          </div>
-          <div className="mt-5 flex h-36 flex-col items-center justify-center gap-3 rounded-2xl border border-[#F4EDE1]/10 bg-black/25 p-4">
-            <audio ref={audioRef} src="/assets/music/binh-minh.mp3" preload="none" onEnded={() => setPlaying(false)} />
-            <button
-              type="button"
-              onClick={toggleDemoAudio}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#D9A86C] px-5 text-[14px] font-semibold text-[#1A140F] transition-colors hover:bg-[#E4B87E]"
-            >
-              {playing ? "❚❚ Tạm dừng" : "▶ Nghe từ 0:15"}
-            </button>
-            <span className="text-[13px] text-[#A89B86]">Fade-in 1.2s · Tự động hợp lệ trên Zalo</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="Bảng giá 3 phân khúc">
-        {TIER_CARDS.map((t) => (
-          <div
-            key={t.name}
-            className={`flex flex-col justify-between rounded-3xl border p-6 ${
-              t.highlight
-                ? "border-[#D9A86C]/60 bg-gradient-to-b from-[#D9A86C]/12 to-white/[0.02]"
-                : "border-[#F4EDE1]/12 bg-white/[0.02]"
-            }`}
+            onPointerMove={onDepthMove}
+            onPointerLeave={() => setDepth({ x: 0, y: 0 })}
+            className="flex flex-col justify-between rounded-2xl border border-line bg-elevated p-5"
+            style={{ boxShadow: "var(--shadow-card)" }}
           >
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-[family-name:var(--font-serif)] text-[28px] font-medium">{t.name}</h3>
-                <span className="rounded-full border border-[#D9A86C]/40 px-3 py-0.5 text-[13px] text-[#D9A86C]">
-                  {t.badge}
-                </span>
-              </div>
-              <p className="mt-2 font-[family-name:var(--font-serif)] text-[34px] font-semibold text-[#F4EDE1]">
-                {t.price}
+              <h3 className="font-[family-name:var(--font-serif)] text-[24px] font-medium leading-snug text-ink">
+                Tách lớp chiều sâu 2.5D
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
+                Rê chuột để thấy chữ nền và khung ảnh chuyển động theo hai lớp riêng.
               </p>
-              <ul className="mt-4 space-y-2 text-[14px] font-light text-[#C9BCA6]">
-                {t.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span aria-hidden="true" className="mt-1 text-[#D9A86C]">✦</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-            <a
-              href="#mau"
-              className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#D9A86C]/45 text-[14px] font-medium text-[#D9A86C] transition-colors hover:bg-[#D9A86C] hover:text-[#1A140F]"
-            >
-              Xem mẫu {t.name}
-            </a>
+            <div className="relative mt-5 h-36 overflow-hidden rounded-xl border border-line bg-gradient-to-br from-[#2B2019] to-[#14100D]">
+              <div
+                className="absolute inset-0 flex items-center justify-center font-[family-name:var(--font-serif)] text-[32px] italic text-[#E6C28B]/45 transition-transform duration-150 motion-reduce:transition-none"
+                style={{ transform: `translate3d(${(-depth.x * 6).toFixed(1)}px, ${(-depth.y * 6).toFixed(1)}px, 0)` }}
+              >
+                Minh &amp; Trúc
+              </div>
+              <div
+                className="absolute inset-x-7 bottom-0 top-5 rounded-t-full border border-[#E6C28B]/55 bg-gradient-to-t from-[#DCA969]/25 to-[#F5EFE4]/12 shadow-lg transition-transform duration-150 motion-reduce:transition-none"
+                style={{ transform: `translate3d(${(depth.x * 11).toFixed(1)}px, ${(depth.y * 11).toFixed(1)}px, 0)` }}
+              />
+            </div>
           </div>
-        ))}
-      </div>
-    </section>
+
+          <div
+            onPointerMove={onFoilMove}
+            className="flex flex-col justify-between rounded-2xl border border-line bg-elevated p-5"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <div>
+              <h3 className="font-[family-name:var(--font-serif)] text-[24px] font-medium leading-snug text-ink">
+                Ép nhũ ánh kim
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
+                Ánh nhũ dịch chuyển dịu theo góc tay cầm điện thoại khi mở thiệp.
+              </p>
+            </div>
+            <div
+              className="mt-5 flex h-36 items-center justify-center rounded-xl border border-[#DCA969]/40 text-center"
+              style={{
+                background: `radial-gradient(circle 140px at ${foil.x}% ${foil.y}%, rgba(255,232,175,0.36), rgba(217,168,108,0.12) 55%, #1A1410 85%)`,
+              }}
+            >
+              <span className="font-[family-name:var(--font-serif)] text-[28px] tracking-[0.16em] text-[#F5EFE4]">
+                SONG HỶ
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="flex flex-col justify-between rounded-2xl border border-line bg-elevated p-5"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="font-[family-name:var(--font-serif)] text-[24px] font-medium leading-snug text-ink">
+                  Ký tên lưu niệm
+                </h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                  Khách ký trực tiếp để in vào sổ lưu bút.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setStrokes([]);
+                  setDraftPath("");
+                }}
+                className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-full border border-line-strong px-3.5 text-[13px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
+              >
+                Xoá nét
+              </button>
+            </div>
+            <svg
+              viewBox="0 0 280 100"
+              aria-label="Vẽ chữ ký thử"
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                activeStroke.current = [svgPoint(e)];
+              }}
+              onPointerMove={(e) => {
+                if (!activeStroke.current.length) return;
+                const pt = svgPoint(e);
+                activeStroke.current.push(pt);
+                const pts = activeStroke.current;
+                setDraftPath(`M${pts[0][0]} ${pts[0][1]} ${pts.slice(1).map(([x, y]) => `L${x} ${y}`).join(" ")}`);
+              }}
+              onPointerUp={() => {
+                if (draftPath) setStrokes((prev) => [...prev.slice(-6), draftPath]);
+                activeStroke.current = [];
+                setDraftPath("");
+              }}
+              className="mt-4 h-36 w-full cursor-crosshair touch-none rounded-xl border border-dashed border-line-strong bg-[#FAF6EE]"
+            >
+              {strokes.map((d, i) => (
+                <path key={i} d={d} fill="none" stroke="#2D2218" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              ))}
+              {draftPath && (
+                <path d={draftPath} fill="none" stroke="#8F2432" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              )}
+            </svg>
+          </div>
+
+          <div
+            className="flex flex-col justify-between rounded-2xl border border-line bg-elevated p-5"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <div>
+              <h3 className="font-[family-name:var(--font-serif)] text-[24px] font-medium leading-snug text-ink">
+                Đúng đoạn điệp khúc
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
+                Chọn sẵn giây bắt đầu để nhạc vang lên êm ái ngay khi khách mở bìa.
+              </p>
+            </div>
+            <div className="mt-5 flex h-36 flex-col items-center justify-center gap-3 rounded-xl border border-line bg-subtle p-4">
+              <audio ref={audioRef} src="/assets/music/binh-minh.mp3" preload="none" onEnded={() => setPlaying(false)} />
+              <button
+                type="button"
+                onClick={toggleDemoAudio}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+              >
+                {playing ? "❚❚ Tạm dừng" : "▶ Nghe từ 0:15"}
+              </button>
+              <span className="text-center text-[13px] text-ink-muted">Vào nhạc 1.2 giây, có nút tắt mở</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="bang-gia"
+        aria-labelledby="h-bang-gia"
+        className="mx-auto w-full max-w-6xl border-t border-line px-5 py-16 sm:px-8"
+      >
+        <div className="max-w-xl">
+          <h2 id="h-bang-gia" className="font-[family-name:var(--font-serif)] text-[clamp(32px,5vw,48px)] font-medium leading-tight text-ink">
+            Ba phân khúc, thanh toán một lần theo thiệp
+          </h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+            Tạo và xem thử miễn phí trước khi kích hoạt. Không giới hạn số khách mở thiệp và gửi lời chúc.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="Bảng giá 3 phân khúc">
+          {TIER_CARDS.map((t) => (
+            <div
+              key={t.name}
+              className={`flex flex-col justify-between rounded-2xl border p-6 ${
+                t.highlight
+                  ? "border-accent bg-elevated ring-1 ring-accent/30"
+                  : "border-line bg-elevated/80"
+              }`}
+              style={{ boxShadow: "var(--shadow-card)" }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-[family-name:var(--font-serif)] text-[30px] font-medium text-ink">{t.name}</h3>
+                  <span
+                    className={`rounded-full px-3 py-1 text-[13px] font-medium ${
+                      t.highlight
+                        ? "bg-accent text-accent-ink"
+                        : "border border-line bg-subtle text-ink-muted"
+                    }`}
+                  >
+                    {t.badge}
+                  </span>
+                </div>
+                <p className="mt-3 font-[family-name:var(--font-serif)] text-[38px] font-semibold leading-none text-ink tabular-nums">
+                  {t.price}
+                </p>
+                <ul className="mt-5 space-y-2.5 text-[14px] leading-relaxed text-ink-muted">
+                  {t.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-1 text-accent">✦</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                href="#mau"
+                className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-full text-[14px] font-semibold transition-colors ${
+                  t.highlight
+                    ? "bg-accent text-accent-ink hover:bg-accent-hover"
+                    : "border border-line-strong bg-subtle/60 text-ink hover:border-accent hover:text-accent"
+                }`}
+              >
+                Xem mẫu {t.name}
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

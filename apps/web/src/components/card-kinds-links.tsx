@@ -47,19 +47,19 @@ export function CardKindsLinks() {
 
   return (
     <details className={`${card} mt-8`}>
-      <summary className="cursor-pointer text-[17px] font-medium text-[#F4EDE1]">Tuỳ chọn thêm: lời mời ăn hỏi, lời cảm ơn sau cưới</summary>
-      <p className="mt-2 text-[16px] text-[#C9BCA6]">Không bắt buộc. Khách mời chỉ cần một link thiệp cưới của bạn.</p>
+      <summary className="cursor-pointer text-[17px] font-medium text-ink">Tuỳ chọn thêm: lời mời ăn hỏi, lời cảm ơn sau cưới</summary>
+      <p className="mt-2 text-[16px] text-ink-muted">Không bắt buộc. Khách mời chỉ cần một link thiệp cưới của bạn.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         {ITEMS.map((item) => {
           const link = `${origin}/t/${slug}/${item.kind}/`;
           return (
             <div key={item.kind} className={subCard}>
-              <h3 className="text-[17px] font-medium text-[#F4EDE1]">{item.title}</h3>
-              <p className="mt-1 text-[14px] text-[#C9BCA6]">{item.note}</p>
-              {ready[item.kind] === false && <p className="mt-2 text-[14px] text-[#D9A86C]">{item.missing}</p>}
+              <h3 className="text-[17px] font-medium text-ink">{item.title}</h3>
+              <p className="mt-1 text-[14px] text-ink-muted">{item.note}</p>
+              {ready[item.kind] === false && <p className="mt-2 text-[14px] text-accent">{item.missing}</p>}
               {ready[item.kind] && (
                 <>
-                  <p className="mt-2 font-mono text-[13px] text-[#A89B86] [overflow-wrap:anywhere]">{link}</p>
+                  <p className="mt-2 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">{link}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={ghost} onClick={() => copy(item.kind, link)}>{said(item.kind, "Chép link")}</button>
                     <button type="button" className={ghost} onClick={() => copy(`loi:moi:${item.kind}`, item.message(link))}>{said(`loi:moi:${item.kind}`, "Chép lời nhắn")}</button>

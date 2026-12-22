@@ -11,7 +11,7 @@ export default function GuestsPage() {
   return (
     <CoupleShell wide>
       <Heading>Khách mời</Heading>
-      <Suspense fallback={<p role="status" className="text-[17px] text-[#C9BCA6]">Đang tải...</p>}>
+      <Suspense fallback={<p role="status" className="text-[16px] text-ink-muted">Đang tải...</p>}>
         <GuestView />
         <CardKindsLinks />
       </Suspense>

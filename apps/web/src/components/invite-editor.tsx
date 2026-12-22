@@ -45,10 +45,10 @@ const slugOf = (a: string, b: string) =>
 function Select({ id, value, onChange, children }: { id: string; value: string; onChange: (value: string) => void; children: React.ReactNode }) {
   return (
     <div className="relative">
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${field} appearance-none pr-10 [color-scheme:dark]`}>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${field} appearance-none pr-10 `}>
         {children}
       </select>
-      <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A89B86]">
+      <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted">
         <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4">
           <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -59,15 +59,15 @@ function Select({ id, value, onChange, children }: { id: string; value: string; 
 
 function Toggle({ title, note, checked, onChange, className }: { title: string; note: string; checked: boolean; onChange: (value: boolean) => void; className: string }) {
   return (
-    <label className={`${subCard} ${className} flex cursor-pointer items-center justify-between gap-4 transition-colors hover:border-[#F4EDE1]/20`}>
+    <label className={`${subCard} ${className} flex cursor-pointer items-center justify-between gap-4 transition-colors hover:border-line-strong`}>
       <div>
-        <span className="block text-[15px] font-medium text-[#F4EDE1]">{title}</span>
-        <span className="mt-0.5 block text-[13px] text-[#A89B86]">{note}</span>
+        <span className="block text-[15px] font-medium text-ink">{title}</span>
+        <span className="mt-0.5 block text-[13px] text-ink-muted">{note}</span>
       </div>
       <span className="relative inline-flex shrink-0 items-center">
         <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-        <span className="h-7 w-12 rounded-full border border-[#F4EDE1]/20 bg-white/[0.08] transition-colors peer-checked:border-[#D9A86C] peer-checked:bg-[#D9A86C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D9A86C]/50" />
-        <span className="pointer-events-none absolute left-1 h-5 w-5 rounded-full bg-[#F4EDE1] shadow transition-transform peer-checked:translate-x-5 peer-checked:bg-[#1A140F]" />
+        <span className="h-7 w-12 rounded-full border border-line-strong bg-line-strong transition-colors peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50" />
+        <span className="pointer-events-none absolute left-1 h-5 w-5 rounded-full bg-ink shadow transition-transform peer-checked:translate-x-5 peer-checked:bg-accent-ink" />
       </span>
     </label>
   );
@@ -77,14 +77,14 @@ function SectionHeader({ step, id, title, note }: { step: string; id: string; ti
   return (
     <div className="mb-5">
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-7 items-center rounded-full border border-[#D9A86C]/35 bg-[#D9A86C]/10 px-2.5 font-mono text-[13px] font-medium text-[#D9A86C]">
+        <span className="inline-flex h-7 items-center rounded-full border border-accent/40 bg-accent-soft px-2.5 font-mono text-[13px] font-medium text-accent">
           {step}
         </span>
-        <h2 id={id} className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-[#F4EDE1] sm:text-[32px]">
+        <h2 id={id} className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-ink sm:text-[32px]">
           {title}
         </h2>
       </div>
-      {note && <p className="mt-2 text-[14px] leading-relaxed text-[#A89B86]">{note}</p>}
+      {note && <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">{note}</p>}
     </div>
   );
 }
@@ -370,8 +370,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
 
   if (!ready) {
     return (
-      <div role="status" className={`${card} flex items-center gap-3 text-[16px] text-[#C9BCA6]`}>
-        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#D9A86C]/30 border-t-[#D9A86C]" />
+      <div role="status" className={`${card} flex items-center gap-3 text-[16px] text-ink-muted`}>
+        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-accent/35 border-t-accent" />
         Đang tải trình chỉnh sửa...
       </div>
     );
@@ -381,23 +381,44 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
       <form onSubmit={submit} className="flex min-w-0 flex-col gap-10">
         {clonedFrom && (
-          <div role="status" className="rounded-2xl border border-[#D9A86C]/35 bg-[#D9A86C]/10 px-4 py-3 text-[14px] text-[#E9DFCD]">
-            Đang nhân bản từ <span className="font-mono text-[#D9A86C]">/t/{clonedFrom}/</span> — bạn có thể đổi thứ tự hai họ, buổi chính hoặc số tài khoản rồi lưu thành thiệp mới.
+          <div role="status" className="rounded-2xl border border-accent/40 bg-accent-soft px-4 py-3 text-[14px] text-ink">
+            Đang nhân bản từ <span className="font-mono text-accent">/t/{clonedFrom}/</span> — bạn có thể đổi thứ tự hai họ, buổi chính hoặc số tài khoản rồi lưu thành thiệp mới.
           </div>
         )}
         {draftRestored && !clonedFrom && !editing && (
-          <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F4EDE1]/12 bg-white/[0.03] px-4 py-3 text-[14px] text-[#C9BCA6]">
+          <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-subtle/60 px-4 py-3 text-[14px] text-ink-muted">
             <span>Đã khôi phục bản nháp tự lưu trên trình duyệt này.</span>
-            <button type="button" onClick={clearDraft} className="cursor-pointer text-[13px] font-medium text-[#D9A86C] underline underline-offset-4 hover:text-[#E4B87E]">
+            <button type="button" onClick={clearDraft} className="cursor-pointer text-[13px] font-medium text-accent underline underline-offset-4 hover:text-accent-hover">
               Xoá bản nháp
             </button>
           </div>
         )}
-      <section aria-labelledby="h-mau">
+      <nav aria-label="Chuyển nhanh mục chỉnh sửa" className="no-scrollbar sticky top-[72px] z-20 -mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto rounded-2xl border border-line bg-elevated/95 p-1.5 shadow-[var(--shadow-card)] backdrop-blur-md">
+        {(
+          [
+            ["#h-mau", "01 Mẫu"],
+            ["#h-doi", "02 Hai bạn"],
+            ["#h-le", "03 Lịch lễ"],
+            ["#h-anh", "Ảnh cưới"],
+            ["#h-mung", "04 Mừng cưới"],
+            ["#h-loi", "05 Lời & Nhạc"],
+            ["#h-dc", "06 Xuất bản"],
+          ] as const
+        ).map(([href, text]) => (
+          <a
+            key={href}
+            href={href}
+            className="inline-flex min-h-[38px] shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-[13px] font-medium text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+          >
+            {text}
+          </a>
+        ))}
+      </nav>
+      <section aria-labelledby="h-mau" className="scroll-mt-32">
         <SectionHeader step="01" id="h-mau" title="Chọn mẫu thiệp" note="Mỗi mẫu có hiệu ứng mở thiệp và bố cục riêng." />
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Phân hạng chất lượng">
           {([['all','Tất cả hạng'],['signature','VIP'],['premium','Premium'],['basic','Standard']] as const).filter(([id]) => id === 'all' || themes.some(t => t.tier === id)).map(([id,title]) => (
-            <button key={id} type="button" aria-pressed={qualityTier === id} onClick={() => setQualityTier(id)} className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[14px] ${qualityTier === id ? 'border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]' : 'border-[#F4EDE1]/20 text-[#C9BCA6]'}`}>
+            <button key={id} type="button" aria-pressed={qualityTier === id} onClick={() => setQualityTier(id)} className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[14px] ${qualityTier === id ? 'border-accent bg-accent text-accent-ink' : 'border-line-strong text-ink-muted'}`}>
               {title} ({id === 'all' ? themes.length : themes.filter(t => t.tier === id).length})
             </button>
           ))}
@@ -414,8 +435,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                 onClick={() => setThemeCategory(cid)}
                 className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
                   cActive
-                    ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
-                    : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                    ? "border-accent bg-accent text-accent-ink"
+                    : "border-line-strong bg-elevated/60 text-ink-muted hover:border-accent/50 hover:text-ink"
                 }`}
               >
                 <span>{clabel}</span>
@@ -432,8 +453,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                 key={t.id}
                 className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-2 transition-all duration-200 ${
                   active
-                    ? "border-[#D9A86C] bg-[#D9A86C]/12 shadow-[0_12px_30px_rgba(217,168,108,0.18)]"
-                    : "border-[#F4EDE1]/12 bg-white/[0.02] hover:-translate-y-0.5 hover:border-[#F4EDE1]/35"
+                    ? "border-accent bg-accent-soft shadow-[0_12px_30px_rgba(217,168,108,0.18)]"
+                    : "border-line bg-elevated/60 hover:-translate-y-0.5 hover:border-accent"
                 }`}
               >
                 <input
@@ -444,7 +465,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   onChange={() => { setTheme(t.id); setPalette(""); }}
                   className="peer sr-only"
                 />
-                <div className="overflow-hidden rounded-xl bg-[#0D0B09]">
+                <div className="overflow-hidden rounded-xl bg-subtle">
                   {/* eslint-disable-next-line @next/next/no-img-element -- ảnh chụp sẵn của mẫu */}
                   <img
                     src={t.poster}
@@ -455,17 +476,17 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                     className="aspect-[600/1233] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className={`mt-2.5 block px-1 pb-1 text-[14px] font-medium leading-tight ${active ? "text-[#D9A86C]" : "text-[#F4EDE1]"}`}>
+                <span className={`mt-2.5 block px-1 pb-1 text-[14px] font-medium leading-tight ${active ? "text-accent" : "text-ink"}`}>
                   {t.name}
                 </span>
-                <span className="block px-1 pb-2 text-[13px] text-[#C9BCA6]">{t.tier === 'signature' ? 'VIP' : t.tier === 'premium' ? 'Premium' : 'Standard'}</span>
+                <span className="block px-1 pb-2 text-[13px] text-ink-muted">{t.tier === 'signature' ? 'VIP' : t.tier === 'premium' ? 'Premium' : 'Standard'}</span>
                 <span
                   aria-hidden="true"
-                  className={`absolute right-3.5 top-3.5 grid h-6 w-6 place-items-center rounded-full bg-[#D9A86C] text-[13px] font-bold text-[#1A140F] shadow-md ${active ? "" : "hidden"}`}
+                  className={`absolute right-3.5 top-3.5 grid h-6 w-6 place-items-center rounded-full bg-accent text-[13px] font-bold text-accent-ink shadow-md ${active ? "" : "hidden"}`}
                 >
                   ✓
                 </span>
-                <span className="pointer-events-none absolute inset-0 hidden rounded-2xl ring-2 ring-[#D9A86C] ring-offset-2 ring-offset-[#14110F] peer-focus-visible:block" />
+                <span className="pointer-events-none absolute inset-0 hidden rounded-2xl ring-2 ring-accent ring-offset-2 ring-offset-canvas peer-focus-visible:block" />
               </label>
             );
           })}
@@ -473,17 +494,17 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
 
         {current && current.topics.length > 1 && (
           <fieldset className={`${subCard} mt-5`}>
-            <legend className="px-1 text-[13px] font-medium tracking-wide text-[#D8CCB6]">Chủ đề của mẫu {current.name}</legend>
+            <legend className="px-1 text-[13px] font-medium tracking-wide text-ink">Chủ đề của mẫu {current.name}</legend>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {[{ id: "", name: "Mặc định", swatch: [] as string[] }, ...current.topics].map((p) => {
                 const active = p.id === palette;
                 return (
                   <label
                     key={p.id}
-                    className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-[14px] transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#D9A86C] ${
+                    className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-[14px] transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
                       active
-                        ? "border-[#D9A86C] bg-[#D9A86C]/14 font-medium text-[#F4EDE1]"
-                        : "border-[#F4EDE1]/12 bg-white/[0.02] text-[#C9BCA6] hover:border-[#F4EDE1]/35 hover:text-[#F4EDE1]"
+                        ? "border-accent bg-accent-soft font-medium text-ink"
+                        : "border-line bg-elevated/60 text-ink-muted hover:border-accent hover:text-ink"
                     }`}
                   >
                     <input type="radio" name="palette" value={p.id} checked={active} onChange={() => setPalette(p.id)} className="sr-only" />
@@ -550,12 +571,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         </div>
 
         <details open={hasFamilies || undefined} className={`${subCard} mt-5`}>
-          <summary className="cursor-pointer text-[15px] font-medium text-[#F4EDE1]">Hai gia đình (không bắt buộc)</summary>
-          <p className="mt-2 text-[13px] text-[#A89B86]">Chỉ ghi tên, thiệp tự thêm “Ông”, “Bà”. Ô nào bỏ trống thì thiệp không hiện.</p>
+          <summary className="cursor-pointer text-[15px] font-medium text-ink">Hai gia đình (không bắt buộc)</summary>
+          <p className="mt-2 text-[13px] text-ink-muted">Chỉ ghi tên, thiệp tự thêm “Ông”, “Bà”. Ô nào bỏ trống thì thiệp không hiện.</p>
           <div className="mt-4 flex flex-col gap-5">
             {SIDES.map((side, i) => (
               <fieldset key={side} className="grid gap-4 sm:grid-cols-2">
-                <legend className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9A86C]">{side}</legend>
+                <legend className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">{side}</legend>
                 {FAMILY_FIELDS.map(([key, text, max, hint]) => (
                   <div key={key} className={key === "address" ? "sm:col-span-2" : ""}>
                     <label htmlFor={`f${i}-${key}`} className={label}>{text} ({side.toLowerCase()})</label>
@@ -572,17 +593,17 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         <SectionHeader step="03" id="h-le" title="Ngày giờ và địa điểm" note="Có thể thêm tối đa 4 buổi lễ (vu quy, thành hôn, tiệc cưới...)." />
         {events.map((e, i) => (
           <fieldset key={i} className={card}>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4EDE1]/10 pb-3.5">
-              <legend className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#D9A86C]">Buổi {i + 1}</legend>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
+              <legend className="text-[14px] font-semibold uppercase tracking-[0.18em] text-accent">Buổi {i + 1}</legend>
               <div className="flex flex-wrap items-center gap-3">
                 {events.length > 1 && (
                   <label className={`inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors ${
                     main === i
-                      ? "border-[#D9A86C]/60 bg-[#D9A86C]/15 font-medium text-[#D9A86C]"
-                      : "border-[#F4EDE1]/15 bg-white/[0.02] text-[#C9BCA6] hover:border-[#F4EDE1]/35"
+                      ? "border-accent/60 bg-accent-soft font-medium text-accent"
+                      : "border-line-strong bg-elevated/60 text-ink-muted hover:border-accent"
                   }`}>
                     <input type="radio" name="main" checked={main === i} onChange={() => setMain(i)} className="sr-only" />
-                    <span aria-hidden="true" className={`h-2 w-2 rounded-full ${main === i ? "bg-[#D9A86C]" : "bg-[#8F8372]/50"}`} />
+                    <span aria-hidden="true" className={`h-2 w-2 rounded-full ${main === i ? "bg-accent" : "bg-line-strong"}`} />
                     Buổi chính của thiệp
                   </label>
                 )}
@@ -593,7 +614,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                       setEvents((l) => l.filter((_, j) => j !== i));
                       setMain((m) => (m === i ? 0 : m > i ? m - 1 : m));
                     }}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center rounded-full border border-[#F0A08A]/25 px-3.5 text-[13px] text-[#F0A08A] transition-colors hover:bg-[#F0A08A]/10"
+                    className="inline-flex min-h-[36px] cursor-pointer items-center rounded-full border border-danger-border px-3.5 text-[13px] text-danger transition-colors hover:bg-danger-soft"
                   >
                     Bỏ buổi này
                   </button>
@@ -622,8 +643,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                       onClick={() => patchEvent(i, { title: preset })}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[13px] transition-colors ${
                         e.title === preset
-                          ? "border-[#D9A86C]/60 bg-[#D9A86C]/15 text-[#D9A86C]"
-                          : "border-[#F4EDE1]/10 bg-white/[0.02] text-[#A89B86] hover:border-[#F4EDE1]/25 hover:text-[#E9DFCD]"
+                          ? "border-accent/60 bg-accent-soft text-accent"
+                          : "border-line bg-elevated/60 text-ink-muted hover:border-line-strong hover:text-ink"
                       }`}
                     >
                       {preset}
@@ -640,7 +661,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   required
                   value={e.date}
                   onChange={(ev) => patchDate(i, ev.target.value)}
-                  className={`${field} [color-scheme:dark]`}
+                  className={`${field} `}
                 />
               </div>
 
@@ -718,7 +739,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         <div className="flex flex-col gap-4">
           {WHO.map((who, i) => (
             <div key={who} className={subCard}>
-              <p className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#D9A86C]">
+              <p className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">
                 Tài khoản {who.toLowerCase()}
               </p>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -729,12 +750,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                       id={`b${i}`}
                       value={accounts[i].bankCode}
                       onChange={(e) => patchAccount(i, { bankCode: e.target.value })}
-                      className={`${field} appearance-none pr-10 [color-scheme:dark]`}
+                      className={`${field} appearance-none pr-10 `}
                     >
                       <option value="">Không dùng</option>
                       {banks.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
                     </select>
-                    <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A89B86]">
+                    <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted">
                       <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4">
                         <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -783,7 +804,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
               <option value="trang-trong">Trang trọng (quý khách, chúng tôi)</option>
               <option value="than-mat">Thân mật (bạn, chúng mình)</option>
             </Select>
-            <p className="mt-2 text-[13px] text-[#A89B86]">Đổi lời ở biểu mẫu hồi âm, lời chúc và Thông tin nhanh; lời in sẵn của mẫu giữ nguyên.</p>
+            <p className="mt-2 text-[13px] text-ink-muted">Đổi lời ở biểu mẫu hồi âm, lời chúc và Thông tin nhanh; lời in sẵn của mẫu giữ nguyên.</p>
           </div>
           <div>
             <label htmlFor="music" className={label}>Nhạc nền</label>
@@ -822,7 +843,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
               )}
             </div>
             {music && music !== "off" && (
-              <div className="mt-2.5 flex items-center gap-3 text-[13px] text-[#C9BCA6]">
+              <div className="mt-2.5 flex items-center gap-3 text-[13px] text-ink-muted">
                 <label htmlFor="music-start" className="shrink-0">Bắt đầu điệp khúc (giây):</label>
                 <input
                   id="music-start"
@@ -832,9 +853,9 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   step={5}
                   value={musicStart}
                   onChange={(e) => setMusicStart(Number(e.target.value))}
-                  className="w-full accent-[#D9A86C]"
+                  className="w-full accent-[var(--accent-primary)]"
                 />
-                <span className="w-10 text-right font-mono text-[#D9A86C]">{musicStart}s</span>
+                <span className="w-10 text-right font-mono text-accent">{musicStart}s</span>
               </div>
             )}
           </div>
@@ -855,7 +876,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   key={idx}
                   type="button"
                   onClick={() => setRsvpLead(preset)}
-                  className="cursor-pointer rounded-lg border border-[#F4EDE1]/10 bg-white/[0.02] px-2.5 py-1 text-left text-[13px] text-[#A89B86] transition-colors hover:border-[#D9A86C]/50 hover:text-[#E9DFCD]"
+                  className="cursor-pointer rounded-lg border border-line bg-elevated/60 px-2.5 py-1 text-left text-[13px] text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
                 >
                   Gợi ý {idx + 1}
                 </button>
@@ -871,7 +892,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                   key={idx}
                   type="button"
                   onClick={() => setThanks(preset)}
-                  className="cursor-pointer rounded-lg border border-[#F4EDE1]/10 bg-white/[0.02] px-2.5 py-1 text-left text-[13px] text-[#A89B86] transition-colors hover:border-[#D9A86C]/50 hover:text-[#E9DFCD]"
+                  className="cursor-pointer rounded-lg border border-line bg-elevated/60 px-2.5 py-1 text-left text-[13px] text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
                 >
                   Gợi ý {idx + 1}
                 </button>
@@ -885,7 +906,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         <SectionHeader step="06" id="h-dc" title="Địa chỉ thiệp và hiển thị" />
         <label htmlFor="slug" className={label}>Khách mở thiệp bằng đường dẫn này</label>
         <div className={`${fieldGroup} overflow-hidden`}>
-          <span className="flex min-h-[48px] items-center border-r border-[#F4EDE1]/10 bg-white/[0.03] px-3.5 font-mono text-[14px] text-[#A89B86]">
+          <span className="flex min-h-[48px] items-center border-r border-line bg-subtle/60 px-3.5 font-mono text-[14px] text-ink-muted">
             /t/
           </span>
           <input
@@ -898,22 +919,22 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             readOnly={!!editing}
             onChange={(e) => { setSlugTouched(true); setSlug(e.target.value.toLowerCase()); }}
             placeholder="nhat-minh-thanh-truc"
-            className={`min-h-[46px] min-w-0 flex-1 bg-transparent px-3 font-mono text-[15px] text-[#F4EDE1] placeholder:text-[#8A7D6B] focus:outline-none ${editing ? "opacity-65" : ""}`}
+            className={`min-h-[46px] min-w-0 flex-1 bg-transparent px-3 font-mono text-[15px] text-ink placeholder:text-ink-soft focus:outline-none ${editing ? "opacity-65" : ""}`}
           />
-          <span className="flex min-h-[48px] items-center border-l border-[#F4EDE1]/10 bg-white/[0.03] px-3.5 font-mono text-[14px] text-[#A89B86]">
+          <span className="flex min-h-[48px] items-center border-l border-line bg-subtle/60 px-3.5 font-mono text-[14px] text-ink-muted">
             /
           </span>
         </div>
-        <p className="mt-2 text-[13px] text-[#A89B86]">
+        <p className="mt-2 text-[13px] text-ink-muted">
           {editing ? "Địa chỉ không đổi được sau khi tạo, vì khách đã nhận liên kết." : "Chữ không dấu, số và dấu gạch ngang, từ 3 ký tự."}
         </p>
 
         <Toggle className="mt-6" title="Công khai thiệp để khách mở được" note="Bỏ chọn thì chỉ bạn xem được và thiệp chưa nhận hồi âm." checked={published} onChange={setPublished} />
         <Toggle className="mt-3" title="Hoa rơi và hiệu ứng chạm" note="Cánh hoa, tia sáng rơi và bay theo tay khách. Khi bật, khách vẫn tự tắt được bằng nút ✦ trên thiệp." checked={effects} onChange={setEffects} />
         {effects && fxPresets.length > 0 && (
-          <div className="mt-3 rounded-xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5">
-            <p className="text-[14px] font-medium text-[#E9DFCD]">Kiểu hiệu ứng Animation</p>
-            <p className="mt-0.5 text-[13px] text-[#A89B86]">Chọn không khí rơi, hiệu ứng chạm và nhịp xuất hiện khi khách lướt thiệp.</p>
+          <div className="mt-3 rounded-xl border border-line bg-elevated/60 p-3.5">
+            <p className="text-[14px] font-medium text-ink">Kiểu hiệu ứng Animation</p>
+            <p className="mt-0.5 text-[13px] text-ink-muted">Chọn không khí rơi, hiệu ứng chạm và nhịp xuất hiện khi khách lướt thiệp.</p>
             <div className="mt-2.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Kiểu hiệu ứng Animation">
               {fxPresets.map(([fid, flabel]) => {
                 const fActive = fxPreset === fid;
@@ -925,8 +946,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                     onClick={() => setFxPreset(fid)}
                     className={`inline-flex min-h-[36px] cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
                       fActive
-                        ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
-                        : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                        ? "border-accent bg-accent text-accent-ink"
+                        : "border-line-strong bg-elevated/60 text-ink-muted hover:border-accent/50 hover:text-ink"
                     }`}
                   >
                     {flabel}
@@ -937,9 +958,9 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           </div>
         )}
         {effects && revealStyles.length > 0 && (
-          <div className="mt-3 rounded-xl border border-[#F4EDE1]/10 bg-white/[0.02] p-3.5">
-            <p className="text-[14px] font-medium text-[#E9DFCD]">Kiểu xuất hiện của từng khối</p>
-            <p className="mt-0.5 text-[13px] text-[#A89B86]">Cách lời mời, ảnh và biểu mẫu hiện ra khi khách lướt tới. Bản đứng yên vẫn hiện ngay.</p>
+          <div className="mt-3 rounded-xl border border-line bg-elevated/60 p-3.5">
+            <p className="text-[14px] font-medium text-ink">Kiểu xuất hiện của từng khối</p>
+            <p className="mt-0.5 text-[13px] text-ink-muted">Cách lời mời, ảnh và biểu mẫu hiện ra khi khách lướt tới. Bản đứng yên vẫn hiện ngay.</p>
             <div className="mt-2.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Kiểu xuất hiện">
               {revealStyles.map(([rid, rlabel]) => {
                 const rActive = revealStyle === rid;
@@ -951,8 +972,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                     onClick={() => setRevealStyle(rid)}
                     className={`inline-flex min-h-[36px] cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
                       rActive
-                        ? "border-[#D9A86C] bg-[#D9A86C] text-[#1A140F]"
-                        : "border-[#F4EDE1]/14 bg-white/[0.02] text-[#C9BCA6] hover:border-[#D9A86C]/50 hover:text-[#F4EDE1]"
+                        ? "border-accent bg-accent text-accent-ink"
+                        : "border-line-strong bg-elevated/60 text-ink-muted hover:border-accent/50 hover:text-ink"
                     }`}
                   >
                     {rlabel}
@@ -966,7 +987,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       </section>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-3 text-[15px] text-[#F0A08A]">
+        <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
           {error}
         </p>
       )}
@@ -998,14 +1019,14 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           ref={previewDialogRef}
           onClose={() => setPreviewOpen(false)}
           aria-label="Xem trước thiệp"
-          className="m-auto max-h-[94vh] w-[min(96vw,420px)] overflow-y-auto rounded-3xl border border-[#F4EDE1]/14 bg-[#181411] p-4 text-[#F4EDE1] backdrop:bg-black/75"
+          className="m-auto max-h-[94vh] w-[min(96vw,420px)] overflow-y-auto rounded-3xl border border-line-strong bg-elevated p-4 text-ink backdrop:bg-black/75"
         >
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-[14px] font-medium text-[#D9A86C]">Xem trước thiệp</span>
+            <span className="text-[14px] font-medium text-accent">Xem trước thiệp</span>
             <button
               type="button"
               onClick={() => previewDialogRef.current?.close()}
-              className="inline-flex min-h-[36px] cursor-pointer items-center rounded-full border border-[#F4EDE1]/16 px-3.5 text-[13px] text-[#E9DFCD]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center rounded-full border border-line-strong px-3.5 text-[13px] text-ink"
             >
               Đóng
             </button>

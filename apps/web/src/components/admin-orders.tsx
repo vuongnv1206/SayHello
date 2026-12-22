@@ -50,15 +50,15 @@ export function AdminOrders() {
 
   if (error && !items) {
     return (
-      <p role="alert" className="rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-3 text-[15px] text-[#F0A08A]">
+      <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[15px] text-danger">
         {error}
       </p>
     );
   }
   if (!items) {
     return (
-      <div role="status" className={`${card} flex items-center gap-3 text-[16px] text-[#C9BCA6]`}>
-        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#D9A86C]/30 border-t-[#D9A86C]" />
+      <div role="status" className={`${card} flex items-center gap-3 text-[16px] text-ink-muted`}>
+        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
         Đang tải đơn chờ duyệt...
       </div>
     );
@@ -66,43 +66,43 @@ export function AdminOrders() {
 
   return (
     <>
-      <p className="mb-6 text-[14px] text-[#A89B86]">
-        Quản trị viên: <strong className="font-medium text-[#E9DFCD]">{email}</strong>
+      <p className="mb-6 text-[14px] text-ink-muted">
+        Quản trị viên: <strong className="font-medium text-ink">{email}</strong>
       </p>
       {error && (
-        <p role="alert" className="mb-4 rounded-xl border border-[#F0A08A]/30 bg-[#F0A08A]/10 px-4 py-3 text-[14px] text-[#F0A08A]">
+        <p role="alert" className="mb-4 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">
           {error}
         </p>
       )}
       {items.length === 0 ? (
-        <p className={`${card} text-[16px] text-[#C9BCA6]`}>Hiện không có đơn thanh toán nào đang chờ duyệt.</p>
+        <p className={`${card} text-[16px] text-ink-muted`}>Hiện không có đơn thanh toán nào đang chờ duyệt.</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((order) => (
             <li key={order.code} className={`${card} flex flex-wrap items-center justify-between gap-4`}>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-[17px] font-semibold text-[#D9A86C]">{order.code}</span>
-                  <span className="font-mono text-[13px] text-[#A89B86]">/t/{order.slug}/</span>
+                  <span className="font-mono text-[17px] font-semibold text-accent">{order.code}</span>
+                  <span className="font-mono text-[13px] text-ink-muted">/t/{order.slug}/</span>
                   {order.promo_code && (
-                    <span className="rounded-full border border-[#D9A86C]/35 bg-[#D9A86C]/12 px-2.5 py-0.5 font-mono text-[13px] text-[#D9A86C]">
+                    <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[13px] text-accent">
                       {order.promo_code}
                     </span>
                   )}
                 </div>
-                <p className="mt-1.5 text-[14px] text-[#C9BCA6]">
-                  <strong className="font-semibold text-[#F4EDE1]">{order.amount.toLocaleString("vi-VN")}đ</strong> · tạo lúc {formatTime(order.created_at)}
+                <p className="mt-1.5 text-[14px] text-ink-muted">
+                  <strong className="font-semibold text-ink">{order.amount.toLocaleString("vi-VN")}đ</strong> — tạo lúc {formatTime(order.created_at)}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={`/t/${order.slug}/`} target="_blank" rel="noopener" className={`${ghost} !min-h-[40px] !px-4 text-[13px]`}>
+                <a href={`/t/${order.slug}/`} target="_blank" rel="noopener" className={`${ghost} !px-4 text-[13px]`}>
                   Xem thiệp
                 </a>
                 <button
                   type="button"
                   disabled={busy === order.code}
                   onClick={() => approve(order.code)}
-                  className={`${primary} !min-h-[40px] !px-5 text-[14px]`}
+                  className={`${primary} !min-h-[44px] !px-5 text-[14px]`}
                 >
                   {busy === order.code ? "Đang duyệt..." : "Duyệt kích hoạt"}
                 </button>

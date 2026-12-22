@@ -102,17 +102,17 @@ export function LivePreview({
     <div className={`${card} flex flex-col items-center !p-4 sm:!p-5`}>
       <div className="mb-3 flex w-full items-center justify-between gap-2">
         <div>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#D9A86C]">Xem trước trực tiếp</p>
-          <p className="text-[14px] font-medium text-[#F4EDE1]">{themeName}</p>
+          <p className="text-[13px] font-medium text-accent">Xem trước trực tiếp</p>
+          <p className="text-[15px] font-semibold text-ink">{themeName}</p>
         </div>
         {hasAnnounce && (
-          <div className="inline-flex rounded-full border border-[#F4EDE1]/12 bg-[#120F0D]/80 p-0.5 text-[13px]" role="group" aria-label="Chế độ xem trước">
+          <div className="inline-flex rounded-full border border-line bg-subtle p-0.5 text-[13px]" role="group" aria-label="Chế độ xem trước">
             <button
               type="button"
               aria-pressed={kind === "thiep"}
               onClick={() => { setKind("thiep"); setActive(true); }}
-              className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors ${
-                kind === "thiep" ? "bg-[#D9A86C] text-[#1A140F]" : "text-[#C9BCA6] hover:text-[#F4EDE1]"
+              className={`min-h-[36px] cursor-pointer rounded-full px-3 font-medium transition-colors ${
+                kind === "thiep" ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
               Thiệp mời
@@ -121,8 +121,8 @@ export function LivePreview({
               type="button"
               aria-pressed={kind === "bao-hy"}
               onClick={() => { setKind("bao-hy"); setActive(true); }}
-              className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors ${
-                kind === "bao-hy" ? "bg-[#D9A86C] text-[#1A140F]" : "text-[#C9BCA6] hover:text-[#F4EDE1]"
+              className={`min-h-[36px] cursor-pointer rounded-full px-3 font-medium transition-colors ${
+                kind === "bao-hy" ? "bg-accent text-accent-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
               Báo hỷ
@@ -132,7 +132,10 @@ export function LivePreview({
       </div>
 
       <div className="relative w-full max-w-[300px]">
-        <div className="relative aspect-[400/822] w-full rounded-[36px] bg-black p-[8px] shadow-[0_0_0_1px_rgba(244,237,225,0.18),0_28px_60px_rgba(0,0,0,0.6)]">
+        <div
+          className="relative aspect-[400/822] w-full rounded-[36px] bg-[#161311] p-[8px]"
+          style={{ boxShadow: "var(--shadow-phone)" }}
+        >
           <div ref={screenRef} className="relative h-full w-full overflow-hidden rounded-[28px] bg-[#221c18]">
             {active && html ? (
               <iframe
@@ -148,16 +151,16 @@ export function LivePreview({
                 className="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center focus:outline-none"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={poster} alt="" className="h-full w-full object-cover object-top opacity-80 transition-transform duration-500 group-hover:scale-[1.03]" />
+                <img src={poster} alt="" className="h-full w-full object-cover object-top opacity-80 transition-transform duration-500 motion-reduce:transition-none group-hover:scale-[1.03]" />
                 <span className="absolute inset-0 bg-black/35" aria-hidden="true" />
-                <span className="relative z-10 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#D9A86C] px-5 text-[14px] font-semibold text-[#1A140F] shadow-lg">
+                <span className="relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink shadow-lg">
                   {loading ? "Đang dựng..." : "Bật xem trước"}
                 </span>
               </button>
             )}
             {active && loading && (
               <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-                <span className="rounded-full bg-[#14110F]/90 px-3 py-1 text-[13px] text-[#D9A86C] shadow">
+                <span className="rounded-full bg-elevated/95 px-3 py-1 text-[13px] font-medium text-accent shadow">
                   Đang cập nhật...
                 </span>
               </div>
@@ -166,15 +169,15 @@ export function LivePreview({
         </div>
       </div>
 
-      {error && <p className="mt-3 text-[13px] text-[#F0A08A]">{error}</p>}
+      {error && <p className="mt-3 text-[13px] text-danger">{error}</p>}
 
       <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
         {active ? (
-          <button type="button" onClick={() => void refresh()} disabled={loading} className={`${ghost} !min-h-[36px] !px-4 text-[13px]`}>
+          <button type="button" onClick={() => void refresh()} disabled={loading} className={`${ghost} !px-4 text-[13px]`}>
             Làm mới
           </button>
         ) : (
-          <p className="text-center text-[13px] text-[#A89B86]">Bấm vào khung để xem thiệp cập nhật theo nội dung bạn nhập.</p>
+          <p className="text-center text-[13px] text-ink-muted">Bấm vào khung để xem thiệp cập nhật theo nội dung bạn nhập.</p>
         )}
       </div>
     </div>

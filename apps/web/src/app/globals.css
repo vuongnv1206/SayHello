@@ -1,22 +1,125 @@
 @import "tailwindcss";
 
-/* Màu nền ứng dụng, xem docs/DESIGN.md */
+/*
+ * Hệ thống Design Token SayHello (Light / Dark)
+ * - Light (Giấy Bông Ấm): nền #F8F4EC, mực #1F1915, nhấn Đỏ Son #8F2432 (tương phản >= 7.5:1)
+ * - Dark (Đêm Tiệc Ấm): nền #14110F, kem #F5EFE4, nhấn Vàng Champagne #DCA969 (tương phản >= 8.2:1)
+ */
 :root {
-  --background: #14110f;
-  --foreground: #f4ede1;
-  --accent: #d9a86c;
+  --surface-canvas: #f8f4ec;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #efe8dc;
+  --surface-header: rgba(248, 244, 236, 0.88);
+  --surface-input: #ffffff;
+  --surface-input-focus: #fffdf9;
+  --ink-primary: #1f1915;
+  --ink-secondary: #574d43;
+  --ink-tertiary: #6b5f53;
+  --accent-primary: #8f2432;
+  --accent-hover: #771c28;
+  --accent-ink: #fffdf9;
+  --accent-soft: rgba(143, 36, 50, 0.09);
+  --accent-ring: rgba(143, 36, 50, 0.25);
+  --border-subtle: rgba(31, 25, 21, 0.11);
+  --border-strong: rgba(31, 25, 21, 0.24);
+  --status-danger: #b42318;
+  --status-danger-soft: rgba(180, 35, 24, 0.09);
+  --status-danger-border: rgba(180, 35, 24, 0.28);
+  --shadow-card: 0 12px 32px rgba(31, 25, 21, 0.07), 0 1px 2px rgba(31, 25, 21, 0.04);
+  --shadow-phone: 0 28px 60px rgba(31, 25, 21, 0.18), 0 0 0 1px rgba(31, 25, 21, 0.12);
+  --ambient-a: rgba(143, 36, 50, 0.07);
+  --ambient-b: rgba(196, 149, 86, 0.11);
+  --scrollbar-thumb: rgba(143, 36, 50, 0.28);
+
+  --background: var(--surface-canvas);
+  --foreground: var(--ink-primary);
+  --accent: var(--accent-primary);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-canvas: #14110f;
+    --surface-elevated: #1d1815;
+    --surface-subtle: #26201c;
+    --surface-header: rgba(20, 17, 15, 0.88);
+    --surface-input: #120f0d;
+    --surface-input-focus: #181411;
+    --ink-primary: #f5efe4;
+    --ink-secondary: #c7b9a5;
+    --ink-tertiary: #b1a28e;
+    --accent-primary: #dca969;
+    --accent-hover: #e7ba80;
+    --accent-ink: #18120d;
+    --accent-soft: rgba(220, 169, 105, 0.14);
+    --accent-ring: rgba(220, 169, 105, 0.28);
+    --border-subtle: rgba(245, 239, 228, 0.12);
+    --border-strong: rgba(245, 239, 228, 0.25);
+    --status-danger: #f29b88;
+    --status-danger-soft: rgba(242, 155, 136, 0.12);
+    --status-danger-border: rgba(242, 155, 136, 0.34);
+    --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-phone: 0 36px 76px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 239, 228, 0.16);
+    --ambient-a: rgba(220, 169, 105, 0.14);
+    --ambient-b: rgba(142, 27, 44, 0.22);
+    --scrollbar-thumb: rgba(220, 169, 105, 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-canvas: #14110f;
+  --surface-elevated: #1d1815;
+  --surface-subtle: #26201c;
+  --surface-header: rgba(20, 17, 15, 0.88);
+  --surface-input: #120f0d;
+  --surface-input-focus: #181411;
+  --ink-primary: #f5efe4;
+  --ink-secondary: #c7b9a5;
+  --ink-tertiary: #b1a28e;
+  --accent-primary: #dca969;
+  --accent-hover: #e7ba80;
+  --accent-ink: #18120d;
+  --accent-soft: rgba(220, 169, 105, 0.14);
+  --accent-ring: rgba(220, 169, 105, 0.28);
+  --border-subtle: rgba(245, 239, 228, 0.12);
+  --border-strong: rgba(245, 239, 228, 0.25);
+  --status-danger: #f29b88;
+  --status-danger-soft: rgba(242, 155, 136, 0.12);
+  --status-danger-border: rgba(242, 155, 136, 0.34);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-phone: 0 36px 76px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 239, 228, 0.16);
+  --ambient-a: rgba(220, 169, 105, 0.14);
+  --ambient-b: rgba(142, 27, 44, 0.22);
+  --scrollbar-thumb: rgba(220, 169, 105, 0.35);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-canvas: var(--surface-canvas);
+  --color-elevated: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-secondary);
+  --color-ink-soft: var(--ink-tertiary);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-danger: var(--status-danger);
+  --color-danger-soft: var(--status-danger-soft);
+  --color-danger-border: var(--status-danger-border);
   --font-sans: var(--font-vn), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: rgba(217, 168, 108, 0.35) #14110f;
+  scrollbar-color: var(--scrollbar-thumb) var(--surface-canvas);
   scrollbar-width: thin;
 }
 
@@ -29,12 +132,17 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
 }
 
-/* Tinh chỉnh ô chọn ngày giờ trên nền tối */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Tinh chỉnh ô chọn ngày giờ theo theme hiện tại */
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.72;
@@ -44,7 +152,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
 }
 
-/* Quầng sáng ấm trôi chậm một lượt sau lưng trang chủ */
+/* Quầng sáng dịu sau nền trang, tự thích ứng Light / Dark */
 .trang-chu {
   position: relative;
   isolation: isolate;
@@ -56,13 +164,13 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 28% 28%, rgba(217, 168, 108, 0.16), transparent 38%),
-    radial-gradient(circle at 76% 58%, rgba(142, 27, 44, 0.24), transparent 42%);
+    radial-gradient(circle at 24% 24%, var(--ambient-a), transparent 40%),
+    radial-gradient(circle at 78% 58%, var(--ambient-b), transparent 44%);
   animation: troi-sang 24s ease-in-out 1 both;
 }
 @keyframes troi-sang {
   to {
-    transform: translate(5%, -3%) rotate(6deg);
+    transform: translate(4%, -2%) rotate(4deg);
   }
 }
 
