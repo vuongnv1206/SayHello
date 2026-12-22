@@ -11,6 +11,7 @@ import type { ThemeCategory } from "@/lib/theme-types";
 export type ThemeChoice = { archived?: boolean; id: string; name: string; tier: "basic" | "premium" | "signature"; poster: string; hasAnnounce?: boolean; category?: ThemeCategory; topics: { id: string; name: string; swatch: string[] }[] };
 // Apply successors only to new drafts and old gallery links. Saved invitations retain their IDs.
 const successors = new Map([
+  ["thiep-noi-vip", "thiep-noi-anh-vip"], ["gio-lanh-vip", "gio-lanh-nhat-quang"],
   ["den-trang", "den-trang-bac"], ["cuon-phim", "cuon-phim-am-ban"],
   ["tiec-duoi-tan-cay", "tan-cay-chang-vang"],
 ]);

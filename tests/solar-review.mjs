@@ -8,7 +8,7 @@ const p=await b.newPage({viewport:{width:390,height:844}})
 p.setDefaultTimeout(4200)
 p.on('console',m=>{if(m.type()==='error')console.log(m.text())})
 p.on('pageerror',e=>console.log('ERROR',e.message))
-const url='http://127.0.0.1:46048/demo/gio-lanh-nhat-quang/'
+const url=(process.env.REVIEW_URL || 'http://127.0.0.1:46048')+'/demo/gio-lanh-nhat-quang/'
 await p.goto(url)
 await p.evaluate(()=>document.fonts.ready)
 const shot=i=>p.screenshot({path:'test-results/light-'+i+'.jpg',quality:91})

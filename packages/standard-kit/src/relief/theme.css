@@ -76,7 +76,7 @@ body.sh{
 @keyframes erect{
  0%,18%{transform:none}
  47%{transform:translateY(-7%) translateZ(62px) rotateX(-41deg);box-shadow:0 26px 24px #42260c4d}
- 90%,100%{transform:translateY(var(--travel,-14%))}
+ 90%,100%{transform:translate(var(--travel-x,0px),var(--travel,-14%)) scale(var(--fit,1))}
 }
 @keyframes fade-stock{to{outline-color:transparent;box-shadow:none;background-color:var(--sk-bg)}}
 @keyframes lighten-stock{to{background-color:var(--sk-bg)}}
@@ -235,3 +235,24 @@ body.sh{
 .ed-page .sh-wish p{font:21px/1.55 var(--roman)}
 .ed-page .sh-form [data-when-attend][hidden]{display:none}
 .exhibit .ed-album .wing[hidden]{display:none}
+.fold-reply>header{margin:0 auto;padding:28px 20px 14px;text-align:center;width:min(90%,510px);background:var(--stock),var(--leaf);background-blend-mode:soft-light;color:var(--sk-deep);border-bottom:1px dashed var(--fold-edge);overflow-wrap:anywhere}
+.fold-reply header strong{display:block;font:italic 34px/1.2 var(--roman);margin-bottom:24px}
+.fold-reply header div:not([hidden]){display:grid;gap:5px;padding:14px 0;border-top:var(--paper-edge);font:18px/1.4 var(--roman)}
+.fold-reply header time{font-size:21px}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  html:not([data-motion=lite]) .fold-reply>header{transform-origin:bottom;animation:unseal linear both;animation-timeline:view();animation-range:entry 0% entry 88%}
+  @keyframes unseal{from{transform:perspective(850px) rotateX(-32deg);opacity:.6}to{transform:none;opacity:1}}
+ }
+}
+#trang-doi{background:var(--stock),var(--leaf);background-blend-mode:soft-light}
+.foldout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:auto;padding:64px 6%;perspective:1100px;align-items:center}
+.foldout figure{margin:0;padding:7px;background:#fffdf8;box-shadow:0 4px 8px #6337171a;transform-origin:right center;--angle:35deg}
+.foldout figure+figure{transform-origin:left center;--angle:-35deg}
+.foldout img{display:block;width:100%;height:auto}
+.foldout figcaption{font:italic 16px/1.4 var(--roman);overflow-wrap:anywhere;padding-top:8px}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite]) .foldout figure{animation:vfold linear both;animation-timeline:view();animation-range:entry 0% cover 43%}
+ }
+}

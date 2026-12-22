@@ -30,6 +30,8 @@ import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/standard.
 import gioLanhStandardDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import gioLanhVipTheme from "../../../../packages/themes/gio-lanh/vip.js";
 import gioLanhVipDemo from "../../../../packages/themes/gio-lanh/demo.json";
+import gioLanhNhatQuangTheme from "../../../../packages/themes/gio-lanh/nhat-quang/theme.js";
+import gioLanhNhatQuangDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import sonMaiVipTheme from "../../../../packages/themes/son-mai/vip.js";
 import sonMaiVipDemo from "../../../../packages/themes/son-mai/vip.json";
 import damSenV2Theme from "../../../../packages/themes/dam-sen/v2.js";
@@ -164,6 +166,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/gio-lanh/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
   },
+  "gio-lanh-nhat-quang": {
+    id: "gio-lanh-nhat-quang",
+    collection: "signature",
+    creator: "Claude",
+    theme: gioLanhNhatQuangTheme as unknown as ThemeSpec,
+    demo: { ...gioLanhNhatQuangDemo, slug: "demo-gio-lanh-nhat-quang" } as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/gio-lanh/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
   "son-mai-vip": {
     id: "son-mai-vip",
     collection: "signature",
@@ -208,6 +219,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: STANDARD_DEMOS["le-duong-vip"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/le-duong-vip/",
     preview: "/_e/themes/phong-thu/images/postcards/anh1.jpg",
+  },
+  "thiep-noi-anh-vip": {
+    id: "thiep-noi-anh-vip",
+    collection: "signature",
+    creator: "Standard Kit",
+    theme: getStandardTheme("thiep-noi-anh-vip") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["thiep-noi-anh-vip"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/thiep-noi-anh-vip/",
+    preview: "/_e/themes/dao-xuan/images/walk.webp",
   },
   "thiep-noi-vip": {
     id: "thiep-noi-vip",

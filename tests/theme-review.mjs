@@ -22,15 +22,6 @@ const entries = new Map(await Promise.all(sources.map(async x => [x.id, {
 // Standard Kit uses the same generated entry points as the web app (run sync-engine first).
 if (selected.length) {
   const { STANDARD_THEMES, STANDARD_DEMOS } = await import('../packages/standard-kit/src/index.js');
-  if (selected.includes('thiep-noi-anh-vip')) {
-    const {default:theme} = await import('../packages/standard-kit/src/relief/theme.js');
-    const demo = structuredClone(STANDARD_DEMOS['thiep-noi-vip']);
-    demo.slug = 'demo-' + theme.id;
-    const [walk, still, tea, portrait] = demo.images.album;
-    demo.images.album = [tea, still, demo.images.thanks, portrait];
-    demo.images.thanks = walk;
-    entries.set(theme.id, {id:theme.id, theme, demo});
-  }
   for (const id of selected) if (Object.hasOwn(STANDARD_THEMES, id)) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }

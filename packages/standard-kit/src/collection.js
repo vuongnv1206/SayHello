@@ -92,6 +92,10 @@ const brick = palette('brick','Mái Ngói','#883d31','#934638','#fff6e8','#462b2
 export const STANDARD_CATALOG = [
  {id:'le-duong-premium',name:'Lễ Đường Premium',layoutId:'program',tier:'premium',tagline:'Chương trình ngày cưới trên hai trang giấy in nét khắc.',topic:{...portico,topics:[portico,moss,linen],demo:chapelDemo}},
  {id:'le-duong-vip',name:'Lễ Đường VIP',layoutId:'hall',tier:'signature',tagline:'Qua hàng vòm đến phòng ảnh và bàn ký tên của đôi uyên ương.',topic:{...dusk,topics:[dusk,river,wine],demo:chapelDemo}},
+ {id:'thiep-noi-anh-vip',name:'Thiệp Nổi · Ảnh đôi',layoutId:'relief',tier:'signature',
+  tagline:'Mở hai cánh giấy, dựng ảnh đôi và vuốt qua từng trang của album gấp.',
+  topic:{...brick,topics:[brick,fern,blue],demo:{...gardenDemo,images:{...gardenDemo.images,
+    album:['tea','still','thanks','preview'].map(orchard),thanks:orchard('walk')}}}},
  {id:'thiep-noi-vip',name:'Thiệp Nổi VIP',layoutId:'popup',tier:'signature',tagline:'Mở nếp giấy, dựng mái nhà và lật từng bức ảnh ngày cưới.',topic:{...brick,topics:[brick,fern,blue],demo:gardenDemo}},
  {id:'so-luu-niem',name:'Sổ Lưu Niệm',layoutId:'journal',tagline:'Lật từng trang ảnh và viết lời chúc vào sổ của hai người.',topic:{...linen,topics:[linen,moss,blue],demo:gardenDemo}},
  {id:'ban-do-hen-uoc',name:'Bản Đồ Hẹn Ước',layoutId:'route',tagline:'Chọn buổi lễ, tìm đường đến nơi hẹn và hồi âm cho hai nhà.',topic:{...river,topics:[river,clay,fern],demo:editionDemo}},

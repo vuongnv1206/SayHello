@@ -171,7 +171,7 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .guest-leaf .sh-form :is(input[name=name],textarea){border:0;border-bottom:var(--rule);padding:8px 0;background:transparent}
 .guest-leaf .sh-form textarea{font:21px/32px Sun;background:repeating-linear-gradient(transparent 0 31px,#93512230 31px 32px);padding-top:0}
 @keyframes leave-type{to{opacity:0;translate:0 10px}}
-@keyframes to-hour{0%,16%{transform:none}40%{transform:scale(1.05)}88%,100%{transform:translate(var(--dx,0),var(--dy,0)) scale(.08)}}
+@keyframes to-hour{0%,16%{transform:none}40%{transform:scale(1.05)}88%,100%{transform:translate(var(--dx,0),var(--dy,0)) scale(var(--disc-size,.08))}}
 @keyframes clear-sky{0%,26%{background-color:var(--night)}82%,100%{background-color:transparent}0%,86%{opacity:1}to{opacity:0}}
 @keyframes light-print{0%,40%{opacity:0}85%,100%{opacity:1}}
 @keyframes open-letter{from{opacity:.2;transform:translateY(-12px)}}
@@ -183,4 +183,29 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
  html:not([data-motion=lite]) .is-open .portal:after{animation:light-print 1.25s both}
  html:not([data-motion=lite]) .is-open .orbit{animation:solar-rise .82s both}
  html:not([data-motion=lite]) .sun-gift[open] .bank-letter{animation:open-letter .38s ease-out both}
+}
+
+/* Keep the selected paper and pigment visible through each hour of the day. */
+body.sh{--ink:var(--gl-nau,#412723);--paper:var(--gl-kem,#fcf3df)}
+body.sh[data-light=dusk],body.sh:not([data-light]){--night:var(--gl-nau,#422326);--sky:var(--gl-son,#9c482d);--gold:var(--gl-mat-sang,#f6cf8d)}
+.sh-gate .sun-cover button{background:var(--gl-mat-sang,#f6cf8d);color:var(--gl-nau,#422326)}
+.photo-count{display:block;margin:18px auto 0;font:15px/1.5 system-ui;color:var(--gold);font-variant-numeric:tabular-nums}
+.photo-count:empty{display:none}
+.reel figcaption:not(:empty){margin-top:18px}
+.proofs{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) [data-solar-date]:not([hidden]){animation:date-in .48s ease-out both}
+ @keyframes date-in{from{opacity:.45;translate:0 9px}}
+ @supports(animation-timeline:view(inline)){
+  html:not([data-motion=lite]) .reel figure img{animation:day-print linear both;animation-timeline:view(inline)}
+  @keyframes day-print{0%,100%{opacity:.7;scale:.94}42%,58%{opacity:1;scale:1}}
+ }
+}
+#anh-chung{padding:0 7% 42px;background:linear-gradient(to bottom,var(--paper) 54%,var(--night) 54%);color:var(--paper)}
+.day-portrait img{display:block;width:min(100%,540px);height:auto;max-height:75svh;object-fit:contain;margin:auto}
+.day-portrait figcaption{margin:18px auto;max-width:30em}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite]) .day-portrait img{animation:evening-print linear both;animation-timeline:view();animation-range:entry 0% entry 86%}
+ }
 }

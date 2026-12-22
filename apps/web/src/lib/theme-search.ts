@@ -1,6 +1,6 @@
 // Gu, bảng màu, ảnh phù hợp, không gian và chuyển động là gợi ý chọn thiệp.
 const profiles: Record<string, string> = {
- "le-duong-premium":"nghi lễ chương trình nét khắc", "le-duong-vip":"đại sảnh vòm kiến trúc", "thiep-noi-vip":"nhà giấy gấp nổi gia đình",
+ "le-duong-premium":"nghi lễ chương trình nét khắc", "le-duong-vip":"đại sảnh vòm kiến trúc", "thiep-noi-anh-vip":"ảnh đôi album gấp giấy dựng nổi gia đình",
  "so-luu-niem": "sổ ảnh lời chúc lật trang hồi ức",
  "ban-do-hen-uoc": "đường đi nhiều buổi lễ bản đồ địa điểm",
  "buu-thiep-que-nha": "bưu thiếp quê nhà tư gia gia đình giấy quê lá vườn ngói cũ",
@@ -39,7 +39,7 @@ function normalize(text: string) {
 }
 
 export function matchesTheme(item: {id: string; name: string; tagline: string; variants: {name: string}[]}, query: string) {
-  const motion = ["le-duong-vip", "thiep-noi-vip", "khan-voan", "son-mai", "son-mai-vip", "thap-ly", "gio-lanh", "gio-lanh-vip"].includes(item.id)
+  const motion = ["le-duong-vip", "thiep-noi-anh-vip", "khan-voan", "son-mai", "son-mai-vip", "thap-ly", "gio-lanh", "gio-lanh-nhat-quang"].includes(item.id)
     ? "chuyển động nổi bật" : "chuyển động nhẹ"
   const text = normalize([item.name, item.tagline, profiles[item.id.startsWith('gio-lanh-') ? 'gio-lanh' : item.id === 'son-mai-vip' ? 'son-mai' : item.id], motion, ...item.variants.map(v => v.name)].join(" "))
   return normalize(query).trim().split(/\s+/).every(word => text.includes(word))

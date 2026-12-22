@@ -1,15 +1,15 @@
-# Danh mục 33 mẫu thiệp hiện hành & Hệ chủ đề
+# Danh mục 34 mẫu thiệp hiện hành & Hệ chủ đề
 
 > **Mục tiêu cốt lõi:** Mỗi mẫu thiệp trong SayHello có **chất liệu, khoảnh khắc mở thiệp chữ ký (`moment`) và nhịp trình bày riêng**, lấy **Tấm thiệp cưới làm trung tâm** (*Card-as-Centerpiece*).
 
 ---
 
-## 1. Danh mục 33 mẫu thiệp hiện hành
+## 1. Danh mục 34 mẫu thiệp hiện hành
 
-Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (13 mẫu `basic`, 6 mẫu `premium`, 2 mẫu `signature`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-vip` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
+Toàn bộ mẫu nguồn nằm tại `packages/themes/` (12 mẫu) và `packages/standard-kit/` (13 mẫu `basic`, 6 mẫu `premium`, 3 mẫu `signature`). Riêng `gio-lanh` xuất thêm hai phiên bản `gio-lanh-standard` (`basic`) và `gio-lanh-nhat-quang` (`signature`) trong `apps/web/scripts/sync-engine.mjs`. Thứ tự hiển thị và trạng thái mở bán/lưu trữ được quản lý tại `apps/web/src/lib/themes.ts` (`themeChoices`):
 
-- **28 lựa chọn đang mở bán** (từ 23 chủ đề): `le-duong-premium`, `le-duong-vip`, `thiep-noi-vip`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
-- **10 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `den-trang`, `cuon-phim`, `tiec-duoi-tan-cay`, `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
+- **28 lựa chọn đang mở bán** (từ 23 chủ đề): `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
+- **12 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `gio-lanh-vip`, `thiep-noi-vip`, `den-trang`, `cuon-phim`, `tiec-duoi-tan-cay`, `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
 
 Mọi mẫu đều hỗ trợ:
 - **3 bảng màu / chủ đề** (riêng `son-mai` có 2 bảng màu) tại `/demo/<id>/<topic>/`
@@ -36,12 +36,13 @@ Mọi mẫu đều hỗ trợ:
 | **Giờ Lành** `gio-lanh` | `packages/themes/` · `premium` | `700ms` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` | Đĩa mặt trời thếp vàng xoay mở trong cửa trăng, cung giờ mặt trời chọn giờ lễ. |
 | **Mâm Quả** `mam-qua` | `packages/themes/` · `premium` | `700ms` | Mở thiệp mâm quả | `ngoc-son`, `lam-trieu`, `luc-tram` | Tráp ăn hỏi đỏ mở ra giữa vòng lá, đồ hoạ tráp đa lớp `art/*.webp`, trọng tâm ảnh đôi. |
 | **Phong Thư** `phong-thu` | `packages/themes/` · `premium` | `700ms` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` | Phong bì giấy ngà niêm dấu sáp; bẻ dấu, lật nắp và rút tờ thiệp giữa hoa. |
-| **Giờ Lành · VIP** `gio-lanh-vip` | `packages/themes/gio-lanh` · `signature` | `550ms` | Mở đĩa tám cánh & cửa trăng | `nang-mat`, `son-tham`, `dao-phai` | Đĩa tám cánh, hạc khảm, ánh sáng đổi theo giờ lễ, album so le, phiếu hồi âm & sổ lật trang. |
+| Thiệp Nổi · Ảnh đôi `thiep-noi-anh-vip` | `standard-kit` · `signature` | `1620ms` | Dựng ảnh đôi, vuốt trang | brick, la-vuon, blue | Hai cánh giấy, trang ảnh gấp và phiếu hồi âm. |
+| **Giờ Lành · VIP** `gio-lanh-nhat-quang` | `packages/themes/gio-lanh` · `signature` | `1350ms` | Chân dung thu về giờ lễ | `nang-mat`, `son-tham`, `dao-phai` | Chân dung tròn, cung giờ, lịch theo từng buổi, album vuốt ngang và lời hẹn theo nhóm khách. |
 | **Sơn Mài · VIP** `son-mai-vip` | `packages/themes/son-mai` · `signature` | `420ms` | Mở tranh dưới trăng | Son và vàng | Lịch tuần, album và song ngư, phong bao, sổ ký tên. |
 | **Dạ Yến** `da-yen` | `packages/themes/thap-ly` · `signature` | `380ms` | Ánh đèn pha lê | Nhung đỏ | Chân dung, lịch lễ, bàn tiệc và thiệp ghi tên khách. |
 | **Đầm Sen · Bình minh** `dam-sen-v2` | `packages/themes/dam-sen` · `premium` | `360ms` | Gợn nước | Bình minh | Lịch tuần, đèn sen mừng cưới và sổ lời chúc. |
 
-### 1.2. Nhóm lưu trữ phục vụ thiệp cũ (10 mẫu)
+### 1.2. Nhóm lưu trữ phục vụ thiệp cũ (12 mẫu)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|

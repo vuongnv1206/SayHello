@@ -12,8 +12,8 @@ const photo = (src, alt) => src ? html`<img src="${src}" alt="${alt}" loading="l
 const phase = time => !time ? 'noon' : +time.split(':')[0] < 11 ? 'dawn' : +time.split(':')[0] < 15 ? 'noon' : +time.split(':')[0] < 19 ? 'dusk' : 'night';
 const byTime = ctx => cacLe(ctx).sort((a,b)=>String(a.e.date).localeCompare(String(b.e.date)));
 const photos = ctx => {
-  const {xen,album} = chiaAnh(ctx);
-  return [...xen,...album];
+  const {xen,album,hero,bride,groom,thanks}=chiaAnh(ctx);
+  return [...new Set([hero,...xen,...album,bride,groom,thanks].filter(Boolean))];
 };
 
 // Both the dial and the sky use the same event. Nothing here changes RSVP inputs.
@@ -47,16 +47,17 @@ function mountGate(el,ctx) {
   const dates = [...el.querySelectorAll('time')];
   const chosen = buoiMoi(ctx, dates);
   dates.forEach(date=>{date.hidden = date !== chosen || date.hidden;});
-  el.querySelector('button').onclick = () => {
+  el.querySelector('button').addEventListener('click', () => {
     const from = el.querySelector('.portal').getBoundingClientRect();
     const target = document.querySelector('.daylight .sun-arm circle');
     if (!ctx.reduced && target && from.width) {
       const to = target.getBoundingClientRect();
+      el.style.setProperty('--disc-size',String(to.width/from.width));
       el.style.setProperty('--dx',(to.left + to.width/2 - from.left - from.width/2)+'px');
       el.style.setProperty('--dy',(to.top + to.height/2 - from.top - from.height/2)+'px');
     }
     ctx.open();
-  };
+  },{once:true});
 }
 
 function timetable(ctx) {
@@ -92,6 +93,7 @@ function mountTime(el,ctx) {
     if (!button) return;
     const {hour:gio,title:le,angle,venue,day:date} = button.dataset;
     const phaseName = phase(gio);
+    if(button.getAttribute('aria-pressed')==='true')return;
     document.body.dataset.light = phaseName;
     const dial = el.querySelector('.horizon');
     if (!ctx.reduced && dial.dataset.ready) {
@@ -107,6 +109,9 @@ function mountTime(el,ctx) {
     for(const panel of el.querySelectorAll('.venues article')) {
       panel.hidden = panel.dataset.ev !== button.dataset.ev;
       if(!panel.hidden && !ctx.reduced) panel.animate([{opacity:.3,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:420});
+    }
+    for(const page of document.querySelectorAll('[data-solar-date]')){
+      page.hidden=page.dataset.solarDate!==button.dataset.ev;
     }
     el.querySelector('.readout').textContent = ctx.announce ? le : gio || le;
     for(const spot of document.querySelectorAll('[data-rendezvous]')) {
@@ -135,15 +140,24 @@ function album(ctx) {
         <figcaption>${ctx.captions[ctx.album.indexOf(src)] || ''}</figcaption></figure>`)}
     </div>
     <div class="exposure" aria-hidden="true"></div>
-    <div class="proofs" data-no-zoom>${photos(ctx).map((src,i)=>html`<button type="button" aria-label="Xem ảnh ${i+1}">${photo(src,'')}</button>`)}</div>
+    <output class="photo-count" aria-live="polite"></output><div class="proofs" data-no-zoom>${photos(ctx).map((src,i)=>html`<button type="button" aria-label="Xem ảnh ${i+1}">${photo(src,'')}</button>`)}</div>
   </div>`;
 }
 function mountAlbum(el,ctx) {
   lift(el,ctx);
   const reel=el.querySelector('.reel'), thumbs=[...el.querySelectorAll('.proofs button')];
+  if(thumbs.length<2){
+    el.querySelector('.proofs').hidden=true;
+    el.querySelector('.exposure').hidden=true;
+    return;
+  }
+  let current=-1;
   const select = index => {
+    if(index===current)return;
+    current=index;
     thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
     const strip = el.querySelector('.proofs'), active = thumbs[index];
+    el.querySelector('output').textContent=(index+1)+' / '+thumbs.length;
     if(active) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
   };
   const jump = i => reel.scrollTo({left:reel.children[i].offsetLeft-reel.children[0].offsetLeft,behavior:ctx.reduced?'instant':'smooth'});
@@ -152,7 +166,7 @@ function mountAlbum(el,ctx) {
     const step=reel.children[1]?.offsetLeft-reel.children[0].offsetLeft;
     const fraction = reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth);
     el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
-    if(step)select(Math.round(reel.scrollLeft/step));
+    if(step)select(Math.max(0,Math.min(thumbs.length-1,Math.round(reel.scrollLeft/step))));
   },{passive:true});
   reel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
@@ -210,10 +224,21 @@ export default {
       ambient(ctx,{shape:'canh',colors:['#cd874e','#dca469'],count:5,size:.6});
     }),
     scenes['hai-nguoi'],
+    {id:'anh-chung',kind:'content',provides:[],label:'Ảnh đôi',
+      when:ctx=>chiaAnh(ctx).album.length>=2,
+      render:ctx=>{
+        const [src]=chiaAnh(ctx).album;
+        const caption=ctx.captions[ctx.album.indexOf(src)];
+        return html`<figure class="day-portrait">${photo(src,caption || ctx.names.pair)}
+          ${caption?html`<figcaption>${caption}</figcaption>`:''}</figure>`;
+      }},
     {...replace('album-cuoi',album,mountAlbum),when:ctx=>photos(ctx).length>0},
     replace('lich-cuoi',ctx=>html`<div class="almanac rise">
-      <h2>${ctx.texts.dateTitle}</h2><p>${day(ctx.date)}</p>
-      ${calendar(ctx)}${countdown(ctx,{done:ctx.texts.cdDone})}</div>`),
+      ${byTime(ctx).map(({e,i,le,gio})=>html`<div data-solar-date="${i}" hidden>
+        <h2>${le}</h2><p>${gio ? gio+" · " : ""}${day(e.date)}</p>
+        ${calendar(ctx,{date:e.date})}${countdown({...ctx,date:e.date},{done:ctx.texts.cdDone})}
+      </div>`)}
+    </div>`),
     {...scenes['xac-nhan'],render:ctx=>html`<a class="appointment" href="#thoi-gian" data-rendezvous></a>${scenes['xac-nhan'].render(ctx)}`},
     replace('mung-cuoi',gifts),{...scenes['loi-chuc'],render:wishes},
     replace('cam-on',closing)

@@ -12,7 +12,7 @@ import Link from "next/link";
 const THEME_TAGS: Record<string, GalleryTag[]> = {
   "le-duong-premium": ["sang"],
   "le-duong-vip": ["tuong-tac"],
-  "thiep-noi-vip": ["tuong-tac"],
+  "thiep-noi-anh-vip": ["tuong-tac"],
   "so-luu-niem": ["tuong-tac"],
   "ban-do-hen-uoc": ["sang", "tuong-tac"],
   "buu-thiep-que-nha": ["truyen-thong", "tuong-tac"],
@@ -44,7 +44,7 @@ const THEME_TAGS: Record<string, GalleryTag[]> = {
   "thap-ly": ["tuong-tac"],
   "khan-voan": ["sang", "tuong-tac"],
   "gio-lanh-standard": ["truyen-thong"],
-  "gio-lanh-vip": ["truyen-thong", "tuong-tac"],
+  "gio-lanh-nhat-quang": ["truyen-thong", "tuong-tac"],
   "gio-lanh": ["truyen-thong", "tuong-tac"],
 };
 

@@ -6,7 +6,7 @@ try{
 const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
 p.setDefaultTimeout(3500)
 p.on('pageerror',e=>console.log('ERROR',e.message))
-await p.goto('http://127.0.0.1:46044/demo/thiep-noi-anh-vip/?open=1')
+await p.goto((process.env.REVIEW_URL || 'http://127.0.0.1:46044')+'/demo/thiep-noi-anh-vip/?open=1')
 await p.evaluate(()=>document.fonts.ready)
 let stage=p.locator('.ed-album')
 await stage.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
