@@ -182,13 +182,15 @@ function albumLon(doc, ctx, list, indexOf, open) {
     return b;
   });
 
-  let at = -1, visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+  let at = -1, visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
 
   const syncUI = moi => {
     if (moi === at) return;
     nho[at]?.removeAttribute('aria-current');
+    slides[at]?.classList.remove('is-active');
     at = moi;
     nho[at]?.setAttribute('aria-current', 'true');
+    slides[at]?.classList.add('is-active');
     if (dem) dem.textContent = `${at + 1} / ${list.length}`;
     const sel = nho[at];
     if (sel && !dai.classList.contains('dragging')) {
@@ -196,33 +198,45 @@ function albumLon(doc, ctx, list, indexOf, open) {
     }
   };
 
-  const jumpTo = i => {
+  const jumpTo = (i, instant = false) => {
     const target = (i + list.length) % list.length;
     const fig = slides[target];
     const left = fig.offsetLeft - (track.clientWidth - fig.offsetWidth) / 2;
-    track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced ? 'auto' : 'smooth' });
+    track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced || instant ? 'auto' : 'smooth' });
     syncUI(target);
   };
 
-  const detectActive = () => {
+  const findNearest = () => {
     const center = track.scrollLeft + track.clientWidth / 2;
     let best = 0, bestDist = Infinity;
     slides.forEach((fig, i) => {
       const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
       if (d < bestDist) { bestDist = d; best = i; }
     });
-    syncUI(best);
+    return best;
+  };
+
+  const detectActive = () => syncUI(findNearest());
+
+  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+  const startAuto = () => {
+    stopAuto();
+    if (ctx.reduced || !visible || paused || list.length < 2) return;
+    autoTimer = setInterval(() => {
+      if (ctx.reduced || !visible || paused || doc.hidden || doc.querySelector('dialog.sh-xem[open]')) return;
+      jumpTo(at + 1);
+    }, 4200);
   };
 
   const pauseTemp = () => {
     paused = true;
     clearTimeout(resumeTimer);
     if (!ctx.reduced) {
-      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+      resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
     }
   };
 
-  const bindDrag = el => {
+  const bindDrag = (el, snapOnEnd = false) => {
     let drag = null;
     el.addEventListener('dragstart', e => e.preventDefault());
     el.addEventListener('pointerdown', e => {
@@ -245,20 +259,23 @@ function albumLon(doc, ctx, list, indexOf, open) {
       const { moved } = drag;
       drag = null;
       el.classList.remove('dragging');
-      if (moved) suppressUntil = Date.now() + 360;
+      if (moved) {
+        suppressUntil = Date.now() + 360;
+        if (snapOnEnd) jumpTo(findNearest());
+      }
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
     el.addEventListener('touchstart', pauseTemp, { passive: true });
   };
 
-  bindDrag(track);
-  bindDrag(dai);
+  bindDrag(track, true);
+  bindDrag(dai, false);
   track.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
   track.addEventListener('mouseleave', () => {
     if (!ctx.reduced) {
       clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200);
+      resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200);
     }
   });
   let rafScroll = 0;
@@ -270,35 +287,18 @@ function albumLon(doc, ctx, list, indexOf, open) {
   box.querySelector('.sh-album-prev').addEventListener('click', () => { pauseTemp(); jumpTo(at - 1); });
   box.querySelector('.sh-album-next').addEventListener('click', () => { pauseTemp(); jumpTo(at + 1); });
 
-  const tick = now => {
-    raf = requestAnimationFrame(tick);
-    if (!last) last = now;
-    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
-    last = now;
-    if (ctx.reduced || !visible || paused || doc.hidden || doc.querySelector('dialog.sh-xem[open]')) return;
-    const max = track.scrollWidth - track.clientWidth;
-    if (max <= 4) return;
-    carry += 0.45 * dt;
-    if (carry >= 1) {
-      const step = Math.floor(carry);
-      carry -= step;
-      track.scrollLeft = track.scrollLeft + step >= max - 1 ? 0 : track.scrollLeft + step;
-    }
-  };
-
   khoi[0].before(box);
   for (const el of khoi) { el.hidden = true; el.style.display = 'none'; }
-  syncUI(Math.max(0, indexOf(imgs[0])));
+  const initIdx = Math.max(0, indexOf(imgs[0]));
+  jumpTo(initIdx, true);
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
+      if (visible) startAuto();
+      else stopAuto();
     }, { threshold: 0.25 }).observe(track);
   }
-  ctx.on('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
   return true;
 }
 

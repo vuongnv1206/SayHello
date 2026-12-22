@@ -71,11 +71,29 @@
     }
   ],
   "images": {
+    "hero": "/_e/standard-kit/assets/hero.webp",
+    "groom": "/_e/standard-kit/assets/groom.webp",
+    "bride": "/_e/standard-kit/assets/bride.webp",
+    "thanks": "/_e/standard-kit/assets/thanks.webp",
     "album": [
-      "/_e/standard-kit/assets/hero.webp",
-      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/gate.webp",
       "/_e/standard-kit/assets/street.webp",
-      "/_e/standard-kit/assets/gate.webp"
+      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/table.webp",
+      "/_e/standard-kit/assets/linh-lan.webp",
+      "/_e/standard-kit/assets/sunrise-3.jpg",
+      "/_e/standard-kit/assets/sunrise-5.jpg",
+      "/_e/standard-kit/assets/sunrise-6.jpg"
+    ],
+    "captions": [
+      "Trước cổng nhà ngày rước dâu",
+      "Con phố nhỏ ngập nắng sáng",
+      "Chén trà ấm ra mắt hai họ",
+      "Bàn tiệc sẵn sàng đón khách",
+      "Cành hoa cưới trong nắng sớm",
+      "Khoảnh khắc bên nhau lúc bình minh",
+      "Bước chân đầu cho chặng đường mới",
+      "Ánh chiều yên bình bên sông"
     ],
     "preview": "vip-cover.jpg"
   },

@@ -37,7 +37,7 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
   // Hạt mới: ở trên cùng (hoặc dưới cùng khi bay lên) hoặc rải sẵn khắp màn lúc vừa mở
   const make = (scatter, kind, scale) => {
     const depth = rnd(.62, 1.35); // gần to và nhanh, xa nhỏ và chậm
-    const r = rnd(5, 10) * scale * depth * (kind === 'bot' ? .9 : 1);
+    const r = rnd(6.2, 11.0) * scale * depth * (kind === 'bot' ? .9 : 1);
     return {
       x: rnd(0, W), y: scatter ? rnd(0, H) : (up ? H + 24 : -24),
       vx: rnd(-.25, .45) * depth, vy: (up ? -1 : 1) * rnd(.45, 1.25) * depth,
@@ -102,7 +102,8 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
       drawPart(p, kind);
     }
   };
-  const scaleOf = () => (W >= 900 ? size * 1.2 : size);
+  const effSize = Math.max(0.78, size);
+  const scaleOf = () => (W >= 900 ? effSize * 1.2 : effSize);
 
   const track = e => {
     const t = e.touches?.[0] || e;
@@ -136,9 +137,9 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     document.body.append(layer);
     palette = resolveColors(colors);
     resize();
-    // Tăng nhẹ mật độ hạt để hoa rơi đầy đặn và tự nhiên hơn; màn rộng thêm hạt
-    const boosted = Math.max(10, Math.round(count * 1.45));
-    const total = W >= 900 ? Math.round(boosted * 1.65) : boosted;
+    // Mật độ hoa rơi vừa phải, thanh thoát; màn rộng thêm nhẹ để cân khung
+    const boosted = Math.max(15, Math.round(count * 1.4));
+    const total = W >= 900 ? Math.round(boosted * 1.38) : boosted;
     parts = Array.from({ length: total }, () => make(true, layer.dataset.shape, scaleOf()));
     last = performance.now();
     addEventListener('resize', resize);

@@ -49,13 +49,11 @@ function applyGroup(data, ctx) {
   }
 }
 
-// Nhạc nền: iOS chỉ cho phát khi có thao tác của khách, nên bắt đầu ở cú chạm đầu tiên lên bìa
-// (khoảnh khắc mở thiệp). Khách đã tắt thì nhớ trong phiên, không tự bật lại.
+// Nhạc nền: mặc định tắt để khách tự chọn nghe; chỉ phát khi khách bấm nút ♪.
 function bindMusic(ctx) {
   const audio = document.getElementById('sh-audio'), btn = document.querySelector('[data-sh=music]');
   if (!audio || !btn) return;
   const KEY = 'sayhello:music-off';
-  const off = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
   const sync = () => { const on = !audio.paused; btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền'); };
   let sought = false;
   const seekStart = () => {
@@ -89,10 +87,7 @@ function bindMusic(ctx) {
     if (audio.paused) { play(); try { sessionStorage.removeItem(KEY); } catch {} }
     else { audio.pause(); try { sessionStorage.setItem(KEY, '1'); } catch {} }
   });
-  const gate = document.querySelector('.sh-gate');
-  const first = () => { if (!off()) play(); };
-  if (gate) gate.addEventListener('click', first, { capture: true, once: true });
-  else document.addEventListener('pointerdown', first, { capture: true, once: true });
+  sync();
   ctx.music = { play, pause: () => audio.pause(), get playing() { return !audio.paused; } };
 }
 

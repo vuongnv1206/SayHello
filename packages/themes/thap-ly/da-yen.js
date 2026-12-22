@@ -1,14 +1,23 @@
 import base from './theme.js';
-import {defineTheme,html,parts,mapUrl,rsvpForm,qrUrl,wishForm,wishList} from '@sayhello/engine';
+import {defineTheme,html,parts,mapUrl,rsvpForm,qrUrl,wishForm,wishList,countdown} from '@sayhello/engine';
 
-function bindFilmstrip(stage, strip, onActiveChange, ctx) {
-  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
+  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+  const startAuto = () => {
+    stopAuto();
+    if (ctx.reduced || !visible || paused || !onAutoNext) return;
+    autoTimer = setInterval(() => {
+      if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+      onAutoNext();
+    }, 4200);
+  };
   const pause = () => {
     paused = true;
     clearTimeout(resumeTimer);
-    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
   };
-  const dragEl = el => {
+  const dragEl = (el, isStage = false) => {
     if (!el) return;
     let drag = null;
     el.addEventListener('dragstart', e => e.preventDefault());
@@ -28,7 +37,10 @@ function bindFilmstrip(stage, strip, onActiveChange, ctx) {
       const { moved } = drag;
       drag = null;
       el.classList.remove('dragging');
-      if (moved) suppressUntil = performance.now() + 360;
+      if (moved) {
+        suppressUntil = performance.now() + 360;
+        if (isStage) onDragEnd?.();
+      }
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -37,36 +49,22 @@ function bindFilmstrip(stage, strip, onActiveChange, ctx) {
       if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   };
-  dragEl(stage);
-  dragEl(strip);
+  dragEl(stage, true);
+  dragEl(strip, false);
   stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
   stage.addEventListener('mouseleave', () => {
-    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200); }
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200); }
   });
-  const tick = now => {
-    raf = requestAnimationFrame(tick);
-    if (!last) last = now;
-    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
-    last = now;
-    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
-    const max = stage.scrollWidth - stage.clientWidth;
-    if (max <= 4) return;
-    carry += 0.45 * dt;
-    if (carry >= 1) {
-      const step = Math.floor(carry);
-      carry -= step;
-      stage.scrollLeft = stage.scrollLeft + step >= max - 1 ? 0 : stage.scrollLeft + step;
-    }
-  };
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') { last = performance.now(); raf = requestAnimationFrame(tick); }
+      if (visible) startAuto();
+      else stopAuto();
     }, { threshold: 0.25 }).observe(stage);
   }
   let rafScroll = 0;
   stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
-  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
+  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
   return { pause };
 }
 
@@ -98,6 +96,7 @@ function gate(el,c){
 
 function acts(c){
   return html`<div class="acts">${fan()}<h2>Ngày chung đôi</h2>
+    ${!c.announce && c.kind !== 'cam-on' ? html`<div class="dy-cd">${countdown(c)}</div>` : ''}
     ${c.events.map((e,i)=>{
       const d=parts(e.date);
       const href=e.venue||e.address||e.coords?mapUrl({...e,label:e.venue}):'';
@@ -152,9 +151,12 @@ function hangPhotos(el, ctx){
   const out = el.querySelector('.dy-nav output');
   if (!stage || slides.length < 2) return;
 
-  let active = 0;
+  let active = -1;
   const syncUI = idx => {
-    active = Math.max(0, Math.min(slides.length - 1, idx));
+    const next = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[active]?.classList.remove('is-active');
+    active = next;
+    slides[active]?.classList.add('is-active');
     thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
     const sel = thumbs[active];
     if (sel && thumbsWrap && !thumbsWrap.classList.contains('dragging')) {
@@ -163,25 +165,32 @@ function hangPhotos(el, ctx){
     if (out) out.textContent = `${active + 1} / ${slides.length}`;
   };
 
-  const jumpTo = idx => {
+  const jumpTo = (idx, instant = false) => {
     const targetIdx = (idx + slides.length) % slides.length;
     const fig = slides[targetIdx];
     const left = fig.offsetLeft - (stage.clientWidth - fig.offsetWidth) / 2;
-    stage.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced ? 'instant' : 'smooth' });
+    stage.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced || instant ? 'instant' : 'smooth' });
     syncUI(targetIdx);
   };
 
-  const detectActive = () => {
+  const findNearest = () => {
     const center = stage.scrollLeft + stage.clientWidth / 2;
     let best = 0, bestDist = Infinity;
     slides.forEach((fig, i) => {
       const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
       if (d < bestDist) { bestDist = d; best = i; }
     });
-    if (best !== active) syncUI(best);
+    return best;
   };
 
-  const ctrl = bindFilmstrip(stage, thumbsWrap, detectActive, ctx);
+  const ctrl = bindFilmstrip(
+    stage,
+    thumbsWrap,
+    () => { const best = findNearest(); if (best !== active) syncUI(best); },
+    () => jumpTo(active + 1),
+    () => jumpTo(findNearest()),
+    ctx,
+  );
   thumbs.forEach((b, i) => b.addEventListener('click', () => { ctrl.pause(); jumpTo(i); }));
   el.querySelector('.dy-prev')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active - 1); });
   el.querySelector('.dy-next')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active + 1); });
@@ -191,7 +200,7 @@ function hangPhotos(el, ctx){
     ctrl.pause();
     jumpTo(active + (e.key === 'ArrowRight' ? 1 : -1));
   });
-  syncUI(0);
+  jumpTo(0, true);
 }
 
 function dates(c){
@@ -249,14 +258,15 @@ export default defineTheme({
       <h3>${c.names.firstFull}<em>&amp;</em>${c.names.secondFull}</h3>
       ${!c.announce && c.kind!=='cam-on' && c.events.length?html`<a href="#thoi-gian">Lịch và địa điểm ↓</a>`:''}</div>`),
     scene('hai-nha',family,[],c=>c.families.length),
-    scene('thoi-gian',acts,['when','where','map'],c=>c.events.length),
+    scene('chuyen',c=>html`<div class="dy-story">${fan()}<h2>Chuyện đôi mình</h2><ol>${c.story.map(s=>html`<li>${s.date?html`<small>${s.date}</small>`:''}${s.title?html`<h3>${s.title}</h3>`:''}${s.text?html`<p>${s.text}</p>`:''}</li>`)}</ol></div>`,['story'],c=>c.story.length),
+    scene('thoi-gian',acts,['when','where','map','countdown'],c=>c.events.length),
     {id:'album',kind:'content',provides:['album'],render:album,mount:hangPhotos,when:c=>curate(c).album.length},
-    {...scene('xac-nhan',c=>html`<div class="place-wrap"><div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
+    {...scene('xac-nhan',c=>html`<div class="rsvp-grid"><div class="place-wrap"><div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
       <div class="reply"><h2>Hồi âm</h2>
       ${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);
         return d && e.date.includes('T')?html`<time>${d.h}:${d.mi}</time>${e.title}`:e.title;
-      }})}</div>`,['rsvp'],c=>c.has('rsvp')),mount:placeCard},
+      }})}</div></div>`,['rsvp'],c=>c.has('rsvp')),mount:placeCard},
     scene('mung-cuoi',c=>html`<div class="gifts">${fan()}<h2>Mừng cưới</h2>
       ${c.accounts.map(a=>html`<details name="gift"><summary><b>${(a.who==='Cô dâu'?c.names.bride:a.who==='Chú rể'?c.names.groom:a.name||a.who||a.bank||'').trim().split(/\s+/).at(-1).slice(0,1)}</b>${a.who||a.name||a.bank}</summary>
         <div><strong>${a.name}</strong><p>${a.bank} · ${a.number}</p>

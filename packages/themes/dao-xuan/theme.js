@@ -351,7 +351,7 @@ function ganBia(el, ctx) {
   foilFx(document, ctx);
   ctx.on('open', () => {
     // Cánh đào rơi mảnh, thưa và tự nhiên (size: 0.52)
-    ambient(ctx, { shape: 'canh', colors: ['#e8b6b3', '#f3d5d1', '#d99893'], count: 5, size: 0.42 });
+    ambient(ctx, { shape: 'canh', colors: ['#e8b6b3', '#f3d5d1', '#d99893'], count: 18, size: 0.9 });
   });
 }
 

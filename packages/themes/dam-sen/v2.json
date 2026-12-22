@@ -71,12 +71,18 @@
     }
   ],
   "images": {
+    "hero": "/_e/standard-kit/assets/hero.webp",
     "album": [
-      "/_e/standard-kit/assets/hero.webp",
+      "/_e/standard-kit/assets/gate.webp",
+      "/_e/standard-kit/assets/street.webp",
       "/_e/standard-kit/assets/tea.webp",
       "/_e/standard-kit/assets/table.webp",
-      "/_e/standard-kit/assets/thanks.webp"
+      "/_e/standard-kit/assets/linh-lan.webp",
+      "/_e/standard-kit/assets/sunrise-3.jpg",
+      "/_e/standard-kit/assets/sunrise-5.jpg",
+      "/_e/standard-kit/assets/sunrise-6.jpg"
     ],
+    "thanks": "/_e/standard-kit/assets/thanks.webp",
     "preview": "v2-cover.jpg"
   },
   "music": "/assets/music/hop-nhac.mp3",

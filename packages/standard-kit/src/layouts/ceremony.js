@@ -3,6 +3,7 @@ import {html,parts} from '@sayhello/engine';
 import {gioCua,ngayDu} from '../helpers.js';
 
 import {buildCorrespondence} from './correspondence.js';
+import {pictures} from './edition.js';
 
 // All geometry is decorative. The dates, names and addresses remain selectable text.
 function engraving(){
@@ -80,19 +81,125 @@ function paperGarden(){
   <path fill="#c69c6d" d="M165 179L197 177L193 185L170 187Z"/>
  </svg></div>`;
 }
+function hallColonnade(){
+ // Three neutral geometric arch planes in 3D space framing the couple's portrait portal.
+ return html`<div class="hall-arches" aria-hidden="true">
+  <svg class="arch-plane arch-0" viewBox="0 0 340 356" fill="none" stroke="currentColor">
+   <path d="M18 338V164a152 152 0 0 1 304 0v174" stroke-width="1.05" opacity=".78"/>
+   <path d="M28 338V164a142 142 0 0 1 284 0v174" stroke-width=".6" opacity=".48"/>
+   ${Array.from({length:17},(_,k)=>html`<path transform="rotate(${k*10-80} 170 164)" d="M170 12v10" stroke-width=".6" opacity=".42"/>`)}
+   <path d="M164 10h12l-2.5 14h-7Z" fill="currentColor" stroke="none" opacity=".82"/>
+   ${[0,1].map(side=>html`<g transform="translate(${side*340} 0) scale(${side?-1:1} 1)">
+    <path d="M12 160h20v4H12zm2 6h16v4H14zm2 4v158m4-158v158m4-158v158m4-158v158m-16 158h16v4H14zm-2 4h20v6H12z" stroke-width=".72" opacity=".68"/>
+    <path d="M38 352 76 314" stroke-width=".7" opacity=".42"/>
+   </g>`)}
+   <path d="M10 338h320" stroke-width=".85" opacity=".56"/>
+  </svg>
+  <svg class="arch-plane arch-1" viewBox="0 0 340 356" fill="none" stroke="currentColor">
+   <path d="M44 326V168a126 126 0 0 1 252 0v158" stroke-width=".9" opacity=".64"/>
+   <path d="M51 326V168a119 119 0 0 1 238 0v158" stroke-width=".5" opacity=".36"/>
+   <path d="M166 39h8l-1.5 10h-5Z" fill="currentColor" stroke="none" opacity=".62"/>
+   ${[0,1].map(side=>html`<g transform="translate(${side*340} 0) scale(${side?-1:1} 1)">
+    <path d="M41 164h12v3H41zm1 3v153m8-153v153m-9 0h12v6H41z" stroke-width=".6" opacity=".5"/>
+   </g>`)}
+   <path d="M32 326h276" stroke-width=".65" opacity=".4"/>
+  </svg>
+  <svg class="arch-plane arch-2" viewBox="0 0 340 356" fill="none" stroke="currentColor">
+   <path d="M66 314V172a104 104 0 0 1 208 0v142" stroke-width=".72" opacity=".48"/>
+   <circle cx="170" cy="68" r="2.6" fill="currentColor" stroke="none" opacity=".7"/>
+   <path d="M56 314h228" stroke-width=".5" opacity=".32"/>
+  </svg>
+ </div>`;
+}
+
+function vipCover(ctx){
+ const {hero}=pictures(ctx);
+ const {first,second,pair}=ctx.names;
+ const initials=[first,second].map(s=>Array.from(String(s).trim().split(/\s+/).pop()||'')[0]||'');
+ const kicker=({'bao-hy':'Báo hỷ','an-hoi':'Lễ ăn hỏi','cam-on':'Lời cảm ơn'})[ctx.kind] || ctx.texts.ceremony || 'Lễ thành hôn';
+ const showHour=!ctx.announce && ctx.kind!=='bao-hy' && ctx.kind!=='cam-on';
+ const dates=ctx.events.length
+  ? ctx.events.map((e,i)=>html`<time data-ev="${i}" data-main="${e===ctx.main}" data-hour="${showHour && String(e.date||'').includes('T') ? gioCua(e.date) : ''}">${ngayDu(parts(e.date))}</time>`)
+  : [html`<time data-main="true">${ngayDu(parts(ctx.date))}</time>`];
+ return html`<div class="ed-cover hall-cover ${hero?'':'no-photo'}">
+  <div class="ed-front ${first.length+second.length>26?'long-pair':''}">
+   <div class="hall-head">
+    <p class="ed-kicker">${kicker}</p>
+    <p class="hall-hour" hidden></p>
+   </div>
+   <div class="hall-stage">
+    ${hallColonnade()}
+    <div class="hall-portal">
+     ${hero
+      ? html`<img src="${hero}" alt="${pair}" fetchpriority="high">`
+      : html`<div class="hall-monogram" aria-hidden="true"><span>${initials[0]}</span><i>&amp;</i><span>${initials[1]}</span></div>`}
+    </div>
+   </div>
+   <div class="hall-copy">
+    <h1><span>${first}</span><i>&amp;</i><span>${second}</span></h1>
+    <p class="ed-date hall-dates">${dates}</p>
+    <p class="ed-to">${ctx.texts.inviteKicker || 'Trân trọng kính mời'} <b>${ctx.guest('Quý khách')}</b></p>
+    <button type="button" data-open>Mở thiệp</button>
+   </div>
+  </div>
+ </div>`;
+}
+
+function mountVipCover(el,ctx){
+ const times=[...el.querySelectorAll('.hall-dates time:not([hidden])')];
+ const chosen=times.find(t=>t.dataset.main==='true') || times[0];
+ el.querySelectorAll('.hall-dates time').forEach(t=>{t.hidden=t!==chosen;});
+ const hourEl=el.querySelector('.hall-hour');
+ if(hourEl && chosen?.dataset.hour){
+  hourEl.textContent=chosen.dataset.hour;
+  hourEl.hidden=false;
+ }
+ const portal=el.querySelector('.hall-portal');
+ const img=portal?.querySelector('img');
+ const target=ctx.scene('mo-man')?.querySelector('.lead');
+ if(img){
+  const fit=()=>{
+   const wide=img.naturalWidth>img.naturalHeight*1.15;
+   portal.classList.toggle('is-wide',wide);
+   target?.classList.toggle('is-wide',wide);
+  };
+  if(img.complete)fit();
+  else img.addEventListener('load',fit,{once:true});
+ }
+ el.querySelector('[data-open]')?.addEventListener('click',()=>{
+  const lead=ctx.scene('mo-man')?.querySelector('.lead');
+  if(!ctx.reduced && portal && lead && img){
+   const from=portal.getBoundingClientRect();
+   const to=lead.getBoundingClientRect();
+   if(from.width>0 && to.width>0){
+    const scale=to.width/from.width;
+    portal.style.setProperty('--dx',(to.left+to.width/2-from.left-from.width/2)+'px');
+    portal.style.setProperty('--dy',(to.top+to.height/2-from.top-from.height/2)+'px');
+    portal.style.setProperty('--fit',String(scale));
+   }
+  }
+  ctx.open();
+ },{once:true});
+}
+
 export function buildCeremony(style){
  const relief=style==='relief',paper=relief||style==='popup',vip=style==='hall';
  const art=paper?paperGarden:vip?hall:engraving;
  const base=buildCorrespondence(false,true);
  const byId=Object.fromEntries(base.scenes.map(s=>[s.id,s]));
- const durationMs=paper?1450:vip?1150:850;
- byId.bia.render=ctx=>html`<div class="ed-cover"><div class="ed-front">
-   <p class="ed-kicker">${({'bao-hy':'Báo hỷ','an-hoi':'Lễ ăn hỏi','cam-on':'Lời cảm ơn'})[ctx.kind] || ctx.texts.ceremony || 'Lễ thành hôn'}</p>
-   ${art()}
-   <h1><span>${ctx.names.first}</span><i>&amp;</i><span>${ctx.names.second}</span></h1>
-   <p class="ed-date">${ngayDu(parts(ctx.main?.date || ctx.date))}</p>
-   <p class="ed-to">${ctx.texts.inviteKicker || 'Trân trọng kính mời'} <b>${ctx.guest('Quý khách')}</b></p>
-   <button type="button" data-open>Mở thiệp</button></div></div>`;
+ const durationMs=paper?1450:vip?1080:850;
+ if(vip){
+  byId.bia.render=vipCover;
+  byId.bia.mount=mountVipCover;
+ }else{
+  byId.bia.render=ctx=>html`<div class="ed-cover"><div class="ed-front">
+    <p class="ed-kicker">${({'bao-hy':'Báo hỷ','an-hoi':'Lễ ăn hỏi','cam-on':'Lời cảm ơn'})[ctx.kind] || ctx.texts.ceremony || 'Lễ thành hôn'}</p>
+    ${art()}
+    <h1><span>${ctx.names.first}</span><i>&amp;</i><span>${ctx.names.second}</span></h1>
+    <p class="ed-date">${ngayDu(parts(ctx.main?.date || ctx.date))}</p>
+    <p class="ed-to">${ctx.texts.inviteKicker || 'Trân trọng kính mời'} <b>${ctx.guest('Quý khách')}</b></p>
+    <button type="button" data-open>Mở thiệp</button></div></div>`;
+ }
  const intro=byId['mo-man'].render;
  byId['mo-man'].render=ctx=>html`<div class="entrance">${intro(ctx)}</div>`;
  if(paper){

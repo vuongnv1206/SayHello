@@ -1,4 +1,4 @@
-// Mâm Quả: chân dung đôi mở thiệp, lễ vật gắn với hai gia đình.
+// Mâm Quả: bìa diềm khăn điều ôm ảnh đôi, sớ kết thân đối xứng hai họ & album filmstrip.
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from './hat.js';
 
@@ -7,7 +7,6 @@ const motDong = s => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 const ngayDu = p => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
 const gioCua = iso => { const p = parts(iso); return p && /T\d{2}:/.test(iso) ? (Number(p.mi) ? `${Number(p.h)} giờ ${p.mi}` : `${Number(p.h)} giờ`) : ''; };
 
-// Thứ tự hai người theo thiệp (nhà trai hoặc nhà gái đứng trước)
 const thuTu = ctx => (ctx.data.order === 'bride-first' ? ['bride', 'groom'] : ['groom', 'bride']);
 
 // Mỗi ảnh một chỗ: đầu trang, chú rể, cô dâu, lời cảm ơn lấy ảnh riêng; album chỉ gồm những ảnh còn lại
@@ -22,37 +21,51 @@ function chiaAnh(ctx) {
   const kho = [...new Set(ctx.album)].filter(s => !dung.has(s));
   hero ||= kho.shift() || '';
   if (!thanks && kho.length) thanks = kho.pop();
-  // Nếu chỉ có một ảnh đôi, dùng lại ở lời cảm ơn thay vì tạo album một ảnh.
   if (!thanks && !kho.length) return { hero, groom, bride, thanks: hero, album: [] };
   return { hero, groom, bride, thanks, album: hero ? [...kho, hero] : kho };
 }
 
-// Gia đình của chú rể hoặc cô dâu theo chữ "trai", "gái"; không ghi rõ bên thì theo thứ tự tên
 function giaDinh(ctx, vai) {
   const ben = x => String(x?.side || '').normalize('NFC');
   if (ctx.families.some(x => /trai|gái/i.test(ben(x)))) return ctx.families.find(x => (vai === 'groom' ? /trai/i : /gái/i).test(ben(x))) || null;
   return ctx.families[thuTu(ctx).indexOf(vai)] || null;
 }
 
-/* ---------- Mảnh dùng chung ---------- */
-const art = (ten, cls = '', them = '') => html`<span class="mq-a a-${ten} ${cls}" aria-hidden="true"${them}></span>`;
-const sau = k => html` data-sau="${k}"`;
-// Mọi khối [data-vao] được reveal() của bộ máy diễn lại mỗi lần lướt tới; --thu là thứ tự trễ
-const vao = (kieu, thu = 0) => html` data-vao="${kieu}" style="--thu:${thu}"`;
-const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="mq-tu">${w}</span>`);
-const ten2 = ({ names: n }) => html`<span class="ten lon"><span>${tungTu(n.first)}</span> <i>&amp;</i> <span>${tungTu(n.second)}</span></span>`;
-// Cỡ chữ tên: tên ngắn to, tên dài nhỏ lại và xuống dòng theo từng chữ
-const coTen = ({ names: n }) => Math.max(9, ...[n.first, n.second].map(t => Math.min(doDai(t), Math.max(11, ...String(t).split(/\s+/).map(doDai)))));
-const gau = () => html`<div class="gau" aria-hidden="true"><i></i></div>`;
-const gam = k => html`<span class="nen-gam" aria-hidden="true"${sau(k)}></span>`;
-const tia = () => html`<span class="tia" aria-hidden="true"></span>`;
-const canh = (ben, k) => html`<div class="canh ${ben}" aria-hidden="true"${k ? sau(k) : ''}>${art('canh')}</div>`;
+/* ---------- Họa tiết khắc chỉ vàng mảnh (SVG trung tính, không chèn sticker ảnh chụp) ---------- */
+const diemKhan = () => html`<svg class="mq-veil" viewBox="0 0 280 56" fill="none" aria-hidden="true">
+  <path d="M12 34Q76 4 140 4T268 34Q212 18 140 18T12 34Z" fill="var(--son)" stroke="var(--vang)" stroke-width="1"/>
+  <path d="M36 28Q88 11 140 11T244 28" stroke="var(--vang-sang)" stroke-width=".65" stroke-dasharray="3 3" opacity=".75"/>
+  <path d="M140 2v17M42 29v12M88 21v9M192 21v9M238 29v12" stroke="var(--vang)" stroke-width=".9" opacity=".82"/>
+  <circle cx="140" cy="21" r="3" fill="var(--vang-sang)"/>
+  <circle cx="42" cy="43" r="2.2" fill="var(--vang)"/>
+  <circle cx="238" cy="43" r="2.2" fill="var(--vang)"/>
+</svg>`;
+
+const khanhKetDuyen = () => html`<div class="mq-offering" aria-hidden="true">
+  <span class="mq-thread"></span>
+  <div class="mq-crest">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M32 3L59 32L32 61L5 32Z" stroke-opacity=".68"/>
+      <path d="M32 9L53 32L32 55L11 32Z" stroke-opacity=".35"/>
+      <path d="M14 45Q8 34 15 24Q21 34 14 45ZM50 45Q56 34 49 24Q43 34 50 45Z" stroke-opacity=".5" stroke-width=".85"/>
+    </svg>
+    <b>囍</b>
+  </div>
+  <span class="mq-thread"></span>
+</div>`;
+
 const dauMuc = (nho, to, kieu) => html`
   <header class="dau-muc">
     <p class="nho mq-r"${vao('gian-chu')}>${nho}</p>
     <div class="mq-r"${vao(kieu, 1)}><h2><span>${to}</span></h2></div>
-    <div class="gach mq-r" aria-hidden="true"${vao('keo-gach', 2)}><i></i></div>
+    <div class="gach mq-r" aria-hidden="true"${vao('keo-gach', 2)}><i></i><b class="trien-hy">囍</b><i></i></div>
   </header>`;
+
+const sau = k => html` data-sau="${k}"`;
+const vao = (kieu, thu = 0) => html` data-vao="${kieu}" style="--thu:${thu}"`;
+const tungTu = ten => String(ten).trim().split(/\s+/).map((w, i) => html`${i ? ' ' : ''}<span class="mq-tu">${w}</span>`);
+const ten2 = ({ names: n }) => html`<span class="ten lon"><span>${tungTu(n.first)}</span> <i>&amp;</i> <span>${tungTu(n.second)}</span></span>`;
+const coTen = ({ names: n }) => Math.max(9, ...[n.first, n.second].map(t => Math.min(doDai(t), Math.max(11, ...String(t).split(/\s+/).map(doDai)))));
 const khungAnh = (src, alt, cls) => html`<figure class="khung ${cls}"><div class="long"><img src="${src}" alt="${alt}" loading="lazy"></div></figure>`;
 
 /* ---------- Ngày giờ nơi của buổi chính ---------- */
@@ -77,7 +90,6 @@ function chuBuoi(ctx, e) {
 const dienBuoi = ctx => JSON.stringify(ctx.events.map(e => chuBuoi(ctx, e)));
 const o = (chu, ten, tag = 'span') => (tag === 'b' ? html`<b data-o="${ten}">${chu[ten]}</b>` : html`<span data-o="${ten}">${chu[ten]}</span>`);
 
-// Khách theo nhóm không được mời buổi chính: bìa và màn đầu ghi buổi đầu tiên họ được mời
 function theoNhom(root, ctx) {
   const khung = root.querySelector('[data-buoi]');
   const moi = ctx.group?.events || [];
@@ -109,8 +121,6 @@ function bia(el, ctx) {
   el.querySelectorAll('[data-open], .mq-portrait').forEach(nut => nut.addEventListener('click', mo));
 }
 
-/* ---------- Chuyển động khi lướt ---------- */
-// Các lớp nền, cành và ảnh trôi chậm hơn trang
 function troi(ctx) {
   if (ctx.reduced || typeof requestAnimationFrame !== 'function') return;
   const ds = [...document.querySelectorAll('.theme-mam-qua .sh-scene [data-sau]')].map(x => [x, +x.dataset.sau, x.closest('.khung, .mq-phan')]);
@@ -132,16 +142,152 @@ function troi(ctx) {
   goi();
 }
 
-// Phần nằm ngoài màn hình thì tạm dừng chuyển động lặp cho đỡ tốn máy
 function nghiNgoi(ctx) {
   if (ctx.reduced || typeof IntersectionObserver === 'undefined') return;
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ngoai', !e.isIntersecting)), { rootMargin: '120px' });
   document.querySelectorAll('.theme-mam-qua .mq-phan').forEach(x => io.observe(x));
 }
 
+/* ---------- Album Filmstrip đồng bộ hệ mẫu mới ---------- */
+function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
+  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+  const startAuto = () => {
+    stopAuto();
+    if (ctx.reduced || !visible || paused || !onAutoNext) return;
+    autoTimer = setInterval(() => {
+      if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+      onAutoNext();
+    }, 4200);
+  };
+  const pause = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
+  };
+  const dragEl = (el, isStage = false) => {
+    if (!el) return;
+    let drag = null;
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      pause();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; el.setPointerCapture?.(e.pointerId); el.classList.add('dragging'); }
+      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { moved } = drag;
+      drag = null;
+      el.classList.remove('dragging');
+      if (moved) {
+        suppressUntil = performance.now() + 360;
+        if (isStage) onDragEnd?.();
+      }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('touchstart', pause, { passive: true });
+    el.addEventListener('click', e => {
+      if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  };
+  dragEl(stage, true);
+  dragEl(strip, false);
+  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  stage.addEventListener('mouseleave', () => {
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200); }
+  });
+  if (globalThis.IntersectionObserver) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible) startAuto();
+      else stopAuto();
+    }, { threshold: 0.25 }).observe(stage);
+  }
+  let rafScroll = 0;
+  stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
+  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
+  return { pause };
+}
 
+function mountAlbum(el, ctx) {
+  const stage = el.querySelector('.mq-reel');
+  const thumbsWrap = el.querySelector('.mq-thumbs');
+  const slides = [...el.querySelectorAll('.mq-slide')];
+  const out = el.querySelector('.mq-nav output');
+  if (!stage || slides.length < 2) return;
+  const thumbs = slides.map((fig, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Xem ảnh ' + (i + 1));
+    const srcImg = fig.querySelector('img');
+    const thumb = document.createElement('img');
+    thumb.src = srcImg.getAttribute('src');
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    thumb.draggable = false;
+    btn.append(thumb);
+    thumbsWrap.append(btn);
+    return btn;
+  });
+  let active = -1;
+  const syncUI = idx => {
+    const next = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[active]?.classList.remove('is-active');
+    active = next;
+    slides[active]?.classList.add('is-active');
+    thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+    const sel = thumbs[active];
+    if (sel && thumbsWrap && !thumbsWrap.classList.contains('dragging')) {
+      thumbsWrap.scrollTo({ left: sel.offsetLeft - (thumbsWrap.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'instant' : 'smooth' });
+    }
+    if (out) out.textContent = `${active + 1} / ${slides.length}`;
+  };
+  const jumpTo = (idx, instant = false) => {
+    const targetIdx = (idx + slides.length) % slides.length;
+    const fig = slides[targetIdx];
+    const left = fig.offsetLeft - (stage.clientWidth - fig.offsetWidth) / 2;
+    stage.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced || instant ? 'instant' : 'smooth' });
+    syncUI(targetIdx);
+  };
+  const findNearest = () => {
+    const center = stage.scrollLeft + stage.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    slides.forEach((fig, i) => {
+      const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  };
+  const ctrl = bindFilmstrip(
+    stage,
+    thumbsWrap,
+    () => { const best = findNearest(); if (best !== active) syncUI(best); },
+    () => jumpTo(active + 1),
+    () => jumpTo(findNearest()),
+    ctx,
+  );
+  thumbs.forEach((b, i) => b.addEventListener('click', () => { ctrl.pause(); jumpTo(i); }));
+  el.querySelector('.mq-prev')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active - 1); });
+  el.querySelector('.mq-next')?.addEventListener('click', () => { ctrl.pause(); jumpTo(active + 1); });
+  stage.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    ctrl.pause();
+    jumpTo(active + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  jumpTo(0, true);
+}
+
+/* ---------- Màn đầu ---------- */
 function manDau(ctx) {
-  const { texts: t, main, events, names: n, date } = ctx;
+  const { texts: t, main, events, date } = ctx;
   const chu = chuBuoi(ctx, main);
   const cungNgay = e => e?.lunar && String(e.date).slice(0, 10) === String(date).slice(0, 10);
   const am = (cungNgay(main) ? main : events.find(cungNgay))?.lunar || '';
@@ -161,7 +307,6 @@ function manDau(ctx) {
 }
 
 /* ---------- Hai họ ---------- */
-// Chỉ nối địa điểm nêu rõ một bên. Không suy từ giờ, thứ tự hoặc tên lễ.
 function benNha(e) {
   const noi = String(e.venue || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
   if (/^(?:tư gia |tại )?nhà trai$/.test(noi)) return 'groom';
@@ -178,7 +323,6 @@ function loiTat(e, i) {
   </a>`;
 }
 
-/* ---------- Chú rể, cô dâu: chân dung từng nhà ---------- */
 function nguoi(ctx, vai, src, i) {
   const p = ctx.data[vai] || {};
   const ten = p.full || p.short;
@@ -186,7 +330,7 @@ function nguoi(ctx, vai, src, i) {
   const f = giaDinh(ctx, vai);
   return html`
   <article class="nguoi">
-    ${f ? html`<p class="mq-ben">${f.side || (vai === "groom" ? "Nhà trai" : "Nhà gái")}</p>` : ""}
+    ${f ? html`<p class="mq-ben">${f.side || (vai === 'groom' ? 'Nhà trai' : 'Nhà gái')}</p>` : ''}
     ${src ? html`
     <div class="nguoi-anh mq-r"${vao('chan-dung', i)}>
       ${khungAnh(src, `Ảnh ${nhan.toLowerCase()} ${ten}`, 'vom')}
@@ -221,11 +365,10 @@ function buoi(ctx, e, i, chinh, duong) {
       ${duong ? html`<a class="nut vang" target="_blank" rel="noopener" href="${duong}">Chỉ đường</a>` : ''}
       ${e.gcal ? html`<a class="nut vien" target="_blank" rel="noopener" href="${e.gcal}">Lưu vào lịch</a>` : ''}
     </p>
-    ${ctx.has("rsvp") ? html`<a class="mq-tra-loi" href="#xac-nhan">Xác nhận tham dự ↓</a>` : ""}
+    ${ctx.has('rsvp') ? html`<a class="mq-tra-loi" href="#xac-nhan">Xác nhận tham dự ↓</a>` : ''}
   </div></article></div>`;
 }
 
-/* ---------- Chủ đề: đổi màu gấm nền và sơn son, tráp và hoa giữ nguyên ---------- */
 const bang = (id, name, m) => ({
   id, name, swatch: [m['ngoc'], m['son'], '#f0cd7a'], themeColor: m['ngoc-dem'],
   vars: Object.fromEntries(Object.entries(m).map(([k, v]) => [`--mq-${k}`, v])),
@@ -239,9 +382,9 @@ export default defineTheme({
   tier: 'premium',
   layout: 'scroll',
   voice: 'trang-trong',
-  themeColor: '#051f21',
+  themeColor: '#4a0f0d',
   fonts: 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Gelasio:ital,wght@0,400..700;1,400..600&display=swap',
-  tagline: 'Chân dung đôi trên nền son, lời mời của hai gia đình và lịch đón khách từng nhà.',
+  tagline: 'Bìa khăn điều ôm ảnh đôi, sớ kết thân đối xứng hai họ và dải album ảnh cưới.',
   gateMs: 700,
   moment: {
     id: 'mo-chan-dung',
@@ -277,8 +420,6 @@ export default defineTheme({
       thanks: 'đã dành thời gian chung vui. Hẹn gặp nhau bên mâm trầu, chén rượu hồng.',
     },
   },
-
-  // Thiệp báo hỷ: cùng bìa và hình, lời mời đổi thành lời báo tin
   announce: {
     texts: {
       moiCuoi: 'Thiệp báo hỷ',
@@ -288,8 +429,6 @@ export default defineTheme({
     },
     drop: ['thoi-gian'],
   },
-
-  // Thiệp ăn hỏi: mời dự lễ ăn hỏi, chưa có hồi âm và mừng cưới
   engagement: {
     texts: {
       moiCuoi: 'Thiệp ăn hỏi',
@@ -301,8 +440,6 @@ export default defineTheme({
     },
     drop: [],
   },
-
-  // Thiệp cảm ơn: gửi sau ngày cưới, còn ảnh, lời cảm ơn và sổ lời chúc
   thankyou: {
     texts: {
       moiCuoi: 'Thiệp cảm ơn',
@@ -314,7 +451,7 @@ export default defineTheme({
   },
 
   scenes: [
-    /* ===== 1. Bìa chân dung ===== */
+    /* ===== 1. Bìa khung khánh & diềm khăn điều ===== */
     {
       id: 'bia', kind: 'gate',
       render: ctx => {
@@ -323,23 +460,28 @@ export default defineTheme({
         const chu = chuBuoi(ctx, main);
         return html`
         <div class="mq-bia" data-chinh="${events.indexOf(main)}" data-buoi="${dienBuoi(ctx)}">
-          <header class="b-dau">
-            <p class="nho">${t.moiCuoi}</p>
-            <h2 style="--dai:${coTen(ctx)}">${ten2(ctx)}</h2>
-            <p class="b-ngay"><span>${o(chu, 'thu')}</span>${o(chu, 'cham', 'b')}</p>
-          </header>
-          <div class="b-san">
-            ${hero ? html`<button type="button" class="mq-portrait" aria-label="Mở thiệp của ${ctx.names.first} và ${ctx.names.second}">
-              <img src="${hero}" alt="" fetchpriority="high">
-            </button>` : html`<span class="mq-monogram" aria-hidden="true">囍</span>`}
-          </div>
-          <div class="b-chan">
-            <p class="b-moi">${t.inviteKicker}</p>
-            <p class="b-khach">${ctx.guest('Quý khách')}</p>
-            ${ctx.kind === 'cam-on' ? '' : html`<p class="b-noi">${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}</p>`}
-            <div class="b-nut">
-              <button type="button" class="nut vang dai" data-open data-ritual>Mở thiệp</button>
-              <button type="button" class="nut chu" data-skip>Xem thiệp ngay</button>
+          <div class="mq-bia-in">
+            <header class="b-dau">
+              <p class="nho">${t.moiCuoi}</p>
+              <h2 style="--dai:${coTen(ctx)}">${ten2(ctx)}</h2>
+              <p class="b-ngay"><span>${o(chu, 'thu')}</span>${o(chu, 'cham', 'b')}</p>
+            </header>
+            <div class="b-san">
+              <div class="mq-stage">
+                ${diemKhan()}
+                ${hero ? html`<button type="button" class="mq-portrait" aria-label="Mở thiệp của ${ctx.names.first} và ${ctx.names.second}">
+                  <img src="${hero}" alt="" fetchpriority="high">
+                </button>` : html`<div class="mq-monogram" aria-hidden="true"><span>囍</span></div>`}
+              </div>
+            </div>
+            <div class="b-chan">
+              <p class="b-moi">${t.inviteKicker}</p>
+              <p class="b-khach">${ctx.guest('Quý khách')}</p>
+              ${ctx.kind === 'cam-on' ? '' : html`<p class="b-noi">${o(chu, 'buoi')} ${o(chu, 'gio')} · ${o(chu, 'noi')} ${o(chu, 'tp')}</p>`}
+              <div class="b-nut">
+                <button type="button" class="nut vang dai" data-open data-ritual>Mở thiệp</button>
+                <button type="button" class="nut chu" data-skip>Xem thiệp ngay</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -369,45 +511,51 @@ export default defineTheme({
       },
     },
 
+    /* ===== 3. Lộ trình đón khách ===== */
     {
       id: 'lich-moi', label: 'Lịch đón khách', when: ctx => ctx.events.length > 1,
       render: ctx => html`<nav class="mq-lich-moi" aria-label="Lịch đón khách">
-        <h2>Lịch đón khách</h2>
-        ${ctx.events.map(loiTat)}
+        <div class="mq-lich-in">
+          <p class="nho">Lộ trình nghi lễ</p>
+          <h2>Lịch đón khách</h2>
+          <div class="mq-route-list">${ctx.events.map(loiTat)}</div>
+        </div>
       </nav>`,
     },
 
-    /* ===== 4. Chú rể và cô dâu ===== */
+    /* ===== 4. Sớ kết thân hai họ & Nhịp cầu trao duyên ===== */
     {
       id: 'hai-nguoi', label: 'Chú rể và cô dâu',
       render: ctx => {
         const anh = chiaAnh(ctx);
+        const [dau, sauVai] = thuTu(ctx);
         return html`
         <div class="mq-phan nga">
-          <div class="mq-offering" aria-hidden="true"></div>
-          ${dauMuc(ctx.families.length > 1 ? 'Hai họ nên duyên' : 'Đôi uyên ương', thuTu(ctx)[0] === 'groom' ? 'Chú rể và cô dâu' : 'Cô dâu và chú rể', 'hoa-no')}
-          <div class="doi">${thuTu(ctx).map((v, i) => nguoi(ctx, v, anh[v], i))}</div>
+          ${dauMuc(ctx.families.length > 1 ? 'Hai họ nên duyên' : 'Đôi uyên ương', dau === 'groom' ? 'Chú rể và cô dâu' : 'Cô dâu và chú rể', 'hoa-no')}
+          <div class="doi">
+            ${nguoi(ctx, dau, anh[dau], 0)}
+            ${khanhKetDuyen()}
+            ${nguoi(ctx, sauVai, anh[sauVai], 1)}
+          </div>
         </div>`;
       },
     },
 
-    /* ===== 5. Thời gian và địa điểm ===== */
+    /* ===== 5. Thời gian và địa điểm trên giấy dó sáng ===== */
     {
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map', 'countdown'],
       render: ctx => {
         const { events, places, date, city, main } = ctx;
         const duong = e => places.find(p => p.address && p.address === e.address)?.url
           || (e.address || e.venue ? mapUrl({ address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') }) : '');
-        // Thiệp chưa khai buổi lễ nào: một thẻ ghi ngày cưới
         const ds = events.length ? events : [{ title: 'Lễ thành hôn', date, venue: city }];
         const chinh = events.length ? events.indexOf(main) : 0;
         return html`
-        <div class="mq-phan ngoc">
-          ${gau()}${gam(0.1)}
+        <div class="mq-phan nga mq-lich-le">
           ${dauMuc('Ngày lành tháng tốt', 'Thời gian và địa điểm', 'tha-xuong')}
           <div class="tg">
             <div class="tg-lich" data-ev="${chinh}">
-              <div class="lich mq-r"${vao('lat-lich')}><div>${calendar(ctx)}${art('bong-cuc', 'goc')}</div></div>
+              <div class="lich mq-r"${vao('lat-lich')}><div>${calendar(ctx)}</div></div>
               <div class="dem-nguoc mq-r"${vao('noi-len', 1)}>${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>
             </div>
             <div class="cac-buoi">${ds.map((e, i) => buoi(ctx, e, i, i === chinh, events.length ? duong(e) : ''))}</div>
@@ -416,30 +564,37 @@ export default defineTheme({
       },
     },
 
-    /* ===== 6. Album: mỗi khung nhìn một ảnh ===== */
+    /* ===== 6. Album Filmstrip đồng bộ ===== */
     {
       id: 'album', label: 'Album ảnh cưới', provides: ['album'], when: ctx => chiaAnh(ctx).album.length > 0,
-      render: ctx => html`
-      <div class="mq-phan son">
-        ${gau()}${tia()}
-        ${dauMuc('Kỷ niệm', 'Album ảnh cưới', 'viet')}
-        <div class="album">${chiaAnh(ctx).album.map((src, i) => {
-          const chu = ctx.captions[ctx.album.indexOf(src)];
-          return html`
-          <div class="tam mq-r"${vao(i % 2 ? 'xoe-phai' : 'xoe-trai')}>
-            <figure>${khungAnh(src, `Ảnh cưới ${i + 1}`, 'vuong')}${chu ? html`<figcaption>${chu}</figcaption>` : ''}</figure>
-            ${art(i % 2 ? 'bong-dao' : 'bong-do', 'ghim')}
-          </div>`;
-        })}</div>
-      </div>`,
+      render: ctx => {
+        const ds = chiaAnh(ctx).album;
+        return html`
+        <div class="mq-phan son mq-album-sec">
+          ${dauMuc('Kỷ niệm', 'Album ảnh cưới', 'viet')}
+          <div class="mq-reel" data-album-layout="editorial" tabindex="0" aria-label="Album ảnh cưới">
+            ${ds.map((src, i) => {
+              const chu = ctx.captions[ctx.album.indexOf(src)];
+              return html`<figure class="mq-slide"><img src="${src}" alt="${chu || `Ảnh cưới ${i + 1}`}" loading="lazy">${chu ? html`<figcaption>${chu}</figcaption>` : ''}</figure>`;
+            })}
+          </div>
+          ${ds.length > 1 ? html`
+            <div class="mq-thumbs" data-no-zoom aria-label="Chọn ảnh cưới"></div>
+            <div class="mq-nav" data-no-zoom>
+              <button type="button" class="mq-prev" aria-label="Ảnh trước">‹</button>
+              <output aria-live="polite">1 / ${ds.length}</output>
+              <button type="button" class="mq-next" aria-label="Ảnh sau">›</button>
+            </div>` : ''}
+        </div>`;
+      },
+      mount: mountAlbum,
     },
 
     /* ===== 7. Xác nhận tham dự ===== */
     {
       id: 'xac-nhan', label: 'Xác nhận tham dự', provides: ['rsvp'],
       render: ctx => html`
-      <div class="mq-phan ngoc">
-        ${gau()}${canh('phai', 0.16)}
+      <div class="mq-phan nga mq-rsvp-sec">
         ${dauMuc('Hồi âm', 'Xác nhận tham dự', 'hoa-no')}
         <div class="ha">
           <div class="ha-to"><div class="phieu">
@@ -454,8 +609,7 @@ export default defineTheme({
     {
       id: 'mung-cuoi', label: 'Mừng cưới', provides: ['gift'], when: ctx => ctx.has('gift'),
       render: ({ accounts, texts: t }) => html`
-      <div class="mq-phan son">
-        ${gau()}${gam(0.1)}
+      <div class="mq-phan son mq-gift-sec">
         ${dauMuc('Hai gia đình', 'Mừng cưới', 'viet')}
         <p class="loi mq-r"${vao('noi-len')}>${t.giftLead}</p>
         <div class="accounts">${accounts.map(a => {
@@ -478,7 +632,6 @@ export default defineTheme({
       id: 'loi-chuc', label: 'Sổ lời chúc', provides: ['guestbook'],
       render: ctx => html`
       <div class="mq-phan nga">
-        ${gau()}${canh('phai', 0.14)}
         ${dauMuc('Gửi đôi uyên ương', 'Sổ lời chúc', 'hoa-no')}
         <div class="so-chuc">
           <div class="mq-r"${vao('noi-len')}><div class="phieu">${wishForm(ctx, { submit: 'Gửi lời chúc' })}</div></div>
@@ -495,7 +648,6 @@ export default defineTheme({
         const { thanks } = chiaAnh(ctx);
         return html`
         <div class="mq-phan dem mq-cam-on">
-          ${gau()}${tia()}
           <div class="co${thanks ? '' : ' khong-anh'}">
             ${thanks ? html`<div class="co-anh mq-r"${vao('chan-dung')}>${khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'vom')}</div>` : ''}
             <div class="co-chu">

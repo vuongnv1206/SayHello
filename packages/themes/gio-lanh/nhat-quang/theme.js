@@ -2,14 +2,23 @@ import { html, br, parts, mapUrl, qrUrl, wishForm, wishList, reveal, ambient, ca
 import original from '../vip.js';
 import { cacLe, buoiMoi, chiaAnh, gocCung, gioPhut } from '../theme.js';
 
-function bindFilmstrip(stage, strip, onActiveChange, ctx) {
-  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, suppressUntil = 0;
+function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
+  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+  const startAuto = () => {
+    stopAuto();
+    if (ctx.reduced || !visible || paused || !onAutoNext) return;
+    autoTimer = setInterval(() => {
+      if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+      onAutoNext();
+    }, 4200);
+  };
   const pause = () => {
     paused = true;
     clearTimeout(resumeTimer);
-    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 2800);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
   };
-  const dragEl = el => {
+  const dragEl = (el, isStage = false) => {
     if (!el) return;
     let drag = null;
     el.addEventListener('dragstart', e => e.preventDefault());
@@ -29,7 +38,10 @@ function bindFilmstrip(stage, strip, onActiveChange, ctx) {
       const { moved } = drag;
       drag = null;
       el.classList.remove('dragging');
-      if (moved) suppressUntil = performance.now() + 360;
+      if (moved) {
+        suppressUntil = performance.now() + 360;
+        if (isStage) onDragEnd?.();
+      }
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -38,36 +50,22 @@ function bindFilmstrip(stage, strip, onActiveChange, ctx) {
       if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   };
-  dragEl(stage);
-  dragEl(strip);
+  dragEl(stage, true);
+  dragEl(strip, false);
   stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
   stage.addEventListener('mouseleave', () => {
-    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200); }
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200); }
   });
-  const tick = now => {
-    raf = requestAnimationFrame(tick);
-    if (!last) last = now;
-    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
-    last = now;
-    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
-    const max = stage.scrollWidth - stage.clientWidth;
-    if (max <= 4) return;
-    carry += 0.45 * dt;
-    if (carry >= 1) {
-      const step = Math.floor(carry);
-      carry -= step;
-      stage.scrollLeft = stage.scrollLeft + step >= max - 1 ? 0 : stage.scrollLeft + step;
-    }
-  };
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') { last = performance.now(); raf = requestAnimationFrame(tick); }
+      if (visible) startAuto();
+      else stopAuto();
     }, { threshold: 0.25 }).observe(stage);
   }
   let rafScroll = 0;
   stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
-  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; cancelAnimationFrame(raf); raf = 0; } });
+  ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
   return { pause };
 }
 
@@ -109,18 +107,19 @@ function gate(ctx) {
     </div>
     <div class="portal">
       <svg class="astrolabe" viewBox="0 0 240 280" fill="none" aria-hidden="true">
-        <path d="M22 272V120A98 98 0 0 1 218 120V272" stroke="currentColor" stroke-width=".9" stroke-opacity=".55"/>
+        <path d="M22 272V120A98 98 0 0 1 218 120V272" stroke="currentColor" stroke-width=".9" stroke-opacity=".58"/>
         <path d="M32 272V120A88 88 0 0 1 208 120V272" stroke="currentColor" stroke-width=".5" stroke-opacity=".35"/>
         ${Array.from({length:13},(_,i)=>{
           const a = Math.PI + (i/12)*Math.PI;
           const x1 = (120 + 98*Math.cos(a)).toFixed(1), y1 = (120 + 98*Math.sin(a)).toFixed(1);
           const r2 = i%3===0 ? 108 : 103;
           const x2 = (120 + r2*Math.cos(a)).toFixed(1), y2 = (120 + r2*Math.sin(a)).toFixed(1);
-          return html`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${i%3===0 ? 1.2 : .65}" stroke-opacity=".7"/>`;
+          return html`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${i%3===0 ? 1.2 : .65}" stroke-opacity=".72"/>`;
         })}
+        <circle class="sun-pin" cx="120" cy="22" r="5" fill="currentColor"/>
+        <circle cx="120" cy="22" r="10" stroke="currentColor" stroke-width=".75" stroke-opacity=".42"/>
       </svg>
       ${hero ? html`<img src="${hero}" alt="${ctx.names.pair}" fetchpriority="high">` : sky(ctx)}
-      <span class="orbit" aria-hidden="true"></span>
     </div>
     <h1>${pair(ctx)}</h1>
     ${cacLe(ctx).map(({e,i,chinh})=>html`<time data-ev="${i}"${chinh ? html` data-chinh` : ''}>${day(e.date)}</time>`)}
@@ -238,22 +237,44 @@ function mountAlbum(el,ctx) {
     return;
   }
   let current=-1;
+  const figures = [...reel.children];
   const select = index => {
     if(index===current)return;
+    figures[current]?.classList.remove('is-active');
     current=index;
+    figures[current]?.classList.add('is-active');
     thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
     const strip = el.querySelector('.proofs'), active = thumbs[index];
     el.querySelector('output').textContent=(index+1)+' / '+thumbs.length;
     if(active) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
-  };
-  const jump = i => reel.scrollTo({left:reel.children[i].offsetLeft-reel.children[0].offsetLeft,behavior:ctx.reduced?'instant':'smooth'});
-  const strip = el.querySelector('.proofs');
-  const ctrl = bindFilmstrip(reel, strip, () => {
-    const step=reel.children[1]?.offsetLeft-reel.children[0].offsetLeft;
-    const fraction = reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth);
+    const fraction = thumbs.length > 1 ? index / (thumbs.length - 1) : 0;
     el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
-    if(step)select(Math.max(0,Math.min(thumbs.length-1,Math.round(reel.scrollLeft/step))));
-  }, ctx);
+  };
+  const findNearest = () => {
+    const center = reel.scrollLeft + reel.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    figures.forEach((fig, i) => {
+      const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  };
+  const jump = (i, instant = false) => {
+    const target = (i + figures.length) % figures.length;
+    const fig = figures[target];
+    const left = fig.offsetLeft - (reel.clientWidth - fig.offsetWidth) / 2;
+    reel.scrollTo({left:Math.max(0, left),behavior:ctx.reduced || instant?'instant':'smooth'});
+    select(target);
+  };
+  const strip = el.querySelector('.proofs');
+  const ctrl = bindFilmstrip(
+    reel,
+    strip,
+    () => select(findNearest()),
+    () => jump(current + 1),
+    () => jump(findNearest()),
+    ctx,
+  );
   thumbs.forEach((btn,i)=>btn.onclick=()=>{ ctrl.pause(); jump(i); });
   reel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
@@ -262,7 +283,7 @@ function mountAlbum(el,ctx) {
     const i=thumbs.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
     jump(Math.max(0, Math.min(thumbs.length-1, i+(e.key==='ArrowRight'?1:-1))));
   });
-  select(0);
+  jump(0, true);
 }
 function closing(ctx) {
   return html`<div class="evening">
@@ -303,13 +324,13 @@ function wishes(ctx) {
 const replace = (id,render,mount=lift) => ({...scenes[id],render,mount});
 export default {
   ...original, id:'gio-lanh-nhat-quang', name:'Giờ Lành VIP · Nhật Quang',
-  tagline:'Cung mặt trời theo từng buổi lễ, từ lời mời đến lời hẹn cuối.', fonts:'', gateMs:1350, moment:{...original.moment,id:'solar-arc',durationMs:1320},
+  tagline:'Cung mặt trời theo từng buổi lễ, từ lời mời đến lời hẹn cuối.', fonts:'', gateMs:1120, moment:{...original.moment,id:'solar-arc',durationMs:1120},
   scenes:[
     replace('bia',gate,mountGate),
     replace('thoi-gian',timetable,mountTime),
     replace('mo-dau',opening,(el,ctx)=>{
       lift(el,ctx);
-      ambient(ctx,{shape:'canh',colors:['#cd874e','#dca469'],count:5,size:.6});
+      ambient(ctx,{shape:'canh',colors:['#e3a068','#f0c189'],count:16,size:.95});
     }),
     scenes['hai-nguoi'],
     {id:'anh-chung',kind:'content',provides:[],label:'Ảnh đôi',

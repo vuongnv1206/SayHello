@@ -14,6 +14,45 @@ Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 P
 
 Đợt kiểm tra vừa qua có 313 kiểm thử đạt và build thành công. Đã thử Chromium với ảnh minh họa, tên dài, hai buổi và nhóm khách riêng. Còn thiếu xác nhận trên Safari iOS, Zalo, ảnh khách thật và thanh toán thực tế.
 
+### Cập nhật cục bộ chưa commit · Làm lại bìa Lễ Đường VIP (`le-duong-vip`)
+
+- Đã thay bìa vector không ảnh cũ bằng bìa phối cảnh 3 lớp vòm cuốn khắc chỉ vàng ôm khung ảnh vòm đôi uyên ương (`packages/standard-kit/src/layouts/ceremony.js`, `packages/standard-kit/src/layouts/hall.css`), đồng bộ engine (`apps/web/public/_e/`) và cập nhật poster `apps/web/public/posters/le-duong-vip.jpg`. Giữ nguyên phần thân `le-duong-vip`, `le-duong-premium` và `thiep-noi-anh-vip`. Chi tiết 3 hướng và chuyển cảnh xem [CEREMONY-STORYBOARD.md](CEREMONY-STORYBOARD.md).
+- Kiểm chứng Chromium (`tests/theme-review.mjs`, `tests/audit30.mjs after le-duong-vip`, ảnh biên thiếu ảnh/tên dài/chuỗi khung hình mở): `320×568` tên dài không tràn ngang (`btnBottom: 510 <= 568`), `390×844` và `1440×900` đạt cả 3 bảng màu (`dusk`, `river`, `wine`), `audit30` báo `le-duong-vip 9 2 2 false 0 0`. Đã chỉnh lại tỷ lệ thu phóng và độ mờ giao thoa của `.hall-portal` sau lượt soi khung hình `t=820ms` để hết vệt khung dư dưới chữ lời mời.
+- Bộ kiểm thử chuẩn (`node --test ...`): `312/313` đạt; 1 lỗi có sẵn từ commit `1159d35` tại `tests/catalog.test.mjs:32` do tiêu đề `docs/TEMPLATES-AND-TOPICS.md` đổi chuỗi (chưa sửa vì ngoài phạm vi đợt này). Chưa kiểm chứng Safari iOS, Zalo WebView và ảnh khách thật; các thay đổi mới chỉ ở máy cục bộ (chưa commit/push).
+
+### Cập nhật cục bộ chưa commit · Làm lại bìa & đồng bộ Album Đầm Sen (`dam-sen-v2`)
+
+- **Định hướng theo phản hồi chủ dự án:** Đặt ảnh đôi uyên ương làm trung tâm để tôn đám cưới thật, giảm đầm sen xuống làm phụ kiện/điểm nhấn tinh tế, đồng bộ album theo chuẩn filmstrip vuốt ngang 8 ảnh. Giữ nguyên mã lưu trữ `dam-sen` phục vụ thiệp đã phát hành.
+- **Ba hướng bìa đã so:** (1) nền xanh hồ đậm + khung chữ nhật chữ lồng (loại vì trùng `da-yen`, `son-mai-vip`); (2) đặt ảnh đè lên tranh thuyền sen `dam-sen.webp` (loại vì rối nền, lấn ảnh khách); (3) **tờ giấy dó sương mai sáng ấm viền chỉ kép, khung ảnh vòm ôm ảnh đôi & nhành sen màu nước `art/sen-mau-nuoc.webp` cài nhẹ góc chân khung** (chọn).
+- **Đã sửa:** `packages/themes/dam-sen/v2.js`, `packages/themes/dam-sen/v2.css`, `packages/themes/dam-sen/v2.json` (album demo 8 ảnh + `hero` + `thanks`), thêm chặn an toàn `if (!water) return;` trong `packages/themes/dam-sen/mat-ho.js`, đồng bộ engine và cập nhật poster `apps/web/public/posters/dam-sen-v2.jpg` + `packages/themes/dam-sen/v2-cover.jpg`.
+- **Chi tiết chính:**
+  - Phân bổ ảnh `curate(c)` không trùng lặp (SSR mỗi ảnh xuất hiện đúng 1 lần); thiếu ảnh hiển thị chữ lồng (monogram) trong khung vòm kèm nhành sen nhẹ; giờ lễ theo nhóm khách (`?n=...`) ẩn ở `bao-hy`/`cam-on`; tên dài tự thu cỡ `.long-pair`.
+  - Bỏ các mảng tranh phong cảnh lớn `dam-sen.webp` (`.water`, `.dusk`, `.night`), `art/canh-dam.webp` và `art/lieu.webp`; ưu tiên nền giấy sáng ấm, thẻ hồi âm/sổ lời chúc tương phản rõ, giữ cụm đèn sen mừng cưới trên dải xanh hồ trầm, thêm ảnh kết `.close-photo` ở phần cảm ơn.
+  - Thay lưới `.prints` bằng **Album Filmstrip 8 ảnh** (`bindFilmstrip`): slide `4/3` căn giữa (`is-active`), dải thumbnail `54×54px` chọn thẳng, nút `‹ 1 / 8 ›`, kéo/vuốt 1:1, phím mũi tên, tự chuyển mỗi `4.2s` (dừng khi chạm/hover/giảm chuyển động) và chạm mở `dialog.sh-xem`.
+- **Kiểm chứng Chromium & tự động:**
+  - Sau lượt soi đầu, đã dời `.lotus-sprig` ra ngoài mép phải chân khung (`right: -46px; bottom: -18px;`) để cánh hoa sen màu nước nằm trọn trên nền giấy kem thay vì bị hòa tối vào vạt áo dài xanh đậm.
+  - `320×568` tên dài (`?fixture=long`): `overflow: 0`, `btnBottom: 529 <= 568`, `sprigRight: 278 <= 320`.
+  - `390×844` (thiếu ảnh, nhóm khách một lễ) và `1440×900`: cân đối, không cắt chữ; `album`: 8 slide, 8 thumbnail, bấm thumbnail 3 cập nhật `3 / 8`, chạm ảnh mở `dialog.sh-xem` (`viewerOpen: 1`).
+  - `tests/audit30.mjs after dam-sen-v2`: `dam-sen-v2 8 2 0 false 0 0`.
+  - `node --test packages/themes/dam-sen/test/*.test.js tests/editions.test.mjs packages/standard-kit/test/*.test.js packages/engine/test/*.test.js`: **`208/208` đạt**.
+- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Toàn bộ thay đổi hiện mới chỉ ở máy cục bộ (chưa commit/push).
+
+### Cập nhật cục bộ chưa commit · Bỏ sticker tròn & thiết kế lại cấu trúc Mâm Quả (`mam-qua`)
+
+- **Phản hồi từ ảnh chụp chủ dự án:** Hình tròn `82px` (`.mq-offering`) cắt từ ảnh ghép `art/atelier.webp` đặt trên tiêu đề `"Hai họ nên duyên / Chú rể và cô dâu"` thiếu tinh tế; nền giấy có vệt xước xám (`art/gam.webp` lọc `sepia`). Nếu chỉ thay một hình vật thể dán vào bố cục cũ thì chủ đề quá đơn sơ.
+- **Ba hướng đã so:** (1) thay bằng dãy icon mâm tráp (loại vì vẫn là dán sticker và dễ sai số tráp vùng miền); (2) đưa tranh mâm quả lớn quay lại che bìa (loại vì mất ảnh đôi); (3) **Thiệp Hồng Khăn Điều & Sớ Kết Thân Đối Xứng Hai Họ** (chọn).
+- **Đã sửa:** `packages/themes/mam-qua/theme.js`, `packages/themes/mam-qua/theme.css`, `packages/themes/mam-qua/test/contract.test.js` (chỉ đổi dòng 45 sang khóa hồi quy `assert.doesNotMatch(css, /\.mq-offering[^}]*atelier\.webp/)`), đồng bộ engine và cập nhật poster `apps/web/public/posters/mam-qua.jpg`.
+- **Chi tiết chính:**
+  - **Bìa khung khánh & diềm khăn điều (`#bia`)**: giữ ảnh đôi là trung tâm trong vòm `.mq-portrait`, thêm diềm lụa khăn điều SVG khắc chỉ vàng `diemKhan()` ôm đỉnh vòm (vén nhẹ lên trên khi mở `620ms`, vẫn giữ nút `Mở thiệp` và `Xem thiệp ngay`); thiếu ảnh rơi về chữ lồng `囍` trong vòm chỉ vàng.
+  - **Sớ Kết Thân Hai Họ & Khánh Kết Duyên (`#hai-nguoi`)**: xóa hẳn hình tròn cắt từ `atelier.webp` và lớp nền xước `gam.webp`; hai gia đình Nhà Trai / Nhà Gái là hai tấm thiệp gia lễ đối xứng kèm lối tắt giờ lễ tại tư gia, nối liền bằng trục chỉ vàng & ấn khánh vector `khanhKetDuyen()` (`囍` + đôi lá trầu cau nét mảnh, không dùng `<img>`) — dọc trên mobile, ngang 3 cột (`1fr 104px 1fr`, `gap: 0`) trên desktop `>= 900px`.
+  - **Giấy dó sáng & Album Filmstrip đồng bộ**: bỏ `.gau`, `.canh`, `bong-cuc`/`bong-dao`/`bong-do`; chuyển `#thoi-gian` và `#xac-nhan` sang giấy dó sáng dễ đọc; thay cột ảnh nghiêng ở `#album` bằng **Album Filmstrip** (slide `4/3` bo góc `6px`, dải thumbnail `54×54px` dựng phía client để giữ SSR không trùng ảnh, nút `‹ 1 / N ›`, kéo/vuốt 1:1, tự chuyển `4.2s`, chạm mở `dialog.sh-xem`).
+- **Kiểm chứng Chromium & tự động:**
+  - `apps/web/public/posters/mam-qua.jpg`, `320×568` tên dài (`overflow: 0`, `btnBottom: 529`, `skipBottom: 565 <= 568`), `390×844` (3 bảng màu `ngoc-son`, `lam-trieu`, `luc-tram`, thiếu ảnh monogram `囍`, cận cảnh `#hai-nguoi`), `960×900` và `1440×900` (`overflow: 0`, đã nới cột giữa `104px` + `gap: 0` để sợi chỉ vàng chạm kín hai thẻ gia đình).
+  - Album Filmstrip: `slideCount: 5`, `thumbCount: 5`, bấm thumbnail 3 cập nhật `3 / 5`, chạm ảnh mở `dialog.sh-xem` (`viewerOpen: 1`).
+  - `tests/audit30.mjs after mam-qua`: `mam-qua 9 2 2 false 0 0`.
+  - `node --test packages/themes/mam-qua/test/*.test.js packages/engine/test/*.test.js packages/standard-kit/test/*.test.js tests/editions.test.mjs`: **`206/206` đạt**.
+- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Toàn bộ thay đổi hiện mới chỉ ở máy cục bộ (chưa commit/push).
+
 ## Việc tiếp theo
 
 1. [Kiểm tra trên thiết bị thật và xác nhận migration](TASKS.md). Ưu tiên ảnh ngang đông người ở Hoa Ép, lịch nhiều ngày và chia sẻ cho từng nhóm khách.

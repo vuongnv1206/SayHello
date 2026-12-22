@@ -88,6 +88,7 @@ function waterGate(scene){
     scene.mount(el,c);
     const water=el.querySelector('.water');
     const open=el.querySelector('[data-open]');
+    if(!water)return;
     water.addEventListener('pointerup',e=>{
       if(c.reduced)return;
       const rect=water.getBoundingClientRect();

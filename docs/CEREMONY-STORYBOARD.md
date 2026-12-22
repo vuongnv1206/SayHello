@@ -41,3 +41,16 @@ Giữ mã thiep-noi-vip cho bản hoa giấy. Mã thiep-noi-anh-vip chỉ có tr
 Sau khi chạy node apps/web/scripts/sync-engine.mjs, đặt REVIEW_PORT=46044 và chạy node tests/theme-review.mjs --serve thiep-noi-anh-vip thiep-noi-vip. Mở /demo/thiep-noi-anh-vip/. Thêm ?fixture=common để đối chiếu nội bộ trên bộ ảnh Giấy Ngà.
 
 Tự đánh giá trên Chromium. Đã thu nhỏ bìa khi hai tên dài ở 320×568, tránh viền cắt ngang mặt, bỏ ảnh cổng ở lời cảm ơn và giảm nền trống khi album có ảnh ngang. Cần xác nhận thêm độ mượt WebView, cách cắt với ảnh thật có mặt ở rìa và độ khác biệt của phần biểu mẫu. Chưa đưa vào danh mục bán.
+
+## Làm lại bìa Lễ Đường VIP (`le-duong-vip`)
+
+Đưa ảnh đôi uyên ương (`hero`) trở thành nhân vật chính ngay trên bìa thay cho hình minh họa vector `.nave` phẳng cũ, đồng bộ ngôn ngữ thiệp viền chỉ vàng kép (`border-radius: 6px`) và nút mở vàng champagne của hệ VIP. Giữ nguyên phần thân `le-duong-vip` (kể cả `hall()` dùng cho `.scene-art` ở lịch lễ và lời cảm ơn), không dùng tranh AI phủ kín bìa và giữ hình học trung tính về tôn giáo.
+
+Ba hướng đã so trước khi sửa:
+1. Khung ảnh chữ nhật viền kem + huy hiệu chữ lồng (loại vì trùng bố cục với `da-yen` và `son-mai-vip`).
+2. Một khung ảnh vòm đơn + cung vạch tia bao ngoài (loại vì trùng `gio-lanh-nhat-quang` và quá gần `le-duong` Standard).
+3. **Đại sảnh vòm cuốn phối cảnh 3 lớp ôm khung ảnh vòm đôi uyên ương** (chọn): 3 tầng `<svg>` vòm cuốn khắc chỉ vàng mảnh (`arch-0/1/2` với thức cột mảnh, khóa vòm hình học và đường sàn phối cảnh) xếp theo chiều sâu trục Z bao quanh `.hall-portal` (`4:5`, viền giấy ngà `#fffaf1` + chỉ vàng `#e9ce98`). Đỉnh bìa hiện nhãn nghi lễ và giờ lễ chính theo nhóm khách (`?n=...`); thiếu ảnh (`?fixture=empty`) rơi về khung vòm sáng khắc chữ lồng đôi uyên ương; tên dài (`> 26` ký tự) tự thu cỡ với `.long-pair`.
+
+Chuyển cảnh mở (`1150ms`, `gateMs: 1190ms`): chữ và khung kép mờ đi (`320ms`), 3 tầng vòm tiến mở theo trục Z tạo cảm giác bước qua đại sảnh, đồng thời `.hall-portal` đo vị trí thực (`getBoundingClientRect()`) của `.entrance .ed-intro .lead` để bay thu phóng khớp mượt vào cảnh lời mời (scale `Math.min(to.width/from.width, to.height/from.height)`, mờ giao thoa từ `68% → 92%` để tránh lộ viền khung dưới chữ). Chế độ `?tier=lite` / `prefers-reduced-motion: reduce` và `?open=1` giữ bìa tĩnh và mở tức thì.
+
+Đã kiểm tra trên Chromium ở `320×568` (tên thường và tên dài), `390×844` (3 bảng màu `dusk`, `river`, `wine`, thiếu ảnh, nhóm khách một lễ và chuỗi khung hình mở `t=0/420/820/1250ms`), `1440×900` (bố cục desktop 2 cột lúc mở), không hồi quy `le-duong-premium` và `thiep-noi-anh-vip`. Chưa kiểm chứng trên Safari iOS, Zalo WebView và ảnh cưới thật.

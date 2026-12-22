@@ -13,7 +13,8 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .sh-scene :is(p,h2,h3,figure),.sun-cover :is(h1,p){margin:0}
 .sh-scene h2,.sun-cover h1,.gl-ten-rieng,.evening h3,.dedication h3{font:400 clamp(36px,9vw,56px)/1.1 Sun,Georgia,serif;text-wrap:balance}
 .sh-scene h2{margin-bottom:24px}
-.sh-gate{background:radial-gradient(ellipse at 50% 28%,color-mix(in srgb,var(--sky) 46%,var(--night)),var(--night) 72%);color:var(--paper);overflow:auto}
+.sh-gate{background:transparent;color:var(--paper);overflow:auto;isolation:isolate}
+.sh-gate::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 28%,color-mix(in srgb,var(--sky) 46%,var(--night)),var(--night) 72%);will-change:opacity}
 .sun-cover{
  position:relative;width:min(100%,560px);min-height:100svh;margin:auto;padding:42px 28px;display:flex;
  flex-direction:column;justify-content:center;align-items:center;gap:clamp(11px,2.2svh,22px)
@@ -32,8 +33,7 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .portal{width:min(68vw,36svh,350px);aspect-ratio:6/7;position:relative;margin:8px 0 4px;border-radius:50% 50% 6px 6px / 40% 40% 6px 6px;background:var(--sky);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 18px 40px -14px rgb(0 0 0 / .55)}
 .portal>img{display:block;border-radius:inherit;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .astrolabe{position:absolute;inset:-14px -10px -8px;width:calc(100% + 20px);height:calc(100% + 22px);color:var(--gold);pointer-events:none}
-.orbit{position:absolute;inset:-8px;border:1px solid #ffdc9652;border-radius:inherit;transform:rotate(var(--hour-angle))}
-.orbit:after{content:"";position:absolute;top:50%;right:0;translate:50% -50%;border-radius:50%;width:12px;height:12px;background:#ffe7ae;box-shadow:0 0 12px #efad57}
+.sun-pin{filter:drop-shadow(0 0 6px #efad57)}
 .portal .horizon{position:absolute;inset:auto 0 19%;width:100%}
 .daylight{padding:clamp(42px,8svh,95px) 0 0;color:var(--paper);background:linear-gradient(0deg,var(--sky),var(--night) 90%)}
 .daylight h2{padding:14px 22px 0}
@@ -70,11 +70,13 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .gl-nha h3,.gl-nha b,.gl-ho-ten{font-weight:400}
 .gl-nha p,.gl-ho-ten{font-size:17px}
 #album-cuoi,.evening{background:var(--night);color:var(--paper)}
-.gallery{padding:56px 0;max-width:880px;margin:auto}
-.reel{display:flex;overflow-x:auto;gap:14px;scrollbar-width:none;padding-inline:9%;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
-.reel.dragging,.proofs.dragging{cursor:grabbing}
-.reel figure{flex:0 0 min(84%,460px)}
-.reel img{height:min(48svh,92vw,440px);width:100%;object-fit:cover;object-position:center 30%;display:block;border-radius:6px;-webkit-user-drag:none;user-select:none}
+.gallery{padding:64px 0;max-width:960px;margin:auto}
+.reel{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:18px;scrollbar-width:none;padding:12px calc(50% - min(40%, 245px));cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.reel.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.proofs.dragging{cursor:grabbing}
+.reel figure{flex:0 0 min(80%,490px);scroll-snap-align:center;opacity:.56;transform:scale(.92);transition:opacity .35s ease,transform .35s ease}
+.reel figure.is-active{opacity:1;transform:scale(1)}
+.reel img{height:min(52svh,88vw,440px);width:100%;object-fit:cover;object-position:center 30%;display:block;border-radius:6px;-webkit-user-drag:none;user-select:none;box-shadow:0 16px 34px rgb(0 0 0 / .35)}
 .proofs{margin:22px auto 0;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:5px 18px;scrollbar-width:none;cursor:grab}
 .proofs::-webkit-scrollbar,.reel::-webkit-scrollbar{display:none}
 .proofs button{flex:none;background:none;border:1px solid transparent;padding:3px;cursor:pointer}
@@ -110,7 +112,7 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 @keyframes solar-rise{from{transform:rotate(-180deg)}}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion=lite]) .sun-arm{transition:transform 1.05s cubic-bezier(.3,.05,.15,1)}
- html:not([data-motion=lite]) :is(.venues,.evening,#album-cuoi,.appointment,.sh-gate){transition:background-color .85s}
+ html:not([data-motion=lite]) :is(.venues,.evening,#album-cuoi,.appointment){transition:background-color .85s}
  @supports(animation-timeline:view()){
   html:not([data-motion=lite]) .evening>img{animation:evening-print linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   html:not([data-motion=lite]) .gl-chan-dung img{animation:unveil linear both;animation-timeline:view();animation-range:entry 0% entry 84%}
@@ -145,11 +147,14 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
  .sun-cover h1{font-size:31px}
 }
 @media(min-width:960px){
- #hai-nguoi{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1040px}
- .gl-nguoi,.gl-nguoi+.gl-nguoi{display:flex;flex-direction:column;margin:0;gap:28px;text-align:center}
+ #hai-nguoi{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:880px;margin:0 auto}
+ .dedication,.almanac,.gl-khoi{max-width:880px;padding-inline:48px}
+ .daylight .dial,.hours,.venues article{max-width:720px}
+ .gl-nguoi,.gl-nguoi+.gl-nguoi{display:flex;flex-direction:column;margin:0;gap:28px;text-align:center;align-items:center}
  .gl-nguoi+.gl-nguoi .gl-chan-dung{order:0}
- .gl-chan-dung{width:min(100%,295px)}
+ .gl-chan-dung{width:min(100%,320px)}
  .gl-chan-dung img{aspect-ratio:4/5}
+ .evening>div{max-width:620px}
 }
 /* Project the cover portrait onto the selected mark, in viewport coordinates. */
 @property --sun-position{syntax:"<percentage>";inherits:true;initial-value:50%}
@@ -161,7 +166,8 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 }
 .horizon .hills{opacity:.58}
 .horizon .sun-arm{filter:drop-shadow(0 2px 4px #63380d70)}
-.sun-cover .portal:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--gold);opacity:0}
+.sun-cover .portal:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle, #fff6cf 0%, var(--gold) 70%);opacity:0;pointer-events:none;will-change:opacity}
+.sun-cover .portal>img{transition:opacity .4s ease}
 .sun-gift{padding:0;text-align:left;border-top:var(--rule)}
 .gift-fold{border-bottom:var(--rule)}
 .sun-gift summary{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;padding:22px 6px;list-style:none}
@@ -180,18 +186,25 @@ body[data-light=night]{--night:#192034;--sky:#473849;--gold:#ffe8c4;--paper:#f6e
 .guest-leaf .gl-to{border-top:var(--rule)}
 .guest-leaf .sh-form :is(input[name=name],textarea){border:0;border-bottom:var(--rule);padding:8px 0;background:transparent}
 .guest-leaf .sh-form textarea{font:21px/32px Sun;background:repeating-linear-gradient(transparent 0 31px,#93512230 31px 32px);padding-top:0}
-@keyframes leave-type{to{opacity:0;translate:0 10px}}
-@keyframes to-hour{0%,16%{transform:none}40%{transform:scale(1.05)}88%,100%{transform:translate(var(--dx,0),var(--dy,0)) scale(var(--disc-size,.08))}}
-@keyframes clear-sky{0%,26%{background-color:var(--night)}82%,100%{background-color:transparent}0%,86%{opacity:1}to{opacity:0}}
-@keyframes light-print{0%,40%{opacity:0}85%,100%{opacity:1}}
+@keyframes leave-type{to{opacity:0;transform:translateY(10px)}}
+@keyframes to-hour{
+ 0%{transform:translate(0,0) scale(1);border-radius:50% 50% 6px 6px / 40% 40% 6px 6px;opacity:1}
+ 32%{border-radius:50%}
+ 88%{opacity:1}
+ 100%{transform:translate(var(--dx,0),var(--dy,0)) scale(var(--disc-size,.08));border-radius:50%;opacity:0}
+}
+@keyframes clear-sky{0%,20%{opacity:1}78%,100%{opacity:0}}
+@keyframes light-print{0%,12%{opacity:0}58%,100%{opacity:1}}
 @keyframes open-letter{from{opacity:.2;transform:translateY(-12px)}}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion=lite]) body.sh{transition:--sun-position 1s,--sun-height 1s}
- html:not([data-motion=lite]) .sh-gate.is-open{animation:clear-sky 1.33s both}
- html:not([data-motion=lite]) .is-open .sun-cover>:not(.portal){animation:leave-type .35s both}
- html:not([data-motion=lite]) .is-open .portal{animation:to-hour 1.32s cubic-bezier(.55,0,.2,1) both}
- html:not([data-motion=lite]) .is-open .portal:after{animation:light-print 1.25s both}
- html:not([data-motion=lite]) .is-open .orbit{animation:solar-rise .82s both}
+ html:not([data-motion=lite]) .sh-gate.is-open::before{animation:clear-sky 1.1s cubic-bezier(.22,1,.36,1) both}
+ html:not([data-motion=lite]) .is-open .sun-cover>:not(.portal){animation:leave-type .32s ease-out both}
+ html:not([data-motion=lite]) .is-open .sun-cover::before{animation:leave-type .32s ease-out both}
+ html:not([data-motion=lite]) .is-open .astrolabe{animation:leave-type .32s ease-out both}
+ html:not([data-motion=lite]) .is-open .portal{will-change:transform,opacity,border-radius;animation:to-hour 1.1s cubic-bezier(.32,.08,.24,1) both}
+ html:not([data-motion=lite]) .is-open .portal>img{opacity:0}
+ html:not([data-motion=lite]) .is-open .portal:after{animation:light-print 1.1s ease-out both}
  html:not([data-motion=lite]) .sun-gift[open] .bank-letter{animation:open-letter .38s ease-out both}
 }
 

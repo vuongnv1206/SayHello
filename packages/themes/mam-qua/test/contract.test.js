@@ -42,7 +42,7 @@ test('cover: couple portrait with an opening ritual and a skip button', () => {
   assert.doesNotMatch(cover, /mq-tranh|mq-offering/);
   assert.match(scene(render(demo), 'hai-nguoi'), /mq-offering/);
   assert.doesNotMatch(scene(render(demo), 'cam-on'), /co-trap/);
-  assert.match(css, /atelier\.webp/);
+  assert.doesNotMatch(css, /\.mq-offering[^}]*atelier\.webp/);
   assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
 });
 
