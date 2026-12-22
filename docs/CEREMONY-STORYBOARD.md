@@ -24,3 +24,20 @@ Album cả ba bản có dải ảnh thu nhỏ, vuốt và điều khiển bàn p
 Đối chiếu bản chạy ở 390 px. Đen Trắng giữ được tương phản và nhịp ảnh khi bỏ bìa. Hồng Trắng dựa nhiều vào hoa trong ảnh và khung vòm. Áo Dài và Bưu Thiếp Quê Nhà cần thử lại với ảnh studio phổ thông. Lịch và biểu mẫu còn giống nhau. Đây là nhận xét thiết kế, chưa có phản hồi khách hàng.
 
 Thiệp Nổi đã bỏ hai cụm hoa lặp trong thân. Thử ở 320 px với tên dài và thiếu ảnh, 390 px và 1440 px. Không thấy tràn ngang. Bản giảm chuyển động mở được và hoa đứng yên. Chuyển động là mô phỏng gấp theo trục bằng CSS, chưa đo độ mượt trên điện thoại thật. Không coi kết quả này là duyệt hạng VIP.
+
+## Thiệp Nổi · Ảnh đôi, bản thử riêng
+
+Giữ mã thiep-noi-vip cho bản hoa giấy. Mã thiep-noi-anh-vip chỉ có trên máy chủ đánh giá. Điểm nhấn của bản mới là ảnh thật do khách chọn xuất hiện xuyên suốt từ khe cắt đến lời mời. Bản minh họa dùng tranh trong kho Đào Xuân, chọn ảnh đôi đi bên nhau để kết. Không tạo thêm ảnh người.
+
+| Cảnh | Cơ chế | Khi tắt chuyển động |
+|---|---|---|
+| Bìa | Hai cánh có ô cắt, tên đôi và ngày lễ độc lập với ảnh. Khi thiếu ảnh dùng chữ lồng. | Bìa khép, chạm mở trực tiếp |
+| Mở | Mở hai cánh, trải tờ đỡ, nghiêng rồi dựng ảnh và mở hai tai. Đo vị trí ảnh đích tại lúc bấm. Tổng 1,58 giây. | Ảnh đã dựng trên lời mời, liên kết đến giờ và hồi âm |
+| Hai họ | Hai chân dung dựng từ mép dưới, đọc dọc trên điện thoại và đối diện trên màn lớn | Giữ hai lá giấy phẳng |
+| Album | Ảnh hai bên nghiêng theo gáy, chọn trực tiếp, vuốt hoặc dùng phím. Hàng ảnh nhỏ đứng yên khi đổi tỷ lệ. | Chọn ảnh tức thời |
+| Lịch đến sổ chúc | Giờ ở nếp gấp bên trái, địa chỉ và bản đồ ở phần rộng. Phiếu hồi âm trượt ra, phần mừng cưới mở riêng từng bên. | Giữ form và QR trên mặt phẳng |
+| Kết | Ảnh dựng trên cùng kiểu chân đỡ như trang đầu, lời cảm ơn và chữ ký ở dưới | Giữ ảnh cùng lời cảm ơn |
+
+Sau khi chạy node apps/web/scripts/sync-engine.mjs, đặt REVIEW_PORT=46044 và chạy node tests/theme-review.mjs --serve thiep-noi-anh-vip thiep-noi-vip. Mở /demo/thiep-noi-anh-vip/. Thêm ?fixture=common để đối chiếu nội bộ trên bộ ảnh Giấy Ngà.
+
+Tự đánh giá trên Chromium. Đã thu nhỏ bìa khi hai tên dài ở 320×568, tránh viền cắt ngang mặt, bỏ ảnh cổng ở lời cảm ơn và giảm nền trống khi album có ảnh ngang. Cần xác nhận thêm độ mượt WebView, cách cắt với ảnh thật có mặt ở rìa và độ khác biệt của phần biểu mẫu. Chưa đưa vào danh mục bán.

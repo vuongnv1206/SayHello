@@ -1,3 +1,4 @@
+import { bindFoldDrag } from '../relief/drag.js';
 import {html,parts} from '@sayhello/engine';
 import {gioCua,ngayDu} from '../helpers.js';
 
@@ -80,7 +81,7 @@ function paperGarden(){
  </svg></div>`;
 }
 export function buildCeremony(style){
- const paper=style==='popup',vip=style==='hall';
+ const relief=style==='relief',paper=relief||style==='popup',vip=style==='hall';
  const art=paper?paperGarden:vip?hall:engraving;
  const base=buildCorrespondence(false,true);
  const byId=Object.fromEntries(base.scenes.map(s=>[s.id,s]));
@@ -142,10 +143,30 @@ export function buildCeremony(style){
      const selected=strip.children[active];
      strip.scrollTo({left:selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
      if(paper){
-       photos[active].style.transformOrigin=dir<0?'right':'left';
+       photos[active].style.transformOrigin=relief?'center bottom':dir<0?'right':'left';
+     }
+     if(relief){
+       const stage=el.querySelector('.ed-album');
+       for(const step of [-1,1]){
+         const side=step<0?'before':'after';
+         let wing=stage.querySelector('.wing-'+side);
+         if(!wing){
+           wing=document.createElement('button');
+           wing.type='button';
+           wing.className='wing wing-'+side;
+           wing.setAttribute('aria-label',step<0?'Ảnh trước':'Ảnh sau');
+           wing.append(new Image());
+           wing.firstChild.alt='';
+           wing.addEventListener('click',()=>move(step));
+           stage.append(wing);
+         }
+         const adjacent=photos[(active+step+photos.length)%photos.length];
+         wing.firstChild.src=adjacent.querySelector('img').src;
+         wing.hidden=photos.length===2 && step<0;
+       }
      }
      nav.querySelector('output').textContent=(active+1)+' / '+photos.length;
-     if(dir&&!ctx.reduced&&paper){
+     if(dir&&!ctx.reduced&&paper&&!relief){
        const leaf=photos[(active-dir+photos.length)%photos.length].cloneNode(true);
        leaf.hidden=false;
        leaf.classList.remove('sh-cho','sh-hien');
@@ -157,19 +178,22 @@ export function buildCeremony(style){
          {duration:300,easing:'ease-in',fill:'forwards'}).onfinish=()=>leaf.remove();
      }
      if(dir&&!ctx.reduced)motion=photos[active].animate([
-       {transform:paper?'perspective(1000px) rotateY('+dir*68+'deg)':vip?'translateX('+Math.sign(dir)*10+'%) scale(.93)':'translateY(10px)',opacity:.2},
+       {transform:relief?'perspective(850px) rotateX(39deg) scale(.94)':paper?'perspective(1000px) rotateY('+dir*68+'deg)':vip?'translateX('+Math.sign(dir)*10+'%) scale(.93)':'translateY(10px)',opacity:.2},
        {transform:'none',opacity:1}
-     ],{duration:480,delay:paper?270:0,fill:'backwards',easing:'ease-out'});
+     ],{duration:480,delay:paper&&!relief?270:0,fill:'backwards',easing:'ease-out'});
    };
    const stage=el.querySelector('.ed-album');
-   let start;
-   stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
-   stage.addEventListener('touchend',e=>{
-     if(!start)return;
-     const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
-     start=null;
-     if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);
-   },{passive:true});
+   if(relief) bindFoldDrag(stage,strip,move,ctx.reduced);
+   else {
+     let start;
+     stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
+     stage.addEventListener('touchend',e=>{
+       if(!start)return;
+       const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+       start=null;
+       if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);
+     },{passive:true});
+   }
    strip.addEventListener('keydown',e=>{
      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
      e.preventDefault();

@@ -22,6 +22,15 @@ const entries = new Map(await Promise.all(sources.map(async x => [x.id, {
 // Standard Kit uses the same generated entry points as the web app (run sync-engine first).
 if (selected.length) {
   const { STANDARD_THEMES, STANDARD_DEMOS } = await import('../packages/standard-kit/src/index.js');
+  if (selected.includes('thiep-noi-anh-vip')) {
+    const {default:theme} = await import('../packages/standard-kit/src/relief/theme.js');
+    const demo = structuredClone(STANDARD_DEMOS['thiep-noi-vip']);
+    demo.slug = 'demo-' + theme.id;
+    const [walk, still, tea, portrait] = demo.images.album;
+    demo.images.album = [tea, still, demo.images.thanks, portrait];
+    demo.images.thanks = walk;
+    entries.set(theme.id, {id:theme.id, theme, demo});
+  }
   for (const id of selected) if (Object.hasOwn(STANDARD_THEMES, id)) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }
@@ -73,6 +82,15 @@ const server = http.createServer((req,res) => {
     const data = structuredClone(demo);
     const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
+    // Internal comparison only. Keep this synthetic photo set out of published demos.
+    if (fixture === 'common') {
+      const photo = key => '/assets/anh-cuoi/giay-nga/giay-nga-' + key + '.webp';
+      data.images = {
+        hero: photo('hero'), preview: photo('hero'), bride: photo('bride'),
+        groom: photo('groom'), thanks: photo('thanks'), venue: photo('bouquet'),
+        album: ['walk','embrace','close','hands','bouquet'].map(photo),
+      };
+    }
     if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
     if (fixture === 'long') {
       data.groom.short = 'Nguyễn Hoàng Phương Nguyên'; data.bride.short = 'Trần Thị Ngọc Quỳnh Anh';
@@ -82,7 +100,7 @@ const server = http.createServer((req,res) => {
     if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
     if (fixture === 'duplicate') data.images = {hero:sample.hero,groom:sample.hero,bride:sample.hero,thanks:sample.hero,album:[sample.hero,sample.bride,sample.hero]};
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
-    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);

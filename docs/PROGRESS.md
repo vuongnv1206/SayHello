@@ -1,6 +1,13 @@
 # PROGRESS · SayHello
 
-> **Cập nhật lần cuối:** 21/12/2026 — Chuẩn hóa toàn bộ tài liệu, dọn tệp rác/script chết và format mã nguồn cốt lõi.
+## Bộ sưu tập cưới · điểm tiếp tục
+
+- A giữ 17 bản. B giữ độc lập 4 bản phổ biến. C giữ 6 bản và thử các hạng riêng. D lưu trữ 7 bản. Xem CATALOG-AUDIT.md trước khi điều chỉnh registry.
+- Thiệp Nổi Ảnh đôi (thiep-noi-anh-vip) là bản thử độc lập. Chủ dự án thích album gấp. Giữ dải ảnh nhỏ và thao tác kéo ngang. Đã thử kéo chuột, trackpad, cảm ứng mô phỏng, cuộn dọc, trả lời có/không, gửi hồi âm và lời chúc demo. Chạy tests/relief-review.mjs sau khi bật máy chủ theo CEREMONY-STORYBOARD.md.
+- Chưa đưa bản ảnh vào luồng bán. Cần thử ảnh khách có quyền dùng, Zalo, iPhone và quyết định hạng cho bản cũ trước khi phát hành. Không đổi giá.
+- Tiếp theo làm Giờ Lành VIP khác Premium từ bìa đến kết, rồi Lễ Đường Premium, Cuộn Phim, Tiệc Dưới Tán Cây, Dạ Yến. Sau đó xem xét Hồng Thiệp Premium, Tạp Chí Cưới Premium, Đen Trắng Premium và Đầm Sen VIP.
+
+## Ghi chép trước đợt rà danh mục
 
 ---
 

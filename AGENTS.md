@@ -51,3 +51,7 @@ So tám mặt gồm chủ đề, vật liệu, bìa, chữ, cấu trúc thân, c
 Thang tham khảo gồm thẩm mỹ 20, bố cục và chữ 15, sáng tạo 15, phù hợp cưới 10, nhất quán 10, ảnh khách 10, chuyển động 10, dễ dùng 5, hiệu năng 5. Mốc đề xuất 85, 90, 95 tương ứng ba hạng. Lỗi thông tin lễ, trùng thiết kế, khó dùng hoặc lỗi thẩm mỹ nghiêm trọng phải sửa dù tổng điểm cao.
 
 Phản hồi về album và bìa Lễ Đường, Thiệp Nổi. Ưu tiên dải ảnh thu nhỏ để chọn thẳng ảnh và hỗ trợ vuốt. Không buộc khách bấm tuần tự. Chủ dự án đã loại bìa nhà hình khối đơn giản. Giữ thiết kế thân Lễ Đường khi làm lại bìa. Kiểm tra cả lúc mở và ảnh tĩnh trước khi gửi.
+
+## Quyết định danh mục sau đợt rà ảnh chung
+
+Đọc docs/CATALOG-AUDIT.md trước khi đổi danh mục. A giữ, B giữ độc lập làm nhóm phổ biến, C giữ bản hiện tại và thử các hạng riêng khi remake, D tiếp tục lưu trữ. Không dùng đề xuất gộp ban đầu để rút mẫu. Thiệp Nổi thử bản ảnh dựng ở mã riêng, không dùng lại nhà giấy hay bó hoa đặt trên đế.
