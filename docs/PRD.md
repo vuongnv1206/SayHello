@@ -29,7 +29,7 @@
 
 ## 3. Phạm vi tính năng hiện hành
 
-1. **Danh mục mẫu thiệp:** 15 mẫu nguồn (`11` trong `packages/themes/` + `4` trong `packages/standard-kit/`), cộng 2 phiên bản `gio-lanh-standard` và `gio-lanh-vip`. Hiện mở bán **10 lựa chọn** (5 `basic`, 4 `premium`, 1 `signature`) và giữ **7 mã lưu trữ** cho thiệp cũ. Chi tiết tại [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md).
+1. **Danh mục mẫu thiệp** gồm 30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP. Giữ 12 mã lưu trữ cho thiệp cũ. Xem [danh mục](TEMPLATES-AND-TOPICS.md) và [kế hoạch 60 lựa chọn](MOC-60.md).
 2. **Tương thích loại thiệp:** Sản phẩm chính là thiệp mời cưới (`/t/<slug>/`), đồng thời hỗ trợ route tương thích kỹ thuật cho Báo hỷ (`/bao-hy/`), Ăn hỏi (`/an-hoi/`), Cảm ơn (`/cam-on/`) và ảnh OG `/t/<slug>/anh/`.
 3. **Bộ hiệu ứng `@sayhello/engine`:** JS/CSS thuần (`ambient`, `reveal`, `perform`, `dragOpen`, `parallax`, `touchFx`, `hoverFx`, `foilFx`, `anhSang`, `canhCuon`), tôn trọng nút `✦`, `?tier=lite` và `prefers-reduced-motion`.
 4. **Cổng cặp đôi & Ảnh riêng:**

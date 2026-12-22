@@ -6,8 +6,8 @@
 |---|---|---|
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`), quản trị (`/admin/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, `renderDocument`, khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
-| `packages/themes/` | ESM + CSS + ảnh/art | 11 mẫu gốc; riêng `gio-lanh` có 3 phiên bản (`gio-lanh-standard`, `gio-lanh`, `gio-lanh-vip`) |
-| `packages/standard-kit/` | ESM + CSS + asset chung | 4 mẫu Standard (`hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`) dùng chung layout/topic factory |
+| `packages/themes/` | ESM, CSS và mỹ thuật | 12 mẫu gốc và 6 phiên bản bổ sung |
+| `packages/standard-kit/` | ESM, CSS và tài sản chung | 24 mã trên cả ba hạng |
 | `packages/theme-catalog.mjs` | ESM | Nguồn quét danh mục `packages/themes/*` dùng chung cho sync và test |
 | `supabase/` | PostgreSQL 17 | 6 migration; `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `media-contacts.mjs`, `db.test.mjs`, `catalog.test.mjs`, `preview-theme.mjs`, `theme-review.mjs`, `e2e/` |
@@ -45,8 +45,8 @@
 ├── packages/
 │   ├── engine/src/                               # index, define-theme, render, model, blocks, date, lunar, voice, tier, ambient, reveal, perform, gesture, hover, touch, foil, light, canh-cuon, handoff, guest-input, invite-input, html, base.css, client/
 │   ├── engine/test/                              # Bộ test Node cho engine và mọi mẫu
-│   ├── standard-kit/                             # Layout/topic dùng chung cho 4 mẫu Standard
-│   ├── themes/<id>/                              # 11 mẫu gốc (theme.js, theme.css, demo.json, images/, art/, test/contract.test.js)
+│   ├── standard-kit/                             # Bố cục và thành phần dùng chung cho ba hạng
+│   ├── themes/<id>/                              # 12 mẫu gốc (theme.js, theme.css, demo.json, images/, art/, test/contract.test.js)
 │   └── theme-catalog.mjs                         # Hàm listThemeSources()
 ├── assets/anh-minh-hoa/                          # 10 bộ ảnh minh hoạ mặc định
 ├── supabase/migrations/                          # 6 migration SQL + local.mjs (PGlite)
@@ -59,13 +59,13 @@
 ### 3.1 Đồng bộ (`apps/web/scripts/sync-engine.mjs`)
 Chạy tự động ở `predev` và `prebuild`:
 1. Chép `packages/engine/src/` vào `apps/web/public/_e/engine/` và `packages/standard-kit/{src,assets}` vào `public/_e/standard-kit/`.
-2. Gọi `listThemeSources()` để quét `packages/themes/*` (11 mẫu), tự tạo thêm 2 mục phiên bản `gio-lanh-standard` (`basic` -> `gio-lanh/standard.js`) và `gio-lanh-vip` (`signature` -> `gio-lanh/vip.js`) dùng chung ảnh với `gio-lanh`, cùng 4 mẫu từ `STANDARD_CATALOG`.
+2. Đọc 12 mẫu từ `listThemeSources()`, thêm 6 phiên bản của Giờ Lành, Sơn Mài, Đầm Sen và Tháp Ly, rồi nạp 24 mã từ `STANDARD_CATALOG`.
 3. Chặn đồng bộ nếu thiếu `theme.tier` (`basic` | `premium` | `signature`).
 4. Sinh `public/_e/manifest.json` và `src/lib/themes.generated.ts`.
 
 ### 3.2 Quản lý danh mục mở bán (`apps/web/src/lib/themes.ts`)
-- `THEMES` / `THEME_LIST`: chứa toàn bộ **17 ID** (11 gốc + 2 phiên bản Giờ Lành + 4 `standard-kit`) để mọi thiệp cũ vẫn mở bình thường.
-- `themeChoices`: sắp xếp và đánh dấu `archived: true` cho các mẫu không nằm trong `activeThemeIds`. Hiện có **10 lựa chọn đang mở bán** (`hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `thu-tay`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-vip`) và **7 mẫu lưu trữ**.
+- `THEMES` và `THEME_LIST` chứa 42 mã, bao gồm các phiên bản để mở thiệp cũ.
+- `themeChoices` sắp xếp theo `activeThemeIds` và đánh dấu `archived: true` cho 12 mã còn lại. Có 30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP. Xem [danh mục](TEMPLATES-AND-TOPICS.md).
 
 ### 3.3 Dựng HTML (`packages/engine/src/render.js`) & Runtime (`client/runtime.js`)
 1. Route gọi `renderDocument(theme, data, { assetBase, topic })`; dữ liệu cặp đôi đi qua `parseInvitationInput()` (`content <= 9800` byte UTF-8) và `buildInviteData()`.

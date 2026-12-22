@@ -1,5 +1,7 @@
 # Mốc 30 lựa chọn
 
+Đây là hồ sơ tại f74c778. Sau đợt dọn ảnh ở 6b85c42, Hoa Ép đã chuyển sang kho ảnh chung. Xem [kết quả rà soát](AUDIT-30.md) và [mốc tiếp theo](MOC-60.md).
+
 Mỗi màu là một tùy chọn trong mẫu. 30 lựa chọn thuộc 25 chủ đề. Giữ nguyên 12 mã cũ trong registry.
 
 ## Lịch Bàn
@@ -25,7 +27,7 @@ Khác Hồng Trắng ở ảnh vòm mở qua giấy can, hai trang ảnh đặt 
 | Ảnh | Album có gáy, vuốt, chọn ảnh nhỏ, phóng lớn | Dải ảnh in màu, hai khung ảnh ghép và chú thích |
 | Cuối | Phiếu hồi âm, QR theo người nhận, sổ đóng gáy | Hồi âm trên giấy, QR, sổ chúc và hoa dưới chữ ký |
 
-Ảnh lấy từ kho minh họa có sẵn của SayHello trong packages/themes/phong-thu/images/postcards, bien-som/images/coast, dao-xuan/images và packages/standard-kit/assets. Không dùng nguồn ngoài. Chưa đối chiếu hồ sơ quyền riêng từng ảnh. Tranh cành hoa trong layouts/posy.js. Tôn trọng giảm chuyển động và hỗ trợ ?open=1.
+Ảnh lấy từ kho minh họa có sẵn của SayHello trong packages/themes/phong-thu/images/postcards, bien-som/images/coast, packages/standard-kit/assets. Không dùng nguồn ngoài. Chưa đối chiếu hồ sơ quyền riêng từng ảnh. Tranh cành hoa trong layouts/posy.js. Tôn trọng giảm chuyển động và hỗ trợ ?open=1.
 
 ## Kiểm tra
 

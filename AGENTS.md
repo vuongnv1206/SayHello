@@ -2,6 +2,13 @@
 
 Áp dụng cho mọi đợt thiết kế, sửa mẫu, phân hạng và cập nhật danh mục. Đọc cùng docs/DESIGN.md và docs/TASKS.md. Khi tài liệu cũ ghi hạng thử nghiệm, dùng quyết định mới nhất của chủ dự án và đối chiếu registry.
 
+## Làm việc qua nhiều máy và nhiều phiên
+
+- Đầu phiên đọc [bàn giao](docs/BAN-GIAO.md), phần hiện tại trong [tiến độ](docs/PROGRESS.md) và [việc đang mở](docs/TASKS.md). Đối chiếu nhánh, thay đổi cục bộ và mốc code. Theo đường dẫn hồ sơ đợt trong PROGRESS.md.
+- Luôn lưu các quyết định mới, nhận xét cụ thể kể cả từ ảnh, lý do loại phương án, việc đã làm, phép thử, giới hạn và bước tiếp theo trong docs ngay khi phát sinh. Khi dừng giữa chừng cũng cập nhật. Đánh dấu đề xuất riêng với quyết định đã chốt. Không dựa vào bộ nhớ chat hoặc đường dẫn chỉ có trên một máy.
+- Khi thiếu skill cài riêng, đọc bốn SKILL.md trong .agents/skills và [quy trình dùng chung](docs/QUY-TRINH-THIEP.md). Nếu rút ra phương pháp có giá trị dùng lại, ghi vào repo. Không chép khóa hay dữ liệu khách vào tài liệu.
+- Khi được yêu cầu commit và push, kèm tài liệu liên quan, xác minh remote và báo phần chưa đồng bộ. Trước khi kết thúc nêu rõ thay đổi nào mới chỉ có ở máy hiện tại.
+
 ## Phân hạng theo trải nghiệm của từng phiên bản
 
 - Standard (basic) là nền chất lượng cao. Thiệp đẹp, chỉn chu, dễ thay ảnh và chủ yếu khác nhau ở màu, chữ hoặc họa tiết thuộc Standard. Không tự gán Premium vì tên chủ đề, số animation hay công sức thực hiện.
