@@ -1,5 +1,7 @@
 # SayHello · Bắt đầu khi đổi máy hoặc đổi cuộc trò chuyện
 
+Khi tiếp tục đợt phân hạng, đọc [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md) và trạng thái mới nhất trong [tiến độ](PROGRESS.md). Giữ cả những câu hỏi chưa có bằng chứng khi chuyển phiên.
+
 Chủ dự án làm việc trên nhiều máy. Mỗi lần có quyết định hoặc hoàn tất một đợt việc, lưu phần cần tiếp tục vào repo ngay trong đợt đó. Một máy mới phải đọc được lý do chọn, lý do loại, bằng chứng và bước kế tiếp dù không có lịch sử chat, bộ nhớ riêng hay skill cài trên máy trước.
 
 ## Đọc theo thứ tự

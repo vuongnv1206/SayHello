@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { roles, type LayoutRecord, type PhotoLayout } from "@/lib/photo-layout";
+import { THEMES } from "@/lib/themes";
+import { readLayout } from "@/lib/photos";
 import sharp from "sharp";
 import { isInviteSlug } from "@sayhello/engine";
 import { readJson, reply, sameOrigin, tooMany } from "@/lib/api";
@@ -16,14 +19,18 @@ export async function GET(request: Request, { params }: Context) {
   if ("error" in auth) return auth.error;
   try {
     const photos = await listPhotos(slug, auth.user.id);
-    return photos ? reply({ photos: photos.map(({ slot, id }) => ({ slot, id, url: photoUrl(slug, id) })) }) : reply({ error: "Không có thiệp này" }, 404);
+    const theme = new URL(request.url).searchParams.get("theme");
+    const layout = theme && Object.hasOwn(THEMES,theme) ? await readLayout(slug,auth.user.id,theme) : null;
+    return photos ? reply({ layout, photos: photos.map(({ slot, id }) => ({ slot, id, url: photoUrl(slug, id) })) }) : reply({ error: "Không có thiệp này" }, 404);
   } catch (error) { console.error(error); return reply({ error: "Chưa đọc được ảnh" }, 502); }
 }
 
 export async function POST(request: Request, { params }: Context) {
   if (!sameOrigin(request)) return reply({ error: "Yêu cầu không hợp lệ" }, 403);
   const { slug } = await params;
-  const slot = new URL(request.url).searchParams.get("slot") || "";
+  const requested = new URL(request.url).searchParams.get("slot") || "";
+  const slot = requested === "library" ? "library-" + randomUUID() : requested;
+  if (requested.startsWith("library-")) return reply({error:"Hãy tải ảnh mới vào thư viện"},400);
   if (!isInviteSlug(slug) || !validPhotoSlot(slot)) return reply({ error: "Vị trí ảnh không hợp lệ" }, 400);
   const auth = await requireUser(request);
   if ("error" in auth) return auth.error;
@@ -91,4 +98,27 @@ export async function DELETE(request: Request, { params }: Context) {
     await drainPhotoCleanup().catch(console.error);
     return reply({ ok: true });
   } catch (error) { console.error(error); return reply({ error: "Chưa xoá được ảnh" }, 502); }
+}
+
+export async function PATCH(request: Request, {params}:Context) {
+  const parsed = await readJson(request,64000);
+  if ("error" in parsed) return parsed.error;
+  const {slug} = await params;
+  const auth = await requireUser(request);
+  if ("error" in auth) return auth.error;
+  const body = parsed.body as {theme:string;revision:number;data:PhotoLayout};
+  const d = body?.data;
+  if (!isInviteSlug(slug) || !Object.hasOwn(THEMES,body?.theme) || !Number.isSafeInteger(body?.revision)
+    || !d || !Array.isArray(d.order) || !d.roles || !d.focus || typeof d.palette!=="string" || d.palette.length>100
+    || new Set(d.order).size!==d.order.length || Object.keys(d.roles).some(k=>!Object.hasOwn(roles,k))
+    || Object.values(d.focus).some(y=>!Number.isInteger(y)||y<0||y>100)) return reply({error:"Bố cục không hợp lệ"},400);
+  const photos = await listPhotos(slug,auth.user.id);
+  const allowed = new Set(photos?.filter(p=>!p.slot.endsWith("-cutout")).map(p=>p.id));
+  if (!photos || [...d.order,...Object.values(d.roles),...Object.keys(d.focus)].some(id=>!allowed.has(id)))
+    return reply({error:"Ảnh đã thay đổi. Vui lòng tải lại."},409);
+  const result = await callGuestFunction<LayoutRecord|null>("photo_layout",{
+    p_owner:auth.user.id,p_slug:slug,p_theme:body.theme,p_revision:body.revision,
+    p_data:{roles:d.roles,order:d.order,palette:d.palette,focus:d.focus}
+  });
+  return result && !result.conflict ? reply(result) : reply({error:"Bố cục đã thay đổi ở cửa sổ khác. Tải lại để xem."},409);
 }

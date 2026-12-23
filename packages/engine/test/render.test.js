@@ -118,15 +118,16 @@ test('renderDocument: import map khai báo three và three/addons/ cho nạp đ�
   assert.equal(imports['three/addons/'], 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/');
 });
 
-test('renderDocument: gắn data-tier lên html và data-sh-foil tự động lên bìa Premium/VIP', () => {
+test('renderDocument: gắn data-tier lên html và data-sh-foil khi mẫu Premium/VIP chọn ép nhũ', () => {
   const make = tier => defineTheme({
-    id: `mau-${tier}`, name: tier, version: '1.0.0', tier,
+    decorations: ['foil'], id: `mau-${tier}`, name: tier, version: '1.0.0', tier,
     scenes: [{ id: 'bia', kind: 'gate', render: () => '<button data-open>Mở</button>' }, { id: 've', provides: ['when', 'where', 'rsvp'], render: () => '' }],
   });
   const basicDoc = renderDocument(make('basic'), invite);
   assert.match(basicDoc, /data-tier="basic"/);
   assert.doesNotMatch(basicDoc, /data-sh-foil/);
 
+  assert.doesNotMatch(renderDocument({...make('premium'), decorations: []}, invite), /data-sh-foil/);
   const premDoc = renderDocument(make('premium'), invite);
   assert.match(premDoc, /data-tier="premium"/);
   assert.match(premDoc, /class="sh-gate"[^>]*data-sh-foil/);

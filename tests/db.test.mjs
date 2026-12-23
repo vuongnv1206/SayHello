@@ -416,3 +416,22 @@ test('keepsake lời chúc và quota tách nền AI', async () => {
   assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'ok');
   assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'limit_reached');
 });
+test('Photo library is private until assigned, with independent theme revisions', async () => {
+  const slug='layout-test', id='ddaabbcc-1111-4111-8111-111111111111';
+  await callAsServer(db,'create_invitation',{p_owner:OWNER,p_slug:slug,p_theme:'gio-lanh',p_palette:'',p_content:{},p_published:true});
+  const layout=(owner,theme,data=null,revision=0)=>callAsServer(db,'photo_layout',{p_owner:owner,p_slug:slug,p_theme:theme,p_data:data,p_revision:revision});
+  const photos=()=>callAsServer(db,'get_photos',{p_owner:null,p_slug:slug});
+  await callAsServer(db,'set_photo',{p_owner:OWNER,p_slug:slug,p_slot:'library-'+id,p_id:id,p_expected:null});
+  assert.deepEqual(await photos(),[]);
+  const data={order:[id],roles:{}};
+  assert.equal(await layout(OTHER,'gio-lanh',data),null);
+  assert.equal(await layout(null,'gio-lanh',data),null);
+  assert.equal((await layout(OWNER,'thu-tay',data)).revision,1);
+  assert.deepEqual(await photos(),[]);
+  assert.equal((await layout(OWNER,'gio-lanh',data)).revision,1);
+  assert.equal((await layout(OWNER,'gio-lanh',data)).conflict,true);
+  assert.equal((await photos())[0].id,id);
+  assert.equal((await layout(OWNER,'gio-lanh',{order:[],roles:{}},1)).revision,2);
+  assert.deepEqual(await photos(),[]);
+  assert.deepEqual((await layout(OWNER,'thu-tay')).data,data);
+});

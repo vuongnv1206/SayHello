@@ -1,3 +1,4 @@
+import {bindPrintRail} from './shared.js';
 import {defineTheme,html,parts,mapUrl} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
 import {buildEdition,pictures} from '../layouts/edition.js';
@@ -16,11 +17,9 @@ export function heritage(id,name,source,style){
    const dispose=mount?.(el,c);
    let observer;
    const rail=el.querySelector('.heritage-rail');
-   if(rail){
+   if(rail && getComputedStyle(rail).display !== 'grid'){
     const controls=[...el.querySelectorAll('.heritage-proofs button')];
-    const update=()=>{const index=Math.round(rail.scrollLeft/Math.max(1,rail.clientWidth));controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))};
-    controls.forEach((b,i)=>b.addEventListener('click',()=>rail.children[i].scrollIntoView({behavior:c.reduced?'instant':'smooth',block:'nearest',inline:'start'})));
-    rail.addEventListener('scroll',update,{passive:true});update();
+    bindPrintRail(rail,controls,c);
    }
    const targets=el.querySelectorAll('.heritage-motion');
    if(!c.reduced&&typeof IntersectionObserver!=='undefined'){

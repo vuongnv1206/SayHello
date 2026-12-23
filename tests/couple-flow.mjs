@@ -109,10 +109,10 @@ try {
     await ownerPage.getByRole('button', { name: /^Xem tất cả \(/ }).click();
     await ownerPage.getByRole('button', { name: 'Thu gọn theo trang' }).waitFor();
     const demos = await ownerPage.locator('a[href^="/demo/"]').evaluateAll(links => [...new Set(links.map(link => link.pathname.split('/')[2]))].sort());
-    assert.deepEqual(demos, ['ao-dai', 'ban-do-hen-uoc', 'bien-som', 'buu-thiep-que-nha', 'cuon-phim', 'da-yen', 'dam-sen-v2', 'dao-xuan', 'den-trang', 'gio-lanh', 'gio-lanh-standard', 'gio-lanh-vip', 'hong-thiep', 'hong-trang', 'le-duong', 'le-duong-premium', 'le-duong-vip', 'linh-lan', 'mam-qua', 'phong-thu', 'so-luu-niem', 'son-mai-vip', 'tap-chi-cuoi', 'thiep-noi-vip', 'thu-tay', 'tiec-duoi-tan-cay', 'trang-nga']);
+    assert.deepEqual(demos, ['ao-dai', 'ao-dai-premium', 'ban-do-hen-uoc', 'bien-som', 'buu-thiep-que-nha', 'cuon-phim-am-ban', 'da-yen', 'dam-sen-v2', 'dao-xuan', 'den-trang-bac', 'gio-lanh', 'gio-lanh-nhat-quang', 'gio-lanh-standard', 'hai-mien', 'hoa-ep', 'hong-thiep', 'hong-thiep-premium', 'hong-trang', 'le-duong', 'le-duong-premium', 'le-duong-vip', 'lich-ban', 'linh-lan', 'mam-qua', 'phong-su-cuoi', 'phong-thu', 'so-luu-niem', 'son-mai-vip', 'tan-cay-chang-vang', 'tap-chi-an-pham', 'tap-chi-cuoi', 'thiep-noi-anh-vip', 'thu-tay', 'tin-hy', 'trang-nga', 'trau-cau-premium']);
     await ownerPage.goto(BASE + '/tao-thiep/?mau=dam-sen');
     const quality = ownerPage.getByRole('group', { name: 'Phân hạng chất lượng' });
-    const expected = { basic: ['ao-dai','ban-do-hen-uoc','buu-thiep-que-nha','dao-xuan','den-trang','gio-lanh-standard','hong-thiep','hong-trang','le-duong','linh-lan','so-luu-niem','tap-chi-cuoi','thu-tay','trang-nga'], premium: ['bien-som','cuon-phim','dam-sen-v2','gio-lanh','le-duong-premium','mam-qua','phong-thu','tiec-duoi-tan-cay'], signature: ['da-yen', 'gio-lanh-vip', 'le-duong-vip', 'son-mai-vip', 'thiep-noi-vip'] };
+    const expected = {'basic': ['ao-dai', 'ban-do-hen-uoc', 'buu-thiep-que-nha', 'dao-xuan', 'den-trang-bac', 'gio-lanh-standard', 'hoa-ep', 'hong-thiep', 'hong-trang', 'le-duong', 'lich-ban', 'linh-lan', 'so-luu-niem', 'tap-chi-cuoi', 'thu-tay', 'tin-hy', 'trang-nga'], 'premium': ['ao-dai-premium', 'bien-som', 'cuon-phim-am-ban', 'dam-sen-v2', 'gio-lanh', 'hai-mien', 'hong-thiep-premium', 'le-duong-premium', 'mam-qua', 'phong-su-cuoi', 'phong-thu', 'tan-cay-chang-vang', 'tap-chi-an-pham', 'trau-cau-premium'], 'signature': ['da-yen', 'gio-lanh-nhat-quang', 'le-duong-vip', 'son-mai-vip', 'thiep-noi-anh-vip']};
     await quality.getByRole('button', { name: /^VIP/ }).waitFor({ state: 'visible' });
     assert.deepEqual(await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(i => i.value).sort()), Object.values(expected).flat().sort());
     for (const [tier, title] of [['basic', 'Standard'], ['premium', 'Premium'], ['signature', 'VIP']]) {
@@ -121,7 +121,7 @@ try {
       assert.deepEqual(visibleIds, expected[tier], `Bộ lọc ${title} phải theo phân hạng từng mẫu`);
     }
     await quality.getByRole('button', { name: /^Tất cả hạng/ }).click();
-    for (const id of ['da-yen', 'dam-sen-v2', 'gio-lanh-standard', 'gio-lanh-vip', 'son-mai-vip', 'hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'mam-qua', 'bien-som']) {
+    for (const id of ['da-yen', 'dam-sen-v2', 'gio-lanh-standard', 'gio-lanh-nhat-quang', 'son-mai-vip', 'hong-thiep', 'linh-lan', 'tap-chi-cuoi', 'thu-tay', 'mam-qua', 'bien-som']) {
       await ownerPage.locator('label:has(input[name=theme][value=' + id + '])').click();
       assert.equal(await ownerPage.locator('input[name=theme]:checked').inputValue(), id);
       const preview = await owner.request.post(BASE + '/api/xem-thu/', {
@@ -212,7 +212,7 @@ try {
       if (theme === 'dam-sen' || theme === 'thap-ly') {
         await ownerPage.goto(BASE + '/tao-thiep/?sua=thiep-moi');
         await ownerPage.locator('input[name=theme][value=' + theme + ']:checked').waitFor({ state: 'attached' });
-        assert.equal(await ownerPage.locator('input[name=theme]').count(), 28); // 27 mẫu đang bán và mẫu lưu trữ của thiệp đang sửa
+        assert.equal(await ownerPage.locator('input[name=theme]').count(), 37); // 36 mẫu đang bán và mẫu lưu trữ của thiệp đang sửa
       }
       await page.goto(BASE + '/t/thiep-moi/?open=1');
       await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));

@@ -4,7 +4,7 @@ import { readJson, reply } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import { currentUser } from "@/lib/auth";
 import { isSecure } from "@/lib/api";
-import { listPhotos, withPhotos } from "@/lib/photos";
+import { photoData } from "@/lib/photos";
 
 type PreviewPayload = Record<string, unknown> & {
   theme?: string;
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   let photoDemo = entry.demo;
   if (typeof raw.photoSlug === "string" && /^[a-z0-9-]{3,64}$/.test(raw.photoSlug)) {
     const user = await currentUser(isSecure(request));
-    if (user) photoDemo = withPhotos(entry.demo, raw.photoSlug, await listPhotos(raw.photoSlug, user.id) || []);
+    if (user) photoDemo = await photoData(entry.demo, raw.photoSlug, user.id, themeId);
   }
   const data = normalized.ok
     ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu"), apiUrl: "" }

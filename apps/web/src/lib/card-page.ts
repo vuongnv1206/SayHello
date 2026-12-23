@@ -7,7 +7,7 @@ import { currentUser } from "@/lib/auth";
 import { CARD_KIND_PAGES, type CardKind } from "@/lib/card-kinds";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
 import { THEMES } from "@/lib/themes";
-import { listPhotos, withPhotos } from "@/lib/photos";
+import { photoData } from "@/lib/photos";
 
 type Stored = { slug: string; theme: string; palette: string; content: Record<string, unknown>; accepting?: boolean };
 
@@ -45,8 +45,8 @@ export async function cardPage(request: Request, slug: string, { kind }: { kind?
     if (spec && !entry.theme[spec.themeKey]) return page(404, "Không có thiệp này", `Mẫu này chưa có ${spec.name}.`);
 
     const origin = new URL(request.url).origin;
-    const photos = await listPhotos(slug, preview ? previewOwner : null);
-    const data = buildInviteData(withPhotos(entry.demo, slug, photos || []), stored.content, slug, { accepting: stored.accepting });
+    const decorated = await photoData(entry.demo, slug, preview ? previewOwner : null, stored.theme);
+    const data = buildInviteData(decorated, stored.content, slug, { accepting: stored.accepting });
     // thiệp chưa khai đúng buổi lễ thì không có gì để mời hay báo
     if (spec && (!kindReady(kind!, data.events))) return page(404, `Chưa có ${spec.name}`, spec.needs);
     const body = renderDocument(entry.theme, kind ? { ...data, kind } : data, {

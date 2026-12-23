@@ -256,19 +256,21 @@ export function buildCeremony(style){
      strip.append(button);
    });
 
+   const buttons=[...strip.children];
    const syncUI=index=>{
      active=Math.max(0,Math.min(photos.length-1,index));
-     Array.from(strip.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)));
-     const selected=strip.children[active];
+     buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)));
+     const selected=buttons[active];
      if(selected && !strip.classList.contains('dragging')){
-       strip.scrollTo({left:selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
+       ctx.centerThumb?.(strip,selected);
      }
      out.textContent=(active+1)+' / '+photos.length;
    };
 
    const jumpTo=index=>{
      const targetIdx=(index+photos.length)%photos.length;
-     const fig=photos[targetIdx];
+     const fig=[...stage.children].filter((_,i)=>i%photos.length===targetIdx)
+       .sort((a,b)=>Math.abs(a.offsetLeft-stage.scrollLeft)-Math.abs(b.offsetLeft-stage.scrollLeft))[0];
      const left=fig.offsetLeft-(stage.clientWidth-fig.offsetWidth)/2;
      stage.scrollTo({left:Math.max(0,left),behavior:ctx.reduced?'instant':'smooth'});
      syncUI(targetIdx);
@@ -277,11 +279,11 @@ export function buildCeremony(style){
    const detectActive=()=>{
      const center=stage.scrollLeft+stage.clientWidth/2;
      let best=0, bestDist=Infinity;
-     photos.forEach((fig,i)=>{
+     [...stage.children].forEach((fig,i)=>{
        const d=Math.abs(fig.offsetLeft+fig.offsetWidth/2-center);
        if(d<bestDist){bestDist=d;best=i;}
      });
-     if(best!==active) syncUI(best);
+     if(best%photos.length!==active) syncUI(best%photos.length);
    };
 
    const ctrl=bindFilmstrip(stage,strip,detectActive,ctx);
@@ -292,7 +294,7 @@ export function buildCeremony(style){
      e.preventDefault();
      ctrl.pause();
      jumpTo(active+(e.key==='ArrowRight'?1:-1));
-     strip.children[active].focus({preventScroll:true});
+     buttons[active].focus({preventScroll:true});
    });
    syncUI(0);
  };

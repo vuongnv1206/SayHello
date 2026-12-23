@@ -1,3 +1,4 @@
+import { decorationsFor } from './decoration.js';
 // Dựng nguyên một trang thiệp thành chuỗi HTML (chạy trên máy chủ, hoặc lúc build cho thiệp mẫu).
 // Trình duyệt nhận HTML đầy đủ ngay (bìa hiện không cần chờ JS), rồi client/runtime.js gắn hành vi.
 import { html, raw, toStr, jsonScript } from './html.js';
@@ -41,6 +42,7 @@ const photoList = (d, assetBase) => {
  */
 export function renderDocument(theme, invite, opts = {}) {
   const { engineUrl = '/_e/engine/', themeUrl = `/_e/themes/${theme.id}/`, assetBase = '', topic: optTopic = '', url = '', ogImage = '' } = opts;
+  const decoration = decorationsFor(theme);
   const ctx = buildContext(theme, invite, { assetBase });
   const { names, data: d } = ctx;
   const { announce, kind } = ctx;
@@ -78,7 +80,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const scenes = theme.scenes.map(s => {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
     const body = s.render(ctx);
-    if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp"${theme.tier === 'premium' || theme.tier === 'signature' ? raw(' data-sh-foil') : ''}>${body}</div>`;
+    if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp"${decoration.foil ? raw(' data-sh-foil') : ''}>${body}</div>`;
     return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
   });
 
@@ -98,7 +100,7 @@ export function renderDocument(theme, invite, opts = {}) {
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),
     ...(kind ? { kind } : {}),
-    photos: photoList(d, assetBase),
+    photos: photoList(d, assetBase), focus: d.images?.focus || {},
     voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
     topics: clientTopics,
@@ -122,7 +124,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const earlyTopicsMap = Object.fromEntries(clientTopics.map(t => [t.id, t]));
   const earlyScript = buildEarlyScript(earlyTopicsMap);
 
-  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${kind ? raw(` data-loai="${kind}"`) : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-tier="${theme.tier || 'basic'}" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${d.fxPreset && d.fxPreset !== 'auto' ? html` data-fx-preset="${d.fxPreset}"` : ''}${d.revealStyle && d.revealStyle !== 'auto' ? html` data-reveal="${d.revealStyle}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
+  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${kind ? raw(` data-loai="${kind}"`) : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-tier="${theme.tier || 'basic'}" data-album-style="${decoration.album}" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${d.fxPreset && d.fxPreset !== 'auto' ? html` data-fx-preset="${d.fxPreset}"` : ''}${d.revealStyle && d.revealStyle !== 'auto' ? html` data-reveal="${d.revealStyle}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

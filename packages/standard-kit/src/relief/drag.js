@@ -62,7 +62,7 @@ export function enableDragScroll(track, onInteract) {
 export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
   let visible = false;
   let paused = false;
-  let resumeTimer = 0;
+
   let raf = 0;
   let last = 0;
   let carry = 0;
@@ -70,7 +70,8 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
   let activeDomIdx = -1;
 
   const originals = stage ? [...stage.children] : [];
-  const loopable = !ctx?.reduced && originals.length >= 2;
+  const loopable = originals.length >= 2;
+  if (stage && getComputedStyle(stage).position === 'static') stage.style.position = 'relative';
   if (loopable) {
     const cloneItem = src => {
       const c = src.cloneNode(true);
@@ -124,33 +125,18 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
     }
   };
 
-  const pauseTemporarily = () => {
-    paused = true;
-    clearTimeout(resumeTimer);
-    if (!ctx.reduced) {
-      resumeTimer = setTimeout(() => {
-        paused = false;
-        last = performance.now();
-      }, 2800);
-    }
-  };
+  const pauseTemporarily = () => { paused = true; };
 
   enableDragScroll(stage, pauseTemporarily);
   enableDragScroll(strip, pauseTemporarily);
-  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
-  stage.addEventListener('mouseleave', () => {
-    if (!ctx.reduced) {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { paused = false; last = performance.now(); }, 1200);
-    }
-  });
+
 
   const tick = now => {
     raf = requestAnimationFrame(tick);
     if (!last) last = now;
     const dt = Math.min(2.2, (now - last) / 16.667 || 1);
     last = now;
-    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    if (ctx.reduced || ctx.effectsOff || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
     if (loopable && loopWidth > 10) {
       carry += 0.45 * dt;
       if (carry >= 1) {
@@ -178,15 +164,24 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
   syncCoverClasses();
   window.addEventListener('resize', measureLoop, { passive: true });
 
+  const startAuto = () => {
+    if (!loopable || !visible || raf || ctx.reduced || ctx.effectsOff || typeof requestAnimationFrame !== 'function') return;
+    measureLoop();
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+
+  const stopAuto = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') {
-        measureLoop();
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.25 }).observe(stage);
+      if (!visible && !document.querySelector('dialog.sh-xem[open]')) paused = false;
+      if (visible) startAuto();
+    }, { threshold: 0 }).observe(stage);
   }
 
   let rafScroll = 0;
@@ -200,11 +195,17 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
     });
   }, { passive: true });
 
+  ctx.on?.('effects', () => {
+    if (ctx.effectsOff) return stopAuto();
+    const bounds = stage.getBoundingClientRect();
+    visible = bounds.bottom > 0 && bounds.top < innerHeight;
+    paused = false;
+    startAuto();
+  });
   ctx.on?.('motion', ({ motion }) => {
     if (motion === 'lite') {
       paused = true;
-      cancelAnimationFrame(raf);
-      raf = 0;
+      stopAuto();
     }
   });
 

@@ -1,0 +1,163 @@
+@import "./study.css";
+
+.paper .hero {max-width:94%;object-fit:contain}
+.paper .pair span,.pair span {max-width:100%;text-wrap:balance}
+.paper .choice {font:600 20px/1.35 var(--display)}
+.paper [data-open] {border-radius:30px;letter-spacing:.04em}
+.gl-buoi {padding-top:24px}
+.gl-lien {display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.gl-lien a,.invitation nav a {padding:10px;text-underline-offset:5px}
+.river {display:block;width:100%;color:#986337;margin:24px auto 0}
+.farewell .last-print {width:100%;max-height:54svh;object-fit:contain;margin:auto}
+.farewell h2 {margin:22px 0 14px}
+.farewell .pair {margin:28px auto}
+[data-tier=basic] .river {color:#f2c992}
+[data-tier=basic] .paper {background:linear-gradient(#fffaf2,#fbead4)}
+[data-tier=basic] .gl-chon button {border-width:0 0 1px}
+[data-tier=premium] .paper {background:radial-gradient(ellipse,#fffef9,#fbf0db)}
+[data-tier=premium] .paper .hero {width:min(95%,46svh);height:auto;max-height:36svh;outline:none}
+[data-tier=premium] .gl-nguoi {position:relative}
+[data-tier=premium] .gl-nguoi+.gl-nguoi:before {content:'&';font:italic 42px var(--display);color:var(--rule)}
+[data-tier=premium] .gl-nha {padding:18px 8px;border-block:1px solid var(--rule)}
+[data-tier=premium] .gl-tron img.landscape {border-radius:0;aspect-ratio:auto}
+[data-tier=premium] .gl-chan-dung:has(.landscape):before {display:none}
+[data-tier=premium] .farewell .double {font:italic 48px var(--display);min-height:96px}
+[data-tier=premium] .month .double {margin-bottom:30px}
+[data-tier=premium] .month .double strong {background:var(--paper);padding:8px}
+[data-tier=premium] .gl-chon {grid-template-columns:1fr;gap:0}
+[data-tier=premium] .gl-chon button {display:flex;align-items:center;gap:24px;padding:8px 20px;text-align:left;border-width:0 0 1px}
+[data-tier=premium] .gl-chon button b {font-size:28px;min-width:72px}
+[data-tier=premium] .prints figure:last-child:nth-child(odd) {grid-column:auto}
+[data-tier=premium] .prints figure:nth-child(4):not(:last-child) {margin-top:28px}
+[data-tier=signature] body.sh {--paper:#fcf6e9;--ink:#333833;--accent:#80392c;--rule:#aa7145}
+[data-tier=signature] .paper {background:linear-gradient(160deg,#fefaf1 32%,#f3dbc2)}
+.opening-print {width:100%;max-height:36svh;object-fit:contain;margin:auto}
+.inscription,.hourline {border-block:1px solid var(--rule);padding:6px 16px}
+.inscription b,.hourline b {font:600 28px var(--display);margin-right:10px;color:var(--accent)}
+.opening-print {margin:22px auto;max-height:58svh}
+[data-tier=signature] .gl-dong-ho {display:block}
+[data-tier=signature] #thoi-gian .gl-gio-lanh {display:block;background:#303f3e!important;color:#fff6df;padding:28px 16px 16px}
+[data-tier=signature] .gl-chon [aria-pressed=true] {color:#342317;background:#efc993}
+[data-tier=signature] .gl-chan-dung {transform:none;background:transparent;box-shadow:none;padding:0}
+[data-tier=signature] .gl-nguoi {justify-items:start;text-align:left}
+[data-tier=signature] .gl-nguoi:nth-child(even) {justify-items:end;text-align:right}
+[data-tier=signature] .gl-nguoi .gl-chan-dung {width:83%;border-bottom:4px solid var(--rule)}
+[data-tier=signature] .prints {background:none;padding:0;gap:18px}
+[data-tier=signature] .prints figure {box-shadow:none;padding:0;background:transparent}
+[data-tier=signature] .prints figure:first-child {margin-inline:-5%}
+[data-tier=signature] .stamp {display:flex;align-items:center;justify-content:center;gap:18px;color:var(--accent);margin-bottom:24px}
+.stamp strong {font:500 100px/.95 var(--display)}
+.stamp span {text-align:left;border-left:1px solid var(--rule);padding-left:15px}
+[data-tier=signature] .farewell {padding:18px;border:1px solid var(--rule);outline:1px solid #aa714566;outline-offset:5px}
+[data-tier=signature] .farewell .river {margin-top:0}
+@media(min-width:760px){
+  [data-tier=premium] .gl-nguoi+.gl-nguoi:before {display:none}
+}
+
+[data-tier=signature] .panorama {
+  background:linear-gradient(#fffaf0 0%,#f9e8ca 39%,#efc79e 58%,#fcf6e9 77%);
+  padding-inline:0;overflow:hidden;
+}
+.panorama h1,.panorama p {padding-inline:18px}
+.panorama .pair {font-size:clamp(40px,11.6vw,68px);line-height:1.08}
+.panorama .choice {width:100%}
+.panorama .river {width:100%;margin:0;color:#895334}
+.panorama .inscription {width:fit-content;margin:16px auto 0;border:none}
+.panorama .inscription b {font-size:34px}
+.panorama .inscription {font:600 20px/1.55 var(--display)}
+.portfolio {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 10px;align-items:center;margin:28px 0}
+.portfolio figure {grid-column:1/-1}
+.portfolio figure:nth-child(2),.portfolio figure:nth-child(5){grid-column:1/8}
+.portfolio figure:nth-child(3),.portfolio figure:nth-child(6){grid-column:8/-1;margin-top:48px}
+.portfolio figure:last-child:nth-child(3n+2){grid-column:1/-1}
+.portfolio figure:first-child {margin-inline:-5%}
+.portfolio img {width:100%;max-height:72svh;object-fit:contain}
+.portfolio figcaption {font:italic 20px/1.4 var(--display);padding-top:8px}
+[data-tier=premium] .gl-chan-dung {width:min(86%,330px)}
+[data-tier=premium] .gl-chan-dung:before {mask:radial-gradient(circle closest-side,transparent 92%,black 93% 99%,transparent 100%);clip-path:inset(0 50% 0 0)}
+[data-tier=premium] .gl-chan-dung .gl-tron img:not(.landscape){border-radius:50%;aspect-ratio:1;object-fit:cover}
+[data-tier=premium] .gl-chan-dung:has(.landscape) {width:100%}
+[data-tier=premium] .farewell img.last-print {border-radius:0;outline:none}
+[data-tier=signature] .farewell {background:linear-gradient(#fffbf3,#f3debf)}
+[data-tier=signature] .farewell .pair {font-size:clamp(30px,8vw,48px)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-fx=off],[data-motion=lite]) .panorama .horizon {transition:transform .62s ease}
+  .is-open .horizon {transform:translateY(16vh)}
+}
+
+.dedication {border-block:1px solid var(--rule);padding-block:32px}
+.dedication .double {margin:24px auto}
+.dedication .double b {font:600 24px var(--display);background:var(--paper);padding:0 6px}
+.dedication h2 {font-style:italic;margin-bottom:16px}
+[data-tier=premium] .gl-chan-dung .gl-tron img:not(.landscape){object-position:center 35%}
+[data-tier=signature] .gl-nguoi .gl-chan-dung {transform:none}
+@media(max-height:760px){
+  .paper .hero,.paper.panorama .river {max-height:26svh}
+  .paper.panorama .pair {font-size:clamp(30px,9vw,42px)}
+}
+
+/* The album stays independent of the vertically composed photo pages. */
+#album-cuoi {padding-inline:0}
+#album-cuoi h2 {padding-inline:18px;margin-bottom:26px}
+#khoanh-khac img {width:100%;max-height:72svh;object-fit:contain}
+#khoanh-khac figcaption {font:italic 20px/1.4 var(--display);padding-top:10px}
+.memories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;align-items:center;margin-top:28px}
+.memories figure:nth-child(3n+1),.memories figure:last-child:nth-child(3n+2){grid-column:1/-1}
+.memories figure:first-child {margin-inline:-5%}
+.memories figure:nth-child(3n){margin-top:38px}
+[data-tier=basic] #hai-nguoi .gl-nguoi:not(.gl-khong-anh){grid-template-columns:1fr;text-align:center}
+[data-tier=basic] #hai-nguoi .gl-chan-dung{width:min(82%,312px)}
+[data-tier=basic] #hai-nguoi .gl-tron img{border-radius:50% 50% 0 0 / 32% 32% 0 0}
+[data-tier=basic] #hai-nguoi .gl-ten-rieng{font-size:40px}
+[data-tier=basic] #hai-nguoi .gl-chu{font-size:15px}
+[data-tier=basic] #hai-nguoi .gl-nguoi+.gl-nguoi{margin-top:56px}
+@media(min-width:760px){
+  [data-tier=basic] #hai-nguoi{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  [data-tier=basic] #hai-nguoi .gl-nguoi+.gl-nguoi{margin-top:0}
+}
+
+/* Handset editions: invitation folio and personal sunset print. */
+[data-tier=premium] .paper {outline:1px solid #b59868;outline-offset:-12px;padding-inline:30px}
+[data-tier=premium] .paper .hero {outline:1px solid #b59868;outline-offset:5px}
+[data-tier=premium] .paper h1 {font-style:italic}
+[data-tier=premium] .paper .pair {font-size:clamp(36px,11vw,62px);line-height:1.02}
+[data-tier=premium] .gl-chon button span {font:600 20px/1.25 var(--display)}
+[data-tier=premium] .gl-chon button small {display:block;font:400 12px/1.6 var(--sh-font-body);text-transform:none;letter-spacing:0}
+[data-tier=premium] .gl-chon button {min-height:80px;gap:14px}
+[data-tier=premium] .gl-chon button b {border-right:1px solid #ba976c;padding-right:10px}
+[data-tier=premium] .gl-nha h3 {color:var(--accent)}
+[data-tier=premium] .together img {outline:1px solid var(--rule);outline-offset:6px}
+[data-tier=premium] .together figcaption {padding-top:23px}
+[data-tier=premium] .sh-wish {text-align:center;border-block:1px solid #b5986866;padding:20px}
+[data-tier=signature] .paper.panorama {gap:8px;padding-block:24px;background:linear-gradient(#fffaf0 30%,#f5d6ac 61%,#fcf6e9 82%)}
+.panorama .cameo {width:auto;max-height:34svh;max-width:88%;outline:1px solid #a46b3f;outline-offset:5px}
+.panorama .pair {font-size:clamp(32px,9vw,54px)}
+.panorama .river {height:clamp(62px,10svh,110px)}
+.panorama .inscription {margin:0 auto;padding:0}
+.panorama .inscription b {font-size:28px}
+.panorama .inscription {font-size:18px}
+.save-print {display:block;margin:24px auto 0;padding:14px 24px;color:#fffaf0;background:#38473f;border:0;border-radius:40px;font:500 14px var(--sh-font-body);cursor:pointer}
+[data-tier=signature] #thoi-gian[data-sky] .gl-gio-lanh {background:linear-gradient(165deg,var(--sky,#303f3e),#332924)!important}
+[data-sky=dawn]{--sky:#854833}
+[data-sky=day]{--sky:#41645d}
+[data-sky=dusk]{--sky:#873f2d}
+[data-sky=night]{--sky:#22324a}
+[data-tier=signature] .sh-wish {border:none;border-bottom:1px solid #ad835366;padding:24px 8px;font:500 22px/1.45 var(--display)}
+[data-tier=signature] .reply-status:not(:empty){font:600 24px/1.4 var(--display);border-block:1px solid var(--rule)}
+@media(prefers-reduced-motion:no-preference){
+ html.sh-open:not([data-fx=off],[data-motion=lite])[data-tier=signature] .opening-print {animation:lanh-print .95s cubic-bezier(.17,.7,.3,1)}
+ html.sh-open:not([data-fx=off],[data-motion=lite])[data-tier=premium] .dedication {animation:lanh-unfold .72s ease-out}
+ html:not([data-fx=off],[data-motion=lite])[data-tier=signature] .sh-gate.is-open {opacity:1;transition:clip-path .65s ease-in-out;clip-path:inset(0 0 100% 0)}
+ html[data-tier=signature] .sh-gate {clip-path:inset(0)}
+ html[data-tier=premium] .sh-gate {clip-path:inset(0)}
+ html:not([data-fx=off],[data-motion=lite])[data-tier=premium] .sh-gate.is-open {opacity:1;transition:clip-path .46s ease-in-out;clip-path:inset(0 50%)}
+}
+@keyframes lanh-print {from{clip-path:inset(12% 22% 12% 22% round 50%);opacity:.5}to{clip-path:inset(0 round 0);opacity:1}}
+@keyframes lanh-unfold {from{clip-path:inset(0 48%)}to{clip-path:inset(0)}}
+
+.panorama .cameo {border-radius:50% 50% 2px 2px / 20% 20% 2px 2px}
+.panorama .horizon {position:relative}
+.panorama .river {width:100%;margin-top:-4px}
+@media(max-height:760px){
+  .panorama .cameo {max-height:27svh}
+}

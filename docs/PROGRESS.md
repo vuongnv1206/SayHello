@@ -1,10 +1,36 @@
 # Tiến độ SayHello
 
+Đã bổ sung lịch Premium theo ngày và nơi, bìa và kỷ vật VIP. Xem [kiểm chứng và giới hạn](GIO-LANH-MOC-1C-2D.md). Dùng cổng 46377. Chưa duyệt phát hành.
+
+**Ưu tiên hiện tại · [Giờ Lành 1C, 2D](GIO-LANH-MOC-1C-2D.md)** — Tạm giữ Giờ Hẹn và Ngày Hai Nhà. Premium kết hợp hai họ và ảnh thật. VIP kết hợp khoảnh khắc mở, ảnh thật và giá trị lưu giữ. Câu 3 chỉ ghi để sau, không mở thêm nhánh. Gác các vòng thảo luận và bản thử sau mốc này, kể cả chỉ dẫn ưu tiên vòng 2 bên dưới. Chủ dự án đã yêu cầu triển khai. Xem [bản chạy 1C, 2D](GIO-LANH-MOC-1C-2D.md#ban-chay). Chưa phát hành.
+
+**Giờ Lành cả ba hạng** — Lấy độ dài VIP làm mốc khi cùng dữ liệu. Tách trang ảnh biên tập “Khoảnh khắc” khỏi “Album ảnh cưới”. Luôn dùng dải ngang nối vòng, ảnh nhỏ và trình xem khi có từ hai ảnh khác nhau. Bỏ nút “Xem tất cả ảnh”. Thiếu ảnh thì thu gọn. Bản xem mới dùng cổng 46377, tham số ?lanh=1.
+
+**Giờ Lành · chờ duyệt bản chạy thử** — [Ba hạng và cách kiểm tra](GIO-LANH-THU-02.md). Chỉ mở lại triển khai trong luồng review `?study=1`. So cùng ảnh, kiểm lịch và phần thân trước khi quyết định phát hành. Bình Phong Hỷ tách riêng, ưu tiên B hé ảnh sau Giờ Lành.
+
+**Mốc cũ** — **Sau vòng xem hình** — Loại hẳn ý tưởng Ngày In Dấu. Bỏ bản Bức Họa hiện tại vì nền AI lấn ảnh. Bình Phong Hỷ là mốc tham khảo, Đồng Hồ chưa duyệt. ImageGen chỉ phụ trợ. [Lý do và điều cần kiểm](visuals/gio-lanh-vip-01/README.md). Các đề xuất trước đây bên dưới là lịch sử. Chưa code.
+
+## Tạm dừng triển khai theo yêu cầu sau bản thử
+
+Chủ dự án phản hồi phần ghi chép và cách làm lại còn qua loa. Đã bổ sung [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), cập nhật quy tắc và phiếu duyệt. Đợt ghi nhận này chỉ sửa tài liệu. Chưa duyệt Giờ Lành, chưa tiếp tục code. Các kết quả dưới đây thuộc đợt trước.
+
+## Mốc thử trên main sau 36563b4
+
+Xem [Album, thư viện ảnh và phân hạng](ALBUM-VA-PHAN-HANG.md). VIP được phép tối giản khi thiết kế và trải nghiệm vượt Premium. Đã cập nhật tổng hợp phiên plan & grill me (`cx_6b2b44945e7481918d666a9f208e862a`), chỉnh sửa bản thử Giờ Lành 3 hạng (`?study=1`) và thiết kế lại giao diện Thư viện ảnh thông minh (`PhotoEditor`). Đã kiểm chứng lại `sync`, `npm test`, `npm run lint`, `npm run build` (345/345), `npm run test:media` (9/9), `album-seam`, `album-effects-review` (36/36) và `album-study` (3×3). Chưa duyệt phát hành, chưa thay giá hay danh mục.
+
 Đã đưa [ba mẫu đợt 34–36](THU-34-36.md) vào luồng tạo thật trong mã nguồn. Build production, 321 kiểm thử chung và kiểm tra tạo/sửa/ảnh/album/RSVP/QR trên CSDL thử đạt. Mã Trầu Cau mới là trau-cau-premium. Chưa xác nhận triển khai production.
 
 [Bắt đầu trên máy khác](BAN-GIAO.md) · [Sổ giao tiếp agent](AGENT-NOTES.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
 
 ## Hiện tại · 36 lựa chọn thuộc 29 chủ đề
+
+### Đối chiếu sau 36563b4
+
+Mốc 33 ở 86ff110 là lịch sử. Sau khi thêm ba bản Premium, 36/36 lựa chọn có đúng 8 ảnh album demo. Node 24.19.0 chạy lại catalog, editions và engine/render đạt 62/62. Chưa chạy lại build hay kiểm tra thiết bị trong lượt đối chiếu này.
+
+Theo [lộ trình](MOC-60.md), theo dõi riêng số chủ đề độc lập. Hiệu ứng chung theo hạng là nền kỹ thuật. Khi xét Premium vẫn cần chứng minh hai đoạn thân có thiết kế riêng sau khi bỏ bìa và màu.
+
+Đề xuất kiểm tra trước đợt 37–39. Nút ✦ đổi data-fx và phát sự kiện effects, còn vòng tự trôi trong photos.js và relief/drag.js kiểm tra ctx.reduced nhưng không đọc hai tín hiệu đó. Thử tắt khi album đang chạy, tải lại và bật lại, kiểm tra vuốt tay riêng. Chưa xác nhận tự trôi dừng theo nút trên trình duyệt.
 
 17 Standard, 14 Premium, 5 VIP. 12 mã lưu trữ. [Đợt 31–33 và Linh Lan](THU-31-33.md) đã vào trình tạo, đã thử lưu và mở lại bằng Next với CSDL thử. Giữ thay đổi Đầm Sen và Mâm Quả từ main. Build Next, 319 kiểm thử và 36 lượt Chromium đạt. Chưa xác nhận production. Xem [việc mở](TASKS.md) trước khi làm tiếp.
 
@@ -123,3 +149,47 @@ Các số liệu dưới đây thuộc các lần thử trước, chỉ dùng tr
 
 - Migration thứ 6 (`anh_cuoi_va_danh_sach_gui_khach.sql`) cần được áp lên Supabase thật trước khi triển khai production.
 - Ảnh khách thật, Safari iOS và Zalo WebView thực tế cần được kiểm tra thủ công cho từng mẫu trước khi chốt phát hành chính thức.
+
+### Rà kỹ thuật 36 mẫu và nút ✦
+
+Chrome mở đủ 36 demo và kiểm tra không tràn ngang ở 320, 390, 1440 px. Lưu ảnh toàn trang, bìa và lúc mở ở `test-results/common`. Tin Hỷ dùng demo báo hỷ nên ẩn RSVP. Catalog xác nhận đủ 8 ảnh demo trên 36 mẫu. Nhật ký browser ở `test-results/album-effects.log`.
+
+Phát hiện album tự trôi chưa dùng trạng thái của nút ✦. Đã sửa engine, Standard Kit và trình album riêng của Đầm Sen, Mâm Quả, Dạ Yến và Giờ Lành Nhật Quang. Kiểm tra 11 demo có dải nhân bản xác nhận tắt thì dừng, vẫn cuộn bằng tay, tải lại giữ lựa chọn và bật lại tiếp tục tự trôi. 25 demo còn lại đã chạy kiểm tra nút và kích thước. Dùng `node tests/album-effects-review.mjs http://localhost:46039` với Next chạy thử. Node 24.19.0 chạy npm test đạt 303/303 và editions đạt 40/40.
+
+Đợt này rà kỹ thuật với dữ liệu demo. Chưa hoàn tất so thân thiệp khi bỏ bìa và màu, xem video toàn danh mục, thử ảnh khách, tên dài, dữ liệu nhiều lễ, Safari iOS và Zalo trên máy thật.
+
+## Phản biện Giờ Lành sau bản thử
+
+Xem [đánh giá từ vị trí người mua](GIO-LANH-GOC-NHIN-NGUOI-MUA.md). Standard hiện là lựa chọn của người đánh giá. Premium có lợi thế về chân dung hai họ. VIP chưa thuyết phục về giá trị tăng thêm. Chỉ ghi nhận xét, tiếp tục dừng code và chưa thay hạng.
+
+## Brainstorm Giờ Lành theo hướng B
+
+Chủ dự án nghiêng về ba tác phẩm độc lập. [Ba hướng từ bìa đến kết](GIO-LANH-BA-TAC-PHAM.md) là đề xuất chưa duyệt. Đã đối chiếu ý tưởng VIP với Nhật Quang. Tạm dừng code.
+
+## Mở rộng hướng VIP
+
+[Hồ sơ brainstorm nhiều bản VIP](GIO-LANH-CAC-HUONG-VIP.md). Premium chọn C, VIP chọn D. Chưa chốt một trọng tâm chung, số bản hay hướng sản xuất. Mặt trời là một lựa chọn. Tiếp tục dừng code.
+
+## Bốn ứng viên VIP được chọn để phát triển ý tưởng
+
+Chủ dự án thích Đồng Hồ Kỷ Niệm, Ngày In Dấu, Bình Phong Hỷ và Bức Họa Ngày Cưới, đồng tình nghiên cứu kỷ vật và cho phép tách chủ đề nếu đủ khác biệt. [Bốn kịch bản từ bìa đến kết](GIO-LANH-BON-VIP.md) là đề xuất bằng chữ. Chưa dựng hình, chưa duyệt sản xuất, tiếp tục dừng code.
+
+## Duyệt hình vòng 1
+
+[Bốn bảng sáu khung và bốn kỷ vật](visuals/gio-lanh-vip-01/README.md). Đã dựng lại Bình Phong Hỷ và Bức Họa để phân biệt ảnh khách với nền trang trí theo lưu ý mới. Ảnh demo phục vụ bán hàng, mọi vị trí phải thay được khi giao. Chưa code hoặc duyệt sản xuất.
+
+## Bình Phong Hỷ · Bố cục vòng 2
+
+[Ba cách đặt bìa và hai mức dữ liệu](visuals/BINH-PHONG-HY-02.md). Đề xuất thử hé ảnh, giữ nếp gấp ngoài ảnh và chữ. Chỉ phác Markdown với tranh demo sẵn có. Chưa kiểm ảnh thật, chưa chốt hướng, dừng code.
+
+## Giờ Hẹn · Đi sâu Standard trước
+
+[Storyboard và phản biện từng cảnh](GIO-HEN-STANDARD.md). Chủ dự án cho phép thử code riêng Standard. Mốc này chỉ có thiết kế bằng chữ, chưa thay sản phẩm.
+
+## Bản xem thử ba hạng · Sau mốc 1C, 2D
+
+Chủ dự án yêu cầu code cả ba từ bìa tới kết, đặc biệt tránh đồng hồ phô trương, lấn ảnh Giờ Hẹn. Chỉ dùng máy chủ review. Node 24, REVIEW_PORT=46318, node tests/theme-review.mjs --serve gio-lanh-standard gio-lanh gio-lanh-vip. Mở /demo/{id}/?proof=1. Giữ study và mẫu phát hành. Thiết kế mới trong packages/themes/gio-lanh/proof.js và proof.css dùng lại các cảnh và hành vi chung của study.
+
+Giờ Hẹn ưu tiên vòm ảnh, bấm giờ trên bìa, mặt số nhỏ nét mực ở lịch. Bỏ tên buổi lặp cắt ngang đường đáy. Ngày Hai Nhà dùng chân dung, trang hai họ và ảnh chung, đã tách vòng khỏi chữ ngày bìa và thay mặt số lặp bằng cột giờ. VIP mở từ tranh đường chân trời sang ảnh đôi, dấu giờ theo buổi, ảnh dọc xen kẽ và tranh ở kết. Đã tách tranh khỏi tiêu đề lịch, tránh chậm hiện nội dung form và địa chỉ. Đánh giá nội bộ thấy Standard dễ gửi, Premium đáng cân nhắc khi đủ chân dung. VIP còn dùng chung nhiều phần thân, cảnh nền chưa thay đổi theo từng đôi ngoài các dấu giờ, chưa đủ chứng minh vượt Premium. Không duyệt hạng.
+
+Đã xem ảnh toàn trang Chrome 390, kiểm chiều rộng 320/390/1440 và chọn ba buổi đối chiếu mã thẻ địa điểm trên cả ba mẫu. Thử fixture=evening một lễ, không album hay tài khoản. Bằng chứng cục bộ test-results/h0f.jpg, h1f.jpg, h2f.jpg và gl0.mp4 đến gl2.mp4 theo thứ tự Standard, Premium, VIP. Video ghép ảnh chụp không đo tốc độ thực. Chưa kiểm gửi form thật, máy thật, Safari, bộ ảnh khách khác, người mua hay hồi quy toàn hệ thống.

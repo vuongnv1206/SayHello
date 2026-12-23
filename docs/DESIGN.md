@@ -1,5 +1,11 @@
 # Hệ Thiết kế · SayHello (Card-as-Centerpiece)
 
+Đọc [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md) để đối chiếu lý do chọn mẫu, tám hiệu ứng, sáu phần nội dung và tiêu chí trả thêm trước khi phân hạng.
+
+## Chuẩn hiện hành về phân hạng và nhịp đọc
+
+Xem [Album, thư viện ảnh và phân hạng](ALBUM-VA-PHAN-HANG.md). VIP được phép tối giản khi thiết kế và trải nghiệm vượt Premium. Thử Giờ Lành theo ba hạng trong máy chủ review. Chưa duyệt phát hành, chưa thay giá hay danh mục.
+
 Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`packages/engine/`) và giao diện web (`apps/web/`).
 
 ---
@@ -25,7 +31,7 @@ Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`pa
 |---|---|---|
 | **Standard** | `basic` | Bìa, lời mời, gia đình, lịch, địa điểm, album, hồi âm và cảm ơn đồng nhất tinh thần. Chữ Việt đủ dấu, dùng được với ảnh thường, người lớn tuổi dễ tìm giờ và đường đi. Chuyển động nhẹ; bản tĩnh hoàn chỉnh. |
 | **Premium** | `premium` | Đạt Standard, có bộ tài sản riêng, cách mở nhận ra được và ít nhất hai phần thân do chủ đề quyết định. |
-| **Signature / VIP** | `signature` | Đạt Premium, có kịch bản mở–cao trào–kết, chất liệu và ánh sáng thuyết phục, chuyển cảnh riêng và bản tĩnh tương đương. Truy cập lịch và RSVP trực tiếp. |
+| **Signature / VIP** | `signature` | Vượt rõ Premium trên cùng dữ liệu từ mở đến kết. Có storyboard và bản giảm chuyển động. Có thể đạt bằng bố cục, chữ và biên tập ảnh tối giản, không bắt buộc chuyển cảnh riêng hay tương tác độc quyền. Truy cập lịch và RSVP trực tiếp. |
 
 *(Thư mục hoặc tác giả chỉ phản ánh nguồn mã; giá được đọc từ `theme.tier` trong registry.)*
 
@@ -66,6 +72,12 @@ Toàn bộ bộ chọn mặc định nằm trong `:where()` (độ ưu tiên `0`
 
 ## 5. Bộ lọc Anti-Cringe & Thủ công mỹ thuật
 
+**ImageGen chỉ phụ trợ.** Trước khi vẽ trang trí, đặt tên, ảnh đôi, lời mời và giờ lễ lên nền giấy đơn giản. Duyệt bằng ba câu hỏi của người mua. Thiệp có thể hiện đúng đám cưới của hai đứa mình? Ảnh của mình lên thiệp có đẹp? Mình có tự hào khi gửi cho người thân? Áp dụng từ bìa đến kỷ vật ở mọi hạng. Chỉ dùng minh họa rời khi có vai trò rõ. Không giao cả bố cục cho ImageGen hay dùng cảnh AI phủ trang giành sự chú ý với người trong ảnh.
+
+- **Thử bỏ nền.** Che tranh, hoa, nhũ và bóng. Kiểm lại thứ tự đọc, tỷ lệ tên và ảnh, cách tìm đúng buổi. Nếu mất hết bản sắc thì sửa bố cục trước khi thêm tranh.
+- **Thử thay ảnh.** So cùng bố cục với ảnh ngang, dọc, sáng, tối, ảnh thường khác tông demo và chỉ một ảnh. Kiểm cả bìa, thân, kết, kỷ vật. Không yêu cầu khách tách nền, nhuộm ảnh hay chọn trang phục khớp màu tranh.
+- **Thử thêm lại từng chi tiết.** So cùng ảnh khi có và không có chi tiết đó. Giữ khi nó dẫn mắt về đôi cưới, làm rõ buổi lễ hoặc giúp chuyển đoạn. Nếu nhớ phong cảnh trước người được mời cưới, bỏ lớp gây nhiễu. Xem [phản hồi Bình Phong Hỷ](visuals/gio-lanh-vip-01/README.md).
+
 *(Hợp nhất từ `HOC-THIET-KE.md`, `ANTI-CRINGE.md`, `DESIGN-STANDARDS.md`.)*
 
 - **Bố cục không phụ thuộc trang trí:** thử che hoa, ánh kim và bóng — nếu không còn phân cấp chữ thì sửa bố cục. Tránh dãy thẻ bo góc kiểu dashboard.
@@ -87,7 +99,7 @@ Toàn bộ bộ chọn mặc định nằm trong `:where()` (độ ưu tiên `0`
 - **H3 — Không phải học cách dùng:** cử chỉ mở tự giải thích và luôn có nút bấm/chạm `data-open` (+ `data-skip` với nghi thức dài).
 - **H4 — Trả lời thuận tiện:** RSVP truy cập nhanh qua nút trực tiếp hoặc `#sh-quick`.
 - **H5 — Chữ đọc rõ:** tương phản WCAG AA `>= 4.5:1`, thân `>= 16px`, nhãn `>= 13px`, thông tin chính nằm trong DOM HTML.
-- **H6 — Nhẹ trên Zalo WebView:** ảnh WebP/JPEG nén nhẹ, thư viện nặng nạp qua `ctx.lib()`, dự phòng `webglcontextlost`.
+- **H6 — Nhẹ trên trình duyệt di động và WebView:** ảnh WebP/JPEG nén nhẹ, thư viện nặng nạp qua `ctx.lib()`, dự phòng `webglcontextlost`.
 - **H7 — Khác biệt cấu trúc:** che tên mẫu, chuyển đen trắng và bỏ bìa vẫn phân biệt được từng mẫu.
 
 ### 6.2. Kiểm tra trước khi duyệt phát hành

@@ -1,3 +1,4 @@
+import {lanh} from '../packages/themes/gio-lanh/lanh.js';
 // Local renderer for visual review, without Next.js or writes to customer data.
 // node tests/theme-review.mjs --capture test-results/remake/before [theme ids...]
 // node tests/theme-review.mjs --serve [theme ids...] (port 4318)
@@ -12,6 +13,8 @@ import { launchBrowser, createSafeContext } from './e2e/lib/browser.mjs';
 
 import { STANDARD_DEMOS as reviewDemos } from '../packages/standard-kit/src/index.js';
 const root = resolve('.');
+import {proof} from '../packages/themes/gio-lanh/proof.js';
+import {study} from '../packages/themes/gio-lanh/study.js';
 const [mode, ...args] = process.argv.slice(2);
 const output = mode === '--capture' ? resolve(args.shift()) : '';
 const selected = args;
@@ -81,7 +84,7 @@ const server = http.createServer((req,res) => {
   }
   const heritageFile=/^\/heritage\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
   if(heritageFile&&heritageDrafts.some(x=>x.id===heritageFile[1])){
-   const base='/_e/standard-kit/editions/'+heritageFile[1];
+   const base='/_e/standard-kit/editions/'+(heritageFile[1]==='trau-cau-premium'?'trau-cau':heritageFile[1]);
    return heritageFile[2]==='css'?send(200,types['.css'],'@import "'+base+'.css";'):send(200,types['.js'],'export {default} from "'+base+'.js";');
   }
   const editionFile = /^\/editions\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
@@ -95,6 +98,24 @@ const server = http.createServer((req,res) => {
     const base = '/_e/themes/' + module[1];
     if (module[2] === 'css') return send(200,'text/css','@import "/remake.css";');
     return send(200,'text/javascript','import theme from "' + base + '/theme.js"; import {remake} from "/remake.mjs"; export default remake(theme);');
+  }
+  if(url.pathname==='/lanh-wide.svg')return send(200,'image/svg+xml',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720"><rect width="1600" height="720" fill="#ead6af"/><circle cx="125" cy="360" r="120" fill="#a44925"/><circle cx="1475" cy="360" r="120" fill="#26465b"/></svg>');
+  const trial=/^\/(?:study|proof|lanh)\/(gio-lanh(?:-vip|-standard)?)\/theme\.(js|css)$/.exec(url.pathname);
+  if(trial){
+    if(url.pathname.startsWith('/lanh/')){
+      if(trial[2]==='css')return send(200,types['.css'],'@import "/_e/themes/gio-lanh/lanh.css";');
+      const file=trial[1].split('-')[2]||'theme';
+      return send(200,types['.js'],"import base from '/_e/themes/gio-lanh/"+file+".js';import {lanh} from '/_e/themes/gio-lanh/lanh.js';export default lanh(base);");
+    }
+    if(url.pathname.startsWith('/proof/')){
+      if(trial[2]==='css')return send(200,types['.css'],'@import "/_e/themes/gio-lanh/proof.css";');
+      const file=trial[1].split('-')[2]||'theme';
+      return send(200,types['.js'],"import base from '/_e/themes/gio-lanh/"+file+".js';import {proof} from '/_e/themes/gio-lanh/proof.js';export default proof(base);");
+    }
+    if(trial[2]==='css')return send(200,types['.css'],'@import "/_e/themes/gio-lanh/study.css";');
+    const file={'gio-lanh':'theme','gio-lanh-standard':'standard','gio-lanh-vip':'vip'}[trial[1]];
+    return send(200,types['.js'],`import base from '/_e/themes/gio-lanh/${file}.js'; import {study} from '/_e/themes/gio-lanh/study.js'; export default study(base);`);
   }
   const match = /^\/demo\/([^/]+)\/$/.exec(url.pathname);
   if (match && entries.has(match[1])) {
@@ -158,7 +179,27 @@ const server = http.createServer((req,res) => {
       if(fixture==='single')data.events=data.events.slice(0,1);
     }
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
-    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:heritageDrafts.some(x=>x.id===id)?'/heritage/'+id+'/':audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    const trialMode=(url.searchParams.has('lanh')||url.searchParams.has('study')||url.searchParams.has('proof')) && ['gio-lanh','gio-lanh-standard','gio-lanh-vip'].includes(id);
+    if (trialMode && !fixture) {
+      // Lead with the couple, not a vase. Keep every demo photo available.
+      const order = [1,3,5,6,2,0,4,7];
+      for (const key of ['album','captions']) {
+        const values = data.images[key];
+        if (values?.length === order.length) data.images[key]=order.map(i=>values[i]);
+      }
+    }
+    if (trialMode && fixture === 'wide-print') {
+      data.images={hero:'/lanh-wide.svg',album:[sample.hero,sample.bride]};
+    }
+    if (trialMode && fixture === 'evening') {
+      data.images={hero:data.images.hero,album:[]};
+      data.events=data.events.filter(e=>e.main);
+      data.accounts=[];
+      data.guestGroups=[];
+    }
+    const lanhMode=trialMode && url.searchParams.has("lanh");
+    const design=trialMode && url.searchParams.has('proof');
+    let html = renderDocument(lanhMode ? lanh(theme) : design ? proof(theme) : trialMode ? study(theme) : revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:lanhMode ? "/lanh/"+id+"/" : design ? "/proof/"+id+"/" : trialMode ? "/study/"+id+"/" : heritageDrafts.some(x=>x.id===id)?'/heritage/'+id+'/':audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);

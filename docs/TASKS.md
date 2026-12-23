@@ -1,5 +1,21 @@
 # TASKS · SayHello
 
+**Ưu tiên hiện tại · [Giờ Lành 1C, 2D](GIO-LANH-MOC-1C-2D.md)** — Tạm giữ Giờ Hẹn và Ngày Hai Nhà. Premium kết hợp hai họ và ảnh thật. VIP kết hợp khoảnh khắc mở, ảnh thật và giá trị lưu giữ. Câu 3 chỉ ghi để sau, không mở thêm nhánh. Gác các vòng thảo luận và bản thử sau mốc này, kể cả chỉ dẫn ưu tiên vòng 2 bên dưới. Chủ dự án đã yêu cầu triển khai. Xem [bản chạy 1C, 2D](GIO-LANH-MOC-1C-2D.md#ban-chay). Chưa phát hành.
+
+**Giờ Lành cả ba hạng** — Lấy độ dài VIP làm mốc khi cùng dữ liệu. Tách trang ảnh biên tập “Khoảnh khắc” khỏi “Album ảnh cưới”. Luôn dùng dải ngang nối vòng, ảnh nhỏ và trình xem khi có từ hai ảnh khác nhau. Bỏ nút “Xem tất cả ảnh”. Thiếu ảnh thì thu gọn. Bản xem mới dùng cổng 46377, tham số ?lanh=1.
+
+**Giờ Lành · chờ duyệt bản chạy thử** — [Ba hạng và cách kiểm tra](GIO-LANH-THU-02.md). Chỉ mở lại triển khai trong luồng review `?study=1`. So cùng ảnh, kiểm lịch và phần thân trước khi quyết định phát hành. Bình Phong Hỷ tách riêng, ưu tiên B hé ảnh sau Giờ Lành.
+
+**Mốc cũ** — **Sau vòng xem hình** — Loại hẳn ý tưởng Ngày In Dấu. Bỏ bản Bức Họa hiện tại vì nền AI lấn ảnh. Bình Phong Hỷ là mốc tham khảo, Đồng Hồ chưa duyệt. ImageGen chỉ phụ trợ. [Lý do và điều cần kiểm](visuals/gio-lanh-vip-01/README.md). Các đề xuất trước đây bên dưới là lịch sử. Chưa code.
+
+## Tạm dừng code · Giữ các câu hỏi chưa giải quyết
+
+Đọc [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md) mục 8–9 khi có yêu cầu tiếp tục. Cần chứng minh hai đoạn thân riêng của Premium, giá trị VIP khi bỏ bìa và QR, khả năng tự làm với bộ ảnh thường và thao tác qua mối nối trên điện thoại thật. Giữ bản thử cho đến khi có bằng chứng và quyết định duyệt.
+
+## Đang mở · Kiểm chứng album và duyệt thử Giờ Lành
+
+Xem [Album, thư viện ảnh và phân hạng](ALBUM-VA-PHAN-HANG.md). VIP được phép tối giản khi thiết kế và trải nghiệm vượt Premium. Đã tinh chỉnh bản thử Giờ Lành (`?study=1`) bỏ ảnh AI lấn át khi mở bìa và tách rõ bìa 3 hạng; chờ chủ dự án duyệt bản thử mới và nghiệm thu trên thiết bị thật. Chưa thay giá hay danh mục.
+
 > **Mục đích tài liệu:** Chỉ giữ các đầu việc đang mở và tiêu chí hoàn thành rõ ràng.
 
 ---

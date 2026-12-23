@@ -36,7 +36,7 @@ try {
     if (Date.now() > end || child.exitCode !== null) throw Error(`Next failed: ${log}`);
     await new Promise(r => setTimeout(r, 300));
   }
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   const owner = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const other = await browser.newContext();
   const guest = await browser.newContext();
@@ -171,6 +171,39 @@ try {
     await page.screenshot({ path: 'test-results/media/photo-editor-desktop.png', animations: 'disabled' });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   });
+  await step('thư viện chung, đổi mẫu và khôi phục vị trí sau tải lại', async () => {
+    const create = await owner.request.post(BASE+'/api/cua-toi/thiep/',{headers,data:{...form('gio-lanh'),slug:'anh-mau'}});
+    assert.equal(create.status(),201,await create.text());
+    await page.goto(BASE+'/tao-thiep/?sua=anh-mau');
+    const files=page.getByLabel('Tải nhiều ảnh cưới');
+    await page.waitForFunction(()=>document.querySelector('#photo-hero')?.disabled===false);
+    const saved=()=>page.waitForResponse(r=>r.url().includes('/anh-mau/anh/')&&r.request().method()==='PATCH',{timeout:10000});
+    const batch=saved();
+    await files.setInputFiles([1,2,3].map(n=>({name:n+'.png',mimeType:'image/png',buffer:image})));
+    assert.equal((await batch).status(),200);
+    const hero=page.locator('fieldset select').filter({has:page.locator('option',{hasText:'Ảnh 3'})}).first();
+    const pick=async i=>{
+      const commit=saved();
+      await hero.selectOption({index:i});
+      assert.equal((await commit).status(),200);
+      return hero.inputValue();
+    };
+    const first=await pick(2);
+    const change=async id=>{
+      await page.locator('label:has(input[name=theme][value="'+id+'"])').click();
+      await hero.locator('option').nth(3).waitFor({state:'attached',timeout:10000});
+    };
+    await change('thu-tay');
+    assert.notEqual(await pick(3),first);
+    await change('gio-lanh');
+    assert.equal(await hero.inputValue(),first);
+    await page.reload();
+    await hero.locator('option').nth(3).waitFor({state:'attached',timeout:10000});
+    assert.equal(await hero.inputValue(),first);
+    const deleted=await owner.request.delete(BASE+'/api/cua-toi/thiep/anh-mau/',{headers,data:{confirm:'anh-mau'}});
+    assert.equal(deleted.status(),200);
+    assert.equal((await db.query('select count(*)::int n from public.photo_layouts')).rows[0].n,0);
+  });
   await step('mọi mẫu hiện hành dùng ảnh riêng và tính tiền đúng tier, mẫu thiếu phân loại không lọt giá thường', async () => {
     for (const entry of await discoverThemes()) {
       const {id} = entry, theme = await loadTheme(entry);
@@ -187,7 +220,7 @@ try {
     assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('hop-nhan', false) })).status(), 200);
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 404);
   });
-  await step('lời cảm ơn Ngọc Bích dùng đúng tên/thứ tự, kể cả tên chứa ký tự HTML', async () => {
+  await step('lời cảm ơn Giờ Lành và sổ chúc dùng đúng tên/thứ tự, kể cả tên chứa ký tự HTML', async () => {
     for (const theme of ['gio-lanh']) {
       for (const order of ['groom-first', 'bride-first']) {
         const errors = [];
@@ -197,15 +230,15 @@ try {
         assert.equal(saved.status(), 200, await saved.text());
         await page.goto(`${BASE}/t/anh-rieng/?open=1&tier=lite`);
         await page.waitForFunction(() => window.__sayhello?.opened);
-        await page.evaluate(() => window.__sayhello.emit('wish', { name: 'Khách <script>' }));
-        const dialog = page.getByRole('dialog', { name: 'Lời cảm ơn' });
-        await dialog.waitFor();
-        assert.equal(await dialog.locator('[class$="cheers-sign"]').textContent(), order === 'bride-first' ? 'Vy & An & Bảo <3' : 'Bảo <3 & Vy & An');
-        assert.equal(await dialog.getByRole('heading').textContent(), 'Cảm ơn Khách <script>!');
-        assert.equal(await dialog.locator('script').count(), 0);
+        const wishName = await page.evaluate(() => {
+          window.__sayhello.emit('wishes', [{ name:'Khách <script>', message:'Chúc mừng!' }]);
+          return document.querySelector('#loi-chuc .sh-wish b')?.textContent;
+        });
+        const thanks = page.locator('#cam-on .gl-doi');
+        assert.equal((await thanks.textContent()).trim(), order === 'bride-first' ? 'Vy & An & Bảo <3' : 'Bảo <3 & Vy & An');
+        assert.equal(wishName, 'Khách <script>');
+        assert.equal(await page.locator('#loi-chuc script, #cam-on script').count(), 0);
         assert.deepEqual(errors, [], `${theme} ${order}`);
-        await dialog.getByRole('button', { name: 'Đóng', exact: true }).click();
-        await dialog.waitFor({ state: 'detached' });
         page.off('console', capture);
       }
     }

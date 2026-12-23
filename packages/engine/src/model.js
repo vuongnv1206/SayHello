@@ -132,7 +132,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     story: d.story || [], families: d.families || [], accounts: d.accounts || [],
     album, captions: images.captions || [],
     // Ảnh theo ô (hero, groom, bride, thanks...), thiếu thì lấy ảnh thứ i trong album
-    img(slot, i = 0) { return absolutize(images[slot], assetBase) || album[i % Math.max(1, album.length)] || ''; },
+    img(slot, i = 0) { if (images.personal && ["bride","groom"].includes(slot) && !images[slot]) return ""; return absolutize(images[slot], assetBase) || album[i % Math.max(1, album.length)] || ''; },
     // Cặp ảnh nền + lớp tách người 2.5D (fallback mượt về fg: '' nếu không có ảnh tách)
     imgPair(slot, i = 0) {
       const slotSrc = typeof images[slot] === 'string' ? absolutize(images[slot], assetBase) : '';

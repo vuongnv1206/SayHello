@@ -1,9 +1,10 @@
 import "server-only";
+import { arrange, type LayoutRecord, type PhotoLayout } from "./photo-layout";
 import { callGuestFunction } from "@/lib/guest-store";
 
 export type Photo = { slot: string; id: string; object_key: string };
 export const photoUrl = (slug: string, id: string) => `/api/thiep/${slug}/anh/${id}/`;
-export const validPhotoSlot = (slot: string) => /^(hero|groom|bride)(-cutout)?$|^album-[1-8]$/.test(slot);
+export const validPhotoSlot = (slot: string) => /^(hero|groom|bride)(-cutout)?$|^album-[1-8]$|^library-[a-f0-9-]{36}$/.test(slot);
 export const listPhotos = (slug: string, owner: string | null) =>
   callGuestFunction<Photo[] | null>("get_photos", { p_owner: owner, p_slug: slug });
 
@@ -47,4 +48,28 @@ export async function drainPhotoCleanup() {
   await removePhotoObjects(keys);
   // PostgREST nhận JSON array dưới dạng text[], local gateway chuyển riêng tham số này.
   await callGuestFunction("complete_photo_cleanup", { p_keys: keys });
+}
+
+export const readLayout = (slug:string, owner:string|null, theme:string) =>
+  callGuestFunction<LayoutRecord|null>("photo_layout",{p_slug:slug,p_owner:owner,p_theme:theme});
+
+export async function photoData<T extends object>(demo:T,slug:string,owner:string|null,theme:string) {
+  const [photos,record] = await Promise.all([listPhotos(slug,owner),readLayout(slug,owner,theme)]);
+  if (!photos) return demo;
+  if (!record?.data && !photos.some(p=>p.slot.startsWith("library-"))) return withPhotos(demo,slug,photos);
+  const layout:PhotoLayout = arrange(photos,record?.data);
+  const byId = new Map(photos.map(p=>[p.id,p]));
+  const url = (id?:string) => id && byId.has(id) ? photoUrl(slug,id) : "";
+  const album = layout.order.map(url);
+  const hero = url(layout.roles.hero) || album[0] || "";
+  const cutouts = Object.fromEntries(["hero","bride","groom"].map(role=>{
+    const cut = photos.find(p=>p.slot===role+"-cutout");
+    return [role, byId.get(layout.roles[role])?.slot===role ? url(cut?.id) : ""];
+  }));
+  return {...demo, images:{
+    hero,couple:hero,preview:hero,bride:url(layout.roles.bride),groom:url(layout.roles.groom),
+    thanks:url(layout.roles.thanks)||album.at(-1)||hero,album,cutouts,cutout:cutouts.hero,
+    albumSlots:layout.order.map(id=>byId.get(id)?.slot), personal:true,
+    focus:Object.fromEntries(Object.entries(layout.focus).filter(([id])=>byId.has(id)).map(([id,y])=>[url(id),y]))
+  }};
 }

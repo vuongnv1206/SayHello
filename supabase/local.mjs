@@ -58,6 +58,7 @@ const FUNCTIONS = {
   complete_photo_cleanup: { args: ['p_keys'] },
   get_contacts: { args: ['p_owner', 'p_slug'] },
   save_contacts: { args: ['p_owner', 'p_slug', 'p_text', 'p_revision'] },
+  photo_layout: { args: ['p_owner','p_slug','p_theme','p_data','p_revision'] },
   get_photos: { args: ['p_owner', 'p_slug'] },
   set_photo: { args: ['p_owner', 'p_slug', 'p_slot', 'p_id', 'p_expected'] },
   submit_wish: { args: ['p_slug', 'p_name', 'p_message', 'p_keepsake'] },

@@ -1,0 +1,81 @@
+@import "./study.css";
+.sh-gate .paper{padding:26px 22px;gap:14px}
+.paper .hero{width:min(94%,380px);max-height:39svh;object-fit:contain}
+.paper .hero.wide{border-radius:0}
+.paper .slots button{border:0;padding:0 4px;font-size:12px;color:var(--ink)}
+.paper .slots b{color:var(--accent)}
+.paper .slots li{padding:4px 0}
+.sh-scene .gl-khoi,.month,.farewell{display:grid;justify-items:center;gap:18px}
+.gl-ds{padding-top:12px}
+.gl-gio-lanh{background:transparent;color:var(--ink);padding:10px 0}
+.gl-cung text{fill:var(--ink)}
+.gl-cung path:not(.nen){stroke:var(--rule);stroke-width:1}
+.gl-cung .nen{fill:none}
+.gl-kim{transition-duration:.3s}
+.gl-mat-troi{width:10%;background:#bc6939;outline:none}
+.gl-chon button{border:0;border-bottom:1px solid var(--rule)}
+.gl-chon [aria-pressed=true]{background:none;color:var(--accent);border-bottom:3px solid}
+.gl-dong-ho{max-width:320px}
+.gl-tam .gl-tam-gio{font-size:36px}
+.farewell a{color:inherit;text-underline-offset:5px}
+[data-tier=basic] .gl-chu{font-size:15px}
+[data-tier=basic] .gl-gai .gl-chan-dung{order:2}
+[data-tier=basic] .gl-gai:not(.gl-khong-anh){grid-template-columns:1fr 32%;text-align:right}
+[data-tier=basic] #cam-on{background:#45231d}
+[data-tier=basic] #cam-on img{border-radius:48% 48% 0 0}
+[data-tier=premium] .paper .hero{width:auto;max-height:36svh}
+[data-tier=premium] .month{border-block:1px solid var(--rule);padding:26px 0}
+[data-tier=premium] #cam-on{outline:1px solid var(--rule);outline-offset:-12px}
+[data-tier=premium] .households{margin-block:30px}
+[data-tier=signature] body.sh{--ink:#492733;--accent:#843b36;--paper:#fff7e9}
+.river{width:100%;max-width:530px;display:block}
+[data-tier=signature] .paper{background:linear-gradient(#fff9ee 15%,#ffe0b9 64%,#fff7e9);justify-content:center;gap:26px}
+[data-tier=signature] .paper .pair{font-size:clamp(40px,13vw,84px)}
+[data-tier=signature] .paper .pair i{color:#985333}
+[data-tier=signature] .opening .locket{width:100%;max-width:440px;aspect-ratio:auto;border:0;background:none;box-shadow:none;border-radius:0;margin:0 auto 32px;padding:0;transform:none}
+[data-tier=signature] .opening .locket:before,[data-tier=signature] .opening .locket:after{display:none}
+[data-tier=signature] .opening .locket img{position:static;display:block;width:100%;height:auto;border-radius:0;clip-path:none;transform:none}
+[data-tier=signature] .gl-the-gio{display:block;font:600 38px var(--display)}
+[data-tier=signature] .gl-the-gio span{display:none}
+[data-tier=signature] .gl-chon button{border-radius:40px}
+[data-tier=signature] .prints{background:transparent;padding:0}
+[data-tier=signature] .prints figure,[data-tier=signature] .gl-chan-dung{box-shadow:none;transform:none;padding:0}
+[data-tier=signature] #cam-on{background:linear-gradient(#fff7e9,#f8c999)}
+[data-tier=signature] .farewell img{max-width:300px}
+[data-tier=signature] .gl-nguoi:nth-child(odd){justify-items:start;text-align:left}
+[data-tier=signature] .gl-nguoi:nth-child(even){justify-items:end;text-align:right}
+@media(prefers-reduced-motion:reduce){.sh-gate,.gl-kim{transition:none}}
+/* No reveal delays for addresses or forms. */
+.sh-scene .gl-x{opacity:1!important;transform:none!important;visibility:visible!important;animation:none!important}
+.paper .double{font:600 20px var(--display);padding-top:26px}
+.paper .double:before,.paper .double:after{width:32px;height:32px;top:-3px;margin-inline:0}
+.paper .double:before{left:calc(50% - 27px)}
+.paper .double:after{right:calc(50% - 27px)}
+.gl-tam .gl-tam-le{font-size:19px}
+.gl-tam{bottom:7%}
+.gl-gio-lanh .gl-chon button{font-size:13px}
+[data-tier=basic] .gl-tam-gio{font-variant-numeric:lining-nums}
+[data-tier=signature] .gl-nguoi .gl-chan-dung{transform:none}
+[data-tier=signature] .opening .locket{outline:0}
+[data-tier=signature] .river{overflow:visible}
+[data-tier=signature] #thoi-gian .river{margin:0 auto -8px}
+[data-tier=signature] #thoi-gian .river circle[data-ev]{opacity:.4}
+[data-tier=signature] #thoi-gian .river circle.dawn{opacity:1;fill:#8b2f24;r:7px}
+[data-tier=signature] .paper{gap:18px}
+@media(max-height:740px){.sh-gate .paper{gap:10px;padding-block:16px}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-fx=off]) .sh-gate.is-open .hero{transform:translateY(-9px)}
+  .hero{transition:transform .32s ease}
+}
+.gl-tam .gl-tam-le{display:none}
+.gl-tam{bottom:16%}
+.gl-tam .gl-tam-gio{font-variant-numeric:lining-nums}
+[data-tier=premium] .gl-the-gio b{font-variant-numeric:lining-nums}
+[data-tier=premium] .gl-dong-ho{display:none}
+[data-tier=premium] .gl-gio-lanh{padding:0;border:none}
+[data-tier=premium] .gl-chon{margin:0}
+[data-tier=premium] .gl-buoi{position:relative}
+[data-tier=premium] .gl-the-gio{padding-right:14px;border-right:1px solid var(--rule)}
+[data-tier=premium] .gl-the-chu{padding-left:4px}
+[data-tier=signature] .river circle[data-ev][hidden]{display:none}[data-tier=signature] #thoi-gian .river{margin-bottom:20px}
+[data-tier=signature] #thoi-gian .gl-khoi{position:relative}

@@ -1,3 +1,4 @@
+import {bindFilmstrip} from '../relief/drag.js';
 import {pictures} from '../layouts/edition.js';
 import {withPages} from './pages.js';
 import {html,parts} from '@sayhello/engine';
@@ -44,18 +45,34 @@ export function bindPrints(el,ctx,onChange) {
   const rail=el.querySelector('.rail');
   if(!rail?.children.length)return;
   const buttons=[...el.querySelectorAll('.contacts button')];
+  bindPrintRail(rail,buttons,ctx,onChange);
+}
+
+export function bindPrintRail(rail,buttons,ctx,onChange) {
+  const frames=[...rail.children];
+  const count=frames.length;
+  if(count<2 || !buttons.length)return;
+  const strip=buttons[0].parentElement;
+  rail.style.position='relative';
   let current=-1;
-  const select=i=>{
+  const distance=frame=>Math.abs(frame.offsetLeft+frame.offsetWidth/2-rail.scrollLeft-rail.clientWidth/2);
+  const update=()=>{
+    const slides=[...rail.children];
+    const best=slides.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+    const i=slides.indexOf(best)%count;
     if(i===current)return;
     current=i;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-    const btn=buttons[i];
-    if(btn)btn.parentElement.scrollTo({left:btn.offsetLeft-(btn.parentElement.clientWidth-btn.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
-    onChange?.(i,rail.children[i]);
+    if(!strip.classList.contains('dragging'))ctx.centerThumb?.(strip,buttons[i]);
+    if(typeof onChange==='function')onChange(i,frames[i]);
   };
+  const ctrl=bindFilmstrip(rail,strip,update,ctx);
   const jump=i=>{
-    if(!rail.children[i])return;
-    rail.scrollTo({left:rail.children[i].offsetLeft-rail.children[0].offsetLeft,behavior:ctx.reduced?'instant':'smooth'});
+    ctrl.pause();
+    const candidates=[...rail.children].filter((_,j)=>j%count===(i+count)%count);
+    const frame=candidates.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+    rail.scrollTo({left:frame.offsetLeft-(rail.clientWidth-frame.offsetWidth)/2,
+      behavior:ctx.reduced||ctx.effectsOff?'instant':'smooth'});
   };
   buttons.forEach((b,i)=>b.onclick=()=>jump(i));
   rail.addEventListener('keydown',e=>{
@@ -63,11 +80,7 @@ export function bindPrints(el,ctx,onChange) {
     e.preventDefault();
     jump(current+(e.key==='ArrowRight'?1:-1));
   });
-  rail.addEventListener('scroll',()=>{
-    const step=rail.children[1]?.offsetLeft-rail.children[0].offsetLeft;
-    if(step)select(Math.min(rail.children.length-1,Math.max(0,Math.round(rail.scrollLeft/step))));
-  },{passive:true});
-  select(0);
+  update();
 }
 
 export function coverFirst(ctx,style){

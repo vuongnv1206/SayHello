@@ -80,7 +80,7 @@ try {
   });
 
   await step('khách gửi hồi âm ngay trên thiệp', async () => {
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     // Thiệp mẫu không bật nơi nhận; sửa dữ liệu trong trang để trỏ vào thiệp thử
     await page.route(u => u.pathname === '/demo/gio-lanh/', async route => {

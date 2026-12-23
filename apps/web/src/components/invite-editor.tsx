@@ -114,6 +114,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     [themes, themeCategory, qualityTier]
   );
   const [theme, setTheme] = useState(themes[0]?.id || "");
+  const flushPhotos = useRef<null | (()=>Promise<void>)>(null);
   const [palette, setPalette] = useState("");
   const [groom, setGroom] = useState("");
   const [bride, setBride] = useState("");
@@ -374,6 +375,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     setSaving(true);
     setError("");
     try {
+      if (editing) await flushPhotos.current?.();
       const response = await fetch(editing ? `/api/cua-toi/thiep/${encodeURIComponent(editing)}/` : "/api/cua-toi/thiep/", {
         method: editing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
@@ -806,7 +808,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       <section className={card} aria-labelledby="h-anh">
         <SectionHeader step="Ảnh" id="h-anh" title="Ảnh cưới của hai bạn" />
         {theme === "phong-su-cuoi" && <p className="mb-4 text-sm text-ink-muted">Đặt tên chương ở ảnh đầu nhóm. Những ảnh tiếp theo ở cùng chương cho đến khi có tên mới. Bấm lưu thiệp sau khi sắp xếp ảnh.</p>}
-        <PhotoEditor chapters={theme === "phong-su-cuoi" ? chapters : undefined} setChapters={setChapters} slug={editing} onChange={() => setPhotoRevision((v) => v + 1)} />
+        <PhotoEditor flush={flushPhotos} key={JSON.stringify([editing,theme])} theme={theme} palette={palette} restorePalette={setPalette} chapters={theme === "phong-su-cuoi" ? chapters : undefined} setChapters={setChapters} slug={editing} onChange={() => setPhotoRevision((v) => v + 1)} />
       </section>
 
       {!news && <section className={card} aria-labelledby="h-mung">

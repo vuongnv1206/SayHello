@@ -1,12 +1,18 @@
 # Quy trình thiết kế thiệp dùng chung giữa các máy
 
+## Trước khi thiết kế và khi quay lại bản sửa
+
+Dùng [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md). Trước khi code, điền phần người mua, ba hướng, dữ liệu và từng cảnh ở mục 9. Khi duyệt, bổ sung so sánh cùng ảnh, thử bỏ hiệu ứng, hành trình tạo và nhận thiệp, bằng chứng trước sau. Mỗi phản hồi cần một dòng theo dõi. Nếu chỉ đổi bìa hoặc kể tên hiệu ứng, quay lại so phần thân và kết trước khi đề xuất nâng hạng.
+
 Bốn skill dưới đây nằm trong Git. Máy không tự nhận skill có thể mở trực tiếp SKILL.md tương ứng và thực hiện theo tài liệu này. Skill cá nhân, tài khoản dịch vụ, font cài riêng và công cụ tạo ảnh không tự đi theo Git. Ghi phần chưa thực hiện nếu thiếu tài nguyên hoặc chưa thể thử trên thiết bị.
 
 ## 1. Chọn chủ đề
 
+Trước khi tạo tài sản, áp dụng [mục 5 của DESIGN](DESIGN.md#5-bộ-lọc-anti-cringe--thủ-công-mỹ-thuật). Bắt đầu từ trang chữ và ảnh trên giấy trơn, so thay ảnh và bỏ nền. Chỉ bổ sung chi tiết mỹ thuật đã giải thích được tác dụng. Không lấy ảnh dựng trọn trang bằng ImageGen làm chuẩn duyệt.
+
 Dùng [wedding-theme-concept](../.agents/skills/wedding-theme-concept/SKILL.md). Có thể bổ trợ bằng user-research và research-synthesis.
 
-- Viết một câu chọn mẫu từ góc nhìn đôi cưới. Nêu gu, kiểu ảnh, không gian, người nhận và việc khách cần làm sau khi mở Zalo. Tách lời khách thật khỏi giả thuyết của người thiết kế.
+- Viết một câu chọn mẫu từ góc nhìn đôi cưới. Nêu gu, kiểu ảnh, không gian, người nhận và việc khách cần làm sau khi mở thiệp. Tách lời khách thật khỏi giả thuyết của người thiết kế.
 - So mẫu gần nhất trên tám trục gồm chủ đề, vật liệu, bìa, chữ, phần thân, vai trò ảnh, tương tác và nhịp chuyển cảnh. Thử che tên, chuyển ảnh chụp kiểm tra sang thang xám và bỏ bìa. Giữ màu gốc trên sản phẩm. Cần ba khác biệt có ý nghĩa, ít nhất một về bố cục, cách kể hoặc tương tác.
 - Ghi hướng thử, biến thể hoặc gác lại. Không rút nhóm phổ thông B và C vì trùng phong cách. Giữ mã hiện tại khi làm bản nâng hạng. Xem [trường hợp Hai Miền](MOC-60.md).
 
@@ -36,7 +42,7 @@ Cần đủ không gian cho khách kể chuyện và thêm ảnh. Chỉ hiển t
 
 ### Bài học từ các lần duyệt
 
-- Giờ Lành giữ tinh thần cung giờ, mặt trời và từng mốc lễ. Giảm độ hừng. Không đưa lại con hạc nét mảnh đỏ vàng bị chê ở bản mở cũ. VIP cần ánh sáng có chiều sâu, phần hồi âm, sổ chúc và mừng cưới khác Premium.
+- Giờ Lành giữ tinh thần cung giờ, mặt trời và từng mốc lễ. Giảm độ hừng. Không đưa lại con hạc nét mảnh đỏ vàng bị chê ở bản mở cũ. VIP cần khác biệt xuyên suốt, kể cả hồi âm đến cảm ơn. Ánh sáng chiều sâu và tương tác riêng là tùy chọn. So ba bản trên cùng ảnh theo [quyết định mới](ALBUM-VA-PHAN-HANG.md).
 - Thiệp Nổi giữ ảnh đôi làm phần dựng và album gấp vuốt ngang. Tránh nhà giấy nhựa và vật thể đặt lên đế. Lễ Đường giữ cảnh mở đã được đánh giá ổn, chú ý phối cảnh vòm và album.
 - Mâm Quả giữ hướng C, dùng lễ vật đúng lúc. Phong Thư giảm màu mè. Hộp Nhẫn từng bị chê gượng và quá gần Thêu Tay ở phần thân. Trước khi làm lại, bỏ vật thể ở bìa rồi kiểm tra xem còn nhận ra chủ đề không.
 - Sắc Ảnh giữ nền sáng, ảnh màu và album vuốt, bỏ thanh kéo so màu. Không nhân mẫu chỉ bằng đổi sắc. Tông tối dùng có chủ đích ở đoạn ngắn, thử độ đọc ở màn hình tối.

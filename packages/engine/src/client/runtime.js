@@ -1,3 +1,4 @@
+import { decorationsFor } from '../decoration.js';
 // Khởi động thiệp trong trình duyệt. HTML đã được máy chủ dựng sẵn (render.js); ở đây chỉ gắn hành vi:
 // điền tên khách, chọn mức chuyển động, gắn dịch vụ, gọi mount của từng cảnh, xử lý bìa (gate).
 import { pickMotion, detectSignals, measureFps } from '../tier.js';
@@ -7,7 +8,7 @@ import { foilFx } from '../foil.js';
 import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
-import { bindPhotos } from './photos.js';
+import { bindPhotos, setupThumbs } from './photos.js';
 import { bindFloatingWishes } from './loi-noi.js';
 import { lib, prefetch } from './lib.js';
 
@@ -91,8 +92,8 @@ function bindMusic(ctx) {
   ctx.music = { play, pause: () => audio.pause(), get playing() { return !audio.paused; } };
 }
 
-// Hoa rơi và hiệu ứng chạm: khách bật tắt bằng nút ✦, máy nhớ lựa chọn. Cặp đôi tắt hẳn (data.effects = false)
-// thì không có nút. Mọi lớp hạt ẩn theo html[data-fx="off"] ở base.css.
+// Nút ✦ điều khiển hiệu ứng và lưu lựa chọn trên trình duyệt.
+// Khi đôi cưới tắt hiệu ứng trong dữ liệu thiệp, nút không xuất hiện.
 function bindEffects(data, ctx) {
   const root = document.documentElement, btn = document.querySelector('[data-sh=fx]');
   const KEY = 'sayhello:fx-off';
@@ -101,7 +102,7 @@ function bindEffects(data, ctx) {
   const set = off => {
     if (off) root.dataset.fx = 'off'; else delete root.dataset.fx;
     btn?.setAttribute('aria-pressed', String(!off));
-    btn?.setAttribute('aria-label', off ? 'Bật hoa rơi và hiệu ứng chạm' : 'Tắt hoa rơi và hiệu ứng chạm');
+    btn?.setAttribute('aria-label', off ? 'Bật hiệu ứng thiệp' : 'Tắt hiệu ứng thiệp');
   };
   set(data.effects === false || saved);
   btn?.addEventListener('click', () => {
@@ -193,10 +194,11 @@ export async function boot(theme) {
   const tier = theme.tier || data.tier || 'basic';
   root.dataset.tier = tier;
   const ctx = {
-    theme, tier, data, say, guest, lib, root,
+    decoration: decorationsFor(theme), theme, tier, data, say, guest, lib, root,
     announce: !!data.announce,
     kind: data.kind || '',
     get motion() { return motion; },
+    get effectsOff() { return root.dataset.fx === 'off'; },
     get reduced() { return motion === 'lite'; },
     get topic() { return activeTopic; },
     setTopic: id => applyTopic(id, true),
@@ -221,6 +223,7 @@ export async function boot(theme) {
   if (reqTopic) applyTopic(reqTopic, false);
   else if (activeTopic && topicMap.has(activeTopic)) applyTopic(activeTopic, false);
 
+  setupThumbs(ctx);
   applyGroup(data, ctx);
   bindMusic(ctx);
   bindEffects(data, ctx);
@@ -233,14 +236,14 @@ export async function boot(theme) {
     try { def.mount?.(el, ctx); } catch (e) { console.error(`[thiệp] cảnh ${def.id}:`, e); }
   }
 
-  if (theme.touch !== false) touchFx(ctx, theme.touch);
-  depth25d(document, ctx);
-  if (tier === 'premium' || tier === 'signature') foilFx(document, ctx);
+  if (theme.touch !== false) touchFx(ctx, ctx.decoration.touch);
+  if (ctx.decoration.depth) depth25d(document, ctx);
+  if (ctx.decoration.foil) foilFx(document, ctx);
   bindPhotos(data, ctx);
   bindFloatingWishes(data, ctx);
 
   // Thanh tiến độ đọc ánh kim cho hạng Premium và VIP
-  if ((tier === 'premium' || tier === 'signature') && !ctx.reduced) {
+  if (ctx.decoration.progress && !ctx.reduced) {
     const bar = document.createElement('div');
     bar.className = 'sh-progress';
     bar.setAttribute('aria-hidden', 'true');
@@ -301,13 +304,15 @@ export async function boot(theme) {
       const hide = () => { gate.el.hidden = true; };
       instant || motion === 'lite' ? hide() : setTimeout(hide, theme.gateMs ?? 900);
     }
-    if (!instant && motion !== 'lite' && tier === 'signature' && root.dataset.fx !== 'off') {
+    if (!instant && motion !== 'lite' && ctx.decoration.sheen && root.dataset.fx !== 'off') {
       const sheen = document.createElement('div');
       sheen.className = 'sh-vip-sheen';
       sheen.setAttribute('aria-hidden', 'true');
       document.body.append(sheen);
       setTimeout(() => sheen.remove(), 950);
-      setTimeout(() => ctx.bloom?.(), 180);
+    }
+    if (!instant && motion !== 'lite' && ctx.decoration.bloom && !ctx.effectsOff) {
+      setTimeout(() => { if (!ctx.effectsOff && !ctx.reduced) ctx.bloom?.(); }, 180);
     }
     document.querySelector('.sh-scene')?.focus?.({ preventScroll: true });
     ctx.emit('open', { instant });

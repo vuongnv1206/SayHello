@@ -10,7 +10,7 @@ function config() {
 export const guestStoreReady = () => config() !== null;
 
 type StoreFunction =
-  | "get_contacts" | "save_contacts" | "get_photos" | "set_photo"
+  | "get_contacts" | "save_contacts" | "photo_layout" | "get_photos" | "set_photo"
   | "pending_photo_cleanup" | "complete_photo_cleanup"
   | "reserve_photo_upload" | "consume_ai_cutout"
   | "submit_rsvp" | "submit_wish" | "list_wishes"

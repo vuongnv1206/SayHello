@@ -81,7 +81,7 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     const dt = Math.min(2.2, (now - last) / 16.667 || 1); // chuẩn hoá theo 60 khung/giây
     last = now; time += dt;
     const kind = layer.dataset.shape;
-    const isSig = (ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier) === 'signature';
+    const isSig = (ctx.decoration?.petals || ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier) === 'signature';
     const gust = Math.sin(time * .004) * .22 + Math.sin(time * .011 + 1.3) * .1; // gió chung đổi chiều chậm
     const hot = now - ptr.t < 1200;
     g.clearRect(0, 0, W, H);
@@ -140,7 +140,7 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     palette = resolveColors(colors);
     resize();
     // Phân tầng mật độ hoa rơi theo hạng: Standard dịu nhẹ, Premium 2 tầng chiều sâu, VIP giàu sức sống
-    const tier = ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier || 'basic';
+    const tier = ctx.decoration?.petals || ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier || 'basic';
     const tierScale = tier === 'signature' ? 1.25 : tier === 'premium' ? 1.0 : 0.6;
     const boosted = Math.max(8, Math.round(count * 1.4 * tierScale));
     const cap = tier === 'signature' ? 44 : 36;

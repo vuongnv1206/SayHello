@@ -2,10 +2,10 @@ import base from './theme.js';
 import {defineTheme,html,parts,mapUrl,rsvpForm,qrUrl,wishForm,wishList,countdown} from '@sayhello/engine';
 
 function bindFilmstrip(stage, strip, ctx) {
-  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, loopWidth = 0, suppressUntil = 0, activeDomIdx = -1;
+  let visible = false, paused = false, raf = 0, last = 0, carry = 0, loopWidth = 0, suppressUntil = 0, activeDomIdx = -1;
   const originals = stage ? [...stage.children] : [];
   const n = originals.length;
-  const loopable = !ctx.reduced && n >= 2;
+  const loopable = n >= 2;
   if (loopable) {
     const cloneItem = src => {
       const c = src.cloneNode(true);
@@ -32,7 +32,7 @@ function bindFilmstrip(stage, strip, ctx) {
     if (!last) last = now;
     const dt = Math.min(2.2, (now - last) / 16.667 || 1);
     last = now;
-    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    if (ctx.reduced || ctx.effectsOff || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
     if (loopable && loopWidth > 10) {
       carry += 0.45 * dt;
       if (carry >= 1) {
@@ -44,15 +44,11 @@ function bindFilmstrip(stage, strip, ctx) {
     }
   };
   const startAuto = () => {
-    if (ctx.reduced || !visible || paused || n < 2 || raf || typeof requestAnimationFrame !== 'function') return;
+    if (ctx.reduced || ctx.effectsOff || !visible || paused || n < 2 || raf || typeof requestAnimationFrame !== 'function') return;
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const pause = () => {
-    paused = true;
-    clearTimeout(resumeTimer);
-    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2600);
-  };
+  const pause = () => { paused = true; };
   const dragEl = el => {
     if (!el) return;
     let drag = null;
@@ -91,10 +87,8 @@ function bindFilmstrip(stage, strip, ctx) {
   };
   dragEl(stage);
   dragEl(strip);
-  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
-  stage.addEventListener('mouseleave', () => {
-    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 1200); }
-  });
+
+  ctx.on?.('effects', () => { if (ctx.effectsOff) stopAuto(); else startAuto(); });
   ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
   return {
     allSlides, n, loopable, pause, measureLoop, wrapScroll,
@@ -102,9 +96,10 @@ function bindFilmstrip(stage, strip, ctx) {
       if (globalThis.IntersectionObserver) {
         new IntersectionObserver(es => {
           visible = es[0].isIntersecting;
+      if (!visible && !document.querySelector('dialog.sh-xem[open]')) paused = false;
           if (visible) { measureLoop(); startAuto(); }
           else stopAuto();
-        }, { threshold: 0.25 }).observe(stage);
+        }, { threshold: 0 }).observe(stage);
       }
       window.addEventListener('resize', measureLoop, { passive: true });
       let rafScroll = 0;
@@ -219,7 +214,7 @@ function hangPhotos(el, ctx){
       thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
       const sel = thumbs[active];
       if (sel && thumbsWrap && !thumbsWrap.classList.contains('dragging')) {
-        thumbsWrap.scrollTo({ left: sel.offsetLeft - (thumbsWrap.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'instant' : 'smooth' });
+        ctx.centerThumb?.(thumbsWrap, sel);
       }
       if (out) out.textContent = `${active + 1} / ${n}`;
     }
