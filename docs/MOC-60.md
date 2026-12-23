@@ -1,6 +1,6 @@
 # Từ 30 đến 60 lựa chọn cưới
 
-Đối chiếu activeThemeIds với themes.generated.ts tại 6b85c42. Luồng tạo mới có 16 Standard, 9 Premium, 5 VIP. Đó là 30 lựa chọn thuộc 25 chủ đề, còn 12 mã lưu trữ. Mốc 60 đếm lựa chọn thực sự tạo và gửi được. Báo cáo riêng số chủ đề độc lập, số phiên bản và bảng màu. Mốc 60 ở hồ sơ này tính theo lựa chọn. Để đạt 60 chủ đề độc lập còn thiếu 35. Mục tiêu dài hạn 120 chủ đề độc lập trong [AGENTS.md](../AGENTS.md) vẫn được theo dõi riêng. Các bản nâng hạng của cùng chủ đề không làm tăng số này.
+Đối chiếu activeThemeIds với themes.generated.ts sau đợt 31–33. Luồng tạo mới có 17 Standard, 11 Premium, 5 VIP. Đó là 33 lựa chọn thuộc 28 chủ đề, còn 12 mã lưu trữ. Mốc 60 đếm lựa chọn thực sự tạo và gửi được. Báo cáo riêng số chủ đề độc lập, số phiên bản và bảng màu. Mốc 60 ở hồ sơ này tính theo lựa chọn. Để đạt 60 chủ đề độc lập còn thiếu 32. Mục tiêu dài hạn 120 chủ đề độc lập trong [AGENTS.md](../AGENTS.md) vẫn được theo dõi riêng. Các bản nâng hạng của cùng chủ đề không làm tăng số này.
 
 Đây là thứ tự thử dựa trên [lượt rà 30](AUDIT-30.md), chưa có số liệu đặt mua. Chọn theo việc đôi cưới cần thể hiện, sự khác biệt khi bỏ bìa và độ phù hợp với ảnh phổ thông. Không chia đều chủ đề hay ấn định số VIP. Giữ các mẫu phổ thông. Không thay giá hoặc đưa mã lưu trữ trở lại khi chưa duyệt.
 
@@ -8,13 +8,13 @@
 
 | Phân hạng | Hiện tại | 60 dự kiến | 120 dự kiến |
 |---|---:|---:|---:|
-| Standard | 16 | 30 | 60 |
-| Premium | 9 | 20 | 40 |
+| Standard | 17 | 30 | 60 |
+| Premium | 11 | 20 | 40 |
 | VIP | 5 | 10 | 20 |
 
 Các cột dự kiến dùng để cân đối nguồn lực. Ưu tiên chủ đề đủ sức khác biệt. Sau 60, đánh giá lại khoảng trống ở mốc 90 trước khi hướng tới 120. Xem [tiến độ](PROGRESS.md) và [việc đang mở](TASKS.md).
 
-## 30 → 33 · Ba thử nghiệm đầu tiên
+## 30 → 33 · Đã tích hợp cả ba · giữ hồ sơ ý tưởng ban đầu bên dưới
 
 ### 1. Hai Miền · thử Premium
 

@@ -2,7 +2,11 @@
 
 [Bắt đầu trên máy khác](BAN-GIAO.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
 
-## Mốc code đã đồng bộ · d971d3f trên main
+## Hiện tại · 33 lựa chọn thuộc 28 chủ đề
+
+17 Standard, 11 Premium, 5 VIP. 12 mã lưu trữ. [Đợt 31–33 và Linh Lan](THU-31-33.md) đã vào trình tạo, đã thử lưu và mở lại bằng Next với CSDL thử. Giữ thay đổi Đầm Sen và Mâm Quả từ main. Build Next, 319 kiểm thử và 36 lượt Chromium đạt. Chưa xác nhận production. Xem [việc mở](TASKS.md) trước khi làm tiếp.
+
+## Lịch sử tại d971d3f trên main
 
 - 1159d35 đã lưu tài liệu bàn giao, AGENTS.md và bốn skill. 3815dcf và d971d3f đã đưa các thay đổi giao diện, thiệp và album từ máy khác lên main.
 - [Hai Miền, Phóng Sự Cưới và Tin Hỷ](THU-31-33.md) đã có bản thử toàn trang trên máy dựng. Tại thời điểm bàn giao, mã thử và media còn local. Máy khác cần nhận mã thử trước khi chạy. Chưa phát hành, không cộng vào 30 lựa chọn.
@@ -60,8 +64,8 @@ Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 P
 ## Việc tiếp theo
 
 1. [Kiểm tra trên thiết bị thật và xác nhận migration](TASKS.md). Ưu tiên ảnh ngang đông người ở Hoa Ép, lịch nhiều ngày và chia sẻ cho từng nhóm khách.
-2. Xem [ba bản thử toàn trang](THU-31-33.md) theo [kế hoạch](MOC-60.md). Trước khi đưa vào trình tạo, cần lưu được tên địa phương, liên kết gia đình với buổi lễ và nhóm ảnh do khách chọn. Kiểm tra loại báo hỷ khi chia sẻ.
-3. Kiểm tra ba lễ khác tháng trong trình duyệt và khi lưu thiệp, thử ảnh khách thật. Giữ ba bản ngoài danh mục đến khi duyệt.
+2. Kiểm tra chia sẻ [ba mẫu đã tích hợp](THU-31-33.md) trên Zalo và phản hồi khách về lịch theo địa phương, chương ảnh và báo hỷ.
+3. Kiểm tra ba lễ khác tháng trong trình duyệt và khi lưu thiệp, thử ảnh khách thật.
 4. Sau mỗi đợt, cập nhật số mã tạo mới, chủ đề độc lập, mã lưu trữ và bằng chứng nghiệm thu. Giữ giá hiện tại.
 
 ## Nhật ký lịch sử

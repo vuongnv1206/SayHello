@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import {launchBrowser} from './e2e/lib/browser.mjs'
 
 const ids=JSON.parse(readFileSync('apps/web/src/lib/themes.ts','utf8').match(/activeThemeIds = (\[.*\]);/)[1])
-if(new Set(ids).size!==30)throw Error('Expected 30 unique choices')
+if(!ids.length||new Set(ids).size!==ids.length)throw Error('Expected unique choices')
 const dir='test-results/audit-'+(process.argv[2]||'before')
 const origin='http://127.0.0.1:'+(process.env.REVIEW_PORT||46120)
 mkdirSync(dir,{recursive:true})
@@ -62,4 +62,4 @@ async function check(id){
 }
 const queue=process.argv.length>3?process.argv.slice(3):[...ids]
 try{await Promise.all(Array.from({length:4},async()=>{while(queue.length)await check(queue.shift())}))}finally{await b.close()}
-writeFileSync(dir+'/index.html','<!doctype html><meta charset="utf-8"><title>SayHello · 30</title><style>body{display:flex;gap:16px;background:#efeae2}a{display:block;background:white;padding:12px;position:sticky;top:0;color:#413229}img{display:block;width:360px}</style>'+ids.map((id,i)=>'<section><a target="_blank" href="'+origin+'/demo/'+id+'/?fixture=audit">'+(i+1)+' · '+id+'</a><img src="'+id+'-gate.jpg"><img loading="lazy" src="'+id+'.jpg"></section>').join(''))
+writeFileSync(dir+'/index.html','<!doctype html><meta charset="utf-8"><title>SayHello · Danh mục</title><style>body{display:flex;gap:16px;background:#efeae2}a{display:block;background:white;padding:12px;position:sticky;top:0;color:#413229}img{display:block;width:360px}</style>'+ids.map((id,i)=>'<section><a target="_blank" href="'+origin+'/demo/'+id+'/?fixture=audit">'+(i+1)+' · '+id+'</a><img src="'+id+'-gate.jpg"><img loading="lazy" src="'+id+'.jpg"></section>').join(''))

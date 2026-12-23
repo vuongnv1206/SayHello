@@ -63,6 +63,10 @@ Phản hồi về album và bìa Lễ Đường, Thiệp Nổi. Ưu tiên dải 
 
 Đọc docs/CATALOG-AUDIT.md trước khi đổi danh mục. A giữ, B giữ độc lập làm nhóm phổ biến, C giữ bản hiện tại và thử các hạng riêng khi remake, D tiếp tục lưu trữ. Không dùng đề xuất gộp ban đầu để rút mẫu. Thiệp Nổi thử bản ảnh dựng ở mã riêng, không dùng lại nhà giấy hay bó hoa đặt trên đế.
 
+## Thiệp theo loài hoa
+
+Chủ dự án chê Linh Lan khi thay cành hoa khác là đổi được chủ đề. Học Đầm Sen ở cách nối hình dáng, chuyển động và thao tác có ích. Với Linh Lan dùng nhịp chuông rủ dẫn mắt qua ảnh và từng buổi lễ. Tránh dán lặp hình hoa lên mỗi đoạn.
+
 ## Ảnh và lời trong thiệp
 
 - Ảnh minh họa dùng tranh có nét cọ và chất giấy như bộ sunrise của Giờ Lành. Tránh chân dung giả ảnh chụp. Ảnh thật của khách là nội dung chính khi tạo thiệp.

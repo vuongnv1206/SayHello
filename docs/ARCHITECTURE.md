@@ -7,7 +7,7 @@
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`), quản trị (`/admin/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, `renderDocument`, khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
 | `packages/themes/` | ESM, CSS và mỹ thuật | 12 mẫu gốc và 6 phiên bản bổ sung |
-| `packages/standard-kit/` | ESM, CSS và tài sản chung | 24 mã trên cả ba hạng |
+| `packages/standard-kit/` | ESM, CSS và tài sản chung | 27 mã trên cả ba hạng |
 | `packages/theme-catalog.mjs` | ESM | Nguồn quét danh mục `packages/themes/*` dùng chung cho sync và test |
 | `supabase/` | PostgreSQL 17 | 6 migration; `local.mjs` chạy database thử bằng PGlite |
 | `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `media-contacts.mjs`, `db.test.mjs`, `catalog.test.mjs`, `preview-theme.mjs`, `theme-review.mjs`, `e2e/` |
@@ -59,13 +59,13 @@
 ### 3.1 Đồng bộ (`apps/web/scripts/sync-engine.mjs`)
 Chạy tự động ở `predev` và `prebuild`:
 1. Chép `packages/engine/src/` vào `apps/web/public/_e/engine/` và `packages/standard-kit/{src,assets}` vào `public/_e/standard-kit/`.
-2. Đọc 12 mẫu từ `listThemeSources()`, thêm 6 phiên bản của Giờ Lành, Sơn Mài, Đầm Sen và Tháp Ly, rồi nạp 24 mã từ `STANDARD_CATALOG`.
+2. Đọc 12 mẫu từ `listThemeSources()`, thêm 6 phiên bản của Giờ Lành, Sơn Mài, Đầm Sen và Tháp Ly, rồi nạp 27 mã từ `STANDARD_CATALOG`.
 3. Chặn đồng bộ nếu thiếu `theme.tier` (`basic` | `premium` | `signature`).
 4. Sinh `public/_e/manifest.json` và `src/lib/themes.generated.ts`.
 
 ### 3.2 Quản lý danh mục mở bán (`apps/web/src/lib/themes.ts`)
-- `THEMES` và `THEME_LIST` chứa 42 mã, bao gồm các phiên bản để mở thiệp cũ.
-- `themeChoices` sắp xếp theo `activeThemeIds` và đánh dấu `archived: true` cho 12 mã còn lại. Có 30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP. Xem [danh mục](TEMPLATES-AND-TOPICS.md).
+- `THEMES` và `THEME_LIST` chứa 45 mã, bao gồm các phiên bản để mở thiệp cũ.
+- `themeChoices` sắp xếp theo `activeThemeIds` và đánh dấu `archived: true` cho 12 mã còn lại. Có 33 lựa chọn tạo mới thuộc 28 chủ đề, gồm 17 Standard, 11 Premium và 5 VIP. Xem [danh mục](TEMPLATES-AND-TOPICS.md).
 
 ### 3.3 Dựng HTML (`packages/engine/src/render.js`) & Runtime (`client/runtime.js`)
 1. Route gọi `renderDocument(theme, data, { assetBase, topic })`; dữ liệu cặp đôi đi qua `parseInvitationInput()` (`content <= 9800` byte UTF-8) và `buildInviteData()`.

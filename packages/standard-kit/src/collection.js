@@ -137,7 +137,9 @@ export const STANDARD_CATALOG = [
   {
     id: 'linh-lan', name: 'Linh Lan', layoutId: 'folio',
     tagline: 'Những nhành linh lan trắng dẫn qua lời mời của hai nhà và ngày hẹn.',
-    topic: { ...garden, topics: [garden, ink, wine], demo },
+    topic: { ...garden, topics: [garden, ink, wine], demo: {...editionDemo,images:{
+      ...filmDemo.images,album:[coast(1),coast(7),coast(8),coast(2),picture('street'),picture('table'),picture('tea'),picture('gate')]
+    }} },
   },
   {
     id: 'tap-chi-cuoi', name: 'Tạp Chí Cưới', layoutId: 'lookbook',

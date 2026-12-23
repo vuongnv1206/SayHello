@@ -130,13 +130,7 @@ html:not([data-motion='lite']) .sk-fl-r.sh-hien { opacity: 1; transform: none; t
 
 /* Linh lan. The stem links the two families to the ceremony schedule. */
 .theme-linh-lan {overflow-wrap:anywhere;--sh-accent:var(--sk-accent);--sh-accent-ink:#fff;--sh-soft:#a19886;--sh-ink:var(--sk-ink)}
-.lily-spray,.sk-fl-finale .sk-fl-sheet::after,.sk-fl-events::before {
-  content:"";display:block;width:148px;aspect-ratio:2/3;margin:0 auto 10px;
-  background:url(../assets/linh-lan.webp) center/contain no-repeat;
-  mix-blend-mode:multiply;filter:brightness(1.1) contrast(1.06);
-}
 .sk-fl-arch {padding:28px 18px;border-radius:50% 50% 0 0 / 190px 190px 0 0;box-shadow:none}
-.lily-spray {width:clamp(90px,18svh,174px);transform-origin:50% 85%}
 .sk-fl-sheet,.sk-fl-card {box-shadow:none;border:none;border-radius:0;background:transparent;min-width:0}
 .sk-fl-sheet {padding:20px 6%}
 .sk-fl-arch-photo {width:min(86%,390px);margin:34px auto;border:0;outline:1px solid var(--sk-foil);outline-offset:7px}
@@ -145,37 +139,10 @@ html:not([data-motion='lite']) .sk-fl-r.sh-hien { opacity: 1; transform: none; t
 .sk-fl-portrait-img {border-radius:50% 50% 0 0}
 .sk-fl-portrait:nth-child(even) {margin-top:36px}
 .sk-fl-events {display:block;position:relative;max-width:510px;margin:auto;text-align:left}
-.sk-fl-events::before {position:absolute;left:-8px;top:0;width:85px}
-.sk-fl-ev {position:relative;margin-left:36px;padding:20px 0 22px 34px;text-align:left}
-.sk-fl-events {padding-top:116px}
-.sk-fl-ev::before {content:"";position:absolute;left:0;top:32px;width:23px;height:11px;border-radius:100% 0;background:var(--sk-accent)}
-
-
 .sk-fl-form-box,.sk-fl-cal-grid .sk-fl-card {padding:12px 0}
 .sk-fl-album-stack:has(.sh-album) {display:block}
 .sk-fl-album-stack .sh-album-lon {border-radius:48% 48% 0 0}
-.sk-fl-finale .sk-fl-sheet::after {width:94px;margin-top:24px}
-@media(prefers-reduced-motion:no-preference){
- html:not([data-motion=lite]) .sk-fl-bia.mo .lily-spray {transform:rotate(-23deg) translateX(-20%);transition:transform .45s ease}
- html:not([data-motion=lite]) .sk-fl-ev.sh-hien::before {animation:leaf-grow .85s both;transform-origin:left}
- @keyframes leaf-grow {from{transform:scale(.05) rotate(45deg)}}
- @supports (animation-timeline:view()){
-  html:not([data-motion=lite]) .sk-fl-events::before {animation:lily-arc linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
-  @keyframes lily-arc {from{transform:rotate(-18deg) translateY(22px)}to{transform:rotate(8deg)}}
- }
-}
-
 .sk-fl-link + .sk-fl-link {margin-left:16px}
-.sk-fl-ev::after {
- content:"";position:absolute;top:0;bottom:0;left:-10px;width:20px;
- border-left:1px solid var(--sk-accent);border-radius:50% 0 0 50%;
-}
-.sk-fl-ev:nth-child(even)::after {
- left:-30px;border:0;border-right:1px solid var(--sk-accent);border-radius:0 50% 50% 0;
-}
-.sk-fl-ev::before {left:-10px;top:50%}
-.sk-fl-ev:nth-child(even)::before {left:-32px;transform:scaleX(-1)}
-.sk-fl-ev:nth-child(even).sh-hien::before {animation-name:none}
 .sk-fl-form-box .sh-form :is(input:not([type=radio],[type=checkbox]),select,textarea) {
  border-radius:0;border-width:0 0 1px;background:#ffffff55;
 }
@@ -217,3 +184,35 @@ html:not([data-motion='lite']) .sk-fl-r.sh-hien { opacity: 1; transform: none; t
     @keyframes lan-vom { from { clip-path: inset(10% 8% 0 round 50% 50% 0 0); } to { clip-path: inset(0 round 0); } }
   }
 }
+@font-face{font-family:LanRoman;src:url(../assets/garamond.ttf);font-display:swap}
+.sk-fl-arch{padding:18px 16px 26px;outline:none;border:0;border-radius:48% 48% 3px 3px / 180px 180px 3px 3px}
+.lan-portrait{position:relative;width:min(95%,32svh,300px);margin:0 auto 10px;aspect-ratio:240/288;color:var(--sk-accent)}
+.lan-portrait img{position:absolute;bottom:6%;right:3%;width:72%;height:79%;object-fit:cover;object-position:center 32%;border-radius:55% 55% 48% 48%;outline:1px solid var(--sk-foil);outline-offset:5px}
+.lan-portrait:not(:has(img)){width:125px}
+.lily-arc{display:block;position:absolute;inset:0;width:100%;pointer-events:none}
+.lily-arc .corolla,.lily-mark .corolla{transform-origin:0 0}
+.sk-fl-arch .sk-fl-kicker{font-size:11px;letter-spacing:.26em}
+.sk-fl-bia-title,.sk-fl-h2,.sk-fl-portrait-name,.sk-fl-sign{font-family:LanRoman,Georgia,serif;font-weight:400}
+.sk-fl-bia-title{font-size:clamp(35px,10.7vw,56px);line-height:1.04;text-wrap:balance}
+.sk-fl-bia-title .sk-fl-amp{font-style:italic;margin:0}
+.sk-fl-events{margin-top:40px}
+.sk-fl-ev{position:relative;text-align:left;border-inline-start:1px solid var(--sk-accent);padding:6px 0 28px 64px;margin-left:5px}
+.sk-fl-ev:last-child{border-color:transparent}
+.lily-mark{color:var(--sk-accent);width:54px;height:55px}
+.sk-fl-ev .lily-mark{position:absolute;left:-1px;top:0;overflow:visible}
+.bell-gifts{max-width:420px;margin:auto}
+.bell-gifts details{border-block-end:1px solid var(--sk-foil);padding-block:10px}
+.bell-gifts summary{cursor:pointer;display:flex;gap:22px;align-items:center;font:28px/1.2 LanRoman,serif;text-align:left}
+.bell-gifts summary:after{content:'＋';margin-left:auto;font:18px system-ui}
+.bell-gifts [open] summary:after{content:'−'}
+.bell-gifts summary::-webkit-details-marker{display:none}
+.bell-gifts strong{font-size:22px;overflow-wrap:anywhere}
+.bell-gifts .sk-fl-copy{padding:13px 20px;margin-bottom:18px}
+.lan-signature{position:relative;max-width:300px;margin:20px auto 0;padding:68px 16px 22px;min-height:170px}
+.lan-signature .lily-arc{height:160px;inset:auto 0 0 auto;transform:scaleX(-1);opacity:.7}
+.lan-signature .sk-fl-sign{position:relative;max-width:76%;margin:auto;padding:6px 0;font:italic 28px/1.2 LanRoman,serif;background:var(--sk-bg)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) :is(.sk-fl-arch,.sk-fl-ev.sh-hien,.bell-gifts details[open],.lan-signature:has(.sh-hien)) .corolla{animation:lan-ring 1.2s ease-out var(--delay,0s) both}
+ html:not([data-motion=lite]) .sk-fl-bia.mo .lily-arc{transform-origin:18% 94%;transform:rotate(-14deg);transition:transform .5s ease-in-out}
+}
+@keyframes lan-ring{0%{transform:rotate(-20deg)}38%{transform:rotate(11deg)}66%{transform:rotate(-5deg)}100%{transform:rotate(0)}}

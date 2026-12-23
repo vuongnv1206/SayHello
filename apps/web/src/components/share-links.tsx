@@ -66,6 +66,15 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   }
 
   // thiệp chưa có buổi lễ thành hôn hay vu quy thì trang báo hỷ trả 404: không mời chép link
+  const [news, setNews] = useState(false);
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch(`/api/cua-toi/thiep/${encodeURIComponent(slug)}/`, {signal:abort.signal})
+      .then(r => r.ok ? r.json() : null)
+      .then(data => setNews(data?.item?.theme === "tin-hy"))
+      .catch(() => {});
+    return () => abort.abort();
+  }, [slug]);
   const [canAnnounce, setCanAnnounce] = useState(true);
   useEffect(() => {
     fetch(`/t/${slug}/bao-hy/`).then((r) => setCanAnnounce(r.status !== 404)).catch(() => {});
@@ -122,7 +131,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
         {shown === "" && origin && qr("")}
       </div>
 
-      <details className={`${subCard} mt-3`}>
+      {!news && <details className={`${subCard} mt-3`}>
         <summary className="cursor-pointer text-[14px] font-medium text-ink">Tuỳ chọn thêm: thiệp báo hỷ</summary>
         <p className="mt-1 text-[14px] text-ink-muted">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
         {canAnnounce ? <>
@@ -132,7 +141,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
           <a className={ghost} href={announce} target="_blank" rel="noopener">Xem thiệp báo hỷ</a>
         </div>
         </> : <p className="mt-2 text-[14px] text-accent">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
-      </details>
+      </details>}
 
       <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-accent">Tên, Nhà trai</span>)</label>
       <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} disabled={revision === null || saving} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
@@ -173,10 +182,10 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
                     {done.has(name) && <span className="text-[13px] text-accent">· Đã hồi âm</span>}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, inviteMessage(name, link))}>{said(`loi-moi:${name}`, "Chép lời mời")}</button>
-                    {!done.has(name) && <button type="button" className={ghost} onClick={() => copy(`nhac:${name}`, remindMessage(name, link))}>{said(`nhac:${name}`, "Chép lời nhắc")}</button>}
+                    <button type="button" className={ghost} onClick={() => copy(`loi-moi:${name}`, news ? announceMessage(name, link) : inviteMessage(name, link))}>{said(`loi-moi:${name}`, news ? "Chép lời báo hỷ" : "Chép lời mời")}</button>
+                    {!news && !done.has(name) && <button type="button" className={ghost} onClick={() => copy(`nhac:${name}`, remindMessage(name, link))}>{said(`nhac:${name}`, "Chép lời nhắc")}</button>}
                     <button type="button" className={ghost} onClick={() => copy(`link:${name}`, link)}>{said(`link:${name}`, "Chép link")}</button>
-                    {canAnnounce && <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>}
+                    {!news && canAnnounce && <button type="button" className={ghost} onClick={() => copy(`bao-hy:${name}`, announceMessage(name, announceLink(origin, slug, name)))}>{said(`bao-hy:${name}`, "Chép lời báo hỷ")}</button>}
                     <button type="button" className={ghost} aria-expanded={shown === name} onClick={() => setShown(shown === name ? null : name)}>Mã QR</button>
                     <a className={ghost} href={link} target="_blank" rel="noopener">Xem thử</a>
                   </div>

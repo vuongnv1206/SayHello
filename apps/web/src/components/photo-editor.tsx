@@ -21,7 +21,11 @@ const CROP_STYLES: Record<CropMode, string> = {
   landscape: "mb-3 aspect-[4/3] w-64 max-w-full rounded-[6px] border border-line object-cover object-center",
 };
 
-export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange: () => void }) {
+type Chapters = Record<string, string>;
+export function PhotoEditor({ slug, onChange, chapters, setChapters }: {
+  chapters?: Chapters;
+  setChapters: (update: (current: Chapters) => Chapters) => void;
+  slug: string | null; onChange: () => void }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -86,6 +90,7 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
       const data = await r.json();
       if (!r.ok) throw new Error(data.error);
       setPhotos((list) => list.filter((p) => p.id !== photo.id));
+      if (chapters) setChapters(current => ({...current, [photo.slot]: ""}));
       onChange();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chưa xoá được ảnh");
@@ -137,6 +142,7 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
           movedTo,
         ]);
       }
+      if (chapters) setChapters(current => ({...current, [toSlot]: current[fromSlot] || "", [fromSlot]: current[toSlot] || ""}));
       onChange();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chưa đổi được thứ tự ảnh");
@@ -206,6 +212,11 @@ export function PhotoEditor({ slug, onChange }: { slug: string | null; onChange:
             // eslint-disable-next-line @next/next/no-img-element -- ảnh riêng phục vụ qua API kiểm tra quyền
             <img src={photo.url} alt={name} className={CROP_STYLES[cropMode]} />
           )}
+          {chapters && albumMatch && photo && <label className={label}>
+            Tên chương bắt đầu từ ảnh này
+            <input className={field} maxLength={60} value={chapters[slot] || ""} placeholder="Để trống nếu cùng chương"
+              onChange={ev => { const title = ev.target.value; setChapters(current => ({...current, [slot]: title})); }} />
+          </label>}
           <input
             id={`photo-${slot}`}
             type="file"

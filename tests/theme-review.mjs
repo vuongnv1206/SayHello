@@ -55,6 +55,7 @@ if (selected.includes('gio-lanh-nhat-quang')) {
   entries.set(theme.id, {id:theme.id, theme, demo:{...demo,slug:'demo-'+theme.id}});
 }
 import { editions, customFiles } from './edition-list.mjs';
+const pilots=['hai-mien','phong-su-cuoi','tin-hy'];
 for(const [id,source] of editions) {
   if(!selected.includes(id)) continue;
   const {STANDARD_DEMOS} = await import('../packages/standard-kit/src/index.js');
@@ -144,6 +145,11 @@ const server = http.createServer((req,res) => {
     if (fixture === 'bride-first') data.order = 'bride-first';
     if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
     if (fixture === 'duplicate') data.images = {hero:sample.hero,groom:sample.hero,bride:sample.hero,thanks:sample.hero,album:[sample.hero,sample.bride,sample.hero]};
+    if(pilots.includes(id)){
+      if(id==='tin-hy')data.kind='bao-hy';
+      if(fixture==='one')data.images={hero:sample.hero,album:[]};
+      if(fixture==='single')data.events=data.events.slice(0,1);
+    }
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
     let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');

@@ -38,7 +38,7 @@ export async function GET(request: Request, { params }: RouteContext<"/t/[slug]/
         <div style={{ width: "100%", height: "100%", display: "flex", padding: 28, background: "#f7efe2" }}>
           <div style={{ flex: 1, display: "flex", padding: 10, border: "3px solid #b98a3e", borderRadius: 28 }}>
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1px solid #b98a3e", borderRadius: 18, background: "#fffaf2", color: "#3d2a1e", textAlign: "center", padding: "0 48px" }}>
-              <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#8a642a" }}>{kind ? CARD_KIND_PAGES[kind].ogLabel : "THIỆP MỜI CƯỚI"}</div>
+              <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#8a642a" }}>{kind ? CARD_KIND_PAGES[kind].ogLabel : ctx.announce ? CARD_KIND_PAGES["bao-hy"].ogLabel : "THIỆP MỜI CƯỚI"}</div>
               <div style={{ display: "flex", marginTop: 22, fontSize: size, fontWeight: 600, color: "#8f1f2f", lineHeight: 1.25 }}>{names[0]}</div>
               <div style={{ display: "flex", fontSize: 40, color: "#b98a3e", lineHeight: 1.2 }}>&amp;</div>
               <div style={{ display: "flex", fontSize: size, fontWeight: 600, color: "#8f1f2f", lineHeight: 1.25 }}>{names[1]}</div>

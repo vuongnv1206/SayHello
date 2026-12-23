@@ -1,0 +1,40 @@
+@import "./triptych.css";
+body.sh{--duration:.68s}
+.sh-gate{perspective:1300px;background:var(--sk-bg)}
+.ed-cover{transform-origin:top center;padding:18px}
+.ed-front{padding:34px 16px;border:1px solid var(--sk-accent);outline:1px solid var(--rule);outline-offset:-7px}
+.ed-front .ed-kicker{font:500 clamp(30px,8vw,46px)/1.25 var(--roman);letter-spacing:.16em;text-indent:.16em;color:var(--sk-deep);border-block:3px double var(--rule);padding:6px 14px}
+.ed-front h1{font:400 clamp(42px,13vw,72px)/1.12 var(--pen)}
+.ed-front h1 i{display:block;font-size:.5em}
+.ed-front .window{width:min(60%,25svh)}
+.ed-front .window img{aspect-ratio:1.2;object-fit:cover;object-position:50% 32%;border-radius:50%;outline:1px solid var(--sk-accent);outline-offset:5px}
+.ed-front button{border-radius:30px}
+.introduction{max-width:600px}
+.introduction .ed-kicker{margin-bottom:28px}
+.introduction .lead{margin:32px auto 0;outline:1px solid var(--rule);outline-offset:6px}
+.ed-pair{max-width:650px;margin:auto}
+.ed-pair .portrait{width:58%}
+.ed-pair h3,.ed-end .ed-sign{font-family:var(--pen);font-size:clamp(36px,10vw,54px)}
+.ed-page:has(.ed-pair),.closing.luu-but{background:color-mix(in srgb,var(--sk-accent) 6%,var(--sk-bg))}
+.essay{max-width:740px}
+.spread{gap:20px;margin:20px auto}
+.spread figure{padding:6px;background:#fffdf7;border:1px solid var(--rule)}
+.spread figure:first-child{width:86%;margin:auto}
+.spread figcaption:empty{display:none}
+.closing .ed-page{max-width:600px}
+.closing h2:before,.essay h2:before{content:'❦';display:block;font:26px/2 var(--roman);color:var(--sk-accent)}
+.ed-page .sh-form textarea{line-height:32px;border:none;background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+.ed-page .sh-wish{font:italic 22px/1.5 var(--roman);border-bottom:1px solid var(--rule)}
+.ed-end .ed-photo{outline:3px double var(--rule);outline-offset:6px}
+@keyframes open-picture{to{opacity:.6}}
+@keyframes arrive{from{transform:translateY(14px);opacity:0}}
+
+html:is(:not([data-topic]),[data-topic=pearl]) body.sh{--sk-deep:#84382f;--sk-ink:#592e29;--sk-accent:#9a4944;--sk-bg:#fff6ec}
+.spread figure:only-child{width:100%}
+.ed-front .window img{aspect-ratio:1;object-position:50% 42%}
+/* Lift one opaque sheet so its typography never dissolves over the letter. */
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) .sh-gate.is-open{animation:none;background:transparent}
+ html:not([data-motion=lite]) .is-open .ed-cover{background:var(--sk-bg);animation:lift-note .68s cubic-bezier(.55,.05,.5,1) both}
+}
+@keyframes lift-note{to{transform:translateY(-104%) rotateX(28deg)}}

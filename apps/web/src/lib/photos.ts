@@ -13,12 +13,14 @@ export function withPhotos<T extends object>(demo: T, slug: string, photos: Phot
   const plain = photos.filter((p) => !p.slot.endsWith("-cutout"));
   const originals = plain.length ? plain : photos;
   const urls = Object.fromEntries(photos.map((p) => [p.slot, photoUrl(slug, p.id)]));
-  const album = originals.filter((p) => p.slot.startsWith("album-")).map((p) => photoUrl(slug, p.id));
+  const frames = originals.filter(p => p.slot.startsWith("album-")).sort((a,b) => a.slot.localeCompare(b.slot));
+  const album = frames.map(p => photoUrl(slug, p.id));
   const fallback = urls.hero || album[0] || photoUrl(slug, originals[0].id);
   return { ...demo, images: {
     hero: urls.hero || fallback, groom: urls.groom || fallback, bride: urls.bride || fallback,
     couple: urls.hero || fallback, preview: urls.hero || fallback, thanks: album.at(-1) || fallback,
     cutout: urls["hero-cutout"] || "",
+    albumSlots: frames.map(p => p.slot),
     album: album.length ? album : originals.map((p) => photoUrl(slug, p.id)),
     cutouts: Object.fromEntries(["hero", "groom", "bride"].filter((s) => urls[`${s}-cutout`]).map((s) => [s, urls[`${s}-cutout`]])),
   } };

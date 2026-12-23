@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     accepting: true,
     groom: typeof raw.groom === "string" && raw.groom.trim() ? raw.groom : demo.groom?.short || "Nhật Minh",
     bride: typeof raw.bride === "string" && raw.bride.trim() ? raw.bride : demo.bride?.short || "Thanh Trúc",
-    events: validEvents.length > 0 ? validEvents : fallbackEvents,
+    events: themeId === "tin-hy" ? rawEvents : validEvents.length > 0 ? validEvents : fallbackEvents,
     main: validEvents.length > 0 ? raw.main : 0,
   });
 

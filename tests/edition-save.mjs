@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {createRequire} from 'node:module'
@@ -35,18 +36,23 @@ try{
  const guest=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
  const errors=[]
  guest.on('pageerror',e=>errors.push(e.message))
- const ids=process.env.PAGES_ONLY?['lich-ban','hoa-ep']:process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
+ const ids=process.env.NEXT_THREE?['hai-mien','phong-su-cuoi','tin-hy','linh-lan']:process.env.PAGES_ONLY?['lich-ban','hoa-ep']:process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
  for(const [index,id] of ids.entries()){
   const palette=id===solar.id?solar.palettes[1].id:STANDARD_THEMES[id].topics[1].id
   const name=['An','Bình','Huy','Duy'][index]
   await p.goto(base+'/tao-thiep/?mau='+id+'&mau-sac='+palette+'&ngay=2027-10-24')
   await p.fill('#groom',name)
   await p.fill('#bride','Quỳnh')
-  await p.fill('#v0','Vườn Hạ')
-  if(process.env.VIP_ONLY||process.env.PAGES_ONLY){
+  if(id==='tin-hy')await p.fill('#news-day','2026-10-18')
+  else await p.fill('#v0','Vườn Hạ')
+  if(id==='hai-mien'){
+   await p.fill('#region0','Huế')
+   await p.selectOption('#family0','bride')
+  }
+  if(id==='hai-mien'||process.env.VIP_ONLY||process.env.PAGES_ONLY){
    await p.getByRole('button',{name:/Thêm buổi lễ/}).click()
    await p.fill('#t1','Tiệc cưới')
-   await p.fill('#d1','2027-11-06T17:30')
+   await p.fill('#d1','06/11/2027 17:30')
    await p.fill('#v1','Sảnh Thu')
   }
   const slug=await p.inputValue('#slug')
@@ -61,7 +67,11 @@ try{
   const res=await guest.goto(base+'/t/'+slug+'/?open=1')
   assert.equal(res.status(),200)
   const pageText=await guest.locator('body').innerText()
-  assert.ok(pageText.includes('Vườn Hạ')&&pageText.includes('Quỳnh'),pageText.slice(0,120))
+  if(id==='tin-hy'){
+   assert.equal(await guest.locator('html').getAttribute('data-loai'),'bao-hy')
+   assert.equal(await guest.locator('form[data-sh=rsvp], [data-sh=countdown], [data-sh=qr]').count(),0)
+   assert(pageText.includes('2026')&&pageText.includes('Quỳnh'))
+  }else assert.ok(pageText.includes('Vườn Hạ')&&pageText.includes('Quỳnh'),pageText.slice(0,120))
   assert.equal(await guest.locator('html').getAttribute('data-topic'),palette)
   await guest.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))})
   if(process.env.VIP_ONLY){
@@ -114,9 +124,34 @@ try{
    await guest.locator('.contacts button').first().click()
   }
   await guest.screenshot({fullPage:true,path:'test-results/saved-'+id+'.png'})
+  if(id==='phong-su-cuoi'){
+   for(const n of [1,3,4]){
+    const data=await sharp({create:{width:480,height:640,channels:3,background:['','#dabb9b','','#743522','#e4cdb2'][n]}}).png().toBuffer()
+    const r=await owner.request.post(base+'/api/cua-toi/thiep/'+slug+'/anh/?slot=album-'+n,{headers:{Origin:base,'Content-Type':'image/png'},data})
+    assert(r.ok(),await r.text())
+   }
+  }
   await p.goto(base+'/tao-thiep/?sua='+slug)
   await p.locator('input[name=theme][value="'+id+'"]:checked').waitFor({state:'attached'})
-  assert.equal(await p.inputValue('#v0'),'Vườn Hạ')
+  if(id==='tin-hy')assert.equal(await p.inputValue('#news-day'),'2026-10-18')
+  else assert.equal(await p.inputValue('#v0'),'Vườn Hạ')
+  if(id==='hai-mien'){
+   assert.equal(await p.inputValue('#region0'),'Huế')
+   assert.equal(await p.inputValue('#family0'),'bride')
+   assert.equal(await p.inputValue('#v1'),'Sảnh Thu')
+   await guest.locator('.towns button').last().click()
+   assert((await guest.locator('.leaf:visible').innerText()).includes('Sảnh Thu'))
+  }
+  if(id==='phong-su-cuoi'){
+   await p.locator('summary').filter({hasText:'Album ảnh cưới'}).click()
+   const chapter=p.getByLabel('Tên chương bắt đầu từ ảnh này').nth(1)
+   await chapter.fill('Bữa cơm gia đình')
+   await p.getByRole('button',{name:'Lưu thay đổi'}).click()
+   await p.waitForURL('**/quan-ly/')
+   await guest.reload()
+   await guest.getByText('Bữa cơm gia đình',{exact:true}).first().waitFor()
+   assert.equal(await guest.locator('.frames button').count(),3)
+  }
   console.log('saved, viewed and reopened',id)
  }
  assert.deepEqual(errors,[])

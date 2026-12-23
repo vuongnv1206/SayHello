@@ -4,15 +4,15 @@
 
 ---
 
-## 1. Danh mục 36 mẫu thiệp hiện hành trong mã nguồn
+## 1. Danh mục 39 mẫu thiệp hiện hành trong mã nguồn
 
-Số 36 tính 12 mẫu gốc và 24 mục từ STANDARD_CATALOG theo cách đếm của README. Sáu phiên bản sinh thêm đưa tổng số mã lên 42, trong đó 12 mã chỉ phục vụ thiệp cũ.
+Số 39 tính 12 mẫu gốc và 27 mục từ STANDARD_CATALOG theo cách đếm của README. Sáu phiên bản sinh thêm đưa tổng số mã lên 45, trong đó 12 mã chỉ phục vụ thiệp cũ.
 
-Ở 6b85c42 có 30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP. Registry gồm 12 mẫu gốc, 6 phiên bản xuất thêm và 24 mã từ standard-kit. Danh sách activeThemeIds trong apps/web/src/lib/themes.ts quyết định mã nào được tạo mới.
+Sau đợt 31–33 có 33 lựa chọn tạo mới thuộc 28 chủ đề, gồm 17 Standard, 11 Premium và 5 VIP. Registry gồm 12 mẫu gốc, 6 phiên bản xuất thêm và 27 mã từ standard-kit. Danh sách activeThemeIds trong apps/web/src/lib/themes.ts quyết định mã nào được tạo mới.
 
 [Tiến độ](PROGRESS.md) · [Kiểm tra 30 lựa chọn](AUDIT-30.md) · [Kế hoạch đến 60](MOC-60.md)
 
-- **30 lựa chọn trong trình tạo** (từ 25 chủ đề): `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
+- **33 lựa chọn trong trình tạo** (từ 28 chủ đề): `hai-mien`, `phong-su-cuoi`, `tin-hy`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
 - **12 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `gio-lanh-vip`, `thiep-noi-vip`, `den-trang`, `cuon-phim`, `tiec-duoi-tan-cay`, `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
 
 Mọi mẫu đều hỗ trợ:
@@ -21,10 +21,13 @@ Mọi mẫu đều hỗ trợ:
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt `✦`** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
 - **Bản đứng yên hoàn chỉnh** cho `?tier=lite` và `prefers-reduced-motion`
 
-### 1.1. Nhóm trong trình tạo (30 lựa chọn)
+### 1.1. Nhóm trong trình tạo (33 lựa chọn)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|
+| Hai Miền `hai-mien` | `standard-kit` · `premium` | 950ms | Mở hai cánh | Mận Đỏ, Hồ Thu, Mật Ong | Lịch riêng theo buổi và nhóm khách. |
+| Phóng Sự Cưới `phong-su-cuoi` | `standard-kit` · `premium` | 790ms | Mở trang ảnh | Ngà ấm, Mực bạc, Đỏ rượu | Chương ảnh theo thứ tự khách chọn. |
+| Tin Hỷ `tin-hy` | `standard-kit` · `basic` | 710ms | Nhấc tờ tin | Ngọc Trai, Hồng Phấn, Rêu Cổ | Thiệp báo hỷ, chỉ nhận lời chúc. |
 | Lễ Đường Premium `le-duong-premium` | `standard-kit` · `premium` | 890ms | Mở chương trình lễ | Vòm Đá, Rêu Cổ, Vải lanh | Lịch theo chương trình lễ. |
 | Lễ Đường VIP `le-duong-vip` | `standard-kit` · `signature` | 1190ms | Bước vào lễ đường | Lam Chiều, Xanh sông, Đỏ rượu | Chuyển cảnh qua hàng vòm. |
 | Thiệp Nổi · Ảnh đôi `thiep-noi-anh-vip` | `standard-kit` · `signature` | `1620ms` | Dựng ảnh đôi, vuốt trang | brick, la-vuon, blue | Hai cánh giấy, trang ảnh gấp và phiếu hồi âm. |

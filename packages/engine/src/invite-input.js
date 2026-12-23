@@ -93,7 +93,12 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (!groom) return fail('Thiếu tên chú rể');
   if (!bride) return fail('Thiếu tên cô dâu');
 
-  if (!Array.isArray(body.events) || body.events.length < 1 || body.events.length > MAX_EVENTS) return fail(`Thiệp cần từ 1 đến ${MAX_EVENTS} buổi lễ`);
+  const news = body.theme === 'tin-hy';
+  if (news) {
+    const date = body.events?.[body.main || 0]?.date;
+    body = { ...body, main: 0, accounts: [], events: date ? [{title: 'Lễ thành hôn', date}] : [] };
+  }
+  if (!Array.isArray(body.events) || (!news && body.events.length < 1) || body.events.length > MAX_EVENTS) return fail(`Thiệp cần từ 1 đến ${MAX_EVENTS} buổi lễ`);
   const main = Number.isInteger(body.main) && body.main >= 0 && body.main < body.events.length ? body.main : 0;
   const events = [];
   for (const [i, raw] of body.events.entries()) {
@@ -103,10 +108,12 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     const venue = clean(e.venue, 80);
     if (!title) return fail(`Buổi ${i + 1} thiếu tên buổi lễ`);
     if (!date) return fail(`Buổi ${i + 1} có ngày giờ không hợp lệ`);
-    if (!venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
+    if (!news && !venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
     const lunar = clean(e.lunar, 40);
     const arrival = body.theme === 'bien-som' ? clean(e.arrival, 240) : '';
-    events.push({ title, date, venue, ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
+    const region = body.theme === 'hai-mien' && clean(e.region, 36);
+    const familyRole = body.theme === 'hai-mien' && ['bride','groom'].includes(e.familyRole) && e.familyRole;
+    events.push({ title, date, venue, ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];
@@ -133,7 +140,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const brideFirst = body.order === 'bride-first';
   const families = parseFamilies(body.families);
   if (brideFirst) families.reverse();
-  const letter = body.theme === 'thu-tay' && typeof body.letter === 'string'
+  const letter = (body.theme === 'thu-tay' || news) && typeof body.letter === 'string'
     ? body.letter.slice(0, 1600).split(/\r?\n/).map(line => clean(line, 800)).join('\n').trim()
     : '';
   const rsvpLead = clean(body.rsvpLead, 200);
@@ -142,9 +149,13 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const musicStart = music && music !== 'off' && Number.isInteger(rawStart) && rawStart > 0 ? Math.min(300, rawStart) : 0;
 
   // Trường tuỳ chọn chỉ lưu khi có điền
+  const chapters = body.theme === 'phong-su-cuoi' ? Object.fromEntries(
+    Array.from({length:8}, (_,i) => ['album-'+(i+1), clean(body.chapters?.['album-'+(i+1)], 60)]).filter(([,v])=>v)
+  ) : {};
   const content = {
+    ...(Object.keys(chapters).length ? {chapters} : {}),
     groom: { short: groom, full: clean(body.groomFull, 60) || groom }, bride: { short: bride, full: clean(body.brideFull, 60) || bride },
-    city: clean(body.city, 40), date: events[main].date, events, accounts,
+    city: clean(body.city, 40), date: events[main]?.date || '', events, accounts,
     ...(brideFirst ? { order: 'bride-first' } : {}),
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
@@ -176,6 +187,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
   const { voice, music, texts } = content;
   return {
     ...demo,
+    ...(demo.images?.albumSlots ? {images: {...demo.images, chapterStarts:demo.images.albumSlots.map(slot=>content.chapters?.[slot] || '')}} : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,

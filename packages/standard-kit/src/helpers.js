@@ -105,7 +105,7 @@ export function renderCouplePortraits(ctx, anh, cls) {
   `;
 }
 
-export function renderEvents(ctx, cls) {
+export function renderEvents(ctx, cls, marker) {
   const list = ctx.events || [];
   return html`
     <div class="${cls}-events">
@@ -116,6 +116,7 @@ export function renderEvents(ctx, cls) {
         const href = addr || e.venue || e.coords ? mapUrl({ ...e, label: e.venue }) : '';
         return html`
           <article class="${cls}-card ${cls}-ev ${cls}-r" data-ev="${index}">
+            ${marker?.(e,index) || ''}
             <p class="${cls}-kicker">${e.title || 'Lễ cưới'}</p>
             ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${gio && cls === 'ed' ? html`<strong class="ed-hour">${gio}</strong>` : gio ? ` · ${gio}` : ''}</p>` : ''}
             ${e.lunar ? html`<p class="${cls}-ev-lunar">${e.lunar}</p>` : ''}

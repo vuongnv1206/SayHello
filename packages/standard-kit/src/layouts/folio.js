@@ -1,3 +1,4 @@
+import {spray,marker,bellGifts} from './bells.js';
 import { html, reveal, perform, ambient, hoverFx, dragOpen, parts } from '@sayhello/engine';
 import {
   chiaAnh,
@@ -9,7 +10,7 @@ import {
   renderCountdownAndCal,
   renderRsvpBlock,
   renderGuestbookBlock,
-  renderGiftBlock,
+
 } from '../helpers.js';
 
 export function buildFolioLayout(topic) {
@@ -33,12 +34,15 @@ export function buildFolioLayout(topic) {
               <div class="${cls}-wing ${cls}-wing-r" aria-hidden="true"></div>
               <div class="${cls}-arch">
                 ${topic.corner ? html`<span class="${cls}-corner ${cls}-c-tl">${topic.corner}</span><span class="${cls}-corner ${cls}-c-tr">${topic.corner}</span>` : ''}
-                <div class="lily-spray" aria-hidden="true"></div>
+                <div class="lan-portrait">
+                  ${chiaAnh(ctx).hero?html`<img fetchpriority="high" src="${chiaAnh(ctx).hero}" alt="${n.pair}">`:''}
+                  ${spray()}
+                </div>
                 <p class="${cls}-kicker">${t.ceremony || 'Lễ thành hôn'}</p>
                 <h1 class="${cls}-bia-title"><span class="${cls}-np">${n.first}</span><span class="${cls}-amp"> &amp; </span><span class="${cls}-np">${n.second}</span></h1>
                 ${dp ? html`<p class="${cls}-bia-date">${pad2(dp.d)} · ${pad2(dp.mo)} · ${dp.y}</p>` : ''}
                 <p class="${cls}-bia-guest">${t.inviteKicker || 'Trân trọng kính mời'} <strong>${ctx.guest('Quý khách')}</strong></p>
-                <button type="button" class="${cls}-nut-mo" data-open>Mở thiệp →</button>
+                <button type="button" class="${cls}-nut-mo" data-open>Mở thiệp</button>
               </div>
             </div>
           `;
@@ -113,7 +117,7 @@ export function buildFolioLayout(topic) {
             <div class="${cls}-sec ${cls}-center">
               <p class="${cls}-kicker ${cls}-r">Lịch trình</p>
               <h2 class="${cls}-h2 ${cls}-r">Thời gian &amp; Địa điểm</h2>
-              ${renderEvents(ctx, cls)}
+              ${renderEvents(ctx, cls, marker)}
               ${renderCountdownAndCal(ctx, cls)}
             </div>
           `;
@@ -166,9 +170,9 @@ export function buildFolioLayout(topic) {
         render(ctx) {
           return html`
             <div class="${cls}-sec ${cls}-center">
-              <p class="${cls}-kicker ${cls}-r">Hộp quà</p>
+
               <h2 class="${cls}-h2 ${cls}-r">Mừng cưới</h2>
-              ${renderGiftBlock(ctx, cls)}
+              ${bellGifts(ctx)}
             </div>
           `;
         },
@@ -201,7 +205,7 @@ export function buildFolioLayout(topic) {
                 ${anh.thanks ? html`<figure class="${cls}-arch-photo ${cls}-r"><img src="${anh.thanks}" alt="Cảm ơn" loading="lazy" /></figure>` : ''}
                 <h2 class="${cls}-h2 ${cls}-r">${t.thankHeading || 'Trân trọng cảm ơn'}</h2>
                 <p class="${cls}-lead ${cls}-r">${t.thanksCustom || t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
-                <p class="${cls}-sign ${cls}-r">${n.first} &amp; ${n.second}</p>
+                <div class="lan-signature">${spray()}<p class="${cls}-sign ${cls}-r">${n.first} &amp; ${n.second}</p></div>
               </div>
             </div>
           `;

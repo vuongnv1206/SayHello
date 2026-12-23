@@ -20,11 +20,12 @@ function choiceForDraft(catalog: ThemeChoice[], id: string) {
   const target = successors.get(id) ?? id;
   return catalog.find(t => !t.archived && t.id === target);
 }
-type EventForm = { arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
+type EventForm = { region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 type Family = { father: string; mother: string; address: string };
 type Stored = {
   slug: string; theme: string; palette: string; published: boolean; accepting?: boolean;
   content: {
+    chapters?: Record<string, string>;
     groom?: { short?: string; full?: string }; bride?: { short?: string; full?: string }; city?: string; events?: (EventForm & { main?: boolean })[];
     order?: string; families?: (Family & { side: string })[]; voice?: string; music?: string; musicStart?: number; effects?: boolean; fxPreset?: string; revealStyle?: string; texts?: { letter?: string; rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];
@@ -127,6 +128,8 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
   const [effects, setEffects] = useState(true);
   const [fxPreset, setFxPreset] = useState("auto");
   const [revealStyle, setRevealStyle] = useState("auto");
+  const news = theme === "tin-hy";
+  const [chapters, setChapters] = useState<Record<string, string>>({});
   const [letter, setLetter] = useState("");
   const [rsvpLead, setRsvpLead] = useState("");
   const [thanks, setThanks] = useState("");
@@ -197,12 +200,13 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           setEffects(item.content.effects !== false);
           setFxPreset(item.content.fxPreset || "auto");
           setRevealStyle(item.content.revealStyle || "auto");
+          setChapters(item.content.chapters || {});
           setLetter(item.content.texts?.letter || "");
           setRsvpLead(item.content.texts?.rsvpLead || "");
           setThanks(item.content.texts?.thanks || "");
           setCity(item.content.city || "");
           const list = item.content.events || [];
-          setEvents(list.length ? list.map((e) => ({ title: e.title, date: e.date.slice(0, 16), venue: e.venue, arrival: e.arrival || "", address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
+          setEvents(list.length ? list.map((e) => ({ region: e.region, familyRole: e.familyRole, title: e.title, date: e.date.slice(0, 16), venue: e.venue, arrival: e.arrival || "", address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
           setMain(Math.max(0, list.findIndex((e) => e.main)));
           setAccounts(WHO.map((who) => {
             const a = item.content.accounts?.find((x) => x.who === who);
@@ -275,6 +279,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           if (typeof d.music === "string") setMusic(d.music);
           if (typeof d.musicStart === "number") setMusicStart(d.musicStart);
           if (typeof d.effects === "boolean") setEffects(d.effects);
+          if (d.chapters && typeof d.chapters === "object") setChapters(d.chapters);
           if (typeof d.letter === "string") setLetter(d.letter);
           if (typeof d.rsvpLead === "string") setRsvpLead(d.rsvpLead);
           if (typeof d.thanks === "string") setThanks(d.thanks);
@@ -298,12 +303,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       try {
         window.localStorage.setItem(
           DRAFT_KEY,
-          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, rsvpLead, thanks, city, events, main, accounts })
+          JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, chapters, rsvpLead, thanks, city, events, main, accounts })
         );
       } catch { /* bỏ qua */ }
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, rsvpLead, thanks, city, events, main, accounts]);
+  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, chapters, rsvpLead, thanks, city, events, main, accounts]);
 
   function clearDraft() {
     try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* bỏ qua */ }
@@ -319,6 +324,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
     setMusic("");
     setMusicStart(0);
     setEffects(true);
+    setChapters({});
     setLetter("");
     setRsvpLead("");
     setThanks("");
@@ -346,11 +352,11 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
   const previewPayload = useMemo<LivePreviewPayload>(
     () => ({
       photoSlug: editing || undefined, photoRevision,
-      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks, main, events,
+      theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, rsvpLead, thanks, main, events,
       families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
       accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
     }),
-    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks, main, events, families, accounts]
+    [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, rsvpLead, thanks, main, events, families, accounts]
   );
 
   const suggested = useMemo(() => slugOf(groom, bride), [groom, bride]);
@@ -373,7 +379,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, rsvpLead, thanks,
+          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
@@ -402,9 +408,9 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
   const hasCustomCopyOrAudio = Boolean(voice || music || letter.trim() || rsvpLead.trim() || thanks.trim());
   const checklist = [
     { label: "Tên hai bạn", done: Boolean(groom.trim() && bride.trim()), href: "#h-doi" },
-    { label: "Giờ & địa điểm lễ", done: events.some((e) => Boolean(e.title.trim() && e.date && e.venue.trim())), href: "#h-le" },
+    { label: news ? "Ngày báo hỷ (tuỳ chọn)" : "Giờ & địa điểm lễ", done: news || events.some((e) => Boolean(e.title.trim() && e.date && e.venue.trim())), href: "#h-le" },
     { label: "Đường dẫn thiệp", done: address.trim().length >= 3, href: "#h-dc" },
-    { label: "Mừng cưới (tuỳ chọn)", done: filledAccounts > 0, href: "#h-mung" },
+    ...news ? [] : [{ label: "Mừng cưới (tuỳ chọn)", done: filledAccounts > 0, href: "#h-mung" }],
   ];
   const readyRequired = checklist.slice(0, 3).filter((c) => c.done).length;
 
@@ -461,7 +467,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             ["#h-loi", "05 Lời & Nhạc"],
             ["#h-dc", "06 Xuất bản"],
           ] as const
-        ).map(([href, text]) => (
+        ).filter(([href]) => !news || href !== "#h-mung").map(([href, text]) => (
           <a
             key={href}
             href={href}
@@ -647,6 +653,12 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
       </section>
 
       <section aria-labelledby="h-le" className="flex flex-col gap-4">
+        {news ? <div className={card}>
+          <SectionHeader step="03" id="h-le" title="Ngày thành hôn" note="Tin Hỷ chỉ báo tin vui và nhận lời chúc. Có thể bỏ trống ngày. Thiệp không hiện giờ, địa chỉ, xác nhận dự tiệc hay mừng cưới." />
+          <label className={label} htmlFor="news-day">Ngày thành hôn (tuỳ chọn)</label>
+          <input className={field} id="news-day" type="date" value={events[main]?.date.slice(0, 10) || ""}
+            onChange={ev => patchDate(main, ev.target.value ? ev.target.value + "T12:00" : "")} />
+        </div> : <>
         <SectionHeader step="03" id="h-le" title="Ngày giờ và địa điểm" note="Có thể thêm tối đa 4 buổi lễ (vu quy, thành hôn, tiệc cưới...)." />
         {events.map((e, i) => (
           <fieldset key={i} className={card}>
@@ -721,6 +733,17 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
               </div>
 
               <div>
+                {theme === "hai-mien" && <div className="mb-4 grid gap-3">
+                  <label className={label}>Địa phương trên bìa
+                    <input id={`region${i}`} maxLength={36} className={field} value={e.region || ""} placeholder="Ví dụ, Huế"
+                      onChange={ev => patchEvent(i, {region: ev.target.value})} />
+                  </label>
+                  <label className={label}>Chân dung trong lịch
+                    <select id={`family${i}`} className={field} value={e.familyRole || ""} onChange={ev => patchEvent(i, {familyRole: ev.target.value})}>
+                      <option value="">Không gắn chân dung</option><option value="bride">Cô dâu</option><option value="groom">Chú rể</option>
+                    </select>
+                  </label>
+                </div>}
                 <label htmlFor={`v${i}`} className={label}>Địa điểm</label>
                 <input
                   id={`v${i}`}
@@ -777,14 +800,16 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             <input id="city" maxLength={40} value={city} onChange={(e) => setCity(e.target.value)} placeholder="Huế" className={field} />
           </div>
         </div>
+        </>}
       </section>
 
       <section className={card} aria-labelledby="h-anh">
         <SectionHeader step="Ảnh" id="h-anh" title="Ảnh cưới của hai bạn" />
-        <PhotoEditor slug={editing} onChange={() => setPhotoRevision((v) => v + 1)} />
+        {theme === "phong-su-cuoi" && <p className="mb-4 text-sm text-ink-muted">Đặt tên chương ở ảnh đầu nhóm. Những ảnh tiếp theo ở cùng chương cho đến khi có tên mới. Bấm lưu thiệp sau khi sắp xếp ảnh.</p>}
+        <PhotoEditor chapters={theme === "phong-su-cuoi" ? chapters : undefined} setChapters={setChapters} slug={editing} onChange={() => setPhotoRevision((v) => v + 1)} />
       </section>
 
-      <section className={card} aria-labelledby="h-mung">
+      {!news && <section className={card} aria-labelledby="h-mung">
         <details open className="group">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
             <SectionHeader
@@ -854,7 +879,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
           ))}
         </div>
         </details>
-      </section>
+      </section>}
 
       <section className={card} aria-labelledby="h-loi">
         <details open className="group">
@@ -928,14 +953,15 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             )}
           </div>
           <div className="sm:col-span-2">
-            {theme === "thu-tay" && (
+            {(theme === "thu-tay" || news) && (
               <div className="mb-5">
-                <label htmlFor="letter" className={label}>Nội dung Thư Tay</label>
+                <label htmlFor="letter" className={label}>{news ? "Lời báo tin trước tên hai bạn" : "Nội dung Thư Tay"}</label>
                 <textarea id="letter" rows={5} maxLength={800} value={letter} onChange={e => setLetter(e.target.value)}
                   placeholder="Viết điều hai bạn muốn nhắn gửi…" className={`${field} py-3`} />
                 <p className="text-sm">Lời chào và chữ ký sẽ tự điền. Mọi khách nhận thiệp đều đọc được nội dung này.</p>
               </div>
             )}
+            {!news && <>
             <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>
             <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => setRsvpLead(e.target.value)} placeholder="Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." className={`${field} py-3`} />
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -950,6 +976,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
                 </button>
               ))}
             </div>
+            </>}
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="thanks" className={label}>Lời cảm ơn cuối thiệp (viết trọn câu)</label>
@@ -1052,7 +1079,7 @@ export function InviteEditor({ themes: catalog, banks, tracks, fxPresets = [], r
             </div>
           </div>
         )}
-        <Toggle className="mt-3" title="Nhận hồi âm và lời chúc từ khách" note="Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới." checked={accepting} onChange={setAccepting} />
+        <Toggle className="mt-3" title={news ? "Nhận lời chúc từ khách" : "Nhận hồi âm và lời chúc từ khách"} note={news ? "Tắt khi muốn đóng sổ lời chúc." : "Tắt khi đã chốt số bàn tiệc: khách vẫn xem được thiệp, đường đi và mã mừng cưới."} checked={accepting} onChange={setAccepting} />
       </section>
 
       {error && (

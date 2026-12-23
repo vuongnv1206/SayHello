@@ -371,7 +371,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("linh-lan") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["linh-lan"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/linh-lan/",
-    preview: "/_e/standard-kit/assets/hero.webp",
+    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
   },
   "tap-chi-cuoi": {
     id: "tap-chi-cuoi",
@@ -417,6 +417,33 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: STANDARD_DEMOS["tap-chi-an-pham"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/tap-chi-an-pham/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "hai-mien": {
+    id: "hai-mien",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("hai-mien") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["hai-mien"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hai-mien/",
+    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
+  },
+  "phong-su-cuoi": {
+    id: "phong-su-cuoi",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("phong-su-cuoi") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["phong-su-cuoi"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/phong-su-cuoi/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "tin-hy": {
+    id: "tin-hy",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("tin-hy") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["tin-hy"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/tin-hy/",
+    preview: "/_e/themes/phong-thu/images/postcards/anh1.jpg",
   },
 };
 
