@@ -1,5 +1,7 @@
 # Tiến độ SayHello
 
+Đang nghiên cứu [đợt 34–36](THU-34-36.md). Đã hoàn thiện thêm SVG trầu cau, chất liệu dệt lụa, lịch, album, QR và animation riêng cho ba mẫu. Build production và 155 kiểm thử chung đạt. Đã thử 9 trường hợp Chromium và quay video toàn trang. Chờ phản hồi thiết kế, chưa thay danh mục. Đọc hồ sơ này khi tiếp tục.
+
 [Bắt đầu trên máy khác](BAN-GIAO.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
 
 ## Hiện tại · 33 lựa chọn thuộc 28 chủ đề

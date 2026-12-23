@@ -27,6 +27,8 @@ if (selected.length) {
     entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
   }
 }
+const {drafts:heritageDrafts}=await import('../packages/standard-kit/src/editions/heritage-catalog.js');
+for(const entry of heritageDrafts)if(selected.includes(entry.id))entries.set(entry.id,entry);
 if (!selected.length || selected.includes('da-yen')) {
   const theme = (await import('../packages/themes/thap-ly/da-yen.js')).default;
   const demo = JSON.parse(readFileSync('packages/themes/thap-ly/da-yen.json', 'utf8'));
@@ -76,6 +78,11 @@ const server = http.createServer((req,res) => {
   }
   if (url.pathname === '/remake.mjs' || url.pathname === '/remake.css') {
     return send(200, url.pathname.endsWith('css') ? 'text/css' : 'text/javascript', readFileSync(join(root,'tests/remake',url.pathname.slice(1))));
+  }
+  const heritageFile=/^\/heritage\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
+  if(heritageFile&&heritageDrafts.some(x=>x.id===heritageFile[1])){
+   const base='/_e/standard-kit/editions/'+heritageFile[1];
+   return heritageFile[2]==='css'?send(200,types['.css'],'@import "'+base+'.css";'):send(200,types['.js'],'export {default} from "'+base+'.js";');
   }
   const editionFile = /^\/editions\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
   if(editionFile && editions.has(editionFile[1])){
@@ -151,7 +158,7 @@ const server = http.createServer((req,res) => {
       if(fixture==='single')data.events=data.events.slice(0,1);
     }
     const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
-    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
+    let html = renderDocument(revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:heritageDrafts.some(x=>x.id===id)?'/heritage/'+id+'/':audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
     const edition=url.searchParams.get('edition');
     if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
       html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);
