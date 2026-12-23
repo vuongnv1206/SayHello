@@ -2,7 +2,11 @@
 
 [Bắt đầu trên máy khác](BAN-GIAO.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
 
-## Mốc hiện tại · 6b85c42 trên main
+## Mốc code đã đồng bộ · d971d3f trên main
+
+- 1159d35 đã lưu tài liệu bàn giao, AGENTS.md và bốn skill. 3815dcf và d971d3f đã đưa các thay đổi giao diện, thiệp và album từ máy khác lên main.
+- [Hai Miền, Phóng Sự Cưới và Tin Hỷ](THU-31-33.md) đã có bản thử toàn trang trên máy dựng. Tại thời điểm bàn giao, mã thử và media còn local. Máy khác cần nhận mã thử trước khi chạy. Chưa phát hành, không cộng vào 30 lựa chọn.
+- Đã sửa tiêu đề tài liệu danh mục để phân biệt 36 mẫu nguồn, 42 mã và 30 lựa chọn tạo mới. Lượt chạy lại sau d971d3f đạt 313/313 kiểm thử chung, 6/6 kiểm thử riêng và 27 lượt Chromium cho ba bản thử.
 
 Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP**. [Danh mục](TEMPLATES-AND-TOPICS.md) còn 12 mã lưu trữ để đọc và sửa thiệp cũ. Tổng cộng 42 mã. Đây là trạng thái mã nguồn. Chưa xác nhận triển khai production.
 
@@ -14,13 +18,13 @@ Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 P
 
 Đợt kiểm tra vừa qua có 313 kiểm thử đạt và build thành công. Đã thử Chromium với ảnh minh họa, tên dài, hai buổi và nhóm khách riêng. Còn thiếu xác nhận trên Safari iOS, Zalo, ảnh khách thật và thanh toán thực tế.
 
-### Cập nhật cục bộ chưa commit · Làm lại bìa Lễ Đường VIP (`le-duong-vip`)
+### Đã đồng bộ ở d971d3f · Làm lại bìa Lễ Đường VIP (`le-duong-vip`)
 
 - Đã thay bìa vector không ảnh cũ bằng bìa phối cảnh 3 lớp vòm cuốn khắc chỉ vàng ôm khung ảnh vòm đôi uyên ương (`packages/standard-kit/src/layouts/ceremony.js`, `packages/standard-kit/src/layouts/hall.css`), đồng bộ engine (`apps/web/public/_e/`) và cập nhật poster `apps/web/public/posters/le-duong-vip.jpg`. Giữ nguyên phần thân `le-duong-vip`, `le-duong-premium` và `thiep-noi-anh-vip`. Chi tiết 3 hướng và chuyển cảnh xem [CEREMONY-STORYBOARD.md](CEREMONY-STORYBOARD.md).
 - Kiểm chứng Chromium (`tests/theme-review.mjs`, `tests/audit30.mjs after le-duong-vip`, ảnh biên thiếu ảnh/tên dài/chuỗi khung hình mở): `320×568` tên dài không tràn ngang (`btnBottom: 510 <= 568`), `390×844` và `1440×900` đạt cả 3 bảng màu (`dusk`, `river`, `wine`), `audit30` báo `le-duong-vip 9 2 2 false 0 0`. Đã chỉnh lại tỷ lệ thu phóng và độ mờ giao thoa của `.hall-portal` sau lượt soi khung hình `t=820ms` để hết vệt khung dư dưới chữ lời mời.
-- Bộ kiểm thử chuẩn (`node --test ...`): `312/313` đạt; 1 lỗi có sẵn từ commit `1159d35` tại `tests/catalog.test.mjs:32` do tiêu đề `docs/TEMPLATES-AND-TOPICS.md` đổi chuỗi (chưa sửa vì ngoài phạm vi đợt này). Chưa kiểm chứng Safari iOS, Zalo WebView và ảnh khách thật; các thay đổi mới chỉ ở máy cục bộ (chưa commit/push).
+- Lỗi kiểm thử tiêu đề danh mục của đợt này đã được sửa khi rà ba bản thử. Chưa kiểm chứng Safari iOS, Zalo WebView và ảnh khách thật.
 
-### Cập nhật cục bộ chưa commit · Làm lại bìa & đồng bộ Album Đầm Sen (`dam-sen-v2`)
+### Đã đồng bộ ở d971d3f · Làm lại bìa & đồng bộ Album Đầm Sen (`dam-sen-v2`)
 
 - **Định hướng theo phản hồi chủ dự án:** Đặt ảnh đôi uyên ương làm trung tâm để tôn đám cưới thật, giảm đầm sen xuống làm phụ kiện/điểm nhấn tinh tế, đồng bộ album theo chuẩn filmstrip vuốt ngang 8 ảnh. Giữ nguyên mã lưu trữ `dam-sen` phục vụ thiệp đã phát hành.
 - **Ba hướng bìa đã so:** (1) nền xanh hồ đậm + khung chữ nhật chữ lồng (loại vì trùng `da-yen`, `son-mai-vip`); (2) đặt ảnh đè lên tranh thuyền sen `dam-sen.webp` (loại vì rối nền, lấn ảnh khách); (3) **tờ giấy dó sương mai sáng ấm viền chỉ kép, khung ảnh vòm ôm ảnh đôi & nhành sen màu nước `art/sen-mau-nuoc.webp` cài nhẹ góc chân khung** (chọn).
@@ -35,9 +39,9 @@ Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 P
   - `390×844` (thiếu ảnh, nhóm khách một lễ) và `1440×900`: cân đối, không cắt chữ; `album`: 8 slide, 8 thumbnail, bấm thumbnail 3 cập nhật `3 / 8`, chạm ảnh mở `dialog.sh-xem` (`viewerOpen: 1`).
   - `tests/audit30.mjs after dam-sen-v2`: `dam-sen-v2 8 2 0 false 0 0`.
   - `node --test packages/themes/dam-sen/test/*.test.js tests/editions.test.mjs packages/standard-kit/test/*.test.js packages/engine/test/*.test.js`: **`208/208` đạt**.
-- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Toàn bộ thay đổi hiện mới chỉ ở máy cục bộ (chưa commit/push).
+- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Đã đồng bộ ở d971d3f.
 
-### Cập nhật cục bộ chưa commit · Bỏ sticker tròn & thiết kế lại cấu trúc Mâm Quả (`mam-qua`)
+### Đã đồng bộ ở d971d3f · Bỏ sticker tròn & thiết kế lại cấu trúc Mâm Quả (`mam-qua`)
 
 - **Phản hồi từ ảnh chụp chủ dự án:** Hình tròn `82px` (`.mq-offering`) cắt từ ảnh ghép `art/atelier.webp` đặt trên tiêu đề `"Hai họ nên duyên / Chú rể và cô dâu"` thiếu tinh tế; nền giấy có vệt xước xám (`art/gam.webp` lọc `sepia`). Nếu chỉ thay một hình vật thể dán vào bố cục cũ thì chủ đề quá đơn sơ.
 - **Ba hướng đã so:** (1) thay bằng dãy icon mâm tráp (loại vì vẫn là dán sticker và dễ sai số tráp vùng miền); (2) đưa tranh mâm quả lớn quay lại che bìa (loại vì mất ảnh đôi); (3) **Thiệp Hồng Khăn Điều & Sớ Kết Thân Đối Xứng Hai Họ** (chọn).
@@ -51,13 +55,13 @@ Có **30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 P
   - Album Filmstrip: `slideCount: 5`, `thumbCount: 5`, bấm thumbnail 3 cập nhật `3 / 5`, chạm ảnh mở `dialog.sh-xem` (`viewerOpen: 1`).
   - `tests/audit30.mjs after mam-qua`: `mam-qua 9 2 2 false 0 0`.
   - `node --test packages/themes/mam-qua/test/*.test.js packages/engine/test/*.test.js packages/standard-kit/test/*.test.js tests/editions.test.mjs`: **`206/206` đạt**.
-- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Toàn bộ thay đổi hiện mới chỉ ở máy cục bộ (chưa commit/push).
+- **Giới hạn & Git:** Chưa kiểm thử trên Safari iOS, Zalo WebView và ảnh cưới thật của khách. Đã đồng bộ ở d971d3f.
 
 ## Việc tiếp theo
 
 1. [Kiểm tra trên thiết bị thật và xác nhận migration](TASKS.md). Ưu tiên ảnh ngang đông người ở Hoa Ép, lịch nhiều ngày và chia sẻ cho từng nhóm khách.
-2. [Thử Hai Miền, Phóng Sự Cưới và Tin Hỷ](MOC-60.md). Cả ba đang ở bước ý tưởng. Chưa có bản dựng, chưa tính vào danh mục.
-3. Khi tiếp tục Hai Miền, đối chiếu Bản Đồ Hẹn Ước và Bưu Thiếp Quê Nhà. Dựng ba hướng với cùng bộ ảnh, so toàn trang ở 320 và 390 px. Thử riêng khách một nhà, hai nhà và lễ khác tháng. Chưa đưa vào registry ở bước này.
+2. Xem [ba bản thử toàn trang](THU-31-33.md) theo [kế hoạch](MOC-60.md). Trước khi đưa vào trình tạo, cần lưu được tên địa phương, liên kết gia đình với buổi lễ và nhóm ảnh do khách chọn. Kiểm tra loại báo hỷ khi chia sẻ.
+3. Kiểm tra ba lễ khác tháng trong trình duyệt và khi lưu thiệp, thử ảnh khách thật. Giữ ba bản ngoài danh mục đến khi duyệt.
 4. Sau mỗi đợt, cập nhật số mã tạo mới, chủ đề độc lập, mã lưu trữ và bằng chứng nghiệm thu. Giữ giá hiện tại.
 
 ## Nhật ký lịch sử

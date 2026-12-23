@@ -4,7 +4,9 @@
 
 ---
 
-## 1. Danh mục theo mã sản phẩm
+## 1. Danh mục 36 mẫu thiệp hiện hành trong mã nguồn
+
+Số 36 tính 12 mẫu gốc và 24 mục từ STANDARD_CATALOG theo cách đếm của README. Sáu phiên bản sinh thêm đưa tổng số mã lên 42, trong đó 12 mã chỉ phục vụ thiệp cũ.
 
 Ở 6b85c42 có 30 lựa chọn tạo mới thuộc 25 chủ đề, gồm 16 Standard, 9 Premium và 5 VIP. Registry gồm 12 mẫu gốc, 6 phiên bản xuất thêm và 24 mã từ standard-kit. Danh sách activeThemeIds trong apps/web/src/lib/themes.ts quyết định mã nào được tạo mới.
 

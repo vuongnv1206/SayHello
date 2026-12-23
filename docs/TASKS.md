@@ -10,7 +10,7 @@ Theo [lộ trình 30 → 60](MOC-60.md). Các bảng từ mốc 17 và 20 ở cu
 
 | # | Việc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|
-| 1 | Thử Hai Miền, sau đó Phóng Sự Cưới và Tin Hỷ | Đề xuất | Duyệt bản toàn trang, so với mẫu gần nhất, kiểm tra ảnh và nhóm khách trước khi thêm vào luồng tạo |
+| 1 | [Duyệt Hai Miền, Phóng Sự Cưới và Tin Hỷ](THU-31-33.md) | Đã dựng demo cục bộ | Duyệt bản toàn trang, so với mẫu gần nhất, kiểm tra ảnh và nhóm khách trước khi thêm vào luồng tạo |
 | 2 | Kiểm thử thực tế 30 lựa chọn cho thiệp mới trên thiết bị thật (Safari iOS, Zalo WebView) với ảnh cưới thật, tên dài và địa chỉ dài | Mở | Không tràn ngang, mở bìa mượt, không che mặt người, lịch/bản đồ/RSVP rõ ràng |
 | 3 | Xác nhận triển khai migration thứ 6 (`wedding-photos`, `invitation_contacts`, `photo_cleanup`) lên Supabase production | Mở | Chạy thử upload/xoá ảnh, lưu danh sách đa thiết bị và `npm run photos:gc` trên môi trường thật |
 | 4 | Đánh giá từng mã trong 12 mã lưu trữ theo chuẩn [DESIGN.md](DESIGN.md) nếu muốn đưa trở lại mở bán | Chờ quyết định | Đạt ngưỡng điểm hạng tương ứng (`85` / `90` / `95`) và được chủ dự án duyệt |
