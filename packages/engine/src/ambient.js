@@ -44,15 +44,16 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
       r, depth, rot: rnd(0, TAU), vr: rnd(-.028, .028),
       ph: rnd(0, TAU), ps: rnd(.014, .03),           // pha và nhịp đảo/lật
       sway: rnd(.25, .85), px: 0, py: 0,             // độ đảo, vận tốc bị thổi
+      shimmer: Math.random() < 0.35,
       a: rnd(.62, .92) * (.7 + depth * .3), c: palette[Math.floor(Math.random() * palette.length)],
     };
   };
 
-  const drawPart = (p, shapeKind) => {
+  const drawPart = (p, shapeKind, isSig) => {
     g.save();
     g.translate(p.x, p.y);
     g.rotate(p.rot);
-    g.globalAlpha = p.a;
+    g.globalAlpha = isSig && p.shimmer ? p.a * (.72 + .28 * Math.sin(p.ph * 2.5)) : p.a;
     g.fillStyle = p.c;
     if (shapeKind === 'bot') {
       g.beginPath(); g.arc(0, 0, p.r * .8, 0, TAU);
@@ -80,6 +81,7 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     const dt = Math.min(2.2, (now - last) / 16.667 || 1); // chuẩn hoá theo 60 khung/giây
     last = now; time += dt;
     const kind = layer.dataset.shape;
+    const isSig = (ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier) === 'signature';
     const gust = Math.sin(time * .004) * .22 + Math.sin(time * .011 + 1.3) * .1; // gió chung đổi chiều chậm
     const hot = now - ptr.t < 1200;
     g.clearRect(0, 0, W, H);
@@ -99,7 +101,7 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
         if (parts[i].x < 0 || parts[i].x > W) parts[i].x = rnd(0, W);
         continue;
       }
-      drawPart(p, kind);
+      drawPart(p, kind, isSig);
     }
   };
   const effSize = Math.max(0.78, size);
@@ -137,9 +139,12 @@ export function ambient(ctx, { shape = 'canh', colors = ['#f4a7b3'], direction =
     document.body.append(layer);
     palette = resolveColors(colors);
     resize();
-    // Mật độ hoa rơi vừa phải, thanh thoát; màn rộng thêm nhẹ để cân khung
-    const boosted = Math.max(15, Math.round(count * 1.4));
-    const total = W >= 900 ? Math.round(boosted * 1.38) : boosted;
+    // Phân tầng mật độ hoa rơi theo hạng: Standard dịu nhẹ, Premium 2 tầng chiều sâu, VIP giàu sức sống
+    const tier = ctx.tier || ctx.theme?.tier || document.documentElement.dataset.tier || 'basic';
+    const tierScale = tier === 'signature' ? 1.25 : tier === 'premium' ? 1.0 : 0.6;
+    const boosted = Math.max(8, Math.round(count * 1.4 * tierScale));
+    const cap = tier === 'signature' ? 44 : 36;
+    const total = Math.min(cap, W >= 900 ? Math.round(boosted * 1.32) : boosted);
     parts = Array.from({ length: total }, () => make(true, layer.dataset.shape, scaleOf()));
     last = performance.now();
     addEventListener('resize', resize);

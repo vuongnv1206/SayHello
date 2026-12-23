@@ -78,7 +78,12 @@
     "album": [
       "images/sunrise/anh7.jpg",
       "images/sunrise/anh3.jpg",
-      "images/sunrise/anh8.jpg"
+      "images/sunrise/anh8.jpg",
+      "/_e/standard-kit/assets/gate.webp",
+      "/_e/standard-kit/assets/street.webp",
+      "/_e/standard-kit/assets/tea.webp",
+      "/_e/standard-kit/assets/table.webp",
+      "/_e/standard-kit/assets/linh-lan.webp"
     ],
     "preview": "images/sunrise/anh1.jpg",
     "venue": "images/sunrise/anh2.jpg"

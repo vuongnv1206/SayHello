@@ -79,7 +79,13 @@
     "thanks": "images/coast/thanks.webp",
     "album": [
       "images/coast/walk.webp",
-      "images/coast/dinner.webp"
+      "images/coast/dinner.webp",
+      "images/coast/sail.webp",
+      "/_e/themes/phong-thu/images/postcards/anh1.jpg",
+      "/_e/themes/phong-thu/images/postcards/anh2.jpg",
+      "/_e/themes/phong-thu/images/postcards/anh3.jpg",
+      "/_e/themes/phong-thu/images/postcards/anh7.jpg",
+      "/_e/themes/phong-thu/images/postcards/anh8.jpg"
     ],
     "preview": "images/coast/sail.webp"
   },

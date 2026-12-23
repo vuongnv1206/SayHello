@@ -148,23 +148,34 @@ function albumLon(doc, ctx, list, indexOf, open) {
   const dai = box.querySelector('.sh-album-dai');
   const dem = box.querySelector('.sh-album-dem');
 
-  const slides = list.map((src, i) => {
+  const makeSlide = (src, realIdx, isClone = false) => {
     const fig = doc.createElement('figure');
     fig.className = 'sh-album-slide';
+    if (isClone) {
+      fig.dataset.clone = '1';
+      fig.setAttribute('aria-hidden', 'true');
+    }
     const a = doc.createElement('img');
     a.src = src;
-    a.alt = `Ảnh cưới ${i + 1} trên ${list.length}`;
-    a.loading = i < 3 ? 'eager' : 'lazy';
+    a.alt = isClone ? '' : `Ảnh cưới ${realIdx + 1} trên ${list.length}`;
+    a.loading = !isClone && realIdx < 3 ? 'eager' : 'lazy';
     a.draggable = false;
     fig.append(a);
     fig.addEventListener('click', () => {
       if (Date.now() < suppressUntil) return;
       pauseTemp();
-      open(i);
+      open(realIdx);
     });
     track.append(fig);
     return fig;
-  });
+  };
+
+  const loopable = !ctx.reduced && list.length >= 2;
+  const prevClones = loopable ? list.map((src, i) => makeSlide(src, i, true)) : [];
+  const mainSlides = list.map((src, i) => makeSlide(src, i, false));
+  const nextClones = loopable ? list.map((src, i) => makeSlide(src, i, true)) : [];
+  const allSlides = [...prevClones, ...mainSlides, ...nextClones];
+  const n = list.length;
 
   const nho = list.map((src, i) => {
     const b = doc.createElement('button');
@@ -182,57 +193,106 @@ function albumLon(doc, ctx, list, indexOf, open) {
     return b;
   });
 
-  let at = -1, visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
+  let at = -1, activeDomIdx = -1, loopWidth = 0, visible = false, paused = false, resumeTimer = 0, glideRaf = 0, glideLast = 0, carry = 0, suppressUntil = 0;
 
-  const syncUI = moi => {
-    if (moi === at) return;
-    nho[at]?.removeAttribute('aria-current');
-    slides[at]?.classList.remove('is-active');
-    at = moi;
-    nho[at]?.setAttribute('aria-current', 'true');
-    slides[at]?.classList.add('is-active');
-    if (dem) dem.textContent = `${at + 1} / ${list.length}`;
-    const sel = nho[at];
-    if (sel && !dai.classList.contains('dragging')) {
-      dai.scrollTo({ left: sel.offsetLeft - (dai.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'auto' : 'smooth' });
+  const measureLoop = () => {
+    if (!loopable || !mainSlides[0] || !nextClones[0]) { loopWidth = 0; return; }
+    loopWidth = nextClones[0].offsetLeft - mainSlides[0].offsetLeft;
+  };
+
+  const wrapScroll = () => {
+    if (!loopable || loopWidth <= 10 || track.classList.contains('dragging')) return false;
+    if (track.scrollLeft >= loopWidth * 2) {
+      track.scrollLeft -= loopWidth;
+      return true;
+    }
+    if (track.scrollLeft < loopWidth * 0.4) {
+      track.scrollLeft += loopWidth;
+      return true;
+    }
+    return false;
+  };
+
+  const syncUI = (realIdx, domIdx = loopable ? n + realIdx : realIdx) => {
+    if (realIdx !== at) {
+      nho[at]?.removeAttribute('aria-current');
+      at = realIdx;
+      nho[at]?.setAttribute('aria-current', 'true');
+      if (dem) dem.textContent = `${at + 1} / ${n}`;
+      const sel = nho[at];
+      if (sel && !dai.classList.contains('dragging')) {
+        dai.scrollTo({ left: sel.offsetLeft - (dai.clientWidth - sel.offsetWidth) / 2, behavior: ctx.reduced ? 'auto' : 'smooth' });
+      }
+    }
+    if (domIdx !== activeDomIdx) {
+      allSlides[activeDomIdx]?.classList.remove('is-active');
+      allSlides[activeDomIdx - 1]?.classList.remove('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.remove('is-next');
+      activeDomIdx = domIdx;
+      allSlides[activeDomIdx]?.classList.add('is-active');
+      allSlides[activeDomIdx - 1]?.classList.add('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.add('is-next');
     }
   };
 
-  const jumpTo = (i, instant = false) => {
-    const target = (i + list.length) % list.length;
-    const fig = slides[target];
-    const left = fig.offsetLeft - (track.clientWidth - fig.offsetWidth) / 2;
-    track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced || instant ? 'auto' : 'smooth' });
-    syncUI(target);
-  };
-
-  const findNearest = () => {
+  const findNearestDom = () => {
     const center = track.scrollLeft + track.clientWidth / 2;
     let best = 0, bestDist = Infinity;
-    slides.forEach((fig, i) => {
+    allSlides.forEach((fig, i) => {
       const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
       if (d < bestDist) { bestDist = d; best = i; }
     });
     return best;
   };
 
-  const detectActive = () => syncUI(findNearest());
+  const jumpTo = (i, instant = false) => {
+    const target = ((i % n) + n) % n;
+    let domIdx = loopable ? n + target : target;
+    if (loopable && !instant && activeDomIdx >= 0) {
+      const candidates = [target, n + target, 2 * n + target];
+      domIdx = candidates.reduce((best, c) =>
+        Math.abs(c - activeDomIdx) < Math.abs(best - activeDomIdx) ? c : best, candidates[1]);
+    }
+    const fig = allSlides[domIdx];
+    const left = fig.offsetLeft - (track.clientWidth - fig.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced || instant ? 'auto' : 'smooth' });
+    syncUI(target, domIdx);
+  };
 
-  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+  const detectActive = () => {
+    wrapScroll();
+    const domIdx = findNearestDom();
+    syncUI(domIdx % n, domIdx);
+  };
+
+  const stopAuto = () => { if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; } };
+  const tick = now => {
+    glideRaf = requestAnimationFrame(tick);
+    if (!glideLast) glideLast = now;
+    const dt = Math.min(2.2, (now - glideLast) / 16.667 || 1);
+    glideLast = now;
+    if (ctx.reduced || !visible || paused || doc.hidden || doc.querySelector('dialog.sh-xem[open]')) return;
+    if (loopable && loopWidth > 10) {
+      carry += 0.48 * dt;
+      if (carry >= 1) {
+        const step = Math.floor(carry);
+        carry -= step;
+        track.scrollLeft += step;
+        wrapScroll();
+      }
+    }
+  };
   const startAuto = () => {
-    stopAuto();
-    if (ctx.reduced || !visible || paused || list.length < 2) return;
-    autoTimer = setInterval(() => {
-      if (ctx.reduced || !visible || paused || doc.hidden || doc.querySelector('dialog.sh-xem[open]')) return;
-      jumpTo(at + 1);
-    }, 4200);
+    if (ctx.reduced || !visible || paused || n < 2 || glideRaf || typeof requestAnimationFrame !== 'function') return;
+    glideLast = performance.now();
+    glideRaf = requestAnimationFrame(tick);
   };
 
   const pauseTemp = () => {
     paused = true;
     clearTimeout(resumeTimer);
     if (!ctx.reduced) {
-      resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
+      resumeTimer = setTimeout(() => { paused = false; glideLast = performance.now(); startAuto(); }, 2600);
     }
   };
 
@@ -252,7 +312,14 @@ function albumLon(doc, ctx, list, indexOf, open) {
         el.setPointerCapture?.(e.pointerId);
         el.classList.add('dragging');
       }
-      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+      if (drag.moved) {
+        let nextLeft = drag.startLeft - dx;
+        if (el === track && loopable && loopWidth > 10) {
+          if (nextLeft >= loopWidth * 2) { drag.startLeft -= loopWidth; nextLeft -= loopWidth; }
+          else if (nextLeft < loopWidth * 0.4) { drag.startLeft += loopWidth; nextLeft += loopWidth; }
+        }
+        el.scrollLeft = nextLeft;
+      }
     });
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -261,7 +328,13 @@ function albumLon(doc, ctx, list, indexOf, open) {
       el.classList.remove('dragging');
       if (moved) {
         suppressUntil = Date.now() + 360;
-        if (snapOnEnd) jumpTo(findNearest());
+        if (snapOnEnd) {
+          const domIdx = findNearestDom();
+          const fig = allSlides[domIdx];
+          const left = fig.offsetLeft - (track.clientWidth - fig.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, left), behavior: ctx.reduced ? 'auto' : 'smooth' });
+          syncUI(domIdx % n, domIdx);
+        }
       }
     };
     el.addEventListener('pointerup', end);
@@ -275,7 +348,7 @@ function albumLon(doc, ctx, list, indexOf, open) {
   track.addEventListener('mouseleave', () => {
     if (!ctx.reduced) {
       clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200);
+      resumeTimer = setTimeout(() => { paused = false; glideLast = performance.now(); startAuto(); }, 1200);
     }
   });
   let rafScroll = 0;
@@ -289,16 +362,19 @@ function albumLon(doc, ctx, list, indexOf, open) {
 
   khoi[0].before(box);
   for (const el of khoi) { el.hidden = true; el.style.display = 'none'; }
+  if (loopable) track.classList.add('is-looping');
+  measureLoop();
   const initIdx = Math.max(0, indexOf(imgs[0]));
   jumpTo(initIdx, true);
+  window.addEventListener('resize', measureLoop, { passive: true });
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
-      if (visible) startAuto();
+      if (visible) { measureLoop(); startAuto(); }
       else stopAuto();
     }, { threshold: 0.25 }).observe(track);
   }
-  ctx.on('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
+  ctx.on('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); track.classList.remove('is-looping'); } });
   return true;
 }
 

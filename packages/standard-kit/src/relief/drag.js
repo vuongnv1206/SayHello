@@ -66,6 +66,63 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
   let raf = 0;
   let last = 0;
   let carry = 0;
+  let loopWidth = 0;
+  let activeDomIdx = -1;
+
+  const originals = stage ? [...stage.children] : [];
+  const loopable = !ctx?.reduced && originals.length >= 2;
+  if (loopable) {
+    const cloneItem = src => {
+      const c = src.cloneNode(true);
+      c.dataset.clone = '1';
+      c.setAttribute('aria-hidden', 'true');
+      return c;
+    };
+    const prevClones = originals.map(cloneItem);
+    const nextClones = originals.map(cloneItem);
+    stage.prepend(...prevClones);
+    stage.append(...nextClones);
+    stage.style.scrollBehavior = 'auto';
+    stage.style.scrollSnapType = 'none';
+  }
+  const allSlides = stage ? [...stage.children] : [];
+
+  const measureLoop = () => {
+    if (!loopable || !originals[0] || !allSlides[0]) { loopWidth = 0; return; }
+    loopWidth = originals[0].offsetLeft - allSlides[0].offsetLeft;
+  };
+
+  const wrapScroll = () => {
+    if (!loopable || loopWidth <= 10 || stage.classList.contains('dragging')) return false;
+    if (stage.scrollLeft >= loopWidth * 2) {
+      stage.scrollLeft -= loopWidth;
+      return true;
+    }
+    if (stage.scrollLeft < loopWidth * 0.4) {
+      stage.scrollLeft += loopWidth;
+      return true;
+    }
+    return false;
+  };
+
+  const syncCoverClasses = () => {
+    if (!allSlides.length) return;
+    const center = stage.scrollLeft + stage.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    allSlides.forEach((fig, i) => {
+      const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    if (best !== activeDomIdx) {
+      allSlides[activeDomIdx]?.classList.remove('is-active');
+      allSlides[activeDomIdx - 1]?.classList.remove('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.remove('is-next');
+      activeDomIdx = best;
+      allSlides[activeDomIdx]?.classList.add('is-active');
+      allSlides[activeDomIdx - 1]?.classList.add('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.add('is-next');
+    }
+  };
 
   const pauseTemporarily = () => {
     paused = true;
@@ -94,6 +151,16 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
     const dt = Math.min(2.2, (now - last) / 16.667 || 1);
     last = now;
     if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    if (loopable && loopWidth > 10) {
+      carry += 0.45 * dt;
+      if (carry >= 1) {
+        const step = Math.floor(carry);
+        carry -= step;
+        stage.scrollLeft += step;
+        wrapScroll();
+      }
+      return;
+    }
     const max = stage.scrollWidth - stage.clientWidth;
     if (max <= 4) return;
     carry += 0.45 * dt;
@@ -104,10 +171,18 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
     }
   };
 
+  measureLoop();
+  if (loopable && loopWidth > 10) {
+    stage.scrollLeft = loopWidth;
+  }
+  syncCoverClasses();
+  window.addEventListener('resize', measureLoop, { passive: true });
+
   if (globalThis.IntersectionObserver) {
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
       if (visible && !raf && !ctx.reduced && typeof requestAnimationFrame === 'function') {
+        measureLoop();
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
@@ -119,6 +194,8 @@ export function bindFilmstrip(stage, strip, onActiveChange, ctx) {
     if (rafScroll) return;
     rafScroll = requestAnimationFrame(() => {
       rafScroll = 0;
+      wrapScroll();
+      syncCoverClasses();
       onActiveChange?.();
     });
   }, { passive: true });

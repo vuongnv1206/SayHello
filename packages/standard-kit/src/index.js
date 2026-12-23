@@ -1,3 +1,4 @@
+import {drafts as heritageEditions} from './editions/heritage-catalog.js';
 import twin from './editions/hai-mien.js';
 import report from './editions/phong-su-cuoi.js';
 import notice from './editions/tin-hy.js';
@@ -27,7 +28,7 @@ const beach=name=>'/_e/themes/bien-som/images/coast/'+name+'.webp';
 function extended(id,details){
   const images=baseDemos[id].images;
   const [first,...rest]=images.album;
-  return {...images,album:[first,...details,...rest]};
+  return {...images,album:[first,...details,...rest].slice(0,8)};
 }
 release(silver,'den-trang','Ảnh cưới trên giấy sáng. Vuốt xem album và chạm để xem ảnh lớn.',
   extended('den-trang',['sail','walk','dinner'].map(beach)));
@@ -37,7 +38,7 @@ release(canopy,'tiec-duoi-tan-cay','Từ vòm lá ban ngày đến ánh đèn �
   extended('tiec-duoi-tan-cay',[sun(7),still('table'),sun(8)]));
 release(magazine,'tap-chi-cuoi','Chân dung đôi, mục lục và những trang ảnh cưới có chú thích riêng.',{
   hero:sun(1),preview:sun(1),bride:sun(5),groom:sun(4),thanks:sun(6),
-  album:[sun(3),still('table'),still('tea'),still('street'),sun(7),sun(8),sun(2)]
+  album:[sun(3),still('table'),still('tea'),still('street'),sun(7),sun(8),sun(2),still('gate')]
 });
 
 for(const [theme,tagline] of [
@@ -50,9 +51,13 @@ for(const [theme,tagline] of [
   const pic=n=>'/_e/themes/'+(id!=='phong-su-cuoi'?'phong-thu/images/postcards':'gio-lanh/images/sunrise')+'/anh'+n+'.jpg';
   demo.slug='demo-'+id;
   demo.images={hero:pic(id==='hai-mien'?3:1),bride:pic(5),groom:pic(4),thanks:pic(6),
-    album:id==='hai-mien'?[1,2,7,8].map(pic):id==='tin-hy'?[3,2,8,7].map(pic):[pic(3),pic(7),pic(8),pic(2),still('gate')]};
+    album:id==='hai-mien'
+      ?[1,2,7,8].map(pic).concat(['gate','tea','table','street'].map(still))
+      :id==='tin-hy'
+        ?[3,2,8,7].map(pic).concat(['gate','tea','table','street'].map(still))
+        :[pic(3),pic(7),pic(8),pic(2),still('gate'),still('tea'),still('street'),still('linh-lan')]};
   if(id==='phong-su-cuoi'){
-    demo.images.chapterStarts={0:'Ảnh đôi',1:'Không gian lễ cưới'};
+    demo.images.chapterStarts={0:'Ảnh đôi',4:'Không gian lễ cưới'};
     demo.images.interlude=still('table');
   }
   demo.events[0]={...demo.events[0],region:'Huế',familyRole:'bride',venue:'Nhà gái · Huế',address:'12 Nguyễn Du, thành phố Huế'};
@@ -72,4 +77,10 @@ for(const [theme,tagline] of [
 export function getStandardTheme(id){
   if(!Object.hasOwn(STANDARD_THEMES,id))throw new Error('Không tìm thấy mẫu '+id);
   return STANDARD_THEMES[id];
+}
+
+// Approved for creation. Existing Standard and legacy editions keep their IDs.
+for(const {theme,demo} of heritageEditions){
+ release(theme,'ao-dai','Lời mời hai họ, ảnh cưới và lịch lễ được thiết kế xuyên suốt.',demo.images);
+ Object.assign(STANDARD_DEMOS[theme.id],demo);
 }

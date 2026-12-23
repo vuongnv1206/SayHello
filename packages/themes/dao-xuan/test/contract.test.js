@@ -89,7 +89,7 @@ test('demo assets: fake accounts, unique image files, art files & music exist', 
   for (const file of artFiles) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
 
-  checkSharedPhotos(demo.images, 8);
+  checkSharedPhotos(demo.images, 13);
 });
 
 test('empty optional data & bride-first ordering', () => {

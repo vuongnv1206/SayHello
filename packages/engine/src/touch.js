@@ -11,8 +11,10 @@ export const TOUCH_SHAPES = {
 };
 const MAX_LIVE = 70;
 
-export function touchFx(ctx, { shape = 'canh', colors } = {}) {
+export function touchFx(ctx, { shape = 'canh', colors, mode } = {}) {
   if (ctx.reduced || ctx.data?.effects === false || typeof document === 'undefined' || !document.body?.animate) return () => {};
+  const tier = ctx.tier || ctx.theme?.tier || ctx.data?.tier || 'basic';
+  const level = mode || (tier === 'signature' ? 'signature' : tier === 'premium' ? 'refined' : 'minimal');
   const preset = ctx.data?.fxPreset || document.documentElement.dataset.fxPreset || 'auto';
   if (preset === 'em-diu') return () => {};
   const pickedShape = preset === 'hoa-roi' ? 'canh' : preset === 'anh-sao' ? 'sao' : preset === 'kim-tuyen' ? 'giay' : shape;
@@ -43,14 +45,14 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
   };
 
   // Vòng sáng loang ra đúng chỗ chạm
-  const ring = (x, y) => {
+  const ring = (x, y, size = 120, dur = 700, alpha = .9) => {
     const el = document.createElement('i');
     el.className = 'sh-cham';
     el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid ${palette[0]};box-shadow:0 0 18px ${palette[0]};pointer-events:none;z-index:2147483000;`;
+    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;border-radius:50%;border:2px solid ${palette[0]};box-shadow:0 0 18px ${palette[0]};pointer-events:none;z-index:2147483000;`;
     document.body.append(el);
     live.add(el);
-    el.animate([{ transform: 'scale(.1)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 700, easing: 'ease-out' }).onfinish = () => { el.remove(); live.delete(el); };
+    el.animate([{ transform: 'scale(.1)', opacity: alpha }, { transform: 'scale(1)', opacity: 0 }], { duration: dur, easing: 'ease-out' }).onfinish = () => { el.remove(); live.delete(el); };
   };
 
   // Hoa, giấy, bọt đang rơi (ambient) bị con trỏ thổi đi như gặp làn gió: có đà rồi chậm dần, và cứ thế
@@ -102,19 +104,36 @@ export function touchFx(ctx, { shape = 'canh', colors } = {}) {
     const now = performance.now();
     if (now - last.t < 70) return;
     dodge(x, y);
+    if (level === 'minimal') return;
     const far = Math.hypot(x - last.x, y - last.y);
     last = { x, y, t: now };
-    if (far > 14) piece(x, y, rand(-30, 30), rand(-22, 12), rand(11, 17), rand(850, 1300));
+    const step = level === 'refined' ? 24 : 14;
+    if (far > step) piece(x, y, rand(-30, 30), rand(-22, 12), rand(11, 17), rand(850, 1300));
   };
   const onMove = e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY, e); };
   const onTouch = e => { const t = e.touches?.[0]; if (t) move(t.clientX, t.clientY, e); };
   const onDown = e => {
     if (quiet(e)) return;
     dodge(e.clientX, e.clientY);
-    ring(e.clientX, e.clientY);
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2 + rand(-.2, .2), d = rand(55, 150);
+    if (level === 'minimal') {
+      ring(e.clientX, e.clientY, 80, 560, .65);
+      return;
+    }
+    ring(e.clientX, e.clientY, 120, 700, .9);
+    if (level === 'signature') ring(e.clientX, e.clientY, 168, 920, .55);
+    const burst = level === 'refined' ? 10 : 18;
+    for (let i = 0; i < burst; i++) {
+      const a = (i / burst) * Math.PI * 2 + rand(-.2, .2), d = rand(55, 150);
       piece(e.clientX, e.clientY, Math.cos(a) * d, Math.sin(a) * d - 35, rand(14, 27), rand(1100, 1700));
+    }
+  };
+  ctx.bloom = () => {
+    if (off || ctx.reduced || ctx.root?.dataset?.fx === 'off' || level !== 'signature') return;
+    const cx = window.innerWidth / 2, cy = window.innerHeight * 0.42;
+    ring(cx, cy, 220, 1000, .7);
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2 + rand(-.15, .15), d = rand(80, 210);
+      piece(cx, cy, Math.cos(a) * d, Math.sin(a) * d - 40, rand(14, 26), rand(1200, 1900));
     }
   };
   const events = [['pointermove', onMove], ['touchmove', onTouch], ['pointerdown', onDown]];

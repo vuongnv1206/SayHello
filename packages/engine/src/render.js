@@ -78,7 +78,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const scenes = theme.scenes.map(s => {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
     const body = s.render(ctx);
-    if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp">${body}</div>`;
+    if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp"${theme.tier === 'premium' || theme.tier === 'signature' ? raw(' data-sh-foil') : ''}>${body}</div>`;
     return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
   });
 
@@ -91,7 +91,7 @@ export function renderDocument(theme, invite, opts = {}) {
 
   // Dữ liệu trình duyệt cần (không gửi lại toàn bộ invite: chỉ phần dùng cho tương tác)
   const client = {
-    theme: theme.id, version: theme.version, slug: d.slug || '', sheetUrl: d.sheetUrl || '',
+    theme: theme.id, tier: theme.tier || 'basic', version: theme.version, slug: d.slug || '', sheetUrl: d.sheetUrl || '',
     // Chỉ nhận đường dẫn cùng nguồn, để dữ liệu thiệp không chuyển được hồi âm sang máy chủ lạ
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',
     accepting: d.accepting !== false,
@@ -122,7 +122,7 @@ export function renderDocument(theme, invite, opts = {}) {
   const earlyTopicsMap = Object.fromEntries(clientTopics.map(t => [t.id, t]));
   const earlyScript = buildEarlyScript(earlyTopicsMap);
 
-  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${kind ? raw(` data-loai="${kind}"`) : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${d.fxPreset && d.fxPreset !== 'auto' ? html` data-fx-preset="${d.fxPreset}"` : ''}${d.revealStyle && d.revealStyle !== 'auto' ? html` data-reveal="${d.revealStyle}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
+  return '<!doctype html>\n' + toStr(html`<html lang="${d.lang || 'vi'}"${kind ? raw(` data-loai="${kind}"`) : ''} class="${hasGate ? 'sh-locked' : ''}" data-motion="pending" data-tier="${theme.tier || 'basic'}" data-layout="${theme.layout}"${theme.moment?.id ? html` data-moment="${theme.moment.id}"` : ''}${d.fxPreset && d.fxPreset !== 'auto' ? html` data-fx-preset="${d.fxPreset}"` : ''}${d.revealStyle && d.revealStyle !== 'auto' ? html` data-reveal="${d.revealStyle}"` : ''}${palStyle ? html` style="${palStyle}"` : ''}${matchedTopic ? html` data-topic="${matchedTopic.id}"` : ''}${matchedPal ? html` data-palette="${matchedPal.id}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

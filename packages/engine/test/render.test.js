@@ -118,6 +118,24 @@ test('renderDocument: import map khai báo three và three/addons/ cho nạp đ�
   assert.equal(imports['three/addons/'], 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/');
 });
 
+test('renderDocument: gắn data-tier lên html và data-sh-foil tự động lên bìa Premium/VIP', () => {
+  const make = tier => defineTheme({
+    id: `mau-${tier}`, name: tier, version: '1.0.0', tier,
+    scenes: [{ id: 'bia', kind: 'gate', render: () => '<button data-open>Mở</button>' }, { id: 've', provides: ['when', 'where', 'rsvp'], render: () => '' }],
+  });
+  const basicDoc = renderDocument(make('basic'), invite);
+  assert.match(basicDoc, /data-tier="basic"/);
+  assert.doesNotMatch(basicDoc, /data-sh-foil/);
+
+  const premDoc = renderDocument(make('premium'), invite);
+  assert.match(premDoc, /data-tier="premium"/);
+  assert.match(premDoc, /class="sh-gate"[^>]*data-sh-foil/);
+
+  const sigDoc = renderDocument(make('signature'), invite);
+  assert.match(sigDoc, /data-tier="signature"/);
+  assert.match(sigDoc, /class="sh-gate"[^>]*data-sh-foil/);
+});
+
 test('bindContextLoss: gọi preventDefault + callback khi mất ngữ cảnh WebGL và gỡ bỏ sạch', () => {
   assert.doesNotThrow(() => bindContextLoss(null, () => {})());
   const listeners = new Map();

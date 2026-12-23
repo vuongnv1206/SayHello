@@ -190,8 +190,10 @@ export async function boot(theme) {
   };
 
   const listeners = {};
+  const tier = theme.tier || data.tier || 'basic';
+  root.dataset.tier = tier;
   const ctx = {
-    theme, data, say, guest, lib, root,
+    theme, tier, data, say, guest, lib, root,
     announce: !!data.announce,
     kind: data.kind || '',
     get motion() { return motion; },
@@ -233,9 +235,32 @@ export async function boot(theme) {
 
   if (theme.touch !== false) touchFx(ctx, theme.touch);
   depth25d(document, ctx);
-  foilFx(document, ctx);
+  if (tier === 'premium' || tier === 'signature') foilFx(document, ctx);
   bindPhotos(data, ctx);
   bindFloatingWishes(data, ctx);
+
+  // Thanh tiến độ đọc ánh kim cho hạng Premium và VIP
+  if ((tier === 'premium' || tier === 'signature') && !ctx.reduced) {
+    const bar = document.createElement('div');
+    bar.className = 'sh-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    bar.append(fill);
+    document.body.append(bar);
+    const updateProgress = () => {
+      if (!ctx.opened || ctx.reduced || root.dataset.fx === 'off') { bar.hidden = true; return; }
+      bar.hidden = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(1, window.scrollY / max));
+      fill.style.transform = `scaleX(${pct.toFixed(4)})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    ctx.on('open', updateProgress);
+    ctx.on('effects', updateProgress);
+    ctx.on('motion', ({ motion: m }) => { if (m === 'lite') bar.hidden = true; });
+    updateProgress();
+  }
 
   const gate = scenes.find(x => x.def.kind === 'gate');
   // Đo sức máy trong lúc khách nhìn bìa; chỉ được hạ mức, không nâng (tránh nhảy giao diện)
@@ -275,6 +300,14 @@ export async function boot(theme) {
       gate.el.setAttribute('aria-hidden', 'true');
       const hide = () => { gate.el.hidden = true; };
       instant || motion === 'lite' ? hide() : setTimeout(hide, theme.gateMs ?? 900);
+    }
+    if (!instant && motion !== 'lite' && tier === 'signature' && root.dataset.fx !== 'off') {
+      const sheen = document.createElement('div');
+      sheen.className = 'sh-vip-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      document.body.append(sheen);
+      setTimeout(() => sheen.remove(), 950);
+      setTimeout(() => ctx.bloom?.(), 180);
     }
     document.querySelector('.sh-scene')?.focus?.({ preventScroll: true });
     ctx.emit('open', { instant });

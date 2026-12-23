@@ -121,7 +121,7 @@ test('each photo appears once; gift block uses the engine QR and copy services',
     assert.ok(shown.length);
     assert.equal(new Set(shown).size, shown.length, shown.join(' '));
   }
-  assert.equal(photos(render(demo)).length, 8);
+  assert.equal(photos(render(demo)).length, 12);
   const gift = scene(render(demo), 'mung-cuoi');
   assert.match(gift, /<img[^>]*data-sh="qr"/);
   assert.match(gift, /data-sh="copy" data-copy="0000000000">Chép số</);
@@ -137,9 +137,10 @@ test('bride-first order puts the bride first and keeps each family with its pers
 });
 
 test('demo data: fake accounts, every referenced file ships with the theme', () => {
+  const resolveAsset = f => (f.startsWith('/_e/') ? path.resolve(PKG_DIR, '../../../packages', f.slice(4)) : path.join(PKG_DIR, f));
   assert.ok(demo.accounts.every(a => a.number === '0000000000'));
   const { hero, groom, bride, thanks, preview, album } = demo.images;
-  for (const file of [hero, groom, bride, thanks, preview, ...album]) assert.ok(file && fs.existsSync(path.join(PKG_DIR, file)), file);
+  for (const file of [hero, groom, bride, thanks, preview, ...album]) assert.ok(file && fs.existsSync(resolveAsset(file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
   const dir = path.join(PKG_DIR, 'images');
   const files = fs.readdirSync(dir);

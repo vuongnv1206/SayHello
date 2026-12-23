@@ -96,7 +96,7 @@ const blush=palette('hong-tra','Hồng Trà','#813847','#b14956','#fff7ef','#553
 const lilac=palette('tu-dinh-huong','Tử Đinh Hương','#664367','#945c92','#faf5f7','#4e3948');
 const apricot=palette('mo-vang','Mơ Vàng','#764021','#c2692c','#fff9eb','#57382b');
 const deskDemo={...filmDemo,events:[{...filmDemo.events[0],date:'2027-04-17T09:00:00+07:00'},filmDemo.events[1]],
- images:{...filmDemo.images,album:[coast(1),coast(7),coast(2),coast(8),...['sail','walk','dinner'].map(k=>'/_e/themes/bien-som/images/coast/'+k+'.webp')]}};
+ images:{...filmDemo.images,album:[coast(1),coast(7),coast(2),coast(8),...['sail','walk','dinner'].map(k=>'/_e/themes/bien-som/images/coast/'+k+'.webp'),picture('gate')]}};
 const pressedDemo={...gardenDemo,images:{...gardenDemo.images,album:[picture('tea'),picture('street'),coast(8),picture('table'),picture('gate'),picture('linh-lan'),'/_e/standard-kit/assets/sunrise-3.jpg','/_e/standard-kit/assets/sunrise-5.jpg']}};
 export const STANDARD_CATALOG = [
  {id:'lich-ban',name:'Lịch Bàn',layoutId:'desk',tagline:'Ảnh đôi trên tờ lịch. Chọn từng buổi lễ để xem ngày, giờ và đường đi.',topic:{...berry,topics:[berry,lake,honey],demo:deskDemo}},

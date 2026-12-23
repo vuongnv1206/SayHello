@@ -60,8 +60,8 @@ export function EffectsShowcase({
       badge: "Thanh lịch & Nhanh gọn",
       items: [
         "Mở thiệp mượt dưới 450ms, có bản nhẹ cho Zalo",
-        "Hoa rơi và hạt sáng né chạm tay, có nút tắt",
-        "RSVP theo từng buổi, QR mừng cưới, lưu lịch Google/ICS",
+        "Hoa rơi dịu nhẹ, chạm tay gợn sóng tối giản, có nút tắt",
+        "Album 8 ảnh cuộn vòng nối tiếp, RSVP, QR, lưu lịch Google/ICS",
       ],
     },
     {
@@ -70,10 +70,10 @@ export function EffectsShowcase({
       badge: "Phổ biến nhất",
       highlight: true,
       items: [
-        "Đầy đủ tính năng gói Standard",
-        "Tách nền ảnh 1 chạm và hiệu ứng chiều sâu 2.5D",
-        "Hiệu ứng ép nhũ ánh kim phản quang theo góc nghiêng",
-        "Chọn đúng đoạn điệp khúc và nhạc vào êm khi mở bìa",
+        "Đầy đủ tính năng gói Standard & thanh tiến độ đọc ánh kim",
+        "Tách nền ảnh 1 chạm, chiều sâu 2.5D & ép nhũ phản quang trên bìa",
+        "Hoa rơi 2 tầng chiều sâu, chạm tay bung cánh & né gió con trỏ",
+        "Album 8 ảnh cuộn phim nổi tiêu điểm, nhạc fade-in đúng điệp khúc",
       ],
     },
     {
@@ -81,9 +81,9 @@ export function EffectsShowcase({
       price: prices.signature,
       badge: "Trải nghiệm đặc biệt",
       items: [
-        "Đủ bộ hiệu ứng Premium cùng chuyển cảnh chiều sâu riêng",
-        "Khách ký tên tay lưu niệm và đóng dấu ngay trên thiệp",
-        "Xuất chữ ký và lời chúc thành Sổ Lưu Bút bản in PDF",
+        "Đủ bộ hiệu ứng Premium cùng quét sáng mở bìa & bung cánh chào mừng",
+        "Chiều sâu 3D Tilt, Ken Burns theo cuộn & album Coverflow 3D",
+        "Khách ký tên tay lưu niệm, đóng dấu triện & xuất Sổ Lưu Bút PDF",
       ],
     },
   ];

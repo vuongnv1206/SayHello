@@ -31,11 +31,12 @@ test('renderDocument: every palette, stripped optional data, XSS and prototype k
 });
 
 test('bộ tranh biển đủ bìa, ảnh đôi, chân dung, album và kết', () => {
+  const resolveAsset = f => (f.startsWith('/_e/') ? path.resolve(PKG_DIR, '../../../packages', f.slice(4)) : path.join(PKG_DIR, f));
   const { hero, groom, bride, thanks, preview, album } = demo.images;
-  const files = [hero, groom, bride, thanks, preview, ...album];
-  assert.equal(files.length, 7);
+  assert.equal(album.length, 8);
+  const files = [...new Set([hero, groom, bride, thanks, preview, ...album])];
   assert.ok(css.includes(preview));
-  const hashes = files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(PKG_DIR, f))).digest('hex'));
+  const hashes = files.map(f => crypto.createHash('sha256').update(fs.readFileSync(resolveAsset(f))).digest('hex'));
   assert.equal(new Set(hashes).size, files.length);
 });
 
@@ -81,7 +82,8 @@ test('đủ thiệp báo hỷ, ăn hỏi, cảm ơn và dùng đúng mã của m
 test('Biển Sớm keeps both coastal prints and separates gift recipients', () => {
   const page = render(demo);
   assert.ok(page.includes('data-album-layout="editorial"'));
-  assert.equal(page.match(/class="bs-print"/g)?.length, demo.images.album.length);
+  assert.equal(demo.images.album.length, 8);
+  assert.equal(page.match(/class="bs-print"/g)?.length, 5);
   assert.equal(page.match(/<details name="bs-recipient"/g)?.length, demo.accounts.length);
   assert.equal(page.match(/data-qr-panel/g)?.length, demo.accounts.length);
   assert.doesNotMatch(render({ ...demo, accounts: [] }), /<details name="bs-recipient"/);

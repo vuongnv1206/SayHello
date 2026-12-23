@@ -2,23 +2,59 @@ import { html, br, parts, mapUrl, qrUrl, wishForm, wishList, reveal, ambient, ca
 import original from '../vip.js';
 import { cacLe, buoiMoi, chiaAnh, gocCung, gioPhut } from '../theme.js';
 
-function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx) {
-  let visible = false, paused = false, resumeTimer = 0, autoTimer = 0, suppressUntil = 0;
-  const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; } };
+function bindFilmstrip(stage, strip, ctx) {
+  let visible = false, paused = false, resumeTimer = 0, raf = 0, last = 0, carry = 0, loopWidth = 0, suppressUntil = 0, activeDomIdx = -1;
+  const originals = stage ? [...stage.children] : [];
+  const n = originals.length;
+  const loopable = !ctx.reduced && n >= 2;
+  if (loopable) {
+    const cloneItem = src => {
+      const c = src.cloneNode(true);
+      c.dataset.clone = '1';
+      c.setAttribute('aria-hidden', 'true');
+      return c;
+    };
+    stage.prepend(...originals.map(cloneItem));
+    stage.append(...originals.map(cloneItem));
+    stage.style.scrollBehavior = 'auto';
+    stage.style.scrollSnapType = 'none';
+  }
+  const allSlides = stage ? [...stage.children] : [];
+  const measureLoop = () => { loopWidth = loopable && originals[0] && allSlides[0] ? originals[0].offsetLeft - allSlides[0].offsetLeft : 0; };
+  const wrapScroll = () => {
+    if (!loopable || loopWidth <= 10 || stage.classList.contains('dragging')) return false;
+    if (stage.scrollLeft >= loopWidth * 2) { stage.scrollLeft -= loopWidth; return true; }
+    if (stage.scrollLeft < loopWidth * 0.4) { stage.scrollLeft += loopWidth; return true; }
+    return false;
+  };
+  const stopAuto = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const dt = Math.min(2.2, (now - last) / 16.667 || 1);
+    last = now;
+    if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
+    if (loopable && loopWidth > 10) {
+      carry += 0.45 * dt;
+      if (carry >= 1) {
+        const step = Math.floor(carry);
+        carry -= step;
+        stage.scrollLeft += step;
+        wrapScroll();
+      }
+    }
+  };
   const startAuto = () => {
-    stopAuto();
-    if (ctx.reduced || !visible || paused || !onAutoNext) return;
-    autoTimer = setInterval(() => {
-      if (ctx.reduced || !visible || paused || document.hidden || document.querySelector('dialog.sh-xem[open]')) return;
-      onAutoNext();
-    }, 4200);
+    if (ctx.reduced || !visible || paused || n < 2 || raf || typeof requestAnimationFrame !== 'function') return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
   };
   const pause = () => {
     paused = true;
     clearTimeout(resumeTimer);
-    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 4200);
+    if (!ctx.reduced) resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2600);
   };
-  const dragEl = (el, isStage = false) => {
+  const dragEl = el => {
     if (!el) return;
     let drag = null;
     el.addEventListener('dragstart', e => e.preventDefault());
@@ -31,17 +67,21 @@ function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx)
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.startX;
       if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; el.setPointerCapture?.(e.pointerId); el.classList.add('dragging'); }
-      if (drag.moved) el.scrollLeft = drag.startLeft - dx;
+      if (drag.moved) {
+        let nextLeft = drag.startLeft - dx;
+        if (el === stage && loopable && loopWidth > 10) {
+          if (nextLeft >= loopWidth * 2) { drag.startLeft -= loopWidth; nextLeft -= loopWidth; }
+          else if (nextLeft < loopWidth * 0.4) { drag.startLeft += loopWidth; nextLeft += loopWidth; }
+        }
+        el.scrollLeft = nextLeft;
+      }
     });
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
       const { moved } = drag;
       drag = null;
       el.classList.remove('dragging');
-      if (moved) {
-        suppressUntil = performance.now() + 360;
-        if (isStage) onDragEnd?.();
-      }
+      if (moved) suppressUntil = performance.now() + 360;
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -50,23 +90,41 @@ function bindFilmstrip(stage, strip, onActiveChange, onAutoNext, onDragEnd, ctx)
       if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   };
-  dragEl(stage, true);
-  dragEl(strip, false);
+  dragEl(stage);
+  dragEl(strip);
   stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
   stage.addEventListener('mouseleave', () => {
-    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 2200); }
+    if (!ctx.reduced) { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; startAuto(); }, 1200); }
   });
-  if (globalThis.IntersectionObserver) {
-    new IntersectionObserver(es => {
-      visible = es[0].isIntersecting;
-      if (visible) startAuto();
-      else stopAuto();
-    }, { threshold: 0.25 }).observe(stage);
-  }
-  let rafScroll = 0;
-  stage.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(() => { rafScroll = 0; onActiveChange?.(); }); }, { passive: true });
   ctx.on?.('motion', ({ motion }) => { if (motion === 'lite') { paused = true; stopAuto(); } });
-  return { pause };
+  return {
+    allSlides, n, loopable, pause, measureLoop, wrapScroll,
+    setVisible(fn) {
+      if (globalThis.IntersectionObserver) {
+        new IntersectionObserver(es => {
+          visible = es[0].isIntersecting;
+          if (visible) { measureLoop(); startAuto(); }
+          else stopAuto();
+        }, { threshold: 0.25 }).observe(stage);
+      }
+      window.addEventListener('resize', measureLoop, { passive: true });
+      let rafScroll = 0;
+      stage.addEventListener('scroll', () => {
+        if (rafScroll) return;
+        rafScroll = requestAnimationFrame(() => { rafScroll = 0; wrapScroll(); fn(); });
+      }, { passive: true });
+    },
+    syncClasses(domIdx) {
+      if (domIdx === activeDomIdx) return;
+      allSlides[activeDomIdx]?.classList.remove('is-active');
+      allSlides[activeDomIdx - 1]?.classList.remove('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.remove('is-next');
+      activeDomIdx = domIdx;
+      allSlides[activeDomIdx]?.classList.add('is-active');
+      allSlides[activeDomIdx - 1]?.classList.add('is-prev');
+      allSlides[activeDomIdx + 1]?.classList.add('is-next');
+    },
+  };
 }
 
 const scenes = Object.fromEntries(original.scenes.map(scene => [scene.id, scene]));
@@ -236,52 +294,53 @@ function mountAlbum(el,ctx) {
     el.querySelector('.exposure').hidden=true;
     return;
   }
-  let current=-1;
-  const figures = [...reel.children];
-  const select = index => {
-    if(index===current)return;
-    figures[current]?.classList.remove('is-active');
-    current=index;
-    figures[current]?.classList.add('is-active');
-    thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
-    const strip = el.querySelector('.proofs'), active = thumbs[index];
-    el.querySelector('output').textContent=(index+1)+' / '+thumbs.length;
-    if(active) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
-    const fraction = thumbs.length > 1 ? index / (thumbs.length - 1) : 0;
-    el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
+  const strip = el.querySelector('.proofs');
+  const ctrl = bindFilmstrip(reel, strip, ctx);
+  const { allSlides, n, loopable } = ctrl;
+  let current=-1, currentDom=-1;
+  const select = (index, domIdx = loopable ? n + index : index) => {
+    if(index!==current){
+      current=index;
+      thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+      const active = thumbs[index];
+      el.querySelector('output').textContent=(index+1)+' / '+thumbs.length;
+      if(active && !strip.classList.contains('dragging')) strip.scrollTo({left:active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:ctx.reduced?'instant':'smooth'});
+      const fraction = thumbs.length > 1 ? index / (thumbs.length - 1) : 0;
+      el.style.setProperty('--exposure', Math.max(0,Math.min(100,fraction*100))+'%');
+    }
+    currentDom = domIdx;
+    ctrl.syncClasses(domIdx);
   };
-  const findNearest = () => {
+  const findNearestDom = () => {
     const center = reel.scrollLeft + reel.clientWidth / 2;
     let best = 0, bestDist = Infinity;
-    figures.forEach((fig, i) => {
+    allSlides.forEach((fig, i) => {
       const d = Math.abs(fig.offsetLeft + fig.offsetWidth / 2 - center);
       if (d < bestDist) { bestDist = d; best = i; }
     });
     return best;
   };
   const jump = (i, instant = false) => {
-    const target = (i + figures.length) % figures.length;
-    const fig = figures[target];
+    const target = ((i % n) + n) % n;
+    let domIdx = loopable ? n + target : target;
+    if (loopable && !instant && currentDom >= 0) {
+      const cands = [target, n + target, 2 * n + target];
+      domIdx = cands.reduce((b, c) => Math.abs(c - currentDom) < Math.abs(b - currentDom) ? c : b, cands[1]);
+    }
+    const fig = allSlides[domIdx];
     const left = fig.offsetLeft - (reel.clientWidth - fig.offsetWidth) / 2;
     reel.scrollTo({left:Math.max(0, left),behavior:ctx.reduced || instant?'instant':'smooth'});
-    select(target);
+    select(target, domIdx);
   };
-  const strip = el.querySelector('.proofs');
-  const ctrl = bindFilmstrip(
-    reel,
-    strip,
-    () => select(findNearest()),
-    () => jump(current + 1),
-    () => jump(findNearest()),
-    ctx,
-  );
+  ctrl.measureLoop();
+  ctrl.setVisible(() => { const b = findNearestDom(); select(b % n, b); });
   thumbs.forEach((btn,i)=>btn.onclick=()=>{ ctrl.pause(); jump(i); });
   reel.addEventListener('keydown',e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
     ctrl.pause();
     const i=thumbs.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
-    jump(Math.max(0, Math.min(thumbs.length-1, i+(e.key==='ArrowRight'?1:-1))));
+    jump(i+(e.key==='ArrowRight'?1:-1));
   });
   jump(0, true);
 }

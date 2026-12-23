@@ -2,6 +2,17 @@
 // theo vị trí cuộn, con trỏ chuột và độ nghiêng điện thoại (Gyroscope).
 // Tắt hoàn toàn khi ctx.reduced === true hoặc html[data-fx="off"].
 export function depth25d(root = document, ctx) {
+  const tier = ctx?.tier || ctx?.theme?.tier || root.documentElement?.dataset?.tier || 'basic';
+  if (tier === 'premium' || tier === 'signature') {
+    for (const img of root.querySelectorAll('.sh-gate img, .sh-scene:not([data-album]) figure img')) {
+      if (img.closest('[data-no-zoom], .sh-album, .sh-xem, .sh-pair, [data-sh-depth]')) continue;
+      const box = img.closest('figure, .cover-frame, .hero-frame, .portrait, .arch');
+      if (!box || box.hasAttribute('data-sh-depth')) continue;
+      const r = img.getBoundingClientRect();
+      if (r.width > 0 && r.width < 110 && r.height < 110) continue;
+      box.setAttribute('data-sh-depth', 'auto');
+    }
+  }
   const targets = [...root.querySelectorAll('.sh-pair:not(.no-fg), [data-sh-depth]')];
   if (!targets.length || ctx?.reduced) return () => {};
 
@@ -16,19 +27,31 @@ export function depth25d(root = document, ctx) {
       for (const el of targets) {
         el.style.removeProperty('--sh-dx');
         el.style.removeProperty('--sh-dy');
+        el.style.removeProperty('--sh-rx');
+        el.style.removeProperty('--sh-ry');
+        el.style.removeProperty('--sh-scroll-scale');
       }
       return;
     }
     const vh = window.innerHeight || 800;
+    const amp = tier === 'signature' ? 10 : 7;
     for (const el of targets) {
       const r = el.getBoundingClientRect();
       if (r.bottom < -120 || r.top > vh + 120) continue;
       // Chuẩn hoá vị trí phần tử trong khung nhìn [-1..1]
       const scrollNorm = Math.max(-1, Math.min(1, ((r.top + r.height * 0.5) - vh * 0.5) / (vh * 0.6)));
-      const dx = Math.max(-12, Math.min(12, tiltX * 10));
-      const dy = Math.max(-12, Math.min(12, tiltY * 8 + scrollNorm * 6));
+      const dx = Math.max(-amp, Math.min(amp, tiltX * amp));
+      const dy = Math.max(-amp, Math.min(amp, tiltY * (amp * 0.8) + scrollNorm * (amp * 0.6)));
       el.style.setProperty('--sh-dx', `${dx.toFixed(1)}px`);
       el.style.setProperty('--sh-dy', `${dy.toFixed(1)}px`);
+      if (tier === 'signature') {
+        const rx = Math.max(-3.2, Math.min(3.2, tiltX * 3.2));
+        const ry = Math.max(-3.2, Math.min(3.2, -tiltY * 2.6));
+        const kb = 1.02 + Math.max(0, 1 - Math.abs(scrollNorm)) * 0.035;
+        el.style.setProperty('--sh-rx', `${rx.toFixed(2)}deg`);
+        el.style.setProperty('--sh-ry', `${ry.toFixed(2)}deg`);
+        el.style.setProperty('--sh-scroll-scale', kb.toFixed(3));
+      }
     }
   };
 

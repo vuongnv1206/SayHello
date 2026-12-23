@@ -225,14 +225,27 @@ dialog.sh-xem .sh-xem-dem { position: absolute; left: 0; right: 0; bottom: calc(
 dialog.sh-xem[data-mot] :is(.sh-xem-lui, .sh-xem-toi, .sh-xem-dem) { display: none; }
 html.sh-dang-xem, html.sh-dang-xem body { overflow: hidden; }
 
-/* Album: một ảnh chính giữa nổi bật giữa 2 ảnh kề hai bên, cuộn snap mượt (client/photos.js) */
+/* Album: dây chuyền cuộn phim vô tận mượt mà, phân tầng theo hạng (client/photos.js) */
 .sh-scene .sh-album { box-sizing: border-box; grid-column: 1 / -1; flex: 0 0 auto; align-self: stretch; width: 100%; max-width: min(960px, 100vw - 24px); min-width: 0; margin: 0 auto; justify-self: center; text-align: center; position: relative; z-index: 2; }
-.sh-scene .sh-album-track { display: flex; align-items: center; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 14px calc(50% - min(39%, 250px)); scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.sh-scene .sh-album-track { display: flex; align-items: center; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 14px calc(50% - min(39%, 250px)); scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.sh-scene .sh-album-track.is-looping { scroll-snap-type: none; scroll-behavior: auto; }
 .sh-scene .sh-album-track::-webkit-scrollbar { display: none; }
 .sh-scene .sh-album-track.dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
 .sh-scene .sh-album-dai.dragging { cursor: grabbing; }
-.sh-scene .sh-album-slide { flex: 0 0 min(78%, 500px); aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border: 3px solid #fff; border-radius: var(--sh-radius, 6px); background: #e9e2d8; box-shadow: 0 14px 30px rgba(40, 25, 15, .22); cursor: zoom-in; scroll-snap-align: center; opacity: .58; transform: scale(.92); transition: transform .35s ease, opacity .35s ease; }
-.sh-scene .sh-album-slide.is-active { opacity: 1; transform: scale(1); }
+.sh-scene .sh-album-slide { flex: 0 0 min(78%, 500px); aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border: 3px solid #fff; border-radius: var(--sh-radius, 6px); background: #e9e2d8; box-shadow: 0 10px 24px rgba(40, 25, 15, .18); cursor: zoom-in; scroll-snap-align: center; opacity: .86; transform: scale(1); transition: transform .38s ease, opacity .38s ease, box-shadow .38s ease; }
+.sh-scene .sh-album-slide.is-active { opacity: 1; }
+html[data-tier="premium"] .sh-scene .sh-album-slide { opacity: .82; transform: scale(.94); }
+html[data-tier="premium"] .sh-scene .sh-album-slide.is-active { opacity: 1; transform: scale(1); box-shadow: 0 16px 34px rgba(40, 25, 15, .26); }
+html[data-tier="signature"] .sh-scene .sh-album-track { perspective: 900px; }
+html[data-tier="signature"] .sh-scene .sh-album-slide { opacity: .72; transform: scale(.9); transform-style: preserve-3d; }
+html[data-tier="signature"] .sh-scene .sh-album-slide.is-prev { opacity: .86; transform: scale(.92) rotateY(10deg); }
+html[data-tier="signature"] .sh-scene .sh-album-slide.is-next { opacity: .86; transform: scale(.92) rotateY(-10deg); }
+html[data-tier="signature"] .sh-scene .sh-album-slide.is-active { opacity: 1; transform: scale(1) rotateY(0deg); box-shadow: 0 20px 42px rgba(25, 15, 10, .32); }
+html[data-tier="signature"] :is(.ed-album, .dy-reel, .nq-reel) { perspective: 900px; }
+html[data-tier="signature"] :is(.ed-album figure, .dy-reel figure, .nq-reel figure) { transition: transform .38s ease, opacity .38s ease, box-shadow .38s ease; }
+html[data-tier="signature"] :is(.ed-album figure.is-prev, .dy-reel figure.is-prev, .nq-reel figure.is-prev) { transform: scale(.92) rotateY(9deg); }
+html[data-tier="signature"] :is(.ed-album figure.is-next, .dy-reel figure.is-next, .nq-reel figure.is-next) { transform: scale(.92) rotateY(-9deg); }
+html[data-tier="signature"] :is(.ed-album figure.is-active, .dy-reel figure.is-active, .nq-reel figure.is-active) { transform: scale(1) rotateY(0deg); box-shadow: 0 18px 38px rgba(25, 15, 10, .28); }
 .sh-scene .sh-album-slide img { width: 100%; height: 100%; max-width: none; margin: 0; border: 0; border-radius: 0; object-fit: cover; object-position: center 30%; display: block; user-select: none; -webkit-user-drag: none; }
 .sh-scene .sh-album-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
 .sh-scene .sh-album-btn { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--sh-soft, rgba(255,255,255,.22)); border-radius: 6px; background: color-mix(in srgb, var(--sh-panel, #1c1814) 84%, transparent); color: var(--sh-ink, #f4ede1); font: 500 20px/1 system-ui; cursor: pointer; display: inline-grid; place-items: center; }
@@ -259,27 +272,47 @@ html:has(.sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus)
 /* Màn hình nhỏ dành trọn chiều rộng cho thiệp. Khách đọc lời chúc trong sổ. */
 @media (max-width: 679px), (max-height: 640px) { .sh-loi-noi { display: none; } }
 
-/* Ảnh chiều sâu 2.5D (depth25d.js) */
+/* Ảnh chiều sâu 2.5D / 3D Ken Burns (depth25d.js) */
 :where(.sh-pair) { position: relative; }
-:where(.sh-pair .bg, .sh-pair .fg) { transition: transform .18s ease-out; will-change: transform; }
+:where(.sh-pair .bg, .sh-pair .fg, [data-sh-depth="auto"] img) { transition: transform .2s ease-out; will-change: transform; }
 :where(.sh-pair:not(.no-fg) .fg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform: translate3d(var(--sh-dx, 0px), var(--sh-dy, 0px), 0); }
 :where(.sh-pair:not(.no-fg) .bg) { transform: translate3d(calc(var(--sh-dx, 0px) * -0.35), calc(var(--sh-dy, 0px) * -0.35), 0) scale(1.03); }
-html[data-fx="off"] :where(.sh-pair .bg, .sh-pair .fg),
-html[data-motion="lite"] :where(.sh-pair .bg, .sh-pair .fg) { transform: none !important; transition: none !important; }
+:where([data-sh-depth="auto"]) { overflow: hidden; }
+:where([data-sh-depth="auto"] img) { transform: translate3d(calc(var(--sh-dx, 0px) * 0.4), calc(var(--sh-dy, 0px) * 0.4), 0) scale(var(--sh-scroll-scale, 1.03)); }
+html[data-tier="signature"] :where([data-sh-depth="auto"]) { transform: perspective(900px) rotateX(var(--sh-ry, 0deg)) rotateY(var(--sh-rx, 0deg)); transition: transform .22s ease-out; }
+html[data-fx="off"] :where(.sh-pair .bg, .sh-pair .fg, [data-sh-depth="auto"], [data-sh-depth="auto"] img),
+html[data-motion="lite"] :where(.sh-pair .bg, .sh-pair .fg, [data-sh-depth="auto"], [data-sh-depth="auto"] img) { transform: none !important; transition: none !important; }
 
 /* Ánh kim / Foil phản quang (foil.js) — không đè position: fixed của .sh-gate */
 :where([data-sh-foil]:not(.sh-gate)) { position: relative; }
 :where([data-sh-foil])::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: soft-light; opacity: .55;
-  background: radial-gradient(circle 280px at var(--sh-foil-x, 50%) var(--sh-foil-y, 35%), rgba(255, 240, 195, .42), rgba(255, 225, 160, .08) 45%, transparent 72%);
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: soft-light; opacity: .65;
+  background: radial-gradient(circle 280px at var(--sh-foil-x, 50%) var(--sh-foil-y, 35%), rgba(255, 240, 195, .48), rgba(255, 225, 160, .1) 45%, transparent 72%);
   transition: opacity .25s ease;
+}
+html[data-tier="signature"] :where([data-sh-foil])::after {
+  opacity: .9;
+  background: radial-gradient(circle 340px at var(--sh-foil-x, 50%) var(--sh-foil-y, 35%), rgba(255, 244, 200, .62), rgba(212, 176, 106, .18) 46%, transparent 74%);
 }
 html[data-fx="off"] :where([data-sh-foil])::after,
 html[data-motion="lite"] :where([data-sh-foil])::after { opacity: 0 !important; display: none; }
 @media (prefers-reduced-motion: reduce) {
   :where([data-sh-foil])::after { display: none; }
-  :where(.sh-pair .bg, .sh-pair .fg) { transform: none !important; }
+  :where(.sh-pair .bg, .sh-pair .fg, [data-sh-depth="auto"], [data-sh-depth="auto"] img) { transform: none !important; }
+  .sh-progress, .sh-vip-sheen { display: none !important; }
 }
+
+/* Thanh tiến độ đọc ánh kim (Premium & VIP) */
+.sh-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; pointer-events: none; background: transparent; }
+.sh-progress[hidden], html.sh-locked .sh-progress, html[data-fx="off"] .sh-progress, html[data-motion="lite"] .sh-progress { display: none !important; }
+.sh-progress i { display: block; width: 100%; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, color-mix(in srgb, var(--sh-foil, var(--sh-accent)) 65%, transparent), var(--sh-foil, var(--sh-accent))); position: relative; }
+html[data-tier="signature"] .sh-progress { height: 2.5px; }
+html[data-tier="signature"] .sh-progress i::after { content: ""; position: absolute; right: -2px; top: 50%; width: 6px; height: 6px; border-radius: 50%; translate: 0 -50%; background: var(--sh-foil, #f5d88e); box-shadow: 0 0 8px var(--sh-foil, #f5d88e); }
+
+/* Quét ánh sáng nghi thức khi mở bìa VIP */
+.sh-vip-sheen { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.sh-vip-sheen::before { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 38%, rgba(255, 240, 190, .42) 50%, transparent 62%); animation: sh-vip-sweep .85s cubic-bezier(.22, .61, .36, 1) forwards; }
+@keyframes sh-vip-sweep { from { transform: translateX(-65%); opacity: 0; } 25% { opacity: 1; } to { transform: translateX(65%); opacity: 0; } }
 
 :where(.sh-hero-rsvp) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 14px; padding: 10px 22px; border-radius: 999px; background: var(--sh-accent); color: var(--sh-accent-ink); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .04em; transition: transform .2s ease, opacity .2s ease; }
 :where(.sh-hero-rsvp:hover) { opacity: .92; transform: translateY(-1px); }
