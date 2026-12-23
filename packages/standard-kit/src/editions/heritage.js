@@ -12,7 +12,7 @@ export function heritage(id,name,source,style){
   const render=scene.render;
   const mount=scene.mount;
 
-  return {...scene,mount(el,c){
+  return {...scene,...scene.id==='album'?{when:c=>c.data.images?.albumSlots?.length?c.album.length>0:pictures(c).album.length>0}:{},mount(el,c){
    const dispose=mount?.(el,c);
    let observer;
    const rail=el.querySelector('.heritage-rail');
@@ -31,7 +31,7 @@ export function heritage(id,name,source,style){
   },render:c=>{
    if(scene.id==='bia')return html`<div class="heritage-cover ${style}"><div class="cover-leaf">${style==='silk'?textile():''}${style==='pair'?betel():''}<p>THIỆP MỜI CƯỚI</p>${pictures(c).hero?html`<img src="${pictures(c).hero}" alt="${c.names.pair}">`:''}<h1>${pair(c)}</h1><p>Trân trọng kính mời ${c.guest('Quý khách')}</p><button data-open type="button">Mở thiệp</button>${style==='pair'?html`<div class="betel-fold" aria-hidden="true"><span></span><span></span></div>`:''}</div><div class="cover-fold" aria-hidden="true"></div></div>`;
    if(scene.id==='album'){
-    const list=pictures(c).album;
+    const list=c.data.images?.albumSlots?.length?[...c.album]:pictures(c).album;
     return html`<div class="heritage ${style} album-page">${style==='silk'?textile():''}<header>${style==='pair'?betel():''}<p>ẢNH CƯỚI</p><h2>${pair(c)}</h2></header>
      <div class="heritage-rail" role="region" aria-label="Album ảnh cưới, vuốt để xem" tabindex="0" data-album-layout="editorial">${list.map((src,i)=>html`<figure class="heritage-motion"><img src="${src}" loading="lazy" alt="Ảnh cưới ${i+1}"><figcaption>${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}</div>
      ${list.length>1?html`<div class="heritage-proofs" data-no-zoom>${list.map((src,i)=>html`<button type="button" aria-label="Đến ảnh ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`)}</div>`:''}</div>`;

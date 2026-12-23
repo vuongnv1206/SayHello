@@ -6,12 +6,14 @@
 
 ## 1. Ưu tiên hiện tại
 
+Ba mẫu ở [đợt 34–36](THU-34-36.md) đã tích hợp vào trình tạo. Theo dõi thay ảnh, sắp xếp album, hồi âm và mừng cưới trên thiết bị thật.
+
 Theo [lộ trình 30 → 60](MOC-60.md). Các bảng từ mốc 17 và 20 ở cuối tài liệu chỉ lưu lịch sử.
 
 | # | Việc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|
 | 1 | [Theo dõi lượt tạo 31–33](THU-31-33.md) | Đã tích hợp trong mã | Kiểm tra chọn đúng buổi, giữ chương sau khi đổi ảnh và cách khách hiểu báo hỷ trước đợt kế |
-| 2 | Kiểm thử thực tế 33 lựa chọn cho thiệp mới trên thiết bị thật (Safari iOS, Zalo WebView) với ảnh cưới thật, tên dài và địa chỉ dài | Mở | Không tràn ngang, mở bìa mượt, không che mặt người, lịch/bản đồ/RSVP rõ ràng |
+| 2 | Kiểm thử thực tế 36 lựa chọn cho thiệp mới trên thiết bị thật (Safari iOS, Zalo WebView) với ảnh cưới thật, tên dài và địa chỉ dài | Mở | Không tràn ngang, mở bìa mượt, không che mặt người, lịch/bản đồ/RSVP rõ ràng |
 | 3 | Xác nhận triển khai migration thứ 6 (`wedding-photos`, `invitation_contacts`, `photo_cleanup`) lên Supabase production | Mở | Chạy thử upload/xoá ảnh, lưu danh sách đa thiết bị và `npm run photos:gc` trên môi trường thật |
 | 4 | Đánh giá từng mã trong 12 mã lưu trữ theo chuẩn [DESIGN.md](DESIGN.md) nếu muốn đưa trở lại mở bán | Chờ quyết định | Đạt ngưỡng điểm hạng tương ứng (`85` / `90` / `95`) và được chủ dự án duyệt |
 

@@ -36,7 +36,7 @@ try{
  const guest=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
  const errors=[]
  guest.on('pageerror',e=>errors.push(e.message))
- const ids=process.env.NEXT_THREE?['hai-mien','phong-su-cuoi','tin-hy','linh-lan']:process.env.PAGES_ONLY?['lich-ban','hoa-ep']:process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
+ const ids=process.env.HERITAGE_ONLY?['hong-thiep-premium','trau-cau-premium','ao-dai-premium']:process.env.NEXT_THREE?['hai-mien','phong-su-cuoi','tin-hy','linh-lan']:process.env.PAGES_ONLY?['lich-ban','hoa-ep']:process.env.VIP_ONLY?'thiep-noi-anh-vip gio-lanh-nhat-quang'.split(' '):'den-trang-bac cuon-phim-am-ban tan-cay-chang-vang tap-chi-an-pham'.split(' ')
  for(const [index,id] of ids.entries()){
   const palette=id===solar.id?solar.palettes[1].id:STANDARD_THEMES[id].topics[1].id
   const name=['An','Bình','Huy','Duy'][index]
@@ -54,6 +54,9 @@ try{
    await p.fill('#t1','Tiệc cưới')
    await p.fill('#d1','06/11/2027 17:30')
    await p.fill('#v1','Sảnh Thu')
+  }
+  if(process.env.HERITAGE_ONLY){
+   await p.selectOption('#b0','VCB');await p.fill('#n0','1234567890');await p.fill('#o0','NGUYEN QUYNH');
   }
   const slug=await p.inputValue('#slug')
   console.log('saving',slug,id,palette)
@@ -73,7 +76,7 @@ try{
    assert(pageText.includes('2026')&&pageText.includes('Quỳnh'))
   }else assert.ok(pageText.includes('Vườn Hạ')&&pageText.includes('Quỳnh'),pageText.slice(0,120))
   assert.equal(await guest.locator('html').getAttribute('data-topic'),palette)
-  await guest.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))})
+  await guest.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.dataset.sh==='qr'?Promise.resolve():i.decode().catch(()=>{})}))})
   if(process.env.VIP_ONLY){
    const sun=id===solar.id
    const strip=guest.locator(sun?'.proofs button':'.view-strip button')
@@ -124,7 +127,7 @@ try{
    await guest.locator('.contacts button').first().click()
   }
   await guest.screenshot({fullPage:true,path:'test-results/saved-'+id+'.png'})
-  if(id==='phong-su-cuoi'){
+  if(id==='phong-su-cuoi'||process.env.HERITAGE_ONLY){
    for(const n of [1,3,4]){
     const data=await sharp({create:{width:480,height:640,channels:3,background:['','#dabb9b','','#743522','#e4cdb2'][n]}}).png().toBuffer()
     const r=await owner.request.post(base+'/api/cua-toi/thiep/'+slug+'/anh/?slot=album-'+n,{headers:{Origin:base,'Content-Type':'image/png'},data})
@@ -151,6 +154,43 @@ try{
    await guest.reload()
    await guest.getByText('Bữa cơm gia đình',{exact:true}).first().waitFor()
    assert.equal(await guest.locator('.frames button').count(),3)
+  }
+  if(process.env.HERITAGE_ONLY){
+   // Replace the cover, keep album gaps and then reorder through the actual editor.
+   const image=await sharp({create:{width:800,height:480,channels:3,background:'#b1c8a9'}}).png().toBuffer();
+   const up=await owner.request.post(base+'/api/cua-toi/thiep/'+slug+'/anh/?slot=hero',{headers:{Origin:base,'Content-Type':'image/png'},data:image});assert(up.ok(),await up.text());
+   await p.reload();
+   await p.locator('summary').filter({hasText:'Album ảnh cưới'}).click();
+   await p.getByRole('button',{name:'Đưa Ảnh album 3 lên trước',exact:true}).click();
+   await p.waitForTimeout(800);
+   await p.getByRole('button',{name:'Lưu thay đổi'}).click();await p.waitForURL('**/quan-ly/');
+   await guest.reload();
+   assert.equal(await guest.locator('.heritage-rail figure').count(),3);
+   const urls=await guest.locator('.heritage-rail img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
+   assert(urls.every(u=>!u.includes('/_e/')),'no demonstration images');
+   const photos=await owner.request.get(base+'/api/cua-toi/thiep/'+slug+'/anh/');
+   const rows=(await photos.json()).photos.filter(p=>p.slot.startsWith('album-')).sort((a,b)=>a.slot.localeCompare(b.slot));
+   assert.deepEqual(urls,rows.map(p=>p.url));
+   await guest.locator('.heritage-rail img').first().click();await guest.locator('dialog[open]').waitFor();await guest.keyboard.press('Escape');
+   const gifts=guest.locator('.ed-gifts details').first();await gifts.locator('summary').click();
+   assert((await gifts.locator('[data-sh=qr]').getAttribute('src')).includes('1234567890'));
+   assert.equal(await gifts.locator('[data-sh=copy]').getAttribute('data-copy'),'1234567890');
+   const rsvp=guest.locator('form[data-sh=rsvp]');await rsvp.locator('[name=name]').fill('Khách thử RSVP');
+   const sent=guest.waitForResponse(r=>r.request().method()==='POST'&&r.url().includes('/api/thiep/'+slug+'/'));
+   await rsvp.locator('button[type=submit]').click();assert((await sent).ok());
+   const wish=guest.locator('form[data-sh=wish]');await wish.locator('[name=name]').fill('Khách thử lời chúc');await wish.locator('[name=message]').fill('Chúc hai bạn hạnh phúc.');
+   const wished=guest.waitForResponse(r=>r.request().method()==='POST'&&r.url().includes('/api/thiep/'+slug+'/'));
+   await wish.locator('button[type=submit]').click();assert((await wished).ok());
+   await guest.context().grantPermissions(['clipboard-read','clipboard-write']);
+   await gifts.locator('[data-sh=copy]').click();assert.equal(await guest.evaluate(()=>navigator.clipboard.readText()),'1234567890');
+   await guest.screenshot({fullPage:true,path:'test-results/created-'+id+'.png'});
+   for(const photo of rows.slice(1)){
+    const del=await owner.request.delete(base+'/api/cua-toi/thiep/'+slug+'/anh/',{headers:{Origin:base},data:{slot:photo.slot,id:photo.id}});assert(del.ok(),await del.text());
+   }
+   await guest.reload();assert.equal(await guest.locator('.heritage-rail figure').count(),1,'single uploaded album photo remains visible');
+   const last=rows[0];const del=await owner.request.delete(base+'/api/cua-toi/thiep/'+slug+'/anh/',{headers:{Origin:base},data:{slot:last.slot,id:last.id}});assert(del.ok(),await del.text());
+   await guest.reload();assert.equal(await guest.locator('.heritage-rail figure').count(),0);
+   assert.equal(await guest.locator('img[src*="/_e/"]').count(),0,'no demo after deleting album');
   }
   console.log('saved, viewed and reopened',id)
  }

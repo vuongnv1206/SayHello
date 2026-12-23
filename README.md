@@ -8,7 +8,7 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 apps/web/              Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/       Bộ máy thiệp (JS thuần, không React)
 packages/themes/       12 mẫu gốc (basic, premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
-packages/standard-kit/ 27 mẫu (16 Standard, 8 Premium, 3 VIP) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
+packages/standard-kit/ 30 mẫu (16 Standard, 11 Premium, 3 VIP) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
 packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
 assets/anh-minh-hoa/   10 bộ ảnh minh hoạ mặc định để dựng mẫu
@@ -17,21 +17,24 @@ tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts
 docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
 ```
 
-## Mẫu thiệp (39)
+## Mẫu thiệp (42)
 
 Đợt 31–33 gồm Hai Miền (`hai-mien`, Premium), Phóng Sự Cưới (`phong-su-cuoi`, Premium) và Tin Hỷ (`tin-hy`, Standard). Xem [danh mục tạo mới](docs/TEMPLATES-AND-TOPICS.md).
 
-Nguồn gồm **12 mẫu** trong `packages/themes/` và **27 mẫu (16 Standard, 8 Premium, 3 VIP)** trong `packages/standard-kit/` (`hai-mien`, `phong-su-cuoi`, `tin-hy`, `den-trang-bac`, `tan-cay-chang-vang`, `cuon-phim-am-ban`, `tap-chi-an-pham`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành có 3 phiên bản đang chọn được (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-nhat-quang` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **33 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **12 mã lưu trữ** vẫn phục vụ các thiệp cũ.
+Nguồn gồm **12 mẫu** trong `packages/themes/` và **30 mẫu (16 Standard, 11 Premium, 3 VIP)** trong `packages/standard-kit/` (`hai-mien`, `phong-su-cuoi`, `tin-hy`, `den-trang-bac`, `tan-cay-chang-vang`, `cuon-phim-am-ban`, `tap-chi-an-pham`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành có 3 phiên bản đang chọn được (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-nhat-quang` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **36 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **12 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
 Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-### Đang mở bán (33 lựa chọn từ 28 chủ đề)
+### Đang mở bán (36 lựa chọn từ 29 chủ đề)
 
 | Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
 |---|---|---|---|
 | Hai Miền `hai-mien` | `premium` | Mở hai cánh | man-do, ho-thu, mat-ong |
 | Phóng Sự Cưới `phong-su-cuoi` | `premium` | Mở trang ảnh | ivory, silver, wine |
 | Tin Hỷ `tin-hy` | `basic` | Nhấc tờ tin | pearl, rose, moss |
+| Hồng Thiệp · Bản in `hong-thiep-premium` | `premium` | Lật tờ thiệp | son, plum, copper |
+| Trầu Cau `trau-cau-premium` | `premium` | Mở hai lớp | son, plum, copper |
+| Áo Dài · Lụa `ao-dai-premium` | `premium` | Vén lớp lụa | silk, pearl, moss |
 | Trắng Ngà `trang-nga` | `basic` | Mở nếp giấy | ivory, silver, wine |
 | Lịch Bàn `lich-ban` | `basic` | Lật tờ lịch | man-do, ho-thu, mat-ong |
 | Hoa Ép `hoa-ep` | `basic` | Mở giấy can | hong-tra, tu-dinh-huong, mo-vang |

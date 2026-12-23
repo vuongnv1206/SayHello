@@ -445,6 +445,33 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/tin-hy/",
     preview: "/_e/themes/phong-thu/images/postcards/anh1.jpg",
   },
+  "hong-thiep-premium": {
+    id: "hong-thiep-premium",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("hong-thiep-premium") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["hong-thiep-premium"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hong-thiep-premium/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "trau-cau-premium": {
+    id: "trau-cau-premium",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("trau-cau-premium") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["trau-cau-premium"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/trau-cau-premium/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "ao-dai-premium": {
+    id: "ao-dai-premium",
+    collection: "premium",
+    creator: "Standard Kit",
+    theme: getStandardTheme("ao-dai-premium") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["ao-dai-premium"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/ao-dai-premium/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);

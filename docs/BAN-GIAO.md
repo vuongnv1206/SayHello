@@ -9,6 +9,10 @@ Chủ dự án làm việc trên nhiều máy. Mỗi lần có quyết định h
 3. [MOC-60.md](MOC-60.md) ghi ứng viên và lý do thử. [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md) liệt kê mã thực tế. Kiểm tra lại activeThemeIds trong apps/web/src/lib/themes.ts và registry sinh ra trước khi báo số.
 4. Khi làm thiệp, dùng [quy trình thiết kế dùng chung](QUY-TRINH-THIEP.md), [hướng dẫn thêm mẫu](TAO-MAU-MOI.md) và [kết quả rà toàn trang](AUDIT-30.md). Khi nâng cấp, xem thêm [quyết định nhóm A–D](CATALOG-AUDIT.md), [bản VIP](VIP-REVIEW.md) và [các phiên bản](EDITIONS.md).
 
+## Trạng thái luồng tạo mới
+
+Đợt 34–36 đã tích hợp cả ba mẫu Premium. Đọc [hồ sơ kiểm chứng](THU-34-36.md) để tiếp tục. Mã Trầu Cau mới là trau-cau-premium, mã trau-cau cũ vẫn được giữ.
+
 ## Đồng bộ giữa các máy
 
 Kiểm tra nhánh, thay đổi cục bộ và lịch sử trước khi sửa. Chạy từ gốc repo.

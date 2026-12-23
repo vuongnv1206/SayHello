@@ -1,12 +1,19 @@
 # Tiến độ SayHello
 
-Đang nghiên cứu [đợt 34–36](THU-34-36.md). Đã hoàn thiện thêm SVG trầu cau, chất liệu dệt lụa, lịch, album, QR và animation riêng cho ba mẫu. Build production và 155 kiểm thử chung đạt. Đã thử 9 trường hợp Chromium và quay video toàn trang. Chờ phản hồi thiết kế, chưa thay danh mục. Đọc hồ sơ này khi tiếp tục.
+Đã đưa [ba mẫu đợt 34–36](THU-34-36.md) vào luồng tạo thật trong mã nguồn. Build production, 321 kiểm thử chung và kiểm tra tạo/sửa/ảnh/album/RSVP/QR trên CSDL thử đạt. Mã Trầu Cau mới là trau-cau-premium. Chưa xác nhận triển khai production.
 
-[Bắt đầu trên máy khác](BAN-GIAO.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
+[Bắt đầu trên máy khác](BAN-GIAO.md) · [Sổ giao tiếp agent](AGENT-NOTES.md) · [Quy trình và skill thiết kế](QUY-TRINH-THIEP.md) · [Việc đang mở](TASKS.md)
 
-## Hiện tại · 33 lựa chọn thuộc 28 chủ đề
+## Hiện tại · 36 lựa chọn thuộc 29 chủ đề
 
-17 Standard, 11 Premium, 5 VIP. 12 mã lưu trữ. [Đợt 31–33 và Linh Lan](THU-31-33.md) đã vào trình tạo, đã thử lưu và mở lại bằng Next với CSDL thử. Giữ thay đổi Đầm Sen và Mâm Quả từ main. Build Next, 319 kiểm thử và 36 lượt Chromium đạt. Chưa xác nhận production. Xem [việc mở](TASKS.md) trước khi làm tiếp.
+17 Standard, 14 Premium, 5 VIP. 12 mã lưu trữ. [Đợt 31–33 và Linh Lan](THU-31-33.md) đã vào trình tạo, đã thử lưu và mở lại bằng Next với CSDL thử. Giữ thay đổi Đầm Sen và Mâm Quả từ main. Build Next, 319 kiểm thử và 36 lượt Chromium đạt. Chưa xác nhận production. Xem [việc mở](TASKS.md) trước khi làm tiếp.
+
+### Đã đồng bộ ở 86ff110 · Phân tầng hiệu ứng Standard/Premium/VIP, Album vòng nối tiếp & đồng bộ 8 ảnh
+
+- **Phân tầng hiệu ứng (`@sayhello/engine`):** Gắn `data-tier` lên `<html>` và `data-sh-foil` lên `.sh-gate` cho `Premium`/`VIP`; tách 3 mức `touchFx` (`minimal` / `refined` / `signature` + `ctx.bloom()`), 3 mức `ambient`, tự gắn `[data-sh-depth="auto"]` (2.5D cho Premium, 3D Tilt + Ken Burns cho VIP), thanh tiến độ `.sh-progress`, `.sh-vip-sheen` khi mở bìa VIP, và album Coverflow 3D cho VIP. Cập nhật [effects-showcase.tsx](../../apps/web/src/components/effects-showcase.tsx).
+- **Album cuộn vòng nối tiếp vô tận:** Nhân bản 3× slide (`data-clone="1"`) + `scrollSnapType = 'none'` + wrap `scrollLeft ± loopWidth` mượt trong `photos.js`, `standard-kit/src/relief/drag.js`, `da-yen.js`, `nhat-quang/theme.js`, `dam-sen/v2.js`, `mam-qua/theme.js`.
+- **Đồng bộ 8 ảnh album:** Chuẩn hóa toàn bộ 33 mẫu đang mở bán về đúng `8` ảnh trong `demo.images.album` và thêm kiểm thử khóa cứng trong `tests/catalog.test.mjs`. Chi tiết quy ước xem [AGENT-NOTES.md](AGENT-NOTES.md).
+- **Kiểm chứng:** `npm test` (toàn bộ engine, 129 theme tests, 32 DB/catalog tests), `tests/editions.test.mjs` (42/42), `npm run lint` (0 lỗi), `npm run build` (324/324 route) và Playwright Chromium (`390×844`) đạt, 0 lỗi console/page.
 
 ## Lịch sử tại d971d3f trên main
 

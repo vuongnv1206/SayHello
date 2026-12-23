@@ -6,7 +6,7 @@ try{
  const p=await b.newPage({viewport:{width:1170,height:844}})
  p.on('pageerror',e=>console.log(e.message))
  p.on('console',m=>{if(m.text().includes('[thiệp]'))console.log(m.text())})
- await p.setContent('<style>body{display:flex;margin:0}iframe{border:none}</style>'+'hong-thiep-premium trau-cau ao-dai-premium'.split(' ').map(id=>'<iframe width="390" height="844" src="http://127.0.0.1:'+46366+'/demo/'+id+'/?tier=standard"></iframe>').join(''))
+ await p.setContent('<style>body{display:flex;margin:0}iframe{border:none}</style>'+'hong-thiep-premium trau-cau-premium ao-dai-premium'.split(' ').map(id=>'<iframe width="390" height="844" src="http://127.0.0.1:'+46366+'/demo/'+id+'/?tier=standard"></iframe>').join(''))
  const frames=p.frames().slice(1)
  await Promise.all(frames.map(f=>f.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img:not([data-sh=qr])').forEach(i=>i.loading='eager')})))
  for(let i=0;i<298;i++){
