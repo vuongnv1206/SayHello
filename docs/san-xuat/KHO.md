@@ -10,5 +10,10 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 ## Mở thiệp và tương tác
 
-- [Exhibit case 2](https://xitie.co/demo/exhibit/?to=An&case=2) · [M14](../../packages/themes/exhibit/basic/theme.js). Giữ nguyên ảnh thật ở bên dưới suốt quá trình mở. Canh tấm phủ theo chiều cao nhãn sau khi font tải xong. Chạm để rơi, bỏ qua để xem ngay. Dùng [CSS](../../packages/themes/exhibit/basic/theme.css) riêng cho chất liệu vải.
-- Vé mời M14 · Đường răng cưa báo trước vị trí tách. Chạm cuống, xoay quanh góc rồi rơi, đưa focus tới biểu mẫu. Khi giảm chuyển động giữ liên kết trực tiếp. Thử cả bàn phím và tắt hiệu ứng trong lúc xé. Chưa tổng quát hóa chuyển động vật liệu.
+- [Exhibit case 2](https://xitie.co/demo/exhibit/?to=An&case=2) · [M14](../../packages/themes/exhibit/basic/theme.js). Giữ nguyên ảnh thật ở bên dưới suốt quá trình mở. Canh tấm phủ theo chiều cao nhãn sau khi font tải xong. Chạm để rơi, bỏ qua để xem ngay. Dùng Canvas vẽ thớ vải, tách chuyển động của hai góc và gấu vải. CSS điều khiển bóng và độ sáng. Thử cả khung ngang lẫn dọc.
+- [Vé hồi âm M14](../../packages/themes/exhibit/basic/theme.js) · Tách thao tác khám phá, lựa chọn và gửi. Xé chỉ hé hai lựa chọn ngay trong kích thước cuống. Lựa chọn mở hộp thoại dùng chính form bên dưới. Đóng trả form về chỗ cũ, bảo toàn nội dung. Không cuộn hay gửi tự động. Khi tắt hiệu ứng hiện lựa chọn ngay. Chỉ giữ tương tác xé vé trong Exhibit.
+## Tường ảnh theo cuộn dọc
+
+- Học từ [Exhibit case 2](https://xitie.co/demo/exhibit/?to=An&case=2), dùng đầu tiên tại [M14](../../packages/themes/exhibit/basic/theme.js). Đã thử Chrome 1440 × 900. Mở album, cuộn xuôi và ngược, chọn ảnh và đóng, tắt rồi bật ✦.
+- [pinGallery](../../packages/engine/src/canh-cuon.js) dùng canhCuon. Truyền ngữ cảnh, cảnh, dải chứa các figure và điều kiện media. Bề rộng dư quyết định quãng đường ghim. CSS của theme đặt khung sticky khi có sh-gallery-pinned, dịch dải theo âm của --travel nhân --cuon. Không chặn bánh xe, không nhân bản ảnh. Khi gỡ cảnh gọi hàm dọn dẹp trả về nếu có.
+- Cách chọn tỷ lệ khung và bố trí nhãn thuộc từng thiết kế. Exhibit đặt tên phòng theo trục đứng, xen ảnh đơn lớn với hai khung nhỏ. Điện thoại xếp dọc. Màn hình rộng ở chế độ tĩnh dùng lưới. Luôn có bố cục đọc được khi không ghim.

@@ -78,7 +78,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/hiyori-b/README.md) |
 | 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/heritage/README.md) |
 | 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
-| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ✓ | ~ | — | — | [Bìa, vé, album 12 ảnh](../packages/themes/exhibit/README.md) · Tiếp tục kiểm nội dung sau album và dữ liệu thực |
+| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ✓ | ~ | — | — | [Bìa Canvas, vé tại chỗ, tường ảnh desktop](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn kiểm dữ liệu thật và thiết bị |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ~ | ~ | ~ | — | — | [Hồ sơ và phần thân](../packages/themes/botanical-pressed-wildflower/README.md) · Chờ xem bản chạy |
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | — | — | — | — | — | Chưa dựng |
 | 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | — | — | — | — | — | Chưa dựng |

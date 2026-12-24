@@ -17,7 +17,7 @@ export { touchFx, TOUCH_SHAPES } from './touch.js';
 export { depth25d } from './depth25d.js';
 export { foilFx } from './foil.js';
 export { anhSang, LIGHT_TONES } from './light.js';
-export { canhCuon } from './canh-cuon.js';
+export { canhCuon, pinGallery } from './canh-cuon.js';
 export { noiCanh } from './handoff.js';
 export { bindFilmstrip, enableDragScroll } from './client/filmstrip.js';
 export { renderDocument } from './render.js';

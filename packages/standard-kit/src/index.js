@@ -120,6 +120,7 @@ import exhibit from '../../themes/exhibit/basic/theme.js';
 const exhibitSample = sampleWedding();
 release(exhibit,'lich-ban',exhibit.tagline,{
   ...exhibitSample.images,
+  captions:['','','','','Lối ra biển','Nắng trên vai','Người đứng đợi','Cánh buồm xa','Dưới những dây đèn','Chiều bên hồ','Góc cửa sổ','Khi mặt trời lặn'],
   album:[...[1,2,4,5].map(n=>`/_e/themes/gio-lanh/images/sunrise/anh${n}.jpg`),...exhibitSample.images.album],
 });
 Object.assign(STANDARD_DEMOS.exhibit,{

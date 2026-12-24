@@ -6,13 +6,13 @@ Mã công khai `exhibit`. Hạng kỹ thuật tạm `basic`; chủ dự án đã
 
 ## Trạng thái và phạm vi
 
-Đã dựng bản Việt theo phương án đã duyệt, tạm đặt Standard. [Demo](http://127.0.0.1:4328/demo/exhibit/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=exhibit). Chưa nghiệm thu toàn trình.
+Đã dựng bản Việt theo phương án đã duyệt, tạm đặt Standard. [Demo](http://127.0.0.1:4331/demo/exhibit/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=exhibit). Chưa nghiệm thu toàn trình.
 
 Đôi cưới phù hợp: muốn từng ảnh được ngắm riêng như tác phẩm trong một phòng ảnh, thích giấy sáng và chữ tiết chế. Đây là giả thuyết sản phẩm, chưa có phỏng vấn người mua. Khách cần đọc tên, ngày giờ, địa điểm và tới hồi âm ngay, không phải xem hết ảnh trước.
 
 ## Quan sát nguồn
 
-**24/12/2026 · [Case 2](https://xitie.co/demo/exhibit/?to=An&case=2)**. Chọn làm đối chiếu chính cho bản này vì có thể thử mở thường và xé vé. Chrome mô phỏng 390 × 844. Chạm giữa vải, tấm phủ rủ xuống rồi rơi khỏi khung, tên và ảnh giữ nguyên vị trí. Vé có cuống tách xuống dưới. Chuyện có ảnh theo mốc, tiếp tới khung lớn có số và chú thích rồi cặp lệch trục. Không gửi biểu mẫu. Chưa đo chính xác thời gian nguồn. Lớp vải CSS chỉ mô phỏng nếp rủ. Lối tắt lịch và hồi âm trên bìa là phần Việt hóa.
+**24/12/2026 · [Case 2](https://xitie.co/demo/exhibit/?to=An&case=2)**. Chọn làm đối chiếu chính cho bản này vì có thể thử mở thường và xé vé. Chrome mô phỏng 390 × 844. Chạm giữa vải, tấm phủ rủ xuống rồi rơi khỏi khung, tên và ảnh giữ nguyên vị trí. Vé có cuống tách xuống dưới. Chuyện có ảnh theo mốc, tiếp tới khung lớn có số và chú thích rồi cặp lệch trục. Không gửi biểu mẫu. Chưa đo chính xác thời gian nguồn. Vải dựng bằng Canvas và CSS, chỉ mô phỏng nếp rủ. Lối tắt lịch và hồi âm trên bìa là phần Việt hóa.
 
 **Case 3 · Khảo sát trước đó.**
 
@@ -30,9 +30,9 @@ Mở bằng trình duyệt in-app desktop, đầu vào `?to=An`; nguồn tự ch
 | Cảnh | Giữ từ nguồn | Việt hóa và dữ liệu | Thiếu dữ liệu / chuyển động tắt |
 |---|---|---|---|
 | Bìa | Tên và ngày, vải phủ ảnh | Chạm bất kỳ trên tấm phủ, bỏ qua, lối tắt lịch và hồi âm | Vải rơi 950 ms, kết thúc bìa 1050 ms. Bỏ qua, lite và tắt hiệu ứng mở ngay |
-| Lời mời | Khung ảnh và vé | Xé cuống trong 440 ms rồi tới RSVP, báo hỷ tới lịch | Không ảnh thì bỏ khung. Tắt chuyển động dùng liên kết |
+| Lời mời | Khung ảnh và vé | Xé cuống trong 440 ms để lộ hai lựa chọn tại chỗ. Chọn mới mở hộp thoại. Báo hỷ có lối tới lịch | Không ảnh thì bỏ khung. Tắt chuyển động vẫn xé được ngay |
 | Chuyện và hai họ | Trục mốc nhỏ, nét phân cách và chữ serif | Chỉ dựng chuyện khi khách cung cấp; hai họ theo thứ tự khách nhập | Bỏ chuyện rỗng; không tạo niên biểu hoặc lời kể thay đôi cưới |
-| Ảnh | Hai ảnh lớn rồi cặp lệch trục | Ảnh vượt tám chia theo mốc chuyện, phần còn lại giữ trên tường. Lightbox chung | Ảnh cuối lẻ mở rộng, thiếu chú thích vẫn giữ số, không ảnh bỏ cảnh |
+| Ảnh | Tường ngang khi rộng, ảnh đơn và cặp lệch trục khi hẹp | Ảnh vượt tám chia theo mốc chuyện, phần còn lại giữ trên tường. Lightbox chung | Ảnh cuối lẻ mở rộng, thiếu chú thích vẫn giữ số, không ảnh bỏ cảnh |
 | Lịch và địa điểm | Tờ lịch tháng, lịch trình hàng mảnh | Mỗi lễ có ngày, giờ, ngày âm và liên kết bản đồ thật; lọc nhóm khách | Không gộp các lễ khác tháng vào một lịch sai; không bịa tuyến đường |
 | Hồi âm tới kết | Vé hồi âm và tờ danh sách khách cuối trang | Form, mừng cưới, lời chúc theo dữ liệu và loại thiệp; lời chúc trình bày như sổ khách | Không bổ sung ký tay/keepsake đã loại; QR tách nền; báo hỷ không hiện lời mời tham dự sai ngữ cảnh |
 
@@ -52,8 +52,15 @@ Kiểm 320/390/1440 px, tên dài, ảnh ngang/dọc/sáng/tối, nhiều lễ k
 
 Đã chụp bìa và toàn trang ở 320, 390 và 1440 px trong test-results/phase2. Chromium đã thử tên dài, mở bằng Enter, chọn ảnh thứ ba và đóng trình xem bằng Escape ở cả ba kích thước. Demo dùng tranh chung trong dự án và để nhạc trống. Video 390 px không âm thanh nằm cạnh ảnh toàn trang. Các bài kiểm tra render, registry, lint và build đạt. Cần thử thêm thiết bị thật và luồng lưu qua tài khoản thực tế.
 
-## Kiểm bản mở tại chỗ và tường ảnh
+## Kiểm bản trước khi tách bố cục desktop
 
-Chrome 320 × 568, 390 × 844, 1440 × 900 không tràn ngang, 4 ảnh chuyện và 8 ảnh tường, xé vé chuyển focus tới RSVP. 390 px đã thử mở lớn, chuyển và đóng ảnh, bỏ qua, lịch nhanh, lite, giảm chuyển động và ghi video cục bộ trong test-results/ex-video. Kiểm tra hợp đồng với 0 đến 17 ảnh ở các mốc đại diện. Chưa chấm điểm.
+Chrome 320 × 568, 390 × 844, 1440 × 900 không tràn ngang, 4 ảnh chuyện và 8 ảnh tường, bản cũ xé vé chuyển focus tới RSVP (đã thay). 390 px đã thử mở lớn, chuyển và đóng ảnh, bỏ qua, lịch nhanh, lite, giảm chuyển động và ghi video cục bộ trong test-results/ex-video. Kiểm tra hợp đồng với 0 đến 17 ảnh ở các mốc đại diện. Chưa chấm điểm.
 
 Còn đối chiếu nửa sau case 2, thử thêm ảnh thật được phép dùng, tên dài, đổi mẫu và lưu, đo chuyển động và kiểm Safari, Zalo. Demo hiện dùng tranh có sẵn. Không gắn nhãn đã duyệt.
+## Bố cục desktop và hồi âm tại chỗ
+
+Đối chiếu case 2 ở 1440 × 900. Quan sát sau khi mở xong, vé xuất hiện bên phải ảnh. Vải buông xuống, bóng lệch phải, tường kết thúc ở khoảng 90% chiều cao. Bốn mốc chuyện nằm ngang. Cuộn dọc đưa cả dãy tranh đi ngang, sau tác phẩm cuối trở về cuộn trang qua phần lịch hai cột. Xé tách cuống và hiện hai lựa chọn ngay chỗ cũ trên cả desktop và điện thoại.
+
+Bản Việt giữ tên viết ngang cho dễ đọc dấu, hai lối tắt, và đặt form hiện có vào hộp thoại sau khi chọn. Đây là cách triển khai của SayHello. Không gửi dữ liệu khi xé hoặc chọn. Từ 960 × 560 trở lên dùng [pinGallery](../../../docs/san-xuat/KHO.md) khi đủ ảnh và bật chuyển động. Ảnh demo có chú thích riêng. Ghi hình cục bộ ở test-results/exhibit-wide, không đưa video vào Git.
+
+Chrome desktop đã thử cuộn đến cuối và trở lại, phóng to rồi Escape trả focus về ảnh, ✦ và lite. Đóng hộp thoại, đổi lựa chọn và mở lại giữ nội dung tên. Chưa gửi biểu mẫu, chưa kiểm chứng trên Safari, Zalo hoặc máy khách. Nếp vải và nhịp rơi là mô phỏng, chưa xác nhận trùng khớp. Chưa duyệt phát hành.

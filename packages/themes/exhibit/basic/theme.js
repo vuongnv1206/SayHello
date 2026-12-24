@@ -1,4 +1,4 @@
-import {defineTheme,html,br,parts,calendar,countdown,reveal} from '@sayhello/engine';
+import {defineTheme,html,br,parts,calendar,countdown,reveal,pinGallery} from '@sayhello/engine';
 import {ngayDu,gioCua,renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
 export function photographs(c) {
@@ -23,26 +23,94 @@ function memories(c) {
       <h3>${s.title}</h3><p>${br(s.text)}</p>
     </article>`)}</div>`;
 }
-const title=c=>c.texts.ceremony || 'Trân trọng kính mời';
 function cover(c) {
   return html`<div class="ex-wall">
-    <button type="button" data-open data-ritual><span class="ex-cloth"></span><span class="ex-open-label">Chạm để mở màn</span></button>
+    <button type="button" data-open data-ritual><canvas class="ex-cloth" aria-hidden="true"></canvas><span class="ex-open-label">Chạm để mở màn</span></button>
     <button class="ex-skip" type="button" data-skip>Bỏ qua</button>
     <div class="ex-shortcuts"><button type="button" data-go="su-kien">Lịch &amp; địa điểm</button>
       ${c.has('rsvp')?html`<button type="button" data-go="rsvp">Hồi âm</button>`:''}
     </div></div>`;
 }
+// A continuous weave with uneven pleats and a lifted lower corner.
+function paintCloth(canvas,w,h) {
+  const ctx=canvas.getContext('2d');
+  if (!ctx || !w || !h) return;
+  if (canvas.width===Math.ceil(w*1.5) && canvas.height===Math.ceil(h*1.5)) return;
+  canvas.width=Math.ceil(w*1.5);
+  canvas.height=Math.ceil(h*1.5);
+  const grain=ctx.createImageData(canvas.width,canvas.height);
+  let seed=42;
+  for(let x=0;x<canvas.width;x++) {
+    const u=x/canvas.width;
+    for(let y=0;y<canvas.height;y++) {
+      const v=y/canvas.height;
+      const edge=u+Math.pow(v,4)*(.08*u+.013*Math.sin(15*u));
+      if (edge>1 || v<.009+.004*Math.sin(28*u)+.003*Math.cos(51*u) ||
+          v>.99-.08*Math.pow(u,8)+.004*Math.sin(18*u)) continue;
+      const i=4*(y*canvas.width+x);
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const weave=(seed/4294967296-.5)*19+2*Math.cos(y*2.4)+Math.cos(x*2);
+      const fold=28*edge+1.1*Math.sin(9*edge+v)+.5*Math.cos(16*edge);
+      const light=224+weave+7*Math.sin(fold)-4*Math.cos(2*fold)-7*Math.pow(u,3)+6*v;
+      grain.data[i]=light;
+      grain.data[i+1]=light-8;
+      grain.data[i+2]=light-20;
+      grain.data[i+3]=255;
+    }
+  }
+  ctx.putImageData(grain,0,0);
+}
+
+// Draw the cloth in strips so that the two corners release at different
+// times and the hem bunches up before falling below the picture.
+function dropCloth(canvas) {
+  const ctx=canvas.getContext('2d');
+  if (!ctx) return;
+  const sheet=document.createElement('canvas');
+  const w=sheet.width=canvas.width, h=sheet.height=canvas.height;
+  sheet.getContext('2d').drawImage(canvas,0,0);
+  const start=performance.now();
+  function fold(now) {
+    const t=Math.min(1,(now-start)/920);
+    if (canvas.closest('[hidden]') || document.documentElement.dataset.fx==='off') return;
+    ctx.clearRect(0,0,w,h);
+    const strip=Math.ceil(w/100);
+    for (let x=0;x<w;x+=strip) {
+      const u=x/w;
+      const phase=Math.max(0,(t-.13*(1-u))/.87);
+      const top=phase*phase*(.89+.07*Math.cos(5*u));
+      const hem=1-.21*Math.sin(Math.PI*t)+.026*Math.sin(11*u)*Math.sin(Math.PI*t);
+      ctx.drawImage(sheet,x,0,strip,h,x,top*h,strip,Math.max(.01,hem-top)*h);
+    }
+    if(t<1) requestAnimationFrame(fold);
+  }
+  requestAnimationFrame(fold);
+}
+
 function mountCover(el,c) {
-  const heading=document.querySelector('.ex-heading');
-  const align=()=>el.querySelector('.ex-wall').style.setProperty('--label',heading.offsetHeight+'px');
+  const canvas=el.querySelector('canvas');
+  const work=document.querySelector('.ex-hero') || document.querySelector('.ex-ticket');
+  const align=()=>{
+    const box=work.getBoundingClientRect();
+    const pad=Math.min(box.width*.06,32,box.left*.8);
+    const width=box.width+2*pad, height=box.height+3*pad;
+    Object.assign(canvas.style,{left:(box.left-pad)+'px',top:(box.top-pad)+'px',width:width+'px',height:height+'px'});
+    paintCloth(canvas,width,height);
+  };
   align();
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(align):null;
-  observer?.observe(heading);
-  c.on('open',()=>observer?.disconnect());
+  observer?.observe(work);
+  observer?.observe(document.querySelector('.ex-heading'));
+  window.addEventListener('resize',align);
+  c.on('open',()=>{
+    observer?.disconnect();
+    window.removeEventListener('resize',align);
+  });
   el.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if (!button || c.opened) return;
     if (!button.hasAttribute('data-open') || c.effectsOff || c.reduced) el.hidden=true;
+    else dropCloth(canvas);
     c.open();
     const target=button.dataset.go && c.scene(button.dataset.go);
     if (target) {
@@ -54,38 +122,67 @@ function mountCover(el,c) {
 }
 
 function mountTicket(el,c) {
-  const link=el.querySelector('.ex-ticket-stub a');
-  if (!link) return;
-  const stub=link.parentElement;
+  const button=el.querySelector('[data-tear]');
+  if (!button) return;
+  const stub=button.parentElement, choices=stub.querySelector('.ex-answers');
+  const form=c.scene('rsvp')?.querySelector('form[data-sh="rsvp"]');
+  if (!form) return;
+  const dialog=el.querySelector('dialog');
+  const home=form.parentNode, next=form.nextSibling;
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>home.insertBefore(form,next));
+  const showChoices=()=>{
+    const returnFocus=document.activeElement===button;
+    button.hidden=true;
+    choices.hidden=false;
+    if(returnFocus)
+      choices.querySelector('button').focus({preventScroll:true});
+  };
   let tear;
   c.on('effects',({on})=>{if (!on && tear?.playState==='running') tear.finish();});
-  link.addEventListener('click',event=>{
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || c.effectsOff || c.reduced) return;
-    const target=c.scene(link.hash.slice(1));
-    if (!target || !stub.animate) return;
-    event.preventDefault();
-    if (stub.getAnimations().length) return;
-    tear=stub.animate([
+  button.addEventListener('click',()=>{
+    if (tear) return;
+    if (c.effectsOff || c.reduced || !button.animate) return showChoices();
+    tear=button.animate([
       {transform:'none'}, {transform:'translate(5px,4px) rotate(5deg)',offset:.4},
       {transform:'translate(7px,54%) rotate(8deg)',opacity:0}
     ],{duration:440,easing:'ease-in'});
-    tear.onfinish=()=>{
-      target.tabIndex=-1;
-      target.focus({preventScroll:true});
-      target.scrollIntoView();
-    };
+    tear.onfinish=showChoices;
+  });
+  choices.addEventListener('click',event=>{
+    const answer=event.target.closest('[data-answer]');
+    if (!answer || dialog.open) return;
+    const radio=form.elements.attend;
+    if (radio && !form.classList.contains('is-closed')) {
+      radio.value=answer.dataset.answer;
+      form.querySelector('[name=attend]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    dialog.append(form);
+    dialog.showModal();
   });
 }
 function ticket(c) {
-  return html`<div class="ex-ticket"><div class="ex-ticket-copy"><p>${title(c)}</p><p>Kính mời ${c.guest()}</p>${c.texts.letter?html`<p>${br(c.texts.letter)}</p>`:''}${c.events.map((e,i)=>html`<div class="ex-ticket-event" data-ev="${i}"><p>${gioCua(e.date)} · ${e.venue}</p></div>`)}</div><div class="ex-ticket-stub"><span>${parts(c.main?.date)?.dd || ''}<i>${parts(c.main?.date)?.mm || ''}</i></span>${c.has('rsvp')?html`<a href="#rsvp">Xé vé hồi âm</a>`:html`<a href="#su-kien">Xem ngày</a>`}</div></div>`;
+  const date=parts(c.main?.date);
+  return html`<div class="ex-ticket">
+    <div class="ex-ticket-copy"><p>Vé mời <small>№ ${date?.dd}${date?.mm}</small></p><p>Kính mời ${c.guest()}</p>
+    ${c.texts.letter?html`<p>${br(c.texts.letter)}</p>`:''}
+    ${c.events.map((e,i)=>html`<div class="ex-ticket-event" data-ev="${i}"><p>${gioCua(e.date)} · ${e.venue}</p></div>`)}</div>
+    <div class="ex-ticket-stub">${c.has('rsvp')?html`
+      <button type="button" data-tear aria-label="Xé vé để xem lựa chọn hồi âm"><span>${date?.dd}.${date?.mm}</span><span>Xé vé</span></button>
+      <div class="ex-answers" hidden><button type="button" data-answer="Có">Sẽ đến</button><button type="button" data-answer="Không">Vắng mặt</button></div>
+    `:html`<a href="#su-kien">Xem ngày</a>`}</div>
+    </div>${c.has('rsvp')?html`<dialog class="ex-reply" aria-label="Hồi âm"><button type="button">Đóng</button><h2>Hồi âm</h2></dialog>`:''}`;
 }
 function introduction(c) {
   const {hero}=photographs(c);
-  return html`<header class="ex-heading"><h1>${c.names.first} <em>&amp;</em> ${c.names.second}</h1>${c.main?html`<time>${ngayDu(parts(c.main.date))}</time>`:""}</header>${hero?html`<figure class="ex-hero ex-frame"><img src="${hero}" alt="${c.names.pair}" width="900" height="1120" fetchpriority="high"></figure>`:''}${ticket(c)}${c.has('countdown')?countdown(c):''}`;
+  return html`<header class="ex-heading"><h1><span>${c.names.first}</span> <em>&amp;</em> <span>${c.names.second}</span></h1>${c.main?html`<time>${ngayDu(parts(c.main.date))}</time>`:""}</header>${hero?html`<figure class="ex-hero ex-frame"><img src="${hero}" alt="${c.names.pair}" width="900" height="1120" fetchpriority="high"></figure>`:''}${ticket(c)}${c.has('countdown')?countdown(c):''}`;
 }
 function gallery(c) {
   const {wall:album}=exhibition(c);
-  return html`<h2>Ảnh cưới</h2><div data-album-layout="editorial"><div class="ex-gallery">${album.map(({src,caption},i)=>html`<figure><div class="ex-frame"><img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy" width="900" height="1000"></div>${album.length>1||caption?html`<figcaption>${album.length>1?html`<span>${String(i+1).padStart(2,'0')}</span>`:''}${caption}</figcaption>`:''}</figure>`)}</div></div>`;
+  return html`<div class="ex-room" data-album-layout="editorial"><div class="ex-track"><h2>Ảnh cưới</h2><div class="ex-gallery">${album.map(({src,caption},i)=>html`<figure><div class="ex-frame"><img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy" width="900" height="1000"></div>${album.length>1||caption?html`<figcaption>${album.length>1?html`<span>${String(i+1).padStart(2,'0')}</span>`:''}${caption}</figcaption>`:''}</figure>`)}</div></div></div>`;
+}
+function mountGallery(el,c) {
+  return pinGallery(c,el,el.querySelector('.ex-track'),'(min-width: 960px) and (min-height: 560px)');
 }
 function calendars(c) {
   // Share a calendar only for the same ceremony date; group filtering still applies.
@@ -106,9 +203,9 @@ export default defineTheme({
   ...CARD_VARIANTS,
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount:mountCover},
-    {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:introduction,mount:mountTicket,motion:{standard(el,c){reveal(c,'.theme-exhibit .ex-timeline article, .theme-exhibit .ex-gallery figure',{step:65});}}},
+    {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:introduction,mount:mountTicket,motion:{standard(el,c){reveal(c,'.theme-exhibit .ex-timeline article',{step:65});}}},
     {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:memories},
-    {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photographs(c).album.length>0,render:gallery},
+    {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photographs(c).album.length>0,render:gallery,mount:mountGallery},
     {id:'su-kien',label:'Lịch cưới',provides:['when','where','map'],render:c=>html`<h2>${c.texts.ceremony||'Lịch cưới'}</h2>${calendars(c)}${renderEvents(c,'ex')}${renderFamilies(c,'ex')}`},
     {id:'rsvp',label:'Xác nhận tham dự',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Xác nhận tham dự</h2>${renderRsvpBlock(c,'ex')}`},
     {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'ex')}`},

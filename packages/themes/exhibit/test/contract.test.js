@@ -58,3 +58,14 @@ test('Exhibit keeps every frame on the wall or timeline, including albums over e
     assert.match(doc,/data-skip/);
   }
 });
+
+test('Exhibit: tear reveals choices, no jump or second RSVP form',()=>{
+  const page=render(demo);
+  assert.match(page,/data-tear/);
+  assert.match(page,/class="ex-answers" hidden/);
+  assert.match(page,/data-answer="Có"/);
+  assert.match(page,/data-answer="Không"/);
+  assert.doesNotMatch(page.split('class="ex-ticket-stub"')[1].split('</div>')[0],/href="#rsvp"/);
+  assert.equal((page.match(/<form[^>]*data-sh="rsvp"/g)||[]).length,1);
+  assert.doesNotMatch(render({...demo,kind:'bao-hy'}),/data-tear/);
+});
