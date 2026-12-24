@@ -186,3 +186,24 @@ export function renderGiftBlock(ctx, cls) {
     </div>
   `;
 }
+
+// Keep validation, entered values and submission on the one original form.
+export function bindReplyDialog(el,c,choices) {
+  const form=c.scene('rsvp')?.querySelector('form[data-sh="rsvp"]');
+  if (!form) return;
+  const dialog=el.querySelector('dialog');
+  const home=form.parentNode, next=form.nextSibling;
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>home.insertBefore(form,next));
+  choices.addEventListener('click',event=>{
+    const answer=event.target.closest('[data-answer]');
+    if (!answer || dialog.open) return;
+    const radio=form.elements.attend;
+    if (radio && !form.classList.contains('is-closed')) {
+      radio.value=answer.dataset.answer;
+      form.querySelector('[name=attend]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    dialog.append(form);
+    dialog.showModal();
+  });
+}

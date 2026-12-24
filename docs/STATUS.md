@@ -2,7 +2,7 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
-**Đang làm M14 Exhibit → M21 Botanical → M01 VOWS → M02 Hiyori B → M03 Heritage → M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
+**Đã chốt M14 Exhibit. M21 Botanical chờ duyệt bản chạy. Kế tiếp M01 VOWS → M02 Hiyori B → M03 Heritage → M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
 ## Chuẩn hóa trên main · 24/12/2026
 
@@ -78,8 +78,8 @@ git rev-list --left-right --count HEAD...origin/main
 | 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/hiyori-b/README.md) |
 | 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/heritage/README.md) |
 | 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
-| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
-| 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ~ | ~ | ~ | — | — | [Hồ sơ và phần thân](../packages/themes/botanical-pressed-wildflower/README.md) · Chờ xem bản chạy |
+| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
+| 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Chờ duyệt và thử thiết bị thật |
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | — | — | — | — | — | Chưa dựng |
 | 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |

@@ -1,5 +1,5 @@
 import {defineTheme,html,br,parts,countdown,reveal,pinGallery} from '@sayhello/engine';
-import {ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
+import {bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
 import {contacts,mountPaperChoice,schedule,tips,note,mountNote} from './visit.js';
 
@@ -171,12 +171,7 @@ function mountTicket(el,c) {
   const button=el.querySelector('[data-tear]');
   if (!button) return;
   const stub=button.parentElement, choices=stub.querySelector('.ex-answers');
-  const form=c.scene('rsvp')?.querySelector('form[data-sh="rsvp"]');
-  if (!form) return;
-  const dialog=el.querySelector('dialog');
-  const home=form.parentNode, next=form.nextSibling;
-  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>home.insertBefore(form,next));
+  bindReplyDialog(el,c,choices);
   const showChoices=()=>{
     const returnFocus=document.activeElement===button;
     button.hidden=true;
@@ -194,17 +189,6 @@ function mountTicket(el,c) {
       {transform:'translate(7px,54%) rotate(8deg)',opacity:0}
     ],{duration:440,easing:'ease-in'});
     tear.onfinish=showChoices;
-  });
-  choices.addEventListener('click',event=>{
-    const answer=event.target.closest('[data-answer]');
-    if (!answer || dialog.open) return;
-    const radio=form.elements.attend;
-    if (radio && !form.classList.contains('is-closed')) {
-      radio.value=answer.dataset.answer;
-      form.querySelector('[name=attend]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
-    }
-    dialog.append(form);
-    dialog.showModal();
   });
 }
 function ticket(c) {

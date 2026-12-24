@@ -136,5 +136,7 @@ const botanicalSample = sampleWedding();
 release(botanical,'lich-ban',botanical.tagline,{...botanicalSample.images});
 Object.assign(STANDARD_DEMOS[botanical.id],{
   music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+  stays:'Ở gần nơi tổ chức | Nếu muốn về phòng sau tiệc chỉ vài phút đi bộ, bạn có thể chọn chỗ nghỉ quanh phố Lý Thường Kiệt.\nỞ gần hồ Hoàn Kiếm | Phù hợp nếu bạn ở lại Hà Nội thêm một ngày để dạo phố.\nĐi cùng gia đình | Khi đặt phòng, bạn nhớ hỏi trước về giường phụ và giờ nhận phòng.',
+  travel:'Đường đến buổi tiệc | Hãy chọn đúng địa chỉ của buổi lễ bạn tham dự ở phần lịch cưới.\nNếu đi ô tô | Bạn có thể hỏi lễ tân về chỗ gửi xe khi đến sảnh.',
   events:botanicalSample.events,date:botanicalSample.date,story:[],
 });

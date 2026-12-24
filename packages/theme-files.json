@@ -4,6 +4,7 @@
   "themes/exhibit/theme.css": "themes/exhibit/basic/theme.css",
   "standard-kit/src/editions/botanical-pressed-wildflower.js": "themes/botanical-pressed-wildflower/basic/theme.js",
   "themes/botanical-pressed-wildflower/theme.css": "themes/botanical-pressed-wildflower/basic/theme.css",
+  "themes/botanical-pressed-wildflower/stationery.js": "themes/botanical-pressed-wildflower/basic/stationery.js",
   "themes/botanical-pressed-wildflower/art.js": "themes/botanical-pressed-wildflower/basic/art.js",
   "themes/gio-lanh/theme.js": "themes/gio-lanh/premium/theme.js",
   "themes/gio-lanh/theme.css": "themes/gio-lanh/premium/theme.css",

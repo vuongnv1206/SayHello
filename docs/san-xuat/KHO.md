@@ -10,6 +10,10 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 ## Mở thiệp và tương tác
 
+- [Botanical · Paperless Post 48839](../../packages/themes/botanical-pressed-wildflower/README.md) · [Mã](../../packages/themes/botanical-pressed-wildflower/basic/stationery.js). Để cùng một tờ thiệp trong thân trang, chỉ dùng lớp mở để nhận chạm. Phong bì tách nắp, lót và túi để giấy đi ra trước khi xoay. Có thể thay màu giấy, hình in, góc xoay và thời gian. Khi giảm chuyển động hoặc bỏ qua, dừng hẹn giờ và giữ mặt thiệp đứng yên. Thử phát lại ở cả ba cỡ Chrome.
+- [Hộp hồi âm dùng chung](../../packages/standard-kit/src/helpers.js) · bindReplyDialog từ Exhibit, áp dụng thêm ở Botanical. Nút có data-answer chọn radio rồi đưa cùng form vào dialog. Đóng trả về vị trí cũ. Thử nhập tên, đóng, đổi lựa chọn và kiểm tên còn nguyên. Chưa thử gửi thật.
+- [Thẻ lưu trú Botanical](../../packages/themes/botanical-pressed-wildflower/basic/stationery.js) · Tách khung cuộn khỏi chấm chọn, chừa lề cho mép thẻ tiếp theo. Đổi bố cục minh họa theo chiều rộng. Một mục bỏ chấm, không dữ liệu bỏ cả cảnh. Lite cuộn tức thì. Đã thử chọn thẻ thứ hai trên Chrome 320, 390 và 1440 px.
+
 - [Exhibit case 2](https://xitie.co/demo/exhibit/?to=An&case=2) · [M14](../../packages/themes/exhibit/basic/theme.js). Giữ nguyên ảnh thật ở bên dưới suốt quá trình mở. Canh tấm phủ theo chiều cao nhãn sau khi font tải xong. Chạm để rơi, bỏ qua để xem ngay. Dùng Canvas vẽ thớ vải, tách chuyển động của hai góc và gấu vải. CSS điều khiển bóng và độ sáng. Thử cả khung ngang lẫn dọc.
 - [Vé hồi âm M14](../../packages/themes/exhibit/basic/theme.js) · Tách thao tác khám phá, lựa chọn và gửi. Xé chỉ hé hai lựa chọn ngay trong kích thước cuống. Lựa chọn mở hộp thoại dùng chính form bên dưới. Đóng trả form về chỗ cũ, bảo toàn nội dung. Không cuộn hay gửi tự động. Khi tắt hiệu ứng hiện lựa chọn ngay. Chỉ giữ tương tác xé vé trong Exhibit.
 ## Tường ảnh theo cuộn dọc

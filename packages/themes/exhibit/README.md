@@ -81,3 +81,7 @@ Chrome desktop đã thử cuộn đến cuối và trở lại, phóng to rồi 
 Đã lưu hai video không âm thanh bên ngoài Git tại test-results/exhibit-end, Chrome 1280 × 800 và mô phỏng 390 × 844. Kiểm 320 px với lite, 390 px với giảm chuyển động, 1440 px với ✦. Đã kiểm nút mở giấy VOWS sau khi tách mã. Chưa chấm điểm toàn trình hoặc duyệt phát hành.
 
 Trên bản build local, trình tạo hiện tùy chọn thiệp giấy, liên hệ và lời nhắn. POST /api/xem-thu với tên Việt dài ở vòng Exhibit → VOWS → Exhibit trả 200 cả ba lần. Trường riêng biến mất ở VOWS và trở lại tại Exhibit. Đây là phép thử dựng xem trước, chưa kiểm lưu cơ sở dữ liệu.
+
+## Quyết định sản phẩm
+
+Chủ dự án đã chốt thiết kế M14 với lịch cũ và liên kết bản đồ ngoài. Duyệt mỹ thuật độc lập với kiểm chứng phát hành.
