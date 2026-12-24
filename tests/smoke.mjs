@@ -1,3 +1,6 @@
+import { resolveOrStartServers } from './e2e/lib/servers.mjs';
+import { runPool } from './e2e/lib/pool.mjs';
+import { assertFiveSecondDiscoverability, instantScrollTo } from './e2e/lib/assertions.mjs';
 // Kiểm tra tự động toàn bộ thiệp trên cả máy tính (1440x900) và điện thoại (390x844),
 // ở cả 3 mức chuyển động (cinematic, standard, lite) và phân nhóm khách (?n=).
 //   node tests/smoke.mjs [gốc=http://localhost:3000] [thư mục ảnh chụp]
@@ -8,12 +11,12 @@ import { discoverThemes } from './e2e/lib/registries.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: node tests/smoke.mjs [baseUrl=http://localhost:3000] [shotsDir] [--themes=id,id]');
+  console.log('Usage: node tests/smoke.mjs [baseUrl=http://localhost:3000] [shotsDir] [--themes=id,id] [--mode=start]');
   process.exit(0);
 }
 
 const posArgs = args.filter(a => !a.startsWith('--'));
-const BASE = (posArgs[0] || 'http://localhost:3000').replace(/\/$/, '');
+const externalUrl = (posArgs[0] || 'http://localhost:3000').replace(/\/$/, '');
 const SHOTS = posArgs[1] || '';
 const GUEST = 'Chị Lan';
 
@@ -73,89 +76,6 @@ async function createTrackedContext(browser, vp, tier) {
   });
 
   return { ctx, page, errors };
-}
-
-async function checkFiveSecondDiscoverability(page, demo) {
-  const groom = (demo?.groom?.short || '').toLowerCase();
-  const bride = (demo?.bride?.short || '').toLowerCase();
-  const venueHint = (demo?.events?.[0]?.venue || '').toLowerCase();
-  const cityHint = (demo?.city || '').toLowerCase();
-  const d = demo?.date ? new Date(demo.date) : null;
-  const dateTokens = d && !Number.isNaN(d.getTime())
-    ? [
-        `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`,
-        `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
-        `${d.getDate()}.${d.getMonth() + 1}`,
-        `tháng ${d.getMonth() + 1}`,
-        String(d.getFullYear()),
-      ]
-    : [];
-
-  return page.evaluate(({ g, b, dToks, vHint, cHint }) => {
-    const isVisible = (el, root = null) => {
-      if (!el || el.nodeType !== 1) return false;
-      const elPos = getComputedStyle(el).position;
-      const isCss3dRoot = Boolean(
-        root &&
-        root.nodeType === 1 &&
-        (root.classList.contains('ptl-css') || root.classList.contains('th-css'))
-      );
-      for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
-        if (cur.hasAttribute('hidden')) return false;
-        const isCss3dStageAncestor = Boolean(
-          isCss3dRoot &&
-          !root.contains(cur) &&
-          (cur.classList.contains('ptl-stage') || cur.classList.contains('th-stage'))
-        );
-        if (cur.getAttribute('aria-hidden') === 'true' && !isCss3dStageAncestor) return false;
-        if (cur.classList.contains('sh-gate') && cur.hidden) return false;
-        const cs = getComputedStyle(cur);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.05) return false;
-        if (cur === el || (elPos !== 'fixed' && (cs.overflow === 'hidden' || cs.overflow === 'clip') && cs.display !== 'contents')) {
-          const cr = cur.getBoundingClientRect();
-          if (cr.width <= 0 || cr.height <= 0) return false;
-        }
-      }
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0;
-    };
-    const collectVisibleText = root => {
-      const parts = [];
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const val = node.nodeValue;
-        if (!val || !val.trim()) continue;
-        const parent = node.parentElement;
-        if (!parent || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'OPTION'].includes(parent.tagName)) continue;
-        if (isVisible(parent, root)) parts.push(val);
-      }
-      return parts.join(' ');
-    };
-    const text = [...document.querySelectorAll('.sh-scene, .ptl-css, .th-css, main')]
-      .filter(root => isVisible(root, root))
-      .map(collectVisibleText)
-      .join(' ')
-      .replace(/\s+/g, ' ')
-      .toLowerCase();
-    const hasNames = (!g || text.includes(g)) && (!b || text.includes(b));
-    const hasDate = dToks.length
-      ? dToks.some(t => text.includes(t.toLowerCase()))
-      : /\b20\d{2}\b|\b\d{1,2}[./-]\d{1,2}\b/.test(text);
-    const quickVenueText = (document.querySelector('#sh-quick .sh-quick-events')?.textContent || '').trim();
-    const hasVenue = Boolean(
-      (vHint && text.includes(vHint)) ||
-      (cHint && text.includes(cHint)) ||
-      /địa điểm|tư gia|trung tâm|tiệc cưới|nhà hàng|số \d|phường|quận|lễ vu quy|lễ thành hôn|khách sạn|vườn/i.test(text) ||
-      (quickVenueText.length > 10 && document.querySelectorAll('.sh-scene [data-ev], .sh-scene [href*="maps.google"]').length > 0)
-    );
-    const hasRsvp = Boolean(
-      [...document.querySelectorAll('.sh-scene form[data-sh="rsvp"]')].some(el => isVisible(el)) ||
-      [...document.querySelectorAll('.sh-scene a[href*="rsvp"], .sh-scene a[href="#le-tan"], .sh-scene a[href="#ket-duyen"], .sh-scene a[href="#giu-ghe"]')].some(el => isVisible(el)) ||
-      [...document.querySelectorAll('[data-sh="quick-open"]')].some(el => isVisible(el))
-    );
-    return { hasNames, hasDate, hasVenue, hasRsvp };
-  }, { g: groom, b: bride, dToks: dateTokens, vHint: venueHint, cHint: cityHint });
 }
 
 async function checkSmallText(page, minPx = 13) {
@@ -252,11 +172,13 @@ if (!themes.length) {
   process.exit(1);
 }
 
-const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const server = args.includes('--mode=start') ? await resolveOrStartServers({ mode: 'start' }) : null;
+const BASE = server?.webUrl ?? externalUrl;
 const failures = [];
-
+let browser;
 try {
-  for (const theme of themes) {
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  await runPool(themes, async theme => {
 
     for (const vp of VIEWPORTS) {
       for (const tier of ['cinematic', 'standard', 'lite']) {
@@ -307,15 +229,11 @@ try {
           }
 
           // 5s discoverability check
-          let disc = await checkFiveSecondDiscoverability(page, theme.demo);
-          const discDeadline = Date.now() + 5000;
-          while ((!disc.hasNames || !disc.hasDate || !disc.hasVenue || !disc.hasRsvp) && Date.now() < discDeadline) {
-            await page.waitForTimeout(150);
-            disc = await checkFiveSecondDiscoverability(page, theme.demo);
-          }
-          if (!disc.hasNames || !disc.hasDate || !disc.hasVenue || !disc.hasRsvp) {
-            errors.push(`5s discoverability thiếu: ${JSON.stringify(disc)}`);
-          }
+          const {kind, groom, bride, date, city, events} = theme.demo;
+          await assertFiveSecondDiscoverability(page, {
+            kind, groomShort:groom?.short, brideShort:bride?.short, date, city,
+            venue:events?.[0]?.venue, label:theme.id,
+          }).catch(error => errors.push(error.message));
 
           // Cuộn toàn trang
           const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0));
@@ -344,59 +262,61 @@ try {
             errors.push(`vestibular: ${vestIssues.slice(0, 2).join('; ')}`);
           }
 
-          // Quick Info (#sh-quick)
-          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-          await page.waitForTimeout(150);
-          const stillAway = await page.evaluate(() => document.querySelector('.sh-quick-btn')?.classList.contains('is-away'));
-          if (stillAway) {
-            await page.evaluate(() => window.scrollTo({ top: 30, behavior: 'instant' }));
-            await page.waitForTimeout(80);
+          if (kind !== 'bao-hy') {
+            // Quick Info (#sh-quick)
             await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-          }
-          await page.waitForFunction(
-            () => {
-              const qb = document.querySelector('.sh-quick-btn');
-              return !qb || !qb.classList.contains('is-away');
-            },
-            null,
-            { timeout: 3000 }
-          ).catch(() => errors.push('.sh-quick-btn vẫn giữ .is-away'));
-          await page.waitForTimeout(360);
-          const quickBtn = page.locator('[data-sh="quick-open"]').first();
-          await quickBtn.waitFor({ state: 'visible', timeout: 4000 });
-          await quickBtn.click({ timeout: 5000 });
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          const quickEvents = await page.locator('#sh-quick [data-ev]').count();
-          if (quickEvents < 1) errors.push('#sh-quick thiếu danh sách buổi lễ [data-ev]');
+            await page.waitForTimeout(150);
+            const stillAway = await page.evaluate(() => document.querySelector('.sh-quick-btn')?.classList.contains('is-away'));
+            if (stillAway) {
+              await page.evaluate(() => window.scrollTo({ top: 30, behavior: 'instant' }));
+              await page.waitForTimeout(80);
+              await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            }
+            await page.waitForFunction(
+              () => {
+                const qb = document.querySelector('.sh-quick-btn');
+                return !qb || !qb.classList.contains('is-away');
+              },
+              null,
+              { timeout: 3000 }
+            ).catch(() => errors.push('.sh-quick-btn vẫn giữ .is-away'));
+            await page.waitForTimeout(360);
+            const quickBtn = page.locator('[data-sh="quick-open"]').first();
+            await quickBtn.waitFor({ state: 'visible', timeout: 4000 });
+            await quickBtn.click({ timeout: 5000 });
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            const quickEvents = await page.locator('#sh-quick [data-ev]').count();
+            if (quickEvents < 1) errors.push('#sh-quick thiếu danh sách buổi lễ [data-ev]');
 
-          const sceneRsvpCount = await page.locator('.sh-scene form[data-sh="rsvp"]').count();
-          if (sceneRsvpCount > 0) {
-            await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ timeout: 4000 });
-            await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-          }
+            const sceneRsvpCount = await page.locator('.sh-scene form[data-sh="rsvp"]').count();
+            if (sceneRsvpCount > 0) {
+              await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ timeout: 4000 });
+              await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+            }
 
-          // RSVP theo hợp đồng engine
-          const rsvpForm = sceneRsvpCount > 0
-            ? page.locator('.sh-scene form[data-sh="rsvp"]').first()
-            : page.locator('#sh-quick form[data-sh="rsvp"]').first();
-          await rsvpForm.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-          const rsvpName = await rsvpForm.locator('input[name="name"]').inputValue();
-          if (rsvpName !== GUEST) errors.push(`ô tên RSVP là "${rsvpName}" != "${GUEST}"`);
-          await rsvpForm.locator('[type="submit"]').click({ timeout: 5000 });
-          await page.waitForFunction(
-            sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
-            sceneRsvpCount > 0 ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
-            { timeout: 6000 }
-          ).catch(() => errors.push('gửi RSVP không hiện "Cảm ơn"'));
+            // RSVP theo hợp đồng engine
+            const rsvpForm = sceneRsvpCount > 0
+              ? page.locator('.sh-scene form[data-sh="rsvp"]').first()
+              : page.locator('#sh-quick form[data-sh="rsvp"]').first();
+            await instantScrollTo(rsvpForm);
+            const rsvpName = await rsvpForm.locator('input[name="name"]').inputValue();
+            if (rsvpName !== GUEST) errors.push(`ô tên RSVP là "${rsvpName}" != "${GUEST}"`);
+            await rsvpForm.locator('[type="submit"]').click({ timeout: 5000 });
+            await page.waitForFunction(
+              sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
+              sceneRsvpCount > 0 ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
+              { timeout: 6000 }
+            ).catch(() => errors.push('gửi RSVP không hiện "Cảm ơn"'));
 
-          if (sceneRsvpCount === 0) {
-            await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ timeout: 4000 }).catch(() => {});
+            if (sceneRsvpCount === 0) {
+              await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ timeout: 4000 }).catch(() => {});
+            }
           }
 
           // Lời chúc (nếu mẫu có)
           const wishForm = page.locator('form[data-sh="wish"]').first();
           if (await wishForm.count()) {
-            await wishForm.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await instantScrollTo(wishForm);
             await wishForm.locator('textarea[name="message"]').fill('Chúc hai bạn trăm năm hạnh phúc!');
             await wishForm.locator('[type="submit"]').click({ timeout: 5000 });
             await page.waitForFunction(
@@ -459,7 +379,7 @@ try {
         console.log(`✓ ${label}`);
       }
     }
-  }
+  });
   for (const badPath of ['/demo/toString/', '/demo/__proto__/', '/demo/constructor/', '/demo/valueOf/', '/demo/toString/foo/']) {
     try {
       const r = await fetch(`${BASE}${badPath}`, { redirect: 'follow' });
@@ -473,7 +393,11 @@ try {
     }
   }
 } finally {
-  await browser.close();
+  try {
+    await browser?.close();
+  } finally {
+    await server?.stop();
+  }
 }
 
 if (failures.length) {

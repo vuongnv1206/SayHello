@@ -1,4 +1,4 @@
-@import "../layouts/program.css";
+@import "../../../themes/le-duong/premium/theme.css";
 @import "./shared.css";
 .agenda{max-width:800px}
 .agenda h2{font-style:italic}

@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderDocument } from '@sayhello/engine';
-import solar from '../nhat-quang/theme.js';
-import premium from '../theme.js';
+import solar from '../signature/theme.js';
+import premium from '../premium/theme.js';
 import oldVip from '../vip.js';
 
 const demo = JSON.parse(readFileSync(new URL('../demo.json',import.meta.url),'utf8'));

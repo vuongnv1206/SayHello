@@ -1,0 +1,29 @@
+@import "../../../standard-kit/src/layouts/edition.css";
+.ed-cover {perspective:1400px;padding:16px}
+.ed-front {padding:clamp(22px,5svh,60px) 14px;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px;transform-origin:left;position:relative;overflow:hidden}
+.press-mark {width:84px;height:106px;border-radius:50%;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;display:flex;align-items:center;justify-content:center;font:46px var(--pen);color:var(--sk-accent)}
+.press-mark span+span {margin:23px 0 0 -10px}
+.ed-date {border-block:1px solid var(--rule);padding:9px 0;display:inline-block;font:italic 22px var(--roman)}
+.ed-front button,.ed-page .sh-btn {border-radius:40px}
+.ed-intro .lead {outline:1px solid var(--rule);outline-offset:6px;margin:6px auto 46px}
+.ed-page::before {content:"";display:block;width:min(140px,35%);border-bottom:3px double var(--rule);margin:0 auto 42px}
+.ed-pair .portrait {width:74%}
+.ed-album figure:nth-child(3n+1){grid-column:1/-1}
+.ed-page .sh-form {padding-block:22px;border-block:3px double var(--rule)}
+.ed-end::before {display:none}
+.ed-end .ed-photo {padding:9px;border:1px solid var(--rule)}
+.sh-gate.is-open {animation:unseal .7s both}
+.is-open .ed-front {animation:lift .7s ease-in-out both}
+.is-open .ed-front::after {content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff99,transparent 70%);animation:silk .62s both}
+@keyframes silk {from{translate:80%}to{translate:-80%}}
+@keyframes lift {to{transform:rotateY(-75deg)}}
+@keyframes unseal {55%{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="lite"]) .ed-page .ed-in.sh-hien {animation:imprint .85s both}
+}
+@keyframes imprint {from{opacity:.22;transform:translateY(14px) rotateX(7deg)}to{opacity:1;transform:none}}
+.ed-page:has([data-sh="rsvp"]) .sh-form {padding:28px 18px;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:5px}
+.ed-page:has([data-sh="wish"]) .sh-form {border:0}
+.ed-page .sh-form[data-sh="wish"] textarea {border:0;border-bottom:1px solid var(--rule);background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);line-height:32px;padding-top:0}
+.ed-page .sh-wish {font-family:var(--roman);font-size:22px;padding:24px 0}
+.ed-page .sh-wish::after {content:"";display:block;width:32px;border-bottom:3px double var(--rule);margin:18px auto 0}

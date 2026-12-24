@@ -1,6 +1,6 @@
 # Hoa, vườn và mùa · 60 hướng nghiên cứu
 
-[Kho ý tưởng](kho-y-tuong.md) · [Mốc đối chiếu](../MOC-60.md) · [Phiếu phản biện](../GOC-NHIN-NGUOI-MUA.md)
+[Kho ý tưởng](kho-y-tuong.md) · Mốc đối chiếu (mốc lịch sử) · [Phiếu phản biện](../GOC-NHIN-NGUOI-MUA.md)
 
 Chủ dự án từng chê Linh Lan vì chỉ cần thay cành hoa là đổi được chủ đề. Phép thử ở đây là che hoa đi, đôi cưới có còn chọn cách kể ấy với cùng ảnh và lịch? Khách cần tìm đúng giờ, đường đi và hồi âm ngay.
 
@@ -114,5 +114,5 @@ So **H08, H13, H52** bằng cùng bộ ảnh. H08 thử khả năng tôn ba ản
 
 Thử một ảnh thường, tám ảnh ngang dọc, không ảnh, tên dài, một lễ và hai lễ khác ngày. Thiếu dữ liệu thì bỏ nhánh, ô ảnh, nhãn hoặc mục lục tương ứng. Giữ lời mời, tra giờ, bản đồ và hồi âm theo quyền của khách. Không đòi thêm ảnh, không tự viết chuyện hay mượn ảnh mẫu.
 
-Bỏ bìa, màu, tên và chuyển động, kiểm tra khách còn phân biệt cách xem ảnh, tìm đúng buổi và trở về lời cảm ơn được không. Nếu chỉ còn một chi tiết có ích, đưa vào kho chi tiết. Chưa thử giao diện, thiết bị, mức độ yêu thích hay khả năng tự tạo. Xem tiếp [quy trình](../QUY-TRINH-THIEP.md).
+Bỏ bìa, màu, tên và chuyển động, kiểm tra khách còn phân biệt cách xem ảnh, tìm đúng buổi và trở về lời cảm ơn được không. Nếu chỉ còn một chi tiết có ích, đưa vào kho chi tiết. Chưa thử giao diện, thiết bị, mức độ yêu thích hay khả năng tự tạo. Xem tiếp [quy trình](../THEMES.md).
 

@@ -137,7 +137,7 @@ html[data-motion="lite"] .theme-son-mai .bia-doi { display: none; }
 .theme-son-mai .goi-y {
   position: absolute; z-index: 5; left: 50%; bottom: 14px; translate: -50% 0; white-space: nowrap; pointer-events: none;
   padding: 4px 13px; border-radius: 2px; border: 1px solid rgba(216, 178, 102, .52); background-color: rgba(20, 10, 6, .9);
-  font-size: 12.5px; letter-spacing: .04em; color: var(--nga); transition: opacity .35s;
+  font-size: 13px; letter-spacing: .04em; color: var(--nga); transition: opacity .35s;
 }
 .theme-son-mai :is(.da-cham, .xong) .goi-y { opacity: 0; }
 /* đầu ngón tay gợi động tác mài */

@@ -1,0 +1,96 @@
+# SayHello · Trạng thái và bàn giao
+
+Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
+
+## Chuẩn hóa trên main · 24/12/2026
+
+**Đợt chuẩn hóa được đóng gói để commit và push lên main. Chưa deploy.** [34 chủ đề](../packages/themes/) chứa 40 lựa chọn theo hạng. Xem [quy trình](THEMES.md), [ánh xạ tệp](../packages/theme-files.json) và chạy `npm run themes` sau khi đồng bộ. Giữ ID, URL cũ và nguồn tài sản của Đầm Sen, Sơn Mài, Thập Lý. Các mã M chỉ còn là khóa tra cứu trong đợt 23 mẫu. VOWS, Hiyori B, Heritage và Stitch có hồ sơ và tư liệu tại thư mục chủ đề.
+
+- Mốc ban đầu có 267 bài đạt. Sau chuyển đổi, 327 bài đạt với Node 24.19.0, gồm kiểm tra cấu trúc và các phiên bản. Lint, typecheck, build và kiểm tra liên kết đạt. Manifest không đổi. Giữ đủ 444 đường dẫn xuất bản trước đây và thêm hai tệp. Hai lượt đồng bộ cho nội dung 446 tệp giống nhau.
+- Trên môi trường thử độc lập, API hồi âm đạt 5 bước, luồng cặp đôi 17 bước, quản lý ảnh và khách 8 nhóm. Đã bỏ danh sách ID viết tay thiếu Stitch khỏi phép thử trình tạo.
+- Chrome desktop kiểm 40 demo ở 320, 390 và 1440 px. Bài kiểm tra riêng sau mở bìa với lite và giảm chuyển động đạt 120 trường hợp, gồm thông tin chính và RSVP hoặc điều kiện không có RSVP đối với báo hỷ. Đây là phép thử khả năng tìm thông tin sau mở, chưa đo từ lúc người dùng chạm đường dẫn. Trước đợt sửa lỗi E2E, so sánh ảnh màn hình trước và sau chuyển thư mục ở ba cỡ cho ba bản Giờ Lành, Heritage, VOWS, Hiyori B và Stitch cho 21 cặp giống nhau. Bằng chứng tạm ở test-results/sh-audit trên máy thực hiện.
+- Lượt cuối trên bản build cục bộ với Chrome đạt **761/761 E2E**, gồm 110 trường hợp tương phản, 200 trường hợp chuyển động và 47 hành trình. Smoke đạt **480/480** trên 40 mẫu ở ba kích thước, cộng 5 URL phải trả 404. Báo cáo chi tiết chỉ lưu trên máy chạy, không nằm trong Git, ở `test-results/full/final.json` và `test-results/smoke-final.log`. Đã chạy lại 327 bài, lint, typecheck, build, API, cặp đôi và quản lý ảnh thành công. Xem [lệnh kiểm tra](../README.md).
+- Đã sửa nhãn dưới 13 px, tương phản, khung desktop Hiyori B, chiều cao ảnh Sắc Ảnh và album khi tắt hiệu ứng. Bộ thử mở biểu mẫu thu gọn, phân biệt báo hỷ và kiểm tra nghi thức theo HTML thực tế. Chạy `--mode=start` dùng tài sản từ build để tránh đồng bộ giữa lượt thử. Kiểm tra tương phản tự động dựa vào màu CSS, cần xem lại chữ trên ảnh và nền chuyển sắc bằng mắt.
+- Chưa duyệt mỹ thuật toàn bộ mẫu hoặc xác minh Safari iOS, Zalo trên thiết bị thật. Chưa khẳng định tương thích các ID đã bị xóa trước mốc kiểm kê. Giữ các đề xuất nâng cấp thiết kế cho đợt riêng.
+- Tiếp theo, kiểm tra [Stitch](../packages/themes/stitch/README.md) với tên dài, nội dung thân, kết và thiết bị thật trước Exhibit. Bảo toàn thay đổi local của các phiên khác. Nếu phát hiện sai lệch, đối chiếu ID với ánh xạ và phục hồi đúng nhóm tệp bị ảnh hưởng, không hoàn tác cả workspace.
+
+Máy khác tiếp tục bằng Node 24, chạy `npm ci`, `node apps/web/scripts/sync-engine.mjs`, rồi `npm run build`. Xem lệnh kiểm thử trong README. Các thư mục `reference/` và `review/` của chủ đề được theo dõi trong Git. Không cần mang `node_modules`, `.next` hoặc `test-results` để xây dựng lại dự án. Cấu hình môi trường riêng của máy lấy từ các tệp ví dụ trong repo.
+
+## 1. Ưu tiên hiện tại
+
+| # | Việc | Trạng thái | Tiêu chí hoàn thành |
+|---|---|---|---|
+| 1 | Kiểm thử thực tế bộ mẫu đang mở bán trên thiết bị thật (Safari iOS, Zalo WebView) với ảnh cưới thật, tên dài và địa chỉ dài | Mở | Không tràn ngang, mở bìa mượt, không che mặt người, lịch/bản đồ/RSVP rõ ràng |
+| 2 | Xác nhận triển khai toàn bộ migration (`supabase/migrations/`) lên Supabase production | Mở | Chạy thử upload/xoá ảnh, lưu danh sách đa thiết bị và `npm run photos:gc` trên môi trường thật |
+| 3 | Tiếp tục sản xuất bộ mẫu tham khảo theo [docs/san-xuat/README.md](san-xuat/README.md) và [docs/thu-vien-thiep/MAU-DA-UNG.md](thu-vien-thiep/MAU-DA-UNG.md) | Mở | Mỗi mẫu đạt đủ quality gates trong [DESIGN.md](DESIGN.md) và pass `npm test` |
+
+---
+
+## 2. Backlog giai đoạn sau
+
+- **Thanh toán VietQR tự động qua Webhook** (SePay / PayOS) thay cho duyệt đơn thủ công ở `/admin/`.
+- **Nâng cấp trải nghiệm trình tạo thiệp (`/tao-thiep/`):** nối dữ liệu từ `TryNames` ở trang chủ sang `/tao-thiep/`.
+- **Hệ thống đối tác / cộng tác viên** (Studio ảnh cưới, Wedding Planner).
+
+## Mốc đã ghi nhận
+
+
+- **Chuẩn hoá sản phẩm (2026-12-24):**
+  - Gỡ bỏ tính năng `keepsake` (ký tên/triện lời chúc) và `tach-nen` (tách nền AI) khỏi ứng dụng web, engine và test.
+  - Gỡ bỏ 12 mã archived và `packages/themes-wip/`, dọn các script review một lần trong `tests/`, tách công cụ dev sang `scripts/tools/`.
+  - Hợp nhất `bindFilmstrip` & `lightbox` vào `@sayhello/engine`, loại bỏ code lặp ở 5 mẫu và các file CSS shim 1 dòng ở `standard-kit`.
+  - Tổ chức lại `apps/web/src/components/` thành `ui/`, `layout/`, `showcase/`, `editor/`, `manage/`, `auth/`.
+- **Tích hợp M01 · VOWS & Hiyori B:** đưa `vows` và `hiyori-b` vào trình tạo và bộ sưu tập web.
+Đã rà lại cửa son, kiến trúc, lịch và hồi âm [Heritage](../packages/themes/heritage/README.md), đo lại [Trang phục Hiyori B](../packages/themes/hiyori-b/README.md). Bản cục bộ qua 266 bài kiểm và typecheck.
+Heritage phát triển riêng bộ nét kiến trúc và cửa son, xem [năm cảnh M03](../packages/themes/heritage/review/heritage-scenes.jpg). Đã đồng bộ bản chạy cục bộ.
+Heritage tiếp tục chỉnh vân gỗ, chạm nổi, phản chiếu kiến trúc và nút hồi âm. [Video M03](../packages/themes/heritage/review/heritage.mp4).
+
+## Bàn giao · Kiểm tra Git & môi trường trước khi làm
+
+```powershell
+git status -sb
+git remote -v
+git fetch origin
+git log -5 --oneline --decorate
+git rev-list --left-right --count HEAD...origin/main
+```
+
+- Nếu `main` sạch và chỉ chậm hơn `origin/main`, cập nhật bằng `git pull --ff-only origin main`.
+- Nếu đang có thay đổi cục bộ hoặc phân nhánh, đối chiếu trước để không ghi đè công việc giữa các máy. Không `push --force` lên `main`.
+- Trên Windows, nếu PATH mặc định trỏ Node cũ (< 22), luôn thêm Node 24 vào PATH trước khi chạy lệnh `node` / `npm`:
+  ```powershell
+  $env:PATH = "C:\Users\Admin\AppData\Local\nvm\v24.19.0;" + $env:PATH
+  ```
+- Sau khi sửa `packages/engine/*`, `packages/standard-kit/*` hoặc `packages/themes/*`, chạy `node apps/web/scripts/sync-engine.mjs` trước khi chạy test hoặc build.
+
+
+## 23 bản riêng · Thứ tự đề xuất
+
+
+[Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/MAU-DA-UNG.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. I01 đi cùng đợt 2, I02 cùng M19.
+
+| Đợt | Mã | Nguồn | Trạng thái | Bằng chứng |
+|---|---|---|---|---|
+| 1 | M01 | [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã tích hợp web | [Hồ sơ và giới hạn](../packages/themes/vows/README.md) |
+| 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | Đã đối chiếu Chrome | [Đã tích hợp](../packages/themes/hiyori-b/README.md) |
+| 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | Đã đối chiếu trên Chrome | [Đã tích hợp](../packages/themes/heritage/README.md) |
+| 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Bản thử local | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
+| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã ghi nguồn | Chưa dựng |
+| 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | Đã ghi nguồn | Chưa dựng |
+| 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | Đã ghi nguồn | Chưa dựng |
+| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | Đã ghi nguồn | Chưa dựng |
+| 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã ghi nguồn | Chưa dựng |
+| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã ghi nguồn | Chưa dựng |
+| 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | Đã ghi nguồn | Chưa dựng |
+| 3 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | Đã ghi nguồn | Chưa dựng |
+| 3 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | Đã ghi nguồn | Chưa dựng |
+| 3 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | Đã ghi nguồn | Chưa dựng |
+| 3 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | Đã ghi nguồn | Chưa dựng |
+| 3 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | Đã ghi nguồn | Chưa dựng |
+| 3 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | Đã ghi nguồn | Chưa dựng |
+| 4 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | Đã ghi nguồn | Chưa dựng |
+| 4 | M05 | [Lanna](https://ecard.in.th/lanna) | Đã ghi nguồn | Chưa dựng |
+| 4 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | Đã ghi nguồn | Chưa dựng |
+| 4 | M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | Đã ghi nguồn | Chưa dựng |
+| 4 | M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã ghi nguồn | Chưa dựng |
+| 4 | M16 | [Korean](https://xitie.co/demo/korean/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đã ghi nguồn | Chưa dựng |

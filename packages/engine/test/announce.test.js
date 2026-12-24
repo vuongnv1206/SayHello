@@ -1,6 +1,7 @@
+import { listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { defineTheme, renderDocument, buildContext, rsvpForm, announceEvent } from '../src/index.js';
 
 const scenes = [
@@ -65,9 +66,9 @@ test('announce.drop chỉ nhận cảnh có thật, không bỏ bìa', () => {
 
 // Mọi mẫu đang có đều phải dựng được thiệp báo hỷ không còn lời mời dự
 const root = new URL('../../themes/', import.meta.url);
-for (const id of readdirSync(root)) {
+for (const { id, entry } of listThemeSources()) {
   test(`mẫu ${id}: thiệp báo hỷ không còn lời mời, hồi âm, mừng cưới`, async () => {
-    const mau = (await import(new URL(`${id}/theme.js`, root))).default;
+    const mau = (await import(new URL(`${id}/${entry}`, root))).default;
     const data = JSON.parse(readFileSync(new URL(`${id}/demo.json`, root), 'utf8'));
     const full = page(mau, { ...data, kind: 'bao-hy' });
     const body = full.slice(full.indexOf('<body'), full.indexOf('<script type="application/json"'));

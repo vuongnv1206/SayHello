@@ -1,0 +1,31 @@
+@import "../../../standard-kit/src/layouts/canopy.css";
+@import "../../../standard-kit/src/editions/shared.css";
+.grove{background:#edf0df}
+.grove .ed-page{background:none}
+#doi-lua{background:#f7edd4}
+.ed-pair .portrait{border-radius:50% 50% 0 0}
+.twilight,.terrace,.nightfall{position:relative;isolation:isolate;background:#182e27;color:#f8ebcb}
+.twilight{background:linear-gradient(#765539,#263c31 50%,#182e27)}
+.lights{width:min(100%,680px);display:block;margin:auto;color:#d5be89}
+.lights circle{filter:drop-shadow(0 0 4px #ffe4a3)}
+.twilight .folio{padding-top:24px}
+.twilight .rail{padding-inline:14%}
+.twilight .rail img{height:min(85vw,52svh);outline:1px solid #fffbdf66;outline-offset:5px}
+.terrace .ed-page:has(.sh-form){background:none;padding-top:25px}
+.terrace .ed-page:has([data-sh="rsvp"]) .sh-form{background:#fff9e9;padding:28px clamp(15px,5vw,36px)}
+.terrace .ed-rsvp-info,.terrace .ed-note{color:inherit}
+#luu-but,#mung-cuoi{background:#faf4e5}
+.nightfall .ed-end{padding-top:50px;background:none}
+.nightfall .ed-end:before{display:none}
+.nightfall .sprig{opacity:.17}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .lights g{animation:kindle linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  .sprig{animation:bough linear both;animation-timeline:view();animation-range:entry 0% exit 90%}
+ }
+ @keyframes kindle{from{opacity:.12}to{opacity:1}}
+ @keyframes bough{from{rotate:-4deg}to{rotate:5deg}}
+}
+
+/* Nền dự phòng khi lớp chuyển sắc không hiển thị. */
+.twilight{background-color:#203127}

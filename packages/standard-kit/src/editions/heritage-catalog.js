@@ -1,6 +1,6 @@
-import hong from './hong-thiep-premium.js';
-import trau from './trau-cau.js';
-import ao from './ao-dai-premium.js';
+import hong from '../../../themes/hong-thiep/premium/theme.js';
+import trau from '../../../themes/trau-cau/premium/theme.js';
+import ao from '../../../themes/ao-dai/premium/theme.js';
 import {STANDARD_DEMOS} from '../catalog.js';
 export const drafts=[hong,trau,ao].map(theme=>{
  const pic=n=>'/_e/themes/gio-lanh/images/sunrise/anh'+n+'.jpg';

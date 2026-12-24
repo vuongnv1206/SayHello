@@ -6,11 +6,11 @@
 
 ## Kiểm kê và đề xuất cũ đã gác
 
-- [Danh sách chọn mới](../../apps/web/src/lib/themes.ts) có 36 mã duy nhất. [Registry sinh](../../apps/web/src/lib/themes.generated.ts) chứa 48 mã. Trong 36 bản có 17 Standard, 14 Premium, 5 VIP. 12 mã còn lại chỉ bảo toàn tương thích. Đếm phiên bản kỹ thuật, chưa đếm chủ đề độc lập. [Rà soát cũ](../CATALOG-AUDIT.md) ghi 27 bản ở mốc khác. Không cộng dồn.
+- [Danh sách chọn mới](../../apps/web/src/lib/themes.ts) có 36 mã duy nhất. [Registry sinh](../../apps/web/src/lib/themes.generated.ts) chứa 48 mã. Trong 36 bản có 17 Standard, 14 Premium, 5 VIP. 12 mã còn lại chỉ bảo toàn tương thích. Đếm phiên bản kỹ thuật, chưa đếm chủ đề độc lập. Rà soát cũ (mốc lịch sử) ghi 27 bản ở mốc khác. Không cộng dồn.
 - [Nguồn bố cục](../../packages/standard-kit/src/collection.js), [các phiên bản riêng](../../packages/standard-kit/src/editions/), [mẫu độc lập](../../packages/themes/) và [ghi chú kiểm thử](../AGENT-NOTES.md) là căn cứ đối chiếu. Các đánh giá thẩm mỹ bên dưới là giả thuyết. Không dùng lại ảnh thử cũ bị loại.
 - 36 bản hiện tại → **23 giữ, 10 sửa, 3 làm lại**. Giữ nghĩa là bảo toàn trải nghiệm chính. Sửa là thử có giới hạn trên bản xem riêng. Làm lại là xây nhánh riêng giữ nguyên mã cũ. Không tự công bố hoặc rút mẫu.
 - 23 nguồn đích danh → **3 làm lại, 3 sửa, 17 làm mới**. Ba nhánh làm lại chính là ba dòng cùng tên hành động bên bảng hiện tại. Ba nguồn sửa nằm trong mười bản sửa. Bảy bản sửa khác là việc hoàn thiện danh mục, chưa chen vào thứ tự mẫu đã thích. Làm mới là cần bản đối chiếu riêng, chưa mặc định bán độc lập. 21 nguồn Nhật, Thái đều giữ trong hàng chờ đối chiếu trước khi chốt cách làm. Không cộng hai bảng.
-- [Giờ Lành 1C/2D](../GIO-LANH-MOC-1C-2D.md#ban-chay) dùng cổng 46378 và tham số `?lanh=1`. Standard và Premium dùng đường dẫn trùng tên với bản đang chọn. VIP thử qua `gio-lanh-vip` vốn nằm ngoài danh sách chọn mới. VIP cho chọn là `gio-lanh-nhat-quang`. Không tăng số phiên bản vì tham số xem thử.
+- Giờ Lành 1C/2D (mốc lịch sử) dùng cổng 46378 và tham số `?lanh=1`. Standard và Premium dùng đường dẫn trùng tên với bản đang chọn. VIP thử qua `gio-lanh-vip` vốn nằm ngoài danh sách chọn mới. VIP cho chọn là `gio-lanh-nhat-quang`. Không tăng số phiên bản vì tham số xem thử.
 
 ## 36 phiên bản cho chọn mới
 

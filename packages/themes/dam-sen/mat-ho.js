@@ -1,6 +1,6 @@
 import {withPages} from '../../standard-kit/src/editions/pages.js';
 import { html } from '@sayhello/engine';
-import pond from './v2.js';
+import pond from './premium/theme.js';
 
 // Sample only the reflected portion. The source photograph is never distorted.
 function reflection(el,ctx){

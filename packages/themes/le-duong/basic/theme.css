@@ -1,0 +1,66 @@
+@import "../../../standard-kit/src/layouts/edition.css";
+.ed-cover {padding:20px;background:var(--sk-bg);perspective:1400px}
+.ed-cover::before,.ed-cover::after {content:"";position:absolute;inset:16px 50% 16px 16px;border:1px solid var(--rule);border-radius:180px 0 0 0;z-index:-1;transform-origin:left}
+.ed-cover::after {inset:16px 16px 16px 50%;border-radius:0 180px 0 0;transform-origin:right}
+.ed-front {padding-top:18px}
+.front {width:66%;max-width:270px;border-radius:150px 150px 0 0}
+.front img {max-height:29svh}
+.ed-front h1 {font-size:clamp(36px,10vw,60px)}
+.ed-kicker {letter-spacing:.25em}
+.ed-front button {background:transparent;border:1px solid var(--sk-accent);color:var(--sk-ink)}
+.ed-intro {padding-top:80px}
+.ed-intro .lead {margin-bottom:36px}
+.ed-page h2 {font-size:clamp(34px,9vw,54px)}
+.ed-page:has(.ed-events) {border-inline:1px solid var(--rule);width:min(90%,900px)}
+.ed-events {counter-reset:rite}
+.ed-ev {border:0;position:relative;counter-increment:rite}
+.ed-ev::before {content:counter(rite,upper-roman);display:block;font:24px/2 var(--roman);color:var(--sk-accent)}
+.ed-cal-grid {border-top:1px solid var(--rule);padding-top:34px}
+.ed-album figure:nth-child(3n+1) {grid-column:1/-1}
+.ed-album {gap:16px}
+.ed-pair .portrait {width:66%}
+.ed-page .sh-form {border-top:1px solid var(--rule);padding-top:24px}
+.ed-page .sh-form[data-sh="wish"] {padding:28px 16px;border:1px solid var(--rule)}
+.ed-gifts summary {padding-block:22px}
+.ed-end {border-top:3px double var(--rule)}
+.ed-end .ed-photo {border-radius:200px 200px 0 0}
+.sh-gate.is-open {animation:aisle-open 1s both}
+.is-open .ed-front {animation:aisle-enter 1s both}
+.is-open .ed-cover::before {animation:door-l 1s both}
+.is-open .ed-cover::after {animation:door-r 1s both}
+@keyframes aisle-open {50%{opacity:1}to{opacity:0}}
+@keyframes aisle-enter {to{scale:1.1;opacity:0}}
+@keyframes door-l {to{transform:rotateY(-80deg)}}
+@keyframes door-r {to{transform:rotateY(80deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="lite"]) .ed-page :is(.ed-in,.ed-r,.sh-form).sh-hien {animation:aisle-reveal .9s ease-out both}
+}
+@keyframes aisle-reveal {from{opacity:.3;transform:perspective(900px) rotateX(5deg) translateY(25px)}to{opacity:1;transform:none}}
+/* A continuous central aisle connects the ceremony, portraits and reply. */
+.ed-intro::before,.ed-page::before {content:"";display:block;width:1px;height:48px;background:var(--rule);margin:0 auto 30px}
+.ed-page:has(.ed-events) {position:relative;border-radius:180px 180px 0 0;padding-top:100px}
+.ed-events {position:relative;gap:0;grid-template-columns:1fr}
+.ed-events::before {content:"";position:absolute;top:22px;bottom:22px;left:50%;border-left:1px solid var(--rule);z-index:-1}
+.ed-ev {background:var(--sk-bg);width:100%;padding:28px 12px;margin-block:18px}
+.ed-ev::before {width:44px;margin:auto;border:1px solid var(--rule);border-radius:50%;background:var(--sk-bg)}
+.ed-album {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.ed-album figure:nth-child(3n+1) {border-radius:200px 200px 0 0;grid-column:1/-1}
+.ed-album figure:nth-child(3n) {margin-top:48px}
+.ed-pair article {padding:24px 0;border-top:1px solid var(--rule)}
+.ed-pair .portrait {border-radius:160px 160px 0 0}
+.ed-page:has(.sh-form[data-sh="rsvp"]) {border-block:3px double var(--rule);background:color-mix(in srgb,var(--sk-accent) 5%,var(--sk-bg))}
+.ed-page:has(.ed-gifts) .ed-gifts {border-top:1px solid var(--rule)}
+.ed-end {position:relative}
+.ed-end::after {content:"";width:1px;height:70px;background:var(--rule);display:block}
+.ed-cover::before,.ed-cover::after {background:var(--sk-bg);z-index:1;pointer-events:none}
+.ed-cover::before {inset:16px 50% 16px 16px}
+.ed-cover::after {inset:16px 16px 16px 50%}
+.ed-front {z-index:2}
+.is-open .ed-front {animation:aisle-content .35s ease-out both}
+@keyframes aisle-content {to{opacity:0;translate:0 -8px}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ html:not([data-motion="lite"]) .ed-page::before {transform-origin:top;animation:aisle-line linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+ }
+}
+@keyframes aisle-line {from{scale:1 0}to{scale:1 1}}

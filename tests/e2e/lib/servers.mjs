@@ -121,7 +121,9 @@ export async function resolveOrStartServers({ mode = 'auto', webUrl } = {}) {
     throw new Error('apps/web/.next/BUILD_ID not found; run `npm run build` or use --mode=dev');
   }
 
-  runSyncEngine();
+  // prebuild already synced production assets. Regenerating them here can
+  // invalidate another runner's requests and mix sources from different builds.
+  if (resolvedMode === 'dev') runSyncEngine();
 
   const logs = [];
   const beforeStopHooks = [];

@@ -1,6 +1,6 @@
 // Only loaded by tests/theme-review.mjs?study. No mutation of the published theme.
 import {html, parts, calendar, countdown, wishForm, wishList, ambient} from '@sayhello/engine';
-import {cacLe, buoiMoi, gioPhut} from './theme.js';
+import {cacLe, buoiMoi, gioPhut} from './premium/theme.js';
 
 const day = iso => {
   const p = parts(iso);

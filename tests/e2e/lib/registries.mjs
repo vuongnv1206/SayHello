@@ -2,16 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { listThemeSources } from '../../../packages/theme-catalog.mjs';
+import { renderDocument } from '../../../packages/engine/src/render.js';
+import { publishedSources } from '../../../packages/theme-catalog.mjs';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../../../packages/standard-kit/src/index.js';
 
 export const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 
-const ARCHIVED_BASE = new Set(['dam-sen', 'son-mai', 'thap-ly']);
-
 export async function discoverThemes() {
-  const disk = await Promise.all(listThemeSources().filter(({ id }) => !ARCHIVED_BASE.has(id)).map(async ({id,dir,collection}) => {
-    const themeJs = join(dir, 'theme.js');
+  const disk = await Promise.all(publishedSources().map(async ({id,dir,entry,collection,family,demoFile,edition}) => {
+    const themeJs = join(dir, entry);
     const mod = (await import(pathToFileURL(themeJs).href)).default;
     return {
       id,
@@ -23,18 +22,30 @@ export async function discoverThemes() {
       palettes: mod.palettes || [],
       topics: (mod.topics || []).map(t => (typeof t === 'string' ? { id: t } : t)).filter(t => t?.id),
       features: mod.features || {},
-      demo: JSON.parse(readFileSync(join(dir, 'demo.json'), 'utf8')),
+      demo: { ...JSON.parse(readFileSync(join(dir, demoFile), 'utf8')), ...(edition ? {slug:'demo-'+id} : {}) },
       themeJs,
-      ritual: readFileSync(themeJs, 'utf8').includes('data-ritual'),
-      assetBase: `/_e/themes/${id}/`,
+      assetBase: `/_e/themes/${family}/`,
     };
   }));
   const kit = STANDARD_CATALOG.map(({id}) => {
     const theme = STANDARD_THEMES[id];
-    return {id,collection:'standard-kit',name:theme.name,layout:theme.layout,tier:theme.tier,gateMs:theme.gateMs,palettes:theme.palettes||[],topics:theme.topics||[],features:theme.features||{},demo:STANDARD_DEMOS[id],themeJs:join(ROOT,'packages/standard-kit/src/catalog.js'),ritual:false,assetBase:`/_e/themes/${id}/`};
+    return {
+      id, collection: 'standard-kit', name: theme.name, layout: theme.layout,
+      tier: theme.tier, gateMs: theme.gateMs, palettes: theme.palettes || [],
+      topics: theme.topics || [], features: theme.features || {}, demo: STANDARD_DEMOS[id],
+      themeJs: join(ROOT, 'packages/standard-kit/src/catalog.js'),
+      assetBase: `/_e/themes/${id}/`,
+    };
   });
-  const all=[...disk,...kit].sort((a,b)=>a.id.localeCompare(b.id));
-  if(new Set(all.map(theme=>theme.id)).size!==all.length)throw new Error('Duplicate theme ids in test registry');
+  const all = [...disk, ...kit].sort((a, b) => a.id.localeCompare(b.id));
+  if (new Set(all.map(theme => theme.id)).size !== all.length) throw new Error('Duplicate theme ids in test registry');
+  // A variant may inherit or replace its parent's opening.
+  for (const entry of all) {
+    const markup = renderDocument(await loadTheme(entry), entry.demo, {
+      engineUrl: '/_e/engine/', themeUrl: '/_e/themes/' + entry.id + '/', assetBase: entry.assetBase,
+    });
+    entry.ritual = /<[^>]+\sdata-ritual(?:\s|=|>)/.test(markup);
+  }
   return all;
 }
 

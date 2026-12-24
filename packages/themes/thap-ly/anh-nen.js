@@ -1,6 +1,6 @@
 import {withPages} from '../../standard-kit/src/editions/pages.js';
 import {html,parts} from '@sayhello/engine';
-import original from './da-yen.js';
+import original from './signature/theme.js';
 
 const lighting = (count=7) => html`<div aria-hidden="true" class="tapers">
   ${Array.from({length:count},(_,i)=>html`<i style="--height:${[42,60,33,78,38,57,46][i]}px;--order:${i}"></i>`)}

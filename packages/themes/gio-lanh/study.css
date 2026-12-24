@@ -18,7 +18,7 @@ body.sh {
 .sh-scene+.sh-scene{border-top:1px solid #b99e703d}
 .sh-scene h2,.paper h1{font:600 clamp(34px,8vw,48px)/1.12 var(--display);text-wrap:balance}
 .sh-scene h3{font:600 26px/1.2 var(--display)}
-.paper small,.sh-scene small,.gl-chu h2{font:600 12px/1.6 var(--sh-font-body);letter-spacing:.18em;text-transform:uppercase}
+.paper small,.sh-scene small,.gl-chu h2{font:600 13px/1.6 var(--sh-font-body);letter-spacing:.18em;text-transform:uppercase}
 .pair{display:flex;flex-direction:column;align-items:center;font:600 clamp(36px,10vw,58px)/1.03 var(--display);text-wrap:balance}
 .pair i{font:italic 400 .63em/1.04 var(--display);color:var(--rule)}
 .sh-gate{overflow:auto;background:var(--paper);transition:opacity .38s}
@@ -34,7 +34,7 @@ body.sh {
 .paper .choice,.invitation .choice{font-variant-numeric:tabular-nums}
 .paper .hero{max-height:34svh;width:auto;border-radius:50% 50% 0 0;outline:1px solid var(--rule);outline-offset:5px}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;list-style:none;border-block:1px solid #ccac7b78;width:100%}
-.slots li{font-size:12px;padding:6px 0}
+.slots li{font-size:13px;padding:6px 0}
 .slots b{display:block;font:600 23px/1.15 var(--display)}
 [data-tier=premium] .paper{outline:1px solid #c29d6b99;outline-offset:-10px}
 [data-tier=premium] .hero{max-height:35svh;border-radius:0;outline-offset:6px}
@@ -67,7 +67,7 @@ body.sh {
 .gl-tam{position:absolute;bottom:10%;width:56%;left:22%;font:italic 500 17px/1.2 var(--display)}
 .gl-tam .gl-tam-gio{font:600 clamp(32px,10vw,52px)/1 var(--display)}
 .gl-chon{display:grid;grid-template-columns:repeat(var(--so),minmax(0,1fr));gap:5px;margin-top:16px}
-.gl-chon button{display:grid;align-content:center;font:500 12px/1.45 var(--sh-font-body);min-height:62px;padding:4px 0;border:1px solid #c0a07677;background:none;color:inherit;cursor:pointer}
+.gl-chon button{display:grid;align-content:center;font:500 13px/1.45 var(--sh-font-body);min-height:62px;padding:4px 0;border:1px solid #c0a07677;background:none;color:inherit;cursor:pointer}
 .gl-chon button b{font:600 24px/1.25 var(--display)}
 .gl-chon [aria-pressed=true]{background:#ffdfa4;color:#421e12}
 .gl-buoi{display:grid;gap:8px}

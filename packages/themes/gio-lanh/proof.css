@@ -2,7 +2,7 @@
 .sh-gate .paper{padding:26px 22px;gap:14px}
 .paper .hero{width:min(94%,380px);max-height:39svh;object-fit:contain}
 .paper .hero.wide{border-radius:0}
-.paper .slots button{border:0;padding:0 4px;font-size:12px;color:var(--ink)}
+.paper .slots button{border:0;padding:0 4px;font-size:13px;color:var(--ink)}
 .paper .slots b{color:var(--accent)}
 .paper .slots li{padding:4px 0}
 .sh-scene .gl-khoi,.month,.farewell{display:grid;justify-items:center;gap:18px}

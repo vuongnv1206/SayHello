@@ -1,3 +1,4 @@
+import {sourcePath} from '../packages/theme-paths.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -28,7 +29,7 @@ const customFiles = new Map([
 
 for(const [id,source] of editions){
  const path=customFiles.get(id)||'standard-kit/src/editions/'+id
- const theme=(await import('../packages/'+path+'.js')).default
+ const theme=(await import('../packages/'+sourcePath(path+'.js'))).default
  const demo=STANDARD_DEMOS[source]||JSON.parse(readFileSync(source,'utf8'))
  for(const kind of ['cuoi','an-hoi','bao-hy','cam-on']){
   test(id+' / '+kind,()=>{
@@ -51,7 +52,7 @@ for(const [id,source] of editions){
 for(const [id,source] of editions.slice(0,4)){
  test(id+' / personal pages',async()=>{
   const path=customFiles.get(id)||'standard-kit/src/editions/'+id
-  const theme=(await import('../packages/'+path+'.js')).default
+  const theme=(await import('../packages/'+sourcePath(path+'.js'))).default
   const data=structuredClone(STANDARD_DEMOS[source]||JSON.parse(readFileSync(source,'utf8')))
   const render=()=>renderDocument(theme,data,{themeUrl:'/editions/'+id+'/'})
   data.images={album:[]}

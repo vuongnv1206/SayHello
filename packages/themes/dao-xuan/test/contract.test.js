@@ -5,12 +5,12 @@ import path from 'node:path';
 import { checkSharedPhotos } from '../../../test-support/photos.js';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme from '../theme.js';
+import theme from '../basic/theme.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = file => fs.readFileSync(path.join(PKG_DIR, file), 'utf8');
-const css = read('theme.css');
+const css = read('basic/theme.css');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/dao-xuan/', ...opts });
 const body = page => page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
 const scene = (page, id) => new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`).exec(page)?.[0] || '';
@@ -39,7 +39,7 @@ test('cover: sliding paper screen with ritual open and skip button', () => {
 });
 
 test('engine motion, reduced motion & lite tier safety', () => {
-  const js = read('theme.js');
+  const js = read('basic/theme.js');
   assert.match(js, /reveal\(ctx, '\.theme-dao-xuan \.sh-scene \.dx-r'/);
   assert.match(js, /ambient\(ctx,/);
   assert.match(js, /hoverFx\(ctx,/);

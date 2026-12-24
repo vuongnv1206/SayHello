@@ -15,7 +15,7 @@ body.sh {
 :is(.ed-cover,.ed-page,.ed-intro) :is(h1,h2,h3,p,figure){margin:0}
 .ed-cover {display:grid;place-items:center;min-height:100svh;padding:24px;overflow:hidden}
 .ed-front {width:min(100%,520px);display:grid;justify-items:center;gap:clamp(12px,2.2svh,26px)}
-.ed-kicker {font:500 12px/1.55 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.ed-kicker {font:500 13px/1.55 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em}
 .ed-front h1,.ed-intro h2,.ed-page h2,.ed-page h3 {font:400 clamp(38px,9vw,64px)/1.07 var(--roman);text-wrap:balance}
 .ed-front h1 {font-size:clamp(42px,min(13vw,7.5svh),84px)}
 .ed-front h1 span,.ed-intro h2 span {display:block}

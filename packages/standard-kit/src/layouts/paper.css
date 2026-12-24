@@ -18,7 +18,7 @@ body.sh {
 :is(.pp-page,.pp-front) :is(h1,h2,h3,p,figure) {margin:0}
 .pp-page h2 {font:400 clamp(37px,9vw,52px)/1.22 var(--display);margin-bottom:28px;text-wrap:balance}
 .pp-page h3 {font:400 clamp(24px,6vw,34px)/1.2 var(--display)}
-.pp-label {font:600 12px/1.55 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.pp-label {font:600 13px/1.55 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .pp-front h1 {font:400 clamp(40px,11vw,66px)/1.15 var(--display);margin:22px 0}
 .pp-front h1 span,.pp-front h1 i,.pp-couple i {display:block}
 .pp-front h1 i,.pp-couple i {font:400 30px/1.1 var(--pen);margin:6px auto}

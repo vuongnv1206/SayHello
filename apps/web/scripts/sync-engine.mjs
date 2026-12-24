@@ -1,3 +1,5 @@
+import { dirname, relative } from 'node:path';
+import { publicFiles, publicSource, sourcePath, themeFile } from '../../../packages/theme-paths.mjs';
 // Chép mã chạy trên trình duyệt của bộ máy thiệp và các mẫu vào public/_e/ để phục vụ tĩnh (CDN của Vercel).
 // Tự động quét packages/themes/* để sinh public/_e/manifest.json và src/lib/themes.generated.ts (xoá nút thắt đăng ký 5 file).
 // Chạy tự động trước `next dev` và `next build` (predev/prebuild).
@@ -5,7 +7,7 @@ import { sharedPhotos } from '../../../packages/shared-photos.mjs';
 import { cpSync, rmSync, mkdirSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { listThemeSources } from '../../../packages/theme-catalog.mjs';
+import { ARCHIVED_BASE, publishedSources, listThemeSources } from '../../../packages/theme-catalog.mjs';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../../../packages/standard-kit/src/index.js';
 
 const WEB = fileURLToPath(new URL('..', import.meta.url));
@@ -15,17 +17,28 @@ const GENERATED_TS = join(WEB, 'src', 'lib', 'themes.generated.ts');
 const MANIFEST_JSON = join(OUT, 'manifest.json');
 const ALLOWED = new Set(['.js', '.css', '.svg', '.png', '.jpg', '.webp', '.woff2']);
 
-const copy = (src, dest) =>
+const copy = (src, dest) => {
   cpSync(src, dest, {
     recursive: true,
     filter: p => {
       if (statSync(p).isDirectory()) {
         const name = basename(p);
-        return name !== 'test' && name !== 'tools' && name !== 'node_modules';
+        return !['test', 'tools', 'node_modules', 'review', 'reference', 'basic', 'premium', 'signature', 'drafts'].includes(name);
       }
       return ALLOWED.has(extname(p)) || /(?:garamond|vibes|playfairdisplay)\.ttf$|(?:ebgaramond|greatvibes|cormorantgaramond|playfairdisplay)-OFL\.txt$/.test(basename(p));
     },
   });
+
+  // Shared modules can import a relocated implementation.
+  for (const file of readdirSync(dest, { recursive: true })) {
+    if (!/\.(js|css)$/.test(file)) continue;
+    const path = join(dest, file);
+    const text = readFileSync(path, 'utf8');
+    const source = relative(PKG, join(src, file)).replaceAll('\\', '/');
+    const output = publicSource(source, text);
+    if (output !== text) writeFileSync(path, output);
+  }
+};
 
 const toIdent = id =>
   id.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/[^a-zA-Z0-9_$]/g, '_');
@@ -64,20 +77,24 @@ for (const [url, source] of sharedPhotos) {
 }
 
 const rawSources = listThemeSources();
-const ARCHIVED_BASE = new Set(['dam-sen', 'son-mai', 'thap-ly']);
 // Giữ tài sản tĩnh cho các thư mục chứa phiên bản mới (dam-sen-v2, son-mai-vip, da-yen),
 // chỉ đăng ký các mã đang mở bán vào manifest và themes.generated.ts.
 for (const baseId of ARCHIVED_BASE) {
   const base = rawSources.find(source => source.id === baseId);
   if (base) copy(base.dir, join(OUT, 'themes', baseId));
 }
-const sources = rawSources.filter(source => !ARCHIVED_BASE.has(source.id));
-// Các phiên bản dùng chung ảnh và dữ liệu mẫu, nhưng có module và hạng riêng.
-for (const [baseId, edition, alias] of [['gio-lanh','standard'], ['gio-lanh','nhat-quang/theme','gio-lanh-nhat-quang'], ['son-mai','vip'], ['dam-sen','v2'], ['thap-ly','da-yen','da-yen']]) {
-  const base = rawSources.find(source => source.id === baseId);
-  if (base) sources.push({ ...base, id: alias || baseId + '-' + edition, edition });
-}
+const sources = publishedSources(rawSources);
 const themeIds = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
+
+if (new Set(themeIds).size !== themeIds.length) throw new Error('Trùng ID mẫu thiệp');
+const serializeTopics = list =>
+  (Array.isArray(list) ? list : []).map(t => ({
+    id: t.id,
+    name: t.name || t.id,
+    ...(t.desc ? { desc: t.desc } : {}),
+    ...(t.swatch ? { swatch: [...t.swatch] } : {}),
+    ...(t.themeColor ? { themeColor: t.themeColor } : {}),
+  }));
 
 const manifestThemes = [];
 const tsImports = [];
@@ -86,36 +103,26 @@ if (STANDARD_CATALOG.length) {
   tsImports.push('import { getStandardTheme, STANDARD_DEMOS } from "../../../../packages/standard-kit/src/index.js";');
 }
 
-for (const {id,dir:srcDir,collection,edition} of sources) {
+for (const {id,dir:srcDir,collection,edition,entry:entryFile,demoFile} of sources) {
   const dest = join(OUT, 'themes', id);
   const sourceId = basename(srcDir);
   const moduleName = edition ? edition + '.js' : 'theme.js';
   if (edition) {
     mkdirSync(dest, { recursive: true });
     writeFileSync(join(dest, 'theme.js'), "export { default } from '../" + sourceId + "/" + moduleName + "';\n");
-    writeFileSync(join(dest, 'theme.css'), `@import "../${sourceId}/${existsSync(join(srcDir, edition + ".css")) ? edition : "theme"}.css";\n`);
+    writeFileSync(join(dest, 'theme.css'), `@import "../${sourceId}/${existsSync(join(srcDir, themeFile(sourceId, edition + ".css"))) ? edition : "theme"}.css";\n`);
   } else {
     copy(srcDir, dest);
   }
   rmSync(join(dest, 'node_modules'), { recursive: true, force: true });
 
-  const mod = (await import(pathToFileURL(join(srcDir, moduleName)).href)).default;
+  const mod = (await import(pathToFileURL(join(srcDir, entryFile)).href)).default;
   if (!['basic', 'premium', 'signature'].includes(mod.tier)) throw new Error(`Mẫu ${id} cần khai tier basic, premium hoặc signature`);
   const collectionOf = mod.tier === 'signature' ? 'signature' : mod.tier === 'premium' ? 'premium' : 'standard';
-  const demoFile = edition && existsSync(join(srcDir, edition + '.json')) ? edition + '.json' : 'demo.json';
   const demo = JSON.parse(readFileSync(join(srcDir, demoFile), 'utf8'));
   if (edition) demo.slug = "demo-" + id;
   const assetBase = `/_e/themes/${sourceId}/`;
   const preview = resolvePreview(sourceId, demo);
-
-  const serializeTopics = list =>
-    (Array.isArray(list) ? list : []).map(t => ({
-      id: t.id,
-      name: t.name || t.id,
-      ...(t.desc ? { desc: t.desc } : {}),
-      ...(t.swatch ? { swatch: [...t.swatch] } : {}),
-      ...(t.themeColor ? { themeColor: t.themeColor } : {}),
-    }));
 
   manifestThemes.push({
     id: mod.id || id,
@@ -144,7 +151,7 @@ for (const {id,dir:srcDir,collection,edition} of sources) {
 
   const ident = toIdent(id);
   tsImports.push(
-    `import ${ident}Theme from "../../../../packages/${collection.folder}/${sourceId}/${moduleName}";`,
+    `import ${ident}Theme from "../../../../packages/${collection.folder}/${sourceId}/${entryFile}";`,
     `import ${ident}Demo from "../../../../packages/${collection.folder}/${sourceId}/${demoFile}";`
   );
   tsEntries.push(
@@ -152,33 +159,32 @@ for (const {id,dir:srcDir,collection,edition} of sources) {
   );
 }
 
+// Publish only registered tier files. Preserve URLs used by existing invitations.
+for (const [original, source] of publicFiles) {
+  const target = join(OUT, original.replace('standard-kit/src/', 'standard-kit/'));
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, publicSource(source, readFileSync(join(PKG, source), 'utf8')));
+}
 for (const entry of STANDARD_CATALOG) {
   const { id, layoutId } = entry;
   const dest = join(OUT, 'themes', id);
   mkdirSync(dest, { recursive: true });
   writeFileSync(join(dest, 'theme.js'), `import { getStandardTheme } from '@sayhello/standard-kit';\nexport default getStandardTheme(${JSON.stringify(id)});\n`, 'utf8');
-  const cssTarget = existsSync(join(PKG, 'standard-kit', 'src', 'editions', `${id}.css`))
+  const cssTarget = existsSync(join(PKG, sourcePath(`standard-kit/src/editions/${id}.css`)))
     ? `editions/${id}.css`
     : id === 'trau-cau-premium'
       ? 'editions/trau-cau.css'
       : layoutId === 'relief'
         ? 'relief/theme.css'
         : `layouts/${layoutId}.css`;
-  writeFileSync(join(dest, 'theme.css'), `@import "../../standard-kit/${cssTarget}";\n`, 'utf8');
+  if (themeFile(id, 'theme.css') === 'theme.css') {
+    writeFileSync(join(dest, 'theme.css'), `@import "../../standard-kit/${cssTarget}";\n`, 'utf8');
+  }
 
   const mod = STANDARD_THEMES[id];
   const demo = STANDARD_DEMOS[id];
   const assetBase = `/_e/themes/${id}/`;
   const preview = resolvePreview(id, demo);
-  const serializeTopics = list =>
-    (Array.isArray(list) ? list : []).map(t => ({
-      id: t.id,
-      name: t.name || t.id,
-      ...(t.desc ? { desc: t.desc } : {}),
-      ...(t.swatch ? { swatch: [...t.swatch] } : {}),
-      ...(t.themeColor ? { themeColor: t.themeColor } : {}),
-    }));
-
   manifestThemes.push({
     id,
     collection: mod.tier === 'basic' ? 'standard' : mod.tier,

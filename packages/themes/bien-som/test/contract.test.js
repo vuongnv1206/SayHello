@@ -5,11 +5,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme from '../theme.js';
+import theme from '../premium/theme.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+const css = fs.readFileSync(path.join(PKG_DIR, 'premium/theme.css'), 'utf8');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/bien-som/', ...opts });
 
 test('bien-som contract: required features are placed in scenes, cover opens fast', () => {
@@ -75,7 +75,7 @@ test('mỗi bảng màu có đủ bộ hình riêng và tệp đều tồn tại
 
 test('đủ thiệp báo hỷ, ăn hỏi, cảm ơn và dùng đúng mã của mẫu', () => {
   for (const kind of ['bao-hy', 'an-hoi', 'cam-on']) assert.doesNotThrow(() => render(demo, { kind }));
-  const js = fs.readFileSync(path.join(PKG_DIR, 'theme.js'), 'utf8');
+  const js = fs.readFileSync(path.join(PKG_DIR, 'premium/theme.js'), 'utf8');
   assert.ok(!/theu-tay|\btt-/.test(js + css), 'còn sót mã của mẫu khác');
 });
 

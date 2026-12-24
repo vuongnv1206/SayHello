@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderDocument} from '@sayhello/engine';
-import theme from '../v2.js';
+import theme from '../premium/theme.js';
 import data from '../v2.json' with {type:'json'};
 
 test('Đầm Sen V2 giữ hạng và có đủ lịch, đèn sen, sổ lời chúc',()=>{

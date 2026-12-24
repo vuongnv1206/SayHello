@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderDocument } from '@sayhello/engine';
-import vip from '../vip.js';
+import vip from '../signature/theme.js';
 import demo from '../vip.json' with { type: 'json' };
 
 test('Sơn Mài VIP đặt ảnh cưới cặp đôi ở bìa, đủ 8 ảnh album và giờ từng buổi trong hồi âm', () => {

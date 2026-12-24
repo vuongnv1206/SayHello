@@ -10,8 +10,18 @@ export async function scrollFullPage(page, { step = 380, delay = 45 } = {}) {
   await page.waitForTimeout(150);
 }
 
+// Walk from the outer disclosure inwards and exercise the actual controls.
+async function openDisclosures(locator) {
+  const closed = locator.locator('xpath=ancestor::details[not(@open)]');
+  const depth = await closed.count();
+  for (let i = 0; i < depth; i++) {
+    await closed.first().locator(':scope > summary').click({ timeout: 5000 });
+  }
+}
+
 export async function instantScrollTo(locator) {
   await locator.waitFor({ state: 'attached', timeout: 5000 });
+  await openDisclosures(locator);
   await locator.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 }
 
@@ -100,6 +110,7 @@ export async function assertVisibleClickableCta(page, selector, { minWidth = 36,
     }
   }
   if (!loc) loc = all.first();
+  await openDisclosures(loc);
   // Khối có thể còn đang trượt, lật hay mở nắp lúc vừa lướt tới: đợi tối đa 5 giây cho nút đứng đúng chỗ rồi mới chấm
   const deadline = Date.now() + 5000;
   for (;;) {
@@ -151,6 +162,7 @@ export function assertCoverGateTiming({ unlockMs, maxMs = 900, label = '' } = {}
  * and RSVP reachability are present and visible in the rendered DOM.
  */
 export async function assertFiveSecondDiscoverability(page, {
+  kind = 'cuoi',
   groomShort = '',
   brideShort = '',
   date = '',
@@ -256,7 +268,10 @@ export async function assertFiveSecondDiscoverability(page, {
       };
     }, { groom: groomShort, bride: brideShort, dTokens: dateTokens, cityHint: city, venueHint: venue });
 
-    if (lastReport.hasGroom && lastReport.hasBride && lastReport.hasDate && lastReport.hasVenue && lastReport.rsvpReachable) {
+    if (kind === 'bao-hy') {
+      assert.equal(await page.locator('form[data-sh="rsvp"], #sh-quick').count(), 0, label + ': báo hỷ phải ẩn RSVP và bảng thông tin nhanh');
+    }
+    if (lastReport.hasGroom && lastReport.hasBride && lastReport.hasDate && lastReport.hasVenue && (kind === 'bao-hy' || lastReport.rsvpReachable)) {
       return lastReport;
     }
     await page.waitForTimeout(150);

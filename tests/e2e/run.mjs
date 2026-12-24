@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { runPool } from './lib/pool.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ROOT } from './lib/registries.mjs';
 import { resolveOrStartServers } from './lib/servers.mjs';
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     if (a.startsWith('--mode=')) opts.mode = a.slice(7);
     else if (a.startsWith('--tier=')) opts.tier = a.slice(7);
     else if (a.startsWith('--web-url=')) opts.webUrl = a.slice(10);
+    else if (a.startsWith('--failed-from=')) opts.failedFrom = a.slice(14);
     else if (a === '--shots') opts.shots = join(ROOT, 'test-results', 'e2e', 'shots');
     else if (a.startsWith('--shots=')) opts.shots = a.slice(8);
     else if (a.startsWith('--json=')) opts.json = a.slice(7);
@@ -75,11 +77,12 @@ try {
   servers.onBeforeStop?.(async () => {
     if (browser) await browser.close().catch(() => {});
   });
+  const cases = [];
   const ctx = {
     browser,
     webUrl: servers.webUrl,
     shotsDir: opts.shots,
-    record,
+    record: (...args) => { cases.push(args); },
   };
 
   if (opts.tiers.has('1')) {
@@ -94,6 +97,19 @@ try {
   if (opts.tiers.has('4')) {
     await runTier4Journeys(ctx);
   }
+  if (opts.failedFrom) {
+    const previous = JSON.parse(readFileSync(opts.failedFrom, 'utf8'));
+    const failed = new Set(previous.results.filter(r => r.status === 'FAIL').map(r => r.name));
+    const layout = previous.results.some(r => r.status === 'FAIL' && r.suite === 'layout-uniqueness');
+    const selected = cases.filter(([, suite, name]) => failed.has(name) || (layout && suite === 'viewport-bounds'));
+    for (const name of failed) {
+      if (!selected.some(item => item[2] === name)) throw Error('Missing case: ' + name);
+    }
+    cases.splice(0, cases.length, ...selected);
+  }
+  // Layout fingerprints are collected by the viewport cases.
+  await runPool(cases.filter(([,suite]) => suite !== 'layout-uniqueness'), args => record(...args));
+  for (const args of cases.filter(([,suite]) => suite === 'layout-uniqueness')) await record(...args);
 } finally {
   if (browser) await browser.close().catch(() => {});
   if (servers) await servers.stop().catch(() => {});

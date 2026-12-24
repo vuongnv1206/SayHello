@@ -1,0 +1,48 @@
+@import "../../../standard-kit/src/layouts/edition.css";
+.trail{display:block;width:min(100%,350px);color:var(--sk-accent);margin:auto;overflow:visible}
+.ed-front{gap:14px}
+.ed-front h1{font-size:clamp(39px,11vw,72px);letter-spacing:-.035em}
+.ed-front h1 span{display:inline}
+.ed-front h1 i,.ed-sign i{margin-inline:9px}
+.ed-front .ed-photo{width:min(80%,34svh);margin:6px 0}
+.ed-front img{max-height:30svh}
+.ed-front .trail{width:min(70%,240px)}
+.ed-front button,.ed-page .sh-btn{border-radius:32px}
+.ed-intro .lead{margin-bottom:34px}
+.ed-page h2{font-size:clamp(34px,9vw,52px);text-wrap:balance}
+.ed-page:has(.ed-pair),.ed-page:has(.ed-album){text-align:left}
+.itinerary{background:var(--sk-deep);color:var(--sk-bg)}
+.itinerary .trail{color:inherit;margin-bottom:22px}
+.choose:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-block:26px}
+.choose button{cursor:pointer;font:500 15px/1.4 system-ui;padding:12px 18px;border:1px solid currentColor;color:inherit;background:none;border-radius:30px}
+.choose button[aria-pressed=true]{background:var(--sk-bg);color:var(--sk-deep)}
+.stop{padding:24px 0;border-block:1px solid #ffffff63}
+.stop strong{display:block;font:46px/1.2 var(--roman);margin-top:16px}
+.stop .ed-link{margin-top:16px;color:inherit}
+.itinerary .ed-cal-grid{color:var(--sk-ink);background:var(--sk-bg);padding:16px 4px}
+.ed-pair .portrait{width:84%;margin-inline:0}
+.ed-pair article:nth-child(even){text-align:right}
+.ed-pair article:nth-child(even) .portrait{margin-left:auto}
+.ed-album{border-left:1px dashed var(--sk-accent);display:block;margin-left:10px;padding-left:28px}
+.ed-album figure{overflow:visible;margin-bottom:28px}
+.ed-album figure:nth-child(even){width:80%}
+.ed-album figcaption span{position:absolute;left:-42px;top:0;border-radius:50%;background:var(--sk-accent);color:white;font:13px/28px system-ui;width:28px;text-align:center}
+.ed-page:has([data-sh=rsvp]) .sh-form{border-top:1px dashed var(--sk-accent);padding-top:24px}
+.ed-gifts summary{padding-block:22px}
+.ed-page .sh-wish{border-bottom:1px dashed var(--rule);font:21px/1.5 var(--roman)}
+.arrival{background:var(--sk-deep);color:var(--sk-bg);padding-top:54px}
+.arrival .trail{color:inherit;width:66%}
+.ed-end .ed-photo{width:min(90%,540px)}
+.sh-gate.is-open{animation:depart .9s both}
+.is-open .journey{animation:trace .65s ease-in-out both}
+@keyframes trace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes depart{55%{opacity:1}to{opacity:0;translate:0 -6%}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion=lite]) .ed-page :is(.ed-in,.sh-form,.sh-hien.stop).sh-hien{animation:arrive .65s ease-out both}
+@supports(animation-timeline:view()){
+html:not([data-motion=lite]) .sh-scene .journey{animation:trace linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}}
+@keyframes arrive{from{opacity:.25;translate:0 24px}}
+.ed-front h1 span{display:block}
+.ed-front h1 i{display:block;line-height:1}
+.ed-front .ed-photo img{max-height:26svh}

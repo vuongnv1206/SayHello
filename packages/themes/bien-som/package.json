@@ -5,7 +5,7 @@
   "description": "Mẫu bien-som",
   "type": "module",
   "exports": {
-    ".": "./theme.js",
+    ".": "./premium/theme.js",
     "./demo.json": "./demo.json"
   },
   "dependencies": {

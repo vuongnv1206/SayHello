@@ -1,28 +1,43 @@
-﻿// Táº¡o khung cho má»™t máº«u má»›i: package.json, demo.json (dá»¯ liá»‡u giáº£), áº£nh minh hoáº¡ máº·c Ä‘á»‹nh vÃ  test há»£p Ä‘á»“ng.
-//   node tests/new-theme.mjs <id> <le-cuoi|san-vuon|buu-thiep> <tÃªn nháº¡c> [thÆ° má»¥c gá»‘c]
-//   VÃ­ dá»¥: node tests/new-theme.mjs vuon-trang san-vuon dao-buoc packages/themes-wip
-// theme.js vÃ  theme.css do ngÆ°á»i viáº¿t máº«u tá»± táº¡o.
 import { demoPhotoSets } from '../../packages/standard-kit/src/collection.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ROOT } from './e2e/lib/registries.mjs';
+import { ROOT } from '../../tests/e2e/lib/registries.mjs';
 
-const [id, art, track, base = 'packages/themes-wip'] = process.argv.slice(2);
+const [id, art, track, base = 'packages/themes', tier = 'basic'] = process.argv.slice(2);
 if (!id || !art || !track) {
-  console.log('DÃ¹ng: node tests/new-theme.mjs <id> <bá»™ áº£nh> <tÃªn nháº¡c> [thÆ° má»¥c gá»‘c]');
+  console.log('node scripts/tools/new-theme.mjs <id> <bộ ảnh> <tên nhạc> [thư mục] [hạng]');
   process.exit(1);
 }
-if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error('id pháº£i lÃ  chá»¯ thÆ°á»ng khÃ´ng dáº¥u, ná»‘i báº±ng gáº¡ch ngang');
-if (!Object.hasOwn(demoPhotoSets, art)) throw new Error(`KhÃ´ng cÃ³ bá»™ áº£nh ${art}`);
-if (!existsSync(join(ROOT, 'apps', 'web', 'public', 'assets', 'music', `${track}.mp3`))) throw new Error(`KhÃ´ng cÃ³ nháº¡c ${track}`);
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error('id phải là chữ thường không dấu, nối bằng gạch ngang');
+if (!Object.hasOwn(demoPhotoSets, art)) throw new Error(`Không có bộ ảnh ${art}`);
+if (!existsSync(join(ROOT, 'apps', 'web', 'public', 'assets', 'music', `${track}.mp3`))) throw new Error(`Không có nhạc ${track}`);
 
 const dir = resolve(ROOT, base, id);
+if (!['basic','premium','signature'].includes(tier)) throw new Error('Hạng không hợp lệ');
+if (existsSync(dir)) throw new Error('Chủ đề đã tồn tại');
+const registry = join(ROOT, 'packages/theme-files.json');
+const paths = JSON.parse(readFileSync(registry, 'utf8'));
+if (resolve(ROOT, base) === join(ROOT, 'packages/themes')) {
+  for (const file of ['theme.js', 'theme.css']) {
+    const key = 'themes/' + id + '/' + file;
+    if (paths[key]) throw new Error('Trùng mã ' + id);
+    paths[key] = 'themes/' + id + '/' + tier + '/' + file;
+  }
+  writeFileSync(registry, JSON.stringify(paths, null, 2) + '\n');
+}
+mkdirSync(join(dir, tier), { recursive: true });
+writeFileSync(join(dir, 'README.md'), [
+  '# ' + id, '', 'Mã công khai `' + id + '` · ' + tier,
+  '', '## Nguồn và quyền sử dụng', '', '## Phương án và đặc điểm bắt buộc',
+  '', '## Phân đoạn, dữ liệu và chuyển động', '', '## Code chung và riêng',
+  '', '## Kết quả kiểm thử, duyệt và giới hạn', '', 'Chưa xác minh.', '',
+].join('\n'));
 mkdirSync(join(dir, 'test'), { recursive: true });
 const write = (file, text) => { if (!existsSync(file)) writeFileSync(file, text); };
 
 write(join(dir, 'package.json'), JSON.stringify({
-  name: `@sayhello/theme-${id}`, version: '1.0.0', private: true, description: `Máº«u ${id}`, type: 'module',
-  exports: { '.': './theme.js', './demo.json': './demo.json' }, dependencies: { '@sayhello/engine': '*' },
+  name: `@sayhello/theme-${id}`, version: '1.0.0', private: true, description: `Mẫu ${id}`, type: 'module',
+  exports: { '.': './' + tier + '/theme.js', './demo.json': './demo.json' }, dependencies: { '@sayhello/engine': '*' },
 }, null, 2) + '\n');
 
 const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'gio-lanh', 'demo.json'), 'utf8'));
@@ -40,11 +55,11 @@ import path from 'node:path';
 
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme from '../theme.js';
+import theme from '../${tier}/theme.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
+const css = fs.readFileSync(path.join(PKG_DIR, '${tier}/theme.css'), 'utf8');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/${id}/', ...opts });
 
 test('${id} contract: required features are placed in scenes, cover opens fast', () => {
@@ -77,4 +92,4 @@ test('music points at a track shipped with the app', () => {
   assert.ok(fs.existsSync(file), demo.music);
 });
 `);
-console.log(`ÄÃ£ táº¡o khung ${dir}. Viáº¿t tiáº¿p theme.js vÃ  theme.css, rá»“i cháº¡y:\n  node tests/preview-theme.mjs ${base}/${id} --shots <thÆ° má»¥c>`);
+console.log(`Đã tạo khung ${dir}. Viết ${tier}/theme.js và ${tier}/theme.css trước khi đồng bộ.`);

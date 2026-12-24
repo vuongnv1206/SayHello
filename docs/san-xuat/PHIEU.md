@@ -1,6 +1,6 @@
 # Phiếu đối chiếu một sản phẩm
 
-Khi bắt đầu, sao phiếu vào `docs/san-xuat/Mxx.md`. Các liên kết dưới đây dùng từ cùng thư mục.
+Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con.
 
 - Mã, tên, [nguồn](../thu-vien-thiep/MAU-DA-UNG.md), ngày xem, thiết bị, đường dẫn bản Việt và mốc mã nguồn.
 - Điều chủ dự án thực sự thích, điều chưa rõ, giới hạn và phần gác.

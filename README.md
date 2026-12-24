@@ -7,9 +7,8 @@ Nền tảng thiệp cưới online lấy **tấm thiệp làm trung tâm** (*Ca
 ```text
 apps/web/              Next.js 16 + Tailwind 4: trang chủ /, thiệp mẫu /demo/<mẫu>/[<chủ đề>|bao-hy|an-hoi|cam-on]/, xem thử /thu/<mẫu>/, thiệp thật /t/<slug>/[bao-hy|an-hoi|cam-on|anh]/, cổng cặp đôi (/dang-nhap/, /tao-thiep/, /quan-ly/), quản trị /admin/
 packages/engine/       Bộ máy thiệp (JS thuần, không React)
-packages/themes/       12 mẫu gốc (basic, premium & signature; riêng gio-lanh có 3 phiên bản: gio-lanh-standard, gio-lanh, gio-lanh-vip)
-packages/standard-kit/ 30 mẫu (16 Standard, 11 Premium, 3 VIP) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
-packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
+packages/themes/       Chủ đề, hồ sơ và mã theo từng hạng
+packages/standard-kit/ Bộ dựng bố cục, thành phần và dữ liệu dùng chung
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
 packages/shared-photos.mjs   Ánh xạ URL tranh demo dùng chung
 supabase/              8 migration PostgreSQL và database chạy thử trên máy (local.mjs - PGlite)
@@ -18,48 +17,9 @@ scripts/tools/         Công cụ dev cục bộ (preview-theme, theme-review, m
 docs/                  Tài liệu chuẩn và thư mục nghiên cứu
 ```
 
-## Mẫu thiệp (35)
+## Mẫu thiệp
 
-Bổ sung `stitch`, `heritage`, `vows`, `hiyori-b`. Xem [danh mục tạo mới](docs/TEMPLATES-AND-TOPICS.md).
-
-Nguồn gồm **12 mẫu** trong `packages/themes/` và **30 mẫu (16 Standard, 11 Premium, 3 VIP)** trong `packages/standard-kit/` (`hai-mien`, `phong-su-cuoi`, `tin-hy`, `den-trang-bac`, `tan-cay-chang-vang`, `cuon-phim-am-ban`, `tap-chi-an-pham`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành có 3 phiên bản đang chọn được (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-nhat-quang` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **36 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **12 mã lưu trữ** vẫn phục vụ các thiệp cũ.
-
-Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
-
-### Đang mở bán (40 lựa chọn)
-
-| Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
-|---|---|---|---|
-| Hiyori B `hiyori-b` | `basic` | Mở cửa giấy | — |
-| VOWS `vows` | `basic` | Lật tờ báo cưới | — |
-| Hai Miền `hai-mien` | `premium` | Mở hai cánh | man-do, ho-thu, mat-ong |
-| Phóng Sự Cưới `phong-su-cuoi` | `premium` | Mở trang ảnh | ivory, silver, wine |
-| Tin Hỷ `tin-hy` | `basic` | Nhấc tờ tin | pearl, rose, moss |
-| Hồng Thiệp · Bản in `hong-thiep-premium` | `premium` | Lật tờ thiệp | son, plum, copper |
-| Trầu Cau `trau-cau-premium` | `premium` | Mở hai lớp | son, plum, copper |
-| Áo Dài · Lụa `ao-dai-premium` | `premium` | Vén lớp lụa | silk, pearl, moss |
-| Trắng Ngà `trang-nga` | `basic` | Mở nếp giấy | ivory, silver, wine |
-| Lịch Bàn `lich-ban` | `basic` | Lật tờ lịch | man-do, ho-thu, mat-ong |
-| Hoa Ép `hoa-ep` | `basic` | Mở giấy can | hong-tra, tu-dinh-huong, mo-vang |
-| Sắc Ảnh `den-trang-bac` | basic | Album vuốt ngang | ngoc-trai, hong-phan, la-oi, su-xanh |
-| Tạp Chí Cưới · Ấn phẩm `tap-chi-an-pham` | premium | Mục lục và trang ảnh | wine, ink, garden |
-| Cuộn Phim · Bản in `cuon-phim-am-ban` | `premium` | Mở màn trập | silver, sand, ink |
-| Tiệc Dưới Tán Cây · Chạng vạng `tan-cay-chang-vang` | `premium` | Vén tán lá | grove, blue, copper |
-| Hồng Thiệp `hong-thiep` | `basic` | Mở nếp thiệp son | `son`, `plum`, `copper` |
-| Thư Tay `thu-tay` | `basic` | Mở phong thư giấy kẻ dòng | `blue`, `garden`, `wine` |
-| Linh Lan `linh-lan` | `basic` | Mở cánh thiệp hoa linh lan | `garden`, `ink`, `wine` |
-| Tạp Chí Cưới `tap-chi-cuoi` | `basic` | Mở bìa tạp chí | `wine`, `ink`, `garden` |
-| Đào Xuân `dao-xuan` | `basic` | Mở cửa chớp giấy dó hai mặt | `giay-do`, `moc-thanh`, `chu-sa` |
-| Giờ Lành · Standard `gio-lanh-standard` | `basic` | Mở tờ lời mời giấy sáng | `nang-mat`, `son-tham`, `dao-phai` |
-| Biển Sớm `bien-som` | `premium` | Chạm để mở, sóng quét lên rồi rút | `binh-minh`, `ngoc-bich`, `hoang-hon` |
-| Giờ Lành `gio-lanh` | `premium` | Xoay mở mặt trời thếp vàng | `nang-mat`, `son-tham`, `dao-phai` |
-| Mâm Quả `mam-qua` | `premium` | Kéo khăn mở tráp | `ngoc-son`, `lam-trieu`, `luc-tram` |
-| Phong Thư `phong-thu` | `premium` | Bẻ dấu sáp mở thư | `lam-khoi`, `reu-sau`, `nau-tram` |
-| Thiệp Nổi · Ảnh đôi `thiep-noi-anh-vip` | `signature` | Dựng ảnh đôi, vuốt trang | brick, la-vuon, blue |
-| Giờ Lành · VIP `gio-lanh-nhat-quang` | `signature` | Chân dung thu về giờ lễ | `nang-mat`, `son-tham`, `dao-phai` |
-| Sơn Mài · VIP `son-mai-vip` | `signature` | Mở tranh dưới trăng | Son và vàng |
-| Dạ Yến `da-yen` | `signature` | Chân dung dưới ánh đèn pha lê | Nhung đỏ và vàng |
-| Đầm Sen · Bình minh `dam-sen-v2` | `premium` | Gợn sóng đón bình minh | Ngà và xanh hồ |
+Tra cứu [danh mục và bảng màu](docs/TEMPLATES-AND-TOPICS.md), [hướng dẫn xây dựng](docs/THEMES.md) và [trạng thái](docs/STATUS.md). Mỗi chủ đề có README và thư mục hạng tại `packages/themes/`. Kiểm tra danh sách thực tế bằng `npm run themes` sau khi đồng bộ.
 
 ## Chạy và kiểm thử
 
@@ -68,15 +28,17 @@ npm install                       # cài phụ thuộc toàn repo
 npx playwright install chromium   # trình duyệt cho kiểm thử (một lần)
 
 npm run dev                       # http://localhost:3000
-npm test                          # unit test engine + hợp đồng 15 mẫu nguồn + db & catalog test
+npm test                          # engine, hợp đồng mẫu, DB, danh mục và cấu trúc
 npm run lint && npm run typecheck
 npm run build
-npm run test:smoke                # mở thử mọi mẫu ở :3000
-npm run test:e2e                  # bộ Playwright đầy đủ
+npm run test:smoke -- --mode=start # tự mở và đóng máy chủ từ bản build
+npm run test:e2e -- --mode=start --json=test-results/full/e2e.json
 npm run test:api                  # hồi âm: thiệp -> API -> database (sau khi build)
 npm run test:media                # ảnh riêng, chuyển thiết bị, quyền và giá (sau khi build)
 npm run test:couple               # luồng cặp đôi đầy đủ: đăng nhập -> tạo/sửa/xoá thiệp -> xem khách (sau khi build)
 ```
+
+Chạy `npm run build` sau khi sửa nguồn và trước khi dùng `--mode=start`. Chế độ này giữ nguyên tài sản của bản build. Khi kiểm tra cục bộ, `SAYHELLO_WORKERS` nhận từ 1 đến 8, mặc định 1. Chạy lại lỗi thời gian với 1 worker. Sau khi sửa, dùng `npm run test:e2e -- --mode=start --failed-from=test-results/full/e2e.json --json=test-results/full/retry.json` hoặc `npm run test:smoke -- --mode=start --themes=gio-lanh,vows`. Giữ báo cáo gốc để phân biệt chạy lại một phần với kiểm tra toàn bộ.
 
 ## Thiệp của cặp đôi
 
@@ -99,8 +61,7 @@ npm run dev                       # ở cửa sổ khác
 - [docs/PRD.md](docs/PRD.md) — Phạm vi sản phẩm và phân khúc
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Kiến trúc monorepo, sync-engine, API và DB
 - [docs/DESIGN.md](docs/DESIGN.md) — Chuẩn thiết kế, token `--sh-*`, Anti-Cringe & Quality Gates
-- [docs/TEMPLATES-AND-TOPICS.md](docs/TEMPLATES-AND-TOPICS.md) — Danh mục 15 mẫu nguồn và 12 lựa chọn bán
-- [docs/TAO-MAU-MOI.md](docs/TAO-MAU-MOI.md) — Hướng dẫn tạo mẫu và chủ đề mới
+- [docs/TEMPLATES-AND-TOPICS.md](docs/TEMPLATES-AND-TOPICS.md) — Tra cứu danh mục và bảng màu từ bản đồng bộ
+- [docs/THEMES.md](docs/THEMES.md) — Hướng dẫn tạo mẫu và chủ đề mới
 - [docs/RULES.md](docs/RULES.md) — Quy tắc git, kỹ thuật và bảo mật
-- [docs/PROGRESS.md](docs/PROGRESS.md) — Hiện trạng và kết quả kiểm thử mới nhất
-- [docs/TASKS.md](docs/TASKS.md) — Việc đang mở và ưu tiên tiếp theo
+- [docs/STATUS.md](docs/STATUS.md) — Hiện trạng và kết quả kiểm thử mới nhất

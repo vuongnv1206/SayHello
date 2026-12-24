@@ -5,12 +5,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme, { gocCung, gocVanh, chiaAnh } from '../theme.js';
+import theme, { gocCung, gocVanh, chiaAnh } from '../premium/theme.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const css = fs.readFileSync(path.join(PKG_DIR, 'theme.css'), 'utf8');
-const source = fs.readFileSync(path.join(PKG_DIR, 'theme.js'), 'utf8');
+const css = fs.readFileSync(path.join(PKG_DIR, 'premium/theme.css'), 'utf8');
+const source = fs.readFileSync(path.join(PKG_DIR, 'premium/theme.js'), 'utf8');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/gio-lanh/', ...opts });
 // Chỉ phần thân của một cảnh, bỏ ngăn "Thông tin nhanh" và dữ liệu cho trình duyệt
 const scene = (page, id) => page.split(`id="${id}" data-scene`)[1]?.split(/<\/section>/)[0] || '';

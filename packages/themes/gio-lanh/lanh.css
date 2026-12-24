@@ -139,7 +139,7 @@
 [data-tier=premium] .paper h1 {font-style:italic}
 [data-tier=premium] .paper .pair {font-size:clamp(36px,11vw,62px);line-height:1.02}
 [data-tier=premium] .gl-chon button span {font:600 20px/1.25 var(--display)}
-[data-tier=premium] .gl-chon button small {display:block;font:400 12px/1.6 var(--sh-font-body);text-transform:none;letter-spacing:0}
+[data-tier=premium] .gl-chon button small {display:block;font:400 13px/1.6 var(--sh-font-body);text-transform:none;letter-spacing:0}
 [data-tier=premium] .gl-chon button {min-height:80px;gap:14px}
 [data-tier=premium] .gl-chon button b {border-right:1px solid #ba976c;padding-right:10px}
 [data-tier=premium] .gl-nha h3 {color:var(--accent)}

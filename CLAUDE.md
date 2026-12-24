@@ -9,9 +9,9 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất trên nhánh `main`
 - `docs/DESIGN.md` — Hệ thiết kế, token `--sh-*`, Anti-Cringe & Quality Gates.
 - `docs/THEMES.md` — Hướng dẫn tạo mẫu mới, cấu trúc chuẩn và checklist duyệt.
 - `docs/RULES.md` — Quy trình Git, ràng buộc kỹ thuật và bảo mật.
-- `docs/PROGRESS.md` & `docs/TASKS.md` — Hiện trạng và đầu việc đang mở.
+- `docs/STATUS.md` — Hiện trạng và đầu việc đang mở.
 
-## Lệnh chính (Node >= 22 / khuyến nghị Node 24)
+## Lệnh chính (Node 24)
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`
 - `npm test` — unit test engine + hợp đồng mẫu + DB & catalog test.
 - `npm run db:local` — chạy PostgreSQL cục bộ qua PGlite (không cần Docker).

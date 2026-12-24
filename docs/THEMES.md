@@ -1,22 +1,28 @@
-# Hướng dẫn tạo & phát triển mẫu thiệp mới · SayHello
+# Từ ý tưởng đến thiệp được duyệt
 
-> **Mục đích:** Quy trình chuẩn để thiết kế, lập trình và nghiệm thu một mẫu thiệp mới trên `@sayhello/engine` hoặc `@sayhello/standard-kit`.
+## 1. Tiếp nhận và duyệt phương án
 
----
+Đọc [góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), [phân hạng](ALBUM-VA-PHAN-HANG.md) và [thiết kế](DESIGN.md). Ghi vào README chủ đề theo [phiếu](san-xuat/PHIEU.md). Với URL, ghi ngày xem, biến thể, kích thước, quyền dùng, nguồn và phần chưa quan sát. Với ý tưởng gốc, xác định trải nghiệm muốn đạt. Không suy diễn chuyển động từ ảnh tĩnh.
 
-## 1. Quy trình 5 bước
+Trải nghiệm từ mở đến kết. Phân tích năm lớp gồm dữ liệu, phân đoạn, mỹ thuật, chuyển động và hành vi. Đánh dấu giữ sát, Việt hóa, bổ sung, thay đổi hoặc chưa xác minh. Chốt các đặc điểm nhận diện bắt buộc với chủ dự án trước khi viết mã.
 
-1. **Định hình concept & kiểm tra người mua:** đối chiếu 3 câu hỏi trong [GOC-NHIN-NGUOI-MUA.md](GOC-NHIN-NGUOI-MUA.md). Tránh ý tưởng trùng cấu trúc thân với mẫu đã có.
-2. **Xác định phân hạng (`basic` / `premium` / `signature`):** đối chiếu [ALBUM-VA-PHAN-HANG.md](ALBUM-VA-PHAN-HANG.md) và [DESIGN.md](DESIGN.md).
-3. **Khởi tạo mã nguồn:**
-   - Mẫu sử dụng khung bố cục chuẩn: thêm vào `packages/standard-kit/src/`.
-   - Mẫu có kiến trúc JS/CSS/Canvas độc lập: tạo thư mục `packages/themes/<id>/` bằng `node scripts/tools/new-theme.mjs <id>` gồm `package.json`, `theme.js`, `theme.css`, `demo.json`, `test/contract.test.js`.
-4. **Quy tắc kỹ thuật bắt buộc:**
-   - Khai báo đủ `tier`, `topics[]` (hoặc `palettes[]`), `announce`, `engagement`, `thankyou`.
-   - `demo.images.album` có đúng **8 ảnh khác nhau**; dùng tranh/ảnh hợp lệ, không dùng ảnh AI giả người thật.
-   - Album dùng chung `ctx.bindFilmstrip` / `photos.js` của `@sayhello/engine`; không tự copy-paste hàm cuộn vòng.
-   - Đảm bảo tắt sạch hiệu ứng khi `html[data-fx="off"]`, `html[data-motion="lite"]` hoặc `prefers-reduced-motion: reduce`.
-5. **Đồng bộ & Kiểm thử:**
-   - Thêm ID vào `activeThemeIds` trong `apps/web/src/lib/themes.ts`, cập nhật `README.md` và `docs/TEMPLATES-AND-TOPICS.md`.
-   - Chạy `node apps/web/scripts/sync-engine.mjs`, `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
-   - Chụp kiểm tra trên Chromium ở `320×568`, `390×844`, `1440×900` bằng `scripts/tools/theme-review.mjs` và tạo poster bằng `scripts/tools/make-posters.mjs`.
+| Cảnh | Dữ liệu và trường hợp thiếu | Hình ảnh và bố cục | Hành vi và chuyển động | Cách nghiệm thu |
+|---|---|---|---|---|
+| Ví dụ mở cửa | Tên đôi, lời mời và ảnh tùy chọn. Bỏ khung khi thiếu ảnh | Hai cánh, điểm nhấn ở triện | Chạm hoặc Enter, ghi thời lượng và trạng thái kết. Có bỏ qua và bản tĩnh | So lúc đóng, giữa chuyển cảnh và sau mở. Kiểm tra focus, RSVP và thông tin nhanh |
+
+Lập danh sách bìa, lời mời, hai gia đình, đôi cưới, câu chuyện, lịch, đếm ngược, lễ và tiệc, địa điểm, trang phục, album, video, hồi âm, mừng cưới, lời chúc và cảm ơn. Chọn vị trí theo dữ liệu và yêu cầu hạng. Tiện ích phụ có thể ở thông tin nhanh. Khi thiếu dữ liệu, thu gọn cả cảnh và nhịp chuyển. Không tạo sự kiện, nội dung hoặc ảnh thay khách.
+
+## 2. Tổ chức và đăng ký
+
+- Mỗi thư mục `packages/themes/<ten-chu-de>/` có một README. Đặt mã riêng trong `basic/`, `premium/` hoặc `signature/` ngay từ bản đầu. Nhiều phiên bản cùng hạng dùng thư mục con có tên. Dùng `shared/` khi có phần chung nội bộ. Chỉ tạo thư mục có nội dung.
+- `reference/` lưu nguồn được phép giữ. `review/` lưu bằng chứng chọn lọc. Kết quả tạm trong `test-results/`. Không dùng M01 làm tên thư mục. Mã cũ chỉ để tra cứu.
+- Engine sở hữu dữ liệu và nghiệp vụ. Web quản lý nhập liệu, nháp, tải ảnh và danh mục. Chủ đề chọn bố cục và tương tác. Khi hai nơi cần cùng hành vi, so đầu vào, lỗi và vòng đời. Tách phần chung ở phạm vi nhỏ nhất, kiểm cả hai nơi. Cấm import mã, CSS hay demo nội bộ của chủ đề khác.
+- Khai báo ánh xạ đường dẫn phát hành sang nguồn trong [theme-files.json](../packages/theme-files.json). Các phiên bản độc lập dùng [theme-catalog.mjs](../packages/theme-catalog.mjs). Mẫu dùng bộ dựng chung đăng ký ở [standard-kit](../packages/standard-kit/src/index.js). Giữ ổn định ID và URL. Không sửa tệp sinh. Chỉ thêm vào activeThemeIds khi được phép.
+- Tạo khung độc lập sau duyệt bằng `node scripts/tools/new-theme.mjs <id> <bo-anh> <ten-nhac> packages/themes <tier>`. Viết theme.js và theme.css trong hạng, hoàn thiện README, đăng ký workspace và kiểm thử. Tài sản riêng phải xuất đúng đường dẫn công khai.
+- Dựng HTML tĩnh trước, dùng html để escape, giới hạn CSS theo chủ đề, hủy timer, observer và listener khi đổi mẫu. Ghi trigger, độ trễ, thời lượng, trạng thái cuối và cách tắt cho mở bìa, cuộn, trang trí, album và phản hồi thao tác.
+
+## 3. Kiểm chứng và bàn giao
+
+Làm theo [AGENTS](../AGENTS.md) và [kiểm bản Việt](san-xuat/NGHIEM-THU.md). Đồng bộ trước khi thử. Dùng `node scripts/tools/theme-review.mjs --capture test-results/review <id>`. So ảnh và video cùng kích thước, dữ liệu và nhịp thao tác. Đo tỷ lệ, khoảng cách, chữ, vật liệu, thứ tự, thời gian và kết quả tương tác. Thử bỏ màu, bìa và hiệu ứng, thay ảnh thường. Khác biệt do dấu, tên dài hoặc nhiều lễ cần lý do. Thiếu đặc điểm bắt buộc hoặc bằng chứng thì chưa đạt.
+
+Thử từ trình tạo tới trang khách, A → B → A, lưu rồi mở lại. Kiểm tra ảnh, thứ tự, màu, tên, giờ, vị trí, phân quyền và dữ liệu riêng. Dùng môi trường thử cô lập cho các luồng ghi. Tách kết quả kỹ thuật, mỹ thuật và thiết bị thật. Cập nhật README tại chỗ và dẫn liên kết từ [STATUS](STATUS.md). Xin duyệt riêng các đề xuất nâng cấp thiết kế.

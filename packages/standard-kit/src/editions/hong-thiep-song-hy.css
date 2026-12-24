@@ -1,4 +1,4 @@
-@import "../layouts/scarlet.css";
+@import "../../../themes/hong-thiep/basic/theme.css";
 @import "./shared.css";
 body.sh{--roman:var(--display)}
 .two-leaves{position:relative;perspective:1200px;isolation:isolate;max-width:620px;margin:auto}

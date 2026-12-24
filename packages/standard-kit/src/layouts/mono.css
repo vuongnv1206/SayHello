@@ -11,9 +11,13 @@ body.sh {--rule:#24242440}
 .ed-front h1 span {display:inline}
 .ed-front h1 i {font-family:var(--roman);font-style:italic;margin-inline:5px}
 .ed-front button {border-radius:0;padding:12px 42px}
-.ed-date,.ed-kicker {font:500 12px/1.7 system-ui;letter-spacing:.12em}
+.ed-date,.ed-kicker {font:500 13px/1.7 system-ui;letter-spacing:.12em}
 .ed-intro {text-align:left;padding-inline:0;display:block!important}
 .ed-intro .lead {margin-bottom:42px}
+@media (min-width: 800px) {
+  .ed-intro .lead img {max-height:44svh;object-fit:contain}
+  .ed-intro .lead {max-height:44svh;aspect-ratio:auto}
+}
 .intro-letter {padding-inline:clamp(22px,6vw,68px)}
 .ed-intro h2 {font-size:clamp(48px,12vw,100px);letter-spacing:-.06em}
 .ed-intro h2 span {display:block}
@@ -28,7 +32,7 @@ body.sh {--rule:#24242440}
 .ed-album figure:nth-child(4n+1),.ed-album figure:nth-child(4n){grid-column:1/-1}
 .ed-album figure:nth-child(4n+3){margin-top:48px}
 .ed-album figcaption {display:flex;gap:10px;align-items:baseline;min-height:30px;font:15px/1.6 var(--roman);text-align:left}
-.ed-album figcaption span {font:11px/2 monospace}
+.ed-album figcaption span {font:13px/2 monospace}
 .ed-pair {gap:40px}
 .ed-pair article {border-top:1px solid var(--rule);padding-top:24px}
 .ed-pair .portrait {width:82%;margin:0 0 24px}

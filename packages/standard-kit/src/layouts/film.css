@@ -50,8 +50,8 @@
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion="lite"]) .ed-page :is(.sh-form,.ed-gifts details,.ed-ev).sh-hien {animation:print-frame .66s ease-out both}
 }
-.ed-page:has([data-sh="rsvp"]) h2::before {content:"01 / ";display:block;font:12px/2 monospace;font-style:normal;letter-spacing:.14em}
-.ed-page:has([data-sh="wish"]) h2::before {content:"02 / ";display:block;font:12px/2 monospace;font-style:normal;letter-spacing:.14em}
+.ed-page:has([data-sh="rsvp"]) h2::before {content:"01 / ";display:block;font:13px/2 monospace;font-style:normal;letter-spacing:.14em}
+.ed-page:has([data-sh="wish"]) h2::before {content:"02 / ";display:block;font:13px/2 monospace;font-style:normal;letter-spacing:.14em}
 .ed-page .sh-form[data-sh="rsvp"] {border-top:4px solid var(--sk-ink);padding-top:24px}
 .ed-page .sh-form :is(.sh-field>span,.sh-pick legend) {font-family:monospace}
 .ed-page .sh-form[data-sh="wish"] {padding:22px 0;border-top:1px solid var(--rule)}

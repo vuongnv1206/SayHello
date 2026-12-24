@@ -93,36 +93,40 @@ export async function runTier3Combos({ browser, webUrl, shotsDir, record }) {
 
         await assertReducedMotion(page, { label: `${theme.id} mobile lite combo`, motionTier: 'lite' });
 
-        const quickBtn = await ensureQuickOpenVisible(page);
-        await quickBtn.click();
-        await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-        await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
-        await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
-        await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
-
-        const sceneRsvp = page.locator('.sh-scene form[data-sh="rsvp"]').first();
-        const hasSceneRsvp = (await sceneRsvp.count()) > 0;
-        let rsvpForm = sceneRsvp;
-        let rsvpMsgSel = '.sh-scene form[data-sh="rsvp"] .sh-msg';
-        if (!hasSceneRsvp) {
-          await (await ensureQuickOpenVisible(page)).click();
+        if (theme.demo?.kind !== 'bao-hy') {
+          const quickBtn = await ensureQuickOpenVisible(page);
+          await quickBtn.click();
           await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          rsvpForm = page.locator('#sh-quick form[data-sh="rsvp"]').first();
-          rsvpMsgSel = '#sh-quick form[data-sh="rsvp"] .sh-msg';
-        }
-        await instantScrollTo(rsvpForm);
-        assert.equal(await rsvpForm.locator('input[name="name"]').inputValue(), 'Chị Lan');
-        // Một số mẫu tách lời chúc ra form riêng, hồi âm không có ô này
-        const wishBox = rsvpForm.locator('textarea[name="wish"]');
-        if (await wishBox.count()) await wishBox.fill('Chúc mừng hạnh phúc!');
-        await rsvpForm.locator('[type="submit"]').click();
-        await page.waitForFunction(
-          sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
-          rsvpMsgSel,
-          { timeout: 6000 }
-        );
-        if (!hasSceneRsvp) {
-          await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+          await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
+          await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
+          await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+
+          const sceneRsvp = page.locator('.sh-scene form[data-sh="rsvp"]').first();
+          const hasSceneRsvp = (await sceneRsvp.count()) > 0;
+          let rsvpForm = sceneRsvp;
+          let rsvpMsgSel = '.sh-scene form[data-sh="rsvp"] .sh-msg';
+          if (!hasSceneRsvp) {
+            await (await ensureQuickOpenVisible(page)).click();
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            rsvpForm = page.locator('#sh-quick form[data-sh="rsvp"]').first();
+            rsvpMsgSel = '#sh-quick form[data-sh="rsvp"] .sh-msg';
+          }
+          await instantScrollTo(rsvpForm);
+          assert.equal(await rsvpForm.locator('input[name="name"]').inputValue(), 'Chị Lan');
+          // Một số mẫu tách lời chúc ra form riêng, hồi âm không có ô này
+          const wishBox = rsvpForm.locator('textarea[name="wish"]');
+          if (await wishBox.count()) await wishBox.fill('Chúc mừng hạnh phúc!');
+          await rsvpForm.locator('[type="submit"]').click();
+          await page.waitForFunction(
+            sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
+            rsvpMsgSel,
+            { timeout: 6000 }
+          );
+          if (!hasSceneRsvp) {
+            await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+          }
+        } else {
+          assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
         }
 
         tracker.assertClean(`${theme.id} mobile combo`);
@@ -156,6 +160,7 @@ export async function runTier3Combos({ browser, webUrl, shotsDir, record }) {
         assertCoverGateTiming({ unlockMs: gateTiming.unlockMs, maxMs: 900, label: `${theme.id} desktop combo` });
 
         await assertFiveSecondDiscoverability(page, {
+          kind: theme.demo?.kind,
           groomShort: theme.demo?.groom?.short || '',
           brideShort: theme.demo?.bride?.short || '',
           date: theme.demo?.date || '',

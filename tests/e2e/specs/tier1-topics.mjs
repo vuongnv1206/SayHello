@@ -53,6 +53,7 @@ export async function runTier1Topics({ browser, webUrl, shotsDir, record }) {
 
           // Feature: Card-as-Centerpiece 5-second discoverability (before scrolling entire page)
           await assertFiveSecondDiscoverability(page, {
+            kind: theme.demo?.kind,
             groomShort: theme.demo?.groom?.short || '',
             brideShort: theme.demo?.bride?.short || '',
             date: theme.demo?.date || '',
@@ -65,53 +66,55 @@ export async function runTier1Topics({ browser, webUrl, shotsDir, record }) {
           await scrollFullPage(page);
           await assertVisibleImagesLoaded(page, `${theme.id} ${vp.name}`);
 
-          // Feature: #sh-quick safety net + Google Calendar & Maps links
-          const quickBtn = await ensureQuickOpenVisible(page);
-          await quickBtn.click({ timeout: 5000 });
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
-          const quickEventsCount = await page.locator('#sh-quick .sh-quick-events li').count();
-          assert.ok(quickEventsCount >= 1, `${theme.id}: #sh-quick missing event items`);
+          if (theme.demo?.kind !== 'bao-hy') {
+            // Feature: #sh-quick safety net + Google Calendar & Maps links
+            const quickBtn = await ensureQuickOpenVisible(page);
+            await quickBtn.click({ timeout: 5000 });
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
+            const quickEventsCount = await page.locator('#sh-quick .sh-quick-events li').count();
+            assert.ok(quickEventsCount >= 1, `${theme.id}: #sh-quick missing event items`);
 
-          const gcalHref = await page.locator('#sh-quick a[href*="calendar.google.com/calendar/render"]').first().getAttribute('href').catch(() => '');
-          assert.ok(gcalHref && gcalHref.startsWith('https://calendar.google.com/calendar/render'), `${theme.id}: invalid Google Calendar link in #sh-quick`);
-          const mapHref = await page.locator('#sh-quick a[href*="google.com/maps"]').first().getAttribute('href').catch(() => '');
-          if (theme.demo?.places?.length) {
-            assert.ok(mapHref && mapHref.startsWith('https://www.google.com/maps/'), `${theme.id}: invalid Google Maps link in #sh-quick`);
-          }
+            const gcalHref = await page.locator('#sh-quick a[href*="calendar.google.com/calendar/render"]').first().getAttribute('href').catch(() => '');
+            assert.ok(gcalHref && gcalHref.startsWith('https://calendar.google.com/calendar/render'), `${theme.id}: invalid Google Calendar link in #sh-quick`);
+            if (theme.demo?.places?.length) {
+              const mapHref = await page.locator('#sh-quick a[href*="google.com/maps"]').first().getAttribute('href').catch(() => '');
+              assert.ok(mapHref && mapHref.startsWith('https://www.google.com/maps/'), `${theme.id}: invalid Google Maps link in #sh-quick`);
+            }
 
-          const sceneRsvpCount = await page.locator('.sh-scene form[data-sh="rsvp"]').count();
-          if (sceneRsvpCount > 0) {
-            await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
-            await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
-          }
+            const sceneRsvpCount = await page.locator('.sh-scene form[data-sh="rsvp"]').count();
+            if (sceneRsvpCount > 0) {
+              await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
+              await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+            }
 
-          // Feature: RSVP submission
-          const rsvpForm = sceneRsvpCount > 0
-            ? page.locator('.sh-scene form[data-sh="rsvp"]').first()
-            : page.locator('#sh-quick form[data-sh="rsvp"]').first();
-          await instantScrollTo(rsvpForm);
-          const rsvpName = await rsvpForm.locator('input[name="name"]').inputValue();
-          assert.equal(rsvpName, guest, `${theme.id}: RSVP name="${rsvpName}" != "${guest}"`);
-          const postsBeforeRsvp = session.capturedPosts.length;
-          await rsvpForm.locator('[type="submit"]').click();
-          await rsvpForm.locator('.sh-msg').waitFor({ state: 'visible', timeout: 5000 });
-          await page.waitForFunction(
-            sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
-            sceneRsvpCount > 0 ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
-            { timeout: 6000 }
-          );
-          const isSent = await rsvpForm.evaluate(el => el.classList.contains('is-sent'));
-          assert.equal(isSent, true, `${theme.id}: RSVP form missing .is-sent after submit`);
-          if (theme.demo?.sheetUrl) {
-            assert.ok(
-              session.capturedPosts.slice(postsBeforeRsvp).some(p => p.body?.type === 'rsvp'),
-              `${theme.id}: expected intercepted POST { type: 'rsvp' }`
+            // Feature: RSVP submission
+            const rsvpForm = sceneRsvpCount > 0
+              ? page.locator('.sh-scene form[data-sh="rsvp"]').first()
+              : page.locator('#sh-quick form[data-sh="rsvp"]').first();
+            await instantScrollTo(rsvpForm);
+            const rsvpName = await rsvpForm.locator('input[name="name"]').inputValue();
+            assert.equal(rsvpName, guest, `${theme.id}: RSVP name="${rsvpName}" != "${guest}"`);
+            const postsBeforeRsvp = session.capturedPosts.length;
+            await rsvpForm.locator('[type="submit"]').click();
+            await rsvpForm.locator('.sh-msg').waitFor({ state: 'visible', timeout: 5000 });
+            await page.waitForFunction(
+              sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),
+              sceneRsvpCount > 0 ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
+              { timeout: 6000 }
             );
-          }
+            const isSent = await rsvpForm.evaluate(el => el.classList.contains('is-sent'));
+            assert.equal(isSent, true, `${theme.id}: RSVP form missing .is-sent after submit`);
+            if (theme.demo?.sheetUrl) {
+              assert.ok(
+                session.capturedPosts.slice(postsBeforeRsvp).some(p => p.body?.type === 'rsvp'),
+                `${theme.id}: expected intercepted POST { type: 'rsvp' }`
+              );
+            }
 
-          if (sceneRsvpCount === 0) {
-            await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+            if (sceneRsvpCount === 0) {
+              await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+            }
           }
 
           // Feature: Wish form if theme provides guestbook

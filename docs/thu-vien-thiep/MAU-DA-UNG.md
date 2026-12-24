@@ -1,6 +1,6 @@
 # SayHello · Mẫu đã ưng và kế hoạch làm bộ đầu tiên
 
-**[M01 · VOWS tiếng Việt](../san-xuat/M01.md)** · Đã tích hợp VOWS vào web, giữ hạng mặc định Standard. [Mở thiệp](http://127.0.0.1:3000/demo/vows/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=vows). Chưa phát hành lên máy chủ. Chưa chuyển M02.
+**[M01 · VOWS tiếng Việt](../../packages/themes/vows/README.md)** · Đã tích hợp VOWS vào web, giữ hạng mặc định Standard. [Mở thiệp](http://127.0.0.1:3000/demo/vows/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=vows). Chưa phát hành lên máy chủ. Chưa chuyển M02.
 
 **[Ưu tiên mới nhất · Bộ mẫu tham khảo](../san-xuat/README.md)** · Dựng riêng từng sản phẩm sát nguồn với nội dung Việt. Giữ nguyên mẫu cũ. Gác phương án 17 mới, 3 sửa, 3 làm lại. Khi bộ mới đã ổn mới chuẩn hóa phong cách và hiệu ứng, sau đó mới xem xét áp dụng cho bộ cũ. M01 đã có bản xem riêng.
 
@@ -10,7 +10,7 @@
 
 ## Đã có gì
 
-- [Giờ Lành](../GIO-LANH-MOC-1C-2D.md) đã có ba bản xem thử trên máy theo hồ sơ dự án. Giữ Giờ Hẹn, Ngày Hai Nhà và hướng VIP 1C/2D. Chưa phát hành. VIP một ảnh dùng lại ở mở và kết với hai bố cục. Kết có ảnh đôi, lời cảm ơn, tên và ngày cưới. Không xuất kỷ vật.
+- Giờ Lành (mốc lịch sử) đã có ba bản xem thử trên máy theo hồ sơ dự án. Giữ Giờ Hẹn, Ngày Hai Nhà và hướng VIP 1C/2D. Chưa phát hành. VIP một ảnh dùng lại ở mở và kết với hai bố cục. Kết có ảnh đôi, lời cảm ơn, tên và ngày cưới. Không xuất kỷ vật.
 - [12 mẫu đầu](bay-mau.md) có ghi chú và [bằng chứng hình, video Hiyori B và Heritage](bay-mau.md#bằng-chứng). [Đợt 5](mo-rong-05.md) ghi 35 bản khảo sát, gồm cả mẫu không chọn. [Đợt 7](nghien-cuu-07.md) thử bốn trang Xitie và xem ba mẫu hoa. Stitch và Exhibit được nhắc lại, chỉ tính một lần.
 - [Kho 240](tra-cuu.html) là phác thảo dùng chung tranh, 74 URL ý tưởng, 215 tệp ảnh liên kết và 38 URL mẫu đối chiếu. 80 trang ảnh chưa xác minh được do HTTP 429. Giữ kho để tra cứu. Chưa có 240 thiệp chạy được.
 - Danh sách dưới là sổ chuẩn cho đợt này. Chưa có bản SayHello được nghiệm thu theo từng nguồn dưới đây. Đã có đề xuất theo từng mã trong bảng kiểm kê. Chưa xếp hạng hoặc chốt số sản phẩm.
@@ -107,6 +107,6 @@ Một số trang bị thông báo cookie che hoặc thiếu bản đồ. Kiểm 
 | 4 · Các mẫu còn lại | M04–07, M15–16 | So ảnh ngang, trang dài, ít nội dung, ánh sáng cửa nhà và lịch gọn. |
 | 5 · Nhật và Thái | J01–09, T01–12 | Xem lại phần chưa đủ bằng chứng, dựng đối chiếu lần lượt. Giữ từng hướng riêng trong lúc dựng. |
 
-**Theo dõi từng mã tại [bảng sản xuất](../san-xuat/TIEN-DO.md).** Đối chiếu nguồn gốc với bản Việt trước. Chỉ cân nhắc áp dụng cho mẫu cũ sau khi bộ mới ổn.
+**Theo dõi từng mã tại [bảng sản xuất](../STATUS.md).** Đối chiếu nguồn gốc với bản Việt trước. Chỉ cân nhắc áp dụng cho mẫu cũ sau khi bộ mới ổn.
 
 **Tiêu chí trước khi trình.** Khách chọn mẫu trước hoặc tải ảnh trước, thử gần hết trước đăng nhập. Chỉ nhập thông tin và chọn ảnh, hệ thống tự dàn, không cần liên hệ người bán. Không tự bịa nội dung. Thử 0, 1, 2, 8 ảnh, ảnh thường ngang dọc sáng tối, tên dài, một và nhiều lễ ở 320, 390, 1440 px. Thiếu ảnh thu gọn, không để ảnh demo lọt vào. Khách mời tìm được giờ, địa điểm và hồi âm ngay. So cả khi bỏ bìa, màu, hiệu ứng. Ghi riêng máy thật, Safari và Zalo chưa kiểm. Không tính biến thể thành chủ đề mới.

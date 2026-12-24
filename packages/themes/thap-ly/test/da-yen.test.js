@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderDocument} from '@sayhello/engine';
-import theme from '../da-yen.js';
+import theme from '../signature/theme.js';
 import demo from '../da-yen.json' with {type:'json'};
 
 test('Dạ Yến có bìa nhung, thẻ tên và dải ảnh cưới, không ép khách dùng hình ly hay nến',()=>{

@@ -1,6 +1,7 @@
+import { listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { defineTheme, renderDocument, buildContext, engagementEvents } from '../src/index.js';
 
 const scenes = [
@@ -60,8 +61,8 @@ test('loại thiệp lạ hoặc khoá nguyên mẫu thì bỏ qua', () => {
 const root = new URL('../../themes/', import.meta.url);
 const chuTren = html => html.slice(html.indexOf('<body'), html.indexOf('<script type="application/json"'))
   .replace(/<(svg|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-for (const id of readdirSync(root)) {
-  const mau = (await import(new URL(`${id}/theme.js`, root))).default;
+for (const { id, entry } of listThemeSources()) {
+  const mau = (await import(new URL(`${id}/${entry}`, root))).default;
   if (!mau.engagement && !mau.thankyou) continue;
   const demo = JSON.parse(readFileSync(new URL(`${id}/demo.json`, root), 'utf8'));
   const dung = invite => renderDocument(mau, invite, { themeUrl: '/t/', engineUrl: '/e/' });

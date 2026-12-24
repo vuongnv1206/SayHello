@@ -1,6 +1,6 @@
 import {html,parts} from '@sayhello/engine';
 import {study} from './study.js';
-import {cacLe,buoiMoi} from './theme.js';
+import {cacLe,buoiMoi} from './premium/theme.js';
 
 const pair=c=>html`<span class="pair"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></span>`;
 const date=e=>{

@@ -74,11 +74,11 @@ export const demoPhotoSets = {
   'buu-thiep': filmDemo.images,
 };
 
-const pearl = palette('pearl','Ngọc Trai','#4c4241','#877068','#fffaf4','#3e3432');
+const pearl = palette('pearl','Ngọc Trai','#4c4241','#806961','#fffaf4','#3e3432');
 const silk = palette('silk','Lụa Đỏ','#731f2d','#953147','#fff6ed','#4a2426');
 const moss = palette('moss','Rêu Cổ','#324439','#5b7153','#f7f5ec','#2d392c');
 const rose = palette('rose','Hồng Phấn','#70444b','#94616a','#fff7f3','#483236');
-const chapel = palette('chapel','Đá Vôi','#48433b','#80735c','#f7f5ee','#37352f');
+const chapel = palette('chapel','Đá Vôi','#48433b','#786b55','#f7f5ee','#37352f');
 const aoDemo = { ...editionDemo, images: { ...demo.images, album: gardenAlbum } };
 const chapelDemo = {...filmDemo,images:{...filmDemo.images,hero:coast(1),preview:coast(1),album:[3,7,8,2].map(coast).concat([picture('gate'),picture('tea'),picture('table'),picture('street')])}};
 const hometown = palette('que-nha','Giấy Quê','#4b4333','#77664c','#f5efdf','#35372f');
@@ -104,7 +104,7 @@ const lake=palette('ho-thu','Hồ Thu','#294f60','#417586','#f5faf8','#253f47');
 const honey=palette('mat-ong','Mật Ong','#734729','#956636','#fcf5e7','#593e2d');
 const blush=palette('hong-tra','Hồng Trà','#813847','#b14956','#fff7ef','#553b39');
 const lilac=palette('tu-dinh-huong','Tử Đinh Hương','#664367','#945c92','#faf5f7','#4e3948');
-const apricot=palette('mo-vang','Mơ Vàng','#764021','#c2692c','#fff9eb','#57382b');
+const apricot=palette('mo-vang','Mơ Vàng','#764021','#ac5623','#fff9eb','#57382b');
 const deskDemo={...filmDemo,events:[{...filmDemo.events[0],date:'2027-04-17T09:00:00+07:00'},filmDemo.events[1]],
  images:{...filmDemo.images,album:[coast(1),coast(7),coast(2),coast(8),...['sail','walk','dinner'].map(k=>'/_e/themes/bien-som/images/coast/'+k+'.webp'),picture('gate')]}};
 const pressedDemo={...gardenDemo,images:{...gardenDemo.images,album:[picture('tea'),picture('street'),coast(8),picture('table'),picture('gate'),picture('linh-lan'),...sunrise.slice(0, 2)]}};

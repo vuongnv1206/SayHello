@@ -29,7 +29,7 @@
 
 ## 3. Phạm vi tính năng hiện hành
 
-1. **Danh mục mẫu thiệp** gồm 38 lựa chọn mở bán trên 3 hạng Standard / Premium / Signature (VIP). Xem [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md).
+1. **Danh mục mẫu thiệp** hỗ trợ 3 hạng Standard / Premium / Signature (VIP). Xem [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md).
 2. **Tương thích loại thiệp:** Sản phẩm chính là thiệp mời cưới (`/t/<slug>/`), đồng thời hỗ trợ route tương thích cho Báo hỷ (`/bao-hy/`), Ăn hỏi (`/an-hoi/`), Cảm ơn (`/cam-on/`) và ảnh OG `/t/<slug>/anh/`.
 3. **Bộ hiệu ứng `@sayhello/engine`:** JS/CSS thuần (`ambient`, `reveal`, `perform`, `dragOpen`, `parallax`, `touchFx`, `hoverFx`, `foilFx`, `anhSang`, `canhCuon`, `filmstrip`, `lightbox`), tôn trọng nút `✦`, `?tier=lite` và `prefers-reduced-motion`.
 4. **Cổng cặp đôi & Ảnh riêng:**
@@ -48,5 +48,4 @@
 - Danh mục mẫu & chủ đề: [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md)
 - Hướng dẫn tạo mẫu mới: [THEMES.md](THEMES.md)
 - Quy trình & bảo mật: [RULES.md](RULES.md)
-- Danh sách việc đang mở: [TASKS.md](TASKS.md)
-- Hiện trạng & kết quả kiểm thử: [PROGRESS.md](PROGRESS.md)
+- Tiến độ, việc mở và kết quả kiểm thử: [STATUS.md](STATUS.md)

@@ -70,8 +70,12 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
           if (await sceneRsvpBtn.count()) {
             await assertVisibleClickableCta(page, '.sh-scene form[data-sh="rsvp"] [type="submit"]', { label: `${theme.id} ${vp.name} RSVP submit` });
           }
-          await ensureQuickOpenVisible(page);
-          await assertVisibleClickableCta(page, '[data-sh="quick-open"]', { label: `${theme.id} ${vp.name} Quick Info button` });
+          if (theme.demo?.kind !== 'bao-hy') {
+            await ensureQuickOpenVisible(page);
+            await assertVisibleClickableCta(page, '[data-sh="quick-open"]', { label: `${theme.id} ${vp.name} Quick Info button` });
+          } else {
+            assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
+          }
 
           if (vp.name === 'desktop') {
             fingerprints[theme.id] = await measureDesktopLayoutFingerprint(page);
@@ -213,13 +217,17 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
             }
           }
 
-          const quickBtn = await ensureQuickOpenVisible(page);
-          await quickBtn.click({ timeout: 5000 });
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
-          await page.waitForTimeout(150);
-          await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ force: true });
-          await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+          if (theme.demo?.kind !== 'bao-hy') {
+            const quickBtn = await ensureQuickOpenVisible(page);
+            await quickBtn.click({ timeout: 5000 });
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
+            await page.waitForTimeout(150);
+            await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ force: true });
+            await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+          } else {
+            assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
+          }
 
           tracker.assertClean(`${theme.id} ${c.label}`);
         } catch (err) {
@@ -260,45 +268,49 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'), null, { timeout: 20000 });
         await assertNoHorizontalOverflow(page, `${theme.id} 60-char ?k=`);
 
-        // 5c. Invalid RSVP submission (empty name) -> checkValidity false, 0 POSTs, no "Cảm ơn"
-        const sceneRsvp = page.locator('.sh-scene form[data-sh="rsvp"]').first();
-        const hasSceneRsvp = (await sceneRsvp.count()) > 0;
-        let rsvpForm = sceneRsvp;
-        if (!hasSceneRsvp) {
-          const qb = await ensureQuickOpenVisible(page);
-          await qb.click();
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          rsvpForm = page.locator('#sh-quick form[data-sh="rsvp"]').first();
-        }
-        await instantScrollTo(rsvpForm);
-        await rsvpForm.locator('input[name="name"]').fill('');
-        const postsBeforeInvalidRsvp = session.capturedPosts.length;
-        await rsvpForm.locator('[type="submit"]').click();
-        await page.waitForTimeout(200);
-        const rsvpValid = await rsvpForm.evaluate(f => f.checkValidity());
-        assert.equal(rsvpValid, false, `${theme.id}: empty RSVP name should fail checkValidity()`);
-        assert.equal(session.capturedPosts.length, postsBeforeInvalidRsvp, `${theme.id}: invalid RSVP must not send POST`);
-        const invalidRsvpMsg = await rsvpForm.locator('.sh-msg').textContent();
-        assert.ok(!/Cảm ơn/.test(invalidRsvpMsg || ''), `${theme.id}: invalid RSVP must not show thank-you message`);
-
-        // 5d. attend="Không" hides [data-when-attend] and yields thanksNo
-        await rsvpForm.locator('input[name="name"]').fill('Khách Từ Chối');
-        const noRadio = rsvpForm.locator('input[type="radio"][name="attend"][value="Không"]');
-        if (await noRadio.count()) {
-          await noRadio.check({ force: true });
-          const whenAttendHidden = await rsvpForm.locator('[data-when-attend]').evaluateAll(
-            els => els.every(el => el.hidden)
-          );
-          assert.equal(whenAttendHidden, true, `${theme.id}: [data-when-attend] should be hidden when attend=Không`);
+        if (theme.demo?.kind !== 'bao-hy') {
+          // 5c. Invalid RSVP submission (empty name) -> checkValidity false, 0 POSTs, no "Cảm ơn"
+          const sceneRsvp = page.locator('.sh-scene form[data-sh="rsvp"]').first();
+          const hasSceneRsvp = (await sceneRsvp.count()) > 0;
+          let rsvpForm = sceneRsvp;
+          if (!hasSceneRsvp) {
+            const qb = await ensureQuickOpenVisible(page);
+            await qb.click();
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            rsvpForm = page.locator('#sh-quick form[data-sh="rsvp"]').first();
+          }
+          await instantScrollTo(rsvpForm);
+          await rsvpForm.locator('input[name="name"]').fill('');
+          const postsBeforeInvalidRsvp = session.capturedPosts.length;
           await rsvpForm.locator('[type="submit"]').click();
-          await page.waitForFunction(
-            sel => /dịp khác|hẹn gặp/i.test(document.querySelector(sel)?.textContent || ''),
-            hasSceneRsvp ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
-            { timeout: 6000 }
-          );
-        }
-        if (!hasSceneRsvp) {
-          await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+          await page.waitForTimeout(200);
+          const rsvpValid = await rsvpForm.evaluate(f => f.checkValidity());
+          assert.equal(rsvpValid, false, `${theme.id}: empty RSVP name should fail checkValidity()`);
+          assert.equal(session.capturedPosts.length, postsBeforeInvalidRsvp, `${theme.id}: invalid RSVP must not send POST`);
+          const invalidRsvpMsg = await rsvpForm.locator('.sh-msg').textContent();
+          assert.ok(!/Cảm ơn/.test(invalidRsvpMsg || ''), `${theme.id}: invalid RSVP must not show thank-you message`);
+
+          // 5d. attend="Không" hides [data-when-attend] and yields thanksNo
+          await rsvpForm.locator('input[name="name"]').fill('Khách Từ Chối');
+          const noRadio = rsvpForm.locator('input[type="radio"][name="attend"][value="Không"]');
+          if (await noRadio.count()) {
+            await noRadio.check({ force: true });
+            const whenAttendHidden = await rsvpForm.locator('[data-when-attend]').evaluateAll(
+              els => els.every(el => el.hidden)
+            );
+            assert.equal(whenAttendHidden, true, `${theme.id}: [data-when-attend] should be hidden when attend=Không`);
+            await rsvpForm.locator('[type="submit"]').click();
+            await page.waitForFunction(
+              sel => /dịp khác|hẹn gặp/i.test(document.querySelector(sel)?.textContent || ''),
+              hasSceneRsvp ? '.sh-scene form[data-sh="rsvp"] .sh-msg' : '#sh-quick form[data-sh="rsvp"] .sh-msg',
+              { timeout: 6000 }
+            );
+          }
+          if (!hasSceneRsvp) {
+            await page.locator('#sh-quick [data-sh="quick-close"]').first().click().catch(() => {});
+          }
+        } else {
+          assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
         }
 
         // 5e. Invalid wish submission (empty message) -> blocked, 0 POSTs
@@ -339,7 +351,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         let baseRouteUrl = `${webUrl}/demo/${theme.id}/`;
         let demoEventsCount = (theme.demo?.events || []).length;
 
-        if (!hasNhaGai) {
+        if (!hasNhaGai || theme.demo?.kind === 'bao-hy') {
           const themeMod = await loadTheme(theme);
           const baseEvents = Array.isArray(theme.demo?.events) ? [...theme.demo.events] : [];
           if (baseEvents.length < 2) {
@@ -353,6 +365,8 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
           demoEventsCount = baseEvents.length;
           const injectedDemo = {
             ...theme.demo,
+            // Guest groups apply to an invitation, even when the sample is an announcement.
+            kind: 'cuoi',
             events: baseEvents,
             guestGroups: [
               ...(theme.demo?.guestGroups || []),
@@ -383,7 +397,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         if (demoEventsCount >= 2) {
           const hiddenQuickEvents = await page.$$eval('#sh-quick [data-ev]', els => els.filter(e => e.hidden).length);
           assert.ok(hiddenQuickEvents >= 1, `${theme.id}: expected non-group [data-ev] to be hidden`);
-          const visibleExcludedMaps = await page.$eval('#sh-quick [data-evs][hidden]', links =>
+          const visibleExcludedMaps = await page.$$eval('#sh-quick [data-evs][hidden]', links =>
             links.filter(link => getComputedStyle(link).display !== 'none').length);
           assert.equal(visibleExcludedMaps, 0, theme.id + ': bản đồ ngoài nhóm vẫn hiện');
         }
@@ -464,9 +478,13 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
           assert.ok(!bodyText.includes(sampleAccountNum), `${theme.id}: account number "${sampleAccountNum}" still rendered when accounts=[]`);
         }
 
-        const qb = await ensureQuickOpenVisible(page);
-        await qb.click();
-        await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+        if (theme.demo?.kind !== 'bao-hy') {
+          const qb = await ensureQuickOpenVisible(page);
+          await qb.click();
+          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+        } else {
+          assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
+        }
         tracker.assertClean(`${theme.id} stripped optional fields`);
       } catch (err) {
         await saveFailureShot(session.ctx, shotsDir, `tier2-optional-${theme.id}`, err);
@@ -523,6 +541,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         assertCoverGateTiming({ unlockMs: gateTiming.unlockMs, maxMs: 900, label: `${theme.id} mobile-320` });
 
         await assertFiveSecondDiscoverability(page, {
+          kind: theme.demo?.kind,
           groomShort: theme.demo?.groom?.short || '',
           brideShort: theme.demo?.bride?.short || '',
           date: theme.demo?.date || '',
@@ -540,8 +559,12 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
         if (await sceneRsvpBtn.count()) {
           await assertVisibleClickableCta(page, '.sh-scene form[data-sh="rsvp"] [type="submit"]', { label: `${theme.id} mobile-320 RSVP submit` });
         }
-        await ensureQuickOpenVisible(page);
-        await assertVisibleClickableCta(page, '[data-sh="quick-open"]', { label: `${theme.id} mobile-320 Quick Info button` });
+        if (theme.demo?.kind !== 'bao-hy') {
+          await ensureQuickOpenVisible(page);
+          await assertVisibleClickableCta(page, '[data-sh="quick-open"]', { label: `${theme.id} mobile-320 Quick Info button` });
+        } else {
+          assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
+        }
 
         const actualMotion = await page.getAttribute('html', 'data-motion');
         await assertReducedMotion(page, {
@@ -559,7 +582,7 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
     });
   }
 
-  // 9. WCAG AA contrast across all theme x topic/palette variants (17 variants)
+  // 9. WCAG AA contrast across all theme x topic/palette variants
   for (const theme of themes) {
     const variants = theme.topics?.length ? theme.topics : (theme.palettes || []);
     const variantIds = variants.length ? variants.map(v => v.id) : [''];
@@ -595,14 +618,18 @@ export async function runTier2Bounds({ browser, webUrl, shotsDir, record }) {
           await page.waitForTimeout(150);
           await assertWcagContrast(page, { label: `${label} (open)` });
 
-          const quickBtn = await ensureQuickOpenVisible(page);
-          await quickBtn.click({ timeout: 5000 });
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
-          await page.waitForTimeout(150);
-          await assertWcagContrast(page, { label: `${label} (#sh-quick)` });
-          await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ force: true });
-          await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+          if (theme.demo?.kind !== 'bao-hy') {
+            const quickBtn = await ensureQuickOpenVisible(page);
+            await quickBtn.click({ timeout: 5000 });
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
+            await page.waitForTimeout(150);
+            await assertWcagContrast(page, { label: `${label} (#sh-quick)` });
+            await page.locator('#sh-quick [data-sh="quick-close"]').first().click({ force: true });
+            await page.locator('#sh-quick').waitFor({ state: 'hidden', timeout: 3000 });
+          } else {
+            assert.equal(await page.locator('#sh-quick, form[data-sh="rsvp"]').count(), 0, theme.id + ': báo hỷ không có RSVP');
+          }
 
           // Mỗi chủ đề có bố cục riêng nên phải tự đứng được ở khổ hẹp nhất
           await page.setViewportSize({ width: 320, height: 568 });

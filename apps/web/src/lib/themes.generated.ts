@@ -2,25 +2,25 @@
 import type { ThemeDemoData, ThemeRegistryEntry, ThemeSpec } from "./theme-types";
 
 import { getStandardTheme, STANDARD_DEMOS } from "../../../../packages/standard-kit/src/index.js";
-import bienSomTheme from "../../../../packages/themes/bien-som/theme.js";
+import bienSomTheme from "../../../../packages/themes/bien-som/premium/theme.js";
 import bienSomDemo from "../../../../packages/themes/bien-som/demo.json";
-import daoXuanTheme from "../../../../packages/themes/dao-xuan/theme.js";
+import daoXuanTheme from "../../../../packages/themes/dao-xuan/basic/theme.js";
 import daoXuanDemo from "../../../../packages/themes/dao-xuan/demo.json";
-import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
+import gioLanhTheme from "../../../../packages/themes/gio-lanh/premium/theme.js";
 import gioLanhDemo from "../../../../packages/themes/gio-lanh/demo.json";
-import mamQuaTheme from "../../../../packages/themes/mam-qua/theme.js";
+import mamQuaTheme from "../../../../packages/themes/mam-qua/premium/theme.js";
 import mamQuaDemo from "../../../../packages/themes/mam-qua/demo.json";
-import phongThuTheme from "../../../../packages/themes/phong-thu/theme.js";
+import phongThuTheme from "../../../../packages/themes/phong-thu/premium/theme.js";
 import phongThuDemo from "../../../../packages/themes/phong-thu/demo.json";
-import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/standard.js";
+import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/basic/theme.js";
 import gioLanhStandardDemo from "../../../../packages/themes/gio-lanh/demo.json";
-import gioLanhNhatQuangTheme from "../../../../packages/themes/gio-lanh/nhat-quang/theme.js";
+import gioLanhNhatQuangTheme from "../../../../packages/themes/gio-lanh/signature/theme.js";
 import gioLanhNhatQuangDemo from "../../../../packages/themes/gio-lanh/demo.json";
-import sonMaiVipTheme from "../../../../packages/themes/son-mai/vip.js";
+import sonMaiVipTheme from "../../../../packages/themes/son-mai/signature/theme.js";
 import sonMaiVipDemo from "../../../../packages/themes/son-mai/vip.json";
-import damSenV2Theme from "../../../../packages/themes/dam-sen/v2.js";
+import damSenV2Theme from "../../../../packages/themes/dam-sen/premium/theme.js";
 import damSenV2Demo from "../../../../packages/themes/dam-sen/v2.json";
-import daYenTheme from "../../../../packages/themes/thap-ly/da-yen.js";
+import daYenTheme from "../../../../packages/themes/thap-ly/signature/theme.js";
 import daYenDemo from "../../../../packages/themes/thap-ly/da-yen.json";
 
 export const THEMES: Record<string, ThemeRegistryEntry> = {

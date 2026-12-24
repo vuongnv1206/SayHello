@@ -52,7 +52,7 @@
 .theme-dam-sen .nut:active { transform: translateY(0); }
 .theme-dam-sen .nut-chu { background: none; border: 0; cursor: pointer; color: var(--kem); font: 500 13px/1.4 var(--chu); letter-spacing: .06em; text-transform: uppercase; opacity: .84; text-decoration: none; padding: 6px 14px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; transition: opacity .2s ease; }
 .theme-dam-sen .nut-chu:hover, .theme-dam-sen .nut-chu:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.theme-dam-sen .nho { font-size: 12.5px; opacity: .8; }
+.theme-dam-sen .nho { font-size: 13px; opacity: .8; }
 
 /* ================= Khung thếp vàng ================= */
 .theme-dam-sen .goc { position: absolute; width: var(--co-goc, 92px); aspect-ratio: 1; background: url("art/goc.webp") center / contain no-repeat; pointer-events: none; }
@@ -173,13 +173,13 @@
 .theme-dam-sen .anh-dau { position: relative; width: min(80%, 340px); margin: 24px auto 20px; }
 .theme-dam-sen .anh-dau .a { width: 42%; left: -20%; bottom: -9%; } .theme-dam-sen .anh-dau .b { width: 56%; right: -22%; bottom: -12%; animation-delay: -2.6s; }
 .theme-dam-sen .tam-thiep .khung::before { background: radial-gradient(closest-side, rgb(236 160 90 / .55), rgb(244 150 170 / .28) 74%, transparent); }
-.theme-dam-sen .ngay-lon { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: 100%; max-width: 360px; margin-top: 10px; font: 600 12.5px/1.5 var(--chu); letter-spacing: .08em; text-transform: uppercase; }
+.theme-dam-sen .ngay-lon { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: 100%; max-width: 360px; margin-top: 10px; font: 600 13px/1.5 var(--chu); letter-spacing: .08em; text-transform: uppercase; }
 .theme-dam-sen .ngay-lon p > span { display: block; padding: 5px 0; border-block: 1px solid rgb(165 118 52 / .6); }
 .theme-dam-sen .ngay-lon p > span + span { border-top: 0; }
 .theme-dam-sen .ngay-lon .so { font: 700 68px/1 var(--to); color: var(--hong-dam); letter-spacing: 0; text-shadow: none; }
 .theme-dam-sen .am-lich { font: italic 500 17px/1.5 var(--to); margin-top: 8px; }
 .theme-dam-sen .tam-thiep .cum { width: calc(100% + 20px); max-width: none; margin: -6px -10px 8px; transform-origin: 50% 100%; }
-.theme-dam-sen .luot { font: 400 12px/1 var(--chu); letter-spacing: .3em; text-transform: uppercase; color: var(--vang-sang); margin-top: 20px; animation: ds-nhun 2s ease-in-out infinite; }
+.theme-dam-sen .luot { font: 400 13px/1 var(--chu); letter-spacing: .3em; text-transform: uppercase; color: var(--vang-sang); margin-top: 20px; animation: ds-nhun 2s ease-in-out infinite; }
 
 /* ---------- Hai nhà ---------- */
 .theme-dam-sen .doi { display: grid; gap: 22px; justify-items: center; position: relative; }
@@ -191,7 +191,7 @@
 .theme-dam-sen .nguoi ~ .nguoi .chan-dung .b { right: auto; left: -7%; rotate: -20deg; }
 .theme-dam-sen .ly-lich { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .theme-dam-sen .cha-me { font: 600 19px/1.55 var(--to); }
-.theme-dam-sen .thu { font-size: 12.5px; letter-spacing: .04em; text-transform: none; color: var(--hong); margin-top: 8px; }
+.theme-dam-sen .thu { font-size: 13px; letter-spacing: .04em; text-transform: none; color: var(--hong); margin-top: 8px; }
 .theme-dam-sen .ho-ten { font: 400 clamp(38px, 11vw, 48px)/1.3 var(--tay); color: var(--vang-sang); text-shadow: none; }
 .theme-dam-sen .que { font-size: 13.5px; opacity: .85; max-width: 270px; text-wrap: balance; }
 .theme-dam-sen .doi > .hy { font: italic 500 54px/1 var(--to); color: var(--vang); width: 86px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #448a79, #1b5c4c); box-shadow: 0 0 0 1.5px var(--vang), 0 8px 20px rgb(15 45 38 / .25); padding-bottom: 8px; }
@@ -211,7 +211,7 @@
 .theme-dam-sen .lich { width: min(100%, 360px); padding: 22px 16px; }
 .theme-dam-sen .lich-thang { font: 600 24px/1.3 var(--to); color: var(--vang-sang); margin-bottom: 8px; }
 .theme-dam-sen .lich-luoi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; justify-items: center; position: relative; }
-.theme-dam-sen .lich-luoi em { font: 500 11px/2 var(--chu); font-style: normal; color: var(--hong); }
+.theme-dam-sen .lich-luoi em { font: 500 13px/2 var(--chu); font-style: normal; color: var(--hong); }
 .theme-dam-sen .o { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; font-size: 13.5px; }
 .theme-dam-sen .o b { position: relative; font-weight: 400; }
 .theme-dam-sen .o.chon b { font: 700 15px/1 var(--chu); color: #15473a; width: 25px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--kim); box-shadow: 0 0 14px 3px rgb(255 215 140 / .8); translate: 0 7px; }
@@ -219,7 +219,7 @@
 .theme-dam-sen .dem { display: flex; justify-content: center; gap: clamp(7px, 2.4vw, 16px); }
 .theme-dam-sen .dem p { width: clamp(60px, 19vw, 86px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; color: var(--muc); background: radial-gradient(circle at 34% 28%, #fffdf2, #fbe7b4 62%, #dfa968); box-shadow: 0 0 0 2px var(--vang-dam), 0 0 0 5px rgb(255 230 170 / .28), 0 0 28px rgb(255 214 150 / .55); overflow: hidden; }
 .theme-dam-sen .dem b { font: 700 clamp(25px, 7.6vw, 34px)/1 var(--to); }
-.theme-dam-sen .dem span { font: 500 10.5px/1.4 var(--chu); letter-spacing: .12em; text-transform: uppercase; }
+.theme-dam-sen .dem span { font: 500 13px/1.4 var(--chu); letter-spacing: .12em; text-transform: uppercase; }
 
 /* ---------- Nơi đến ---------- */
 .theme-dam-sen .noi { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; align-items: center; }
@@ -366,9 +366,9 @@
 }
 @media (max-height: 620px) and (max-width: 899px) {
   .theme-dam-sen .bia-chu { padding-top: 17px; }
-  .theme-dam-sen .bia-dau .kicker { font-size: 11px; }
-  .theme-dam-sen .moi { font-size: 12.5px; } .theme-dam-sen .moi b { font-size: 19px; }
-  .theme-dam-sen .buoi { font-size: 12px; margin-bottom: 6px; }
+  .theme-dam-sen .bia-dau .kicker { font-size: 13px; }
+  .theme-dam-sen .moi { font-size: 13px; } .theme-dam-sen .moi b { font-size: 19px; }
+  .theme-dam-sen .buoi { font-size: 13px; margin-bottom: 6px; }
   .theme-dam-sen .bia-chu .nut { min-height: 46px; font-size: 16px; }
   .theme-dam-sen .bia-chan .nut-chu { min-height: 30px; padding-block: 3px; font-size: 13px; }
 }
@@ -376,7 +376,7 @@
   .theme-dam-sen .ds-phan { padding-inline: 15px; }
   .theme-dam-sen .ds-phan > .tam-thiep { padding-inline: 18px; }
   .theme-dam-sen .ds-phan > .dam-cuoi { margin-inline: -15px; }
-  .theme-dam-sen .kicker { letter-spacing: .22em; text-indent: .22em; font-size: 11.5px; }
+  .theme-dam-sen .kicker { letter-spacing: .22em; text-indent: .22em; font-size: 13px; }
   .theme-dam-sen .tam-thiep > .goc { --co-goc: 74px; }
 }
 

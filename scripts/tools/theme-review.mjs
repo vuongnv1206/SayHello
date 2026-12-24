@@ -1,15 +1,13 @@
-﻿import {lanh} from '../../packages/themes/gio-lanh/lanh.js';
+import {lanh} from '../../packages/themes/gio-lanh/lanh.js';
 // Local renderer for visual review, without Next.js or writes to customer data.
-// node tests/theme-review.mjs --capture test-results/remake/before [theme ids...]
-// node tests/theme-review.mjs --serve [theme ids...] (port 4318)
-import { remake, directions } from './remake/remake.mjs';
+// node scripts/tools/theme-review.mjs --capture test-results/review [theme ids...]
+// node scripts/tools/theme-review.mjs --serve [theme ids...] (port 4318)
+import {discoverThemes, loadTheme} from '../../tests/e2e/lib/registries.mjs';
 import http from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { join, resolve, extname, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { renderDocument } from '../../packages/engine/src/index.js';
-import { listThemeSources } from '../../packages/theme-catalog.mjs';
-import { launchBrowser, createSafeContext } from './e2e/lib/browser.mjs';
+import { launchBrowser, createSafeContext } from '../../tests/e2e/lib/browser.mjs';
 
 import { STANDARD_DEMOS as reviewDemos } from '../../packages/standard-kit/src/index.js';
 const root = resolve('.');
@@ -18,100 +16,21 @@ import {study} from '../../packages/themes/gio-lanh/study.js';
 const [mode, ...args] = process.argv.slice(2);
 const output = mode === '--capture' ? resolve(args.shift()) : '';
 const selected = args;
-const sources = listThemeSources().filter(x => x.collection.folder === 'themes' && (!selected.length || selected.includes(x.id)));
-const entries = new Map(await Promise.all(sources.map(async x => [x.id, {
-  ...x, theme: (await import(pathToFileURL(join(x.dir, 'theme.js')).href)).default,
-  demo: JSON.parse(readFileSync(join(x.dir, 'demo.json'), 'utf8')),
-}])));
-// Standard Kit uses the same generated entry points as the web app (run sync-engine first).
-if (selected.length) {
-  const { STANDARD_THEMES, STANDARD_DEMOS } = await import('../../packages/standard-kit/src/index.js');
-  for (const id of selected) if (Object.hasOwn(STANDARD_THEMES, id)) {
-    entries.set(id, { id, theme: STANDARD_THEMES[id], demo: STANDARD_DEMOS[id] });
+const entries = new Map();
+for (const item of await discoverThemes()) {
+  if (!selected.length || selected.includes(item.id)) {
+    entries.set(item.id, { ...item, theme: await loadTheme(item) });
   }
 }
-const {drafts:heritageDrafts}=await import('../../packages/standard-kit/src/editions/heritage-catalog.js');
-for(const entry of heritageDrafts)if(selected.includes(entry.id))entries.set(entry.id,entry);
-if (!selected.length || selected.includes('da-yen')) {
-  const theme = (await import('../../packages/themes/thap-ly/da-yen.js')).default;
-  const demo = JSON.parse(readFileSync('packages/themes/thap-ly/da-yen.json', 'utf8'));
-  entries.set(theme.id, { id:theme.id, theme, demo });
+for (const id of selected) {
+  if (!entries.has(id)) throw new Error('Mẫu chưa đăng ký: ' + id);
 }
-if (!selected.length || selected.includes('dam-sen-v2')) {
-  const theme = (await import('../../packages/themes/dam-sen/v2.js')).default;
-  const demo = JSON.parse(readFileSync('packages/themes/dam-sen/v2.json', 'utf8'));
-  entries.set(theme.id, { id:theme.id, theme, demo });
-}
-if (!selected.length || selected.includes('son-mai-vip')) {
-  const theme = (await import('../../packages/themes/son-mai/vip.js')).default;
-  const demo = JSON.parse(readFileSync('packages/themes/son-mai/vip.json', 'utf8'));
-  entries.set(theme.id, { id: theme.id, theme, demo });
-}
-for (const edition of ['standard', 'vip']) {
-  const id = 'gio-lanh-' + edition;
-  if (selected.length && !selected.includes(id)) continue;
-  const theme = (await import('../../packages/themes/gio-lanh/' + edition + '.js')).default;
-  const demo = JSON.parse(readFileSync('packages/themes/gio-lanh/demo.json', 'utf8'));
-  entries.set(id, { id, theme, demo: { ...demo, slug: 'demo-' + id } });
-}
-if (selected.includes('gio-lanh-nhat-quang')) {
-  const theme = (await import('../../packages/themes/gio-lanh/nhat-quang/theme.js')).default;
-  const demo = JSON.parse(readFileSync('packages/themes/gio-lanh/demo.json', 'utf8'));
-  entries.set(theme.id, {id:theme.id, theme, demo:{...demo,slug:'demo-'+theme.id}});
-}
-import { editions, customFiles } from './edition-list.mjs';
-const pilots=['hai-mien','phong-su-cuoi','tin-hy'];
-for(const [id,source] of editions) {
-  if(!selected.includes(id)) continue;
-  const {STANDARD_DEMOS} = await import('../../packages/standard-kit/src/index.js');
-  const path = customFiles.get(id) || 'standard-kit/src/editions/'+id;
-  const theme = (await import('../../packages/'+path+'.js')).default;
-  const demo = STANDARD_DEMOS[source] || JSON.parse(readFileSync(source,'utf8'));
-  entries.set(id,{id,theme,demo:{...demo,slug:'demo-'+id}});
-}
-if(selected.includes('vows')){
-  const {default:theme}=await import('../../packages/standard-kit/src/editions/vows.js');
-  const {default:demo}=await import('./vows-demo.mjs');
-  entries.set('vows',{id:'vows',theme,demo});
-}
+const pilots = ['hai-mien','phong-su-cuoi','tin-hy'];
+const editions = new Set(['tap-chi-an-pham','tan-cay-chang-vang','den-trang-bac','cuon-phim-am-ban']);
 const types = { '.ttf':'font/ttf', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.mp3':'audio/mpeg' };
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   const send = (code, type, body) => { res.writeHead(code, {'Content-Type':type}); res.end(body); };
-  if(entries.has('vows')){
-    if(url.pathname==='/_e/themes/vows/theme.js')
-      return send(200,types['.js'],"export {default} from '/_e/standard-kit/editions/vows.js';");
-    if(url.pathname==='/_e/standard-kit/editions/vows.js')
-      return send(200,types['.js'],readFileSync('packages/standard-kit/src/editions/vows.js'));
-    if(url.pathname==='/_e/themes/vows/theme.css')
-      return send(200,'text/css; charset=utf-8',readFileSync('packages/standard-kit/src/editions/vows.css'));
-  }
-  const studio = join(root,'docs/collections/design-briefs/full');
-  const files = {'/gio-lanh/':'tiers.html','/tiers.css':'tiers.css','/tiers.js':'tiers.js','/tranh.png':'tranh.png'};
-  if(Object.hasOwn(files,url.pathname) && existsSync(join(studio,files[url.pathname]))){
-    const file = files[url.pathname];
-    return send(200,types[extname(file)] || 'text/html; charset=utf-8',readFileSync(join(studio,file)));
-  }
-  if (url.pathname === '/remake.mjs' || url.pathname === '/remake.css') {
-    return send(200, url.pathname.endsWith('css') ? 'text/css' : 'text/javascript', readFileSync(join(root,'tests/remake',url.pathname.slice(1))));
-  }
-  const heritageFile=/^\/heritage\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
-  if(heritageFile&&heritageDrafts.some(x=>x.id===heritageFile[1])){
-   const base='/_e/standard-kit/editions/'+(heritageFile[1]==='trau-cau-premium'?'trau-cau':heritageFile[1]);
-   return heritageFile[2]==='css'?send(200,types['.css'],'@import "'+base+'.css";'):send(200,types['.js'],'export {default} from "'+base+'.js";');
-  }
-  const editionFile = /^\/editions\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
-  if(editionFile && editions.has(editionFile[1])){
-    const path='/_e/'+(customFiles.get(editionFile[1]) || 'standard-kit/editions/'+editionFile[1]);
-    return editionFile[2]==='css' ? send(200,types['.css'],'@import "'+path+'.css";') :
-      send(200,types['.js'],'export {default} from "'+path+'.js";');
-  }
-  const module = /^\/remake\/([a-z-]+)\/theme\.(js|css)$/.exec(url.pathname);
-  if (module && Object.hasOwn(directions, module[1])) {
-    const base = '/_e/themes/' + module[1];
-    if (module[2] === 'css') return send(200,'text/css','@import "/remake.css";');
-    return send(200,'text/javascript','import theme from "' + base + '/theme.js"; import {remake} from "/remake.mjs"; export default remake(theme);');
-  }
   if(url.pathname==='/lanh-wide.svg')return send(200,'image/svg+xml',
     '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720"><rect width="1600" height="720" fill="#ead6af"/><circle cx="125" cy="360" r="120" fill="#a44925"/><circle cx="1475" cy="360" r="120" fill="#26465b"/></svg>');
   const trial=/^\/(?:study|proof|lanh)\/(gio-lanh(?:-vip|-standard)?)\/theme\.(js|css)$/.exec(url.pathname);
@@ -172,16 +91,16 @@ const server = http.createServer((req,res) => {
       data.slug='demo-'+id;
       data.guestGroups=[{id:'first',events:[0]}];
       if(url.searchParams.has('long')){
-        data.groom.short='Nguyá»…n HoÃ ng PhÆ°Æ¡ng NguyÃªn';
-        data.bride.short='Tráº§n Thá»‹ Ngá»c Quá»³nh Anh';
-        data.events.forEach(e=>e.address='ÄÆ°á»ng ven sÃ´ng, khu phá»‘ cÃ³ Ä‘á»‹a chá»‰ ráº¥t dÃ i, phÆ°á»ng Kim Long, thÃ nh phá»‘ Huáº¿');
+        data.groom.short='Nguyễn Hoàng Phương Nguyên';
+        data.bride.short='Trần Thị Ngọc Quỳnh Anh';
+        data.events.forEach(e=>e.address='Đường ven sông, khu phố có địa chỉ rất dài, phường Kim Long, thành phố Huế');
       }
     }
     if (fixture === 'single-invite') data.guestGroups=[{id:'first',events:[0]}];
     if (fixture === 'empty') Object.assign(data,{families:[],events:[],accounts:[],images:{album:[]},music:'',places:[]});
     if (fixture === 'long') {
-      data.groom.short = 'Nguyá»…n HoÃ ng PhÆ°Æ¡ng NguyÃªn'; data.bride.short = 'Tráº§n Thá»‹ Ngá»c Quá»³nh Anh';
-      data.events.forEach(e => {e.address = 'ÄÆ°á»ng ven sÃ´ng, khu phá»‘ cÃ³ Ä‘á»‹a chá»‰ ráº¥t dÃ i\nPhÆ°á»ng Kim Long, ThÃ nh phá»‘ Huáº¿';});
+      data.groom.short = 'Nguyễn Hoàng Phương Nguyên'; data.bride.short = 'Trần Thị Ngọc Quỳnh Anh';
+      data.events.forEach(e => {e.address = 'Đường ven sông, khu phố có địa chỉ rất dài\nPhường Kim Long, Thành phố Huế';});
     }
     if (fixture === 'bride-first') data.order = 'bride-first';
     if (fixture === 'two-photos') data.images = {album:[sample.hero,sample.bride]};
@@ -195,7 +114,6 @@ const server = http.createServer((req,res) => {
       if(fixture==='one')data.images={hero:sample.hero,album:[]};
       if(fixture==='single')data.events=data.events.slice(0,1);
     }
-    const revised = url.searchParams.has("remake") && Object.hasOwn(directions, id);
     const trialMode=(url.searchParams.has('lanh')||url.searchParams.has('study')||url.searchParams.has('proof')) && ['gio-lanh','gio-lanh-standard','gio-lanh-vip'].includes(id);
     if (trialMode && !fixture) {
       // Lead with the couple, not a vase. Keep every demo photo available.
@@ -216,16 +134,11 @@ const server = http.createServer((req,res) => {
     }
     const lanhMode=trialMode && url.searchParams.has("lanh");
     const design=trialMode && url.searchParams.has('proof');
-    let html = renderDocument(lanhMode ? lanh(theme) : design ? proof(theme) : trialMode ? study(theme) : revised ? remake(theme) : theme,data,{assetBase:`/_e/themes/${theme.baseTheme || id}/`,themeUrl:lanhMode ? "/lanh/"+id+"/" : design ? "/proof/"+id+"/" : trialMode ? "/study/"+id+"/" : heritageDrafts.some(x=>x.id===id)?'/heritage/'+id+'/':audit ? '/_e/themes/'+id+'/' : editions.has(id) ? '/editions/'+id+'/' : id==='gio-lanh-nhat-quang' ? '/_e/themes/gio-lanh/nhat-quang/' : id==='thiep-noi-anh-vip' ? '/_e/standard-kit/relief/' : revised ? `/remake/${id}/` : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined});
-    const edition=url.searchParams.get('edition');
-    if(existsSync(join(studio,'tiers.js')) && id==='gio-lanh' && ['standard','premium','vip'].includes(edition)){
-      html=html.replace('</head>',`<link rel="stylesheet" href="/tiers.css"><script defer src="/tiers.js"></script></head>`);
-    }
-    return send(200,'text/html; charset=utf-8',html);
+    return send(200,'text/html; charset=utf-8',renderDocument(lanhMode ? lanh(theme) : design ? proof(theme) : trialMode ? study(theme) : theme,data,{assetBase:entries.get(id).assetBase,themeUrl:lanhMode ? "/lanh/"+id+"/" : design ? "/proof/"+id+"/" : trialMode ? "/study/"+id+"/" : `/_e/themes/${id}/`,topic:url.searchParams.get('topic') || undefined}));
   }
-  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review máº«u thiá»‡p</title><body style="font:18px system-ui;padding:32px"><h1>Review máº«u thiá»‡p</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/${Object.hasOwn(directions,x.id) ? '?remake' : ''}">${x.theme.name}</a></p>`).join('')}`);
+  if (url.pathname === '/') return send(200,'text/html; charset=utf-8',`<!doctype html><meta name="viewport" content="width=device-width"><title>Review mẫu thiệp</title><body style="font:18px system-ui;padding:32px"><h1>Review mẫu thiệp</h1>${[...entries.values()].map(x=>`<p><a href="/demo/${x.id}/">${x.theme.name}</a></p>`).join('')}`);
   if (url.pathname === '/favicon.ico') return send(204,'image/x-icon','');
-  const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')], ...sources.map(x=>[`/_e/themes/${x.id}/`,x.dir]),['/_e/',join(root,'apps/web/public/_e')]];
+  const mounts = [['/_e/engine/',join(root,'packages/engine/src')],['/assets/',join(root,'apps/web/public/assets')],['/_e/',join(root,'apps/web/public/_e')]];
   for (const [prefix, base] of mounts) if (url.pathname.startsWith(prefix)) {
     const file = resolve(base,decodeURIComponent(url.pathname.slice(prefix.length)));
     if (file.startsWith(resolve(base)+sep) && existsSync(file) && statSync(file).isFile()) return send(200,types[extname(file)]||'application/octet-stream',readFileSync(file));
@@ -246,7 +159,7 @@ if (mode === '--capture') {
         const session=await createSafeContext(browser,{webUrl:base,viewport:{width,height},reducedMotion:'reduce'});
         const {page}=await session.newTrackedPage();
         try {
-          await page.goto(`${base}/demo/${id}/?k=KhÃ¡ch%20má»i`,{waitUntil:'networkidle'});
+          await page.goto(`${base}/demo/${id}/?k=Khách%20mời`,{waitUntil:'networkidle'});
           await page.waitForFunction(()=>document.documentElement.classList.contains('sh-ready'));
           await page.screenshot({path:join(dir,`cover-${width}.png`)});
           await page.goto(`${base}/demo/${id}/?open=1&tier=lite`,{waitUntil:'networkidle'});

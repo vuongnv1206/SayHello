@@ -4,7 +4,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { ROOT, discoverThemes } from './e2e/lib/registries.mjs';
+import { ROOT, discoverThemes } from '../../tests/e2e/lib/registries.mjs';
 
 const [base = 'http://localhost:3000', ...only] = process.argv.slice(2);
 const out = join(ROOT, 'apps', 'web', 'public', 'posters');

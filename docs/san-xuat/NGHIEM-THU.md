@@ -4,9 +4,9 @@ Mỗi phép thử ghi đã đạt, lỗi, chưa thử hoặc không áp dụng k
 
 ## Ranh giới kỹ thuật hiện có
 
-- [Trình tạo](../../apps/web/src/components/invite-editor.tsx), [trình ảnh](../../apps/web/src/components/photo-editor.tsx) và [phân bổ ảnh](../../apps/web/src/lib/photo-layout.ts) xử lý dữ liệu của đôi cưới. Kiểm giữ bố cục khi đổi mẫu theo [hồ sơ album](../ALBUM-VA-PHAN-HANG.md). Không suy ra migration đã chạy trên môi trường thật.
+- [Trình tạo](../../apps/web/src/components/editor/invite-editor.tsx), [trình ảnh](../../apps/web/src/components/editor/photos/photo-editor.tsx) và [phân bổ ảnh](../../apps/web/src/lib/photo-layout.ts) xử lý dữ liệu của đôi cưới. Kiểm giữ bố cục khi đổi mẫu theo [hồ sơ album](../ALBUM-VA-PHAN-HANG.md). Không suy ra migration đã chạy trên môi trường thật.
 - [Khai báo mẫu](../../packages/engine/src/define-theme.js) có cảnh và tính năng cung cấp. [Bộ dựng](../../packages/engine/src/render.js), [khối dữ liệu](../../packages/engine/src/blocks.js) và [trình xem ảnh](../../packages/engine/src/client/photos.js) là thành phần sẵn có. Có thể tận dụng chức năng, giữ bố cục và cách chuyển riêng của từng nguồn. Chưa thay đổi mặc định của engine.
-- Mỗi bản thử có mã riêng, URL tái hiện được. Không ghi đè ID cũ, sửa tay [registry sinh](../../apps/web/src/lib/themes.generated.ts) hay tự thêm vào [danh sách chọn](../../apps/web/src/lib/themes.ts). Xem [hướng dẫn kỹ thuật](../TAO-MAU-MOI.md) khi thực hiện. Chưa quyết định phải dùng chung khung giao diện nào.
+- Mỗi bản thử có mã riêng, URL tái hiện được. Không ghi đè ID cũ, sửa tay [registry sinh](../../apps/web/src/lib/themes.generated.ts) hay tự thêm vào [danh sách chọn](../../apps/web/src/lib/themes.ts). Xem [hướng dẫn kỹ thuật](../THEMES.md) khi thực hiện. Chưa quyết định phải dùng chung khung giao diện nào.
 
 ## Phiếu kiểm
 
@@ -26,5 +26,5 @@ Từ gốc dự án, theo phạm vi thay đổi. Các lệnh dưới đây chưa
 
 - Đồng bộ tài nguyên khi cần bằng `npm run sync -w @sayhello/web`. Web chạy đồng bộ trong predev và prebuild. Xem thay đổi sinh ra trước khi đưa vào Git.
 - Kiểm kỹ thuật bằng `npm test`, `npm run typecheck`, `npm run build`. Khi thay luồng tạo thiệp, chạy `npm run test:couple` sau build với cơ sở dữ liệu tạm.
-- Với mã đã được máy chủ xem thử hỗ trợ, chạy `node tests/theme-review.mjs --serve`. Kiểm đúng URL và mã đã phục vụ trước khi quay. Bài `node tests/album-effects-review.mjs http://localhost:4318 <id>` dùng cổng thực tế của máy chủ, thay <id> bằng mã thật.
+- Sau đồng bộ, chạy `node scripts/tools/theme-review.mjs --serve <id>`. Kiểm tra đúng URL trước khi chụp. Thử cả album, nút hiệu ứng và chế độ lite trên web.
 - Kiểm lại mẫu cũ chịu ảnh hưởng nếu thay thành phần chung. Phân biệt bản thử, thiết kế đã duyệt và bản phát hành. Chỉ cập nhật danh mục sau quyết định riêng.

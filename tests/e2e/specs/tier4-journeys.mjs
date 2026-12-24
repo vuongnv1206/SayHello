@@ -42,6 +42,7 @@ export async function runTier4Journeys({ browser, webUrl, shotsDir, record }) {
           assertCoverGateTiming({ unlockMs: gateTiming.unlockMs, maxMs: 900, label: `Journey ${theme.id} ${vp.name}` });
 
           await assertFiveSecondDiscoverability(page, {
+            kind: theme.demo?.kind,
             groomShort: theme.demo?.groom?.short || '',
             brideShort: theme.demo?.bride?.short || '',
             date: theme.demo?.date || '',
@@ -72,18 +73,20 @@ export async function runTier4Journeys({ browser, webUrl, shotsDir, record }) {
             assert.ok(hasVisibleCanvas || hasStageFallback, `Journey ${theme.id} ${vp.name}: stage theme missing visible canvas or DOM fallback`);
           }
 
-          // Map & Google Calendar links in #sh-quick
-          const quickBtn = await ensureQuickOpenVisible(page);
-          await quickBtn.click({ timeout: 5000 });
-          await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
-          await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
-          const gcalHref = await page.locator('#sh-quick a[href*="calendar.google.com/calendar/render"]').first().getAttribute('href').catch(() => '');
-          assert.ok(gcalHref && gcalHref.startsWith('https://calendar.google.com/calendar/render'), `Journey ${theme.id}: missing Google Calendar link`);
-          if (theme.demo?.places?.length) {
-            const mapHref = await page.locator('#sh-quick a[href*="google.com/maps"]').first().getAttribute('href').catch(() => '');
-            assert.ok(mapHref && mapHref.startsWith('https://www.google.com/maps/'), `Journey ${theme.id}: missing Google Maps link`);
+          if (theme.demo?.kind !== 'bao-hy') {
+            // Map & Google Calendar links in #sh-quick
+            const quickBtn = await ensureQuickOpenVisible(page);
+            await quickBtn.click({ timeout: 5000 });
+            await page.locator('#sh-quick').waitFor({ state: 'visible', timeout: 3000 });
+            await page.locator('#sh-quick').evaluate(el => { el.scrollTop = 0; });
+            const gcalHref = await page.locator('#sh-quick a[href*="calendar.google.com/calendar/render"]').first().getAttribute('href').catch(() => '');
+            assert.ok(gcalHref && gcalHref.startsWith('https://calendar.google.com/calendar/render'), `Journey ${theme.id}: missing Google Calendar link`);
+            if (theme.demo?.places?.length) {
+              const mapHref = await page.locator('#sh-quick a[href*="google.com/maps"]').first().getAttribute('href').catch(() => '');
+              assert.ok(mapHref && mapHref.startsWith('https://www.google.com/maps/'), `Journey ${theme.id}: missing Google Maps link`);
+            }
+            await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
           }
-          await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
 
           // Gift QR & copy flow when accounts exist
           if ((theme.demo?.accounts || []).length > 0) {

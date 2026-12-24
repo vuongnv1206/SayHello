@@ -1,6 +1,7 @@
+import { listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
 import { fitsContent } from '../src/invite-input.js';
 
@@ -140,8 +141,8 @@ test('invite.voice hợp lệ ghi đè theme.voice cả khi dựng HTML lẫn tr
 test('mọi mẫu hiện đủ họ tên, hai gia đình, âm lịch, nhạc, lời riêng và thứ tự nhà gái trước', async () => {
   const root = new URL('../../themes/', import.meta.url);
   const { content } = parseInvitationInput(full).value;
-  for (const id of readdirSync(root)) {
-    const theme = (await import(new URL(`${id}/theme.js`, root))).default;
+  for (const {id, entry} of listThemeSources()) {
+    const theme = (await import(new URL(`${id}/${entry}`, root))).default;
     const demo = JSON.parse(readFileSync(new URL(`${id}/demo.json`, root), 'utf8'));
     const page = renderDocument(theme, buildInviteData(demo, content, 'abc'), { assetBase: `/_e/themes/${id}/` });
     const text = page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
@@ -163,7 +164,7 @@ test('accepting tách khỏi published: không gửi thì để trống, để d
 });
 
 test('thiệp đã khoá hồi âm: form báo ngay trên trang, dữ liệu trình duyệt biết; địa điểm và mừng cưới còn nguyên', async () => {
-  const theme = (await import('../../themes/gio-lanh/theme.js')).default;
+  const theme = (await import('../../themes/gio-lanh/premium/theme.js')).default;
   const demo = JSON.parse(readFileSync(new URL('../../themes/gio-lanh/demo.json', import.meta.url), 'utf8'));
   const { content } = parseInvitationInput(body).value;
   const page = options => renderDocument(theme, buildInviteData(demo, content, 'abc', options));
@@ -194,7 +195,7 @@ test('kiểu hiệu ứng và kiểu xuất hiện: lưu khi hợp lệ, bỏ kh
 });
 
 test('kiểu xuất hiện đi tới data-reveal trong tài liệu thiệp', async () => {
-  const theme = (await import('../../themes/gio-lanh/theme.js')).default;
+  const theme = (await import('../../themes/gio-lanh/premium/theme.js')).default;
   const demo = JSON.parse(readFileSync(new URL('../../themes/gio-lanh/demo.json', import.meta.url), 'utf8'));
   const html = renderDocument(theme, { ...demo, revealStyle: 'phong-nhe' });
   assert.match(html, /data-reveal="phong-nhe"/);

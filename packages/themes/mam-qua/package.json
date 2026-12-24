@@ -5,7 +5,7 @@
   "description": "Mẫu mam-qua",
   "type": "module",
   "exports": {
-    ".": "./theme.js",
+    ".": "./premium/theme.js",
     "./demo.json": "./demo.json"
   },
   "dependencies": {

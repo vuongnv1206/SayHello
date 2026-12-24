@@ -6,12 +6,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
-import theme from '../theme.js';
+import theme from '../premium/theme.js';
 import demo from '../demo.json' with { type: 'json' };
 
 const PKG_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = file => fs.readFileSync(path.join(PKG_DIR, file), 'utf8');
-const css = read('theme.css');
+const css = read('premium/theme.css');
 const render = (data, opts = {}) => renderDocument(theme, data, { assetBase: '/_e/themes/mam-qua/', ...opts });
 const body = page => page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
 const scene = (page, id) => new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`).exec(page)?.[0] || '';
@@ -44,12 +44,12 @@ test('cover: couple portrait with an opening ritual and a skip button', () => {
   assert.match(scene(render(demo), 'hai-nguoi'), /mq-offering/);
   assert.doesNotMatch(scene(render(demo), 'cam-on'), /co-trap/);
   assert.doesNotMatch(css, /\.mq-offering[^}]*atelier\.webp/);
-  assert.match(read('theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
+  assert.match(read('premium/theme.js'), /if \(ctx\.reduced \|\| !khung\) return vaoThiep\(\);/);
 });
 
 test('scroll effects replay through the engine reveal; lite tier stops everything', () => {
-  assert.match(read('theme.js'), /reveal\(ctx, '\.theme-mam-qua \.sh-scene \.mq-r'/);
-  assert.doesNotMatch(read('theme.js'), /unobserve/);
+  assert.match(read('premium/theme.js'), /reveal\(ctx, '\.theme-mam-qua \.sh-scene \.mq-r'/);
+  assert.doesNotMatch(read('premium/theme.js'), /unobserve/);
   assert.match(css, /html\[data-motion="lite"\] \.theme-mam-qua \*[^{]*\{[^}]*animation: none !important/);
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*animation: none !important/);
   assert.match(read('hat.js'), /if \(ctx\.reduced/);
@@ -59,7 +59,7 @@ test('art files used by the stylesheet ship with the theme; server renders the s
   const files = [...css.matchAll(/url\("(art\/[^"]+)"\)/g)].map(m => m[1]);
   assert.ok(files.length >= 16);
   for (const file of files) assert.ok(fs.existsSync(path.join(PKG_DIR, file)), file);
-  assert.doesNotMatch(read('theme.js'), /Math\.random/);
+  assert.doesNotMatch(read('premium/theme.js'), /Math\.random/);
   assert.equal(render(demo), render(demo));
 });
 

@@ -1,6 +1,6 @@
 # Thư viện tham khảo thiết kế thiệp SayHello
 
-**[M01 · VOWS tiếng Việt](../san-xuat/M01.md)** · Bản xem riêng ở cổng 47162, đã thử Chrome. Chờ phản hồi về VOWS trước khi chuyển M02. Chưa phát hành.
+**[M01 · VOWS tiếng Việt](../../packages/themes/vows/README.md)** · Bản xem riêng ở cổng 47162, đã thử Chrome. Chờ phản hồi về VOWS trước khi chuyển M02. Chưa phát hành.
 
 **[Ưu tiên mới nhất · Bộ mẫu tham khảo](../san-xuat/README.md)** · Dựng riêng từng sản phẩm sát nguồn với nội dung Việt. Giữ nguyên mẫu cũ. Gác phương án 17 mới, 3 sửa, 3 làm lại. Khi bộ mới đã ổn mới chuẩn hóa phong cách và hiệu ứng, sau đó mới xem xét áp dụng cho bộ cũ. M01 đã có bản xem riêng.
 
@@ -86,7 +86,7 @@ Từ lịch và bản đồ đến album xếp quạt, mừng cưới, hồi âm
 
 **Đã chốt trong trao đổi.** Ưu tiên mẫu đẹp và đa dạng. Khách chọn mẫu trước hoặc tải ảnh trước, tự có thiệp hoàn chỉnh sau khi nhập thông tin. Cho thử gần như toàn bộ trước đăng nhập. Lưu lâu dài hoặc xuất bản mới cần đăng nhập. Giữ giờ, địa điểm, chỉ đường và hồi âm đơn giản. Bỏ hướng quản lý khách, điều phối đám cưới và dịch vụ chỉnh tay từng đơn. Để giá và kinh doanh sau. Đây là hướng sản phẩm, chưa xác nhận đã triển khai.
 
-**Giờ Lành VIP.** Ảnh đẹp, mở và cuộn đáng nhớ, có dấu ấn đôi cưới. Tự xếp ảnh, cho thay ảnh mở, ảnh yêu thích và ảnh kết. Một ảnh thì mở và kết bằng hai bố cục. Kết bằng ảnh đôi, lời cảm ơn, tên và ngày, bỏ giờ và tên buổi. Không xuất kỷ vật. [Hồ sơ bản chạy trước quyết định mới](../GIO-LANH-MOC-1C-2D.md).
+**Giờ Lành VIP.** Ảnh đẹp, mở và cuộn đáng nhớ, có dấu ấn đôi cưới. Tự xếp ảnh, cho thay ảnh mở, ảnh yêu thích và ảnh kết. Một ảnh thì mở và kết bằng hai bố cục. Kết bằng ảnh đôi, lời cảm ơn, tên và ngày, bỏ giờ và tên buổi. Không xuất kỷ vật. Hồ sơ bản chạy trước quyết định mới (mốc lịch sử).
 
 **Phép thử đề xuất.** Giữ nguyên tên và lịch, so Giờ Hẹn, Ngày Hai Nhà và VIP ở riêng nửa cuối. Đổi thứ tự để tấm đôi đẹp nhất đứng cuối. Thử 1, 2, 8 ảnh, tên dài và một lễ. Bỏ bìa, màu, hiệu ứng rồi ghi ba khác biệt có ý nghĩa. Không lấy số hiệu ứng làm căn cứ nâng hạng. Chưa kiểm bộ ảnh thật thứ hai, người mua, Safari hay Zalo trong đợt này.
 

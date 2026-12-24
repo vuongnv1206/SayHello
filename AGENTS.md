@@ -24,6 +24,8 @@
 
 ## 4. Làm việc qua nhiều máy & nhiều phiên
 
-- Đầu phiên đọc: [docs/BAN-GIAO.md](docs/BAN-GIAO.md), [docs/AGENT-NOTES.md](docs/AGENT-NOTES.md), [docs/PROGRESS.md](docs/PROGRESS.md) và [docs/TASKS.md](docs/TASKS.md).
-- Trước khi đề xuất hoặc sửa mẫu, đối chiếu [docs/GOC-NHIN-NGUOI-MUA.md](docs/GOC-NHIN-NGUOI-MUA.md) và [docs/ALBUM-VA-PHAN-HANG.md](docs/ALBUM-VA-PHAN-HANG.md).
-- Ghi mọi quyết định kiến trúc mới, phạm vi còn local và bước tiếp theo vào tài liệu ngay trong đợt làm việc; không lưu khóa bí mật hay dữ liệu thật của khách vào repo.
+- Đọc [trạng thái](docs/STATUS.md), kiểm tra Git và README chủ đề. Xem [quy trình](docs/THEMES.md) và [hợp đồng](docs/AGENT-NOTES.md) trước khi sửa.
+- Phân tích toàn bộ nguồn và chờ chủ dự án duyệt phương án trước khi dựng mẫu. Giữ ID, URL và dữ liệu cũ. Chuyển cấu trúc, đối chiếu, sau đó sửa lỗi kỹ thuật. Đề xuất nâng cấp mỹ thuật riêng.
+- Dùng packages/themes/<ten-chu-de>/<basic|premium|signature> ngay từ bản đầu. Không import nội bộ chủ đề khác. Không sửa mã sinh.
+- Một README mỗi chủ đề, một STATUS cho tiến độ. Cập nhật tại nguồn. Chỉ thêm tài liệu cho trách nhiệm độc lập lâu dài. Không tạo báo cáo theo phiên.
+- Đối chiếu [góc nhìn người mua](docs/GOC-NHIN-NGUOI-MUA.md) và [phân hạng](docs/ALBUM-VA-PHAN-HANG.md). Không lưu bí mật hay dữ liệu khách thật.

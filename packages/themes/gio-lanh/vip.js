@@ -1,5 +1,5 @@
 import { html, parts } from '@sayhello/engine';
-import premium, { chiaAnh, cacLe, buoiMoi } from './theme.js';
+import premium, { chiaAnh, cacLe, buoiMoi } from './premium/theme.js';
 
 function cover(ctx) {
   const photo = chiaAnh(ctx).hero;

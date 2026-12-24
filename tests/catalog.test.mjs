@@ -5,31 +5,25 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { listThemeSources } from '../packages/theme-catalog.mjs';
+import { ARCHIVED_BASE, listThemeSources, publishedSources } from '../packages/theme-catalog.mjs';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../packages/standard-kit/src/index.js';
 
-const ARCHIVED_BASE = new Set(['dam-sen', 'son-mai', 'thap-ly']);
 const APPROVED_PREMIUM = new Set(['bien-som', 'mam-qua', 'phong-thu', 'gio-lanh']);
 
-test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu hiện hành', async () => {
+test('hạng, nguồn đăng ký và danh mục xuất bản khớp nhau', async () => {
   const sources = listThemeSources().filter(s => !ARCHIVED_BASE.has(s.id));
-  const ids = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
-  assert.equal(sources.length, 5, 'Có đúng 5 mẫu gốc độc lập');
-
-  const readme = readFileSync('README.md', 'utf8');
-  const catalog = readFileSync('docs/TEMPLATES-AND-TOPICS.md', 'utf8');
-  assert.ok(readme.includes(`## Mẫu thiệp (${ids.length})`));
-  assert.ok(catalog.includes(`Danh mục ${ids.length} mẫu thiệp hiện hành`));
-
+  const ids = [...publishedSources(), ...STANDARD_CATALOG].map(source => source.id);
+  const manifest = JSON.parse(readFileSync('apps/web/public/_e/manifest.json', 'utf8'));
+  assert.deepEqual(manifest.themes.map(theme => theme.id), ids);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(readFileSync('README.md', 'utf8').includes('docs/TEMPLATES-AND-TOPICS.md'));
   const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
 
-  for (const { id, dir, collection } of sources) {
-    const theme = (await import(pathToFileURL(join(dir, 'theme.js')))).default;
+  for (const { id, dir, entry, collection } of sources) {
+    const theme = (await import(pathToFileURL(join(dir, entry)))).default;
     assert.ok(['basic', 'premium', 'signature'].includes(theme.tier), `${id}: cần khai tier`);
     const expectedTier = APPROVED_PREMIUM.has(id) ? 'premium' : 'basic';
     assert.equal(theme.tier, expectedTier, `${id}: giữ phân hạng 3 phân khúc đã chốt`);
-    assert.ok(readme.includes('`' + id + '`'), `README thiếu ${id}`);
-    assert.ok(catalog.includes('`' + id + '`'), `Danh mục thiếu ${id}`);
     assert.ok(lock.packages[`packages/${collection.folder}/${id}`], `Lockfile thiếu ${id}`);
     assert.ok(lock.packages[`node_modules/@sayhello/theme-${id}`], `Lockfile thiếu link ${id}`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
@@ -51,8 +45,6 @@ test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu h
             : 'basic',
         id,
       );
-      assert.ok(readme.includes('`' + id + '`'), `README thiếu ${id}`);
-      assert.ok(catalog.includes('`' + id + '`'), `Danh mục thiếu ${id}`);
       if (!['vows', 'hiyori-b', 'stitch', 'heritage'].includes(id)) {
         for (const kind of ['announce', 'engagement', 'thankyou']) {
           assert.ok(theme[kind], `${id}: thiếu ${kind}`);

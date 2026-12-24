@@ -1,5 +1,5 @@
 @import "../../standard-kit/editions/pages.css";
-@import "./v2.css";
+@import "./premium/theme.css";
 .pond-album{padding:48px 0;background:#163b38;color:#ffe4b2}
 .pond-album .shores,.lotus-prints{display:flex;position:relative;gap:14px;padding-inline:10%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .shores figure{margin:0;flex:0 0 100%;display:flex;flex-direction:column;justify-content:end;scroll-snap-align:center}

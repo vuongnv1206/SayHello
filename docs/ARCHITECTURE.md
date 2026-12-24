@@ -6,7 +6,7 @@
 |---|---|---|
 | `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`), quản trị (`/admin/`) và API routes |
 | `packages/engine/` | JavaScript ES module thuần | `defineTheme`, `composeInvitation`, `renderDocument`, khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra đầu vào, runtime trình duyệt (`filmstrip.js`, `lightbox.js`, `photos.js`, `services.js`) |
-| `packages/themes/` | ESM, CSS và mỹ thuật | Các mẫu thiệp độc lập (`bien-som`, `dam-sen`, `dao-xuan`, `gio-lanh`, `mam-qua`, `phong-thu`, `son-mai`, `thap-ly`) |
+| `packages/themes/` | ESM, CSS và mỹ thuật | Thư mục theo tên chủ đề, chia hạng ngay từ phiên bản đầu |
 | `packages/standard-kit/` | ESM, CSS và tài sản chung | Khung bố cục và các mẫu trên cả ba hạng |
 | `packages/theme-catalog.mjs` | ESM | Nguồn quét danh mục `packages/themes/*` dùng chung cho sync và test |
 | `supabase/` | PostgreSQL 17 | 8 migration; `local.mjs` chạy database thử bằng PGlite |
@@ -35,7 +35,7 @@
 ├── packages/
 │   ├── engine/src/                               # Core + client/ (runtime, photos, filmstrip, lightbox, services, backend, stage3d, lib, loi-noi)
 │   ├── standard-kit/src/                         # layouts/, editions/, relief/, catalog.js, collection.js, index.js
-│   └── themes/                                   # Mẫu độc lập
+│   └── themes/                                   # <chủ đề>/<hạng>, README và tư liệu
 ├── supabase/migrations/                          # 8 migration SQL + local.mjs (PGlite)
 ├── tests/                                        # Automated tests
 ├── scripts/tools/                                # Công cụ dev & chụp review
@@ -47,7 +47,7 @@
 ### 3.1 Đồng bộ (`apps/web/scripts/sync-engine.mjs`)
 Chạy tự động ở `predev` và `prebuild`:
 1. Chép `packages/engine/src/` vào `apps/web/public/_e/engine/` và `packages/standard-kit/{src,assets}` vào `public/_e/standard-kit/`.
-2. Quét `packages/themes/*`, nạp các phiên bản mở bán và danh mục `STANDARD_CATALOG`.
+2. Dùng [ánh xạ tệp](../packages/theme-files.json) để giữ URL JS và CSS cũ. [Bộ chuyển đường dẫn](../packages/theme-paths.mjs) giải quyết import tương đối cho trình duyệt. Chỉ xuất tệp theo hạng được khai báo. Quét `packages/themes/*`, nạp các phiên bản mở bán và danh mục `STANDARD_CATALOG`.
 3. Chặn đồng bộ nếu mẫu thiếu `theme.tier` (`basic` | `premium` | `signature`).
 4. Sinh `public/_e/manifest.json` và `src/lib/themes.generated.ts`.
 

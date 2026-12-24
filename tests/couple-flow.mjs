@@ -1,3 +1,4 @@
+import { discoverThemes } from './e2e/lib/registries.mjs';
 // Kiểm tra luồng của cặp đôi từ đầu đến cuối: đăng nhập bằng liên kết email giả -> tạo thiệp -> khách mở /t/<slug>/
 // và gửi hồi âm -> /quan-ly liệt kê. Tự dựng database tạm, cổng Supabase giả và server Next; cần chạy `npm run build` trước.
 //   npm run test:couple        (cổng mặc định 3200, đổi bằng COUPLE_PORT)
@@ -109,10 +110,13 @@ try {
     await ownerPage.getByRole('button', { name: /^Xem tất cả \(/ }).click();
     await ownerPage.getByRole('button', { name: 'Thu gọn theo trang' }).waitFor();
     const demos = await ownerPage.locator('a[href^="/demo/"]').evaluateAll(links => [...new Set(links.map(link => link.pathname.split('/')[2]))].sort());
-    assert.deepEqual(demos, ['ao-dai', 'ao-dai-premium', 'ban-do-hen-uoc', 'bien-som', 'buu-thiep-que-nha', 'cuon-phim-am-ban', 'da-yen', 'dam-sen-v2', 'dao-xuan', 'den-trang-bac', 'gio-lanh', 'gio-lanh-nhat-quang', 'gio-lanh-standard', 'hai-mien', 'heritage', 'hiyori-b', 'hoa-ep', 'hong-thiep', 'hong-thiep-premium', 'hong-trang', 'le-duong', 'le-duong-premium', 'le-duong-vip', 'lich-ban', 'linh-lan', 'mam-qua', 'phong-su-cuoi', 'phong-thu', 'so-luu-niem', 'son-mai-vip', 'tan-cay-chang-vang', 'tap-chi-an-pham', 'tap-chi-cuoi', 'thiep-noi-anh-vip', 'thu-tay', 'tin-hy', 'trang-nga', 'trau-cau-premium', 'vows']);
+    const registry = await discoverThemes();
+    assert.deepEqual(demos, registry.map(theme => theme.id).sort());
     await ownerPage.goto(BASE + '/tao-thiep/?mau=dam-sen-v2');
     const quality = ownerPage.getByRole('group', { name: 'Phân hạng chất lượng' });
-    const expected = {'basic': ['ao-dai', 'ban-do-hen-uoc', 'buu-thiep-que-nha', 'dao-xuan', 'den-trang-bac', 'gio-lanh-standard', 'heritage', 'hiyori-b', 'hoa-ep', 'hong-thiep', 'hong-trang', 'le-duong', 'lich-ban', 'linh-lan', 'so-luu-niem', 'tap-chi-cuoi', 'thu-tay', 'tin-hy', 'trang-nga', 'vows'], 'premium': ['ao-dai-premium', 'bien-som', 'cuon-phim-am-ban', 'dam-sen-v2', 'gio-lanh', 'hai-mien', 'hong-thiep-premium', 'le-duong-premium', 'mam-qua', 'phong-su-cuoi', 'phong-thu', 'tan-cay-chang-vang', 'tap-chi-an-pham', 'trau-cau-premium'], 'signature': ['da-yen', 'gio-lanh-nhat-quang', 'le-duong-vip', 'son-mai-vip', 'thiep-noi-anh-vip']};
+    const expected = Object.fromEntries(['basic', 'premium', 'signature'].map(tier => [
+      tier, registry.filter(theme => theme.tier === tier).map(theme => theme.id).sort(),
+    ]));
     await quality.getByRole('button', { name: /^VIP/ }).waitFor({ state: 'visible' });
     assert.deepEqual(await ownerPage.locator('input[name=theme]').evaluateAll(inputs => inputs.map(i => i.value).sort()), Object.values(expected).flat().sort());
     for (const [tier, title] of [['basic', 'Standard'], ['premium', 'Premium'], ['signature', 'VIP']]) {

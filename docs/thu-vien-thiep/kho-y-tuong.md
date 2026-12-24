@@ -6,7 +6,7 @@
 
 [Gu ban đầu](bay-mau.md) · [Phản hồi bổ sung](mo-rong-05.md) · [18 nguồn ngoài ngành](lien-nganh.md) · [24 nguồn và bản xem đợt 6](chu-de-06.md)
 
-Các tên làm việc, câu chọn mẫu và đề xuất dưới đây là giả thuyết thiết kế. Chưa duyệt sản xuất, chưa gán hạng. Đối chiếu [danh sách đang mở](../../apps/web/src/lib/themes.ts), [registry sinh tự động](../../apps/web/src/lib/themes.generated.ts) và [mốc đối chiếu](../MOC-60.md). Kho này không làm tăng số mẫu bán. Mỗi hàng chứa một lý do chọn từ góc nhìn đôi cưới, một việc khách mời cần làm và phép thử trùng mẫu.
+Các tên làm việc, câu chọn mẫu và đề xuất dưới đây là giả thuyết thiết kế. Chưa duyệt sản xuất, chưa gán hạng. Đối chiếu [danh sách đang mở](../../apps/web/src/lib/themes.ts), [registry sinh tự động](../../apps/web/src/lib/themes.generated.ts) và mốc đối chiếu (mốc lịch sử). Kho này không làm tăng số mẫu bán. Mỗi hàng chứa một lý do chọn từ góc nhìn đôi cưới, một việc khách mời cần làm và phép thử trùng mẫu.
 
 ## 1 · Giữ đề tài mới để thử
 

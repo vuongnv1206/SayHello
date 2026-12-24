@@ -1,15 +1,16 @@
-import hiyori from './editions/hiyori-b.js';
-import vows from './editions/vows.js';
-import vowsDemo from './editions/vows-demo.js';
+import hiyori from '../../themes/hiyori-b/basic/theme.js';
+import vows from '../../themes/vows/basic/theme.js';
+import vowsDemo from '../../themes/vows/basic/demo.js';
+import {sampleWedding} from './editions/shared-demo.js';
 import {drafts as heritageEditions} from './editions/heritage-catalog.js';
-import twin from './editions/hai-mien.js';
-import report from './editions/phong-su-cuoi.js';
-import notice from './editions/tin-hy.js';
+import twin from '../../themes/hai-mien/premium/theme.js';
+import report from '../../themes/phong-su-cuoi/premium/theme.js';
+import notice from '../../themes/tin-hy/basic/theme.js';
 import {STANDARD_CATALOG as baseCatalog, STANDARD_THEMES as baseThemes, STANDARD_DEMOS as baseDemos} from './catalog.js';
-import silver from './editions/den-trang-bac.js';
-import film from './editions/cuon-phim-am-ban.js';
-import canopy from './editions/tan-cay-chang-vang.js';
-import magazine from './editions/tap-chi-an-pham.js';
+import silver from '../../themes/den-trang-bac/basic/theme.js';
+import film from '../../themes/cuon-phim-am-ban/premium/theme.js';
+import canopy from '../../themes/tan-cay-chang-vang/premium/theme.js';
+import magazine from '../../themes/tap-chi-an-pham/premium/theme.js';
 
 export {createStandardTheme} from './catalog.js';
 
@@ -92,7 +93,7 @@ release(vows,'lich-ban','Một số báo cưới dành cho bạn, từ bìa lậ
 Object.assign(STANDARD_DEMOS.vows,vowsDemo);
 
 release(hiyori,'lich-ban','Cửa giấy, dấu son và một lời mời giữa vườn hoa.',{
- preview:'/_e/standard-kit/assets/garden-couple.webp',album:[...vowsDemo.images.album]
+ preview:'/_e/standard-kit/assets/garden-couple.webp',album:sampleWedding().images.album
 });
 Object.assign(STANDARD_DEMOS['hiyori-b'],{
  hiyoriDemo:true,music:'',accounts:[],guestGroups:[],date:'2027-03-20T17:30:00+07:00',
@@ -105,10 +106,12 @@ Object.assign(STANDARD_DEMOS['hiyori-b'],{
  deadline:'Mong bạn hồi âm trước ngày 10 tháng 3.',
  dressCode:'Nếu muốn, bạn có thể chọn một trong bốn sắc màu dịu nhẹ của khu vườn mùa xuân.',dressColors:['#d8ada9','#aec0ac','#afc0d2','#dcc3a5']
 });
-import heritage from './editions/heritage-invitation.js';
-release(heritage,'lich-ban','Lời mời qua vòm cổng, lịch lễ trên nền ngọc bích.',{...vowsDemo.images});
-Object.assign(STANDARD_DEMOS.heritage,{music:'',guestGroups:[],accounts:[],events:vowsDemo.events,date:vowsDemo.date});
+import heritage from '../../themes/heritage/basic/theme.js';
+const heritageSample = sampleWedding();
+release(heritage,'lich-ban','Lời mời qua vòm cổng, lịch lễ trên nền ngọc bích.',{...heritageSample.images});
+Object.assign(STANDARD_DEMOS.heritage,{music:'',guestGroups:[],accounts:[],events:heritageSample.events,date:heritageSample.date});
 
-import stitch from './editions/stitch.js';
-release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...vowsDemo.images});
-Object.assign(STANDARD_DEMOS.stitch,{music:'',guestGroups:[],accounts:[],events:vowsDemo.events,date:vowsDemo.date,story:vowsDemo.story});
+import stitch from '../../themes/stitch/basic/theme.js';
+const stitchSample = sampleWedding();
+release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...stitchSample.images});
+Object.assign(STANDARD_DEMOS.stitch,{music:'',guestGroups:[],accounts:[],events:stitchSample.events,date:stitchSample.date,story:stitchSample.story});

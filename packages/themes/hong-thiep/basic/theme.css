@@ -1,0 +1,79 @@
+@import "../../../standard-kit/src/layouts/paper.css";
+.pp-stage,.pp-pair,#album,#cam-on {
+  background:radial-gradient(ellipse at 50% 30%,var(--sk-accent),transparent 70%),var(--sk-deep);
+  color:#ffebbd;
+}
+.pp-front {min-height:min(89svh,790px);padding:36px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid;border-radius:52px 0}
+.pp-front::before,.pp-intro::before,.pp-end::before {content:"";position:absolute;pointer-events:none;inset:7px;border:3px double currentColor;border-radius:46px 0;opacity:.7}
+.pp-front::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 48%,#2e030519 49.8%,#ffeba812 50.1%,transparent 52%)}
+.pp-seal {display:block;width:72px;height:72px;margin:0 auto 20px}
+.pp-front button {color:var(--sk-deep);background:#ffebbd;margin-top:12px;padding-inline:34px}
+.pp-date {border-block:1px solid;padding:9px 16px}
+.is-open .pp-front {transform-origin:left;animation:ht-open .74s ease-in both}
+@keyframes ht-open {to{transform:perspective(1000px) rotateY(-100deg)}}
+.pp-intro {margin:20px auto;padding-inline:clamp(28px,7vw,60px)}
+.pp-intro::before {inset:8px 14px}
+.pp-families {padding-bottom:24px;border-bottom:1px solid var(--line);gap:20px}
+.pp-families:has(>div+div)::before {content:"";position:absolute;inset:8px 50% 30px;border-left:1px solid var(--line)}
+.pp-page .pp-invite {margin:25px auto}
+.pp-invite strong {display:block;font-size:25px}
+.pp-page .pp-couple {margin:20px auto;color:var(--sk-accent);font:400 clamp(38px,9vw,60px)/1.34 var(--pen)}
+.pp-day {display:flex;align-items:center;justify-content:center;margin:20px auto}
+.pp-day span {width:105px;font-size:18px;line-height:1.1}
+.pp-day b {font:400 68px/1 var(--display);padding:0 14px;border-inline:1px solid}
+.pp-intro .pp-main {border:4px double var(--sk-accent);padding:6px}
+#doi-lua {background:var(--sk-deep)}
+.pp-duo img {border-radius:50% 50% 0 0;border:1px solid;padding:4px}
+.pp-ev {border-block:4px double var(--line)}
+.pp-ev .pp-label,.pp-ev-time {color:var(--sk-accent)}
+#album .sh-album-lon {border:5px double #e4bd81;border-radius:0;background:var(--sk-deep)}
+#album .sh-album-goi {color:#ffebbd}
+#mung-cuoi {background:color-mix(in srgb,var(--sk-accent) 7%,var(--sk-bg))}
+.pp-end {padding-inline:34px}
+.pp-end .pp-seal {width:44px;height:44px}
+.pp-end .pp-main {width:min(75%,340px)}
+@media(max-width:359px){.pp-families::before{display:none}}
+
+#rsvp .pp-seal {width:38px;height:38px;color:var(--sk-accent)}
+#rsvp .pp-page,#luu-but .pp-page {border-inline:4px double var(--line);width:min(94%,700px)}
+.pp-form-box .sh-btn {border-radius:0}
+.pp-cal-grid {margin-bottom:42px}
+.pp-ev+.pp-ev {border-top:0;padding-top:0}
+.pp-ev .pp-ev-time {text-wrap:balance}
+.pp-pair .pp-duo h3 {font:400 clamp(30px,7vw,44px)/1.25 var(--pen)}
+.pp-front::after {opacity:.5}
+@media(max-height:680px) {
+  .pp-front {min-height:90svh;padding:22px 16px}
+  .pp-front h1 {margin:12px auto;font-size:clamp(32px,6.4svh,43px)}
+  .pp-front .pp-seal {width:48px;height:48px;margin-bottom:12px}
+  .pp-front .pp-to {margin:12px auto 4px}
+  .pp-date {font-size:17px;padding:6px}
+}
+
+.theme-hong-thiep .pp-ev {
+  border-block: 3px double currentColor;
+  padding: 24px 12px;
+  background: linear-gradient(90deg, transparent, #c78b3415, transparent);
+}
+.theme-hong-thiep #rsvp .pp-page { outline: 1px solid #b9854d88; outline-offset: -10px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-hong-thiep .pp-duo .pp-photo {
+      animation: hon-le linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes hon-le { from { clip-path: inset(0 48% round 45% 45% 0 0); } to { clip-path: inset(0 round 0); } }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="lite"]) .theme-hong-thiep .pp-ev {
+      animation: mo-thiep-son linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes mo-thiep-son { from { scale: .94 1; } }
+  }
+}

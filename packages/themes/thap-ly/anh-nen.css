@@ -1,5 +1,5 @@
 @import "../../standard-kit/editions/pages.css";
-@import "./da-yen.css";
+@import "./signature/theme.css";
 body.sh{--ink:#24191c;--cream:#fff2d9;--amber:#efcb8d;background:#180f10;--sh-accent:#702f29}
 .soir{position:relative;max-width:550px;margin:auto}
 .soir .poster{background:#211619;padding-bottom:94px}
