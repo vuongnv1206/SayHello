@@ -79,7 +79,7 @@ test('Exhibit: optional visits survive editing and cannot leak demo content into
   const doc=render(data);
   assert.equal(data.paperInvite,true);
   assert.match(doc,/data-paper-choice/);
-  assert.match(doc,/data-map="Sảnh A"/);
+  assert.match(doc,/class="ex-ev-venue">Sảnh A/);
   assert.match(doc,/Cổng số 2/);
   assert.match(doc,/Trước thứ Bảy/);
   assert.match(doc,/17:00/);
@@ -92,11 +92,15 @@ test('Exhibit: optional visits survive editing and cannot leak demo content into
   assert.doesNotMatch(render(empty),/ex-unseal|ex-contacts|data-paper-choice|id="luu-y"|10 tháng 4 năm 2027|Sau này, khi giở/);
 });
 
-test('Exhibit: deduplicate shared venues and calendar days while keeping guest filters',()=>{
-  const same=demo.events.map(e=>({...e,address:'Cổng chính',venue:'Nhà chung'}));
-  const doc=render({...demo,events:same});
-  assert.equal((doc.match(/class="ex-venue"/g)||[]).length,1);
-  assert.match(doc,/class="ex-venue" data-evs="0 1"/);
-  assert.equal((doc.match(/>Google Calendar</g)||[]).length,2);
-  assert.equal((doc.match(/>Apple \/ Outlook</g)||[]).length,2);
+test('Exhibit: event links open externally, without a map embed',()=>{
+  const doc=render(demo);
+  assert.doesNotMatch(doc,/<iframe|data-map=|output=embed|id="dia-diem"/);
+  for(const [i,event] of demo.events.entries()){
+    const start=doc.indexOf('class="ex-card ex-ev ex-r" data-ev="'+i+'"');
+    assert.ok(start>=0);
+    const card=doc.slice(start,doc.indexOf('</article>',start));
+    assert.ok(card.includes(event.venue));
+    assert.match(card,/class="ex-link" href="https:\/\/www.google.com\/maps\/search[^"]+" target="_blank"/);
+    assert.match(card,/download="lich-cuoi.ics"/);
+  }
 });

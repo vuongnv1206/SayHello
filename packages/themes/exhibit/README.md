@@ -6,7 +6,7 @@ Mã công khai `exhibit`. Hạng kỹ thuật tạm `basic`; chủ dự án đã
 
 ## Trạng thái và phạm vi
 
-Đã dựng bản Việt theo phương án đã duyệt, tạm đặt Standard. [Demo](http://127.0.0.1:4331/demo/exhibit/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=exhibit). Chưa nghiệm thu toàn trình.
+Đã dựng bản Việt theo phương án đã duyệt, tạm đặt Standard. [Demo](http://127.0.0.1:4328/demo/exhibit/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=exhibit). Chưa nghiệm thu toàn trình.
 
 Đôi cưới phù hợp: muốn từng ảnh được ngắm riêng như tác phẩm trong một phòng ảnh, thích giấy sáng và chữ tiết chế. Đây là giả thuyết sản phẩm, chưa có phỏng vấn người mua. Khách cần đọc tên, ngày giờ, địa điểm và tới hồi âm ngay, không phải xem hết ảnh trước.
 
@@ -73,8 +73,8 @@ Chrome desktop đã thử cuộn đến cuối và trở lại, phóng to rồi 
 |---|---|---|
 | Bìa và chuyện | Mép dưới lay trong gió. Bản Việt thêm phản ứng theo con trỏ. Khung chuyện mảnh 3 px. Chạm có chấm bụi, không mở ảnh lớn | Kiểm nhịp trước mở, dừng lúc mở, kiểm khi lite |
 | Album | Trình xem nền tối, hai nút cạnh ảnh, vuốt, bàn phím, đóng về ảnh cũ | Mở từ tường cả hai cỡ. Ảnh câu chuyện không bật trình xem |
-| Thông tin cưới | Lịch tháng và số ngày, lịch trình, hai cách lưu lịch, hai gia đình | Mỗi buổi có Google Calendar và tệp ICS, chỉ hiện buổi trong nhóm |
-| Địa điểm | Khung bản đồ cạnh tên và địa chỉ trên desktop, phía dưới trên mobile. Dữ liệu thật bấm để tải Google Maps | Hai nơi trong demo, lọc từng nhóm còn một. Có lối chỉ đường riêng |
+| Thông tin cưới | Khôi phục bố cục e772c93 theo lựa chọn của chủ dự án, giữ lịch trình tùy chọn | Một tờ lịch mỗi ngày, từng lễ có giờ, địa chỉ và tệp ICS |
+| Địa điểm | Địa chỉ nằm trong từng lễ. Không nhúng bản đồ trên demo hoặc thiệp khách | Chỉ mở bản đồ ngoài khi bấm liên kết, giữ lọc nhóm khách |
 | Lời dặn | Hoạt động, lưu ý và lời nhắn dưới lớp vải tùy dữ liệu | Chà bằng con trỏ, mở trực tiếp hoặc đọc ngay khi giảm chuyển động. Không phải kênh bí mật |
 | Hồi âm và kết | Phiếu giấy, hạn trả lời, nhận thiệp giấy tùy chọn, sổ lời chúc, cảm ơn, liên hệ và về đầu. Không dùng bảng trang phục hoặc chữ ký. Giữ ảnh cảm ơn và QR khi có | Đã kiểm FormData ở trình duyệt, chưa gửi thật. Số điện thoại và liên kết cá nhân chỉ có khi chủ thiệp điền. Không bịa liên hệ demo |
 

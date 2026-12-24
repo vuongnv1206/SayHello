@@ -1,5 +1,5 @@
-import {html,br,parts,calendar,mapUrl,bindScratch} from '@sayhello/engine';
-import {ngayDu,gioCua,renderFamilies} from '../../../standard-kit/src/helpers.js';
+import {html,br,calendar,bindScratch} from '@sayhello/engine';
+import {renderEvents,renderFamilies} from '../../../standard-kit/src/helpers.js';
 
 function rows(text) {
   return String(text||'').split('\n').filter(Boolean).map(row=>{
@@ -8,67 +8,20 @@ function rows(text) {
   });
 }
 
-export function schedule(c) {
-  const days=new Map();
+function calendars(c) {
+  // Share a calendar only for the same ceremony date; group filtering still applies.
+  const dates=new Map();
   c.events.forEach((e,i)=>{
     const key=String(e.date).slice(0,10);
-    if (!days.has(key)) days.set(key,[]);
-    days.get(key).push({e,i});
+    if (!dates.has(key)) dates.set(key,{event:e,indices:[]});
+    dates.get(key).indices.push(i);
   });
+  return [...dates.values()].map(({event,indices})=>html`<div class="ex-calendar" data-evs="${indices.join(' ')}">${calendar(c,{date:event.date})}</div>`);
+}
+
+export function schedule(c) {
   return html`<h2>${c.texts.ceremony||'Lịch cưới'}</h2>
-    ${[...days.values()].map(group=>{
-      const first=group[0].e;
-      const date=parts(first.date);
-      return html`<div class="ex-day" data-evs="${group.map(x=>x.i).join(' ')}">
-        <header>${date?ngayDu(date):''}${first.lunar?html`<p>${first.lunar}</p>`:''}</header>
-        <div class="ex-calendar">${date?calendar(c,{date:first.date}):''}${date&&c.has('countdown')?html`<p data-days="${first.date}"></p>`:''}</div>
-        <div class="ex-program">${group.map(({e,i})=>html`
-          <article data-ev="${i}">
-            <div class="ex-row"><strong>${!c.announce&&c.kind!=='cam-on'?gioCua(e.date):''}</strong>
-              <span>${e.title||'Lễ cưới'}<small>${e.venue}</small></span></div>
-            ${!c.announce&&c.kind!=='cam-on'?html`<div class="ex-actions">
-              ${e.gcal?html`<a href="${e.gcal}" target="_blank" rel="noopener">Google Calendar</a>`:''}
-              ${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Apple / Outlook</a>`:''}
-            </div>`:''}
-          </article>`)}</div>
-      </div>`;
-    })}
-    ${rows(c.data.program)}${renderFamilies(c,'ex')}`;
-}
-
-export function venues(c) {
-  const places=new Map();
-  c.events.forEach((e,i)=>{
-    const q=e.coords||[e.venue,e.address].filter(Boolean).join(', ');
-    if (!q) return;
-    if (!places.has(q)) places.set(q,{e,indices:[]});
-    places.get(q).indices.push(i);
-  });
-  return html`${[...places].map(([query,{e,indices}])=>html`
-    <article class="ex-venue" data-evs="${indices.join(' ')}">
-      <header><h2>${e.venue||'Địa điểm'}</h2><p>${e.address}</p></header>
-      <div class="ex-map ex-frame">
-        <button type="button" data-map="${query}">Xem bản đồ tại đây</button>
-      </div>
-      <a class="ex-route" href="${mapUrl({address:query})}" target="_blank" rel="noopener noreferrer">Mở chỉ đường ↗</a>
-    </article>`)}`;
-}
-
-export function mountMaps(el,c) {
-  for(const button of el.querySelectorAll('[data-map]')) {
-    if(button.closest('[hidden]')) continue;
-    const open=()=>{
-      const frame=document.createElement('iframe');
-      frame.title='Bản đồ '+button.dataset.map;
-      frame.loading='lazy';
-      frame.referrerPolicy='no-referrer';
-      frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(button.dataset.map);
-      button.replaceWith(frame);
-    };
-    // Only the public sample has permission to load the map before a click.
-    if(c.data.slug==='demo-exhibit' && !c.data.apiUrl && !c.data.sheetUrl) open();
-    else button.addEventListener('click',open,{once:true});
-  }
+    ${calendars(c)}${renderEvents(c,'ex')}${rows(c.data.program)}${renderFamilies(c,'ex')}`;
 }
 
 export function tips(c) {
@@ -106,16 +59,6 @@ export function mountNote(el,c) {
   c.on('effects',({on})=>{if(!on)show();});
   c.on('motion',({motion})=>{if(motion==='lite')show();});
   canvas.hidden=open.hidden=false;
-}
-
-export function mountSchedule(el) {
-  const today=new Date();
-  const localDay=+today+7*3600000; // Wedding dates are local to Vietnam.
-  for(const counter of el.querySelectorAll('[data-days]')){
-    const p=parts(counter.dataset.days);
-    const n=(Date.UTC(p.y,p.mo-1,p.d)/86400000)-Math.floor(localDay/86400000);
-    if(n>=0) counter.textContent=n?'Còn '+n+' ngày':'Hôm nay là ngày hẹn';
-  }
 }
 
 // Keep the shared form and its delivery contract. Reserve space in the existing note.

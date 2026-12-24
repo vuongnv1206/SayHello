@@ -1,7 +1,7 @@
 import {defineTheme,html,br,parts,countdown,reveal,pinGallery} from '@sayhello/engine';
 import {ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
-import {contacts,mountPaperChoice,mountSchedule,schedule,venues,mountMaps,tips,note,mountNote} from './visit.js';
+import {contacts,mountPaperChoice,schedule,tips,note,mountNote} from './visit.js';
 
 export function photographs(c) {
   const seen=new Set();
@@ -256,8 +256,7 @@ export default defineTheme({
     {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:introduction,mount:mountTicket,motion:{standard(el,c){reveal(c,'.theme-exhibit .ex-timeline article',{step:65});}}},
     {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:memories},
     {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photographs(c).album.length>0,render:gallery,mount:mountGallery},
-    {id:'su-kien',label:'Lịch cưới',provides:['when'],render:schedule,mount:mountSchedule},
-    {id:'dia-diem',label:'Địa điểm',provides:['where','map'],when:c=>c.events.some(e=>e.venue||e.address||e.coords),render:venues,mount:mountMaps},
+    {id:'su-kien',label:'Lịch cưới',provides:['when','where','map'],render:schedule},
     {id:'luu-y',label:'Lưu ý',when:c=>!!c.data.tips,render:tips},
     {id:'loi-nhan',label:'Lời nhắn',when:c=>!!c.data.privateNote,render:note,mount:mountNote},
     {id:'rsvp',label:'Xác nhận tham dự',provides:['rsvp'],mount:mountPaperChoice,when:c=>c.has('rsvp'),render:reply},
