@@ -6,14 +6,14 @@
 
 ## 1. Hợp đồng kỹ thuật chung
 
-### A. Phân tầng hiệu ứng theo hạng (`@sayhello/engine`)
-- `packages/engine/src/render.js` tự gắn `data-tier="basic|premium|signature"` lên `<html>` và `data-sh-foil` lên `.sh-gate` cho `premium` và `signature`.
-- `packages/engine/src/client/runtime.js` tự gán `ctx.tier`, thanh tiến độ `.sh-progress`, `foilFx`, và hiệu ứng mở bìa VIP (`.sh-vip-sheen` + `ctx.bloom()`) khi không ở chế độ `lite`/`instant`.
+### A. Chuyển động do theme chọn
+- Mẫu mới tạm basic. Khai báo hiệu ứng phù hợp, kể cả không có trang trí. Engine xử lý hiệu năng và bật/tắt. Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
+- Giữ tương thích hiệu ứng theo tier ở mẫu cũ. Không dùng tier để quyết định hiệu ứng cho bộ mới. Giữ lối truy cập nhanh giờ, địa điểm, bản đồ và RSVP khi có. Bìa theo trình tự nguồn.
 - Mọi hiệu ứng riêng của mẫu phải tắt sạch dưới `html[data-fx="off"]`, `html[data-motion="lite"]` và `prefers-reduced-motion: reduce`.
 - Nút `✦` đổi `data-fx` và phát sự kiện `effects`; các module chuyển động/album phải lắng nghe tín hiệu này để dừng hoặc chạy lại mượt mà.
 
-### B. Chuẩn Album 8 ảnh & Filmstrip dùng chung
-- **Bắt buộc đủ 8 ảnh khác nhau:** `tests/catalog.test.mjs` kiểm tra 100% mẫu đều có `demo.images.album.length === 8` và không trùng lặp nội dung ảnh.
+### B. Album tự do
+- [Hợp đồng album](ALBUM-VA-PHAN-HANG.md). Với bố cục riêng đặt data-album-layout="editorial" bên trong cảnh data-album để photos.js giữ nguyên ảnh. Dùng bindFilmstrip khi cần cuộn ngang.
 - **Một nguồn duy nhất:** toàn bộ logic filmstrip cuộn vòng 3× (`data-clone="1"`, `scrollSnapType = 'none'`, kéo/vuốt, sync dải ảnh nhỏ) và trình xem ảnh phóng to (`lightbox`) nằm tập trung trong `@sayhello/engine`. Các mẫu không tự sao chép hàm `bindFilmstrip`.
 
 ### C. Quy tắc đồng bộ & môi trường Windows

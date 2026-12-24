@@ -11,8 +11,8 @@
 ### Nguyên tắc sản phẩm
 - **Một lần mua, một thiệp cưới, một link chính** `/t/<slug>/`. Các buổi lễ, thông tin, ảnh, hồi âm và lời chúc cùng nằm trong thiệp đó.
 - **3 phân khúc thuần theo chất lượng mẫu & bộ hiệu ứng (`theme.tier`):** **Standard** (`basic` · mặc định `299.000đ`), **Premium** (`premium` · mặc định `499.000đ`), **Signature / VIP** (`signature` · mặc định `799.000đ`), cấu hình qua `PRICE_PER_INVITE`, `PRICE_PER_PREMIUM_INVITE`, `PRICE_PER_SIGNATURE_INVITE`. Cặp đôi tạo và xem trước đầy đủ trước khi thanh toán kích hoạt.
-- **Nhìn là biết thiệp cưới:** lời mời trang trọng, tên cô dâu chú rể là nhân vật chính, ngày dương/âm lịch, địa điểm, chỉ đường và nút xác nhận tham dự tìm thấy ngay trong 5 giây đầu ở cả `320px`–`390px` lẫn `1440px`.
-- **Thiệp thuần HTML/JS không React:** nhẹ, mở bìa `<= 900ms`, có nút `✦` bật/tắt hiệu ứng và bản đứng yên (`?tier=lite` / `prefers-reduced-motion`).
+- Giữ lối truy cập nhanh giờ, địa điểm, bản đồ và RSVP khi có. Bìa theo trình tự nguồn.
+- HTML/JS thuần, hỗ trợ ✦, lite và giảm chuyển động. Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
 - **Quản lý khách mời gọn nhẹ:** danh sách lưu DB (`invitation_contacts`), link riêng `?k=&n=`, mã QR, ước tính mâm cỗ, RSVP, in lưu bút PDF — không phình thành CRM phức tạp.
 
 ---

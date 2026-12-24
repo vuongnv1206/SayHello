@@ -18,7 +18,7 @@ Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`pa
 2. **Ba trục tách bạch:**
    - **Layout (`layoutSpec`):** Kiến trúc bố cục (`scroll`, `folio`, `split`, `custom`, `lookbook`, `deck`, `pager`, `stage`, `hub`, `chat` trong `packages/engine/src/define-theme.js`).
    - **Topic / Palette (`topics[]` / `palettes[]`):** Bộ không khí thẩm mỹ gồm biến `--sh-*`, cặp font hỗ trợ `vietnamese`, chất liệu và `swatch`.
-   - **Signature Moment (`moment`):** Đúng 1 khoảnh khắc mở thiệp chữ ký gắn với vật lý thật (`<= 900ms`, hoặc có `data-skip` nếu dùng `data-ritual`).
+   - **Mở thiệp.** Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
 3. **Đồng bộ bộ máy chung:** Mọi mẫu dùng trực tiếp `renderDocument()` + `client/runtime.js`; album/viewer dùng `client/photos.js`, hoa rơi dùng `ambient()`, chạm dùng `touchFx()`, hover dùng `hoverFx()`, cuộn dùng `reveal()`/`perform()`. Không tự viết bộ hành vi tương đương.
 4. **Giao diện Web & Cổng cặp đôi (`apps/web/`):**
    - Tông tối ấm đồng nhất: nền `#14110F`, chữ kem ngà `#F4EDE1`, chữ phụ `#C9BCA6` / `#A89B86`, nhấn vàng champagne `#D9A86C`.
@@ -27,7 +27,7 @@ Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`pa
 
 ---
 
-## 2. Phân hạng theo chất lượng (`theme.tier`)
+## 2. Phân hạng bộ cũ (tham khảo, xem [quy định hiện hành](ALBUM-VA-PHAN-HANG.md))
 
 | Hạng | `theme.tier` | Chuẩn nghiệm thu |
 |---|---|---|
@@ -96,7 +96,7 @@ Toàn bộ bộ chọn mặc định nằm trong `:where()` (độ ưu tiên `0`
 ## 6. Cổng chất lượng & Nghiệm thu (Quality Gates)
 
 ### 6.1. Cổng hiệu quả H1–H7
-- **H1 — Năm giây đầu:** tên hai người, ngày dương (+ âm), địa điểm và lối vào RSVP hiện rõ trong `<= 5s`.
+- **H1 — Truy cập nhanh.** Giữ lối truy cập nhanh giờ, địa điểm, bản đồ và RSVP khi có. Bìa theo trình tự nguồn.
 - **H2 — Tôn trọng ảnh cưới:** mỗi ảnh một chỗ, không che mặt, xem hết dễ dàng.
 - **H3 — Không phải học cách dùng:** cử chỉ mở tự giải thích và luôn có nút bấm/chạm `data-open` (+ `data-skip` với nghi thức dài).
 - **H4 — Trả lời thuận tiện:** RSVP truy cập nhanh qua nút trực tiếp hoặc `#sh-quick`.

@@ -2,6 +2,14 @@
 
 Mỗi phép thử ghi đã đạt, lỗi, chưa thử hoặc không áp dụng kèm lý do. Chuẩn đối chiếu mỹ thuật lúc này là chính sản phẩm nguồn. Không đặt mục tiêu điểm để ép các mẫu giống nhau.
 
+## Ba lớp nghiệm thu
+
+1. Mỹ thuật. So cùng kích thước, chữ, ảnh, vật liệu, khoảng trống và trình tự từng cảnh.
+2. Trải nghiệm. Ghi video mở thường từ lúc tải, cuộn đến kết, thử cử chỉ, album, bỏ qua, tắt/bật ✦ và giảm chuyển động. Ảnh capture với open=1 và tier=lite chỉ kiểm bố cục tĩnh.
+3. Sản phẩm. Thử dữ liệu và thiết bị theo bảng dưới, thêm đổi mẫu và lưu lại trong môi trường thử. Giữ bằng chứng gọn, video nặng ngoài Git.
+
+Điểm tham khảo trên 100 gồm mỹ thuật 25, mở 15, chuyển động 15, album 15, tương tác riêng 10, Việt hóa 10, vận hành 10. Quy đổi theo tổng trọng số áp dụng. Chưa kiểm thì ghi chưa chấm. Thiếu đặc điểm bắt buộc hoặc bằng chứng thì chưa đạt dù tổng cao.
+
 ## Ranh giới kỹ thuật hiện có
 
 - [Trình tạo](../../apps/web/src/components/editor/invite-editor.tsx), [trình ảnh](../../apps/web/src/components/editor/photos/photo-editor.tsx) và [phân bổ ảnh](../../apps/web/src/lib/photo-layout.ts) xử lý dữ liệu của đôi cưới. Kiểm giữ bố cục khi đổi mẫu theo [hồ sơ album](../ALBUM-VA-PHAN-HANG.md). Không suy ra migration đã chạy trên môi trường thật.
@@ -15,7 +23,7 @@ Mỗi phép thử ghi đã đạt, lỗi, chưa thử hoặc không áp dụng k
 | Độ sát | Hai bản cùng chiều rộng, so từng đoạn, khoảng trống, chữ, phần ảnh bị cắt, thời điểm chạm và kết | Ghi chênh lệch, phân biệt lỗi với điều chỉnh do tiếng Việt. |
 | Tiếng Việt | Tên ngắn và dài, chữ có dấu, hai họ, giờ, ngày, địa chỉ dài, lời cảm ơn | Sửa ngắt dòng, tránh ép cỡ chữ hoặc cắt tên. |
 | Tự tạo | Chọn mẫu trước và ảnh trước, thử trước đăng nhập, A → B → A rồi tải lại | Ghi bước chưa hỗ trợ và phạm vi lỗi. Không coi demo là bằng chứng luồng thật. |
-| Ảnh | 0, 1, 2, 8 ảnh khác nhau, bộ ảnh thường thứ hai, ngang dọc sáng tối. Demo cho chọn có 8 ảnh album | Thu gọn ảnh thiếu, giữ màu, không lặp sát nhau, không có ảnh demo trong thiệp khách. |
+| Ảnh | 0, 1, 2, 8 và trên 8 ảnh khác nhau, bộ ảnh thường thứ hai, ngang dọc sáng tối. Demo cho chọn có tối thiểu 8 ảnh album | Thu gọn ảnh thiếu, giữ màu, không lặp sát nhau, không có ảnh demo trong thiệp khách. |
 | Khách mời | Một lễ, nhiều ngày, khách chỉ được mời một buổi, chỉ đường, hồi âm, lời chúc, QR có hoặc thiếu | Chặn duyệt nếu sai giờ, sai người, lộ dữ liệu, gửi lỗi hoặc QR sai. |
 | Thao tác | Mở, cuộn nhanh, tắt hiệu ứng, giảm chuyển động, tắt nhạc, vuốt hai chiều, chọn ảnh nhỏ, đóng về vị trí, bàn phím khi nhập form | Thử lại khi bỏ hiệu ứng, giữ hành động chính dùng được. |
 | Bằng chứng | 320, 390, 1440 px, ảnh toàn trang và video trước sau. Ghi riêng Safari iOS, Zalo, Chrome giả lập | Ghi thiết bị chưa thử. Không ghi đạt khi thiếu bằng chứng. |

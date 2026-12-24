@@ -1,8 +1,8 @@
 # SayHello · Mẫu đã ưng và kế hoạch làm bộ đầu tiên
 
-**[M01 · VOWS tiếng Việt](../../packages/themes/vows/README.md)** · Đã tích hợp VOWS vào web, giữ hạng mặc định Standard. [Mở thiệp](http://127.0.0.1:3000/demo/vows/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=vows). Chưa phát hành lên máy chủ. Chưa chuyển M02.
+[Tiến độ hiện hành](../STATUS.md) · [Quy trình sản xuất](../san-xuat/README.md)
 
-**[Ưu tiên mới nhất · Bộ mẫu tham khảo](../san-xuat/README.md)** · Dựng riêng từng sản phẩm sát nguồn với nội dung Việt. Giữ nguyên mẫu cũ. Gác phương án 17 mới, 3 sửa, 3 làm lại. Khi bộ mới đã ổn mới chuẩn hóa phong cách và hiệu ứng, sau đó mới xem xét áp dụng cho bộ cũ. M01 đã có bản xem riêng.
+Bảng dưới lưu nguồn và ghi nhận khảo sát. Thứ tự cũ chỉ có giá trị lịch sử.
 
 **[Đợt 0 · Kiểm kê và đối chiếu 44 nguồn](KIEM-KE.md)** · Đã rà 36 mã cho chọn mới, 12 mã lưu trữ và ghi riêng 20 thư mục thử nghiệm. Kế hoạch phân nhóm cũ đã gác.
 
@@ -96,7 +96,7 @@ Một số trang bị thông báo cookie che hoặc thiếu bản đồ. Kiểm 
 - **X01 Hidden Edges, X02 Suminagashi, X03 Paper Filigree** và các hướng nghệ thuật chưa hình dung được đều gác. Không tự mở lại theo đề xuất cũ. Các nguồn chưa được nhận xét cũng không tự đưa vào kế hoạch.
 - Bỏ vé tàu, trò chơi, truyện tranh, quản lý khách, chuẩn bị đám cưới và hành trình dự tiệc phức tạp. Chưa bàn giá hoặc mô hình kinh doanh.
 
-## Kế hoạch đề xuất · chờ duyệt thứ tự
+## Đề xuất lịch sử (đã thay bằng STATUS)
 
 | Đợt | Mã | Kết quả cần đối chiếu |
 |---|---|---|

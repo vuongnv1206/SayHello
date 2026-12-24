@@ -11,10 +11,10 @@ Mỗi mẫu thiệp — dù Standard, Premium hay VIP — phải trả lời thu
 2. **Ảnh cưới của mình đưa lên thiệp có đẹp không?** (Tách ảnh khỏi nền và họa tiết rối; hoạt động tốt với ảnh ngang, dọc, sáng, tối hoặc thiếu ảnh.)
 3. **Mình có tự hào khi gửi thiệp này cho gia đình và bạn bè không?** (Chỉnh chu từ bìa, chuyển cảnh, lịch lễ, album, hồi âm đến lời cảm ơn.)
 
-## 2. Góc nhìn khách mời (5 giây đầu & thao tác chính)
+## 2. Góc nhìn khách mời
 
-- Mở link trên điện thoại (Zalo/Messenger WebView), khách phải thấy ngay: **cô dâu chú rể là ai, ngày giờ nào, ở đâu, và bấm xác nhận tham dự ở đâu**.
-- Thao tác mở bìa phải tự nhiên, không ép chờ quá `900ms` (hoặc luôn có nút bỏ qua rõ ràng).
+- Giữ lối truy cập nhanh giờ, địa điểm, bản đồ và RSVP khi có. Bìa theo trình tự nguồn.
+- Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
 - Người lớn tuổi dễ đọc ngày dương/âm lịch, địa chỉ và mở bản đồ chỉ đường.
 
 ## 3. Khung kiểm tra khi thiết kế & phản biện

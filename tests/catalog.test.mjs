@@ -54,7 +54,7 @@ test('hạng, nguồn đăng ký và danh mục xuất bản khớp nhau', async
   }
 });
 
-test('Mọi phiên bản có 8 ảnh album khác nhau và đủ tệp minh họa', async () => {
+test('Mọi phiên bản có ít nhất 8 ảnh album khác nhau và đủ tệp minh họa', async () => {
   const themesTs = readFileSync('apps/web/src/lib/themes.ts', 'utf8');
   const activeIds = JSON.parse(themesTs.match(/activeThemeIds\s*=\s*(\[[\s\S]*?\])/)[1]);
   const genTs = readFileSync('apps/web/src/lib/themes.generated.ts', 'utf8');
@@ -92,8 +92,8 @@ test('Mọi phiên bản có 8 ảnh album khác nhau và đủ tệp minh họa
       if (typeof src === 'string' && /\.(jpg|webp|png)$/.test(src)) digest(src);
     }
     assert.ok(Array.isArray(album), `${id}: thiếu demo.images.album`);
-    assert.equal(album.length, 8, `${id}: phải có đúng 8 ảnh album (hiện có ${album.length})`);
-    assert.equal(new Set(album.map(digest)).size, 8, id + ': ảnh album bị trùng');
+    assert.ok(album.length >= 8, `${id}: phải có ít nhất 8 ảnh album (hiện có ${album.length})`);
+    assert.equal(new Set(album.map(digest)).size, album.length, id + ': ảnh album bị trùng');
     for (const src of album) {
       assert.ok(typeof src === 'string' && src.trim().length > 0, `${id}: có ảnh album rỗng`);
     }

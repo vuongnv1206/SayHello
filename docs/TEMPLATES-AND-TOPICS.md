@@ -10,7 +10,7 @@ Chạy `node apps/web/scripts/sync-engine.mjs` rồi `npm run themes` từ gốc
 
 ## Nguyên tắc chung & Liên kết kiểm chuẩn
 
-- **Mở bìa rõ ràng:** luôn có nút `data-open`; nghi thức mở dài (`data-ritual`) bắt buộc có nút `data-skip` mở trong `<= 900ms`.
+- Dùng data-open. Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
 - **Thiệp báo hỷ (`announce`):** giữ nguyên bìa, đổi lời mời thành lời báo tin, chỉ giữ lễ thành hôn (hoặc lễ vu quy), bỏ hồi âm/mừng cưới/`#sh-quick`, giữ sổ lời chúc.
 - **Tiêu chuẩn thẩm mỹ, Anti-Cringe & Rubric nghiệm thu:** xem [DESIGN.md](DESIGN.md).
 - **Quy trình kiểm thử từng mẫu:** `node scripts/tools/preview-theme.mjs <thư-mục-mẫu>` và `npm test`.

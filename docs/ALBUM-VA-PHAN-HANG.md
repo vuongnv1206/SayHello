@@ -1,4 +1,4 @@
-# Chuẩn Album 8 Ảnh & Phân Hạng Trải Nghiệm
+# Album và phân hạng
 
 > **Mục đích:** Quy chuẩn chung về cấu trúc album ảnh cưới, cách thích ứng khi thiếu ảnh và ranh giới phân hạng `Standard / Premium / Signature (VIP)`.
 
@@ -6,12 +6,14 @@
 
 ## 1. Quy chuẩn Album & Ảnh khách
 
-- **Chuẩn demo 8 ảnh:** mọi mẫu mở bán phải khai báo đúng `8` ảnh khác nhau trong `demo.images.album` (được kiểm tra tự động bởi `tests/catalog.test.mjs`).
+- Demo có tối thiểu 8 ảnh khác nội dung trong demo.images.album. Giữ bộ lớn hơn theo nguồn. Không áp số tối thiểu lên ảnh khách.
 - **Tự thích ứng theo ảnh thật:** số ảnh chỉ là khuyến nghị. Khi cặp đôi tải ít ảnh hơn (0, 1 hoặc 2–5 ảnh), bố cục tự thu gọn khoảng trống, không lặp ảnh liên tiếp khi cuộn và không đưa ảnh demo vào thiệp thật.
-- **Trình xem thống nhất:** sử dụng `bindFilmstrip` và `lightbox` từ `@sayhello/engine` để hỗ trợ cuộn vòng nối tiếp, dải ảnh nhỏ chọn thẳng, kéo/vuốt mượt trên di động và đóng/mở giữ nguyên vị trí cuộn.
+- Chọn bố cục và thao tác theo nguồn. Tận dụng lightbox và các kỹ thuật chung phù hợp, chỉ dùng filmstrip cho dải ảnh. Kiểm tra đổi mẫu, thứ tự ảnh, xem phóng to, đóng về đúng vị trí và focus.
 - **Tôn trọng màu gốc:** giữ nguyên màu gốc ảnh cưới của khách; không phủ bộ lọc làm sai sắc da hay cắt che mặt.
 
-## 2. Ranh giới phân hạng (`theme.tier`)
+## 2. Phân hạng sau khi hoàn thành 23 mẫu
+
+Mẫu mới tạm Standard (basic), dựng đầy đủ trải nghiệm. Giữ hạng và giá cũ. Bảng dưới chỉ mô tả bộ cũ, không dùng để chấm mẫu mới.
 
 | Tiêu chí | Standard (`basic`) | Premium (`premium`) | Signature / VIP (`signature`) |
 |---|---|---|---|
