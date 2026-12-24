@@ -56,7 +56,7 @@ Kiểm 320/390/1440 px, tên dài, ảnh ngang/dọc/sáng/tối, nhiều lễ k
 
 Chrome 320 × 568, 390 × 844, 1440 × 900 không tràn ngang, 4 ảnh chuyện và 8 ảnh tường, bản cũ xé vé chuyển focus tới RSVP (đã thay). 390 px đã thử mở lớn, chuyển và đóng ảnh, bỏ qua, lịch nhanh, lite, giảm chuyển động và ghi video cục bộ trong test-results/ex-video. Kiểm tra hợp đồng với 0 đến 17 ảnh ở các mốc đại diện. Chưa chấm điểm.
 
-Còn đối chiếu nửa sau case 2, thử thêm ảnh thật được phép dùng, tên dài, đổi mẫu và lưu, đo chuyển động và kiểm Safari, Zalo. Demo hiện dùng tranh có sẵn. Không gắn nhãn đã duyệt.
+Đã đối chiếu nửa sau case 2 bên dưới. Còn thử thêm ảnh thật được phép dùng, tên dài, đổi mẫu và lưu, đo chuyển động và kiểm Safari, Zalo. Demo hiện dùng tranh có sẵn. Không gắn nhãn đã duyệt.
 ## Bố cục desktop và hồi âm tại chỗ
 
 Đối chiếu case 2 ở 1440 × 900. Quan sát sau khi mở xong, vé xuất hiện bên phải ảnh. Vải buông xuống, bóng lệch phải, tường kết thúc ở khoảng 90% chiều cao. Bốn mốc chuyện nằm ngang. Cuộn dọc đưa cả dãy tranh đi ngang, sau tác phẩm cuối trở về cuộn trang qua phần lịch hai cột. Xé tách cuống và hiện hai lựa chọn ngay chỗ cũ trên cả desktop và điện thoại.
@@ -64,3 +64,20 @@ Còn đối chiếu nửa sau case 2, thử thêm ảnh thật được phép d�
 Bản Việt giữ tên viết ngang cho dễ đọc dấu, hai lối tắt, và đặt form hiện có vào hộp thoại sau khi chọn. Đây là cách triển khai của SayHello. Không gửi dữ liệu khi xé hoặc chọn. Từ 960 × 560 trở lên dùng [pinGallery](../../../docs/san-xuat/KHO.md) khi đủ ảnh và bật chuyển động. Ảnh demo có chú thích riêng. Ghi hình cục bộ ở test-results/exhibit-wide, không đưa video vào Git.
 
 Chrome desktop đã thử cuộn đến cuối và trở lại, phóng to rồi Escape trả focus về ảnh, ✦ và lite. Đóng hộp thoại, đổi lựa chọn và mở lại giữ nội dung tên. Chưa gửi biểu mẫu, chưa kiểm chứng trên Safari, Zalo hoặc máy khách. Nếp vải và nhịp rơi là mô phỏng, chưa xác nhận trùng khớp. Chưa duyệt phát hành.
+
+## Từ chuyện đôi mình đến cuối thiệp
+
+Đã xem case 2 ở 1440 × 900 và 390 × 844. Nguồn công khai nạp HTML, CSS, JavaScript, GSAP, ScrollTrigger và Canvas. Không đưa mã nguồn hoặc tài sản Xitie vào repo. [Các bài học](../../../docs/san-xuat/KHO.md) và [các cảnh sau album](basic/visit.js).
+
+| Cảnh | Quan sát và bản Việt | Kiểm tra |
+|---|---|---|
+| Bìa và chuyện | Mép dưới lay trong gió. Bản Việt thêm phản ứng theo con trỏ. Khung chuyện mảnh 3 px. Chạm có chấm bụi, không mở ảnh lớn | Kiểm nhịp trước mở, dừng lúc mở, kiểm khi lite |
+| Album | Trình xem nền tối, hai nút cạnh ảnh, vuốt, bàn phím, đóng về ảnh cũ | Mở từ tường cả hai cỡ. Ảnh câu chuyện không bật trình xem |
+| Thông tin cưới | Lịch tháng và số ngày, lịch trình, hai cách lưu lịch, hai gia đình | Mỗi buổi có Google Calendar và tệp ICS, chỉ hiện buổi trong nhóm |
+| Địa điểm | Khung bản đồ cạnh tên và địa chỉ trên desktop, phía dưới trên mobile. Dữ liệu thật bấm để tải Google Maps | Hai nơi trong demo, lọc từng nhóm còn một. Có lối chỉ đường riêng |
+| Lời dặn | Hoạt động, lưu ý và lời nhắn dưới lớp vải tùy dữ liệu | Chà bằng con trỏ, mở trực tiếp hoặc đọc ngay khi giảm chuyển động. Không phải kênh bí mật |
+| Hồi âm và kết | Phiếu giấy, hạn trả lời, nhận thiệp giấy tùy chọn, sổ lời chúc, cảm ơn, liên hệ và về đầu. Không dùng bảng trang phục hoặc chữ ký. Giữ ảnh cảm ơn và QR khi có | Đã kiểm FormData ở trình duyệt, chưa gửi thật. Số điện thoại và liên kết cá nhân chỉ có khi chủ thiệp điền. Không bịa liên hệ demo |
+
+Đã lưu hai video không âm thanh bên ngoài Git tại test-results/exhibit-end, Chrome 1280 × 800 và mô phỏng 390 × 844. Kiểm 320 px với lite, 390 px với giảm chuyển động, 1440 px với ✦. Đã kiểm nút mở giấy VOWS sau khi tách mã. Chưa chấm điểm toàn trình hoặc duyệt phát hành.
+
+Trên bản build local, trình tạo hiện tùy chọn thiệp giấy, liên hệ và lời nhắn. POST /api/xem-thu với tên Việt dài ở vòng Exhibit → VOWS → Exhibit trả 200 cả ba lần. Trường riêng biến mất ở VOWS và trở lại tại Exhibit. Đây là phép thử dựng xem trước, chưa kiểm lưu cơ sở dữ liệu.

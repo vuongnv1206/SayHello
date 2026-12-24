@@ -1,16 +1,16 @@
 import {card,field,label,ghost} from "@/components/ui/couple-styles";
 
 type Memory = {date:string; title:string; text:string};
-export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; privateNote:string; program?:string; tips?:string; deadline?:string};
+export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; privateNote:string; program?:string; tips?:string; deadline?:string; contacts?:string; paperInvite?:boolean};
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
-export function VowsFields({value,onChange,hiyori,storyOnly}:{storyOnly?:boolean;hiyori?:boolean;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
+export function VowsFields({value,onChange,hiyori,exhibit}:{exhibit?:boolean;hiyori?:boolean;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
   const set=(fields:Partial<VowsCopy>)=>onChange({...value,...fields});
   const memory=(i:number,patch:Partial<Memory>)=>set({story:value.story.map((row,j)=>i===j?{...row,...patch}:row)});
   return <section className={card} aria-labelledby="vows-heading">
-    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {storyOnly?"Exhibit":hiyori?"Hiyori B":"VOWS"}</h2>
+    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {exhibit?"Exhibit":hiyori?"Hiyori B":"VOWS"}</h2>
     <p className="mt-2 text-sm text-ink-muted">Bạn có thể để trống. Thiệp chỉ hiện những mục đã điền.</p>
-    {hiyori&&<>
+    {(hiyori||exhibit)&&<>
       <label className={label+" mt-5 block"}>Sau giờ lễ chính, mỗi dòng một hoạt động (tối đa 12 dòng)
         <textarea className={field} rows={4} placeholder="18:30 | Khai tiệc | Dùng bữa tại sảnh" value={value.program||""} onChange={e=>set({program:e.target.value})}/>
       </label>
@@ -20,6 +20,16 @@ export function VowsFields({value,onChange,hiyori,storyOnly}:{storyOnly?:boolean
       <label className={label+" mt-5 block"}>Lời nhắc hạn hồi âm
         <input className={field} maxLength={150} value={value.deadline||""} onChange={e=>set({deadline:e.target.value})}/>
       </label>
+    </>}
+    {exhibit&&<>
+      <label className="mt-4 flex items-center gap-2">
+        <input type="checkbox" checked={!!value.paperInvite} onChange={e=>set({paperInvite:e.target.checked})}/>
+        Hỏi khách có muốn nhận thiệp giấy khi hồi âm
+      </label>
+      <label className={label+" mt-5 block"}>Liên hệ cuối thiệp, mỗi dòng một tên và số điện thoại hoặc trang cá nhân
+        <textarea className={field} rows={2} placeholder="Cô dâu | 09…" value={value.contacts||""} onChange={e=>set({contacts:e.target.value})}/>
+      </label>
+      <p className="text-sm text-ink-muted">Chỉ nhập thông tin bạn đồng ý chia sẻ với mọi người có liên kết. Hỗ trợ số điện thoại, Facebook, Instagram và Zalo.</p>
     </>}
     <h3 className="mt-5 font-medium">Chuyện chúng mình</h3>
     {value.story.map((row,i)=><fieldset className="mt-3 grid gap-3 border-t border-line pt-3" key={i}>
@@ -36,7 +46,7 @@ export function VowsFields({value,onChange,hiyori,storyOnly}:{storyOnly?:boolean
       <button type="button" className={ghost} onClick={()=>set({story:value.story.filter((_,j)=>j!==i)})}>Bỏ mốc {i+1}</button>
     </fieldset>)}
     {value.story.length<6&&<button type="button" className={ghost} onClick={()=>set({story:[...value.story,{date:"",title:"",text:""}]})}>Thêm kỷ niệm</button>}
-    {!storyOnly&&<><label className={label+" mt-6 block"}>Gợi ý trang phục
+    {!exhibit&&<><label className={label+" mt-6 block"}>Gợi ý trang phục
       <input className={field} maxLength={200} value={value.dressCode} onChange={e=>set({dressCode:e.target.value})}/>
     </label>
     <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -45,10 +55,10 @@ export function VowsFields({value,onChange,hiyori,storyOnly}:{storyOnly?:boolean
       </label>)}
       {value.dressColors.length<4&&<button type="button" className={ghost} onClick={()=>set({dressColors:[...value.dressColors,["#8a9a7b","#f0e9dc","#c8b89a","#5f6b52"][value.dressColors.length]]})}>Thêm màu</button>}
       {value.dressColors.length>0&&<button type="button" className={ghost} onClick={()=>set({dressColors:value.dressColors.slice(0,-1)})}>Bỏ màu cuối</button>}
-    </div>
+    </div></>}
     <label className={label+" mt-6 block"}>{hiyori?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
       <textarea className={field} maxLength={400} rows={3} value={value.privateNote} onChange={e=>set({privateNote:e.target.value})}/>
     </label>
-    <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p></>}
+    <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p>
   </section>;
 }

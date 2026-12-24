@@ -125,6 +125,9 @@ release(exhibit,'lich-ban',exhibit.tagline,{
 });
 Object.assign(STANDARD_DEMOS.exhibit,{
   music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+  tips:'Gửi xe | Bạn nhớ giữ vé xe để tiện lấy xe sau buổi tiệc.\nĐón khách | Nếu tới sớm, mời bạn ghé bàn đón khách chụp một tấm ảnh cùng chúng mình.',
+  privateNote:'Sau này, khi giở lại những tấm ảnh của ngày cưới, điều chúng mình mong nhất là thấy bạn cũng đang cười trong đó. Cảm ơn bạn đã dành một ngày cho hai đứa.',
+  paperInvite:true,deadline:'Mong nhận hồi âm trước ngày 10 tháng 4 năm 2027.',
   events:exhibitSample.events,date:exhibitSample.date,story:exhibitSample.story,
 });
 

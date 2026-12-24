@@ -104,7 +104,7 @@ export function touchFx(ctx, { shape = 'canh', colors, mode } = {}) {
     const now = performance.now();
     if (now - last.t < 70) return;
     dodge(x, y);
-    if (level === 'minimal') return;
+    if (level === 'minimal' || level === 'dust') return;
     const far = Math.hypot(x - last.x, y - last.y);
     last = { x, y, t: now };
     const step = level === 'refined' ? 24 : 14;
@@ -115,6 +115,14 @@ export function touchFx(ctx, { shape = 'canh', colors, mode } = {}) {
   const onDown = e => {
     if (quiet(e)) return;
     dodge(e.clientX, e.clientY);
+    if (level === 'dust') {
+      if (e.target?.closest?.('canvas, .sh-gate') || e.isPrimary === false) return;
+      for (let i=0; i<8; i++) {
+        const a=i*Math.PI/4+rand(-.2,.2), r=rand(20,58);
+        piece(e.clientX,e.clientY,Math.cos(a)*r,Math.sin(a)*r-18,rand(3,7),rand(560,880));
+      }
+      return;
+    }
     if (level === 'minimal') {
       ring(e.clientX, e.clientY, 80, 560, .65);
       return;
@@ -148,4 +156,20 @@ export function touchFx(ctx, { shape = 'canh', colors, mode } = {}) {
   };
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') stop(); });
   return stop;
+}
+
+// Track visited cells rather than pointer events so holding still cannot open the note.
+export function bindScratch(canvas,g,reveal,{threshold=9}={}) {
+  g.globalCompositeOperation='destination-out';
+  const visited=new Set();
+  function rub(e){
+    const r=canvas.getBoundingClientRect();
+    const x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;
+    if(x<0||y<0||x>canvas.width||y>canvas.height)return;
+    g.beginPath();g.arc(x,y,Math.min(canvas.width,canvas.height)*.183,0,Math.PI*2);g.fill();
+    visited.add(Math.floor(y*6/canvas.height)*12+Math.floor(x*12/canvas.width));
+    if(visited.size>=threshold)reveal();
+  }
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);rub(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rub(e)};
 }

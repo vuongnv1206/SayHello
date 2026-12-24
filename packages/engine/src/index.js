@@ -13,7 +13,7 @@ export { reveal } from './reveal.js';
 export { perform } from './perform.js';
 export { dragOpen, parallax } from './gesture.js';
 export { hoverFx, burst } from './hover.js';
-export { touchFx, TOUCH_SHAPES } from './touch.js';
+export { bindScratch, touchFx, TOUCH_SHAPES } from './touch.js';
 export { depth25d } from './depth25d.js';
 export { foilFx } from './foil.js';
 export { anhSang, LIGHT_TONES } from './light.js';

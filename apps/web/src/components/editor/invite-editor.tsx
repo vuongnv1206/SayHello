@@ -116,7 +116,7 @@ export function InviteEditor({
           onSetEvents={s.setEvents} onSetMain={s.setMain} onPatchEvent={s.patchEvent} onPatchDate={s.patchDate} onCity={s.setCity}
         />
 
-        {["vows", "hiyori-b", "exhibit"].includes(s.theme) && <VowsFields storyOnly={s.theme === "exhibit"} hiyori={s.theme === "hiyori-b"} value={s.vows} onChange={s.setVows} />}
+        {["vows", "hiyori-b", "exhibit"].includes(s.theme) && <VowsFields exhibit={s.theme === "exhibit"} hiyori={s.theme === "hiyori-b"} value={s.vows} onChange={s.setVows} />}
 
         <section className={card} aria-labelledby="h-anh">
           <SectionHeader step="Ảnh" id="h-anh" title="Ảnh cưới của hai bạn" />

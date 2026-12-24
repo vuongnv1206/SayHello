@@ -123,7 +123,12 @@ export function bindPhotos(data, ctx, doc = document) {
   let last = null;
   for (const img of doc.querySelectorAll('.sh-scene img')) {
     const i = indexOf(img);
-    if (i < 0 || img.closest('[data-clone], [hidden]')) continue;
+    if (img.closest('[data-clone], [hidden]')) continue;
+    if (i < 0) {
+      // A deliberately static photograph is already present in the invitation.
+      if (img.closest('[data-no-zoom]')) shown.add(list.indexOf(full(img.getAttribute('src'))));
+      continue;
+    }
     shown.add(i);
     last = img;
     img.classList.add('sh-anh-xem');

@@ -1,4 +1,4 @@
-import {defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
+import {bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
 import {ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const two=n=>String(n).padStart(2,'0');
@@ -47,18 +47,7 @@ function scratch(el,ctx){
   g.fillStyle='#344936';g.beginPath();g.arc(300,94,47,0,Math.PI*2);g.fill();
   g.strokeStyle='#baa780';g.beginPath();g.arc(300,94,41,0,Math.PI*2);g.stroke();
   g.fillStyle='#eee4c9';g.font='italic 48px Georgia';g.fillText('V',300,110);
-  g.globalCompositeOperation='destination-out';
-  const visited=new Set();
-  function rub(e){
-    const r=canvas.getBoundingClientRect();
-    const x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*300/r.height;
-    if(x<0||y<0||x>600||y>300)return;
-    g.beginPath();g.arc(x,y,55,0,Math.PI*2);g.fill();
-    visited.add(Math.floor(y/50)*12+Math.floor(x/50));
-    if(visited.size>=9)reveal();
-  }
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);rub(e)};
-  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rub(e)};
+  bindScratch(canvas,g,reveal);
 }
 const stamp=(el)=>{
   let selected=0,timer;

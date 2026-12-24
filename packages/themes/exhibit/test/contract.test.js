@@ -69,3 +69,34 @@ test('Exhibit: tear reveals choices, no jump or second RSVP form',()=>{
   assert.equal((page.match(/<form[^>]*data-sh="rsvp"/g)||[]).length,1);
   assert.doesNotMatch(render({...demo,kind:'bao-hy'}),/data-tear/);
 });
+
+test('Exhibit: optional visits survive editing and cannot leak demo content into a real invitation',()=>{
+  const vows={tips:'Gửi xe | Cổng số 2',program:'17:00 | Đón khách',privateNote:'Lời riêng <script>test</script>',deadline:'Trước thứ Bảy',contacts:'An | +84900000000\nB | https://www.instagram.com/example/\nX | javascript:alert(2)',paperInvite:true};
+  const base={slug:'thu-nghiem',theme:'exhibit',groom:'An',bride:'Bình',events:[{title:'Lễ cưới',date:'2027-08-01T10:00',venue:'Sảnh A'}]};
+  const parsed=parseInvitationInput({...base,vows});
+  assert.equal(parsed.ok,true);
+  const data=buildInviteData(demo,parsed.value.content,base.slug);
+  const doc=render(data);
+  assert.equal(data.paperInvite,true);
+  assert.match(doc,/data-paper-choice/);
+  assert.match(doc,/data-map="Sảnh A"/);
+  assert.match(doc,/Cổng số 2/);
+  assert.match(doc,/Trước thứ Bảy/);
+  assert.match(doc,/17:00/);
+  assert.match(doc,/ex-unseal/);
+  assert.match(doc,/tel:\+84900000000/);
+  assert.match(doc,/href="https:\/\/www.instagram.com\/example\/"/);
+  assert.doesNotMatch(doc,/href="javascript:|<script>test/);
+  const empty=buildInviteData(demo,parseInvitationInput(base).value.content,base.slug);
+  assert.equal(empty.paperInvite,false);
+  assert.doesNotMatch(render(empty),/ex-unseal|ex-contacts|data-paper-choice|id="luu-y"|10 tháng 4 năm 2027|Sau này, khi giở/);
+});
+
+test('Exhibit: deduplicate shared venues and calendar days while keeping guest filters',()=>{
+  const same=demo.events.map(e=>({...e,address:'Cổng chính',venue:'Nhà chung'}));
+  const doc=render({...demo,events:same});
+  assert.equal((doc.match(/class="ex-venue"/g)||[]).length,1);
+  assert.match(doc,/class="ex-venue" data-evs="0 1"/);
+  assert.equal((doc.match(/>Google Calendar</g)||[]).length,2);
+  assert.equal((doc.match(/>Apple \/ Outlook</g)||[]).length,2);
+});
