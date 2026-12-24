@@ -1,0 +1,60 @@
+V01|clay|seal|letter|italic|https://wedding.knittinghiyori.com/b/|Canh hai lời mời|Mở lời trước khi hiện ảnh
+V02|rose|frame|grid|sans|https://xitie.co/demo/exhibit/|Ảnh nhóm cùng chú thích|Hiện cả nhóm, chạm để đọc từng ảnh
+V03|ink|ribbon|letter|italic|https://traothiep.vn/i/demo/tc25-chuyen-thu-vang-son|Dòng người nhận|Mở lời trước khi hiện ảnh
+V04|sage|frame|pair|serif|https://xitie.co/demo/korean/|Hai ảnh cùng sức nặng|Đặt hai ảnh cùng lúc, giữ một trục chung
+V05|amber|sun|steps|mono|https://saranghada.com/th/templates/a-good-day/sample/|Lời nhắn bên giờ|Dẫn mắt theo từng mốc khi cuộn
+V06|sky|frame|solo|serif|https://saranghada.com/th/templates/just-two/sample/|Giữ trọn ảnh chung|Giữ ảnh đứng yên, hiện tên bên dưới
+V07|clay|thread|strip|serif|https://xitie.co/demo/stitch/|Cận cảnh bàn tay|Vuốt ngang để đổi khung chính
+V08|rose|seal|stack|serif|https://traothiep.vn/i/demo/tc25-chuyen-thu-vang-son|Chữ viết làm điểm nhấn|Lật lớp giấy trên để lộ ảnh
+V09|amber|ring|wide|serif|https://www.kinfolk.com/|Vị trí quanh bàn|Từ toàn cảnh hạ xuống ngày lễ
+V10|jade|ring|calendar|serif|https://weddingsbyuzair.pk/invitations/demo/heritage/|Ngày chung hai nhà|Chọn ngày để xem giờ và địa điểm
+V11|rose|branch|steps|mono|https://xitie.co/demo/oldhouse/|Lối hẹp mở rộng|Dẫn mắt theo từng mốc khi cuộn
+V12|clay|arch|steps|mono|https://weddingsbyuzair.pk/invitations/demo/heritage/|Tầng bậc dẫn vào|Dẫn mắt theo từng mốc khi cuộn
+V13|amber|house|wide|serif|https://xitie.co/demo/oldhouse/|Bóng đổ dưới hiên|Từ toàn cảnh hạ xuống ngày lễ
+V14|clay|window|grid|sans|https://xitie.co/demo/oldhouse/|Khoảng sân ở giữa|Hiện cả nhóm, chạm để đọc từng ảnh
+V15|sage|frame|solo|serif|https://www.kinfolk.com/|Góc tĩnh vật|Giữ ảnh đứng yên, hiện tên bên dưới
+V16|lilac|flower|arch|italic|https://www.rhs.org.uk/garden-features/pergolas|Giàn ôm cửa|Mở vòm một lần rồi giữ ảnh tĩnh
+V17|ink|house|stack|serif|https://xitie.co/demo/oldhouse/|Tầng trên dưới|Lật lớp giấy trên để lộ ảnh
+V18|jade|fold|strip|serif|https://saffroninvites.com/invitations/kanjeevaram-fold/sample|Nhịp mở cánh|Vuốt ngang để đổi khung chính
+V19|clay|frame|grid|sans|https://xitie.co/demo/exhibit/|Tường treo ảnh|Hiện cả nhóm, chạm để đọc từng ảnh
+V20|sky|window|arch|italic|https://www.jamesturrell.com/skyspaces|Giếng trời làm khung|Mở vòm một lần rồi giữ ảnh tĩnh
+V21|indigo|seal|pair|serif|https://ich.unesco.org/en/RL/craft-of-making-ong-ho-folk-woodblock-printings-01737|Tách nét khỏi màu|Đặt hai ảnh cùng lúc, giữ một trục chung
+V22|ink|frame|grid|sans|https://harebiyori.jp/invitation/edit?template=kappan|Canh trục bản in|Hiện cả nhóm, chạm để đọc từng ảnh
+V23|clay|fold|strip|serif|https://saffroninvites.com/invitations/kanjeevaram-fold/sample|Ba mặt giấy|Vuốt ngang để đổi khung chính
+V24|sage|fold|stack|serif|https://saffroninvites.com/invitations/champagne-vellum/sample|Lời mời dưới lớp mờ|Lật lớp giấy trên để lộ ảnh
+V25|rose|ribbon|steps|mono|https://vietnam.travel/things-to-do/wander-ancient-traditional-silk-villages-vietnam/|Đường đo trên vải|Dẫn mắt theo từng mốc khi cuộn
+V26|jade|fold|pair|serif|https://vietnam.travel/things-to-do/wander-ancient-traditional-silk-villages-vietnam/|Hai tà song hành|Đặt hai ảnh cùng lúc, giữ một trục chung
+V27|ink|thread|pair|serif|https://xitie.co/demo/stitch/|Nét trước và sau|Đặt hai ảnh cùng lúc, giữ một trục chung
+V28|rose|ribbon|solo|serif|https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen|Điểm buộc hai đầu|Giữ ảnh đứng yên, hiện tên bên dưới
+V29|amber|frame|letter|italic|https://wedding.knittinghiyori.com/b/|Tỉ lệ lề chữ|Mở lời trước khi hiện ảnh
+V30|clay|thread|stack|serif|https://xitie.co/demo/stitch/|Gáy và nhịp trang|Lật lớp giấy trên để lộ ảnh
+V31|sky|ring|pair|serif|https://vietnam.travel/things-to-do/full-day-trip-bat-trang-pottery-village/|Miệng chén nhìn từ trên|Đặt hai ảnh cùng lúc, giữ một trục chung
+V32|jade|arch|solo|serif|https://ich.unesco.org/en/RL/art-of-pottery-making-of-cham-people-01574|Đường cong cổ bình|Giữ ảnh đứng yên, hiện tên bên dưới
+V33|indigo|thread|grid|sans|https://vietnam.travel/things-to-do/full-day-trip-bat-trang-pottery-village/|Mảng men và khe|Hiện cả nhóm, chạm để đọc từng ảnh
+V34|night|star|strip|serif|https://vietnam.travel/things-to-do/12-traditional-vietnamese-souvenirs/|Điểm sáng trên nền sẫm|Vuốt ngang để đổi khung chính
+V35|clay|frame|wide|serif|https://vietnam.travel/things-to-do/12-traditional-vietnamese-souvenirs/|Cách đặt vật trong lòng khay|Từ toàn cảnh hạ xuống ngày lễ
+V36|sage|lace|grid|sans|https://vietnam.travel/things-to-do/12-traditional-vietnamese-souvenirs/|Nan xen kẽ|Hiện cả nhóm, chạm để đọc từng ảnh
+V37|night|wave|pair|serif|https://vietnam.travel/things-to-do/12-traditional-vietnamese-souvenirs/|Bề mặt phản chiếu|Đặt hai ảnh cùng lúc, giữ một trục chung
+V38|rose|fan|arch|italic|https://saffroninvites.com/invitations/peony-papercut/sample|Nếp gấp hướng tâm|Mở vòm một lần rồi giữ ảnh tĩnh
+V39|amber|ring|grid|sans|https://traothiep.vn/i/demo/tc27-trau-cau-sat-son|Nhóm lễ vật|Hiện cả nhóm, chạm để đọc từng ảnh
+V40|lilac|branch|solo|serif|https://vietnam.travel/things-to-do/full-day-trip-bat-trang-pottery-village/|Tương quan hoa và gốm|Giữ ảnh đứng yên, hiện tên bên dưới
+V41|clay|house|pair|serif|https://whc.unesco.org/en/list/948/|Hai dãy mặt tiền|Đặt hai ảnh cùng lúc, giữ một trục chung
+V42|amber|wave|wide|serif|https://whc.unesco.org/en/list/948/|Mái phố bên nước|Từ toàn cảnh hạ xuống ngày lễ
+V43|indigo|wave|steps|mono|https://vietnam.travel/place-to-go/mekong-delta/can-tho/|Thứ tự các bến|Dẫn mắt theo từng mốc khi cuộn
+V44|sage|leaf|grid|sans|https://vietnam.travel/place-to-go/mekong-delta/can-tho/|Nhịp vườn trái|Hiện cả nhóm, chạm để đọc từng ảnh
+V45|ink|house|steps|mono|https://xitie.co/demo/oldhouse/|Nếp mái lệch tầng|Dẫn mắt theo từng mốc khi cuộn
+V46|clay|window|letter|italic|https://www.kinfolk.com/|Góc ngồi và lời kể|Mở lời trước khi hiện ảnh
+V47|sky|arch|wide|serif|https://www.jamesturrell.com/skyspaces|Khung trời thoáng|Từ toàn cảnh hạ xuống ngày lễ
+V48|sage|wave|strip|serif|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Bờ đất ngang|Vuốt ngang để đổi khung chính
+V49|amber|house|steps|mono|https://xitie.co/demo/oldhouse/|Điểm nhận ra nhà|Dẫn mắt theo từng mốc khi cuộn
+V50|jade|thread|pair|serif|https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen|Hai đầu gặp nhau|Đặt hai ảnh cùng lúc, giữ một trục chung
+V51|rose|frame|stack|serif|https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8|Chú thích ảnh cũ|Lật lớp giấy trên để lộ ảnh
+V52|indigo|house|strip|serif|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Chuỗi cảnh đến nơi|Vuốt ngang để đổi khung chính
+V53|amber|window|grid|sans|https://xitie.co/demo/oldhouse/|Các góc trong ngày|Hiện cả nhóm, chạm để đọc từng ảnh
+V54|clay|ring|pair|serif|https://www.kinfolk.com/|Hai chi tiết bếp|Đặt hai ảnh cùng lúc, giữ một trục chung
+V55|rose|flower|calendar|serif|https://www.nps.gov/featurecontent/cherryblossom/bloom-watch.html|Mốc mùa hoa|Chọn ngày để xem giờ và địa điểm
+V56|ink|frame|pair|serif|https://xitie.co/demo/exhibit/|Cùng góc khác lúc|Đặt hai ảnh cùng lúc, giữ một trục chung
+V57|sky|fold|letter|italic|https://traothiep.vn/i/demo/tc25-chuyen-thu-vang-son|Khoảng dành lời nhà|Mở lời trước khi hiện ảnh
+V58|sage|branch|grid|sans|https://ecard.in.th/botanical|Nhánh nối từng người|Hiện cả nhóm, chạm để đọc từng ảnh
+V59|lilac|frame|solo|serif|https://xitie.co/demo/korean/|Một ảnh và lời thay thế|Giữ ảnh đứng yên, hiện tên bên dưới
+V60|amber|seal|letter|italic|https://wedding.knittinghiyori.com/b/|Nhịp khép lời cảm ơn|Mở lời trước khi hiện ảnh

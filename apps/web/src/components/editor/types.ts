@@ -1,0 +1,80 @@
+import type { ThemeCategory } from "@/lib/theme-types";
+import type { VowsCopy } from "./sections/vows-fields";
+
+export type ThemeChoice = {
+  archived?: boolean;
+  id: string;
+  name: string;
+  tier: "basic" | "premium" | "signature";
+  poster: string;
+  hasAnnounce?: boolean;
+  category?: ThemeCategory;
+  topics: { id: string; name: string; swatch: string[] }[];
+};
+
+export type EventForm = { region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
+export type Family = { father: string; mother: string; address: string };
+export type AccountForm = { bankCode: string; number: string; name: string };
+export type Stored = {
+  slug: string;
+  theme: string;
+  palette: string;
+  published: boolean;
+  accepting?: boolean;
+  content: {
+    vows?: VowsCopy;
+    chapters?: Record<string, string>;
+    groom?: { short?: string; full?: string };
+    bride?: { short?: string; full?: string };
+    city?: string;
+    events?: (EventForm & { main?: boolean })[];
+    order?: string;
+    families?: (Family & { side: string })[];
+    voice?: string;
+    music?: string;
+    musicStart?: number;
+    effects?: boolean;
+    fxPreset?: string;
+    revealStyle?: string;
+    texts?: { letter?: string; rsvpLead?: string; thanks?: string };
+    accounts?: { who: string; bankCode: string; number: string; name: string }[];
+  };
+};
+
+const successors = new Map([
+  ["thiep-noi-vip", "thiep-noi-anh-vip"],
+  ["gio-lanh-vip", "gio-lanh-nhat-quang"],
+  ["den-trang", "den-trang-bac"],
+  ["cuon-phim", "cuon-phim-am-ban"],
+  ["tiec-duoi-tan-cay", "tan-cay-chang-vang"],
+]);
+
+export function choiceForDraft(catalog: ThemeChoice[], id: string) {
+  const target = successors.get(id) ?? id;
+  return catalog.find((t) => !t.archived && t.id === target);
+}
+
+export const TITLES = ["Lễ thành hôn", "Lễ vu quy", "Lễ đính hôn", "Tiệc cưới", "Tiệc mừng nhà trai", "Tiệc mừng nhà gái"];
+export const RSVP_PRESETS = [
+  "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi.",
+  "Rất mong bạn bớt chút thời gian tới chung vui cùng chúng mình.",
+  "Vui lòng xác nhận trước ngày cưới để gia đình chu đáo đón tiếp.",
+];
+export const THANKS_PRESETS = [
+  "Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.",
+  "Cảm ơn bạn thật nhiều vì đã luôn bên cạnh và chúc phúc cho chúng mình.",
+  "Trân trọng cảm ơn tình cảm và sự hiện diện quý báu của quý khách.",
+];
+export const DRAFT_KEY = "sayhello:nhap-thiep";
+export const blankEvent = (): EventForm => ({ title: "", date: "", venue: "", address: "", lunar: "" });
+export const SIDES = ["Nhà trai", "Nhà gái"] as const;
+export const FAMILY_FIELDS: [keyof Family, string, number, string][] = [
+  ["father", "Tên ông", 40, "Đoàn Quang Hải"],
+  ["mother", "Tên bà", 40, "Tôn Nữ Minh Tâm"],
+  ["address", "Địa chỉ gia đình", 80, "Phường Vỹ Dạ, Thành phố Huế"],
+];
+export const blankFamilies = (): Family[] => SIDES.map(() => ({ father: "", mother: "", address: "" }));
+export const WHO = ["Chú rể", "Cô dâu"] as const;
+
+export const slugOf = (a: string, b: string) =>
+  `${a} ${b}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");

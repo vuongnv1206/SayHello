@@ -65,14 +65,31 @@
 .panorama .inscription {width:fit-content;margin:16px auto 0;border:none}
 .panorama .inscription b {font-size:34px}
 .panorama .inscription {font:600 20px/1.55 var(--display)}
-.portfolio {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 10px;align-items:center;margin:28px 0}
-.portfolio figure {grid-column:1/-1}
-.portfolio figure:nth-child(2),.portfolio figure:nth-child(5){grid-column:1/8}
-.portfolio figure:nth-child(3),.portfolio figure:nth-child(6){grid-column:8/-1;margin-top:48px}
-.portfolio figure:last-child:nth-child(3n+2){grid-column:1/-1}
-.portfolio figure:first-child {margin-inline:-5%}
-.portfolio img {width:100%;max-height:72svh;object-fit:contain}
+.portfolio {margin:28px auto;max-width:680px}
+.portfolio figure {margin:0}
+.portfolio-lead {padding:clamp(10px,3vw,24px);background:#fffaf2;border:1px solid var(--rule)}
+.portfolio img {width:100%;max-height:68svh;object-fit:contain}
 .portfolio figcaption {font:italic 20px/1.4 var(--display);padding-top:8px}
+.portfolio-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;align-items:center;margin:28px auto 0;max-width:460px}
+.portfolio-details figure:only-child {grid-column:1/-1;max-width:320px;margin-inline:auto}
+.portfolio-details img {max-height:36svh}
+
+@media(min-width:850px){
+  body {max-width:820px;margin-inline:auto;box-shadow:0 0 80px #55361e18}
+  html {background:#eee7da}
+}
+#loi-chuc .sh-wishes {overflow:hidden;padding-inline:10px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-fx=off],[data-motion=lite]) #loi-chuc .sh-wish {
+    animation:lanh-wish-drift 6s ease-in-out 2 alternate;
+  }
+  #loi-chuc .sh-wish:nth-child(even) {--wish-offset:-7px}
+  #loi-chuc .sh-wishes:is(:hover,:focus-within) .sh-wish {animation-play-state:paused}
+}
+@keyframes lanh-wish-drift {
+  from {transform:translateX(calc(-1 * var(--wish-offset,7px)))}
+  to {transform:translateX(var(--wish-offset,7px))}
+}
 [data-tier=premium] .gl-chan-dung {width:min(86%,330px)}
 [data-tier=premium] .gl-chan-dung:before {mask:radial-gradient(circle closest-side,transparent 92%,black 93% 99%,transparent 100%);clip-path:inset(0 50% 0 0)}
 [data-tier=premium] .gl-chan-dung .gl-tron img:not(.landscape){border-radius:50%;aspect-ratio:1;object-fit:cover}
@@ -136,7 +153,6 @@
 .panorama .inscription {margin:0 auto;padding:0}
 .panorama .inscription b {font-size:28px}
 .panorama .inscription {font-size:18px}
-.save-print {display:block;margin:24px auto 0;padding:14px 24px;color:#fffaf0;background:#38473f;border:0;border-radius:40px;font:500 14px var(--sh-font-body);cursor:pointer}
 [data-tier=signature] #thoi-gian[data-sky] .gl-gio-lanh {background:linear-gradient(165deg,var(--sky,#303f3e),#332924)!important}
 [data-sky=dawn]{--sky:#854833}
 [data-sky=day]{--sky:#41645d}

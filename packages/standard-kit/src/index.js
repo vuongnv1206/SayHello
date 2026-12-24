@@ -1,3 +1,6 @@
+import hiyori from './editions/hiyori-b.js';
+import vows from './editions/vows.js';
+import vowsDemo from './editions/vows-demo.js';
 import {drafts as heritageEditions} from './editions/heritage-catalog.js';
 import twin from './editions/hai-mien.js';
 import report from './editions/phong-su-cuoi.js';
@@ -10,10 +13,10 @@ import magazine from './editions/tap-chi-an-pham.js';
 
 export {createStandardTheme} from './catalog.js';
 
-// Keep the original editions addressable for invitations already sent.
-export const STANDARD_CATALOG=[...baseCatalog];
-export const STANDARD_THEMES={...baseThemes};
-export const STANDARD_DEMOS={...baseDemos};
+const ARCHIVED_STANDARD = new Set(['thiep-noi-vip', 'den-trang', 'cuon-phim', 'tiec-duoi-tan-cay']);
+export const STANDARD_CATALOG=baseCatalog.filter(entry=>!ARCHIVED_STANDARD.has(entry.id));
+export const STANDARD_THEMES=Object.fromEntries(Object.entries(baseThemes).filter(([id])=>!ARCHIVED_STANDARD.has(id)));
+export const STANDARD_DEMOS=Object.fromEntries(Object.entries(baseDemos).filter(([id])=>!ARCHIVED_STANDARD.has(id)));
 
 function release(theme,source,tagline,images){
   const {id,name,tier,topics}=theme;
@@ -84,3 +87,28 @@ for(const {theme,demo} of heritageEditions){
  release(theme,'ao-dai','Lời mời hai họ, ảnh cưới và lịch lễ được thiết kế xuyên suốt.',demo.images);
  Object.assign(STANDARD_DEMOS[theme.id],demo);
 }
+
+release(vows,'lich-ban','Một số báo cưới dành cho bạn, từ bìa lật đến dấu độc giả.',vowsDemo.images);
+Object.assign(STANDARD_DEMOS.vows,vowsDemo);
+
+release(hiyori,'lich-ban','Cửa giấy, dấu son và một lời mời giữa vườn hoa.',{
+ preview:'/_e/standard-kit/assets/garden-couple.webp',album:[...vowsDemo.images.album]
+});
+Object.assign(STANDARD_DEMOS['hiyori-b'],{
+ hiyoriDemo:true,music:'',accounts:[],guestGroups:[],date:'2027-03-20T17:30:00+07:00',
+ groom:{short:'Minh',full:'Đỗ Hoàng Minh'},bride:{short:'An',full:'Lê Tú An'},
+ events:[{title:'Đón khách',date:'2027-03-20T17:30:00+07:00',main:true,venue:'Khách sạn Meliá Hà Nội',address:'44 Lý Thường Kiệt, Hà Nội'}],
+ story:[['2018.09','Lần đầu gặp nhau','Một buổi chiều ở câu lạc bộ nhiếp ảnh.'],['2019.04','Chuyến đi đầu tiên','Hai đứa cùng lên tàu đi Huế.'],['2022.03','Một góc nhà chung','Ban công nhỏ có thêm hai chậu hồng.'],['2025.06','Lời cầu hôn','Bên biển, An đã gật đầu.'],['2027.03','Ngày chúng mình cưới','Hẹn gặp bạn trong ngày vui.']].map(([date,title,text])=>({date,title,text})),
+ privateNote:'Từ lần đầu gặp nhau năm ấy, chúng mình đã đi cùng nhau qua bao mùa hoa. Mong bạn sẽ đến chung vui trong ngày hai đứa nên duyên.',
+ program:'18:00|Lễ thành hôn|Trao nhẫn\n18:30|Khai tiệc|Dùng bữa cùng hai gia đình\n19:30|Nâng ly|Lời chúc của bạn bè\n20:00|Điệu nhảy đầu tiên\n20:30|Chụp ảnh lưu niệm',
+ tips:'Thực đơn|Hãy báo trước nếu bạn cần món chay.\nĐồ uống|Có nước trái cây và trà.\nGửi xe|Lối xuống hầm bên cạnh sảnh.\nChụp ảnh|Mời bạn chụp cùng chúng mình trước giờ lễ.',
+ deadline:'Mong bạn hồi âm trước ngày 10 tháng 3.',
+ dressCode:'Nếu muốn, bạn có thể chọn một trong bốn sắc màu dịu nhẹ của khu vườn mùa xuân.',dressColors:['#d8ada9','#aec0ac','#afc0d2','#dcc3a5']
+});
+import heritage from './editions/heritage-invitation.js';
+release(heritage,'lich-ban','Lời mời qua vòm cổng, lịch lễ trên nền ngọc bích.',{...vowsDemo.images});
+Object.assign(STANDARD_DEMOS.heritage,{music:'',guestGroups:[],accounts:[],events:vowsDemo.events,date:vowsDemo.date});
+
+import stitch from './editions/stitch.js';
+release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...vowsDemo.images});
+Object.assign(STANDARD_DEMOS.stitch,{music:'',guestGroups:[],accounts:[],events:vowsDemo.events,date:vowsDemo.date,story:vowsDemo.story});

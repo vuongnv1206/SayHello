@@ -1,0 +1,60 @@
+K01|amber|sun|wide|italic|https://olafureliasson.net/artwork/the-weather-project-2003/image/7560|Đường sáng và phần phản chiếu|Hạ cung tới giờ lễ
+K02|indigo|star|pair|sans|https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen|Đốm sáng cạnh ảnh tròn|Sáng lần lượt hai mốc
+K03|sky|window|arch|serif|https://www.jamesturrell.com/skyspaces|Khoảng trời trong ô mở|Nới khung ra khỏi ảnh
+K04|clay|window|strip|italic|https://xitie.co/demo/oldhouse/|Song cửa chia khoảng sáng|Rút bóng về lề
+K05|ink|frame|pair|serif|https://giao-dien-at02-vip.mehappy.info/|Sáng tối ở hai chân dung|Hiện đồng thời hai ảnh
+K06|sage|leaf|letter|mono|https://www.metmuseum.org/art/collection/search/39664|Nét lá chạy qua mặt gấp|Lướt bóng lá qua lề
+K07|amber|sun|calendar|mono|https://ciechanow.ski/earth-and-sun/|Vị trí vùng sáng khi đổi giờ|Dời kim tới giờ chọn
+K08|sky|sun|solo|italic|https://www.jamesturrell.com/skyspaces|Khoảng sáng phía trên|Mở dần khoảng giấy
+K09|clay|house|pair|serif|https://xitie.co/demo/oldhouse/|Ánh sáng trong khung cửa|Nhấn sáng đúng buổi
+K10|night|film|strip|sans|https://xitie.co/demo/film/|Nhịp đánh số khung|Kẻ nét dọc theo mốc
+K11|indigo|star|pair|serif|https://xitie.co/demo/starlit/|Nét sao và chữ đầu|Hai cung gặp giữa trang
+K12|night|moon|solo|sans|https://hellojosie.com/project/eclipse-celestial-wedding-invitation/|Khoảng tối giữa hai vòng|Rút đĩa khỏi dòng ngày
+K13|lilac|moon|wide|italic|https://traothiep.vn/i/demo/tc31-trang-non-hen-ram|Trăng ở mở và kết|Nâng trăng trên đường giờ
+K14|indigo|ring|calendar|mono|https://ciechanow.ski/earth-and-sun/|Liên hệ vị trí sáng và giờ|Đổi cung theo ngày
+K15|night|star|grid|mono|https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen|Chòm sao và mục lục ảnh|Nhấn tấm đang chọn
+K16|sky|star|steps|sans|https://xitie.co/demo/starlit/|Điểm sao cạnh chữ|Giữ mốc cố định
+K17|indigo|wave|strip|italic|https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen|Ảnh nhỏ giữa mảng tối|Cuộn dải ảnh ngang
+K18|lilac|moon|calendar|serif|https://traothiep.vn/i/demo/tc31-trang-non-hen-ram|Pha trăng trên lịch|Thay tháng tại chỗ
+K19|jade|ring|arch|mono|https://ciechanow.ski/earth-and-sun/|Cách đọc nhiều đường tròn|Nhấn vòng đang xem
+K20|amber|sun|pair|sans|https://olafureliasson.net/artwork/the-weather-project-2003/image/7560|Hai nửa của nguồn sáng|Đổi màu nền giấy
+K21|clay|arch|steps|serif|https://www.guggenheim.org/wp-content/uploads/2025/09/250913_VE_VisitorGuide.pdf#page=2|Tuyến xem vòng quanh sảnh|Chuyển từng tầng
+K22|sage|house|pair|serif|https://weddingsbyuzair.pk/invitations/demo/heritage/|Khoảng trống giữa hai cạnh|Mở đôi cánh về hai bên
+K23|amber|arch|strip|serif|https://www.operadeparis.fr/apropos/theatres-et-ateliers/palais-garnier|Các vòm nối tiếp|Nới khung khi chạm
+K24|ink|fold|steps|sans|https://www.operadeparis.fr/apropos/theatres-et-ateliers/palais-garnier|Nhịp bậc và chiếu nghỉ|Hiện ảnh tại khoảng nghỉ
+K25|jade|window|grid|serif|https://www.vam.ac.uk/articles/stained-glass-an-introduction|Mảng kính và đường nối|Mở ô theo tỷ lệ ảnh
+K26|sky|house|wide|mono|https://weddingsbyuzair.pk/invitations/demo/heritage/|Đường chân trời cuối trang|Hai nét nối tới ảnh
+K27|indigo|house|grid|mono|https://xitie.co/demo/blueprint/|Lưới và khung tên|Mở rộng ô giờ
+K28|rose|arch|arch|italic|https://weddingsbyuzair.pk/invitations/demo/heritage/|Vòm mảnh bao quanh tên|Nâng nét theo chiều tên
+K29|clay|window|wide|sans|https://www.guggenheim.org/wp-content/uploads/2025/09/250913_VE_VisitorGuide.pdf#page=2|Khoảng ngang giữa các tầng|Lướt ảnh theo hàng
+K30|lilac|frame|letter|serif|https://www.operadeparis.fr/apropos/theatres-et-ateliers/palais-garnier|Khoảng nghỉ trong sảnh|Tĩnh khi đọc lời mời
+K31|sky|fold|grid|sans|https://www.bellasocial.com/designs/briolette/|Các mảng màu rời|Nhấn cạnh đang chọn
+K32|indigo|window|pair|serif|https://www.vam.ac.uk/articles/stained-glass-an-introduction|Mạch nối giữa hai ô sáng|Mở dòng địa chỉ
+K33|rose|fold|solo|italic|https://saffroninvites.com/invitations/champagne-vellum/sample|Giấy mờ ở mép|Tách hai lớp giấy
+K34|jade|star|arch|serif|https://www.bellasocial.com/designs/briolette/|Đường viền bắt sáng|Đi nét dọc mép
+K35|ink|frame|pair|sans|https://olafureliasson.net/artwork/the-weather-project-2003/image/7560|Cảm giác đối xứng|Giữ hai chân dung tĩnh
+K36|clay|lace|letter|serif|https://tinypinepress.com/invitation-stationery-feature/lace/|Họa tiết chìm trên giấy|Lộ nét dưới ánh xiên
+K37|rose|fold|arch|sans|https://saffroninvites.com/invitations/peony-papercut/sample|Khoảng âm giữa lớp cắt|Nới dần khung
+K38|lilac|wave|wide|italic|https://saffroninvites.com/invitations/champagne-vellum/sample|Nếp mờ trước ảnh|Rút lớp voan
+K39|jade|seal|solo|serif|https://saffroninvites.com/invitations/velvet-jewellery-box/sample|Lớp lót và vật đặt giữa|Mở nắp một lần
+K40|amber|fold|steps|mono|https://saffroninvites.com/invitations/kanjeevaram-fold/sample|Hướng các nếp chéo|Mở nếp theo buổi
+K41|night|sun|pair|italic|https://olafureliasson.net/artwork/the-weather-project-2003/image/7560|Hai nửa ánh sáng|Hội sáng tại giờ
+K42|amber|star|steps|serif|https://www.operadeparis.fr/apropos/theatres-et-ateliers/palais-garnier|Cụm đèn trên trục giữa|Lần theo từng mốc
+K43|rose|ribbon|pair|italic|https://saffroninvites.com/invitations/champagne-vellum/sample|Nút nơ chia hai vạt|Gỡ nơ ra hai bên
+K44|clay|seal|letter|serif|https://xitie.co/demo/korean/|Dấu niêm phong|Mở về lời riêng
+K45|sage|frame|letter|serif|https://xitie.co/demo/exhibit/|Khoảng trống ghi lời|Mở vùng chúc
+K46|amber|ring|wide|sans|https://quiet-vip.mehappy.info/|Ảnh nhóm xen chữ|Nới khung ngang
+K47|rose|frame|letter|italic|https://xitie.co/demo/korean/|Tên khách trên phong bì|Hiện tên trước ngày
+K48|indigo|ring|pair|serif|https://hellojosie.com/project/eclipse-celestial-wedding-invitation/|Cạnh của hai vòng|Chạm hai cung
+K49|ink|film|strip|sans|https://xitie.co/demo/film/|Ảnh liên tiếp|Dừng ở ảnh cuối
+K50|sky|star|grid|sans|https://www.bellasocial.com/designs/briolette/|Mảnh nhỏ quanh chữ|Ghép nét ở lề
+K51|clay|frame|calendar|sans|https://www.pentagram.com/work/the-public-theater-2020-2021-season|Tiêu đề và thông tin nhỏ|Chuyển chương bằng chữ
+K52|rose|arch|solo|italic|https://wedding.knittinghiyori.com/b/|Hình đôi ở đầu và kết|Thu khung lúc kết
+K53|ink|film|grid|mono|https://xitie.co/demo/film/|Danh đề và khung hậu trường|Đi từng nhóm ảnh
+K54|night|ribbon|pair|serif|https://www.operadeparis.fr/apropos/theatres-et-ateliers/palais-garnier|Mép màn sân khấu|Vén về hai lề
+K55|amber|sun|solo|sans|https://xitie.co/demo/exhibit/|Tấm chính và chú thích|Cố định ảnh khi đọc
+K56|sage|thread|pair|italic|https://xitie.co/demo/stitch/|Đường nối hai phần|Hai nét nhập một
+K57|ink|ring|pair|mono|https://xitie.co/demo/vinyl/|Nhãn giữa đĩa|Đổi mặt bằng nút
+K58|lilac|frame|letter|serif|https://www.lemaire.fr/fr/pages/collection-printemps-ete-2025|Khoảng thở quanh ảnh nhỏ|Tĩnh giữa chương
+K59|sky|frame|strip|mono|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Chuyển giữa ảnh và mục lục|Chọn trực tiếp ảnh
+K60|clay|arch|wide|serif|https://quiet-vip.mehappy.info/|Nhịp nhiều ảnh về một|Trở về ảnh chung

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { AdminOrders } from "@/components/admin-orders";
-import { CoupleShell, Heading } from "@/components/couple-ui";
+import { AdminOrders } from "@/components/manage/admin-orders";
+import { CoupleShell, Heading } from "@/components/ui/couple-ui";
 
 export const metadata: Metadata = { title: "Duyệt đơn · SayHello", robots: { index: false } };
 

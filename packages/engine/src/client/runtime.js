@@ -9,6 +9,7 @@ import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
 import { bindPhotos, setupThumbs } from './photos.js';
+import { bindFilmstrip } from './filmstrip.js';
 import { bindFloatingWishes } from './loi-noi.js';
 import { lib, prefetch } from './lib.js';
 
@@ -224,6 +225,7 @@ export async function boot(theme) {
   else if (activeTopic && topicMap.has(activeTopic)) applyTopic(activeTopic, false);
 
   setupThumbs(ctx);
+  ctx.bindFilmstrip = bindFilmstrip;
   applyGroup(data, ctx);
   bindMusic(ctx);
   bindEffects(data, ctx);

@@ -1,0 +1,60 @@
+H01|rose|fan|arch|italic|https://saffroninvites.com/invitations/peony-papercut/sample|Nếp quạt mở quanh mẫu đơn|Mở vòm một lần rồi giữ ảnh tĩnh
+H02|sage|branch|steps|mono|https://www.rhs.org.uk/plants/161345/spiranthes/details|Hoa xoắn dọc một trục|Dẫn mắt theo từng mốc khi cuộn
+H03|lilac|flower|solo|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Độ cong nhánh lan|Giữ ảnh đứng yên, hiện tên bên dưới
+H04|sky|flower|grid|sans|https://ecard.in.th/botanical|Gom cụm tròn|Hiện cả nhóm, chạm để đọc từng ảnh
+H05|rose|leaf|letter|italic|https://wedding.knittinghiyori.com/a/?photo|Điểm cài cạnh tên|Mở lời trước khi hiện ảnh
+H06|jade|branch|solo|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Vệt trắng trên thân dài|Giữ ảnh đứng yên, hiện tên bên dưới
+H07|clay|flower|arch|italic|https://www.rhs.org.uk/garden-features/pergolas|Khoảng thoáng dưới giàn|Mở vòm một lần rồi giữ ảnh tĩnh
+H08|rose|ribbon|stack|serif|https://wedding.knittinghiyori.com/a/?photo|Điểm thắt bó|Lật lớp giấy trên để lộ ảnh
+H09|rose|branch|steps|mono|https://americanart.si.edu/artwork/roses-76507|Hướng leo của cành|Dẫn mắt theo từng mốc khi cuộn
+H10|amber|sun|grid|sans|https://www.kew.org/read-and-watch/botanical-art-tips|Nhịp cánh tỏa|Hiện cả nhóm, chạm để đọc từng ảnh
+H11|sage|flower|pair|serif|https://harebiyori.jp/invitation/edit?template=herbier|Khoảng trắng giữa bông|Đặt hai ảnh cùng lúc, giữ một trục chung
+H12|ink|branch|solo|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Tỉ lệ cành và bình|Giữ ảnh đứng yên, hiện tên bên dưới
+H13|sage|leaf|grid|sans|https://veiloria.app/designs/herbier|Chú thích tiêu bản|Hiện cả nhóm, chạm để đọc từng ảnh
+H14|clay|leaf|letter|italic|https://harebiyori.jp/invitation/edit?template=herbier|Mép lá ép|Mở lời trước khi hiện ảnh
+H15|indigo|leaf|pair|serif|https://invitas.co/en/templates/cianotipia|Mảng âm của lá|Đặt hai ảnh cùng lúc, giữ một trục chung
+H16|jade|seal|stack|serif|https://harebiyori.jp/invitation/edit?template=kappan|Độ đậm nét in|Lật lớp giấy trên để lộ ảnh
+H17|amber|flower|strip|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Chi tiết nhụy|Vuốt ngang để đổi khung chính
+H18|sage|leaf|steps|mono|https://www.kew.org/read-and-watch/botanical-art-tips|Từ hạt đến mầm|Dẫn mắt theo từng mốc khi cuộn
+H19|clay|ring|calendar|serif|https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen|Vân tròn và ngày|Chọn ngày để xem giờ và địa điểm
+H20|sage|branch|pair|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Chỗ hai cành gặp|Đặt hai ảnh cùng lúc, giữ một trục chung
+H21|ink|branch|wide|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Nét đậm nhạt|Từ toàn cảnh hạ xuống ngày lễ
+H22|jade|leaf|letter|italic|https://ecard.in.th/botanical|Chữ chen giữa lá|Mở lời trước khi hiện ảnh
+H23|rose|arch|steps|mono|https://www.rhs.org.uk/garden-features/pergolas|Trục đi dưới hoa|Dẫn mắt theo từng mốc khi cuộn
+H24|lilac|branch|arch|italic|https://www.rhs.org.uk/garden-features/pergolas|Chùm rủ từ mép trên|Mở vòm một lần rồi giữ ảnh tĩnh
+H25|jade|window|grid|sans|https://longwoodgardens.org/gardens/house-theater-district/flower-garden-walk-compartment-gardens|Khung nhìn lồng nhau|Hiện cả nhóm, chạm để đọc từng ảnh
+H26|sage|house|arch|italic|https://www.rhs.org.uk/garden-features/pergolas|Khoảng nghỉ dưới mái|Mở vòm một lần rồi giữ ảnh tĩnh
+H27|sage|leaf|strip|serif|https://www.kinfolk.com/|Tĩnh vật đời thường|Vuốt ngang để đổi khung chính
+H28|clay|frame|wide|serif|https://www.kinfolk.com/|Trục bàn ăn|Từ toàn cảnh hạ xuống ngày lễ
+H29|amber|ring|grid|sans|https://ecard.in.th/botanical|Điểm màu trên nền lá|Hiện cả nhóm, chạm để đọc từng ảnh
+H30|jade|branch|pair|serif|https://traothiep.vn/i/demo/tc27-trau-cau-sat-son|Cặp thân thẳng|Đặt hai ảnh cùng lúc, giữ một trục chung
+H31|clay|window|grid|sans|https://xitie.co/demo/oldhouse/|Ô sân và mái|Hiện cả nhóm, chạm để đọc từng ảnh
+H32|sky|house|wide|serif|https://longwoodgardens.org/gardens/house-theater-district/flower-garden-walk-compartment-gardens|Mảng xanh cao thấp|Từ toàn cảnh hạ xuống ngày lễ
+H33|jade|lotus|solo|serif|https://www.kew.org/kew-gardens/whats-in-the-gardens/waterlily-house|Lá nổi quanh hoa|Giữ ảnh đứng yên, hiện tên bên dưới
+H34|indigo|wave|steps|mono|https://vietnam.travel/place-to-go/mekong-delta/can-tho/|Điểm cập bến|Dẫn mắt theo từng mốc khi cuộn
+H35|sky|wave|pair|serif|https://www.kew.org/kew-gardens/whats-in-the-gardens/waterlily-house|Soi bóng mặt hồ|Đặt hai ảnh cùng lúc, giữ một trục chung
+H36|clay|arch|wide|serif|https://longwoodgardens.org/gardens/house-theater-district/flower-garden-walk-compartment-gardens|Lối nối hai khoảng|Từ toàn cảnh hạ xuống ngày lễ
+H37|ink|wave|grid|sans|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Đá chen dòng nước|Hiện cả nhóm, chạm để đọc từng ảnh
+H38|jade|wave|pair|serif|https://vietnam.travel/place-to-go/mekong-delta/can-tho/|Hai dòng hợp lưu|Đặt hai ảnh cùng lúc, giữ một trục chung
+H39|sage|branch|strip|serif|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Tiền cảnh ven sông|Vuốt ngang để đổi khung chính
+H40|sky|wave|arch|italic|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Khoảng trống bờ cong|Mở vòm một lần rồi giữ ảnh tĩnh
+H41|sky|leaf|solo|serif|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Ánh sáng trên lá|Giữ ảnh đứng yên, hiện tên bên dưới
+H42|indigo|wave|solo|serif|https://vietnam.travel/place-to-go/mekong-delta/can-tho/|Đất nổi giữa nước|Giữ ảnh đứng yên, hiện tên bên dưới
+H43|sage|branch|stack|serif|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Độ sâu trong sương|Lật lớp giấy trên để lộ ảnh
+H44|sky|sun|wide|serif|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Đường chân trời cao|Từ toàn cảnh hạ xuống ngày lễ
+H45|jade|leaf|steps|mono|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Tầng xanh theo sườn|Dẫn mắt theo từng mốc khi cuộn
+H46|sage|leaf|arch|italic|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Tán phủ trên lối|Mở vòm một lần rồi giữ ảnh tĩnh
+H47|jade|branch|strip|serif|https://www.kew.org/read-and-watch/botanical-art-tips|Nhịp đốt thân|Vuốt ngang để đổi khung chính
+H48|ink|branch|wide|serif|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Tán nhọn ở xa|Từ toàn cảnh hạ xuống ngày lễ
+H49|lilac|arch|pair|serif|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Hai sườn mở về giữa|Đặt hai ảnh cùng lúc, giữ một trục chung
+H50|sky|wave|steps|mono|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Dẫn mắt theo dòng|Dẫn mắt theo từng mốc khi cuộn
+H51|night|house|arch|italic|https://www.gardensbythebay.com.sg/en/plan-your-visit/itinerary-planner/cloud-forest-trail.html|Điểm trú giữa rừng|Mở vòm một lần rồi giữ ảnh tĩnh
+H52|rose|flower|calendar|serif|https://www.nps.gov/featurecontent/cherryblossom/bloom-watch.html|Ngày đạt đỉnh nở|Chọn ngày để xem giờ và địa điểm
+H53|sage|leaf|grid|sans|https://www.nps.gov/blri/learn/nature/fall-colors.htm|Một cảnh bốn thời điểm|Hiện cả nhóm, chạm để đọc từng ảnh
+H54|rose|branch|letter|italic|https://www.nps.gov/featurecontent/cherryblossom/bloom-watch.html|Nụ thưa đầu cành|Mở lời trước khi hiện ảnh
+H55|amber|sun|wide|serif|https://ciechanow.ski/earth-and-sun/|Vùng nắng trải dài|Từ toàn cảnh hạ xuống ngày lễ
+H56|amber|leaf|strip|serif|https://www.nps.gov/blri/learn/nature/fall-colors.htm|Dải màu chuyển vàng|Vuốt ngang để đổi khung chính
+H57|clay|leaf|stack|serif|https://www.nps.gov/blri/learn/nature/fall-colors.htm|Lớp lá chồng mép|Lật lớp giấy trên để lộ ảnh
+H58|night|star|solo|serif|https://xitie.co/demo/starlit/|Đốm sáng trong tối|Giữ ảnh đứng yên, hiện tên bên dưới
+H59|lilac|branch|pair|serif|https://www.nps.gov/blri/learn/nature/fall-colors.htm|Ranh giới hai mùa|Đặt hai ảnh cùng lúc, giữ một trục chung
+H60|rose|ring|calendar|serif|https://www.nps.gov/featurecontent/cherryblossom/bloom-watch.html|Chu kỳ nở hằng năm|Chọn ngày để xem giờ và địa điểm

@@ -1,7 +1,6 @@
 // Hành vi dùng chung gắn vào markup có data-sh (không sinh HTML, nên mẫu tự vẽ giao diện tuỳ ý):
 //   form[data-sh=rsvp], form[data-sh=wish], [data-sh=wishes], [data-sh=countdown], ngăn kéo Thông tin nhanh
 import { plain } from '../html.js';
-import { bindKeepsake, renderKeepsakeNode, sanitizeKeepsake } from '../keepsake.js';
 
 const pad = n => String(n).padStart(2, '0');
 
@@ -60,22 +59,17 @@ export function bindServices(root, ctx) {
   });
 
   root.querySelectorAll('form[data-sh=wish]').forEach(form => {
-    bindKeepsake(form);
     bindForm(
       form,
-      fd => {
-        const keepsake = sanitizeKeepsake(fd.get('keepsake'));
-        return {
-          type: 'wish',
-          name: String(fd.get('name') || '').trim(),
-          message: String(fd.get('message') || '').trim(),
-          ...(keepsake ? { keepsake } : {}),
-        };
-      },
+      fd => ({
+        type: 'wish',
+        name: String(fd.get('name') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+      }),
       x => {
         form.elements.message.value = '';
         form.reset();
-        ctx.wishes.unshift({ name: x.name, message: x.message, ...(x.keepsake ? { keepsake: x.keepsake } : {}) });
+        ctx.wishes.unshift({ name: x.name, message: x.message });
         ctx.emit('wishes', ctx.wishes);
         return say('thanksWish');
       }
@@ -92,8 +86,6 @@ export function bindServices(root, ctx) {
       const b = document.createElement('b'); b.textContent = w.name;
       const p = document.createElement('p'); p.textContent = w.message;
       item.append(b, p);
-      const ks = renderKeepsakeNode(w.keepsake);
-      if (ks) item.append(ks);
       el.append(item);
     }
   });

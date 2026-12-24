@@ -4,32 +4,16 @@ import type { ThemeDemoData, ThemeRegistryEntry, ThemeSpec } from "./theme-types
 import { getStandardTheme, STANDARD_DEMOS } from "../../../../packages/standard-kit/src/index.js";
 import bienSomTheme from "../../../../packages/themes/bien-som/theme.js";
 import bienSomDemo from "../../../../packages/themes/bien-som/demo.json";
-import cuaDongDuongTheme from "../../../../packages/themes/cua-dong-duong/theme.js";
-import cuaDongDuongDemo from "../../../../packages/themes/cua-dong-duong/demo.json";
-import damSenTheme from "../../../../packages/themes/dam-sen/theme.js";
-import damSenDemo from "../../../../packages/themes/dam-sen/demo.json";
 import daoXuanTheme from "../../../../packages/themes/dao-xuan/theme.js";
 import daoXuanDemo from "../../../../packages/themes/dao-xuan/demo.json";
 import gioLanhTheme from "../../../../packages/themes/gio-lanh/theme.js";
 import gioLanhDemo from "../../../../packages/themes/gio-lanh/demo.json";
-import hopNhanTheme from "../../../../packages/themes/hop-nhan/theme.js";
-import hopNhanDemo from "../../../../packages/themes/hop-nhan/demo.json";
-import khanVoanTheme from "../../../../packages/themes/khan-voan/theme.js";
-import khanVoanDemo from "../../../../packages/themes/khan-voan/demo.json";
 import mamQuaTheme from "../../../../packages/themes/mam-qua/theme.js";
 import mamQuaDemo from "../../../../packages/themes/mam-qua/demo.json";
 import phongThuTheme from "../../../../packages/themes/phong-thu/theme.js";
 import phongThuDemo from "../../../../packages/themes/phong-thu/demo.json";
-import sonMaiTheme from "../../../../packages/themes/son-mai/theme.js";
-import sonMaiDemo from "../../../../packages/themes/son-mai/demo.json";
-import thapLyTheme from "../../../../packages/themes/thap-ly/theme.js";
-import thapLyDemo from "../../../../packages/themes/thap-ly/demo.json";
-import trauCauTheme from "../../../../packages/themes/trau-cau/theme.js";
-import trauCauDemo from "../../../../packages/themes/trau-cau/demo.json";
 import gioLanhStandardTheme from "../../../../packages/themes/gio-lanh/standard.js";
 import gioLanhStandardDemo from "../../../../packages/themes/gio-lanh/demo.json";
-import gioLanhVipTheme from "../../../../packages/themes/gio-lanh/vip.js";
-import gioLanhVipDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import gioLanhNhatQuangTheme from "../../../../packages/themes/gio-lanh/nhat-quang/theme.js";
 import gioLanhNhatQuangDemo from "../../../../packages/themes/gio-lanh/demo.json";
 import sonMaiVipTheme from "../../../../packages/themes/son-mai/vip.js";
@@ -49,24 +33,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/bien-som/",
     preview: "/_e/themes/bien-som/images/coast/sail.webp",
   },
-  "cua-dong-duong": {
-    id: "cua-dong-duong",
-    collection: "premium",
-    creator: "Claude",
-    theme: cuaDongDuongTheme as unknown as ThemeSpec,
-    demo: cuaDongDuongDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/cua-dong-duong/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
-  "dam-sen": {
-    id: "dam-sen",
-    collection: "premium",
-    creator: "Claude",
-    theme: damSenTheme as unknown as ThemeSpec,
-    demo: damSenDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/dam-sen/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
   "dao-xuan": {
     id: "dao-xuan",
     collection: "standard",
@@ -84,24 +50,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: gioLanhDemo as unknown as ThemeDemoData,
     assetBase: "/_e/themes/gio-lanh/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
-  },
-  "hop-nhan": {
-    id: "hop-nhan",
-    collection: "signature",
-    creator: "Claude",
-    theme: hopNhanTheme as unknown as ThemeSpec,
-    demo: hopNhanDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/hop-nhan/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
-  "khan-voan": {
-    id: "khan-voan",
-    collection: "signature",
-    creator: "Claude",
-    theme: khanVoanTheme as unknown as ThemeSpec,
-    demo: khanVoanDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/khan-voan/",
-    preview: "/_e/standard-kit/assets/gate.webp",
   },
   "mam-qua": {
     id: "mam-qua",
@@ -121,48 +69,12 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/phong-thu/",
     preview: "/_e/themes/phong-thu/images/postcards/anh1.jpg",
   },
-  "son-mai": {
-    id: "son-mai",
-    collection: "signature",
-    creator: "Claude",
-    theme: sonMaiTheme as unknown as ThemeSpec,
-    demo: sonMaiDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/son-mai/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
-  "thap-ly": {
-    id: "thap-ly",
-    collection: "signature",
-    creator: "Claude",
-    theme: thapLyTheme as unknown as ThemeSpec,
-    demo: thapLyDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/thap-ly/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
-  "trau-cau": {
-    id: "trau-cau",
-    collection: "premium",
-    creator: "Claude",
-    theme: trauCauTheme as unknown as ThemeSpec,
-    demo: trauCauDemo as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/trau-cau/",
-    preview: "/_e/standard-kit/assets/gate.webp",
-  },
   "gio-lanh-standard": {
     id: "gio-lanh-standard",
     collection: "standard",
     creator: "Claude",
     theme: gioLanhStandardTheme as unknown as ThemeSpec,
     demo: { ...gioLanhStandardDemo, slug: "demo-gio-lanh-standard" } as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/gio-lanh/",
-    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
-  },
-  "gio-lanh-vip": {
-    id: "gio-lanh-vip",
-    collection: "signature",
-    creator: "Claude",
-    theme: gioLanhVipTheme as unknown as ThemeSpec,
-    demo: { ...gioLanhVipDemo, slug: "demo-gio-lanh-vip" } as unknown as ThemeDemoData,
     assetBase: "/_e/themes/gio-lanh/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
   },
@@ -247,15 +159,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/thiep-noi-anh-vip/",
     preview: "/_e/standard-kit/assets/street.webp",
   },
-  "thiep-noi-vip": {
-    id: "thiep-noi-vip",
-    collection: "signature",
-    creator: "Standard Kit",
-    theme: getStandardTheme("thiep-noi-vip") as unknown as ThemeSpec,
-    demo: STANDARD_DEMOS["thiep-noi-vip"] as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/thiep-noi-vip/",
-    preview: "/_e/standard-kit/assets/street.webp",
-  },
   "so-luu-niem": {
     id: "so-luu-niem",
     collection: "standard",
@@ -282,15 +185,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: STANDARD_DEMOS["buu-thiep-que-nha"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/buu-thiep-que-nha/",
     preview: "/_e/standard-kit/assets/street.webp",
-  },
-  "den-trang": {
-    id: "den-trang",
-    collection: "standard",
-    creator: "Standard Kit",
-    theme: getStandardTheme("den-trang") as unknown as ThemeSpec,
-    demo: STANDARD_DEMOS["den-trang"] as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/den-trang/",
-    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
   },
   "ao-dai": {
     id: "ao-dai",
@@ -327,24 +221,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: STANDARD_DEMOS["trang-nga"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/trang-nga/",
     preview: "/_e/standard-kit/assets/hero.webp",
-  },
-  "cuon-phim": {
-    id: "cuon-phim",
-    collection: "premium",
-    creator: "Standard Kit",
-    theme: getStandardTheme("cuon-phim") as unknown as ThemeSpec,
-    demo: STANDARD_DEMOS["cuon-phim"] as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/cuon-phim/",
-    preview: "/_e/themes/phong-thu/images/postcards/anh3.jpg",
-  },
-  "tiec-duoi-tan-cay": {
-    id: "tiec-duoi-tan-cay",
-    collection: "premium",
-    creator: "Standard Kit",
-    theme: getStandardTheme("tiec-duoi-tan-cay") as unknown as ThemeSpec,
-    demo: STANDARD_DEMOS["tiec-duoi-tan-cay"] as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/tiec-duoi-tan-cay/",
-    preview: "/_e/standard-kit/assets/street.webp",
   },
   "hong-thiep": {
     id: "hong-thiep",
@@ -471,6 +347,42 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     demo: STANDARD_DEMOS["ao-dai-premium"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/ao-dai-premium/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
+  "vows": {
+    id: "vows",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("vows") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["vows"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/vows/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
+  "hiyori-b": {
+    id: "hiyori-b",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("hiyori-b") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["hiyori-b"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hiyori-b/",
+    preview: "/_e/standard-kit/assets/garden-couple.webp",
+  },
+  "heritage": {
+    id: "heritage",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("heritage") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["heritage"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/heritage/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
+  "stitch": {
+    id: "stitch",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("stitch") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["stitch"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/stitch/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
 };
 

@@ -23,7 +23,7 @@ const copy = (src, dest) =>
         const name = basename(p);
         return name !== 'test' && name !== 'tools' && name !== 'node_modules';
       }
-      return ALLOWED.has(extname(p)) || /(?:garamond|vibes)\.ttf$|(?:ebgaramond|greatvibes)-OFL\.txt$/.test(basename(p));
+      return ALLOWED.has(extname(p)) || /(?:garamond|vibes|playfairdisplay)\.ttf$|(?:ebgaramond|greatvibes|cormorantgaramond|playfairdisplay)-OFL\.txt$/.test(basename(p));
     },
   });
 
@@ -63,11 +63,19 @@ for (const [url, source] of sharedPhotos) {
   cpSync(source, join(WEB, 'public', url));
 }
 
-const sources = listThemeSources();
+const rawSources = listThemeSources();
+const ARCHIVED_BASE = new Set(['dam-sen', 'son-mai', 'thap-ly']);
+// Giữ tài sản tĩnh cho các thư mục chứa phiên bản mới (dam-sen-v2, son-mai-vip, da-yen),
+// chỉ đăng ký các mã đang mở bán vào manifest và themes.generated.ts.
+for (const baseId of ARCHIVED_BASE) {
+  const base = rawSources.find(source => source.id === baseId);
+  if (base) copy(base.dir, join(OUT, 'themes', baseId));
+}
+const sources = rawSources.filter(source => !ARCHIVED_BASE.has(source.id));
 // Các phiên bản dùng chung ảnh và dữ liệu mẫu, nhưng có module và hạng riêng.
-for (const [baseId, edition, alias] of [['gio-lanh','standard'], ['gio-lanh','vip'], ['gio-lanh','nhat-quang/theme','gio-lanh-nhat-quang'], ['son-mai','vip'], ['dam-sen','v2'], ['thap-ly','da-yen','da-yen']]) {
-  const base = sources.find(source => source.id === baseId);
-  sources.push({ ...base, id: alias || baseId + '-' + edition, edition });
+for (const [baseId, edition, alias] of [['gio-lanh','standard'], ['gio-lanh','nhat-quang/theme','gio-lanh-nhat-quang'], ['son-mai','vip'], ['dam-sen','v2'], ['thap-ly','da-yen','da-yen']]) {
+  const base = rawSources.find(source => source.id === baseId);
+  if (base) sources.push({ ...base, id: alias || baseId + '-' + edition, edition });
 }
 const themeIds = [...sources.map(source => source.id), ...STANDARD_CATALOG.map(entry => entry.id)];
 
@@ -149,7 +157,14 @@ for (const entry of STANDARD_CATALOG) {
   const dest = join(OUT, 'themes', id);
   mkdirSync(dest, { recursive: true });
   writeFileSync(join(dest, 'theme.js'), `import { getStandardTheme } from '@sayhello/standard-kit';\nexport default getStandardTheme(${JSON.stringify(id)});\n`, 'utf8');
-  writeFileSync(join(dest, 'theme.css'), `@import "../../standard-kit/layouts/${layoutId}.css";\n`, 'utf8');
+  const cssTarget = existsSync(join(PKG, 'standard-kit', 'src', 'editions', `${id}.css`))
+    ? `editions/${id}.css`
+    : id === 'trau-cau-premium'
+      ? 'editions/trau-cau.css'
+      : layoutId === 'relief'
+        ? 'relief/theme.css'
+        : `layouts/${layoutId}.css`;
+  writeFileSync(join(dest, 'theme.css'), `@import "../../standard-kit/${cssTarget}";\n`, 'utf8');
 
   const mod = STANDARD_THEMES[id];
   const demo = STANDARD_DEMOS[id];

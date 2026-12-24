@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { CoupleShell, Heading } from "@/components/couple-ui";
-import { CardKindsLinks } from "@/components/card-kinds-links";
-import { GuestView } from "@/components/guest-view";
+import { CoupleShell, Heading } from "@/components/ui/couple-ui";
+import { CardKindsLinks } from "@/components/manage/card-kinds-links";
+import { GuestView } from "@/components/manage/guest-view";
 
 export const metadata: Metadata = { title: "Khách mời · SayHello", robots: { index: false } };
 

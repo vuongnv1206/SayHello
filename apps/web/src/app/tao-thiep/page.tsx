@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import { BANKS, FX_PRESETS, MUSIC_TRACKS, REVEAL_STYLES } from "@sayhello/engine";
-import { CoupleShell, Heading } from "@/components/couple-ui";
-import { InviteEditor, type ThemeChoice } from "@/components/invite-editor";
+import { CoupleShell, Heading } from "@/components/ui/couple-ui";
+import { InviteEditor, type ThemeChoice } from "@/components/editor/invite-editor";
 import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 

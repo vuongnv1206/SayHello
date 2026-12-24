@@ -54,10 +54,10 @@ function stage(el,c){
     for(const entry of entries){
       if(!entry.isIntersecting)continue;
       const node=entry.target;
-      observer.unobserve(node);
+      if(entry.intersectionRatio < .12 || node.getAnimations().length)continue;
       if(c.effectsOff || c.reduced)continue;
       const side=node.closest('.gl-gai')?1:-1;
-      node.animate([{opacity:.66,transform:`translate(${side*9}px,18px)`},
+      node.animate([{opacity:.92,transform:`translateX(${side*6}px)`},
         {opacity:1,transform:'none'}],{duration:630,easing:'cubic-bezier(.2,.7,.3,1)'});
     }
   },{threshold:.12});
@@ -92,61 +92,9 @@ function appointments(original,premium,vip){
   }};
 }
 
-// Export only the couple, their chosen image and the visible invitation date.
-// Draw the full image, never crop it or copy RSVP, guest names or bank data.
-async function savePrint(el){
-  const canvas=document.createElement('canvas');
-  canvas.width=1440; canvas.height=1920;
-  const ctx=canvas.getContext('2d');
-  const img=document.querySelector('#mo-dau .opening-print')||el.querySelector('.last-print');
-  await document.fonts.ready;
-  const paper=ctx.createLinearGradient(0,0,0,1920);
-  paper.addColorStop(0,'#fffaf0');paper.addColorStop(1,'#f7dfc2');
-  ctx.fillStyle=paper;ctx.fillRect(0,0,1440,1920);
-  ctx.strokeStyle='#ae7943';ctx.lineWidth=2;
-  ctx.strokeRect(48,48,1344,1824);
-  ctx.textAlign='center';
-  function line(text,y,size){
-    ctx.fillStyle='#4d3026';
-    do {ctx.font=`600 ${size--}px "Cormorant Garamond",Georgia,serif`;}
-    while(size>32 && ctx.measureText(text).width>1170);
-    ctx.fillText(text,720,y,1170);
-  }
-  const [a,b]=el.querySelectorAll('.pair span');
-  const date=el.querySelector('.choice:not([hidden])');
-  line(date?.querySelector('small')?.textContent||'',167,55);
-  const hour=date?.querySelector('p')?.textContent||'';
-  const match=hour.match(/(\d{1,2}):(\d\d)/);
-  const angle=match?Math.PI*(+match[1]+ +match[2]/60)/24:Math.PI/2;
-
-  ctx.beginPath();ctx.arc(720,816,600,Math.PI,Math.PI*2);ctx.stroke();
-  const markX=720-600*Math.cos(angle),markY=816-600*Math.sin(angle);
-  ctx.fillStyle='#ce783a';ctx.beginPath();
-  ctx.arc(markX,markY,26,0,Math.PI*2);ctx.fill();
-
-  if(img){
-    await img.decode();
-    const scale=Math.min(1020/img.naturalWidth,738/img.naturalHeight);
-    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-    const top=Math.min(1180-h,Math.max(790-h/2,markY+38));
-    ctx.drawImage(img,720-w/2,top,w,h);
-  }
-  ctx.beginPath();ctx.moveTo(130,1210);ctx.lineTo(1310,1210);ctx.stroke();
-  line(a.textContent,1360,120);line('&',1450,76);line(b.textContent,1580,120);
-  line(hour,1770,62);
-  const link=document.createElement('a');
-  link.download='gio-lanh.png';link.href=canvas.toDataURL('image/png');link.click();
-}
 function mountEnd(el,c){
   firstVisible(el);
   stage(el,c);
-  const save=el.querySelector('.save-print');
-  if(save)save.onclick=async()=>{
-    save.disabled=true;
-    try {await savePrint(el);save.textContent='Lưu lại ảnh kỷ niệm';}
-    catch {save.textContent='Không thể lưu ảnh · Thử lại';}
-    finally {save.disabled=false;}
-  };
 }
 
 function close(c,vip,basic){
@@ -159,7 +107,6 @@ function close(c,vip,basic){
     <p>${c.texts.thanksCustom||c.texts.thanks||'Cảm ơn quý khách đã dành thời gian chung vui cùng hai gia đình chúng tôi.'}</p>
     ${names(c)}
     ${dateChoices(c,(e,le,gio)=>html`<small>${day(e.date)}</small>${vip?html`<p>${le} · ${gio}</p>`:''}`)}
-    ${vip&&image?html`<button type="button" class="save-print">Lưu ảnh kỷ niệm</button>`:''}
   </div>`;
 }
 export function lanh(base){
@@ -196,17 +143,24 @@ export function lanh(base){
   }}:date;
   // Prints belong to the story. Only album-cuoi is upgraded to the engine rail.
   const selection=c=>photos(c).remaining.slice(basic?0:1,basic?7:5);
+  const print=(c,src,index)=>{
+    const note=c.captions[c.album.indexOf(src)];
+    return html`<figure><img src="${src}" alt="${note||'Ảnh cưới '+(index+1)}" loading="lazy">
+      ${note?html`<figcaption>${note}</figcaption>`:''}</figure>`;
+  };
   const moments={
     id:'khoanh-khac',kind:'content',provides:[],label:'Khoảnh khắc',
     mount:basic?undefined:stage,when:c=>selection(c).length>0,
-    render:c=>html`<h2>Khoảnh khắc</h2>
-      <div class="${vip?'portfolio':premium?'prints':'memories'}">
-        ${selection(c).map((src,i)=>{
-          const note=c.captions[c.album.indexOf(src)];
-          return html`<figure><img src="${src}" alt="${note||'Ảnh cưới '+(i+1)}" loading="lazy">
-            ${note?html`<figcaption>${note}</figcaption>`:''}</figure>`;
-        })}
-      </div>`
+    render:c=>{
+      const [lead,...details]=selection(c);
+      return html`<h2>Khoảnh khắc</h2>
+        ${vip?html`<div class="portfolio">
+          <div class="portfolio-lead">${print(c,lead,0)}</div>
+          ${details.length?html`<div class="portfolio-details">${details.map((src,i)=>print(c,src,i+1))}</div>`:''}
+        </div>`:html`<div class="${premium?'prints':'memories'}">
+          ${[lead,...details].map((src,i)=>print(c,src,i))}
+        </div>`}`;
+    }
   };
   const library=c=>[...new Set([...c.album,...['hero','groom','bride','thanks']
     .filter(k=>c.data.images?.[k]).map(k=>c.img(k))].filter(Boolean))];

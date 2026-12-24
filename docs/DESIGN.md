@@ -23,7 +23,7 @@ Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`pa
 4. **Giao diện Web & Cổng cặp đôi (`apps/web/`):**
    - Tông tối ấm đồng nhất: nền `#14110F`, chữ kem ngà `#F4EDE1`, chữ phụ `#C9BCA6` / `#A89B86`, nhấn vàng champagne `#D9A86C`.
    - Font web: `Cormorant Garamond` (tiêu đề) + `Be Vietnam Pro` (điều khiển & biểu mẫu), có subset `vietnamese`.
-   - Thành phần dùng chung ở `apps/web/src/components/couple-styles.ts` và `couple-ui.tsx`.
+   - Thành phần dùng chung ở `apps/web/src/components/ui/couple-ui.tsx` và `apps/web/src/lib/couple-styles.ts`.
 
 ---
 
@@ -78,7 +78,7 @@ Toàn bộ bộ chọn mặc định nằm trong `:where()` (độ ưu tiên `0`
 
 - **Thử bỏ nền.** Che tranh, hoa, nhũ và bóng. Kiểm lại thứ tự đọc, tỷ lệ tên và ảnh, cách tìm đúng buổi. Nếu mất hết bản sắc thì sửa bố cục trước khi thêm tranh.
 - **Thử thay ảnh.** So cùng bố cục với ảnh ngang, dọc, sáng, tối, ảnh thường khác tông demo và chỉ một ảnh. Kiểm cả bìa, thân, kết, kỷ vật. Không yêu cầu khách tách nền, nhuộm ảnh hay chọn trang phục khớp màu tranh.
-- **Thử thêm lại từng chi tiết.** So cùng ảnh khi có và không có chi tiết đó. Giữ khi nó dẫn mắt về đôi cưới, làm rõ buổi lễ hoặc giúp chuyển đoạn. Nếu nhớ phong cảnh trước người được mời cưới, bỏ lớp gây nhiễu. Xem [phản hồi Bình Phong Hỷ](visuals/gio-lanh-vip-01/README.md).
+- **Thử thêm lại từng chi tiết.** So cùng ảnh khi có và không có chi tiết đó. Giữ khi nó dẫn mắt về đôi cưới, làm rõ buổi lễ hoặc giúp chuyển đoạn. Nếu nhớ phong cảnh trước người được mời cưới, bỏ lớp gây nhiễu.
 
 *(Hợp nhất từ `HOC-THIET-KE.md`, `ANTI-CRINGE.md`, `DESIGN-STANDARDS.md`.)*
 
@@ -111,7 +111,6 @@ Toàn bộ bộ chọn mặc định nằm trong `:where()` (độ ưu tiên `0`
   - Kiểm tra thao tác album (chọn, vuốt, phóng to, đóng về đúng vị trí cuộn và focus).
 - Lệnh soi tự động:
   ```bash
-  node tests/preview-theme.mjs <thư-mục-mẫu>
-  node tests/theme-review.mjs --capture test-results/collection-v1
-  node tests/collection-board.mjs test-results/collection-v1
+  node scripts/tools/preview-theme.mjs <thư-mục-mẫu>
+  node scripts/tools/theme-review.mjs --capture test-results/collection-v1
   ```

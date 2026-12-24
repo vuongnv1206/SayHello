@@ -400,22 +400,9 @@ test('khách và chủ thiệp không đọc trực tiếp bảng orders hoặc 
       `select public.activate_order('SH000000', 199000)`,
       `select public.increment_invitation_view('don-vietqr')`,
       `select public.list_pending_orders()`,
-      `select public.consume_ai_cutout('${C}', 'don-vietqr', 5)`,
     ]) await assert.rejects(as(role, C, sql), /permission denied/, `${role}: ${sql}`);
 });
 
-test('keepsake lời chúc và quota tách nền AI', async () => {
-  const keepsake = { stamp: 'trien-hy', paths: ['M10 10 L50 50'] };
-  assert.equal(await call('submit_wish', { p_slug: 'don-vietqr', p_name: 'Khách Quý', p_message: 'Chúc mừng hai bạn', p_keepsake: keepsake }), 'ok');
-  const wishes = await list('don-vietqr');
-  assert.deepEqual(wishes[0].keepsake, keepsake);
-
-  // quota tách nền AI: chủ B tối đa 2 lượt, chủ C bị từ chối
-  assert.equal(await call('consume_ai_cutout', { p_owner: C, p_slug: 'don-vietqr', p_limit: 2 }), 'not_found');
-  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'ok');
-  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'ok');
-  assert.equal(await call('consume_ai_cutout', { p_owner: B, p_slug: 'don-vietqr', p_limit: 2 }), 'limit_reached');
-});
 test('Photo library is private until assigned, with independent theme revisions', async () => {
   const slug='layout-test', id='ddaabbcc-1111-4111-8111-111111111111';
   await callAsServer(db,'create_invitation',{p_owner:OWNER,p_slug:slug,p_theme:'gio-lanh',p_palette:'',p_content:{},p_published:true});

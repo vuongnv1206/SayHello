@@ -1,0 +1,60 @@
+A01|ink|film|grid|mono|https://www.magnumphotos.com/theory-and-practice/magnum-photographers-contact-sheets-the-images-behind-the-image/|Dãy ảnh và dấu chọn|Hiện cả nhóm, chạm để đọc từng ảnh
+A02|sky|frame|pair|sans|https://quiet-vip.mehappy.info/|Hai tỷ lệ đặt cạnh nhau|Đặt hai ảnh cùng lúc, giữ một trục chung
+A03|amber|film|strip|mono|https://www.magnumphotos.com/theory-and-practice/magnum-photographers-contact-sheets-the-images-behind-the-image/|Các khung bên cạnh ảnh chính|Vuốt ngang để đổi khung chính
+A04|sage|window|wide|sans|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Ảnh ngang nguyên khổ|Từ toàn cảnh hạ xuống ngày lễ
+A05|rose|frame|solo|italic|https://www.kinfolk.com/|Cận cảnh một chi tiết|Giữ ảnh đứng yên, hiện tên bên dưới
+A06|clay|arch|solo|serif|https://saranghada.com/th/templates/afterglow/sample/|Một góc cong trên ảnh|Giữ ảnh đứng yên, hiện tên bên dưới
+A07|ink|film|strip|sans|https://xitie.co/demo/film/|Nhịp ba khung chuyển|Vuốt ngang để đổi khung chính
+A08|jade|house|grid|serif|https://www.loc.gov/resource/afc1991021.afc1991021_47829/|Ảnh nhiều người cùng trang|Hiện cả nhóm, chạm để đọc từng ảnh
+A09|rose|thread|pair|italic|https://saranghada.com/th/templates/soulmate/sample/|Hai khuôn hình gặp nhau|Đặt hai ảnh cùng lúc, giữ một trục chung
+A10|indigo|sun|steps|sans|https://www.jamesturrell.com/skyspaces|Vệt sáng trong khung|Dẫn mắt theo từng mốc khi cuộn
+A11|ink|frame|solo|serif|https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8|Tên báo và khoảng đặt ảnh|Giữ ảnh đứng yên, hiện tên bên dưới
+A12|clay|fold|grid|serif|https://harebiyori.jp/invitation/sample|Cột ngày và nhan đề|Hiện cả nhóm, chạm để đọc từng ảnh
+A13|amber|fold|wide|sans|https://aperture.org/magazine/|Bìa và phần dẫn|Từ toàn cảnh hạ xuống ngày lễ
+A14|sky|ring|pair|mono|https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8|Khoảng nghỉ giữa chữ và ảnh|Đặt hai ảnh cùng lúc, giữ một trục chung
+A15|ink|film|steps|serif|https://xitie.co/demo/exhibit/|Chú thích theo trình tự|Dẫn mắt theo từng mốc khi cuộn
+A16|jade|frame|grid|mono|https://alecsoth.com/photography/projects/sleeping-by-the-mississippi/|Mục lục và ảnh đơn|Hiện cả nhóm, chạm để đọc từng ảnh
+A17|indigo|fold|pair|sans|https://www.metmuseum.org/art/collection/search/39664|Nhịp gấp qua hai mảng|Đặt hai ảnh cùng lúc, giữ một trục chung
+A18|sage|branch|letter|italic|https://xitie.co/demo/exhibit/|Vị trí ghi chú bên ảnh|Mở lời trước khi hiện ảnh
+A19|clay|fold|strip|serif|https://saffroninvites.com/invitations/kanjeevaram-fold/sample|Các đường gấp|Vuốt ngang để đổi khung chính
+A20|night|frame|letter|sans|https://www.pentagram.com/work/the-public-theater-2020-2021-season|Tương phản cỡ chữ|Mở lời trước khi hiện ảnh
+A21|sage|leaf|grid|mono|https://sweetgum.nybg.org/science/wp-content/uploads/2019/03/Introduction_to_Herbarium_Specimen_Transcription.pdf#page=3|Ảnh và nhãn tiêu bản|Hiện cả nhóm, chạm để đọc từng ảnh
+A22|clay|seal|pair|serif|https://ich.unesco.org/en/RL/craft-of-making-ong-ho-folk-woodblock-printings-01737|Thứ tự lớp màu và nét khóa|Đặt hai ảnh cùng lúc, giữ một trục chung
+A23|lilac|flower|solo|italic|https://americanart.si.edu/artwork/roses-76507|Mảng màu mềm trên giấy|Giữ ảnh đứng yên, hiện tên bên dưới
+A24|amber|fold|pair|sans|https://saffroninvites.com/invitations/peony-papercut/sample|Khoảng âm giữa các lớp|Đặt hai ảnh cùng lúc, giữ một trục chung
+A25|rose|flower|wide|serif|https://www.kinfolk.com/|Tĩnh vật xen chân dung|Từ toàn cảnh hạ xuống ngày lễ
+A26|sky|branch|solo|italic|https://saranghada.com/th/templates/ai/sample/|Đường viền mảnh của đôi|Giữ ảnh đứng yên, hiện tên bên dưới
+A27|jade|frame|grid|serif|https://xitie.co/demo/exhibit/|Bức tường ảnh có nhãn|Hiện cả nhóm, chạm để đọc từng ảnh
+A28|jade|lotus|arch|serif|https://www.metmuseum.org/art/collection/search/37664|Đường cong lòng bát|Mở vòm một lần rồi giữ ảnh tĩnh
+A29|ink|frame|pair|sans|https://saranghada.com/th/templates/falling-in-love/sample/|Nhịp đen trắng của cặp ảnh|Đặt hai ảnh cùng lúc, giữ một trục chung
+A30|clay|fan|strip|mono|https://traothiep.vn/i/demo/tc23-tac-pham-de-doi|Vùng chọn và bảng màu|Vuốt ngang để đổi khung chính
+A31|ink|frame|steps|sans|https://www.lemaire.fr/fr/pages/collection-printemps-ete-2025|Ảnh lớn rồi chân dung nhỏ|Dẫn mắt theo từng mốc khi cuộn
+A32|rose|ribbon|pair|italic|https://vietnam.travel/things-to-do/wander-ancient-traditional-silk-villages-vietnam/|Đường rủ hai tà áo|Đặt hai ảnh cùng lúc, giữ một trục chung
+A33|sage|thread|grid|serif|https://www.vam.ac.uk/shop/prints/fashion-and-couture/balmain-dior-and-patou-garden-party-dresses-fashion-illustration-2007BM2484.html|Phom dáng và chi tiết tay áo|Hiện cả nhóm, chạm để đọc từng ảnh
+A34|lilac|lace|wide|italic|https://saffroninvites.com/invitations/champagne-vellum/sample|Mép voan trong suốt|Từ toàn cảnh hạ xuống ngày lễ
+A35|night|frame|pair|serif|https://saranghada.com/th/templates/falling-in-love/sample/|Lề sáng giữa ảnh tối|Đặt hai ảnh cùng lúc, giữ một trục chung
+A36|amber|ribbon|solo|serif|https://www.vam.ac.uk/shop/prints/fashion-and-couture/balmain-dior-and-patou-garden-party-dresses-fashion-illustration-2007BM2484.html|Phom váy nguyên vẹn|Giữ ảnh đứng yên, hiện tên bên dưới
+A37|indigo|thread|steps|mono|https://xitie.co/demo/stitch/|Đường may dọc khung|Dẫn mắt theo từng mốc khi cuộn
+A38|clay|thread|calendar|italic|https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen|Chân dung trong khung thêu|Chọn ngày để xem giờ và địa điểm
+A39|rose|lace|strip|sans|https://www.lemaire.fr/fr/pages/collection-printemps-ete-2025|Nhịp đổi cỡ khung dọc|Vuốt ngang để đổi khung chính
+A40|jade|seal|grid|serif|https://saffroninvites.com/invitations/velvet-jewellery-box/sample|Đồ vật trên nền nhung|Hiện cả nhóm, chạm để đọc từng ảnh
+A41|ink|thread|letter|serif|https://harebiyori.jp/invitation/edit?template=kappan|Hai dòng so le|Mở lời trước khi hiện ảnh
+A42|clay|house|pair|serif|https://traothiep.vn/i/demo/tc27-trau-cau-sat-son|Tên hai bên gia đình|Đặt hai ảnh cùng lúc, giữ một trục chung
+A43|sky|fold|letter|italic|https://xitie.co/demo/korean/|Khoảng giấy quanh lời mời|Mở lời trước khi hiện ảnh
+A44|amber|seal|letter|mono|https://traothiep.vn/i/demo/tc25-chuyen-thu-vang-son|Dấu thư ở cuối dòng|Mở lời trước khi hiện ảnh
+A45|indigo|fold|pair|sans|https://harebiyori.jp/invitation/edit?template=kappan|Hai khối chữ tách biệt|Đặt hai ảnh cùng lúc, giữ một trục chung
+A46|jade|ring|calendar|serif|https://harebiyori.jp/invitation/sample|Giờ đón và giờ cử hành|Chọn ngày để xem giờ và địa điểm
+A47|rose|thread|letter|italic|https://vietnam.travel/things-to-do/12-traditional-vietnamese-souvenirs/|Màu và xơ giấy|Mở lời trước khi hiện ảnh
+A48|ink|frame|grid|mono|https://aperture.org/magazine/|Hệ nhãn và thứ tự|Hiện cả nhóm, chạm để đọc từng ảnh
+A49|clay|seal|pair|serif|https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen|Hai cột tên|Đặt hai ảnh cùng lúc, giữ một trục chung
+A50|lilac|branch|steps|italic|https://wedding.knittinghiyori.com/b/|Khoảng thở cho lời riêng|Dẫn mắt theo từng mốc khi cuộn
+A51|sage|film|pair|mono|https://www.loc.gov/resource/afc1991021.afc1991021_47829/|Hai thời điểm cạnh nhau|Đặt hai ảnh cùng lúc, giữ một trục chung
+A52|amber|window|wide|serif|https://xitie.co/demo/oldhouse/|Khung cửa nhìn vào nhà|Từ toàn cảnh hạ xuống ngày lễ
+A53|clay|frame|grid|serif|https://www.loc.gov/resource/afc1991021.afc1991021_47829/|Thứ tự ảnh gia đình|Hiện cả nhóm, chạm để đọc từng ảnh
+A54|sky|sun|steps|sans|https://saranghada.com/th/templates/a-good-day/sample/|Chữ viết tay cạnh ảnh sáng|Dẫn mắt theo từng mốc khi cuộn
+A55|rose|ring|pair|serif|https://www.kinfolk.com/|Bàn tay và chi tiết|Đặt hai ảnh cùng lúc, giữ một trục chung
+A56|sage|arch|wide|italic|https://ecard.in.th/botanical|Vòm cây trên ảnh|Từ toàn cảnh hạ xuống ngày lễ
+A57|jade|thread|strip|sans|https://giao-dien-da05-vip.mehappy.info/|Mốc ảnh theo dây|Vuốt ngang để đổi khung chính
+A58|indigo|seal|stack|serif|https://saffroninvites.com/invitations/velvet-jewellery-box/sample|Lớp lót trong hộp|Lật lớp giấy trên để lộ ảnh
+A59|amber|film|steps|mono|https://giao-dien-da05-vip.mehappy.info/|Mốc ảnh có ngày|Dẫn mắt theo từng mốc khi cuộn
+A60|ink|fold|solo|italic|https://wedding.knittinghiyori.com/b/|Ảnh lặp nhỏ ở kết|Giữ ảnh đứng yên, hiện tên bên dưới

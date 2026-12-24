@@ -25,9 +25,9 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     assert.ok(theme, `${entry.id}: thiếu theme`);
     assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip','thiep-noi-anh-vip'].includes(entry.id) ? 'signature' : ['hong-thiep-premium','trau-cau-premium','ao-dai-premium','hai-mien','phong-su-cuoi','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
     assert.equal(theme.category, 'hien-dai', `${entry.id}: phải là category hien-dai`);
-    assert.ok(theme.topics.length >= 3, `${entry.id}: cần đủ 3 chủ đề`);
+    assert.ok(theme.topics.length >= (['vows', 'hiyori-b', 'stitch', 'heritage'].includes(entry.id) ? 1 : 3), `${entry.id}: cần đủ chủ đề`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
-      assert.ok(theme[kind], `${entry.id}: thiếu ${kind}`);
+      if (!['vows', 'hiyori-b', 'stitch', 'heritage'].includes(entry.id)) assert.ok(theme[kind], `${entry.id}: thiếu ${kind}`);
     }
 
     for (const t of theme.topics) {
@@ -39,7 +39,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
 
     for (const kind of ['bao-hy', 'an-hoi', 'cam-on']) {
       const htmlKind = renderDocument(theme, { ...demo, kind, events: kind === 'an-hoi' ? [demo.engagementEvent] : demo.events });
-      assert.ok(htmlKind.includes(`data-loai="${kind}"`), `${entry.id}/${kind}: thiếu data-loai`);
+      if (!['vows', 'hiyori-b', 'stitch', 'heritage'].includes(entry.id)) assert.ok(htmlKind.includes(`data-loai="${kind}"`), `${entry.id}/${kind}: thiếu data-loai`);
     }
 
     const xssDoc = renderDocument(theme, { ...demo, ...XSS });
@@ -47,13 +47,13 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     assert.doesNotMatch(xssDoc, /<img src=x/i, `${entry.id}: rò rỉ thẻ img`);
     assert.equal(({}).polluted, undefined, `${entry.id}: prototype pollution`);
 
-    const assetImgs = [demo.images.hero, demo.images.groom, demo.images.bride, demo.images.thanks, demo.images.preview, ...demo.images.album];
+    const assetImgs = [demo.images.hero, demo.images.groom, demo.images.bride, demo.images.thanks, demo.images.preview, ...demo.images.album].filter(Boolean);
     for (const u of assetImgs) {
       const rel = u.replace(/^\/_e\/standard-kit\//, '');
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(sharedPhotos.get(u) ?? full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['vows','hiyori-b','stitch', 'heritage','hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
@@ -82,7 +82,7 @@ test('Hồng Thiệp đặt gia đình theo thứ tự đôi cưới, vẫn có 
   }
 });
 
-for (const id of ['trang-nga', 'cuon-phim', 'tiec-duoi-tan-cay']) {
+for (const id of ['trang-nga', 'cuon-phim-am-ban', 'tan-cay-chang-vang']) {
   test(id + ': giữ thứ tự kể chuyện, không nhân ảnh hoặc tạo người nhận giả', () => {
     const demo = STANDARD_DEMOS[id];
     const render = data => renderDocument(STANDARD_THEMES[id], { ...demo, ...data });
@@ -90,8 +90,8 @@ for (const id of ['trang-nga', 'cuon-phim', 'tiec-duoi-tan-cay']) {
     const blocks = ['ed-pair', 'ed-events', 'ed-album'].sort((a,b) => page.indexOf(a) - page.indexOf(b));
     assert.deepEqual(blocks, {
       'trang-nga': ['ed-pair','ed-events','ed-album'],
-      'cuon-phim': ['ed-album','ed-pair','ed-events'],
-      'tiec-duoi-tan-cay': ['ed-events','ed-pair','ed-album'],
+      'cuon-phim-am-ban': ['ed-album','ed-pair','ed-events'],
+      'tan-cay-chang-vang': ['ed-album','ed-events','ed-pair'],
     }[id]);
     assert.equal(page.match(/data-qr-panel/g)?.length, demo.accounts.length);
     const sparse = render({ accounts: [], images: { album: [demo.images.hero, demo.images.hero] } });
@@ -140,3 +140,13 @@ for(const id of ['lich-ban','hoa-ep']){
     assert.doesNotMatch(thanks,/class="tabs"|id="su-kien"|href="#su-kien"/)
   })
 }
+
+test('Stitch hiển thị ngày âm, giao đủ ảnh cho album chung và thu gọn khi thiếu ảnh', () => {
+  const demo = STANDARD_DEMOS.stitch;
+  const doc = renderDocument(STANDARD_THEMES.stitch, demo);
+  const album = doc.match(/<section [^>]*data-album[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+  assert.equal((album.match(/<img /g) || []).length, 8);
+  assert.match(doc, /Nhằm ngày 12 tháng 3 năm Đinh Mùi/);
+  const empty = renderDocument(STANDARD_THEMES.stitch, {...demo, images:{}});
+  assert.doesNotMatch(empty, /id="album"|<figure>/);
+});

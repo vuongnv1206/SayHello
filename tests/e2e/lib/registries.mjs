@@ -7,8 +7,10 @@ import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../../../pack
 
 export const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 
+const ARCHIVED_BASE = new Set(['dam-sen', 'son-mai', 'thap-ly']);
+
 export async function discoverThemes() {
-  const disk = await Promise.all(listThemeSources().map(async ({id,dir,collection}) => {
+  const disk = await Promise.all(listThemeSources().filter(({ id }) => !ARCHIVED_BASE.has(id)).map(async ({id,dir,collection}) => {
     const themeJs = join(dir, 'theme.js');
     const mod = (await import(pathToFileURL(themeJs).href)).default;
     return {

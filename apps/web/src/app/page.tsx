@@ -1,9 +1,11 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { NamesProvider, Phone, TryNames } from "@/components/showcase";
-import { EffectsShowcase } from "@/components/effects-showcase";
-import { Gallery, type GalleryItem, type WeddingStyle, type ColorTone } from "@/components/gallery";
-import { SiteHeader } from "@/components/site-header";
+import { NamesProvider } from "@/components/showcase/names-context";
+import { TryNames } from "@/components/showcase/try-names";
+import { Phone } from "@/components/showcase/phone-preview";
+import { EffectsShowcase } from "@/components/showcase/effects-showcase";
+import { Gallery, type GalleryItem, type WeddingStyle, type ColorTone } from "@/components/showcase/gallery";
+import { SiteHeader } from "@/components/layout/site-header";
 import { paymentConfig } from "@/lib/payment";
 import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
@@ -35,6 +37,9 @@ const THEME_STYLES: Record<string, WeddingStyle[]> = {
   "hong-thiep": ["truyen-thong"],
   "linh-lan": ["hoa-la", "toi-gian"],
   "tap-chi-cuoi": ["tap-chi"],
+  "heritage": ["truyen-thong"],
+  "hiyori-b": ["hoa-la", "truyen-thong"],
+  "vows": ["tap-chi"],
   "tap-chi-an-pham": ["tap-chi"],
   "thu-tay": ["toi-gian"],
   "dao-xuan": ["hoa-la", "truyen-thong"],
@@ -85,6 +90,8 @@ const THEME_TONES: Record<string, ColorTone[]> = {
   "hong-thiep": ["do-son"],
   "linh-lan": ["trang-kem", "xanh"],
   "tap-chi-cuoi": ["trang-kem", "toi-anh-kim"],
+  "hiyori-b": ["trang-kem"],
+  "vows": ["trang-kem"],
   "tap-chi-an-pham": ["trang-kem", "do-son"],
   "thu-tay": ["trang-kem"],
   "dao-xuan": ["hong-phan", "trang-kem"],

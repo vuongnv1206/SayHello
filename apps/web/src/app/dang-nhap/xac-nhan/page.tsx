@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ConfirmLogin } from "@/components/confirm-login";
-import { CoupleShell, Heading } from "@/components/couple-ui";
+import { ConfirmLogin } from "@/components/auth/confirm-login";
+import { CoupleShell, Heading } from "@/components/ui/couple-ui";
 
 export const metadata: Metadata = { title: "Xác nhận đăng nhập · SayHello", robots: { index: false } };
 

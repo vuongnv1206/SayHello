@@ -9,6 +9,8 @@ const profiles: Record<string, string> = {
  "den-trang-bac": "phổ biến album ảnh màu ảnh cưới ngọc trai hồng phấn lá ổi sứ xanh giấy sáng",
  "cuon-phim-am-ban": "nhiếp ảnh phim phóng sự màn trập chọn ảnh kết",
  "tan-cay-chang-vang": "sân vườn ngoài trời lá cây tiệc tối đèn",
+ "hiyori-b": "Nhật Bản tranh vẽ hoa lá cửa giấy triện son Hiyori B",
+ "vows": "tạp chí báo cưới ảnh editorial lật bìa độc giả ô liu",
  "tap-chi-an-pham": "ảnh cưới tạp chí ấn phẩm chân dung mục lục",
  "den-trang": "đen trắng đơn sắc nhiếp ảnh mực đen bạc ảnh giấy ấm",
   "ao-dai": "áo dài lụa đỏ hai họ gia tiên truyền thống",

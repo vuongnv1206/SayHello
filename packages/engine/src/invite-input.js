@@ -152,7 +152,19 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const chapters = body.theme === 'phong-su-cuoi' ? Object.fromEntries(
     Array.from({length:8}, (_,i) => ['album-'+(i+1), clean(body.chapters?.['album-'+(i+1)], 60)]).filter(([,v])=>v)
   ) : {};
+  const rows = value => typeof value === 'string' ? value.split('\n').map(line=>clean(line,240)).filter(Boolean).slice(0,12).join('\n') : '';
+  const vows = ['vows','hiyori-b'].includes(body.theme) ? {
+    ...(body.theme==='hiyori-b'?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
+    story: (Array.isArray(body.vows?.story) ? body.vows.story : []).slice(0, 6).map(row=>({
+      date:clean(row?.date, 7),title:clean(row?.title, 64),text:clean(row?.text, 300)
+    })).filter(row=>row.title||row.text),
+    privateNote:clean(body.vows?.privateNote, 400),
+    dressCode:clean(body.vows?.dressCode, 200),
+    dressColors:(Array.isArray(body.vows?.dressColors)?body.vows.dressColors:[]).slice(0,4)
+      .filter(color=>typeof color==='string' && /^#[a-f0-9]{6}$/i.test(color))
+  } : null;
   const content = {
+    ...(vows ? {vows} : {}),
     ...(Object.keys(chapters).length ? {chapters} : {}),
     groom: { short: groom, full: clean(body.groomFull, 60) || groom }, bride: { short: bride, full: clean(body.brideFull, 60) || bride },
     city: clean(body.city, 40), date: events[main]?.date || '', events, accounts,
@@ -188,6 +200,12 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
   return {
     ...demo,
     ...(demo.images?.albumSlots ? {images: {...demo.images, chapterStarts:demo.images.albumSlots.map(slot=>content.chapters?.[slot] || '')}} : {}),
+    ...(demo.hiyoriDemo ? {program:content.vows?.program||'',tips:content.vows?.tips||'',deadline:content.vows?.deadline||''} : {}),
+    ...(demo.vowsDemo || demo.hiyoriDemo ? {
+      story:content.vows?.story || [],privateNote:content.vows?.privateNote || '',
+      dressCode:content.vows?.dressCode || '',dressColors:content.vows?.dressColors || [],
+      ...(!demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {})
+    } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,

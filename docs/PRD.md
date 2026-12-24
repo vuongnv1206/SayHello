@@ -29,12 +29,12 @@
 
 ## 3. Phạm vi tính năng hiện hành
 
-1. **Danh mục mẫu thiệp** gồm 36 lựa chọn tạo mới thuộc 29 chủ đề, gồm 17 Standard, 14 Premium và 5 VIP. Giữ 12 mã lưu trữ cho thiệp cũ. Xem [danh mục](TEMPLATES-AND-TOPICS.md) và [kế hoạch 60 lựa chọn](MOC-60.md).
-2. **Tương thích loại thiệp:** Sản phẩm chính là thiệp mời cưới (`/t/<slug>/`), đồng thời hỗ trợ route tương thích kỹ thuật cho Báo hỷ (`/bao-hy/`), Ăn hỏi (`/an-hoi/`), Cảm ơn (`/cam-on/`) và ảnh OG `/t/<slug>/anh/`.
-3. **Bộ hiệu ứng `@sayhello/engine`:** JS/CSS thuần (`ambient`, `reveal`, `perform`, `dragOpen`, `parallax`, `touchFx`, `hoverFx`, `foilFx`, `anhSang`, `canhCuon`), tôn trọng nút `✦`, `?tier=lite` và `prefers-reduced-motion`.
+1. **Danh mục mẫu thiệp** gồm 38 lựa chọn mở bán trên 3 hạng Standard / Premium / Signature (VIP). Xem [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md).
+2. **Tương thích loại thiệp:** Sản phẩm chính là thiệp mời cưới (`/t/<slug>/`), đồng thời hỗ trợ route tương thích cho Báo hỷ (`/bao-hy/`), Ăn hỏi (`/an-hoi/`), Cảm ơn (`/cam-on/`) và ảnh OG `/t/<slug>/anh/`.
+3. **Bộ hiệu ứng `@sayhello/engine`:** JS/CSS thuần (`ambient`, `reveal`, `perform`, `dragOpen`, `parallax`, `touchFx`, `hoverFx`, `foilFx`, `anhSang`, `canhCuon`, `filmstrip`, `lightbox`), tôn trọng nút `✦`, `?tier=lite` và `prefers-reduced-motion`.
 4. **Cổng cặp đôi & Ảnh riêng:**
    - Đăng nhập Magic Link, tối đa 5 thiệp/tài khoản, nhân bản thiệp (chỉ chép nội dung), xoá thiệp (xác nhận lại slug).
-   - Bucket `wedding-photos` riêng tư: ảnh đôi, cô dâu, chú rể, tối đa 8 ảnh album và 3 ảnh tách nền tuỳ chọn; kiểm định dạng thực, nén WebP tối đa 2400px, dọn mồ côi qua `photo_cleanup` + `npm run photos:gc`.
+   - Bucket `wedding-photos` riêng tư: ảnh đôi, cô dâu, chú rể, cảm ơn và tối đa 8 ảnh album (kèm sắp xếp & bố cục theo mẫu); kiểm định dạng thực, nén WebP tối đa 2400px, dọn mồ côi qua `photo_cleanup` + `npm run photos:gc`.
    - Danh sách gửi khách lưu DB (`invitation_contacts`, tối đa 100 KB UTF-8, `revision` chống ghi đè `409`).
    - Thống kê người tham dự theo nhà trai/nhà gái, ẩn/hiện/xoá lời chúc, khoá nhận hồi âm tách khỏi trạng thái công khai, xuất CSV, in sổ lưu bút PDF.
 5. **Đơn hàng & Kích hoạt:** Thanh toán VietQR theo `theme.tier`, duyệt đơn tại `/admin/`.
@@ -46,7 +46,7 @@
 - Kiến trúc kỹ thuật & API: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Chuẩn thiết kế, Anti-Cringe & Quality Gates: [DESIGN.md](DESIGN.md)
 - Danh mục mẫu & chủ đề: [TEMPLATES-AND-TOPICS.md](TEMPLATES-AND-TOPICS.md)
-- Hướng dẫn tạo mẫu mới: [TAO-MAU-MOI.md](TAO-MAU-MOI.md)
+- Hướng dẫn tạo mẫu mới: [THEMES.md](THEMES.md)
 - Quy trình & bảo mật: [RULES.md](RULES.md)
 - Danh sách việc đang mở: [TASKS.md](TASKS.md)
 - Hiện trạng & kết quả kiểm thử: [PROGRESS.md](PROGRESS.md)

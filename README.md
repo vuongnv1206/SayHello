@@ -12,23 +12,26 @@ packages/standard-kit/ 30 mẫu (16 Standard, 11 Premium, 3 VIP) dùng chung khu
 packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
 packages/shared-photos.mjs   Ánh xạ URL tranh demo dùng chung
-supabase/              6 migration PostgreSQL và database chạy thử trên máy (local.mjs - PGlite)
-tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts.mjs, db.test.mjs, catalog.test.mjs, preview-theme.mjs, theme-review.mjs và e2e/
-docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)
+supabase/              8 migration PostgreSQL và database chạy thử trên máy (local.mjs - PGlite)
+tests/                 Automated tests (catalog, db, editions, guest-api, couple-flow, media-contacts, smoke, e2e)
+scripts/tools/         Công cụ dev cục bộ (preview-theme, theme-review, make-posters, new-theme)
+docs/                  Tài liệu chuẩn và thư mục nghiên cứu
 ```
 
-## Mẫu thiệp (42)
+## Mẫu thiệp (35)
 
-Đợt 31–33 gồm Hai Miền (`hai-mien`, Premium), Phóng Sự Cưới (`phong-su-cuoi`, Premium) và Tin Hỷ (`tin-hy`, Standard). Xem [danh mục tạo mới](docs/TEMPLATES-AND-TOPICS.md).
+Bổ sung `stitch`, `heritage`, `vows`, `hiyori-b`. Xem [danh mục tạo mới](docs/TEMPLATES-AND-TOPICS.md).
 
 Nguồn gồm **12 mẫu** trong `packages/themes/` và **30 mẫu (16 Standard, 11 Premium, 3 VIP)** trong `packages/standard-kit/` (`hai-mien`, `phong-su-cuoi`, `tin-hy`, `den-trang-bac`, `tan-cay-chang-vang`, `cuon-phim-am-ban`, `tap-chi-an-pham`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim`, `tiec-duoi-tan-cay`, `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`). Riêng Giờ Lành có 3 phiên bản đang chọn được (`gio-lanh-standard` · `basic`, `gio-lanh` · `premium`, `gio-lanh-nhat-quang` · `signature`), cùng với Dạ Yến (`da-yen`), Đầm Sen Bình minh (`dam-sen-v2`) và Sơn Mài VIP (`son-mai-vip`), tạo thành **36 lựa chọn bán mới** trên trình tạo ([apps/web/src/lib/themes.ts](apps/web/src/lib/themes.ts)) và **12 mã lưu trữ** vẫn phục vụ các thiệp cũ.
 
 Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **thiệp ăn hỏi**, **thiệp cảm ơn**, hiệu ứng chạm và hoa rơi bật/tắt được (`✦`), cùng bản đứng yên cho `?tier=lite` và `prefers-reduced-motion`.
 
-### Đang mở bán (36 lựa chọn từ 29 chủ đề)
+### Đang mở bán (40 lựa chọn)
 
 | Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
 |---|---|---|---|
+| Hiyori B `hiyori-b` | `basic` | Mở cửa giấy | — |
+| VOWS `vows` | `basic` | Lật tờ báo cưới | — |
 | Hai Miền `hai-mien` | `premium` | Mở hai cánh | man-do, ho-thu, mat-ong |
 | Phóng Sự Cưới `phong-su-cuoi` | `premium` | Mở trang ảnh | ivory, silver, wine |
 | Tin Hỷ `tin-hy` | `basic` | Nhấc tờ tin | pearl, rose, moss |
@@ -57,20 +60,6 @@ Mọi mẫu đều hỗ trợ **thiệp báo hỷ** (`/demo/<id>/bao-hy/`), **th
 | Sơn Mài · VIP `son-mai-vip` | `signature` | Mở tranh dưới trăng | Son và vàng |
 | Dạ Yến `da-yen` | `signature` | Chân dung dưới ánh đèn pha lê | Nhung đỏ và vàng |
 | Đầm Sen · Bình minh `dam-sen-v2` | `premium` | Gợn sóng đón bình minh | Ngà và xanh hồ |
-
-### Lưu trữ phục vụ thiệp cũ (12 mẫu)
-
-Hai mã VIP cũ `thiep-noi-vip` và `gio-lanh-vip` vẫn mở và sửa được.
-
-| Mẫu (`/demo/<id>/`) | Hạng (`tier`) | Khoảnh khắc mở | Bảng màu / Chủ đề |
-|---|---|---|---|
-| Ô Cửa Đông Dương `cua-dong-duong` | `premium` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` |
-| Đầm Sen `dam-sen` | `premium` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` |
-| Trầu Cau `trau-cau` | `premium` | Chạm để mở thiệp | `ngoc-non`, `mam-dong`, `luc-kham` |
-| Hộp Nhẫn Nhung `hop-nhan` | `signature` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` |
-| Khăn Voan `khan-voan` | `signature` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` |
-| Sơn Mài `son-mai` | `signature` | Mài sơn hiện tranh | `then-vang`, `son-do` |
-| Tháp Ly `thap-ly` | `signature` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` |
 
 ## Chạy và kiểm thử
 

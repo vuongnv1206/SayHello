@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CoupleShell, Heading } from "@/components/couple-ui";
-import { LoginForm } from "@/components/login-form";
+import { CoupleShell, Heading } from "@/components/ui/couple-ui";
+import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = { title: "Đăng nhập · SayHello", robots: { index: false } };
 

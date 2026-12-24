@@ -18,9 +18,9 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/thie
   if (!isInviteSlug(slug)) return reply({ error: FAILURES.not_found[1] }, 404);
   if (!guestStoreReady()) return reply({ error: "Chưa bật nơi nhận hồi âm" }, 503);
   try {
-    const rows = await callGuestFunction<{ name: string; message: string; keepsake?: unknown }[]>("list_wishes", { p_slug: slug });
+    const rows = await callGuestFunction<{ name: string; message: string }[]>("list_wishes", { p_slug: slug });
     return reply({
-      wishes: rows.map((w) => (w.keepsake ? { name: w.name, message: w.message, keepsake: w.keepsake } : { name: w.name, message: w.message })),
+      wishes: rows.map((w) => ({ name: w.name, message: w.message })),
     });
   } catch (error) {
     console.error(error);
@@ -50,7 +50,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/thie
   const v = input.value;
   try {
     const outcome = v.type === "wish"
-      ? await callGuestFunction<Outcome>("submit_wish", { p_slug: slug, p_name: v.name, p_message: v.message, p_keepsake: v.keepsake ?? null })
+      ? await callGuestFunction<Outcome>("submit_wish", { p_slug: slug, p_name: v.name, p_message: v.message, p_keepsake: null })
       : await callGuestFunction<Outcome>("submit_rsvp", {
           p_slug: slug, p_guest_key: v.guestKey, p_name: v.name, p_attending: v.attending, p_guests: v.guests,
           p_side: v.side, p_events: v.events, p_note: v.note, p_wish: v.wish,

@@ -4,16 +4,13 @@
 
 ---
 
-## 1. Danh mục 42 mẫu thiệp hiện hành trong mã nguồn
+## 1. Danh mục 35 mẫu thiệp hiện hành trong mã nguồn
 
-Số 42 tính 12 mẫu gốc và 30 mục từ STANDARD_CATALOG theo cách đếm của README. Sáu phiên bản sinh thêm đưa tổng số mã lên 48, trong đó 12 mã chỉ phục vụ thiệp cũ.
+Số 35 gồm 5 mẫu gốc độc lập trong `packages/themes/` và 30 mục từ `STANDARD_CATALOG` (bao gồm `stitch`, `heritage`). Cộng thêm 5 phiên bản mở rộng (`gio-lanh-standard`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`) tạo thành **40 lựa chọn đang mở bán** trên trình tạo ([apps/web/src/lib/themes.ts](../apps/web/src/lib/themes.ts)).
 
-Sau đợt 31–33 có 36 lựa chọn tạo mới thuộc 29 chủ đề, gồm 17 Standard, 14 Premium và 5 VIP. Registry gồm 12 mẫu gốc, 6 phiên bản xuất thêm và 30 mã từ standard-kit. Danh sách activeThemeIds trong apps/web/src/lib/themes.ts quyết định mã nào được tạo mới.
+[Tiến độ](PROGRESS.md) · [Hướng dẫn tạo mẫu](THEMES.md)
 
-[Tiến độ](PROGRESS.md) · [Kiểm tra 30 lựa chọn](AUDIT-30.md) · [Kế hoạch đến 60](MOC-60.md)
-
-- **36 lựa chọn trong trình tạo** (từ 29 chủ đề): `hong-thiep-premium`, `trau-cau-premium`, `ao-dai-premium`, `hai-mien`, `phong-su-cuoi`, `tin-hy`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `dam-sen-v2`, `da-yen`.
-- **12 mẫu lưu trữ (`archived: true`)** vẫn giữ trong registry để phục vụ thiệp cũ: `gio-lanh-vip`, `thiep-noi-vip`, `den-trang`, `cuon-phim`, `tiec-duoi-tan-cay`, `cua-dong-duong`, `dam-sen`, `hop-nhan`, `khan-voan`, `son-mai`, `thap-ly`, `trau-cau`.
+- **40 lựa chọn trong trình tạo**: `stitch`, `heritage`, `hiyori-b`, `vows`, `hong-thiep-premium`, `trau-cau-premium`, `ao-dai-premium`, `hai-mien`, `phong-su-cuoi`, `tin-hy`, `le-duong-premium`, `le-duong-vip`, `thiep-noi-anh-vip`, `lich-ban`, `hoa-ep`, `so-luu-niem`, `ban-do-hen-uoc`, `buu-thiep-que-nha`, `den-trang-bac`, `ao-dai`, `hong-trang`, `le-duong`, `trang-nga`, `cuon-phim-am-ban`, `tan-cay-chang-vang`, `hong-thiep`, `linh-lan`, `tap-chi-cuoi`, `tap-chi-an-pham`, `thu-tay`, `dao-xuan`, `gio-lanh-standard`, `bien-som`, `dam-sen-v2`, `gio-lanh`, `mam-qua`, `phong-thu`, `gio-lanh-nhat-quang`, `son-mai-vip`, `da-yen`.
 
 Mọi mẫu đều hỗ trợ:
 - **3 bảng màu / chủ đề** (riêng `son-mai` có 2 bảng màu) tại `/demo/<id>/<topic>/`
@@ -21,7 +18,7 @@ Mọi mẫu đều hỗ trợ:
 - **Hiệu ứng chạm, hoa rơi & nút bật/tắt `✦`** (`touchFx`, `ambient`, `reveal`, `perform`, `dragOpen`)
 - **Bản đứng yên hoàn chỉnh** cho `?tier=lite` và `prefers-reduced-motion`
 
-### 1.1. Nhóm trong trình tạo (36 lựa chọn)
+### 1.1. Nhóm trong trình tạo (40 lựa chọn)
 
 | Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
 |---|---|---|---|---|---|
@@ -62,22 +59,8 @@ Mọi mẫu đều hỗ trợ:
 | **Sơn Mài · VIP** `son-mai-vip` | `packages/themes/son-mai` · `signature` | `420ms` | Mở tranh dưới trăng | Son và vàng | Lịch tuần, album và song ngư, phong bao, sổ ký tên. |
 | **Dạ Yến** `da-yen` | `packages/themes/thap-ly` · `signature` | `380ms` | Ánh đèn pha lê | Nhung đỏ | Chân dung, lịch lễ, bàn tiệc và thiệp ghi tên khách. |
 
-### 1.2. Nhóm lưu trữ phục vụ thiệp cũ (12 mẫu)
-
-| Mẫu (`id`) | Nguồn · Hạng | `gateMs` | Khoảnh khắc mở (`moment`) | Bảng màu / Chủ đề | Ghi chú nổi bật |
-|---|---|---|---|---|---|
-| **Ô Cửa Đông Dương** `cua-dong-duong` | `packages/themes/` · `premium` | `600ms` | Chạm để gạt then, mở hai cánh cửa | `la-sach`, `nghe-vang`, `lam-kem` | Hai cánh lá sách mở ra ban công, nắng đổi theo buổi lễ. |
-| **Đầm Sen** `dam-sen` | `packages/themes/` · `premium` | `450ms` | Đánh thức đoá sen | `som-mai`, `giay-nga`, `dem-luc` | Đầm sen sớm mai, đoá sen nở từng lớp cánh (WebGL có dự phòng tranh tĩnh). |
-| **Hộp Nhẫn Nhung** `hop-nhan` | `packages/themes/` · `signature` | `600ms` | Bật nắp hộp nhẫn | `luc-bao`, `lam-dem`, `nau-tram` | Hộp nhẫn nhung 3D bật nắp, bàn thợ kim hoàn và lời chúc. |
-| **Khăn Voan** `khan-voan` | `packages/themes/` · `signature` | `540ms` | Vén voan cưới | `ngoc-trai`, `hong-dat`, `sam-panh` | Lớp voan ren WebGL2 khép trước ảnh cưới rồi lượn sóng vén sang hai bên. |
-| **Sơn Mài** `son-mai` | `packages/themes/` · `signature` | `700ms` | Mài sơn hiện tranh | `then-vang`, `son-do` | Mài lớp sơn then/son đỏ để tranh đôi hạc vỏ trứng và tên hai người hiện dần. |
-| **Tháp Ly** `thap-ly` | `packages/themes/` · `signature` | `650ms` | Tháo nơ, rót đầy tháp ly | `vang-do`, `xanh-ruou`, `hong-dao` | Thiệp ép kim thắt nơ lụa; tháo nơ, mở cánh, rót champagne 4 tầng ly pha lê. |
-| **Trầu Cau** `trau-cau` | `packages/themes/` · `premium` | `600ms` | Chạm để mở thiệp | `ngoc-non`, `mam-dong`, `luc-kham` | Ảnh đôi trọn màn hình, dây trầu đồng mảnh mọc theo từng mục. |
-| Giờ Lành · VIP `gio-lanh-vip` | `packages/themes/gio-lanh` · `signature` | 550ms | Mở thiệp | Nắng mật, Son thắm, Đào phai | Giữ để đọc và sửa thiệp đã tạo. |
-| Thiệp Nổi VIP `thiep-noi-vip` | `standard-kit` · `signature` | 1490ms | Mở thiệp hoa | Mái Ngói, Lá Vườn, Mực lam | Giữ để đọc và sửa thiệp đã tạo. |
-| Đen Trắng `den-trang` | `standard-kit` · `basic` | 750ms | Mở khung ảnh | Bạc Ảnh, Mực Đen, Giấy Ấm | Giữ để đọc và sửa thiệp đã tạo. |
-| Cuộn Phim `cuon-phim` | `standard-kit` · `premium` | 790ms | Mở màn trập | Mực bạc, Cát biển, Mực đêm | Giữ để đọc và sửa thiệp đã tạo. |
-| Tiệc Dưới Tán Cây `tiec-duoi-tan-cay` | `standard-kit` · `premium` | 1010ms | Vén tán lá | Tán olive, Mực lam, Đồng đỏ | Giữ để đọc và sửa thiệp đã tạo. |
+| **Hiyori B** `hiyori-b` | `standard-kit` · `basic` | chuẩn | Mở cửa giấy | — | Cửa giấy, dấu son và lời mời giữa vườn hoa. |
+| **VOWS** `vows` | `standard-kit` · `basic` | chuẩn | Lật tờ báo cưới | — | Số báo cưới từ bìa lật đến dấu độc giả. |
 
 ---
 
@@ -86,4 +69,4 @@ Mọi mẫu đều hỗ trợ:
 - **Mở bìa rõ ràng:** luôn có nút `data-open`; nghi thức mở dài (`data-ritual`) bắt buộc có nút `data-skip` mở trong `<= 900ms`.
 - **Thiệp báo hỷ (`announce`):** giữ nguyên bìa, đổi lời mời thành lời báo tin, chỉ giữ lễ thành hôn (hoặc lễ vu quy), bỏ hồi âm/mừng cưới/`#sh-quick`, giữ sổ lời chúc.
 - **Tiêu chuẩn thẩm mỹ, Anti-Cringe & Rubric nghiệm thu:** xem [DESIGN.md](DESIGN.md).
-- **Quy trình kiểm thử từng mẫu:** `node tests/preview-theme.mjs <thư-mục-mẫu>` và `node --test packages/themes/<id>/test/contract.test.js`.
+- **Quy trình kiểm thử từng mẫu:** `node scripts/tools/preview-theme.mjs <thư-mục-mẫu>` và `node --test packages/themes/<id>/test/contract.test.js`.

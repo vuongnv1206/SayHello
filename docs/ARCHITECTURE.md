@@ -1,57 +1,45 @@
 # Kiến trúc · SayHello
 
-## 1. Thành phần
+## 1. Thành phần Monorepo
 
 | Thành phần | Công nghệ | Vai trò |
 |---|---|---|
-| `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu SSG (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`), quản trị (`/admin/`) và API routes |
-| `packages/engine/` | JavaScript ES module thuần | `defineTheme` / `composeInvitation`, `renderDocument`, khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra dữ liệu đầu vào, runtime trình duyệt |
-| `packages/themes/` | ESM, CSS và mỹ thuật | 12 mẫu gốc và 6 phiên bản bổ sung |
-| `packages/standard-kit/` | ESM, CSS và tài sản chung | 30 mã trên cả ba hạng |
+| `apps/web/` | Next.js `16.4.6`, React `19.3.0`, Tailwind `4.3.3`, TypeScript | Trang bộ sưu tập `/`, thiệp mẫu (`/demo/`), xem thử (`/thu/`), thiệp cặp đôi (`/t/`), ảnh OG (`/t/[slug]/anh/`), cổng cặp đôi (`/dang-nhap/`, `/tao-thiep/`, `/quan-ly/`), quản trị (`/admin/`) và API routes |
+| `packages/engine/` | JavaScript ES module thuần | `defineTheme`, `composeInvitation`, `renderDocument`, khối giao diện, hiệu ứng chuyển động & chạm, âm lịch, kiểm tra đầu vào, runtime trình duyệt (`filmstrip.js`, `lightbox.js`, `photos.js`, `services.js`) |
+| `packages/themes/` | ESM, CSS và mỹ thuật | Các mẫu thiệp độc lập (`bien-som`, `dam-sen`, `dao-xuan`, `gio-lanh`, `mam-qua`, `phong-thu`, `son-mai`, `thap-ly`) |
+| `packages/standard-kit/` | ESM, CSS và tài sản chung | Khung bố cục và các mẫu trên cả ba hạng |
 | `packages/theme-catalog.mjs` | ESM | Nguồn quét danh mục `packages/themes/*` dùng chung cho sync và test |
-| `supabase/` | PostgreSQL 17 | 6 migration; `local.mjs` chạy database thử bằng PGlite |
-| `tests/` | Node test + Playwright | `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `media-contacts.mjs`, `db.test.mjs`, `catalog.test.mjs`, `preview-theme.mjs`, `theme-review.mjs`, `e2e/` |
+| `supabase/` | PostgreSQL 17 | 8 migration; `local.mjs` chạy database thử bằng PGlite |
+| `tests/` | Node test + Playwright | Automated tests (`catalog.test.mjs`, `db.test.mjs`, `editions.test.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `media-contacts.mjs`, `smoke.mjs`, `e2e/`) |
+| `scripts/tools/` | Node + Playwright | Công cụ dev cục bộ (`preview-theme.mjs`, `theme-review.mjs`, `make-posters.mjs`, `new-theme.mjs`) |
 
-## 2. Thư mục
+## 2. Cấu trúc thư mục chính
 
 ```text
 ├── apps/web/
-│   ├── next.config.ts                            # cacheComponents, trailingSlash, transpilePackages
 │   ├── scripts/sync-engine.mjs                   # packages/* -> public/_e/ + themes.generated.ts
-│   ├── assets/fonts/                             # Be Vietnam Pro (OFL) cho ảnh xem trước next/og
 │   ├── public/
-│   │   ├── assets/music/                         # Nhạc nền (binh-minh, dao-buoc, hop-nhac)
-│   │   ├── posters/                              # Ảnh bìa từng mẫu (tests/make-posters.mjs)
+│   │   ├── assets/music/                         # Nhạc nền
+│   │   ├── posters/                              # Ảnh bìa từng mẫu (scripts/tools/make-posters.mjs)
 │   │   └── _e/                                   # Tự sinh: engine/, themes/, standard-kit/, manifest.json
 │   └── src/
-│       ├── app/
-│       │   ├── page.tsx                          # Trang chủ / (đọc themeChoices đang mở bán)
-│       │   ├── demo/[theme]/route.ts             # /demo/<mẫu>/ (nhận ?topic=)
-│       │   ├── demo/[theme]/[topic]/route.ts     # /demo/<mẫu>/<chủ đề>/ và /demo/<mẫu>/bao-hy/
-│       │   ├── thu/[theme]/route.ts              # /thu/<mẫu>/?chu=&dau=&ngay=
-│       │   ├── t/[slug]/route.ts                 # Thiệp thật của cặp đôi (+ bao-hy/, an-hoi/, cam-on/)
-│       │   ├── t/[slug]/anh/route.tsx            # Ảnh xem trước 1200×630 (Zalo/Messenger)
-│       │   ├── admin/page.tsx                    # Duyệt đơn qua API kiểm email quản trị
-│       │   ├── dang-nhap/                        # Đăng nhập Magic Link & /dang-nhap/xac-nhan/
-│       │   ├── tao-thiep/page.tsx                # Trình tạo và sửa thiệp (/tao-thiep/?sua=<slug>)
-│       │   ├── quan-ly/                          # Danh sách thiệp & /quan-ly/[slug]/
-│       │   └── api/
-│       │       ├── dang-nhap/, dang-xuat/        # Magic Link, đặt/xoá cookie phiên httpOnly
-│       │       ├── cua-toi/thiep/                # CRUD thiệp, anh/, danh-sach/, khach/, hoi-am/ (CSV), loi-chuc/
-│       │       ├── xem-thu/route.ts              # POST dựng HTML xem trước tức thì (không ghi DB)
-│       │       └── thiep/[slug]/route.ts         # Nhận hồi âm (POST), lời chúc (GET) và /anh/[id]/
-│       ├── components/                           # showcase, gallery, live-preview, couple-ui, couple-styles, login-form, confirm-login, invite-list, invite-editor, guest-view, share-links
-│       └── lib/                                  # auth, couple, card-page, guest-data, guest-store, guests, share, api, payment, theme-types, themes, themes.generated (tự sinh)
+│       ├── app/                                  # App Router pages & API routes
+│       ├── components/
+│       │   ├── ui/                               # date-picker, form-controls, theme-toggle, couple-ui
+│       │   ├── layout/                           # site-header
+│       │   ├── showcase/                         # gallery, gallery-filters, theme-card, compare-dialog, try-names, phone-preview, effects-showcase
+│       │   ├── editor/                           # invite-editor, use-invite-draft, live-preview, sections/*, photos/*
+│       │   ├── manage/                           # invite-list, invite-card, guest-view, rsvp-summary, wish-moderation, share-links, card-kinds-links, admin-orders
+│       │   └── auth/                             # login-form, confirm-login
+│       └── lib/                                  # auth, couple, card-page, guest-data, guest-store, guests, share, api, payment, photos, theme-types, themes, themes.generated
 ├── packages/
-│   ├── engine/src/                               # index, define-theme, render, model, blocks, date, lunar, voice, tier, ambient, reveal, perform, gesture, hover, touch, foil, light, canh-cuon, handoff, guest-input, invite-input, html, base.css, client/
-│   ├── engine/test/                              # Bộ test Node cho engine và mọi mẫu
-│   ├── standard-kit/                             # Bố cục và thành phần dùng chung cho ba hạng
-│   ├── themes/<id>/                              # 12 mẫu gốc (theme.js, theme.css, demo.json, images/, art/, test/contract.test.js)
-│   └── theme-catalog.mjs                         # Hàm listThemeSources()
-├── packages/shared-photos.mjs                    # URL tranh demo dùng chung
-├── supabase/migrations/                          # 6 migration SQL + local.mjs (PGlite)
-├── tests/                                        # Các bộ kiểm thử và công cụ duyệt mẫu
-└── docs/                                         # 8 tệp tài liệu chuẩn
+│   ├── engine/src/                               # Core + client/ (runtime, photos, filmstrip, lightbox, services, backend, stage3d, lib, loi-noi)
+│   ├── standard-kit/src/                         # layouts/, editions/, relief/, catalog.js, collection.js, index.js
+│   └── themes/                                   # Mẫu độc lập
+├── supabase/migrations/                          # 8 migration SQL + local.mjs (PGlite)
+├── tests/                                        # Automated tests
+├── scripts/tools/                                # Công cụ dev & chụp review
+└── docs/                                         # Tài liệu chuẩn & thư mục nghiên cứu
 ```
 
 ## 3. Luồng dựng trang & Đồng bộ
@@ -59,20 +47,16 @@
 ### 3.1 Đồng bộ (`apps/web/scripts/sync-engine.mjs`)
 Chạy tự động ở `predev` và `prebuild`:
 1. Chép `packages/engine/src/` vào `apps/web/public/_e/engine/` và `packages/standard-kit/{src,assets}` vào `public/_e/standard-kit/`.
-2. Đọc 12 mẫu từ `listThemeSources()`, thêm 6 phiên bản của Giờ Lành, Sơn Mài, Đầm Sen và Tháp Ly, rồi nạp 30 mã từ `STANDARD_CATALOG`.
-3. Chặn đồng bộ nếu thiếu `theme.tier` (`basic` | `premium` | `signature`).
+2. Quét `packages/themes/*`, nạp các phiên bản mở bán và danh mục `STANDARD_CATALOG`.
+3. Chặn đồng bộ nếu mẫu thiếu `theme.tier` (`basic` | `premium` | `signature`).
 4. Sinh `public/_e/manifest.json` và `src/lib/themes.generated.ts`.
 
-### 3.2 Quản lý danh mục mở bán (`apps/web/src/lib/themes.ts`)
-- `THEMES` và `THEME_LIST` chứa 48 mã, bao gồm các phiên bản để mở thiệp cũ.
-- `themeChoices` sắp xếp theo `activeThemeIds` và đánh dấu `archived: true` cho 12 mã còn lại. Có 36 lựa chọn tạo mới thuộc 29 chủ đề, gồm 17 Standard, 14 Premium và 5 VIP. Xem [danh mục](TEMPLATES-AND-TOPICS.md).
-
-### 3.3 Dựng HTML (`packages/engine/src/render.js`) & Runtime (`client/runtime.js`)
+### 3.2 Dựng HTML (`packages/engine/src/render.js`) & Runtime (`client/runtime.js`)
 1. Route gọi `renderDocument(theme, data, { assetBase, topic })`; dữ liệu cặp đôi đi qua `parseInvitationInput()` (`content <= 9800` byte UTF-8) và `buildInviteData()`.
 2. Chủ đề chọn theo `opts.topic` -> `invite.topic` -> `invite.palette` -> `theme.defaultTopic` -> `topics[0]`.
-3. `boot(theme)` điền tên khách (`?k=`), lọc nhóm khách (`?n=`), gắn nhạc, biểu mẫu (`services.js`), nút `✦`, chọn mức chuyển động theo FPS/`?tier=`/`prefers-reduced-motion`, nạp thư viện nặng sau mở bìa qua `ctx.lib()`.
+3. `boot(theme)` điền tên khách (`?k=`), lọc nhóm khách (`?n=`), gắn nhạc, biểu mẫu (`services.js`), nút `✦`, album (`photos.js` -> `filmstrip.js` + `lightbox.js`), chọn mức chuyển động theo FPS/`?tier=`/`prefers-reduced-motion`.
 
-### 3.4 Hồi âm, Ảnh riêng, Danh sách khách & Giá
+### 3.3 Hồi âm, Ảnh riêng, Danh sách khách & Giá
 - **Hồi âm & Lời chúc:** `form[data-sh]` -> `client/backend.js` -> `/api/thiep/<slug>/` -> `parseGuestInput()` -> RPC `submit_rsvp` / `submit_wish` / `list_wishes`.
 - **Ảnh riêng (`wedding-photos`):** bucket riêng tư, metadata ở `invitation_photos`; API chủ thiệp `GET/POST/DELETE /api/cua-toi/thiep/[slug]/anh/`, đọc qua `/api/thiep/[slug]/anh/[id]/` (`no-store`). Ảnh bị thay/xoá vào hàng đợi `photo_cleanup` và dọn lại bằng `npm run photos:gc`.
 - **Danh sách gửi khách:** lưu bảng `invitation_contacts` (tối đa 100 KB UTF-8), API `GET/PUT /api/cua-toi/thiep/[slug]/danh-sach/`, có `revision` chống ghi đè (`409`).

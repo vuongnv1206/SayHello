@@ -22,7 +22,7 @@ const child = spawn(process.execPath, [NEXT, 'start', '-p', '3300'], { cwd: WEB,
 let browser, log = '', passed = 0;
 child.stderr.on('data', s => { log += s; });
 const step = async (name, fn) => { await fn(); passed++; console.log(`✓ ${name}`); };
-const form = (theme = 'hop-nhan', published = false) => ({ slug: 'anh-rieng', theme, palette: '', groom: 'Minh', bride: 'Trúc', published,
+const form = (theme = 'da-yen', published = false) => ({ slug: 'anh-rieng', theme, palette: '', groom: 'Minh', bride: 'Trúc', published,
   events: [{ title: 'Lễ thành hôn', date: '2027-10-24T09:00', venue: 'Tư gia' }], main: 0, accounts: [] });
 async function login(ctx, email) {
   assert.equal((await ctx.request.post(`${BASE}/api/dang-nhap/`, { headers, data: { email } })).status(), 200);
@@ -60,23 +60,6 @@ try {
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: '<svg/>' })).status(), 400);
     assert.equal((await owner.request.post(`${photos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: Buffer.alloc(4 * 1024 * 1024 + 1) })).status(), 413);
   });
-  await step('tách nền AI 1 chạm: lưu cutout WebP alpha, chặn chủ khác và kiểm quota', async () => {
-    const aiSlug = 'ai-tach-nen';
-    assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers, data: form('hop-nhan', true) && { ...form('hop-nhan', true), slug: aiSlug } })).status(), 201);
-    const aiPhotos = `${BASE}/api/cua-toi/thiep/${aiSlug}/anh/`;
-    const aiCutout = `${aiPhotos}tach-nen/`;
-    assert.equal((await owner.request.post(`${aiPhotos}?slot=hero`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image })).status(), 201);
-    assert.equal((await other.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } })).status(), 404);
-    assert.equal((await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'album-1' } })).status(), 400);
-    for (let i = 0; i < 5; i++) {
-      const res = await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } });
-      assert.equal(res.status(), 201, await res.text());
-      const body = await res.json();
-      assert.equal(body.photo.slot, 'hero-cutout');
-    }
-    assert.equal((await owner.request.post(aiCutout, { headers, data: { sourceSlot: 'hero' } })).status(), 429);
-    assert.equal((await owner.request.delete(`${BASE}/api/cua-toi/thiep/${aiSlug}/`, { headers, data: { confirm: aiSlug } })).status(), 200);
-  });
   await step('biên payload: 100000 byte có escape và UTF-8; xoá ảnh qua UI với slug 64 ký tự', async () => {
     const slug = 'a'.repeat(64);
     assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers, data: { ...form(), slug } })).status(), 201);
@@ -95,7 +78,7 @@ try {
     assert.equal((await owner.request.put(`${api}/danh-sach/`, { headers, data: { text: 'a'.repeat(220001), revision } })).status(), 413);
     assert.equal((await (await owner.request.get(`${api}/danh-sach/`)).json()).revision, revision);
 
-    const r = await owner.request.post(`${api}/anh/?slot=groom-cutout`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image });
+    const r = await owner.request.post(`${api}/anh/?slot=groom`, { headers: { Origin: BASE, 'Content-Type': 'image/png' }, data: image });
     assert.equal(r.status(), 201, await r.text());
     const longPhoto = (await r.json()).photo;
     // URL không thuộc hợp đồng DELETE; mô phỏng URL hiển thị dài để bắt việc UI gửi cả object.
@@ -107,9 +90,8 @@ try {
       await route.fulfill({ response, json: data });
     });
     await page.goto(`${BASE}/tao-thiep/?sua=${slug}`);
-    await page.getByText('Ảnh tách nền (không bắt buộc)', { exact: true }).click();
     const removed = page.waitForResponse(response => response.url() === `${api}/anh/` && response.request().method() === 'DELETE');
-    await page.getByRole('button', { name: 'Gỡ chú rể tách nền', exact: true }).click();
+    await page.getByRole('button', { name: 'Gỡ ảnh chú rể', exact: true }).click();
     const response = await removed;
     assert.deepEqual(response.request().postDataJSON(), { slot: longPhoto.slot, id: longPhoto.id });
     assert.equal(response.status(), 200, await response.text());
@@ -217,7 +199,7 @@ try {
       assert.equal((await order.json()).amount, theme.tier === 'signature' ? 799000 : theme.tier === 'premium' ? 499000 : 299000, id);
     }
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 200);
-    assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('hop-nhan', false) })).status(), 200);
+    assert.equal((await owner.request.put(`${BASE}/api/cua-toi/thiep/anh-rieng/`, { headers, data: form('da-yen', false) })).status(), 200);
     assert.equal((await guest.request.get(`${BASE}${photo.url}`)).status(), 404);
   });
   await step('lời cảm ơn Giờ Lành và sổ chúc dùng đúng tên/thứ tự, kể cả tên chứa ký tự HTML', async () => {
@@ -253,12 +235,12 @@ try {
     assert.equal((await owner.request.delete(photos, { headers, data: { slot: photo.slot, id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' } })).status(), 409);
     assert.equal((await owner.request.delete(photos, { headers, data: photo })).status(), 200);
     assert.equal((await db.query('select * from public._local_objects')).rows.length, 0);
-    assert.equal((await post('hero-cutout')).status(), 201);
-    const cutout = (await (await owner.request.get(photos)).json()).photos[0];
+    assert.equal((await post('groom')).status(), 201);
+    const groomPhoto = (await (await owner.request.get(photos)).json()).photos[0];
     const html = await (await owner.request.get(`${BASE}/t/anh-rieng/`)).text();
-    assert.match(html, new RegExp(cutout.id));
+    assert.match(html, new RegExp(groomPhoto.id));
     // Mô phỏng metadata đã xoá nhưng lần dọn Storage trước bị gián đoạn.
-    await db.query('delete from public.invitation_photos where id = $1', [cutout.id]);
+    await db.query('delete from public.invitation_photos where id = $1', [groomPhoto.id]);
     assert.equal((await db.query('select * from public._local_objects')).rows.length, 1);
     const cleanup = spawn(process.execPath, ['apps/web/scripts/cleanup-photos.mjs'], { stdio: ['ignore', 'pipe', 'pipe'], env: {
       ...process.env, SUPABASE_URL: `http://127.0.0.1:${gateway.address().port}`, SUPABASE_SECRET_KEY: LOCAL_KEY,

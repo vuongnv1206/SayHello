@@ -4,26 +4,22 @@ import { callGuestFunction } from "@/lib/guest-store";
 
 export type Photo = { slot: string; id: string; object_key: string };
 export const photoUrl = (slug: string, id: string) => `/api/thiep/${slug}/anh/${id}/`;
-export const validPhotoSlot = (slot: string) => /^(hero|groom|bride)(-cutout)?$|^album-[1-8]$|^library-[a-f0-9-]{36}$/.test(slot);
+export const validPhotoSlot = (slot: string) => /^(hero|groom|bride)$|^album-[1-8]$|^library-[a-f0-9-]{36}$/.test(slot);
 export const listPhotos = (slug: string, owner: string | null) =>
   callGuestFunction<Photo[] | null>("get_photos", { p_owner: owner, p_slug: slug });
 
 // Khi có ảnh riêng, mọi khung đều dùng ảnh riêng thay vì lẫn ảnh minh hoạ của mẫu.
 export function withPhotos<T extends object>(demo: T, slug: string, photos: Photo[]) {
   if (!photos.length) return demo;
-  const plain = photos.filter((p) => !p.slot.endsWith("-cutout"));
-  const originals = plain.length ? plain : photos;
   const urls = Object.fromEntries(photos.map((p) => [p.slot, photoUrl(slug, p.id)]));
-  const frames = originals.filter(p => p.slot.startsWith("album-")).sort((a,b) => a.slot.localeCompare(b.slot));
+  const frames = photos.filter(p => p.slot.startsWith("album-")).sort((a,b) => a.slot.localeCompare(b.slot));
   const album = frames.map(p => photoUrl(slug, p.id));
-  const fallback = urls.hero || album[0] || photoUrl(slug, originals[0].id);
+  const fallback = urls.hero || album[0] || photoUrl(slug, photos[0].id);
   return { ...demo, images: {
     hero: urls.hero || fallback, groom: urls.groom || fallback, bride: urls.bride || fallback,
     couple: urls.hero || fallback, preview: urls.hero || fallback, thanks: album.at(-1) || fallback,
-    cutout: urls["hero-cutout"] || "",
     albumSlots: frames.map(p => p.slot),
-    album: album.length ? album : originals.map((p) => photoUrl(slug, p.id)),
-    cutouts: Object.fromEntries(["hero", "groom", "bride"].filter((s) => urls[`${s}-cutout`]).map((s) => [s, urls[`${s}-cutout`]])),
+    album: album.length ? album : photos.map((p) => photoUrl(slug, p.id)),
   } };
 }
 
@@ -55,6 +51,7 @@ export const readLayout = (slug:string, owner:string|null, theme:string) =>
 
 export async function photoData<T extends object>(demo:T,slug:string,owner:string|null,theme:string) {
   const [photos,record] = await Promise.all([listPhotos(slug,owner),readLayout(slug,owner,theme)]);
+  if (["vows","hiyori-b"].includes(theme) && !photos?.length) return {...demo,images:{personal:true,album:[]}};
   if (!photos) return demo;
   if (!record?.data && !photos.some(p=>p.slot.startsWith("library-"))) return withPhotos(demo,slug,photos);
   const layout:PhotoLayout = arrange(photos,record?.data);
@@ -62,13 +59,9 @@ export async function photoData<T extends object>(demo:T,slug:string,owner:strin
   const url = (id?:string) => id && byId.has(id) ? photoUrl(slug,id) : "";
   const album = layout.order.map(url);
   const hero = url(layout.roles.hero) || album[0] || "";
-  const cutouts = Object.fromEntries(["hero","bride","groom"].map(role=>{
-    const cut = photos.find(p=>p.slot===role+"-cutout");
-    return [role, byId.get(layout.roles[role])?.slot===role ? url(cut?.id) : ""];
-  }));
   return {...demo, images:{
     hero,couple:hero,preview:hero,bride:url(layout.roles.bride),groom:url(layout.roles.groom),
-    thanks:url(layout.roles.thanks)||album.at(-1)||hero,album,cutouts,cutout:cutouts.hero,
+    thanks:url(layout.roles.thanks)||album.at(-1)||hero,album,
     albumSlots:layout.order.map(id=>byId.get(id)?.slot), personal:true,
     focus:Object.fromEntries(Object.entries(layout.focus).filter(([id])=>byId.has(id)).map(([id,y])=>[url(id),y]))
   }};
