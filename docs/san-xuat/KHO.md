@@ -4,11 +4,17 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 ## Album
 
+- [VOWS · nhịp bốn ảnh](../../packages/themes/vows/README.md). [CSS](../../packages/themes/vows/basic/theme.css) và [cách chia ảnh](../../packages/themes/vows/basic/theme.js). Xitie dùng hai ảnh lệch hàng, một ảnh giữa rồi một ảnh ngang tràn trang. Trên điện thoại cho khung hai và ba chồng mép. Dùng hai cột minmax(0,…) để khung 100vw không kéo giãn các cột. Khung cắt ảnh có thêm 14% chiều cao cho chuyển động theo cuộn. Trình duyệt thiếu view timeline, lite hoặc tắt hiệu ứng giữ ảnh đứng. Mở ảnh gốc qua lightbox chung. Thử một ảnh, album lẻ, nhóm bốn và ảnh ngang. Ảnh người có thể cần đổi vị trí nếu khuôn mặt sát mép.
+- [Thước năm VOWS](../../packages/themes/vows/basic/theme.js). Chọn ảnh theo số thứ tự trong album. Bìa và ảnh kết được ưu tiên, sau đó tới mốc đầu tiên chọn ảnh, phần còn lại vào album. Năm đang đọc nằm giữa thanh cuộn khi đủ chỗ. Ở 320 px cần thử sáu mốc, ảnh lặp và mốc không ảnh. Đổi thứ tự album phải kiểm lại chỉ số.
+
 - [Mộc Bản](../thu-vien-thiep/MAU-DA-UNG.md) · Đã quan sát, chưa tích hợp. Quạt để lộ từng phần ảnh cho phép chọn trực tiếp. Một ảnh bỏ quạt. Cần thử cách chọn ảnh khuất và trả focus sau khi đóng.
 
 - [Exhibit](../../packages/themes/exhibit/README.md) · Đã thử Chrome. Với album dài, phân ảnh dư theo mốc chuyện, giữ tám ảnh trở lên trên tường khi đủ dữ liệu. Hai khung lớn rồi một cặp lệch trục, ảnh lẻ cuối chiếm cả hàng. Dùng bố cục editorial với lightbox của engine, kiểm bằng cách mở ảnh trong cặp, đóng và kiểm tra focus. Không tự gán ký ức bằng chữ cho ảnh khách.
 
 ## Mở thiệp và tương tác
+
+- [Lật giấy VOWS](../../packages/standard-kit/src/helpers.js) · turnPaper nhận mặt giấy tĩnh và ngữ cảnh. [Nguồn và mẫu thử](../../packages/themes/vows/README.md). Chia theo chiều ngang thành 10 dải dọc, tính góc và điểm nối theo thời gian, dọn lớp tạm sau 820 ms. Chỉ dùng với nội dung trang trí không có ID hay biểu mẫu. Thay số dải và thời lượng cùng gateMs. Chạm, vuốt hoặc cuộn để mở. Bỏ qua, lite, giảm chuyển động và ✦ tắt thì mở trực tiếp. Đã xem Chrome desktop và mô phỏng điện thoại, còn đo máy yếu.
+- [Thiệp giấy và liên hệ](../../packages/standard-kit/src/helpers.js) · tách paperChoice, mountPaperChoice và contacts từ Exhibit để dùng lại tại VOWS. Sự lựa chọn được ghi vào ghi chú hồi âm, cần chừa chỗ cho phần này. Kiểm FormData mà không gửi thật. Chỉ hiện liên kết điện thoại hoặc HTTPS theo danh sách cho phép. Không đưa thông tin liên hệ mặc định vào thiệp khách.
 
 - [Botanical · Paperless Post 48839](../../packages/themes/botanical-pressed-wildflower/README.md) · [Mã](../../packages/themes/botanical-pressed-wildflower/basic/stationery.js). Để cùng một tờ thiệp trong thân trang, chỉ dùng lớp mở để nhận chạm. Phong bì tách nắp, lót và túi để giấy đi ra trước khi xoay. Có thể thay màu giấy, hình in, góc xoay và thời gian. Khi giảm chuyển động hoặc bỏ qua, dừng hẹn giờ và giữ mặt thiệp đứng yên. Thử phát lại ở cả ba cỡ Chrome.
 - [Hộp hồi âm dùng chung](../../packages/standard-kit/src/helpers.js) · bindReplyDialog từ Exhibit, áp dụng thêm ở Botanical. Nút có data-answer chọn radio rồi đưa cùng form vào dialog. Đóng trả về vị trí cũ. Thử nhập tên, đóng, đổi lựa chọn và kiểm tên còn nguyên. Chưa thử gửi thật.

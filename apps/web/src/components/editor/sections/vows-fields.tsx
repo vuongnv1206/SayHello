@@ -1,6 +1,6 @@
 import {card,field,label,ghost} from "@/components/ui/couple-styles";
 
-type Memory = {date:string; title:string; text:string};
+type Memory = {photo?:number; date:string; title:string; text:string};
 export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; privateNote:string; program?:string; tips?:string; deadline?:string; contacts?:string; paperInvite?:boolean; stays?:string; travel?:string};
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
@@ -18,7 +18,7 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
         <textarea className={field} rows={3} placeholder="Xe đưa đón | Xe khởi hành lúc 16 giờ" value={value.travel||""} onChange={e=>set({travel:e.target.value})}/>
       </label>
     </>}
-    {(hiyori||exhibit)&&<>
+    {!botanical&&<>
       <label className={label+" mt-5 block"}>Sau giờ lễ chính, mỗi dòng một hoạt động (tối đa 12 dòng)
         <textarea className={field} rows={4} placeholder="18:30 | Khai tiệc | Dùng bữa tại sảnh" value={value.program||""} onChange={e=>set({program:e.target.value})}/>
       </label>
@@ -29,7 +29,7 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
         <input className={field} maxLength={150} value={value.deadline||""} onChange={e=>set({deadline:e.target.value})}/>
       </label>
     </>}
-    {exhibit&&<>
+    {!botanical&&!hiyori&&<>
       <label className="mt-4 flex items-center gap-2">
         <input type="checkbox" checked={!!value.paperInvite} onChange={e=>set({paperInvite:e.target.checked})}/>
         Hỏi khách có muốn nhận thiệp giấy khi hồi âm
@@ -48,6 +48,9 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
       <label className={label}>Tiêu đề
         <input className={field} maxLength={64} value={row.title} onChange={e=>memory(i,{title:e.target.value})}/>
       </label>
+      {!hiyori&&!exhibit&&!botanical&&<label className={label}>Chuyển ảnh số mấy từ album vào mốc này? (tùy chọn)
+        <input className={field} type="number" min={1} step={1} placeholder="Ví dụ 2 là ảnh thứ hai" value={row.photo??""} onChange={e=>memory(i,{photo:e.target.value?Number(e.target.value):undefined})}/>
+      </label>}
       <label className={label}>Kỷ niệm
         <textarea className={field} rows={3} maxLength={300} value={row.text} onChange={e=>memory(i,{text:e.target.value})}/>
       </label>

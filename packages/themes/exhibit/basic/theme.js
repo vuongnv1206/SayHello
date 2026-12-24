@@ -1,7 +1,7 @@
 import {defineTheme,html,br,parts,countdown,reveal,pinGallery} from '@sayhello/engine';
-import {bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
+import {contacts,mountPaperChoice,paperChoice,bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
-import {contacts,mountPaperChoice,schedule,tips,note,mountNote} from './visit.js';
+import {schedule,tips,note,mountNote} from './visit.js';
 
 export function photographs(c) {
   const seen=new Set();
@@ -217,13 +217,7 @@ function mountGallery(el,c) {
 function reply(c) {
   return html`<header>
     <h2>Xác nhận tham dự</h2>
-    ${c.data.paperInvite?html`<template data-paper-choice>
-      <fieldset class="sh-choice ex-paper-choice">
-        <legend>Bạn muốn nhận thiệp giấy không?</legend>
-        <label><input type="radio" name="paper" value="Có"><span>Có, gửi mình nhé</span></label>
-        <label><input type="radio" name="paper" value="Không"><span>Không cần</span></label>
-      </fieldset>
-    </template>`:''}
+    ${paperChoice(c)}
     ${c.data.deadline?html`<p>${c.data.deadline}</p>`:''}
   </header>${renderRsvpBlock(c,'ex')}`;
 }

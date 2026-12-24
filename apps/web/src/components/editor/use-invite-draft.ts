@@ -165,7 +165,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
-    const hasInput = Boolean((["vows", "hiyori-b", "exhibit", "botanical-pressed-wildflower"].includes(theme) && (vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
+    const hasInput = Boolean((["vows", "hiyori-b", "exhibit", "botanical-pressed-wildflower"].includes(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
     if (!hasInput) return;
     const timer = window.setTimeout(() => {
       try {

@@ -60,33 +60,3 @@ export function mountNote(el,c) {
   c.on('motion',({motion})=>{if(motion==='lite')show();});
   canvas.hidden=open.hidden=false;
 }
-
-// Keep the shared form and its delivery contract. Reserve space in the existing note.
-export function mountPaperChoice(el) {
-  const template=el.querySelector('[data-paper-choice]');
-  const form=el.querySelector('form[data-sh=rsvp]');
-  if(!template || !form || form.classList.contains('is-closed')) return;
-  form.querySelector('.sh-choice').after(template.content);
-  if(form.elements.note) form.elements.note.maxLength=140;
-  form.addEventListener('formdata',({formData})=>{
-    const choice=formData.get('paper');
-    if(choice) formData.set('note',('Thiệp giấy: '+choice+'. '+(formData.get('note')||'')).trim());
-  });
-}
-
-export function contacts(c) {
-  const links=String(c.data.contacts||'').split('\n').map(row=>{
-    const [name,value]=row.split('|').map(x=>x.trim());
-    if(!value || !name) return '';
-    const number=value.replace(/[ ().-]/g,'');
-    if(/^\+?\d{8,15}$/.test(number)) return html`<a href="tel:${number}">${name} · ${value}</a>`;
-    try {
-      const u=new URL(value);
-      if(u.protocol==='https:' && !u.username && !u.password && ['facebook.com','instagram.com','zalo.me'].includes(u.hostname.replace(/^www\./,''))) {
-        return html`<a href="${u.href}" rel="noopener noreferrer" target="_blank">${name} ↗</a>`;
-      }
-    } catch { /* Invalid links have no destination. */ }
-    return '';
-  }).filter(Boolean);
-  return links.length?html`<nav class="ex-contacts" aria-label="Liên hệ">${links}</nav>`:'';
-}

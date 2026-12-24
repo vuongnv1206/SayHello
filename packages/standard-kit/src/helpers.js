@@ -207,3 +207,82 @@ export function bindReplyDialog(el,c,choices) {
     dialog.showModal();
   });
 }
+
+// Keep the shared form and its delivery contract. Reserve space in the existing note.
+export function mountPaperChoice(el) {
+  const template=el.querySelector('[data-paper-choice]');
+  const form=el.querySelector('form[data-sh=rsvp]');
+  if(!template || !form || form.classList.contains('is-closed')) return;
+  form.querySelector('.sh-choice').after(template.content);
+  if(form.elements.note) form.elements.note.maxLength=140;
+  form.addEventListener('formdata',({formData})=>{
+    const choice=formData.get('paper');
+    if(choice) formData.set('note',('Thiệp giấy: '+choice+'. '+(formData.get('note')||'')).trim());
+  });
+}
+
+export function contacts(c,cls='ex') {
+  const links=String(c.data.contacts||'').split('\n').map(row=>{
+    const [name,value]=row.split('|').map(x=>x.trim());
+    if(!value || !name) return '';
+    const number=value.replace(/[ ().-]/g,'');
+    if(/^\+?\d{8,15}$/.test(number)) return html`<a href="tel:${number}">${name} · ${value}</a>`;
+    try {
+      const u=new URL(value);
+      if(u.protocol==='https:' && !u.username && !u.password && ['facebook.com','instagram.com','zalo.me'].includes(u.hostname.replace(/^www\./,''))) {
+        return html`<a href="${u.href}" rel="noopener noreferrer" target="_blank">${name} ↗</a>`;
+      }
+    } catch { /* Invalid links have no destination. */ }
+    return '';
+  }).filter(Boolean);
+  return links.length?html`<nav class="${cls}-contacts" aria-label="Liên hệ">${links}</nav>`:'';
+}
+
+export function paperChoice(c,cls='ex') {
+  return c.data.paperInvite?html`<template data-paper-choice>
+      <fieldset class="sh-choice ${cls}-paper-choice">
+        <legend>Bạn muốn nhận thiệp giấy không?</legend>
+        <label><input type="radio" name="paper" value="Có"><span>Có, gửi mình nhé</span></label>
+        <label><input type="radio" name="paper" value="Không"><span>Không cần</span></label>
+      </fieldset>
+    </template>`:'';
+}
+
+// A single decorative sheet, without form controls or IDs. Sample a continuous
+// curve so neighbouring strips meet at the same point throughout the turn.
+export function turnPaper(sheet,ctx,{duration=820,count=10}={}){
+  const host=sheet.parentElement;
+  if(ctx.reduced||ctx.effectsOff||!sheet.animate||host.hidden)return;
+  const width=host.clientWidth,step=width/count;
+  if(!width)return;
+  const layer=document.createElement('div');
+  layer.setAttribute('aria-hidden','true');
+  layer.inert=true;
+  layer.style.cssText='position:absolute;inset:0;overflow:hidden;perspective:'+Math.max(width*1.6,950)+'px;perspective-origin:0 50%';
+  const frames=Array.from({length:count},()=>[]);
+  for(let f=0;f<=32;f++){
+    const t=f/32,progress=t*t*(3-2*t);
+    let x=0,z=0;
+    frames.forEach((track,i)=>{
+      const u=(i+.5)/count;
+      const angle=Math.PI*(.68*progress+.19*(u-.5)*Math.sin(Math.PI*t));
+      track.push({
+        transform:'translate3d('+x+'px,0,'+z+'px) rotateY('+(-angle)+'rad)'
+      });
+      x+=step*Math.cos(angle);
+      z+=step*Math.sin(angle);
+    });
+  }
+  frames.forEach((track,i)=>{
+    const strip=document.createElement('div');
+    strip.style.cssText='position:absolute;inset:0 auto 0 0;overflow:hidden;transform-origin:left center;width:'+(step+1)+'px;backface-visibility:hidden';
+    const face=sheet.cloneNode(true);
+    face.style.cssText='transition:none;transform:none;box-shadow:none;width:'+width+'px;left:'+(-step*i)+'px';
+    strip.append(face);
+    layer.append(strip);
+    strip.animate(track,{duration,fill:'both'});
+  });
+  host.append(layer);
+  sheet.style.visibility='hidden';
+  layer.animate([{opacity:1,filter:'brightness(1)'},{opacity:1,filter:'brightness(.78)',offset:.7},{opacity:0,filter:'brightness(.75)'}],{duration,fill:'both'}).onfinish=()=>layer.remove();
+}

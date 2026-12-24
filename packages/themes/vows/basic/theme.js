@@ -1,11 +1,37 @@
 import {bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
-import {ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
+import {turnPaper,contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const two=n=>String(n).padStart(2,'0');
 const date=c=>parts(c.main?.date||c.date);
 const issue=c=>date(c)?date(c).y+'.'+two(date(c).mo):'';
 const front=c=>c.img('hero')||c.img('thanks');
-const album=c=>[...new Set(c.album)].filter(src=>src!==front(c));
+const endSrc=c=>c.data.images?.thanks && c.img('thanks')!==front(c)?c.img('thanks'):'';
+// Use explicit, one-based album positions. A photo belongs to its first placement.
+export function spread(c){
+  const available=new Set(c.album.filter(src=>src && src!==front(c) && src!==endSrc(c)));
+  const portraits=new Map();
+  stories(c).forEach((row,i)=>{
+    const src=c.album[row.photo-1];
+    if(available.delete(src)) portraits.set(i,src);
+  });
+  return {album:[...available],portraits};
+}
+const album=c=>spread(c).album;
+function rows(value){
+  return (value||'').split('\n').filter(Boolean).map(line=>{
+    const [label,...text]=line.split('|').map(x=>x.trim());
+    return html`<p class="v-row">${text.length?html`<strong>${label}</strong>`:''}${text.length?text.join(' · '):label}</p>`;
+  });
+}
+function dates(c){
+  const byDate=new Map();
+  c.events.forEach((e,i)=>{
+    const key=String(e.date||'').slice(0,10);
+    if(!byDate.has(key)) byDate.set(key,{date:e.date,ids:[]});
+    byDate.get(key).ids.push(i);
+  });
+  return [...byDate.values()].map(({date,ids})=>html`<div data-evs="${ids.join(' ')}"><h3 class="day-line">${ngayDu(parts(date))}</h3>${calendar(c,{date})}</div>`);
+}
 const mast=()=>html`<div class="mast"><small>THE WEDDING ISSUE</small><strong>VOWS</strong></div>`;
 const fern=(type=0)=>html`<svg class="sprig s${type}" viewBox="0 0 140 66" aria-hidden="true">
   <path d="M3 61Q55 29 136 16" fill="none" stroke="currentColor"/>
@@ -24,7 +50,7 @@ const floret=(tint)=>html`<svg class="floret" viewBox="0 0 100 65" aria-hidden="
 const botanical=i=>i===0||i===3?fern(i%2):floret(({1:'#c6ad78',2:'#ce8936',4:'#9fa6bf'})[i]);
 const stories=c=>c.story.filter(x=>x?.text||x?.title);
 function year(x){return String(x.date||x.year||'').match(/\d{4}/)?.[0]||''}
-const endSrc=c=>c.data.images?.thanks?c.img('thanks'):front(c);
+
 function scratch(el,ctx){
   const canvas=el.querySelector('canvas');
   if(!canvas)return;
@@ -34,22 +60,23 @@ function scratch(el,ctx){
     el.querySelector('.unseal').hidden=true;
   };
   el.querySelector('.unseal').onclick=reveal;
-  if(ctx.reduced){reveal();return}
+  if(ctx.reduced||ctx.effectsOff){reveal();return}
+  ctx.on('effects',({on})=>{if(!on)reveal();});
+  ctx.on('motion',({motion})=>{if(motion==='lite')reveal();});
   const g=canvas.getContext('2d');
   if(!g){reveal();return}
-  const wash=g.createLinearGradient(0,0,600,300);
+  const width=canvas.width=Math.max(600,Math.round(canvas.clientWidth*2));
+  const height=canvas.height=Math.max(300,Math.round(canvas.clientHeight*2));
+  const wash=g.createLinearGradient(0,0,width,height);
   wash.addColorStop(0,'#d4bf9e');
   wash.addColorStop(.5,'#f4e7ce');
   wash.addColorStop(1,'#d3bea0');
-  g.fillStyle=wash;g.fillRect(0,0,600,300);
-  g.fillStyle='#433c2e';g.textAlign='center';g.font='31px Georgia';
-  g.fillText('Chà nhẹ để đọc thư',300,201);
-  g.fillStyle='#344936';g.beginPath();g.arc(300,94,47,0,Math.PI*2);g.fill();
-  g.strokeStyle='#baa780';g.beginPath();g.arc(300,94,41,0,Math.PI*2);g.stroke();
-  g.fillStyle='#eee4c9';g.font='italic 48px Georgia';g.fillText('V',300,110);
+  g.fillStyle=wash;g.fillRect(0,0,width,height);
+  g.fillStyle='#433c2e';g.textAlign='center';g.font='34px Georgia';
+  g.fillText('Chà nhẹ để đọc thư',width/2,height/2+12);
   bindScratch(canvas,g,reveal);
 }
-const stamp=(el)=>{
+const stamp=(el,ctx)=>{
   let selected=0,timer;
   const seal=el.querySelector('.seal');
   const pick=i=>{
@@ -57,19 +84,25 @@ const stamp=(el)=>{
     el.querySelectorAll('.choices button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
     seal.classList.remove('printed');
     el.querySelector('.signed').hidden=true;
-    seal.querySelector('[aria-live]').textContent='Giữ để đóng dấu';
+    prompt();
   };
   el.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>pick(i));
   function print(){
     clearTimeout(timer);
+    seal.classList.remove('pressing');
     seal.classList.add('printed');
     el.querySelector('.signed').hidden=false;
     seal.querySelector('[aria-live]').textContent=['Dương xỉ','Cúc kem','Cúc vàng','Bạch đàn','Thạch thảo'][selected]+' · '+el.querySelector('[data-guest]').textContent;
     seal.querySelector('b').replaceChildren(el.querySelectorAll('.choices button')[selected].firstElementChild.cloneNode(true));
   }
-  seal.onpointerdown=()=>{timer=setTimeout(print,650);seal.classList.add('pressing')};
+  seal.onpointerdown=e=>{
+    if(ctx.reduced||ctx.effectsOff||!e.isPrimary||e.button!==0)return;
+    clearTimeout(timer);timer=setTimeout(print,650);seal.classList.add('pressing');
+  };
   seal.onpointercancel=seal.onpointerleave=seal.onpointerup=()=>{clearTimeout(timer);seal.classList.remove('pressing')};
-  seal.onclick=e=>{if(!e.detail)print()};
+  const prompt=()=>{if(!seal.classList.contains('printed'))seal.querySelector('span').textContent=ctx.reduced||ctx.effectsOff?'Đóng dấu':'Giữ để đóng dấu';};
+  ctx.on('motion',prompt);ctx.on('effects',prompt);prompt();
+  seal.onclick=e=>{if(!e.detail||ctx.reduced||ctx.effectsOff)print()};
 };
 export default defineTheme({
  id:'vows',version:'1.0.0',name:'VOWS',layout:'scroll',category:'hien-dai',tier:'basic',gateMs:840,decorations:[],
@@ -84,16 +117,19 @@ export default defineTheme({
    mount(el,ctx){
      let y;
      const sheet=el.querySelector('.sheet');
+     ctx.on('open',({instant})=>{
+       if(!instant && !el.hidden)turnPaper(sheet,ctx);
+     });
      sheet.onclick=()=>ctx.open();
      sheet.onpointerdown=e=>{y=e.clientY};
-     sheet.onpointerup=e=>{if(y-e.clientY>30)ctx.open()};
+     sheet.onpointerup=e=>{if(y-e.clientY>30)ctx.open();y=undefined;};
      sheet.onwheel=e=>{if(e.deltaY>8)ctx.open()};
      el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;ctx.open()};
    }},
   {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:c=>html`
    <div class="cover ${front(c)?'':'bare'}">
     ${front(c)?html`<img class="portrait" src="${front(c)}" fetchpriority="high" alt="${c.names.pair}">`:''}
-    ${mast()}
+    ${mast()}<span class="barcode" aria-hidden="true">FOREVER EDITION</span>
     <div class="covertext">
       <p>Trân trọng kính mời ${c.guest('bạn')}</p>
       <h1>${c.names.first} <i>&amp;</i> ${c.names.second}</h1>
@@ -108,10 +144,10 @@ export default defineTheme({
      ${c.events.length?html`<a href="#lich">Lịch cưới</a>`:''}
    </nav>`,mount(el,ctx){
      const nav=el.querySelector('.v-nav');
-     const update=()=>nav.classList.toggle('visible',scrollY>innerHeight*.72 && scrollY+innerHeight<document.documentElement.scrollHeight-120);
+     const update=()=>nav.classList.toggle('visible',!!nav.children.length && scrollY>innerHeight*.72 && scrollY+innerHeight<document.documentElement.scrollHeight-120);
      window.addEventListener('scroll',update,{passive:true});
      update();
-     if(!ctx.reduced && 'IntersectionObserver' in window){
+     if(!ctx.reduced && !ctx.effectsOff && 'IntersectionObserver' in window){
        const watch=new IntersectionObserver(entries=>{
          for(const entry of entries)if(entry.isIntersecting){
            entry.target.classList.add('in-view');watch.unobserve(entry.target);
@@ -126,27 +162,32 @@ export default defineTheme({
      const fit=()=>{
        const long=names.textContent.trim().length>26;
        const guest=el.querySelector('[data-guest]').textContent.length>20;
-       el.querySelector('.cover').classList.toggle('wide',long||guest||im.naturalWidth>im.naturalHeight*1.12);
+       el.querySelector('.cover').classList.toggle('wide',long||guest);
+       el.querySelector('.cover').classList.toggle('landscape',im.naturalWidth>im.naturalHeight*1.15);
        names.classList.toggle('stacked',long);
      };
      im.onload=fit;if(im.complete)fit();
    }},
   {id:'chuyen',label:'Chuyện chúng mình',provides:['story'],when:c=>stories(c).length>0,
    render(c){
-     const items=stories(c);
+     const items=stories(c), {portraits}=spread(c);
      const years=items.map(year).filter(Boolean);
-     return html`${heading('Our story','Chuyện chúng mình')}
+     return html`<div class="v-side">${heading('Our story','Chuyện chúng mình')}
       ${years.length?html`<p class="range">${[...new Set([years[0],years.at(-1)])].join(' — ')}</p>`:''}
+      </div><div class="v-column">
       ${items.length>1?html`<div class="years">${items.map((s,i)=>html`<button type="button">${year(s)||two(i+1)}</button>`)}</div>`:''}
-      ${items.map(s=>html`<article class="memory"><div>${year(s)}<sup>${String(s.date||'').match(/^[0-9]{4}[.-](\d\d)/)?.[1]?.replace(/^/,'.')}</sup></div>
-        <h3>${s.title}</h3><p>${s.text}</p></article>`)}`;
+      ${items.map((s,i)=>html`<article class="memory"><div>${year(s)}<sup>${String(s.date||'').match(/^[0-9]{4}[.-](\d\d)/)?.[1]?.replace(/^/,'.')}</sup></div>
+        <section><h3>${s.title}</h3>${portraits.has(i)?html`<img loading="lazy" src="${portraits.get(i)}" alt="${s.title}">`:''}<p>${s.text}</p></section></article>`)}</div>`;
    },mount(el,ctx){
      const sections=[...el.querySelectorAll('.memory')],tabs=[...el.querySelectorAll('.years button')];
      if(!tabs.length)return;
-     tabs.forEach((b,i)=>b.onclick=()=>sections[i].scrollIntoView({block:'center',behavior:ctx.reduced?'instant':'smooth'}));
+     tabs.forEach((b,i)=>b.onclick=()=>sections[i].scrollIntoView({block:'start',behavior:ctx.reduced||ctx.effectsOff?'instant':'smooth'}));
      const update=()=>{
        const current=sections.reduce((n,row,i)=>row.getBoundingClientRect().top<innerHeight*.5?i:n,0);
+       if(tabs[current].getAttribute('aria-current')==='true')return;
        tabs.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+       const tab=tabs[current],ruler=tab.parentNode;
+       ruler.scrollLeft=tab.offsetLeft-(ruler.clientWidth-tab.offsetWidth)/2;
      };
      window.addEventListener('scroll',update,{passive:true});update();
    }},
@@ -156,27 +197,27 @@ export default defineTheme({
     return html`${heading('The gallery','Ảnh cưới',1)}
     <div class="plates" data-album-layout="editorial">
      <em>Fig. 01 — ${two(list.length)}</em>
-     ${list.map((src,i)=>html`<figure><img src="${src}" loading="lazy" alt="${c.captions[c.album.indexOf(src)]||'Ảnh cưới '+(i+1)}">
+     ${list.map((src,i)=>html`<figure><div class="v-window"><img src="${src}" loading="lazy" alt="${c.captions[c.album.indexOf(src)]||'Ảnh cưới '+(i+1)}"></div>
        <figcaption>Fig. ${two(i+1)} ${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}
     </div>`;
    }},
   {id:'lich',label:'Ngày cưới',provides:['when'],when:c=>c.events.length>0,
-   render:c=>html`${heading('The day','Ngày cưới')}
-    <div data-ev="${c.events.indexOf(c.main)}"><h3 class="day-line">${ngayDu(date(c))}</h3>${calendar(c,{date:c.main?.date||c.date})}</div>
-    ${c.events.map((e,i)=>html`<article class="slot" data-ev="${i}"><em>${gioCua(e.date)}</em><div><h3>${e.title}</h3>${ngayDu(parts(e.date))}<p>${e.lunar||''}</p>${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch ↓</a>`:''}</div></article>`)}
-    ${renderFamilies(c,'v')}
+   render:c=>html`<div class="v-side">${heading('The day','Ngày cưới')}</div><div class="v-column">
+    ${dates(c)}
+    ${c.events.map((e,i)=>html`<article class="slot" data-ev="${i}"><em>${gioCua(e.date)}</em><div><h3>${e.title}</h3>${ngayDu(parts(e.date))}<p>${e.lunar||''}</p>${e.gcal?html`<a target="_blank" rel="noopener noreferrer" href="${e.gcal}">Google Calendar ↗</a>`:''}${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Tải lịch .ics ↓</a>`:''}</div></article>`)}
+    ${rows(c.data.program)}${renderFamilies(c,'v')}
     ${(c.data.dressCode||c.data.dressColors?.length)?html`<aside class="fabric">
      <header class="supplement">${floret('#c76383')}<small>Phụ lục · Dress code</small></header>
      <h3>Trang phục</h3><p>${c.data.dressCode||''}</p>
      ${c.data.dressColors?.length?html`<div>${c.data.dressColors.filter(hex=>/^#[a-f0-9]{6}$/i.test(hex)).map((hex,i)=>html`<i style="--swatch:${hex}"><span>${two(i+1)}<br>${hex.slice(1).toUpperCase()}</span></i>`)}</div>`:''}
-    </aside>`:''}`},
+    </aside>`:''}</div>`},
   {id:'dia-diem',provides:['where','map'],label:'Địa điểm',when:c=>c.events.some(e=>e.address||e.venue),
    render:c=>html`${heading('The venue','Nơi đón khách',1)}
     ${c.events.map((e,i)=>e.address||e.venue?html`<article class="venue" data-ev="${i}"><small>${e.title} · ${gioCua(e.date)}</small><h3>${e.venue}</h3><p>${e.address}</p>
-    ${e.address?html`<iframe title="Bản đồ · ${e.title}" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${encodeURIComponent([e.venue,e.address].filter(Boolean).join(', '))}&amp;output=embed"></iframe>`:''}
     <a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a></article>`:'')}
+    ${c.data.tips?html`<aside class="v-notes"><header class="supplement">${fern(1)}<small>Phụ lục · Notes</small></header><h3>Lưu ý cho khách</h3>${rows(c.data.tips)}</aside>`:''}
     ${c.data.privateNote?html`<aside class="letter"><header class="supplement">${floret('#b2bfd7')}<small>Phụ lục · Lời nhắn</small></header><h3>Lời nhắn gửi ${c.guest('bạn')}</h3><div class="scratcher"><p>${c.data.privateNote}</p><canvas width="600" height="300" aria-hidden="true"></canvas></div><button type="button" class="unseal">Mở thư ngay</button></aside>`:''}`,mount:scratch},
-  {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${heading('R.S.V.P.','Hồi âm',2)}${renderRsvpBlock(c,'v')}`},
+  {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<div class="v-side">${heading('R.S.V.P.','Hồi âm',2)}</div><div class="v-column">${c.data.deadline?html`<p class="v-deadline">${c.data.deadline}</p>`:''}${paperChoice(c,'v')}${renderRsvpBlock(c,'v')}</div>`,mount:mountPaperChoice},
   {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>html`${heading('Wedding gift','Mừng cưới',1)}${renderGiftBlock(c,'v')}`},
   {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`${heading('Guest book','Lời chúc')}${renderGuestbookBlock(c,'v')}`},
   {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`
@@ -190,8 +231,8 @@ export default defineTheme({
     <p>Độc giả <i>${c.guest('Bạn')}</i></p><p>Số phát hành <i>Vol. ${issue(c)}</i></p></div>
    <em>Reader’s Stamp</em><p>Chọn một dấu cho trang cuối</p>
    <div class="choices">${[0,1,2,3,4].map((x,i)=>html`<button type="button" aria-label="Dấu ${i+1}" aria-pressed="${i===0?'true':'false'}">${botanical(i)}<small>${i+1}</small></button>`)}</div>
-   <button class="seal" type="button"><b></b><span aria-live="polite">Giữ để đóng dấu</span></button>
-   <p class="signed" hidden>Cảm ơn ${c.guest('bạn')} đã đọc đến trang cuối.</p><div class="last">VOWS</div>`,mount:stamp}
+   <button class="seal" type="button"><b></b><span aria-live="polite">Giữ để đóng dấu</span><small>${issue(c)}</small></button>
+   <p class="signed" hidden>Cảm ơn ${c.guest('bạn')} đã đọc đến trang cuối.</p>${contacts(c,'v')}<div class="last">VOWS</div>`,mount:stamp}
  ]
 });
 

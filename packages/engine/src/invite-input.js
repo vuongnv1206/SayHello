@@ -155,9 +155,10 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const rows = value => typeof value === 'string' ? value.split('\n').map(line=>clean(line,240)).filter(Boolean).slice(0,12).join('\n') : '';
   const vows = ['vows','hiyori-b','exhibit','botanical-pressed-wildflower'].includes(body.theme) ? {
     ...(body.theme==='botanical-pressed-wildflower'?{stays:rows(body.vows?.stays),travel:rows(body.vows?.travel)}:{}),
-    ...(body.theme==='exhibit'?{contacts:rows(body.vows?.contacts),paperInvite:body.vows?.paperInvite===true}:{}),
-    ...(['hiyori-b','exhibit'].includes(body.theme)?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
+    ...(['exhibit','vows'].includes(body.theme)?{contacts:rows(body.vows?.contacts),paperInvite:body.vows?.paperInvite===true}:{}),
+    ...(['hiyori-b','exhibit','vows'].includes(body.theme)?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
     story: (Array.isArray(body.vows?.story) ? body.vows.story : []).slice(0, 6).map(row=>({
+      ...(body.theme==='vows' && Number.isSafeInteger(row?.photo) && row.photo>0 ? {photo:row.photo} : {}),
       date:clean(row?.date, 7),title:clean(row?.title, 64),text:clean(row?.text, 300)
     })).filter(row=>row.title||row.text),
     privateNote:clean(body.vows?.privateNote, 400),
@@ -202,14 +203,14 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
   return {
     ...demo,
     ...(demo.images?.albumSlots ? {images: {...demo.images, chapterStarts:demo.images.albumSlots.map(slot=>content.chapters?.[slot] || '')}} : {}),
-    ...(demo.hiyoriDemo || demo.slug==='demo-exhibit' ? {program:content.vows?.program||'',tips:content.vows?.tips||'',deadline:content.vows?.deadline||''} : {}),
+    ...(demo.vowsDemo || demo.hiyoriDemo || demo.slug==='demo-exhibit' ? {program:content.vows?.program||'',tips:content.vows?.tips||'',deadline:content.vows?.deadline||''} : {}),
     ...(demo.vowsDemo || demo.hiyoriDemo ? {
       story:content.vows?.story || [],privateNote:content.vows?.privateNote || '',
       dressCode:content.vows?.dressCode || '',dressColors:content.vows?.dressColors || [],
       ...(!demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {})
     } : {}),
     ...(demo.slug==='demo-botanical-pressed-wildflower'?{stays:content.vows?.stays||'',travel:content.vows?.travel||''}:{}),
-    ...(demo.slug==='demo-exhibit' ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
+    ...(demo.vowsDemo || demo.slug==='demo-exhibit' ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
     ...(['exhibit','botanical-pressed-wildflower'].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
