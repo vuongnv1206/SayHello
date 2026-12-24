@@ -1,3 +1,4 @@
+import { sharedPhotos } from '../../../shared-photos.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -135,7 +136,7 @@ test('demo data: fake accounts, every referenced file ships with the theme', () 
   assert.ok(demo.accounts.every(a => a.number === '0000000000'));
   const { hero, groom, bride, thanks, preview, album } = demo.images;
   const resolveAsset = f => (f.startsWith('/_e/') ? path.resolve(PKG_DIR, '../../../packages', f.slice(4)) : path.join(PKG_DIR, f));
-  for (const file of [hero, groom, bride, thanks, preview, ...album]) assert.ok(file && fs.existsSync(resolveAsset(file)), file);
+  for (const file of [hero, groom, bride, thanks, preview, ...album]) assert.ok(file && fs.existsSync(sharedPhotos.get(file) ?? resolveAsset(file)), file);
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
   const dir = path.join(PKG_DIR, 'images');
   const files = fs.readdirSync(dir, { recursive: true }).filter(f => fs.statSync(path.join(dir, f)).isFile());

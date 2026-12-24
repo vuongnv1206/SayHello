@@ -1,0 +1,11 @@
+/** Public kit URLs stay stable even when the original belongs to a theme. */
+export const sharedPhotos = new Map([
+  ...['bride', 'gate', 'groom', 'hero', 'street', 'table', 'tea', 'thanks'].map(name => [
+    '/_e/standard-kit/assets/' + name + '.webp',
+    new URL('./themes/mam-qua/images/' + name + '.webp', import.meta.url),
+  ]),
+  ...[3, 5, 6].map(n => [
+    '/_e/standard-kit/assets/sunrise-' + n + '.jpg',
+    new URL('./themes/gio-lanh/images/sunrise/anh' + n + '.jpg', import.meta.url),
+  ]),
+]);

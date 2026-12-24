@@ -64,7 +64,7 @@ test('renderDocument: every palette, stripped optional data, XSS and prototype k
 });
 
 test('hop-nhan images: 7 unique files, no duplicates', () => {
-  checkSharedPhotos(demo.images, 7);
+  checkSharedPhotos(demo.images, 13);
 });
 
 test('music points at a track shipped with the app', () => {

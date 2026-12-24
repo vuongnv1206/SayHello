@@ -8,7 +8,7 @@ const rows=fs.readFileSync('docs/CATALOG-AUDIT.md','utf8').split('\n')
  .map(line=>{
  const [,id,name,decision,reason]=line.split('|').map(t=>t.trim())
  const stats=JSON.parse(fs.readFileSync(dir+id+'.json'))
- assert.equal(stats.photos.filter(x=>x.startsWith('giay-nga-')).length,9,id)
+ assert.equal(stats.photos.filter(x=>['thap-day','thap-rong','hoa-a','hoa-b','chai','den','ly-phai','ly-trai','no-xanh-ruou-nut'].includes(x.replace(/\.webp$/, ''))).length,9,id)
  assert.deepEqual(stats.errors,[],id)
  const tier=registry.split('id: "'+id+'"')[1].match(/collection: "(\w+)"/)[1]
  return {id,name,decision,reason,tier:{standard:'Standard',premium:'Premium',signature:'VIP'}[tier],live:active.includes(id)}

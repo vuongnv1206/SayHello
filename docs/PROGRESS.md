@@ -1,5 +1,9 @@
 # Tiến độ SayHello
 
+**Tranh đôi cưới dùng chung** — [Kho ảnh và cách chọn bộ demo](AGENT-NOTES.md#kho-tranh-đôi-cưới-dùng-chung-sau-3eef63d). Đã rà 48 phiên bản, dùng chung 35 tranh và 3 ảnh bìa xem trước. Mỗi album có 8 ảnh khác nhau.
+
+**Ảnh demo và ảnh thử** — Cấm dùng ảnh người do AI tạo hoặc chỉnh sinh trông như ảnh chụp người thật, kể cả fixture nội bộ, ảnh chụp màn hình và video bàn giao. Dùng ảnh thật có quyền sử dụng hoặc minh họa cách điệu rõ là tranh. Khi cần thử tỷ lệ hay bố cục, ưu tiên hình tĩnh vật hoặc khung giữ chỗ. Bộ Giấy Ngà đã bị loại, không khôi phục.
+
 Đã bổ sung lịch Premium theo ngày và nơi, bìa và kỷ vật VIP. Xem [kiểm chứng và giới hạn](GIO-LANH-MOC-1C-2D.md). Dùng cổng 46377. Chưa duyệt phát hành.
 
 **Ưu tiên hiện tại · [Giờ Lành 1C, 2D](GIO-LANH-MOC-1C-2D.md)** — Tạm giữ Giờ Hẹn và Ngày Hai Nhà. Premium kết hợp hai họ và ảnh thật. VIP kết hợp khoảnh khắc mở, ảnh thật và giá trị lưu giữ. Câu 3 chỉ ghi để sau, không mở thêm nhánh. Gác các vòng thảo luận và bản thử sau mốc này, kể cả chỉ dẫn ưu tiên vòng 2 bên dưới. Chủ dự án đã yêu cầu triển khai. Xem [bản chạy 1C, 2D](GIO-LANH-MOC-1C-2D.md#ban-chay). Chưa phát hành.

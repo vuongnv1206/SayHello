@@ -21,7 +21,7 @@ Monorepo thiệp cưới online. **Một bộ mã duy nhất, chỉ làm trên n
 - `packages/standard-kit/` — 4 mẫu Standard (`basic`) dùng chung khung bố cục: `hong-thiep`, `thu-tay`, `linh-lan`, `tap-chi-cuoi`.
 - `packages/themes-wip/` — Thư mục làm việc cục bộ (git bỏ qua, không quét vào danh mục).
 - `packages/theme-catalog.mjs` — Nguồn quét danh mục `packages/themes/*`.
-- `assets/anh-minh-hoa/` — 10 bộ ảnh minh hoạ mặc định.
+- Tranh demo dùng chung theo docs/TAO-MAU-MOI.md. Không sao chép ảnh vào từng mẫu.
 - `supabase/` — 6 migration PostgreSQL; `local.mjs` là database thử trên máy (PGlite).
 - `tests/` — `smoke.mjs`, `guest-api.mjs`, `couple-flow.mjs`, `media-contacts.mjs`, `db.test.mjs`, `catalog.test.mjs`, `preview-theme.mjs`, `theme-review.mjs`, `e2e/run.mjs`.
 

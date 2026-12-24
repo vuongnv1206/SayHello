@@ -154,7 +154,7 @@ test('titles are plain wedding wording', () => {
 });
 
 test('khan-voan images: 7 unique files, no duplicates', () => {
-  checkSharedPhotos(demo.images, 7);
+  checkSharedPhotos(demo.images, 13);
 });
 
 test('every decoration referenced by the stylesheet ships with the theme', () => {

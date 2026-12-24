@@ -1,8 +1,9 @@
 // Tạo khung cho một mẫu mới: package.json, demo.json (dữ liệu giả), ảnh minh hoạ mặc định và test hợp đồng.
-//   node tests/new-theme.mjs <id> <bộ ảnh trong assets/anh-minh-hoa> <tên nhạc> [thư mục gốc]
-//   Ví dụ: node tests/new-theme.mjs vuon-trang khung-theu dao-buoc packages/themes-wip
+//   node tests/new-theme.mjs <id> <le-cuoi|san-vuon|buu-thiep> <tên nhạc> [thư mục gốc]
+//   Ví dụ: node tests/new-theme.mjs vuon-trang san-vuon dao-buoc packages/themes-wip
 // theme.js và theme.css do người viết mẫu tự tạo.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { demoPhotoSets } from '../packages/standard-kit/src/collection.js';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ROOT } from './e2e/lib/registries.mjs';
 
@@ -12,18 +13,12 @@ if (!id || !art || !track) {
   process.exit(1);
 }
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error('id phải là chữ thường không dấu, nối bằng gạch ngang');
-const artDir = join(ROOT, 'assets', 'anh-minh-hoa', art);
-if (!existsSync(artDir)) throw new Error(`Không có bộ ảnh ${art}`);
+if (!Object.hasOwn(demoPhotoSets, art)) throw new Error(`Không có bộ ảnh ${art}`);
 if (!existsSync(join(ROOT, 'apps', 'web', 'public', 'assets', 'music', `${track}.mp3`))) throw new Error(`Không có nhạc ${track}`);
 
 const dir = resolve(ROOT, base, id);
-mkdirSync(join(dir, 'images'), { recursive: true });
 mkdirSync(join(dir, 'test'), { recursive: true });
 const write = (file, text) => { if (!existsSync(file)) writeFileSync(file, text); };
-
-for (let i = 1; i <= 6; i++) copyFileSync(join(artDir, `anh${i}.jpg`), join(dir, 'images', `anh${i}.jpg`));
-// ảnh xem trước tạm, thay bằng ảnh chụp mẫu khi hoàn thành
-copyFileSync(join(artDir, 'xem-truoc.jpg'), join(dir, 'images', 'xem-truoc.jpg'));
 
 write(join(dir, 'package.json'), JSON.stringify({
   name: `@sayhello/theme-${id}`, version: '1.0.0', private: true, description: `Mẫu ${id}`, type: 'module',
@@ -34,7 +29,7 @@ const demo = JSON.parse(readFileSync(join(ROOT, 'packages', 'themes', 'gio-lanh'
 Object.assign(demo, {
   slug: `demo-${id}`,
   music: `/assets/music/${track}.mp3`,
-  images: { hero: 'images/anh1.jpg', thanks: 'images/anh6.jpg', album: [1, 2, 3, 4, 5].map(i => `images/anh${i}.jpg`), preview: 'images/xem-truoc.jpg' },
+  images: demoPhotoSets[art],
 });
 write(join(dir, 'demo.json'), JSON.stringify(demo, null, 2) + '\n');
 
@@ -42,7 +37,7 @@ write(join(dir, 'test', 'contract.test.js'), `import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+
 import { fileURLToPath } from 'node:url';
 import { renderDocument } from '@sayhello/engine';
 import theme from '../theme.js';
@@ -70,12 +65,11 @@ test('renderDocument: every palette, stripped optional data, XSS and prototype k
   assert.doesNotThrow(() => render(demo, { topic: '__proto__' }));
 });
 
-test('${id} images: 7 unique files, no duplicates', () => {
-  const dir = path.join(PKG_DIR, 'images');
-  const files = fs.readdirSync(dir).filter(f => /\\.(jpe?g|png|webp)$/i.test(f));
-  assert.equal(files.length, 7);
-  const hashes = new Set(files.map(f => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, f))).digest('hex')));
-  assert.equal(hashes.size, files.length);
+test('${id} images: eight distinct shared illustrations', () => {
+  const { album } = demo.images;
+  assert.equal(album.length, 8);
+  assert.equal(new Set(album).size, 8);
+  for (const src of Object.values(demo.images).flat()) assert.ok(src.startsWith('/_e/'), src);
 });
 
 test('music points at a track shipped with the app', () => {

@@ -1,5 +1,17 @@
 # Sổ Giao Tiếp Chung Giữa Các Agent · SayHello
 
+## Kho tranh đôi cưới dùng chung sau 3eef63d
+
+Rà toàn bộ 48 phiên bản, gồm 36 đang bán. Có 35 tranh demo (10 Mâm Quả, 8 Giờ Lành, 8 Phong Thư, 7 Biển Sớm, 2 trong standard-kit) và 3 ảnh riêng cho preview. Bảy bản cũ đã đủ 8 ảnh album, Tán Cây Chạng Vạng bỏ ảnh bàn tiệc lặp. Công cụ tạo mẫu dùng le-cuoi, san-vuon hoặc buu-thiep, bỏ 80 tệp nguồn cũ, ba poster ngoài registry và ceremony-art không còn tham chiếu. Chrome kiểm ba chiều rộng 320, 390, 1440 trên 48 bản không lỗi nạp ảnh nội bộ hay tràn ngang. Đã thử tạo cả ba bộ và build. Chưa duyệt mỹ thuật từng ảnh hay chạy trên Safari, Zalo. Các ảnh chụp thử cũ trong test-results đã được dọn, cần chụp lại khi so sánh.
+
+Chủ dự án yêu cầu chuẩn bị sẵn tranh cô dâu chú rể thay vị trí ảnh khách trong demo. Dùng lại giữa các mẫu, tránh tạo ảnh theo từng mẫu hoặc bảng màu. Không mô phỏng ảnh chụp. Chỉ đổi màu giấy, chữ và trang trí theo palette, giữ màu ảnh khách. Thiếu ảnh thật thì thu gọn, không lấy demo bù vào thiệp giao khách.
+
+Trong packages/standard-kit/src/collection.js, dùng demo.images cho bộ cơ bản, gardenDemo.images cho sân vườn hoặc filmDemo.images cho ảnh biển. Sao chép album trước khi đổi thứ tự. Các vai trò gồm preview, hero, bride, groom, album 8 ảnh và thanks. Chỉ bổ sung tranh khi thiếu góc ảnh thực sự cần. Không lưu bản nháp hoặc nhiều bản đổi màu.
+
+Đợt này thêm garden-couple.webp (ImageGen, tranh bột màu đôi mặc áo dài và vest trong vườn) vào album Áo Dài, Sổ Lưu Niệm, Thiệp Nổi VIP, Tiệc Dưới Tán Cây và Tán Cây Chạng Vạng. Mục đích là cho thấy khung ảnh đôi thay vì thêm tĩnh vật. Giữ bố cục, lịch và hồi âm. Bỏ thử nghiệm hoa hồng vì sai phạm vi.
+
+packages/shared-photos.mjs ánh xạ 11 URL cũ về nguồn Mâm Quả và Giờ Lành. Chạy node apps/web/scripts/sync-engine.mjs trước khi xem web. Đã so byte 11 URL sau đồng bộ, kiểm 5 demo và 131 bài thử mẫu, standard-kit, danh mục trên Node 24. Chưa duyệt cắt ảnh trên thiết bị và luồng thay ảnh khách. Chưa phát hành.
+
 **Ưu tiên hiện tại · [Giờ Lành 1C, 2D](GIO-LANH-MOC-1C-2D.md)** — Tạm giữ Giờ Hẹn và Ngày Hai Nhà. Premium kết hợp hai họ và ảnh thật. VIP kết hợp khoảnh khắc mở, ảnh thật và giá trị lưu giữ. Câu 3 chỉ ghi để sau, không mở thêm nhánh. Gác các vòng thảo luận và bản thử sau mốc này, kể cả chỉ dẫn ưu tiên vòng 2 bên dưới. Chủ dự án đã yêu cầu triển khai. Xem [bản chạy 1C, 2D](GIO-LANH-MOC-1C-2D.md#ban-chay). Chưa phát hành.
 
 **Giờ Lành cả ba hạng** — Lấy độ dài VIP làm mốc khi cùng dữ liệu. Tách trang ảnh biên tập “Khoảnh khắc” khỏi “Album ảnh cưới”. Luôn dùng dải ngang nối vòng, ảnh nhỏ và trình xem khi có từ hai ảnh khác nhau. Bỏ nút “Xem tất cả ảnh”. Thiếu ảnh thì thu gọn. Bản xem mới dùng cổng 46377, tham số ?lanh=1.

@@ -1,3 +1,4 @@
+import { sharedPhotos } from '../../shared-photos.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -50,7 +51,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     for (const u of assetImgs) {
       const rel = u.replace(/^\/_e\/standard-kit\//, '');
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
-      assert.ok(existsSync(full), `${entry.id}: thiếu ảnh ${full}`);
+      assert.ok(existsSync(sharedPhotos.get(u) ?? full), `${entry.id}: thiếu ảnh ${full}`);
     }
     if (!['hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }

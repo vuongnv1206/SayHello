@@ -2,6 +2,7 @@
 // trên mọi chủ đề, và chụp ảnh để xem bằng mắt.
 //   node tests/preview-theme.mjs packages/themes-wip/<id> [--shots <thư mục>]
 import http from 'node:http';
+import { sharedPhotos } from '../packages/shared-photos.mjs';
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -31,6 +32,7 @@ const id = theme.id;
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const MOUNTS = [
+  ['/_e/themes/phong-thu/images/postcards/', join(ROOT, 'packages/themes/phong-thu/images/postcards')],
   ['/_e/engine/', join(ROOT, 'packages', 'engine', 'src')],
   [`/_e/themes/${id}/`, dir],
   ['/assets/', join(ROOT, 'apps', 'web', 'public', 'assets')],
@@ -47,6 +49,8 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/favicon.ico') return send(204, 'image/x-icon', '');
   if (kitEntry && url.pathname === `/_e/themes/${id}/theme.js`) return send(200, TYPES['.js'], `import {getStandardTheme} from '@sayhello/standard-kit';export default getStandardTheme(${JSON.stringify(id)});`);
   if (kitEntry && url.pathname === `/_e/themes/${id}/theme.css`) return send(200, TYPES['.css'], `@import "/_e/standard-kit/layouts/${kitEntry.layoutId}.css";`);
+  const photo = sharedPhotos.get(url.pathname);
+  if (photo) return send(200, TYPES[extname(url.pathname)], readFileSync(photo));
   for (const [prefix, base] of MOUNTS) {
     if (!url.pathname.startsWith(prefix)) continue;
     const file = resolve(base, decodeURIComponent(url.pathname.slice(prefix.length)));

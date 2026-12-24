@@ -24,7 +24,6 @@ packages/themes/<id>/
 ├── theme.js                # export default defineTheme(...) hoặc composeInvitation(...)
 ├── theme.css               # Kiểu dáng riêng ghi đè lên packages/engine/src/base.css
 ├── demo.json               # Dữ liệu giả lập (tên giả, số 0000000000, có groups)
-├── images/                 # 7 ảnh riêng biệt (anh1..6, xem-truoc)
 ├── art/                    # Tranh/tĩnh vật chất liệu (tuỳ chọn, *.webp)
 └── test/
     └── contract.test.js    # Kiểm tra hợp đồng, renderDocument, XSS, prototype pollution & ảnh
@@ -60,7 +59,7 @@ packages/themes/<id>/
    ```powershell
    node tests/new-theme.mjs <id> <bộ-ảnh> <tên-nhạc>
    ```
-   - Bộ ảnh (`assets/anh-minh-hoa/`): `ca-phe-phin`, `cuon-phim`, `den-long`, `khoa-tinh`, `khung-theu`, `song-hy`, `thiep-gap`, `thu-tay`, `tin-nhan`, `ve-may-bay`.
+   - Chọn `le-cuoi`, `san-vuon` hoặc `buu-thiep` trong `demoPhotoSets` của `packages/standard-kit/src/collection.js`. Dùng URL chung cho bìa, chân dung, lời cảm ơn và 8 ảnh album. Chỉ đổi màu giấy và trang trí. Không sao chép tệp, không dùng tranh demo để bù ảnh thiếu trên thiệp khách.
    - Nhạc (`apps/web/public/assets/music/`): `binh-minh`, `dao-buoc`, `hop-nhac`.
 2. Soát đến khi đạt 0 lỗi:
    ```powershell

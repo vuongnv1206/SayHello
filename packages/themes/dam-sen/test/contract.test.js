@@ -122,7 +122,7 @@ test('each photo appears once; gift block uses the engine QR and copy services',
     assert.ok(shown.length);
     assert.equal(new Set(shown).size, shown.length, shown.join(' '));
   }
-  assert.equal(photos(render(demo)).length, 8);
+  assert.equal(photos(render(demo)).length, 13);
   const gift = scene(render(demo), 'mung-cuoi');
   assert.match(gift, /<img[^>]*data-sh="qr"/);
   assert.match(gift, /data-sh="copy" data-copy="0000000000">Chép số</);
@@ -140,5 +140,5 @@ test('bride-first order puts the bride first and keeps each family with its pers
 test('demo data: fake accounts, every referenced file ships with the theme', () => {
   assert.ok(demo.accounts.every(a => a.number === '0000000000'));
   assert.ok(fs.existsSync(path.resolve(PKG_DIR, '../../../apps/web/public', '.' + demo.music)), demo.music);
-  checkSharedPhotos(demo.images, 9);
+  checkSharedPhotos(demo.images, 14);
 });

@@ -11,7 +11,7 @@ packages/themes/       12 mẫu gốc (basic, premium & signature; riêng gio-la
 packages/standard-kit/ 30 mẫu (16 Standard, 11 Premium, 3 VIP) dùng chung khung bố cục (trang-nga, cuon-phim, tiec-duoi-tan-cay, hong-thiep, thu-tay, linh-lan, tap-chi-cuoi)
 packages/themes-wip/   Mẫu đang làm dở cục bộ (git bỏ qua, không quét vào danh mục bán)
 apps/web/public/assets/ Ảnh demo, nhạc nền và tài nguyên tĩnh phục vụ web
-assets/anh-minh-hoa/   10 bộ ảnh minh hoạ mặc định để dựng mẫu
+packages/shared-photos.mjs   Ánh xạ URL tranh demo dùng chung
 supabase/              6 migration PostgreSQL và database chạy thử trên máy (local.mjs - PGlite)
 tests/                 smoke.mjs, guest-api.mjs, couple-flow.mjs, media-contacts.mjs, db.test.mjs, catalog.test.mjs, preview-theme.mjs, theme-review.mjs và e2e/
 docs/                  Tài liệu chuẩn hiện hành (8 tệp cốt lõi)

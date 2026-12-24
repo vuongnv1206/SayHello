@@ -1,7 +1,9 @@
+import { sharedPhotos } from '../packages/shared-photos.mjs';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { listThemeSources } from '../packages/theme-catalog.mjs';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../packages/standard-kit/src/index.js';
@@ -66,28 +68,57 @@ test('mọi mẫu khai giá rõ ràng và có trong hai danh mục tài liệu h
   }
 });
 
-test('100% mẫu đang mở bán (activeThemeIds) có đúng 8 ảnh album demo hợp lệ', async () => {
+test('Mọi phiên bản có 8 ảnh album khác nhau và đủ tệp minh họa', async () => {
   const themesTs = readFileSync('apps/web/src/lib/themes.ts', 'utf8');
   const activeIds = JSON.parse(themesTs.match(/activeThemeIds\s*=\s*(\[[\s\S]*?\])/)[1]);
   const genTs = readFileSync('apps/web/src/lib/themes.generated.ts', 'utf8');
   const imports = new Map([...genTs.matchAll(/import\s+(\w+)\s+from\s+"([^"]+)"/g)].map(m => [m[1], m[2]]));
 
-  for (const id of activeIds) {
-    let album;
+  const entries = new Map([...genTs.matchAll(/^  "([^"]+)": \{([\s\S]*?)^  \},/gm)].map(m => [m[1], m[2]]));
+  for (const id of activeIds) assert.ok(entries.has(id), id);
+  const photos = new Map();
+  const used = new Set();
+  for (const [id, entry] of entries) {
+    const base = entry.match(/assetBase: "([^"]+)"/)[1];
+    let images;
     if (Object.hasOwn(STANDARD_DEMOS, id)) {
-      album = STANDARD_DEMOS[id]?.images?.album;
+      images = STANDARD_DEMOS[id].images;
     } else {
-      const m = genTs.match(new RegExp(`"${id}":\\s*\\{[\\s\\S]*?demo:\\s*(?:\\{\\s*\\.\\.\\.)?(\\w+)`, 'm'));
+      const m = entry.match(/demo:\s*(?:\{\s*\.\.\.)?(\w+)/);
       assert.ok(m, `${id}: phải có demo trong themes.generated.ts`);
       const rel = imports.get(m[1]);
       assert.ok(rel, `${id}: không tìm thấy import ${m[1]}`);
       const demoJson = JSON.parse(readFileSync(join('apps/web/src/lib', rel), 'utf8'));
-      album = demoJson?.images?.album;
+      images = demoJson.images;
+    }
+    const { album } = images;
+    const digest = src => {
+      const url = new URL(src, 'https://demo.local' + base).pathname;
+      assert.ok(url.startsWith('/_e/'), id + ' ' + url);
+      if (!photos.has(url)) {
+        const file = sharedPhotos.get(url) ?? join('packages', url.slice(4));
+        used.add(file instanceof URL ? fileURLToPath(file) : join(process.cwd(), file));
+        photos.set(url, createHash('sha256').update(readFileSync(file)).digest('hex'));
+      }
+      return photos.get(url);
+    };
+    for (const src of Object.values(images).flat()) {
+      if (typeof src === 'string' && /\.(jpg|webp|png)$/.test(src)) digest(src);
     }
     assert.ok(Array.isArray(album), `${id}: thiếu demo.images.album`);
     assert.equal(album.length, 8, `${id}: phải có đúng 8 ảnh album (hiện có ${album.length})`);
+    assert.equal(new Set(album.map(digest)).size, 8, id + ': ảnh album bị trùng');
     for (const src of album) {
       assert.ok(typeof src === 'string' && src.trim().length > 0, `${id}: có ảnh album rỗng`);
     }
   }
+  for (const { dir } of listThemeSources()) {
+    const files = readdirSync(dir, { recursive: true });
+    for (const file of files) {
+      if (/^images[\\/].*\.(jpe?g|webp|png)$/i.test(file)) {
+        assert.ok(used.has(join(dir, file)), 'Ảnh demo không dùng: ' + join(dir, file));
+      }
+    }
+  }
+  for (const url of sharedPhotos.keys()) assert.ok(photos.has(url), 'URL không dùng: ' + url);
 });

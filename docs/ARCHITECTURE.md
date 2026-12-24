@@ -48,7 +48,7 @@
 │   ├── standard-kit/                             # Bố cục và thành phần dùng chung cho ba hạng
 │   ├── themes/<id>/                              # 12 mẫu gốc (theme.js, theme.css, demo.json, images/, art/, test/contract.test.js)
 │   └── theme-catalog.mjs                         # Hàm listThemeSources()
-├── assets/anh-minh-hoa/                          # 10 bộ ảnh minh hoạ mặc định
+├── packages/shared-photos.mjs                    # URL tranh demo dùng chung
 ├── supabase/migrations/                          # 6 migration SQL + local.mjs (PGlite)
 ├── tests/                                        # Các bộ kiểm thử và công cụ duyệt mẫu
 └── docs/                                         # 8 tệp tài liệu chuẩn

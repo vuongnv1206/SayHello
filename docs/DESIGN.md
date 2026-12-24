@@ -1,5 +1,7 @@
 # Hệ Thiết kế · SayHello (Card-as-Centerpiece)
 
+**Ảnh demo và ảnh thử** — Cấm dùng ảnh người do AI tạo hoặc chỉnh sinh trông như ảnh chụp người thật, kể cả fixture nội bộ, ảnh chụp màn hình và video bàn giao. Dùng ảnh thật có quyền sử dụng hoặc minh họa cách điệu rõ là tranh. Khi cần thử tỷ lệ hay bố cục, ưu tiên hình tĩnh vật hoặc khung giữ chỗ. Bộ Giấy Ngà đã bị loại, không khôi phục.
+
 Đọc [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md) để đối chiếu lý do chọn mẫu, tám hiệu ứng, sáu phần nội dung và tiêu chí trả thêm trước khi phân hạng.
 
 ## Chuẩn hiện hành về phân hạng và nhịp đọc

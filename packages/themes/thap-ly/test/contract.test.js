@@ -102,7 +102,7 @@ test('hero photo is the first thing after the cover and the cover shows the gues
 });
 
 test('thap-ly images: 8 unique shared files, no duplicates', () => {
-  checkSharedPhotos(demo.images, 8);
+  checkSharedPhotos(demo.images, 13);
 });
 
 test('music points at a track shipped with the app', () => {

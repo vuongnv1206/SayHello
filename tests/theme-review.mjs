@@ -146,13 +146,13 @@ const server = http.createServer((req,res) => {
     }
     const sample = {hero:data.images.hero || data.images.album?.[0],bride:data.images.bride || data.images.album?.[1]};
     const fixture = url.searchParams.get('fixture');
-    // Internal comparison only. Keep this synthetic photo set out of published demos.
+    // Shared layout fixture with still-life artwork and no human subjects.
     if (fixture === 'common'||audit) {
-      const photo = key => '/assets/anh-cuoi/giay-nga/giay-nga-' + key + '.webp';
+      const art = name => '/_e/themes/thap-ly/art/' + name + '.webp';
       data.images = {
-        hero: photo('hero'), preview: photo('hero'), bride: photo('bride'),
-        groom: photo('groom'), thanks: photo('thanks'), venue: photo('bouquet'),
-        album: ['walk','embrace','close','hands','bouquet'].map(photo),
+        hero: art('thap-day'), preview: art('thap-day'), bride: art('hoa-a'),
+        groom: art('hoa-b'), thanks: art('thap-rong'),
+        album: ['chai','den','ly-phai','ly-trai','no-xanh-ruou-nut'].map(art),
       };
     }
     if(audit){

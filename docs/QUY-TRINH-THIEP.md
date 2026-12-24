@@ -1,5 +1,7 @@
 # Quy trình thiết kế thiệp dùng chung giữa các máy
 
+**Ảnh demo và ảnh thử** — Cấm dùng ảnh người do AI tạo hoặc chỉnh sinh trông như ảnh chụp người thật, kể cả fixture nội bộ, ảnh chụp màn hình và video bàn giao. Dùng ảnh thật có quyền sử dụng hoặc minh họa cách điệu rõ là tranh. Khi cần thử tỷ lệ hay bố cục, ưu tiên hình tĩnh vật hoặc khung giữ chỗ. Bộ Giấy Ngà đã bị loại, không khôi phục.
+
 ## Trước khi thiết kế và khi quay lại bản sửa
 
 Dùng [hồ sơ Grill me từ góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md). Trước khi code, điền phần người mua, ba hướng, dữ liệu và từng cảnh ở mục 9. Khi duyệt, bổ sung so sánh cùng ảnh, thử bỏ hiệu ứng, hành trình tạo và nhận thiệp, bằng chứng trước sau. Mỗi phản hồi cần một dòng theo dõi. Nếu chỉ đổi bìa hoặc kể tên hiệu ứng, quay lại so phần thân và kết trước khi đề xuất nâng hạng.
@@ -22,7 +24,7 @@ Dùng [wedding-art-direction](../.agents/skills/wedding-art-direction/SKILL.md).
 
 - Xem toàn trang [Minh Thắng và Linh Trang](https://thiepcuoithangtrang.web.app/) trên điện thoại khi đối chiếu Standard. Ghi rõ nếu chưa xem. Nghiên cứu thêm thiệp in, ảnh cưới, nghi lễ hoặc chất liệu liên quan. Ghi nguồn, quyền dùng, điều học, điều tránh và cách chuyển thành thiết kế riêng.
 - So ba hướng bằng cùng ảnh, ngày và tên. Lập hồ sơ gồm người chọn, lý do, ảnh tham chiếu, bố cục, font và dấu Việt, tỷ lệ màu, chất liệu, cách cắt ảnh, nội dung, chuyển động, mẫu gần nhất và chi tiết cần tránh. Chọn hướng trước khi đầu tư code.
-- Ưu tiên minh họa có nét cọ trên giấy như bộ sunrise của Giờ Lành. Đây là mô tả phong cách, chưa xác nhận công cụ tạo ảnh gốc. Tận dụng ảnh được phép dùng, kiểm tra hình khối, dấu chữ, ánh sáng, chất liệu tại kích thước thật và khi phóng lớn. Bộ Giấy Ngà chỉ phục vụ đối chiếu nội bộ. Không phục hồi 89 ảnh đã dọn ở 6b85c42.
+- Ưu tiên minh họa có nét cọ trên giấy như bộ sunrise của Giờ Lành. Đây là mô tả phong cách, chưa xác nhận công cụ tạo ảnh gốc. Tận dụng ảnh được phép dùng, kiểm tra hình khối, dấu chữ, ánh sáng, chất liệu tại kích thước thật và khi phóng lớn. Không phục hồi 89 ảnh đã dọn ở 6b85c42.
 - Kiểm tra ảnh đôi, tên và ngày trước mọi trang trí. Tránh phủ đen, ép đơn sắc, ánh kim giả, bóng nhựa, tim bay, họa tiết gắn tùy tiện hoặc chuỗi thẻ như giao diện quản trị. Tên theme nằm trong danh mục. Dùng “Lịch cưới”, “Ảnh cưới” thay cho câu gán ý nghĩa như “Hẹn nhau dưới tán cây”.
 
 ## 3. Thiết kế toàn trang và chuyển động

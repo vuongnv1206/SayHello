@@ -28,7 +28,7 @@ const beach=name=>'/_e/themes/bien-som/images/coast/'+name+'.webp';
 function extended(id,details){
   const images=baseDemos[id].images;
   const [first,...rest]=images.album;
-  return {...images,album:[first,...details,...rest].slice(0,8)};
+  return {...images,album:[...new Set([first, ...details, ...rest])].slice(0, 8)};
 }
 release(silver,'den-trang','Ảnh cưới trên giấy sáng. Vuốt xem album và chạm để xem ảnh lớn.',
   extended('den-trang',['sail','walk','dinner'].map(beach)));
