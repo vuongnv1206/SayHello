@@ -2,7 +2,7 @@
 
 [Demo tiếng Việt](http://127.0.0.1:3000/demo/vows/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=vows) · [Xitie](https://xitie.co/demo/?to=An) · [Case 2](https://xitie.co/demo/?to=An&case=2) · [Kho](../../../docs/san-xuat/KHO.md)
 
-Đã đối chiếu lại ngày 24/12/2026 ở Chrome desktop và mô phỏng điện thoại. Mã công khai `vows`. Hạng `basic`, chờ chủ dự án xem bản chạy. [Mã nguồn](basic/theme.js) · [Bố cục và chuyển động](basic/theme.css) · [Dữ liệu demo](basic/demo.js) · [Kiểm thử](test/contract.test.js). Các ảnh trong thư mục review ghi lại vòng cũ trước khi làm lại desktop.
+Đã đối chiếu lại ngày 24/12/2026 ở Chrome desktop và mô phỏng điện thoại. Mã công khai `vows`. Hạng `basic`, chủ dự án đã chốt bản chạy. [Mã nguồn](basic/theme.js) · [Bố cục và chuyển động](basic/theme.css) · [Dữ liệu demo](basic/demo.js) · [Kiểm thử](test/contract.test.js). Các ảnh trong thư mục review ghi lại vòng cũ trước khi làm lại desktop.
 
 ## Quan sát và lựa chọn
 

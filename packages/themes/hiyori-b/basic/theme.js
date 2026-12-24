@@ -1,5 +1,5 @@
 import {defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
-import {ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
+import {bindReplyDialog,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const topics=[
  ['rose','Hồng sương','#fcf7f4','#b47a73','#dcb8af','#483f3c'],
@@ -7,6 +7,10 @@ const topics=[
  ['blue','Lam khói','#f5f8fb','#71889d','#b2c2d5','#384653'],
  ['tea','Trà sữa','#fcf8f0','#9e7959','#dec3a3','#524637']
 ].map(([id,name,paper,ink,tint,dark])=>({id,name,themeColor:paper,swatch:[paper,tint,dark],vars:{'--hy-paper':paper,'--hy-ink':ink,'--hy-tint':tint,'--hy-dark':dark}}));
+const photos=c=>{
+ const used=['hero','thanks'].filter(slot=>c.data.images?.personal&&c.data.images[slot]).map(slot=>c.img(slot));
+ return [...new Set(c.album)].filter(src=>!used.includes(src));
+};
 const two=n=>String(n).padStart(2,'0');
 const date=c=>parts(c.main?.date||c.date);
 const stamp=c=>html`<span class="hy-stamp" aria-hidden="true">${[c.names.first,c.names.second].map(n=>html`<span>${n.trim().split(/\s+/).pop()?.[0]}</span>`)}</span>`;
@@ -20,12 +24,12 @@ const vine=(x,y,angle,n)=>html`<g transform="translate(${x} ${y}) rotate(${angle
  ${range(6).map(j=>html`<ellipse rx="10" ry="13" cy="-10" transform="rotate(${j*60})" fill="${['var(--hy-tint)','#bed3cd','#c8d3b8'][i%3]}" fill-opacity=".62"/>`)}
  <circle r="4" fill="#e2bd81"/></g>`:''}</g>`)}</g>`;
 function portrait(c,end=false){
- const src=c.data.images?.personal?(c.img(end?'thanks':'hero')||c.img('hero')):'';
+ const src=c.data.images?.personal?(end?(c.data.images.thanks&&c.data.images.thanks!==c.data.images.hero?c.img('thanks'):''):c.data.images.hero?c.img('hero'):''):'';
  return html`<div class="hy-art ${src?'photo':''}">
  <svg viewBox="0 0 390 440" aria-hidden="true">
  ${(end?[]:[vine(68,412,3,20),vine(316,163,12,8)]).concat([vine(58,410,93,6),vine(266,405,95,6)]).map((v,i)=>html`<g class="hy-bloom" style="--i:${i}">${v}</g>`)}
  </svg>
- ${src||!c.data.images?.personal?html`<img src="${src||'/_e/standard-kit/assets/garden-couple.webp'}" alt="${src?c.names.pair:'Tranh minh họa đôi uyên ương'}">` : stamp(c)}
+ ${src||c.data.slug==='demo-hiyori-b'?html`<img src="${src||'/_e/standard-kit/assets/garden-couple.webp'}" alt="${src?c.names.pair:'Tranh minh họa đôi uyên ương'}">` : stamp(c)}
  ${end?'':html`<small>Trân<br>trọng<br>kính<br>mời<br><br>chung<br>vui<br>cùng<br>chúng<br>mình</small>`}</div>`;
 }
 const icons=[
@@ -54,7 +58,7 @@ function mount(el,ctx){
    clearTimeout(toast.timer);
    toast.timer=setTimeout(()=>toast.textContent='',1500);
  });
- if(ctx.reduced||!window.IntersectionObserver)return;
+ if(ctx.reduced||ctx.effectsOff||!window.IntersectionObserver)return;
  const observer=new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('hy-in');observer.unobserve(e.target)}
  },{rootMargin:'0px 0px -4%'});
@@ -68,15 +72,19 @@ export default defineTheme({
  features:{album:'optional',countdown:'optional',story:'optional',guestbook:'optional',gift:'optional',map:'optional'},
  scenes:[
  {id:'bia',kind:'gate',render:c=>html`<button class="hy-open" aria-label="Mở thiệp"><i></i><i></i>
- <span class="hy-address">Kính<br>gửi<br>${c.guest('bạn hiền')}${stamp(c)}<small>Chạm để mở</small></span></button>`,
- mount(el,ctx){el.querySelector('.hy-open').onclick=()=>ctx.open()}},
+ <span class="hy-address">Kính<br>gửi<br>${c.guest('bạn hiền')}${stamp(c)}<small>Chạm để mở</small></span></button><button type="button" class="hy-skip" data-skip>Bỏ qua</button>`,
+ mount(el,ctx){
+   el.querySelector('.hy-open').onclick=()=>ctx.open();
+   el.querySelector('.hy-skip').onclick=()=>{el.hidden=true;ctx.open();};
+ }},
  {id:'loi-moi',label:'Lời mời',render:c=>html`<div class="hy-top">
  <em>Wedding Invitation</em><p>${date(c)?[date(c).y,two(date(c).mo),two(date(c).d)].join(' . '):''}</p>
  ${portrait(c)}<h1>${c.names.first}${stamp(c)}${c.names.second}</h1></div>
  <div class="hy-note">${c.data.privateNote||c.texts?.letter||'Trân trọng kính mời bạn đến chung vui cùng hai gia đình trong ngày thành hôn của chúng mình.'}</div>
  ${renderFamilies(c,'hy')}
+ <div class="hy-margins" aria-hidden="true"><svg viewBox="0 0 280 620">${vine(133,586,-13,23)}${vine(136,584,39,8)}</svg><svg viewBox="0 0 280 620">${vine(168,598,14,24)}${vine(168,587,-29,9)}</svg></div>
  <div class="hy-fall" aria-hidden="true">${range(17).map(i=>html`<i style="left:${(i*41)%99}%;animation-duration:${12+i%7}s;animation-delay:-${i*3.33}s"></i>`)}</div>
- <aside class="hy-colors"><output></output>Màu ${topics.map(t=>html`<button type="button" aria-label="${t.name}" aria-pressed="${t.id===(c.topic?.id||'rose')?'true':'false'}" style="background:${t.swatch[1]}"></button>`)}</aside>`,mount},
+ <aside class="hy-colors"><output></output>Màu ${topics.map(t=>html`<button type="button" title="${t.name}" aria-label="${t.name}" aria-pressed="${t.id===(c.topic?.id||'rose')?'true':'false'}" style="background:${t.swatch[1]}"></button>`)}</aside>`,mount},
  {id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>!!date(c),render:c=>html`${heading('Ngày cưới','Save the Date')}
  <div class="hy-month">${new Intl.DateTimeFormat('en',{month:'long'}).format(new Date(2020,date(c).mo-1,1))}</div>
  ${calendar(c,{date:c.main?.date||c.date})}${c.has('countdown')?countdown(c):''}`},
@@ -98,8 +106,8 @@ export default defineTheme({
  ${c.events.map((e,i)=>html`<article class="hy-place" data-ev="${i}"><em>${e.title} · ${gioCua(e.date)}</em><h3>${e.venue}</h3><p>${e.address}</p>
  ${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}
  ${e.ics&&!c.announce?html`<div><a href="${e.gcal}" target="_blank" rel="noopener">Google Calendar</a><a href="${e.ics}" download="lich-cuoi.ics">Lịch iPhone</a></div>`:''}</article>`)}`},
- {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>!!c.data.images?.personal&&c.album.length>1,render:()=>heading('Ảnh cưới','Wedding Album')},
- {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${heading('Hồi âm','R.S.V.P.')}<div class="hy-reply">${stamp(c)}<p>${c.names.pair}</p><p>${c.data.deadline}</p><details><summary>Xác nhận tham dự</summary>${renderRsvpBlock(c,'hy')}</details></div>`},
+ {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photos(c).length>0,render:c=>html`${heading('Ảnh cưới','Wedding Album')}<div class="hy-prints" data-album-layout="editorial">${photos(c).map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" width="400" height="480" loading="lazy"><figcaption>${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}</div>`},
+ {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${heading('Hồi âm','R.S.V.P.')}<div class="hy-reply">${stamp(c)}<p>${c.names.pair}</p><p>Mong được gặp bạn trong ngày vui.</p>${c.data.deadline?html`<p class="hy-deadline">${c.data.deadline}</p>`:''}<div class="hy-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div><dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h3>Hồi âm</h3></dialog></div><div class="hy-inline">${renderRsvpBlock(c,'hy')}</div>`,mount(el,c){bindReplyDialog(el,c,el.querySelector('.hy-answers'));el.classList.add('hy-dialog-ready');}},
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>html`${heading('Mừng cưới','Wedding Gift')}${renderGiftBlock(c,'hy')}`},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`${heading('Lời chúc','Guest Book')}${renderGuestbookBlock(c,'hy')}`},
  {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<div class="hy-end"><em>Thank you</em><p>${c.texts.thanksCustom||'Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.'}</p>${portrait(c,true)}${c.names.pair}<small>${date(c)?ngayDu(date(c)):''}</small></div>`}

@@ -4,6 +4,8 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 ## Album
 
+- [Khung giấy Hiyori B](../../packages/themes/hiyori-b/basic/theme.css). Hai cột ảnh có độ lệch dọc, nền giấy lộ quanh ảnh dọc hoặc ngang. Một ảnh nằm giữa. Ảnh bìa và kết được loại khỏi album, ảnh trống bỏ cảnh. Dùng trình xem chung của engine.
+
 - [VOWS · nhịp bốn ảnh](../../packages/themes/vows/README.md). [CSS](../../packages/themes/vows/basic/theme.css) và [cách chia ảnh](../../packages/themes/vows/basic/theme.js). Xitie dùng hai ảnh lệch hàng, một ảnh giữa rồi một ảnh ngang tràn trang. Trên điện thoại cho khung hai và ba chồng mép. Dùng hai cột minmax(0,…) để khung 100vw không kéo giãn các cột. Khung cắt ảnh có thêm 14% chiều cao cho chuyển động theo cuộn. Trình duyệt thiếu view timeline, lite hoặc tắt hiệu ứng giữ ảnh đứng. Mở ảnh gốc qua lightbox chung. Thử một ảnh, album lẻ, nhóm bốn và ảnh ngang. Ảnh người có thể cần đổi vị trí nếu khuôn mặt sát mép.
 - [Thước năm VOWS](../../packages/themes/vows/basic/theme.js). Chọn ảnh theo số thứ tự trong album. Bìa và ảnh kết được ưu tiên, sau đó tới mốc đầu tiên chọn ảnh, phần còn lại vào album. Năm đang đọc nằm giữa thanh cuộn khi đủ chỗ. Ở 320 px cần thử sáu mốc, ảnh lặp và mốc không ảnh. Đổi thứ tự album phải kiểm lại chỉ số.
 
@@ -12,6 +14,8 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 - [Exhibit](../../packages/themes/exhibit/README.md) · Đã thử Chrome. Với album dài, phân ảnh dư theo mốc chuyện, giữ tám ảnh trở lên trên tường khi đủ dữ liệu. Hai khung lớn rồi một cặp lệch trục, ảnh lẻ cuối chiếm cả hàng. Dùng bố cục editorial với lightbox của engine, kiểm bằng cách mở ảnh trong cặp, đóng và kiểm tra focus. Không tự gán ký ức bằng chữ cho ảnh khách.
 
 ## Mở thiệp và tương tác
+
+- [Cửa giấy Hiyori B](../../packages/themes/hiyori-b/README.md). Tách phông hoa desktop bằng một lớp trang trí cố định ngoài cột nội dung. Hai cửa tách từ gáy giữa, lời mời và triện nằm giữa khe. Bỏ qua hoặc mở trực tiếp khi giảm chuyển động. Đặt bảng màu trên các nút dưới màn hình và tăng vùng chạm khi xem trên điện thoại.
 
 - [Lật giấy VOWS](../../packages/standard-kit/src/helpers.js) · turnPaper nhận mặt giấy tĩnh và ngữ cảnh. [Nguồn và mẫu thử](../../packages/themes/vows/README.md). Chia theo chiều ngang thành 10 dải dọc, tính góc và điểm nối theo thời gian, dọn lớp tạm sau 820 ms. Chỉ dùng với nội dung trang trí không có ID hay biểu mẫu. Thay số dải và thời lượng cùng gateMs. Chạm, vuốt hoặc cuộn để mở. Bỏ qua, lite, giảm chuyển động và ✦ tắt thì mở trực tiếp. Đã xem Chrome desktop và mô phỏng điện thoại, còn đo máy yếu.
 - [Thiệp giấy và liên hệ](../../packages/standard-kit/src/helpers.js) · tách paperChoice, mountPaperChoice và contacts từ Exhibit để dùng lại tại VOWS. Sự lựa chọn được ghi vào ghi chú hồi âm, cần chừa chỗ cho phần này. Kiểm FormData mà không gửi thật. Chỉ hiện liên kết điện thoại hoặc HTTPS theo danh sách cho phép. Không đưa thông tin liên hệ mặc định vào thiệp khách.
