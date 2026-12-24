@@ -1,8 +1,6 @@
 # Thư viện tham khảo thiết kế thiệp SayHello
 
-**[M01 · VOWS tiếng Việt](../../packages/themes/vows/README.md)** · Bản xem riêng ở cổng 47162, đã thử Chrome. Chờ phản hồi về VOWS trước khi chuyển M02. Chưa phát hành.
-
-**[Ưu tiên mới nhất · Bộ mẫu tham khảo](../san-xuat/README.md)** · Dựng riêng từng sản phẩm sát nguồn với nội dung Việt. Giữ nguyên mẫu cũ. Gác phương án 17 mới, 3 sửa, 3 làm lại. Khi bộ mới đã ổn mới chuẩn hóa phong cách và hiệu ứng, sau đó mới xem xét áp dụng cho bộ cũ. M01 đã có bản xem riêng.
+[Quy trình hiện hành](../san-xuat/README.md) · [Tiến độ](../STATUS.md). Sổ giữ nguồn và nhận xét lịch sử. Tích lũy kỹ thuật và kiến thức ngay sau từng trải nghiệm đã kiểm chứng.
 
 **[Đợt 0 · Kiểm kê và đối chiếu 44 nguồn](KIEM-KE.md)** · Đã rà 36 mã cho chọn mới, 12 mã lưu trữ và ghi riêng 20 thư mục thử nghiệm. Kế hoạch phân nhóm cũ đã gác.
 

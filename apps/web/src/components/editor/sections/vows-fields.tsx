@@ -4,11 +4,11 @@ type Memory = {date:string; title:string; text:string};
 export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; privateNote:string; program?:string; tips?:string; deadline?:string};
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
-export function VowsFields({value,onChange,hiyori}:{hiyori?:boolean;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
+export function VowsFields({value,onChange,hiyori,storyOnly}:{storyOnly?:boolean;hiyori?:boolean;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
   const set=(fields:Partial<VowsCopy>)=>onChange({...value,...fields});
   const memory=(i:number,patch:Partial<Memory>)=>set({story:value.story.map((row,j)=>i===j?{...row,...patch}:row)});
   return <section className={card} aria-labelledby="vows-heading">
-    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {hiyori?"Hiyori B":"VOWS"}</h2>
+    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {storyOnly?"Exhibit":hiyori?"Hiyori B":"VOWS"}</h2>
     <p className="mt-2 text-sm text-ink-muted">Bạn có thể để trống. Thiệp chỉ hiện những mục đã điền.</p>
     {hiyori&&<>
       <label className={label+" mt-5 block"}>Sau giờ lễ chính, mỗi dòng một hoạt động (tối đa 12 dòng)
@@ -36,7 +36,7 @@ export function VowsFields({value,onChange,hiyori}:{hiyori?:boolean;value:VowsCo
       <button type="button" className={ghost} onClick={()=>set({story:value.story.filter((_,j)=>j!==i)})}>Bỏ mốc {i+1}</button>
     </fieldset>)}
     {value.story.length<6&&<button type="button" className={ghost} onClick={()=>set({story:[...value.story,{date:"",title:"",text:""}]})}>Thêm kỷ niệm</button>}
-    <label className={label+" mt-6 block"}>Gợi ý trang phục
+    {!storyOnly&&<><label className={label+" mt-6 block"}>Gợi ý trang phục
       <input className={field} maxLength={200} value={value.dressCode} onChange={e=>set({dressCode:e.target.value})}/>
     </label>
     <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -49,6 +49,6 @@ export function VowsFields({value,onChange,hiyori}:{hiyori?:boolean;value:VowsCo
     <label className={label+" mt-6 block"}>{hiyori?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
       <textarea className={field} maxLength={400} rows={3} value={value.privateNote} onChange={e=>set({privateNote:e.target.value})}/>
     </label>
-    <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p>
+    <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p></>}
   </section>;
 }

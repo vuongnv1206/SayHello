@@ -384,6 +384,24 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/stitch/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "exhibit": {
+    id: "exhibit",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("exhibit") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["exhibit"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/exhibit/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
+  "botanical-pressed-wildflower": {
+    id: "botanical-pressed-wildflower",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("botanical-pressed-wildflower") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["botanical-pressed-wildflower"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/botanical-pressed-wildflower/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);

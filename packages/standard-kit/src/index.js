@@ -115,3 +115,22 @@ import stitch from '../../themes/stitch/basic/theme.js';
 const stitchSample = sampleWedding();
 release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...stitchSample.images});
 Object.assign(STANDARD_DEMOS.stitch,{music:'',guestGroups:[],accounts:[],events:stitchSample.events,date:stitchSample.date,story:stitchSample.story});
+
+import exhibit from '../../themes/exhibit/basic/theme.js';
+const exhibitSample = sampleWedding();
+release(exhibit,'lich-ban',exhibit.tagline,{
+  ...exhibitSample.images,
+  album:[...[1,2,4,5].map(n=>`/_e/themes/gio-lanh/images/sunrise/anh${n}.jpg`),...exhibitSample.images.album],
+});
+Object.assign(STANDARD_DEMOS.exhibit,{
+  music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+  events:exhibitSample.events,date:exhibitSample.date,story:exhibitSample.story,
+});
+
+import botanical from '../../themes/botanical-pressed-wildflower/basic/theme.js';
+const botanicalSample = sampleWedding();
+release(botanical,'lich-ban',botanical.tagline,{...botanicalSample.images});
+Object.assign(STANDARD_DEMOS[botanical.id],{
+  music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+  events:botanicalSample.events,date:botanicalSample.date,story:[],
+});

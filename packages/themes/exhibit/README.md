@@ -1,0 +1,59 @@
+# Exhibit · M14
+
+Mã công khai `exhibit`. Hạng kỹ thuật tạm `basic`; chủ dự án đã cho phép triển khai theo kế hoạch, ưu tiên sát bản mẫu và tạm chưa xét phân hạng. [Mã](basic/theme.js) · [CSS](basic/theme.css).
+
+[Nguồn](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) · [Quy trình](../../../docs/THEMES.md) · [Tiến độ](../../../docs/STATUS.md)
+
+## Trạng thái và phạm vi
+
+Đã dựng bản Việt theo phương án đã duyệt, tạm đặt Standard. [Demo](http://127.0.0.1:4328/demo/exhibit/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=exhibit). Chưa nghiệm thu toàn trình.
+
+Đôi cưới phù hợp: muốn từng ảnh được ngắm riêng như tác phẩm trong một phòng ảnh, thích giấy sáng và chữ tiết chế. Đây là giả thuyết sản phẩm, chưa có phỏng vấn người mua. Khách cần đọc tên, ngày giờ, địa điểm và tới hồi âm ngay, không phải xem hết ảnh trước.
+
+## Quan sát nguồn
+
+**24/12/2026 · [Case 2](https://xitie.co/demo/exhibit/?to=An&case=2)**. Chọn làm đối chiếu chính cho bản này vì có thể thử mở thường và xé vé. Chrome mô phỏng 390 × 844. Chạm giữa vải, tấm phủ rủ xuống rồi rơi khỏi khung, tên và ảnh giữ nguyên vị trí. Vé có cuống tách xuống dưới. Chuyện có ảnh theo mốc, tiếp tới khung lớn có số và chú thích rồi cặp lệch trục. Không gửi biểu mẫu. Chưa đo chính xác thời gian nguồn. Lớp vải CSS chỉ mô phỏng nếp rủ. Lối tắt lịch và hồi âm trên bìa là phần Việt hóa.
+
+**Case 3 · Khảo sát trước đó.**
+
+Mở bằng trình duyệt in-app desktop, đầu vào `?to=An`; nguồn tự chuyển thành `?to=An&case=3`. Dữ liệu quan sát có tên 陳冠廷 và 王怡君, khác tiêu đề tab; không coi tên hay ảnh demo là thành phần thiết kế cố định. Xem bìa ở 1280 × 720, chuyển viewport 390 × 844, bấm bỏ qua rồi cuộn qua đầu trang, chuyện, album, lịch, lời nhắn và kết. Đọc cây nội dung để kiểm thứ tự, không gửi form, không ký tên, không phát hay tải nhạc. Không nhập mã, ảnh, font hoặc tài sản của Xitie vào repo. Chưa có giấy phép sử dụng tài sản gốc.
+
+- Bìa: nền xám ấm như tường trưng bày; tấm phủ giấy/vải màu ngà có nếp đứng và bóng đổ; tên/ngày nằm ở trục trái trên desktop, nút mở phía dưới và bỏ qua góc trên. Chỉ thử bỏ qua; chưa đo hay xác minh chuyển động mở thông thường.
+- Đầu trang ở 390 px: tên, tên Latin, ngày dương/âm đứng trên ảnh dọc đóng khung tối. Dưới ảnh là vé mời sáng có đường răng cưa dọc, ngày bên phải và nút hồi âm; tiếp theo đếm ngược.
+- Thân: mốc chuyện theo trục dọc mảnh; ảnh có số và chú thích, xen ảnh lớn với cặp ảnh nhỏ; khung tối và bóng nhẹ. Không suy diễn ảnh chân dung nguồn là ảnh được phép tái sử dụng.
+- Lịch: tờ lịch tháng riêng trên giấy sáng, ngày cưới đỏ, lịch trình từng hàng ngăn bằng nét mảnh. Nguồn còn có hai họ, trang phục, địa điểm, chỉ đường, ghi chú và lời nhắn chà mở trong cấu trúc trang.
+- Kết: lời cảm ơn, tên đôi, tờ giấy danh sách khách tham quan và thông tin liên hệ. Đã nhìn trạng thái chưa ký; chưa thử thao tác ký. Form RSVP có trong cây nội dung; chưa kiểm tương tác hoặc gửi.
+- Có thanh nhanh hồi âm, chỉ đường và lịch khi cuộn. Không có tệp ảnh/video nguồn được lưu trong lượt này. Các quan sát trên không phải chứng nhận đối chiếu toàn trình ở mọi kích thước.
+
+## Thiết kế đã chọn
+
+| Cảnh | Giữ từ nguồn | Việt hóa và dữ liệu | Thiếu dữ liệu / chuyển động tắt |
+|---|---|---|---|
+| Bìa | Tên và ngày, vải phủ ảnh | Chạm bất kỳ trên tấm phủ, bỏ qua, lối tắt lịch và hồi âm | Vải rơi 950 ms, kết thúc bìa 1050 ms. Bỏ qua, lite và tắt hiệu ứng mở ngay |
+| Lời mời | Khung ảnh và vé | Xé cuống trong 440 ms rồi tới RSVP, báo hỷ tới lịch | Không ảnh thì bỏ khung. Tắt chuyển động dùng liên kết |
+| Chuyện và hai họ | Trục mốc nhỏ, nét phân cách và chữ serif | Chỉ dựng chuyện khi khách cung cấp; hai họ theo thứ tự khách nhập | Bỏ chuyện rỗng; không tạo niên biểu hoặc lời kể thay đôi cưới |
+| Ảnh | Hai ảnh lớn rồi cặp lệch trục | Ảnh vượt tám chia theo mốc chuyện, phần còn lại giữ trên tường. Lightbox chung | Ảnh cuối lẻ mở rộng, thiếu chú thích vẫn giữ số, không ảnh bỏ cảnh |
+| Lịch và địa điểm | Tờ lịch tháng, lịch trình hàng mảnh | Mỗi lễ có ngày, giờ, ngày âm và liên kết bản đồ thật; lọc nhóm khách | Không gộp các lễ khác tháng vào một lịch sai; không bịa tuyến đường |
+| Hồi âm tới kết | Vé hồi âm và tờ danh sách khách cuối trang | Form, mừng cưới, lời chúc theo dữ liệu và loại thiệp; lời chúc trình bày như sổ khách | Không bổ sung ký tay/keepsake đã loại; QR tách nền; báo hỷ không hiện lời mời tham dự sai ngữ cảnh |
+
+Ba tình huống phải dựng cùng một bố cục sau duyệt: (1) dữ liệu đủ theo tỷ lệ nguồn, (2) “Nguyễn Hoàng Phương Thảo” và “Trần Minh Khôi”, địa chỉ dài, (3) không chuyện và 0/1/3/8 ảnh. Đối chiếu lại sau mỗi lần thay bố cục.
+
+## Đối chứng tám mặt
+
+Đối chứng là Phóng Sự Cưới và VOWS, chỉ để xác định phạm vi, không gộp sản phẩm. Chủ đề: triển lãm ảnh thay trình tự phóng sự; vật liệu: tường ấm và giấy thay tờ báo; bìa: tấm phủ thay bìa ấn phẩm; chữ: nhãn tác phẩm tiết chế; thân: vé mời, trục mốc, lịch treo; ảnh: tác phẩm đơn xen cặp, không tự kể theo thời gian; tương tác: vé dẫn tới RSVP và viewer chung; nhịp: khoảng ngắm có thu gọn theo dữ liệu. Các khác biệt là mục tiêu thiết kế, chưa được xác nhận bằng bản dựng.
+
+## Tài sản và nghiệm thu sau duyệt
+
+Tự viết HTML/CSS/JS, không import nội bộ chủ đề khác. Dùng tranh demo có sẵn qua ánh xạ dùng chung, 12 ảnh album khác nhau; thiệp thật không lấy tranh/chuyện demo khi thiếu nội dung. Font Việt có giấy phép trong repo. Chỉ tham chiếu nhạc có sẵn được phép dùng; không sao chép âm thanh nguồn.
+
+Kiểm 320/390/1440 px, tên dài, ảnh ngang/dọc/sáng/tối, nhiều lễ khác tháng, nhóm khách, 0/1/3/8 ảnh, tắt hiệu ứng/lite/reduced motion; chạm/Enter/bỏ qua, vuốt/chọn thumbnail/đóng viewer giữ vị trí. Kiểm form, lưu và mở lại, đổi mẫu A → B → A bằng môi trường thử cô lập. Sau đó sync, test, lint, typecheck, build, ảnh toàn trang và video không âm thanh. Safari iOS, Zalo, ảnh khách thật và phát hành chưa được xác minh. Chưa duyệt mỹ thuật cho bản chạy.
+
+## Kiểm bản local trước khi thay bìa
+
+Đã chụp bìa và toàn trang ở 320, 390 và 1440 px trong test-results/phase2. Chromium đã thử tên dài, mở bằng Enter, chọn ảnh thứ ba và đóng trình xem bằng Escape ở cả ba kích thước. Demo dùng tranh chung trong dự án và để nhạc trống. Video 390 px không âm thanh nằm cạnh ảnh toàn trang. Các bài kiểm tra render, registry, lint và build đạt. Cần thử thêm thiết bị thật và luồng lưu qua tài khoản thực tế.
+
+## Kiểm bản mở tại chỗ và tường ảnh
+
+Chrome 320 × 568, 390 × 844, 1440 × 900 không tràn ngang, 4 ảnh chuyện và 8 ảnh tường, xé vé chuyển focus tới RSVP. 390 px đã thử mở lớn, chuyển và đóng ảnh, bỏ qua, lịch nhanh, lite, giảm chuyển động và ghi video cục bộ trong test-results/ex-video. Kiểm tra hợp đồng với 0 đến 17 ảnh ở các mốc đại diện. Chưa chấm điểm.
+
+Còn đối chiếu nửa sau case 2, thử thêm ảnh thật được phép dùng, tên dài, đổi mẫu và lưu, đo chuyển động và kiểm Safari, Zalo. Demo hiện dùng tranh có sẵn. Không gắn nhãn đã duyệt.

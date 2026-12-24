@@ -153,7 +153,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     Array.from({length:8}, (_,i) => ['album-'+(i+1), clean(body.chapters?.['album-'+(i+1)], 60)]).filter(([,v])=>v)
   ) : {};
   const rows = value => typeof value === 'string' ? value.split('\n').map(line=>clean(line,240)).filter(Boolean).slice(0,12).join('\n') : '';
-  const vows = ['vows','hiyori-b'].includes(body.theme) ? {
+  const vows = ['vows','hiyori-b','exhibit'].includes(body.theme) ? {
     ...(body.theme==='hiyori-b'?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
     story: (Array.isArray(body.vows?.story) ? body.vows.story : []).slice(0, 6).map(row=>({
       date:clean(row?.date, 7),title:clean(row?.title, 64),text:clean(row?.text, 300)
@@ -206,6 +206,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
       dressCode:content.vows?.dressCode || '',dressColors:content.vows?.dressColors || [],
       ...(!demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {})
     } : {}),
+    ...(['exhibit','botanical-pressed-wildflower'].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,

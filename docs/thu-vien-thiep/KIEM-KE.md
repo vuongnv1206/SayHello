@@ -2,7 +2,7 @@
 
 **[Ưu tiên mới nhất · Bộ mẫu tham khảo](../san-xuat/README.md)** · Dựng riêng từng sản phẩm sát nguồn với nội dung Việt. Giữ nguyên mẫu cũ. Gác phương án 17 mới, 3 sửa, 3 làm lại. Khi bộ mới đã ổn mới chuẩn hóa phong cách và hiệu ứng, sau đó mới xem xét áp dụng cho bộ cũ. Hiện ở bước kế hoạch.
 
-**Đợt 0 hoàn tất ở mức hồ sơ và mã nguồn. Đề xuất chờ duyệt.** Nhánh main tại 80d5f1d với thay đổi cục bộ Giờ Lành và tài liệu. Chưa dựng lại 48 bản, chưa so hình từng cặp trên cùng bộ ảnh. Chưa sửa thiệp, quyền chọn, giá hay hạng. Thứ tự trong [sổ mẫu đã ưng](MAU-DA-UNG.md) giữ nguyên. Các cột đề xuất và đối chứng chỉ lưu lịch sử.
+**Đợt 0 hoàn tất ở mức hồ sơ và mã nguồn. Đề xuất lịch sử đã gác. Xem [quyết định hiện hành](../san-xuat/README.md).** Nhánh main tại 80d5f1d với thay đổi cục bộ Giờ Lành và tài liệu. Chưa dựng lại 48 bản, chưa so hình từng cặp trên cùng bộ ảnh. Chưa sửa thiệp, quyền chọn, giá hay hạng. Thứ tự trong [sổ mẫu đã ưng](MAU-DA-UNG.md) giữ nguyên. Các cột đề xuất và đối chứng chỉ lưu lịch sử.
 
 ## Kiểm kê và đề xuất cũ đã gác
 

@@ -66,7 +66,6 @@ git rev-list --left-right --count HEAD...origin/main
 - Sau khi sửa `packages/engine/*`, `packages/standard-kit/*` hoặc `packages/themes/*`, chạy `node apps/web/scripts/sync-engine.mjs` trước khi chạy test hoặc build.
 
 
-## 23 bản riêng · Thứ tự đề xuất
 ## 23 mẫu · Mốc sản xuất
 
 [Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/MAU-DA-UNG.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. I01 đi cùng đợt 2, I02 cùng M19.
@@ -79,7 +78,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/hiyori-b/README.md) |
 | 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ~ | ~ | ~ | — | — | [Đã tích hợp](../packages/themes/heritage/README.md) |
 | 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
-| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Hồ sơ và storyboard](../packages/themes/exhibit/README.md) · Chờ xem bản chạy |
+| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ✓ | ~ | — | — | [Bìa, vé, album 12 ảnh](../packages/themes/exhibit/README.md) · Tiếp tục kiểm nội dung sau album và dữ liệu thực |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ~ | ~ | ~ | — | — | [Hồ sơ và phần thân](../packages/themes/botanical-pressed-wildflower/README.md) · Chờ xem bản chạy |
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | — | — | — | — | — | Chưa dựng |
 | 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | — | — | — | — | — | Chưa dựng |

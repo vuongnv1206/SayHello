@@ -165,7 +165,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
-    const hasInput = Boolean((["vows", "hiyori-b"].includes(theme) && (vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
+    const hasInput = Boolean((["vows", "hiyori-b", "exhibit"].includes(theme) && (vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
     if (!hasInput) return;
     const timer = window.setTimeout(() => {
       try {
@@ -209,7 +209,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
           groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters,
-          vows: ["vows", "hiyori-b"].includes(theme) ? vows : undefined, rsvpLead, thanks,
+          vows: ["vows", "hiyori-b", "exhibit"].includes(theme) ? vows : undefined, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
