@@ -1,5 +1,14 @@
 # Heritage · M03
 
+## Bản rà soát mới
+
+[Demo](http://127.0.0.1:4341/demo/heritage/) · [Nguồn](https://weddingsbyuzair.pk/invitations/demo/heritage/) · [Kho kỹ thuật](../../../docs/san-xuat/KHO.md).
+
+Đối chiếu Chrome ở 390 × 844 và 1440 × 900. Nguồn giữ khổ thiệp đứng trên desktop, lịch lễ xanh ngọc và chỉ đường gần hồi âm. Bản Việt giữ bộ cửa son và kiến trúc riêng. Cửa và cột đọc rộng 560 px trên desktop. Lối chỉ đường gần hồi âm dùng lễ chính khi nhóm khách được mời tới lễ đó. Mỗi lễ vẫn có đường dẫn riêng.
+
+Album tám ảnh dùng khung giấy viền kép và trình xem chung. Dữ liệu khách thiếu ảnh thu gọn toàn bộ chương. Hộp hồi âm giữ nội dung khi đổi lựa chọn tham dự. Đã thử bỏ qua bìa, chế độ lite, phóng ảnh và hồi âm trên Chrome ở 320, 390 và 1440 px. Chờ duyệt mỹ thuật, Safari, Zalo và luồng lưu hoặc gửi hồi âm thật.
+
+
 Đôi cưới chọn mẫu này khi muốn lời mời trang trọng và các buổi lễ dễ phân biệt. Chạm triện tên để mở cửa, xem ngày giờ, chọn bản đồ từng lễ rồi xác nhận tham dự. Mẫu dùng nét vẽ cổng, mái đình và cầu. Chủ thiệp nhập tên và sự kiện tiếng Việt. Các nét vẽ là trang trí, không mô tả địa điểm thực tế.
 
 Đã đối chiếu [bản tham khảo](https://weddingsbyuzair.pk/invitations/demo/heritage/) và bản chạy ở 390 × 844. Cửa mở 1,8 giây. Giấy sáng chuyển sang nền ngọc bích ở lịch lễ rồi trở lại giấy ở hồi âm. Đã mở form thật trong trình duyệt và đến lời cảm ơn. Sau đối chiếu đã tăng khoảng thở giữa các lễ và thêm khung cho phần kết. Nguồn có ba lễ, bản demo Việt có hai. Dùng bản đồ theo từng sự kiện. Chưa xác minh ghi dữ liệu hồi âm lên máy chủ hoặc Safari, Zalo.

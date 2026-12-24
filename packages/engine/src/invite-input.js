@@ -211,6 +211,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     } : {}),
     ...(demo.slug==='demo-botanical-pressed-wildflower'?{stays:content.vows?.stays||'',travel:content.vows?.travel||''}:{}),
     ...(demo.vowsDemo || demo.slug==='demo-exhibit' ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
+    ...(demo.slug==='demo-heritage' && !demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {}),
     ...(['exhibit','botanical-pressed-wildflower'].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,

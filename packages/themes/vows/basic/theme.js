@@ -40,7 +40,19 @@ const fern=(type=0)=>html`<svg class="sprig s${type}" viewBox="0 0 140 66" aria-
 function heading(en,title,leaf=0){
   return html`<header class="chapter">${leaf===2?floret('#f1e4c7'):fern(leaf)}<div class="rule"><span class="no">NO.</span>${en}</div><h2>${title}</h2></header>`;
 }
-const floret=(tint)=>html`<svg class="floret" viewBox="0 0 100 65" aria-hidden="true">
+const bouquet=()=>html`<svg class="pressed" viewBox="0 0 300 270" aria-hidden="true">
+ <g fill="none" stroke="#7d8d6c" stroke-width="1.6" stroke-linecap="round"><path d="M150 244C146 200 140 160 132 110"/><path d="M150 244C120 214 74 190 44 150"/><path d="M152 244C180 210 226 170 262 110"/><path d="M152 244C198 218 238 190 258 128"/><path d="M150 244C160 190 170 140 176 72"/><path d="M148 244C138 190 120 130 112 62"/></g>
+ <g fill="#7f9774" opacity=".9">${Array.from({length:11},(_,i)=>[1,-1].map(d=>html`<path transform="translate(${44+i*9.5} ${150+i*8.6}) rotate(${d>0?-56:62}) scale(${1-i*.04})" d="M0 0Q8 -5 26 -2Q10 7 0 0"/>`))}</g>
+ <path fill="#d9b585" opacity=".92" d="M106 188C84 166 98 134 128 138C150 142 150 176 140 198Q122 206 106 188"/>
+ <g fill="#a9c2bb" stroke="#85a39b" stroke-width="1"><ellipse cx="122" cy="52" rx="48" ry="42" transform="rotate(-18 122 52)"/><ellipse cx="190" cy="78" rx="44" ry="38" transform="rotate(14 190 78)"/><ellipse cx="136" cy="152" rx="40" ry="34" transform="rotate(-24 136 152)"/><ellipse cx="200" cy="168" rx="26" ry="30" opacity=".9"/><ellipse cx="124" cy="214" rx="20" ry="18"/></g>
+ <g stroke="#e9efe9" stroke-width="1" opacity=".7" fill="none"><path d="M86 70Q122 50 160 34"/><path d="M158 92Q190 80 226 62"/></g>
+ <g>${[[100,100,-14],[134,92,0],[168,100,14]].map(([x,y,r])=>html`<g transform="rotate(${r} ${x} ${y})"><path stroke="#c7a66a" stroke-width="1.5" d="M${x} ${y+138}V${y+10}"/><g fill="#e7c28d" stroke="#c99a5c" stroke-width=".7">${Array.from({length:6},(_,i)=>[-1,1].map(d=>html`<ellipse cx="${x+d*3.6}" cy="${y+i*12+d*3}" rx="2.8" ry="7" transform="rotate(${d*20} ${x+d*3.6} ${y+i*12})"/>`))}</g><g stroke="#e6e4d5" stroke-width=".8">${Array.from({length:8},(_,i)=>html`<path d="M${x} ${y} l${(i-3.5)*5} -${30+i%3*6}"/>`)}</g></g>`)}</g>
+ <g transform="translate(78 70) scale(.78)">${Array.from({length:8},(_,i)=>html`<path transform="rotate(${i*45})" fill="#d9718f" opacity="${.62+i%3*.12}" d="M0 0C-16 -6 -17 -30 0 -32C17 -30 16 -6 0 0"/>`)}<circle r="9" fill="#a94a68"/><path fill="none" stroke="#f3b7c8" d="M-6 0a6 6 0 1 1 6 6"/></g>
+ <g transform="translate(205 84)">${Array.from({length:12},(_,i)=>html`<path transform="rotate(${i*30})" fill="#f6f8f4" stroke="#cdd9d6" stroke-width=".8" d="M0 -4C-8 -14 -6 -30 0 -32C6 -30 8 -14 0 -4"/>`)}<circle r="9" fill="#e8bd2f"/><circle r="4" fill="#c68f1f"/></g>
+ <g stroke="#a99f8a" stroke-width="1" fill="none"><path d="M232 112Q250 70 270 44"/><path d="M226 132Q256 96 282 70"/><path d="M214 152Q250 128 286 112"/></g>
+ <g fill="#f0c9a0">${[[270,44],[262,56],[276,64],[282,70],[268,84],[286,112],[274,120],[258,128],[246,98],[256,110],[240,126],[290,92],[236,70],[250,60],[278,100]].map(([x,y])=>html`<circle cx="${x}" cy="${y}" r="4.4"/>`)}</g>
+ <g transform="rotate(-6 150 252)"><rect x="124" y="240" width="52" height="24" fill="#c7aa76"/><path d="M124 240h52" stroke="#dcc79a"/></g>
+</svg>`;const floret=(tint)=>html`<svg class="floret" viewBox="0 0 100 65" aria-hidden="true">
  <path d="M5 56Q44 55 75 21M34 48Q55 14 60 15M45 41L81 44" fill="none" stroke="#828457" stroke-width="1.4"/>
  <path fill="#74804e" d="M23 52Q21 31 36 30Q37 41 23 52M38 47Q56 48 64 59Q51 62 38 47M48 24Q39 21 44 10Q56 20 48 24"/>
  ${[[74,21,1],[58,13,.58],[80,45,.5]].map(([x,y,z])=>html`<g transform="translate(${x} ${y}) scale(${z})">
@@ -213,7 +225,7 @@ export default defineTheme({
     </aside>`:''}</div>`},
   {id:'dia-diem',provides:['where','map'],label:'Địa điểm',when:c=>c.events.some(e=>e.address||e.venue),
    render:c=>html`${heading('The venue','Nơi đón khách',1)}
-    ${c.events.map((e,i)=>e.address||e.venue?html`<article class="venue" data-ev="${i}"><small>${e.title} · ${gioCua(e.date)}</small><h3>${e.venue}</h3><p>${e.address}</p>
+    ${c.events.map((e,i)=>e.address||e.venue?html`<article class="venue" data-ev="${i}"><small>${e.title}</small><h3>${e.venue}</h3><p>${e.address}</p>
     <a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a></article>`:'')}
     ${c.data.tips?html`<aside class="v-notes"><header class="supplement">${fern(1)}<small>Phụ lục · Notes</small></header><h3>Lưu ý cho khách</h3>${rows(c.data.tips)}</aside>`:''}
     ${c.data.privateNote?html`<aside class="letter"><header class="supplement">${floret('#b2bfd7')}<small>Phụ lục · Lời nhắn</small></header><h3>Lời nhắn gửi ${c.guest('bạn')}</h3><div class="scratcher"><p>${c.data.privateNote}</p><canvas width="600" height="300" aria-hidden="true"></canvas></div><button type="button" class="unseal">Mở thư ngay</button></aside>`:''}`,mount:scratch},
@@ -222,12 +234,11 @@ export default defineTheme({
   {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`${heading('Guest book','Lời chúc')}${renderGuestbookBlock(c,'v')}`},
   {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`
    ${endSrc(c)?html`<img class="closing" src="${endSrc(c)}" loading="lazy" alt="${c.names.pair}">`:''}
-   <div class="bouquet" aria-hidden="true">${fern()}${floret('#cb8298')}${fern(1)}${floret('#d6ad55')}</div>
+   <div class="bouquet" aria-hidden="true">${bouquet()}</div>
    <h2>Trân trọng cảm ơn</h2><p>${c.texts.thanksCustom||c.texts.thankBody||'Cảm ơn bạn đã dành thời gian cho ngày vui của chúng mình.'}</p>
    <h3>${c.names.pair}</h3><em>${ngayDu(date(c))}</em>
    <div class="credits"><p>Thực hiện <i>${c.names.pair}</i></p>
     <p>Ngày cưới <i>${ngayDu(date(c))}</i></p>
-    ${c.main?.venue?html`<p data-ev="${c.events.indexOf(c.main)}">Địa điểm <i>${c.main.venue}</i></p>`:''}
     <p>Độc giả <i>${c.guest('Bạn')}</i></p><p>Số phát hành <i>Vol. ${issue(c)}</i></p></div>
    <em>Reader’s Stamp</em><p>Chọn một dấu cho trang cuối</p>
    <div class="choices">${[0,1,2,3,4].map((x,i)=>html`<button type="button" aria-label="Dấu ${i+1}" aria-pressed="${i===0?'true':'false'}">${botanical(i)}<small>${i+1}</small></button>`)}</div>

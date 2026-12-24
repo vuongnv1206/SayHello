@@ -3,9 +3,17 @@ import {ngayDu,gioCua,bindReplyDialog} from '../../../standard-kit/src/helpers.j
 import {wildflower} from './art.js';
 
 const duration=2450;
-export function cover() {
+export function cover(c) {
+  const when=c.main&&parts(c.main.date)?ngayDu(parts(c.main.date)):'';
   return html`<div class="bf-cover">
-    <button type="button" data-open data-ritual aria-label="Mở thiệp ngay"></button>
+    <div class="bf-face">
+      ${wildflower()}
+      <p class="bf-face-kicker">Trân trọng kính mời</p>
+      <h1 class="bf-face-names"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
+      ${when?html`<p class="bf-face-date">${when}</p>`:''}
+      <p class="bf-face-hint">Chạm để mở thiệp</p>
+    </div>
+    <button type="button" data-open data-ritual aria-label="Mở thiệp"></button>
     <button type="button" data-skip>Bỏ qua</button>
   </div>`;
 }
@@ -41,7 +49,6 @@ export function invitation(c) {
       <div class="bf-flap" aria-hidden="true"></div>
     </div>
     <button type="button" class="bf-replay" aria-label="Xem lại mở thiệp" title="Xem lại mở thiệp" hidden>↻</button>
-    <a class="bf-when" href="#su-kien">Lịch &amp; địa điểm</a>
   </div>
   <div class="bf-intro">
     <h2>${c.texts.ceremony||'Ngày chúng mình thành đôi'}</h2>
@@ -88,6 +95,7 @@ export function mountCover(el,c) {
     if(c.effectsOff||c.reduced) return finish();
     if(stage.classList.contains('bf-playing')) return finish();
     stage.classList.add('bf-playing');
+    el.querySelector('.bf-cover').classList.add('bf-opening');
     timer=setTimeout(finish,duration);
   };
   const update=()=>{
@@ -95,7 +103,7 @@ export function mountCover(el,c) {
     if(replay.hidden) finish();
   };
   el.querySelector('[data-skip]').onclick=finish;
-  el.querySelector('[data-open]').onclick=finish;
+  el.querySelector('[data-open]').onclick=play;
   replay.onclick=play;
   c.on('motion',update);
   c.on('effects',update);
@@ -104,7 +112,6 @@ export function mountCover(el,c) {
   if(choices) bindReplyDialog(scene,c,choices);
   requestAnimationFrame(()=>{
     update();
-    if(!c.opened) play();
   });
 }
 

@@ -14,11 +14,20 @@
 .theme-botanical-pressed-wildflower .sh-scene{min-height:0;padding:clamp(56px,8vw,102px) max(22px,calc((100vw - 760px)/2));overflow-wrap:anywhere;text-align:center}
 .theme-botanical-pressed-wildflower #loi-moi{padding:0}
 .bf-cover{position:absolute;inset:0}
+.bf-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:#464339;background:var(--grain),radial-gradient(ellipse at 36% 22%,#fffefa,#f4f2ef 65%,#eae6df);transition:opacity .6s ease}
+.bf-face>.bf-sprig{width:92px;height:150px;color:var(--bf-leaf)}
+.bf-face-kicker{font:13px/1.6 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.bf-face-names{font:400 clamp(30px,8vw,56px)/1.15 var(--sh-font-display);text-transform:uppercase;letter-spacing:.1em}
+.bf-face-names span,.bf-face-names i{display:block}
+.bf-face-names i{font-size:.6em;font-style:normal;margin:6px 0}
+.bf-face-date{font:19px/1.4 var(--sh-font-display);letter-spacing:.04em}
+.bf-face-hint{margin-top:18px;padding:10px 22px;border:1px solid currentColor;font-size:16px}
+.bf-opening .bf-face{opacity:0;pointer-events:none}
 .bf-cover [data-open]{position:absolute;inset:0;width:100%;border:0;background:transparent}
-.bf-cover [data-skip],.bf-replay,.bf-when{position:absolute;z-index:5;top:16px;min-height:44px;border:0;color:#34332e;background:#fffdf9ec;box-shadow:0 2px 12px #45372426}
-.bf-cover [data-skip],.bf-when{right:16px;padding:10px 15px;font-size:14px!important;text-decoration:none}
+.bf-cover [data-skip],.bf-replay{position:absolute;z-index:5;top:16px;min-height:44px;border:0;color:#34332e;background:#fffdf9ec;box-shadow:0 2px 12px #45372426}
+.bf-cover [data-skip]{right:16px;padding:10px 15px;font-size:14px!important;text-decoration:none}
 .bf-replay{left:16px;width:44px;border-radius:50%;font-size:25px!important}
-.sh-locked .bf-when,.sh-locked .bf-replay{visibility:hidden}
+.sh-locked .bf-replay{visibility:hidden}
 .bf-stage{
   --card:min(86vw,53svh,516px);
   position:relative;isolation:isolate;display:grid;place-items:center;

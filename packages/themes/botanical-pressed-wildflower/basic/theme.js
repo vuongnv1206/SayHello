@@ -22,11 +22,11 @@ export default defineTheme({
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount:mountCover},
     {id:'loi-moi',label:'Lời mời',render:invitation,motion:{standard(el,c){reveal(c,'.bf-memory, .bf-signoff, #anh-doi figure',{step:70});}}},
+    {id:'anh-doi',label:'Ảnh đôi',when:c=>!!photographs(c).hero,render:c=>html`<figure><img src="${photographs(c).hero}" alt="${c.names.pair}" width="900" height="1000" fetchpriority="high"></figure>`},
     {id:'su-kien',label:'Lịch cưới',provides:['when','where','map','countdown'],render:c=>html`<h2>${c.texts.ceremony||'Lịch cưới'}</h2>${c.has('countdown')?countdown(c):''}${renderEvents(c,'bf')}`},
     {id:'gia-dinh',label:'Hai gia đình',when:c=>c.families.length>0,render:c=>html`<h2>Hai gia đình</h2>${renderFamilies(c,'bf')}`},
     {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'bf')}`},
     {id:'luu-tru',label:'Nơi lưu trú',when:c=>!!c.data.stays,render:stays,mount:mountStays},
-    {id:'anh-doi',label:'Ảnh đôi',when:c=>!!photographs(c).hero,render:c=>html`<figure><img src="${photographs(c).hero}" alt="${c.names.pair}" width="900" height="1000" fetchpriority="high"></figure>`},
     {id:'di-lai',label:'Đi lại',when:c=>!!c.data.travel,render:travel},
     {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:c=>html`<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article class="bf-memory"><time>${s.date}</time><h3>${s.title}</h3><p>${br(s.text)}</p></article>`)}`},
     {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photographs(c).album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div data-album-layout="editorial">${photoStrip(photographs(c).album)}</div>`,mount:mountPhotoStrip},

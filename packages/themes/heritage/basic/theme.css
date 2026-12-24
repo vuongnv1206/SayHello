@@ -79,3 +79,40 @@ body.sh :is(.sh-quick-btn,.sh-music,.sh-fx-btn){color:#fff4db;background:#23463d
 #rsvp>details>summary,#luu-but>details>summary{min-width:185px}
 #rsvp>details>summary{background:#23463d;color:#fff4db}
 #luu-but>details>summary{border:0;text-decoration:underline;text-underline-offset:6px}
+
+/* Keep the book proportions and the outer paper margins on large screens. */
+.hr-skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:8px 18px;color:#40251b;background:#f5e5c7;border:1px solid #a5794d;cursor:pointer}
+.is-open .hr-skip{display:none}
+#loi-moi,#ngay,#cam-on{overflow-wrap:anywhere}
+#loi-moi:after,#ngay:after{content:"";position:absolute;inset:12px;border:3px double #a47c535c;pointer-events:none}
+.hr-arch h1{max-width:100%}
+.hr-arrival{margin:10px auto 16px;max-width:36ch;white-space:pre-line}
+#lich article a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin:5px}
+.hr-album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,24px);align-items:start;margin:30px auto 0}
+.hr-album figure{min-width:0;margin:0;padding:8px;border:3px double #ae8966;background:#fff8e9}
+.hr-album figure:nth-child(4n+1),.hr-album figure:only-child{grid-column:1/-1}
+.hr-album img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#e9dbc1;cursor:zoom-in}
+.hr-album figure:nth-child(4n+1) img{aspect-ratio:4/3}
+.hr-album figcaption{padding:8px 0 0;overflow-wrap:anywhere}
+.hr-answers{display:none}
+.hr-dialog-ready .hr-inline{display:none}
+.hr-dialog-ready .hr-answers{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:24px auto 12px}
+.hr-answers button,.hr-main-map{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:1px solid #23463d;padding:8px 16px;color:#23463d;background:transparent;font:inherit;cursor:pointer}
+.hr-answers button:first-child{background:#23463d;color:#fff4db}
+.hr-main-map{border-radius:24px;text-decoration:none}
+#rsvp dialog{width:min(92vw,540px);max-height:90dvh;text-align:left;padding:28px 20px;border:3px double #b28e69;color:#23463d;background:#fff9ee}
+#rsvp dialog::backdrop{background:#192c24a8}
+#rsvp dialog>button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:25px;cursor:pointer;color:inherit}
+#rsvp .sh-choice{display:flex;flex-wrap:wrap}
+#rsvp .sh-choice label{flex:1 1 108px}
+#rsvp .sh-choice span{white-space:normal}
+html[data-motion=lite] .hr-gate *{transition:none}
+html[data-motion=lite] :is(.hr-arch,.hr-arch *,#loi-moi *, #lich *,#cam-on *){animation:none!important}
+@media(min-width:760px){
+  .sh-gate{width:min(100%,560px);margin-inline:auto}
+  .sh-scene{width:min(100%,560px);margin-inline:auto;padding-inline:48px}
+  #loi-moi{padding-inline:48px}
+  #cam-on{margin-inline:auto}
+  .hr-arch h1{font-size:clamp(44px,5vw,63px)}
+  #lich{box-shadow:0 12px 32px #3b2a1614}
+}

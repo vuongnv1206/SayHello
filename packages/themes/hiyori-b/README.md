@@ -1,6 +1,6 @@
 # M02 · Hiyori B
 
-Mã công khai `hiyori-b`. Hạng Standard. [Demo](http://127.0.0.1:3000/demo/hiyori-b/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=hiyori-b) · [Nguồn Hiyori B](https://wedding.knittinghiyori.com/b/) · [Mã](basic/theme.js) · [CSS](basic/theme.css).
+Mã công khai `hiyori-b`. Hạng Standard. Chủ dự án đã chốt bản chạy. [Demo](http://127.0.0.1:3000/demo/hiyori-b/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=hiyori-b) · [Nguồn Hiyori B](https://wedding.knittinghiyori.com/b/) · [Mã](basic/theme.js) · [CSS](basic/theme.css).
 
 Đối chiếu Chrome tại 1440 × 900 và 390 × 844 từ cửa mở đến lời cảm ơn. Nguồn giữ cột đọc hẹp trên desktop, có cành và cánh hoa ngoài lề, lời mời đứng giữa, triện chữ và bảng đổi bốn màu. Các cảnh gồm ngày cưới, chuyện đôi mình, lịch trình, trang phục, lưu ý, địa điểm, hồi âm và cảm ơn. Nút hồi âm nguồn dẫn ra Google Forms.
 

@@ -4,6 +4,8 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 ## Album
 
+- [Khung album Heritage](../../packages/themes/heritage/README.md). Nhịp một ảnh ngang và các ảnh nhỏ hơn dùng viền kép như vòm giấy. Giữ nguyên tỉ lệ ảnh trong khung, dùng trình xem chung khi chạm. Không có ảnh thì thu gọn cả chương.
+
 - [Khung giấy Hiyori B](../../packages/themes/hiyori-b/basic/theme.css). Hai cột ảnh có độ lệch dọc, nền giấy lộ quanh ảnh dọc hoặc ngang. Một ảnh nằm giữa. Ảnh bìa và kết được loại khỏi album, ảnh trống bỏ cảnh. Dùng trình xem chung của engine.
 
 - [VOWS · nhịp bốn ảnh](../../packages/themes/vows/README.md). [CSS](../../packages/themes/vows/basic/theme.css) và [cách chia ảnh](../../packages/themes/vows/basic/theme.js). Xitie dùng hai ảnh lệch hàng, một ảnh giữa rồi một ảnh ngang tràn trang. Trên điện thoại cho khung hai và ba chồng mép. Dùng hai cột minmax(0,…) để khung 100vw không kéo giãn các cột. Khung cắt ảnh có thêm 14% chiều cao cho chuyển động theo cuộn. Trình duyệt thiếu view timeline, lite hoặc tắt hiệu ứng giữ ảnh đứng. Mở ảnh gốc qua lightbox chung. Thử một ảnh, album lẻ, nhóm bốn và ảnh ngang. Ảnh người có thể cần đổi vị trí nếu khuôn mặt sát mép.
@@ -14,6 +16,8 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 - [Exhibit](../../packages/themes/exhibit/README.md) · Đã thử Chrome. Với album dài, phân ảnh dư theo mốc chuyện, giữ tám ảnh trở lên trên tường khi đủ dữ liệu. Hai khung lớn rồi một cặp lệch trục, ảnh lẻ cuối chiếm cả hàng. Dùng bố cục editorial với lightbox của engine, kiểm bằng cách mở ảnh trong cặp, đóng và kiểm tra focus. Không tự gán ký ức bằng chữ cho ảnh khách.
 
 ## Mở thiệp và tương tác
+
+- [Trục đọc Heritage](../../packages/themes/heritage/README.md). Căn cửa và thân theo cùng một khổ trên desktop. Lịch lễ đổi màu trong khổ thiệp, để lề ngoài giữ màu giấy. Đặt lối chỉ đường của lễ chính ngay dưới hồi âm, áp dụng lọc sự kiện của engine.
 
 - [Cửa giấy Hiyori B](../../packages/themes/hiyori-b/README.md). Tách phông hoa desktop bằng một lớp trang trí cố định ngoài cột nội dung. Hai cửa tách từ gáy giữa, lời mời và triện nằm giữa khe. Bỏ qua hoặc mở trực tiếp khi giảm chuyển động. Đặt bảng màu trên các nút dưới màn hình và tăng vùng chạm khi xem trên điện thoại.
 
