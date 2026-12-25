@@ -3,7 +3,7 @@ import { publicFiles, publicSource, sourcePath, themeFile } from '../../../packa
 // Chép mã chạy trên trình duyệt của bộ máy thiệp và các mẫu vào public/_e/ để phục vụ tĩnh (CDN của Vercel).
 // Tự động quét packages/themes/* để sinh public/_e/manifest.json và src/lib/themes.generated.ts (xoá nút thắt đăng ký 5 file).
 // Chạy tự động trước `next dev` và `next build` (predev/prebuild).
-import { sharedPhotos } from '../../../packages/shared-photos.mjs';
+import { sharedArtwork, sharedPhotos } from '../../../packages/shared-photos.mjs';
 import { cpSync, rmSync, mkdirSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -72,7 +72,7 @@ if (existsSync(join(PKG, 'standard-kit', 'assets'))) {
   copy(join(PKG, 'standard-kit', 'assets'), join(OUT, 'standard-kit', 'assets'));
 }
 
-for (const [url, source] of sharedPhotos) {
+for (const [url, source] of [...sharedPhotos, ...sharedArtwork]) {
   cpSync(source, join(WEB, 'public', url));
 }
 

@@ -1,37 +1,17 @@
-import {defineTheme,html,parts,reveal} from '@sayhello/engine';
+import {defineTheme,html,parts,reveal,strokeDraw} from '@sayhello/engine';
 import {CARD_VARIANTS,ngayDu} from '../../../standard-kit/src/helpers.js';
 import {pictures,scenes,openScene} from '../../../standard-kit/src/season-scenes.js';
 
-function lotus(){
-  return html`<g stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-    ${[-1,1].map(side=>html`<g transform="scale(${side} 1)">
-      <path fill="#bc5240" d="M0 0Q-40 6-62-23Q-29-27 0 0Z"/>
-      <path fill="#dd8261" d="M0 0Q-33-4-42-44Q-9-36 0 0Z"/>
-      <path fill="#f2ba81" d="M0 0Q-24-15-21-56Q8-39 0 0Z"/>
-    </g>`)}
-    <path fill="#ffe3a9" d="M0 0Q-25-28 0-65Q25-28 0 0Z"/>
-  </g>`;
-}
 function mark(){
-  return html`<svg class="cn-mark" viewBox="-66 -68 132 72" aria-hidden="true">${lotus()}</svg>`;
-}
-const sections=scenes(mark);
-function pond(){
-  return html`<svg class="cn-pond" viewBox="0 0 400 310" fill="none" stroke="currentColor">
-    <path d="M84 310Q112 220 72 103M98 310Q120 264 186 236M325 310Q303 227 355 48M312 310Q284 242 302 163"/>
-    ${[[72,103,-14,1],[186,236,18,.58],[302,163,12,.83]].map(([x,y,a,k])=>html`
-      <g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${lotus()}</g>`)}
-    <path fill="#da9263" d="M355 48Q330 21 369 1Q376 44 355 48Z"/>
-    ${[[33,232,-17],[412,196,-30],[260,303,8],[112,316,-8]].map(([x,y,a])=>html`
-      <g transform="translate(${x} ${y}) rotate(${a})">
-        <path fill="#75182a" d="M0 0Q-94-5-103-65Q-66-48-25-74Q7-90 37-69Q58-56 97-72Q76-9 0 0Z"/>
-        ${Array.from({length:25},(_,i)=>html`<path opacity=".6" stroke-width=".6" d="M0 0Q${i*5-60} -18 ${i*8-96} ${-63-11*Math.cos(i*.48)}"/>`)}
-      </g>`)}
+  return html`<svg class="cn-mark" viewBox="0 0 160 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M4 14Q60 14 70 11C84 6 85 2 80 2S74 13 88 13Q101 14 156 14"/>
+    <path d="M49 18Q75 19 79 12T95 8"/>
   </svg>`;
 }
+const sections=scenes(mark);
 function cover(c){
   return html`<div class="cn-paper" aria-hidden="true">
-    <div class="cn-doors">${[-1,1].map(side=>html`<div class="cn-panel" style="--side:${side}">${pond()}</div>`)}</div>
+    <div class="cn-doors">${[-1,1].map(side=>html`<div class="cn-panel" style="--side:${side}"><i class="cn-pond"></i></div>`)}</div>
   </div>
   <button data-open data-ritual type="button">
     <span class="cn-heading">Thiệp mời thành hôn</span>
@@ -49,7 +29,8 @@ function thanks(c){
   return html`${sections.end.render(c)}
     <div class="cn-bloom">
       <button type="button" aria-expanded="false" aria-controls="cn-letter">
-        ${mark()}<span>Chạm để sen nở</span>
+        <i class="cn-flower" aria-hidden="true"></i>
+        <span>Chạm để sen nở</span>
       </button>
       <p id="cn-letter" aria-live="polite" hidden>
         Gửi ${c.guest('bạn')},<br>
@@ -90,7 +71,7 @@ export default defineTheme({
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount},
     {id:'sanh',label:'Sảnh cưới',render:hall,
-      motion:{standard(el,c){reveal(c, "section:not(.sh-gate) > h2, #loi-moi > p, #chuyen article, #su-kien article, #cam-on > p, .ss-end", {step:90})}}},
+      motion:{standard(el,c){strokeDraw(c,".cn-mark",{duration:1400});reveal(c, "section:not(.sh-gate) > h2, #loi-moi > p, #chuyen article, #su-kien article, #cam-on > p, .ss-end", {step:90})}}},
     sections.invite,sections.story,sections.album,sections.day,sections.details,sections.events,
     sections.note,sections.reply,sections.gift,sections.book,
     {...sections.end,render:thanks,mount:bloom},

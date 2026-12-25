@@ -2,11 +2,11 @@
 
 ## Hướng mỹ thuật hiện tại
 
-**Bản Việt, chờ duyệt** — Giữ giấy xanh lạnh, mở sương bằng bông tuyết, dây trang trí và đồi thông. Bản chỉ có khung ảnh thiếu cảnh mùa đông. Bản ảnh vuông cạnh cứng che tranh. Chọn ảnh thật có mép mềm ở giữa tranh SVG tự vẽ. Sảnh cưới nhỏ dẫn vào lịch, phong thư dẫn vào hồi âm. Album ngang dùng trình xem ảnh chung. Giữ ảnh rời, tên và ngày là văn bản.
+**Bản Việt, chờ duyệt** — Chủ dự án nhận xét bản trước trông trẻ con. Bỏ dây đèn nhiều màu, núi khối, cây thông hình học và biểu tượng hoạt hình. Giữ sương và dấu tuyết. Cormorant Garamond từ [VOWS](../../vows/README.md) cho tiêu đề, EB Garamond cho thân. Ảnh thật đủ khung có đường viền bạc, cành thông vẽ nét mực ở góc. Không gắn tranh vào ảnh. Giữ album ngang.
 
 - [nguồn] Đọc lại [HTML, CSS và JS](https://wedding.knittinghiyori.com/c/). Bông tuyết 92 px, chu kỳ 40 giây. Sương phủ 62%, blur 16 px về 0 trong 1,6 giây. Tranh từ 0,6 lên 1 trong 1,8 giây. Tiêu đề, ngày và tên trễ 0, 120 và 600 ms. Chữ đi 14 px và tan mờ 4 px.
-- [thiết kế] Bìa, chạm, sương tan, núi và cây hiện, tên rõ, tranh nhỏ nối lịch với hồi âm. Tách trạng thái tranh khỏi thời điểm ẩn bìa. Bỏ qua và bản nhẹ cho đọc ngay. ✦ tắt xoay, đung đưa và nhấp nháy. Bản Việt khác nguồn ở ảnh đôi thay minh họa nhân vật, chữ ngang tiếng Việt, chi tiết tranh và tuyết.
-- [đo] Chrome giả lập 320 × 568, 390 × 844 và 1440 × 900. So bìa và cảnh đầu nguồn tại 390 px, ghi video bản Việt 390 px. Đã sửa ảnh lộ sau sương trước chạm, chữ bị nút nhanh che ở 320 px. Chưa kiểm lại việc lưu qua trình tạo hay Safari iOS, Zalo thật trong lượt này.
+- [thiết kế] Bìa, chạm, sương tan, tên và ảnh hiện, nhành thông mở từ gốc, strokeDraw vẽ lại cành ở lời cảm ơn trong 1,6 giây. Tách trạng thái tranh khỏi thời điểm ẩn bìa. Bỏ qua và bản nhẹ cho đọc ngay. ✦ dừng xoay và hiện ngay nét mực. Bản Việt khác nguồn ở ảnh đôi thay minh họa nhân vật, chữ ngang tiếng Việt, chi tiết tranh và tuyết.
+- [đo] Chrome giả lập 320 × 568, 390 × 844 và 1440 × 900. So bìa và cảnh đầu nguồn tại 390 px, ghi video bản Việt 390 px. Đã sửa ảnh lộ sau sương trước chạm, chữ bị nút nhanh che ở 320 px. Lời mời dưới ảnh hiện tĩnh sau khi phát hiện tương phản 4,49 trong quá trình chuyển cảnh ở 390 px. Chưa kiểm lại việc lưu qua trình tạo hay Safari iOS, Zalo thật trong lượt này.
 
 - [đo] Preview 4/4 gồm 320, 390, 1440 px và bản nhẹ. Thử riêng ba trường hợp ở 320 px gồm đặt data-fx="off", bấm Bỏ qua và prefers-reduced-motion. Nội dung hiện và trang không tràn ngang.
 

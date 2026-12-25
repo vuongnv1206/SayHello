@@ -1,4 +1,11 @@
 /** Public kit URLs stay stable even when the original belongs to a theme. */
+export const sharedArtwork = new Map([
+  ...['sen-mau-nuoc', 'sen-bup', 'sen-no'].map(name => [
+    '/_e/standard-kit/assets/' + name + '.webp',
+    new URL('./themes/dam-sen/art/' + name + '.webp', import.meta.url),
+  ]),
+]);
+
 export const sharedPhotos = new Map([
   ...['bride', 'gate', 'groom', 'hero', 'street', 'table', 'tea', 'thanks'].map(name => [
     '/_e/standard-kit/assets/' + name + '.webp',
