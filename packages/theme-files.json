@@ -1,4 +1,6 @@
 {
+  "standard-kit/src/editions/gam-son.js": "themes/gam-son/basic/theme.js",
+  "themes/gam-son/theme.css": "themes/gam-son/basic/theme.css",
   "standard-kit/src/editions/korean.js": "themes/korean/basic/theme.js",
   "themes/korean/theme.css": "themes/korean/basic/theme.css",
   "standard-kit/src/editions/jardim.js": "themes/jardim/basic/theme.js",

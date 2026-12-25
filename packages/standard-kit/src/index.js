@@ -215,7 +215,9 @@ import hiyoriA from '../../themes/hiyori-a/basic/theme.js';
 import lanna from '../../themes/lanna/basic/theme.js';
 import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
+import gamSon from '../../themes/gam-son/basic/theme.js';
 for(const [theme,hero,thanks] of [
+  [gamSon,still('hero'),still('thanks')],
   [hiyoriA,still('thanks'),still('hero')],
   [lanna,sun(3),sun(1)],
   [jardim,beach('hero'),beach('thanks')],
@@ -224,6 +226,13 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
+  if(theme.id==='gam-son'){
+    sample.images={...sample.images,bride:still('bride'),groom:still('groom'),
+      album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
+    sample.program='09:00 | Lễ gia tiên\n11:00 | Đón khách\n11:30 | Khai tiệc\n13:00 | Chụp ảnh cùng hai gia đình';
+    sample.tips='Tìm đường đến tiệc thế nào? | Bạn chọn Chỉ đường ở phần Lịch cưới để mở bản đồ.\nMình đi cùng người thân được không? | Khi hồi âm, bạn cho chúng mình biết tổng số khách để hai nhà chuẩn bị nhé.';
+  }
+  if(theme.id==='jardim')sample.deadline='Hồi âm trước 10 tháng 4';
   if(theme.id==='lanna'){
     sample.images={...sample.images,bride:sun(5),groom:sun(4),storyPhoto:sun(6),venue:sun(2),
       album:[still('thanks'),still('gate'),still('tea'),still('hero'),still('street'),still('table'),sun(7),sun(8),still('garden-couple')]};

@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "gam-son": {
+    id: "gam-son",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("gam-son") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["gam-son"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/gam-son/",
+    preview: "/_e/standard-kit/assets/hero.webp",
+  },
   "hiyori-a": {
     id: "hiyori-a",
     collection: "standard",

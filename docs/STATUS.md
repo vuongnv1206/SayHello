@@ -163,7 +163,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 3 | M05 | [Lanna](https://ecard.in.th/lanna) | ✓ | ✓ | ✓ | ~ | ~ | — | [Ảnh tràn trang, menu, lịch và album lưới](../packages/themes/lanna/README.md) |
 | 3 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | ✓ | ✓ | ✓ | ~ | ~ | — | [Ảnh cong hai góc và thiệp ngắn](../packages/themes/jardim/README.md) |
 | 3 | M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | ✓ | ✓ | ✓ | ~ | ~ | — | [Phong bì sáp và dấu kỷ niệm](../packages/themes/korean/README.md) |
-| 4 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | ✓ | ✓ | ✓ | ~ | — | Khuy Hỷ, chân dung thêu tròn, hai nhà xếp dọc | [Gấm Son](../packages/themes/gam-son/README.md) · chờ thử máy thật |
 | 4 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | — | — | — | — | — | Chưa dựng |

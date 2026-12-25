@@ -1,0 +1,100 @@
+@import "../../../standard-kit/src/season-scenes.css";
+@font-face{font-family:Thread;src:url(/_e/standard-kit/assets/vibes.ttf);font-display:swap}
+:root{
+  --sh-font-display:"Playfair Display",Georgia,serif;--sh-font-body:Alegreya,Season,Georgia,serif;
+  --sh-bg:#741620;--sh-surface:#f6ecd9;--sh-panel:#651019;--sh-ink:#fff2db;--sh-muted:#f0d6ad;
+  --sh-accent:#ffda8b;--sh-accent-ink:#431613;--sh-soft:#d8a94e80;--sh-radius:4px;
+  --thread:repeating-linear-gradient(45deg,transparent 0 12px,#fadd9430 12.5px,transparent 13px),
+    repeating-linear-gradient(-45deg,transparent 0 12px,#fadd9430 12.5px,transparent 13px);
+  --cloth:var(--thread),radial-gradient(ellipse at 50% 17%,#c16142aa,transparent 34%),linear-gradient(#a3212b,#831824 58%,#67131a);
+}
+body{background:#340910;color:var(--sh-ink);font:18px/1.55 var(--sh-font-body)}
+.theme-gam-son{max-width:480px;margin:auto;background:var(--thread),linear-gradient(#991e28,#561218);box-shadow:0 0 80px #14030680}
+.sh-gate{background:#340910;overflow:auto}
+.sh-gate [data-open]{
+  position:relative;display:flex;flex-direction:column;max-width:480px;margin:auto;
+  min-height:100svh;height:auto;padding:58px 22px 38px;align-items:center;touch-action:pan-y;
+  background:var(--cloth);color:var(--sh-ink);overflow-wrap:anywhere
+}
+.sh-gate [data-skip]{position:fixed;left:auto;right:max(20px,calc(50vw - 216px));top:14px;bottom:auto;transform:none;background:#781820;color:#ffe5a9;border:0}
+.sh-gate [data-open]::before,.sh-gate [data-open]::after{
+  content:"";position:absolute;inset:14px;pointer-events:none;
+  background:linear-gradient(#d6a142 0 0) top left,linear-gradient(#d6a142 0 0) top right,linear-gradient(#d6a142 0 0) bottom left,linear-gradient(#d6a142 0 0) bottom right;
+  background-size:28px 1px;background-repeat:no-repeat
+}
+.sh-gate [data-open]::after{background-size:1px 28px}
+.gs-rise{display:flex;flex-direction:column;align-items:center;gap:13px;margin:auto;width:min(100%,350px)}
+.gs-label,.gs-motto,.gs-recipient small,.gs-date small{display:block;text-transform:uppercase;letter-spacing:.13em;font:600 13px/1.45 var(--sh-font-body);color:var(--sh-accent)}
+.gs-brand{letter-spacing:.23em}
+.gs-brand::before,.gs-brand::after{content:"";display:inline-block;width:30px;height:1px;background:var(--sh-soft);vertical-align:middle;margin:0 8px}
+.gs-hoop{
+  display:grid;position:relative;place-items:center;width:152px;aspect-ratio:1;border:3px solid #b98c3e;
+  border-radius:50%;margin:12px auto 8px;color:#9b1523;background:
+    repeating-linear-gradient(90deg,#b8976718 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(#b8976718 0 1px,transparent 1px 4px),#f9edd8;
+  box-shadow:0 14px 30px #26060a80,inset 0 0 0 7px #f6e6ca,inset 0 0 16px #ae7a3638
+}
+.gs-hoop::before{content:"";position:absolute;inset:7px;border:1px dashed #b98c3e88;border-radius:50%}
+.gs-hoop::after{content:"";position:absolute;bottom:100%;width:26px;height:14px;border-radius:5px 5px 0 0;background:radial-gradient(circle,#83532a 2px,transparent 3px),linear-gradient(#ffe198,#b47c30);box-shadow:0 -12px 0 -11px gold}
+.gs-hoop svg{width:60%;margin-top:5%;filter:drop-shadow(0 1px 0 #57112244)}
+.gs-pair{display:block;font:600 clamp(25px,7vw,30px)/1.16 var(--sh-font-display);text-wrap:balance;max-width:100%}
+.gs-script,.gs-pair i{display:block;font:600 28px/1.2 "Dancing Script",Thread,cursive;color:var(--sh-accent)}
+.gs-pair i{font-size:.77em}
+.gs-recipient{font-size:18px;font-weight:600}
+.gs-clasp{
+  display:inline-flex;align-items:center;gap:10px;border-radius:40px;background:linear-gradient(#f5d486,#cc983b);
+  box-shadow:0 8px 20px #1e040673,inset 0 1px 2px #fff4d6aa;color:#461710;
+  padding:11px 26px 11px 16px;letter-spacing:.09em;font:700 17px/1.3 var(--sh-font-display)
+}
+.gs-clasp::before{content:"";width:16px;height:16px;border-radius:50%;background:#a3212b;box-shadow:4px 0 0 #dfb354,6px 0 0 #721120,0 2px 5px #4f131a66}
+.gs-rise em{color:var(--sh-muted);font-size:14px}
+@media(max-height:700px){
+  .gs-hoop{width:126px}.gs-rise{gap:9px}.gs-pair{font-size:25px}.gs-motto{display:none}
+}
+@media(max-height:600px){
+  .gs-hoop{width:102px}.gs-brand{display:none}.gs-rise{gap:7px}.gs-rise em{font-size:13px}
+}
+.sh-scene{padding:48px 22px;position:relative}
+.sh-scene+.sh-scene{border-top:1px dashed var(--sh-soft)}
+#doi-uyen-uong{background:var(--cloth);padding-top:54px}
+#doi-uyen-uong .gs-pair{font-size:clamp(28px,8.5vw,38px);margin:12px auto 20px}
+.gs-script{margin:12px auto 20px}
+.gs-seam{display:grid;place-items:center;color:var(--sh-accent);font-size:14px;margin:auto auto 10px}
+.gs-seam::before,.gs-seam::after{content:"";width:1px;height:15px;border-left:1px dashed var(--sh-soft)}
+.gs-date{display:inline-block;border-top:1px dashed var(--sh-soft);padding:10px 16px}
+.gs-frame{width:min(100%,300px);position:relative;margin:18px auto 44px;padding:9px;background:#f8ecd6;outline:1px dashed #bb8e42;outline-offset:-6px;box-shadow:0 15px 32px #36080d80}
+.gs-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
+.gs-frame::after,.gs-frame::before{content:"";position:absolute;top:100%;left:6%;width:10px;height:31px;background:radial-gradient(circle at 50% 8px,#f6da8d 4px,transparent 5px),repeating-linear-gradient(90deg,#d09b47 0 1px,transparent 1px 3px);clip-path:polygon(45% 0,55% 0,100% 24%,100% 100%,0 100%,0 24%)}
+.gs-frame::after{left:auto;right:6%}
+#doi-uyen-uong nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#doi-uyen-uong nav a{display:grid;place-items:center;border:1px solid var(--sh-soft);border-radius:30px;min-height:44px;color:var(--sh-accent);padding:8px 15px;text-decoration:none}
+h2{font-size:clamp(27px,7vw,32px);margin:12px auto 24px}
+.ss-card,#chuyen article,#luu-y details,.sh-form,.sh-cal{
+  --sh-accent:#861b24;--sh-accent-ink:#fff4dc;--sh-soft:#9a632e66;--sh-muted:#6f4a2e;--sh-ink:#46281a;
+  color:var(--sh-ink);background:var(--sh-surface);padding:22px 16px;outline:1px dashed #b98c3e9c;outline-offset:-6px
+}
+.ss-card p+p{margin-top:5px}
+.ss-kicker{color:#831824;text-transform:uppercase;font-size:14px;letter-spacing:.14em}
+.gs-portrait{margin:28px auto}.gs-portrait-img{max-width:212px;aspect-ratio:1;border-radius:50%;padding:8px;border:2px dashed #e4b858;margin:0 auto 16px}
+.gs-portrait-img img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 32%;border-radius:50%;box-shadow:0 0 0 4px #e3ba6e}
+.gs-portrait-name{margin:4px auto 12px}.gs-kicker{font:600 24px "Dancing Script",Thread,cursive;color:var(--sh-accent)}
+#lich-trinh ol{list-style:none;text-align:left;padding:0;margin:0 auto;max-width:345px}
+#lich-trinh li{position:relative;display:grid;grid-template-columns:minmax(72px,auto) 1fr;gap:14px;padding:16px 0 16px 28px;border-left:1px dashed var(--sh-soft)}
+#lich-trinh li::before{content:"✕";position:absolute;left:-12px;top:19px;width:22px;height:22px;line-height:22px;font-size:14px;border-radius:50%;text-align:center;background:#edc27a;color:#7a191b}
+#lich-trinh strong{color:var(--sh-accent)}
+.photo-strip-track img{border:6px solid var(--sh-surface);background:#4e0f15}
+#luu-y details{padding:0 16px;text-align:left;margin-top:12px;border-radius:4px}
+#luu-y summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:52px;padding:14px 0;font-weight:700}
+#luu-y summary::-webkit-details-marker{display:none}#luu-y summary::after{content:"＋"}#luu-y details[open] summary::after{content:"−"}#luu-y details p{padding-bottom:18px}
+.sh-form{--sh-panel:#f6ecd9;outline:0;padding:0;text-align:left}
+#cam-on .gs-hoop{width:94px;margin:34px auto 16px}#cam-on .gs-pair{margin:24px auto}
+@keyframes gs-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes gs-pulse{50%{transform:translateY(-2px);box-shadow:0 12px 26px #1e04068c,inset 0 1px 1px #fff4d6a6}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .gs-wait{transition:opacity 1.1s cubic-bezier(.22,1,.36,1) var(--tre,0ms),transform 1.1s cubic-bezier(.22,1,.36,1) var(--tre,0ms)}
+  html:not([data-motion=lite],[data-fx=off]) .gs-wait:not(.gs-visible){opacity:0;transform:translateY(22px)}
+  html:not([data-motion=lite]) .gs-rise{animation:gs-rise .9s ease-out backwards}
+  html:not([data-motion=lite],[data-fx=off]) .gs-clasp{animation:gs-pulse 2.6s ease-in-out infinite}
+  .sh-gate.ss-opening{opacity:0;transition:opacity .38s ease .62s}
+  .ss-opening .gs-hoop{transform:rotate(-7deg) scale(.86);opacity:.25;transition:transform .7s cubic-bezier(.5,0,.9,.4),opacity .7s ease}
+}
