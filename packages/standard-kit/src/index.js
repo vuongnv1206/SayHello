@@ -122,7 +122,7 @@ Object.assign(STANDARD_DEMOS.heritage,{
 
 import stitch from '../../themes/stitch/basic/theme.js';
 const stitchSample = sampleWedding();
-release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...stitchSample.images});
+release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...stitchSample.images,captions:['Lối ra biển','Nắng trên vai','Người đứng đợi','Cánh buồm xa','Dưới những dây đèn','Chiều bên hồ','Góc cửa sổ','Khi mặt trời lặn']});
 Object.assign(STANDARD_DEMOS.stitch,{
   ...reception, music:'', guestGroups:[], accounts:[], events:stitchSample.events, date:stitchSample.date, story:stitchSample.story,
   privateNote:'Đến sớm một chút nhé. Chúng mình muốn có một tấm ảnh cùng bạn trước khi vào tiệc.',

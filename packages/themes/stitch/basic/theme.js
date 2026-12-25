@@ -9,52 +9,75 @@ function monogram(c) {
   return html`${c.names.first.slice(0,1)} &amp; ${c.names.second.slice(0,1)}`;
 }
 function cover(c){
+  const day=parts(c.main?.date||c.date);
   return html`<button class="seam" aria-label="Mở thiệp">
     <i>${flower()}${flower()}</i><i>${flower()}${flower()}</i>
-    <small>${ngayDu(parts(c.main?.date||c.date))}</small>
-    <span>${c.names.pair}</span><b>${monogram(c)}</b>
+    <small>${day?html`${day.y} · ${day.mm} · ${day.dd}`:""}</small>
+    <span>${c.names.first} <em>×</em> ${c.names.second}</span><b>${monogram(c)}</b>
     <svg viewBox="0 0 40 240" aria-hidden="true">${Array.from({length:18},(_,i)=>html`<path d="M10 ${i*10+3}l20 ${i%2?4:-3}" pathLength="1"/>`)}
-    <path d="M20 175c14 40 -15 45 0 68"/><circle cx="20" cy="234" r="3"/></svg>
+    <path d="M20 175c14 34 -15 42 0 59"/><circle cx="20" cy="234" r="3"/></svg>
     <span>Chạm hoặc kéo chỉ lên để mở</span></button><button class="st-skip" type="button" data-skip>Bỏ qua</button>`;
 }
 function openSeam(el,c){
   const button=el.querySelector('.seam');
   const stitches=[...button.querySelectorAll('svg > path[pathLength]')].reverse();
-  let start,progress=0,dragged=false;
-  function pull(distance) {
-    if(c.reduced || c.effectsOff) return;
-    const fraction=progress=Math.min(1,Math.max(0,distance/100));
-    stitches.forEach((line,index)=>{
-      line.style.strokeDashoffset=Math.min(1,Math.max(0,fraction*stitches.length-index));
-    });
-    button.style.setProperty('--pull',(-fraction*170)+'px');
-    button.style.setProperty('--part',(fraction*8)+'deg');
+
+  // Follow the finger at a consistent rate across refresh rates. Commit on release.
+  let origin, shown=0, target=0, frame=0, last=0, cut=0;
+  function paint(value, count){
+    shown=value;
+    button.style.setProperty('--part',value*8+'deg');
+    button.style.setProperty('--pull',-count*10+'px');
+    while(cut<count) stitches[cut++].style.strokeDashoffset='1';
+    while(cut>count) stitches[--cut].style.strokeDashoffset='0';
+  }
+  function follow(now){
+    const dt=Math.max(0,Math.min(now-last,64));
+    last=now;
+    const next=target+(shown-target)*Math.exp(-dt/45);
+    const value=Math.abs(next-target)<.002?target:next;
+    paint(value,Math.round(value<.35?value*8/.35:8+(value-.35)*6/.65));
+    frame=value===target?0:requestAnimationFrame(follow);
+  }
+  function track(value){
+    target=value;
+    if(!frame && !c.reduced && !c.effectsOff){
+      last=performance.now();
+      frame=requestAnimationFrame(follow);
+    }
   }
   button.onpointerdown=e=>{
-    if (!e.isPrimary) return;
-    start=e.clientY;
-    dragged=false;
+    if(!e.isPrimary || e.button!==0 || c.opened) return;
+    origin={x:e.clientX,y:e.clientY,id:e.pointerId};
     button.setPointerCapture(e.pointerId);
   };
+  function distance(e){
+    const d=Math.max(0,Math.min(1,(origin.y-e.clientY)/(.28*window.innerHeight)));
+    return 1-(1-d)**1.5;
+  }
   button.onpointermove=e=>{
-    if (start===undefined || !e.isPrimary) return;
-    const distance=start-e.clientY;
-    if(Math.abs(distance)>7) dragged=true;
-    pull(Math.min(distance,80));
-    if(distance>=80) button.click();
+    if(origin?.id===e.pointerId) track(distance(e));
   };
-  button.onpointercancel=button.onpointerup=()=>{
-    if(!c.opened) pull(0);
-    start=undefined;
+  button.onpointerup=e=>{
+    if(origin?.id!==e.pointerId) return;
+    const tap=Math.hypot(origin.x-e.clientX,origin.y-e.clientY)<=8;
+    const open=tap || distance(e)>.35;
+    origin=null;
+    if(open) commit(); else track(0);
   };
-  button.onclick=e=>{
-    if(e.detail && dragged) return;
-    start=undefined;
+  button.onlostpointercapture=button.onpointercancel=e=>{
+    if(origin?.id!==e.pointerId) return;
+    origin=null;
+    track(0);
+  };
+  button.onclick=e=>{if(!e.detail) commit();};
+  function commit(){
     if(c.opened) return;
+    cancelAnimationFrame(frame);
     if(c.reduced || c.effectsOff){el.hidden=true;c.open();return;}
     const mono=button.querySelector('b');
     const from=mono.getBoundingClientRect();
-    const before=progress;
+    const before=shown, pulled=cut;
     const time=performance.now();
     const tag=document.querySelector('.st-tag');
     const to=tag.getBoundingClientRect();
@@ -62,15 +85,16 @@ function openSeam(el,c){
     mono.style.setProperty('--dy',to.top+to.height/2-from.top-from.height/2+'px');
     mono.style.setProperty('--ratio',parseFloat(getComputedStyle(tag).fontSize)/parseFloat(getComputedStyle(mono).fontSize));
     document.querySelector('.st-intro').classList.add('st-landing');
+    button.style.setProperty('--start-angle',before*8+'deg');
     c.open();
     function unravel(now){
-      const t=Math.min(1,(now-time)/260);
-      pull(100*(before+(1-before)*t));
+      const t=Math.max(0,Math.min(1,(now-time)/260));
+      paint(before+(1-before)*t,Math.round(pulled+(stitches.length-pulled)*t));
       if(t<1) requestAnimationFrame(unravel);
     }
     requestAnimationFrame(unravel);
-  };
-  el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;c.open();};
+  }
+  el.querySelector('[data-skip]').onclick=()=>{cancelAnimationFrame(frame);el.hidden=true;c.open();};
 }
 // Start only after the gate opens. Each seam stays sewn when scrolling back.
 const threadMotion = {
@@ -83,7 +107,7 @@ const threadMotion = {
         observer.unobserve(entry.target);
       }
     },{rootMargin:'0px 0px -5% 0px'});
-    el.querySelectorAll('figure,h2,article,.st-names h1,.st-date,.sh-cal,.guest-details dl>div,.hoop').forEach(node=>{
+    el.querySelectorAll('figure,h2,#chuyen article,#lich article,.st-names h1,.st-date,.guest-details h3,.guest-details dl>div,.guest-details i,.st-patch,.st-form-box,.hoop').forEach(node=>{
       node.classList.add('st-thread');
       observer.observe(node);
     });
@@ -99,7 +123,7 @@ function invite(c){
   const e=c.main||c.events[0];
   const tag=html`<span class="st-tag">${monogram(c)}</span>`;
   return html`<div class="st-intro">
-    <small>Trân trọng kính mời ${c.guest('bạn')}</small>
+    <small><em>sewn with love</em>Trân trọng kính mời ${c.guest('bạn')}</small>
     ${c.data.images?.hero?html`<figure><img src="${c.img('hero')}" alt="${c.names.pair}">${tag}</figure>`:''}
     <div class="st-names">
       ${c.data.images?.hero?"":tag}
@@ -117,16 +141,27 @@ function patch(el,c) {
   const brush=canvas.getContext('2d');
   if (!brush || c.reduced || c.effectsOff) return;
   const open=el.querySelector('button');
-  const show=()=>{canvas.hidden=open.hidden=true;};
+  const show=()=>{
+    canvas.hidden=open.hidden=true;
+    el.querySelector('.st-patch').classList.add('st-uncovered');
+  };
   brush.fillStyle='#ebddc6';
   brush.fillRect(0,0,canvas.width,canvas.height);
   brush.fillStyle='#a871431a';
   for(let x=0;x<canvas.width;x+=6) brush.fillRect(x,0,2,canvas.height);
   for(let y=0;y<canvas.height;y+=6) brush.fillRect(0,y,canvas.width,2);
+  brush.strokeStyle='#a94333';
+  brush.lineWidth=2;
+  brush.setLineDash([12,6]);
+  brush.strokeRect(22,22,676,226);
   brush.fillStyle='#813329';
   brush.font='36px Georgia';
   brush.textAlign='center';
-  brush.fillText('Chà nhẹ để mở lời nhắn',360,148);
+  brush.fillText('Chà nhẹ để mở lời nhắn',360,132);
+  brush.beginPath();
+  brush.moveTo(292,178);
+  brush.lineTo(428,178);
+  brush.stroke();
   bindScratch(canvas,brush,show);
   open.onclick=show;
   canvas.hidden=open.hidden=false;
@@ -136,6 +171,8 @@ function patch(el,c) {
 
 // Sample the actual guest lettering on a grid so accents follow the stitched name.
 function embroider(el,c) {
+  const box=el.querySelector('details:last-child');
+  box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:"nearest",behavior:c.reduced||c.effectsOff?"instant":"smooth"});};
   const button=el.querySelector('.hoop');
   const label=button.querySelector('[data-guest]');
   const canvas=button.querySelector('canvas');
@@ -216,7 +253,11 @@ function embroider(el,c) {
     }
     frame=requestAnimationFrame(tick);
   }
-  button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);hold();};
+  button.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    button.setPointerCapture(e.pointerId);
+    hold();
+  };
   button.onpointerup=button.onpointercancel=button.onlostpointercapture=pause;
   button.onclick=e=>{if(e.detail===0) advance(stitches.length);};
   c.on('motion',()=>{if(c.reduced)advance(stitches.length);});
@@ -255,5 +296,5 @@ export default defineTheme({
     <span class="st-sign" hidden>${c.guest('Hỷ')} · ${parts(c.main?.date||c.date)?.dd}.${parts(c.main?.date||c.date)?.mm}</span>
     <p class="st-hint" aria-live="polite" hidden>Nhấn giữ để thêu tên bạn</p>
     ${contacts(c,'st')}
-    <details><summary><i aria-hidden="true"></i>Mở hộp kim chỉ</summary><p>${c.guest('Bạn')} ơi, hẹn gặp nhau trong tấm ảnh chung ngày cưới nhé!</p></details>`,mount:embroider}
+    <details><summary><i aria-hidden="true"></i>Mở hộp kim chỉ</summary><div class="st-thimble" aria-hidden="true"></div><p>${c.guest('Bạn')} ơi, hẹn gặp nhau trong tấm ảnh chung ngày cưới nhé!</p></details>`,mount:embroider}
  ]});

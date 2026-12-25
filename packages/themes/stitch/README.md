@@ -8,6 +8,21 @@ Bản Việt giữ lịch và hồi âm dễ tìm. Sau lời mời là kỷ ni�
 
 Nhịp tương tác gồm sáu bước. Bìa khép, kéo chỉ lên hoặc chạm, mũi chỉ rút dần, hai vạt tách, nội dung ổn định, cuối trang giữ để thêu tên và mở hộp kim chỉ. Thả tay để tạm dừng rồi giữ tiếp. Canvas lấy mẫu chữ trên lưới và vẽ các mũi chéo. Tên quá dài hoặc khi tắt hiệu ứng dùng chữ tĩnh. [Ảnh kết quả](../../../apps/web/public/creative/stitch-cam-on.webp).
 
+## Đối chiếu trọn lượt trên Chrome 390 × 844
+
+Quan sát từ lúc tải lại, kéo và chạm mở, cuộn từng phần tới hộp kim chỉ. Mẫu gốc thay đổi dữ liệu mỗi lượt. Tất cả ảnh dưới đây chụp từ bản Việt. Ảnh cũ và thông số ở các mục sau là tư liệu lịch sử.
+
+| Đoạn | Thay đổi và cách kiểm |
+|---|---|
+| [Bìa](review/front.webp) → [rút chỉ](review/opening.webp) | Trước đây kéo 80 px mở ngay và vải nhảy góc. Nay lấy quãng kéo theo chiều cao màn hình, làm mượt theo thời gian 45 ms. Khi thả, tiến độ trên 35% mở từ góc hiện tại. Kéo ngắn rồi thả sẽ khép lại. Chạm, Enter hoặc bỏ qua vẫn dùng được. |
+| [Chữ lồng](review/landing.webp) → [ảnh](review/portrait.webp) | Vải xoay 260 ms, tách trong 700 ms, mờ dần. Chữ lồng bay tới góc khung trong lúc vải tách. Viền khâu chữ V và tên vào lần lượt. Giữ trọn ảnh chính trong khung đứng. |
+| [Chuyện](review/story.webp) → [album](review/gallery.webp) | Cúc nhỏ, không kéo chỉ quá mốc cuối. Đường chỉ lượn dưới tiêu đề, ảnh lớn mở album, các cặp ảnh nghiêng, nhãn chú thích khi có dữ liệu. |
+| [Lịch](review/day.webp) → [trang phục](review/spools.webp) | Ngày cưới trên miếng vải son, ống chỉ hạ lần lượt. Giữ đường dẫn bản đồ theo lễ thay cho bản đồ nhúng của nguồn. |
+| [Lời nhắn](review/patch.webp) → [hồi âm](review/reply.webp) | Vải có chỉ viền và chấm hướng dẫn. Thử cào và mở ngay. Nút hồi âm và đường kẻ ô nhập cùng chất liệu, giữ form dùng chung. |
+| [Kết](review/finish.webp) → [hộp kim](review/box.webp) | Thử giữ thêu, nhả và mở hộp. Nắp bật, đê khâu hiện cùng lời nhắn. |
+
+Chrome máy tính 320, 390, 1440 px đã kiểm mở, album và thêu tới hết. Ở 390 px đã thử thêm cảm ứng giả lập, kéo ngắn, giữ tay trước khi thả, cào, lite và giảm chuyển động. Một lượt đo rAF trên bản dev có 198 mốc, khoảng cách lớn nhất 30 ms. Chưa đo trên điện thoại thật. Chưa xác nhận các biến thể nguồn, gửi hồi âm, mạng chậm và Safari/Zalo. Không thêm thư viện.
+
 ## Mở bìa và kết thiệp · đối chiếu lần hai
 
 Ở 390 × 844, bấm giữa đường chỉ rồi xem từng khung từ 0,21 giây đến khi mở xong. Trang gốc tải GSAP và ScrollTrigger. Mã công khai ở trang điều phối mở, [intro-drag.js](https://xitie.co/shared/intro-drag.js) xử lý kéo và [render.js](https://xitie.co/templates/wedding-stitch/render.js) nối thao tác giữ với tiến độ thêu. Không cần cài thêm thư viện để dựng hai đoạn này.

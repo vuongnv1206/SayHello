@@ -4,6 +4,12 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
+## Stitch và rà năm mẫu trước
+
+[Stitch](../packages/themes/stitch/README.md) đã sửa kéo thả và đối chiếu từng đoạn tới hộp kim. Đồng bộ Node 24, 347 bài kiểm, lint, typecheck và build đạt. Chưa duyệt, chưa phát hành.
+
+Rà VOWS, Hiyori B, Heritage, Exhibit và Botanical trên Chrome 320, 390, 1440 px. Cả 15 lượt mở hết bìa, có album và biểu mẫu hồi âm, không tràn ngang ở thân trang. Cuộn tới phần kết và quay lại đầu. Không sửa năm mẫu trong lượt này. Đối chiếu hình ảnh nguồn ở 390 px cho thấy VOWS có bìa lật và dấu cuối, Exhibit có màn và ảnh đóng khung, Hiyori B gốc dùng minh họa trong khi bản Việt ưu tiên ảnh đôi. Heritage giữ hướng tối giản đã chọn. Botanical gốc mới kiểm tới hộp nhập thông tin trên Paperless Post. Chưa đánh giá độ khớp từng khung hình của năm mẫu.
+
 ## Stitch · đối chiếu mở bìa và cảm ơn
 
 Đã sửa cách rút chỉ, tách vải, đưa chữ lồng tới nhãn ảnh và thêu tên bằng kim, đóng dấu, gắn ngày. Kiểm Chrome 320, 390, 1440 px, thử thêm tên dài, lite và giảm chuyển động ở 390 px. 347 bài kiểm, lint, typecheck, build đạt. [Khác biệt còn lại](../packages/themes/stitch/README.md). Chưa duyệt, chưa deploy.
