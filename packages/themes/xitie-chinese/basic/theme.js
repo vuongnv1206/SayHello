@@ -1,4 +1,4 @@
-import {defineTheme,html,parts} from '@sayhello/engine';
+import {defineTheme,html,parts,reveal} from '@sayhello/engine';
 import {CARD_VARIANTS,ngayDu,bindCoverPull} from '../../../standard-kit/src/helpers.js';
 import {pictures,scenes,openScene} from '../../../standard-kit/src/season-scenes.js';
 
@@ -43,6 +43,7 @@ function light(el,c){
     btn.classList.add('holding');
     timer=setTimeout(ignite,900);
   };
+  window.addEventListener('blur',stop);
   btn.onpointercancel=btn.onpointerleave=btn.onpointerup=stop;
   el.querySelector('.cn-instant').onclick=ignite;
   btn.onclick=e=>{if(e.detail===0)ignite()};
@@ -56,7 +57,8 @@ export default defineTheme({
   topics:[{id:'vermilion',name:'Son thếp vàng',themeColor:'#711812',swatch:['#711812','#efc884','#fff5dd']}],
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount},
-    {id:'sanh',label:'Sảnh cưới',render:hall},
+    {id:'sanh',label:'Sảnh cưới',render:hall,
+      motion:{standard(el,c){reveal(c, "section:not(.sh-gate) > h2, #loi-moi > p, #chuyen article, #su-kien article, #cam-on > p, .ss-end", {step:90})}}},
     sections.invite,sections.story,sections.album,sections.day,sections.details,sections.events,
     sections.note,sections.reply,sections.gift,sections.book,
     {...sections.end,render:c=>html`<button type="button" class="cn-light">${lamp()}<span>Giữ để thắp đèn</span></button>

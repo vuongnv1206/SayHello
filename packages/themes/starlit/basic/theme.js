@@ -437,7 +437,8 @@ function finale(c) {
     <div class="sl-blessing" data-sl-blessing>
       <canvas class="sl-bs-haze" width="640" height="420" aria-hidden="true"></canvas>
       <svg class="sl-bs-lines" viewBox="0 0 320 210" aria-hidden="true">
-        <path d="M52 134 L108 62 L160 105 L218 52 L268 122 L206 164 L112 162 Z"/>
+        <path pathLength="1" d="M52 134 L108 62 L160 105 L218 52 L268 122 L206 164 L112 162 Z"/>
+        ${[[52,134],[108,62],[218,52],[268,122],[206,164]].map(([x,y],i)=>html`<circle cx="${x}" cy="${y}" r="4" style="--lag:${i*165}ms"/>`)}
       </svg>
       <button type="button" class="sl-bs-seal" aria-label="Nhấn giữ để thắp sáng chòm sao">
         <svg class="sl-bs-ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -492,12 +493,13 @@ function mountFinale(el, c) {
   const cancel = () => { clearTimeout(timer); bless.classList.remove('is-holding'); };
   if (seal) {
     seal.addEventListener('pointerdown', e => {
-      if (e.button > 0 || bless.classList.contains('is-sealed')) return;
+      if (!e.isPrimary || e.button !== 0 || bless.classList.contains('is-sealed')) return;
       if (c.reduced) { ignite(); return; }
       bless.classList.add('is-holding');
       timer = setTimeout(ignite, 900);
     });
     for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) seal.addEventListener(ev, cancel);
+    window.addEventListener('blur', cancel);
     seal.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ignite(); } });
   }
   instant?.addEventListener('click', ignite);

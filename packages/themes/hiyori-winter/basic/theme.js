@@ -1,4 +1,4 @@
-import {defineTheme,html,parts} from '@sayhello/engine';
+import {defineTheme,html,parts,reveal} from '@sayhello/engine';
 import {CARD_VARIANTS,ngayDu} from '../../../standard-kit/src/helpers.js';
 import {pictures,scenes,openScene} from '../../../standard-kit/src/season-scenes.js';
 
@@ -45,7 +45,8 @@ export default defineTheme({
       <button type="button" data-open data-ritual><em>Một đám cưới mùa đông</em>${flake()}<span>Gửi ${c.guest()}</span><span>Chạm để vén sương</span></button>
       <button type="button" data-skip>Bỏ qua</button>`,
       mount(el,c){el.querySelector('[data-open]').onclick=openScene(el,c,1600)}},
-    {id:'mua-dong',label:'Mùa đông',render:winter},
+    {id:'mua-dong',label:'Mùa đông',render:winter,
+      motion:{standard(el,c){reveal(c, "section:not(.sh-gate) > h2, #loi-moi > p, #chuyen article, #su-kien article, #cam-on > p, .ss-end", {step:120})}}},
     s.invite,s.day,s.story,s.album,s.details,s.events,s.note,s.reply,s.gift,s.book,s.end,
   ],
 });

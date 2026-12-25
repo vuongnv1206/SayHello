@@ -18,7 +18,21 @@ h1 .hw-flake{margin:0;flex:none;width:28px}
 #chuyen article:before{content:"❄";position:absolute;left:-.5em;color:var(--sh-accent)}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion=lite],[data-fx=off]) .sh-gate .hw-flake{animation:hw-spin 40s linear infinite}
- html:not([data-motion=lite]) body:has(.ss-opening) .hw-land{animation:hw-clear 1.8s cubic-bezier(.2,.8,.2,1) both}
+ html:not([data-motion=lite],[data-fx=off]) body:has(.ss-opening) :is(.hw-land>svg>*,.hw-land>img,.hw-monogram){
+   transform-box:fill-box;transform-origin:center;
+   animation:hw-clear 1.8s cubic-bezier(.2,.8,.2,1) var(--lag,0s) both,hw-visible 1.6s ease var(--lag,0s) both
+ }
+ .hw-land>svg>path:nth-child(2){--lag:.2s}
+ .hw-land>svg>path:nth-child(3){--lag:.45s}
+ .hw-land>svg>path:last-child{--lag:.55s}
+ .hw-land>svg>g{--lag:.7s}
+ .hw-land>svg>g+g{--lag:.85s}
+ .hw-land>img,.hw-monogram{--lag:.3s}
+ html:not([data-motion=lite],[data-reveal]) section .sh-cho.sh-hien{
+   transition-property:opacity,translate,filter;transition-duration:1.4s;transition-timing-function:ease,cubic-bezier(.2,.7,.2,1),ease
+ }
+ html:not([data-motion=lite],[data-reveal]) section .sh-cho:not(.sh-hien){translate:0 14px;filter:blur(4px);transition:none}
 }
 @keyframes hw-spin{to{transform:rotate(360deg)}}
-@keyframes hw-clear{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes hw-clear{from{scale:.6}to{scale:1}}
+@keyframes hw-visible{from{opacity:0}to{opacity:1}}

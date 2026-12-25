@@ -264,7 +264,7 @@ html[data-topic="ember-night"] .sl-intro-veil { background: radial-gradient(130%
 .sl-blessing { position: relative; max-width: 24rem; margin: 0 auto; aspect-ratio: 320 / 210; border-radius: var(--sl-radius); border: 1px solid rgba(var(--sl-glow-rgb), .32); overflow: hidden; background: var(--sl-paper); display: grid; place-items: center; padding: 1rem; }
 .sl-bs-haze { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .88; }
 .sl-bs-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-.sl-bs-lines path { fill: none; stroke: var(--sl-accent); stroke-width: 1.1; stroke-dasharray: 900; stroke-dashoffset: 900; opacity: .7; transition: stroke-dashoffset 1s var(--sl-ease); }
+.sl-bs-lines path { fill: none; stroke: var(--sl-accent); stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; transition: stroke-dashoffset 1.1s var(--sl-ease) .15s; }
 .sl-blessing.is-sealed .sl-bs-lines path { stroke-dashoffset: 0; }
 .sl-bs-seal { position: relative; z-index: 2; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 0; background: transparent; color: var(--sl-accent); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .sl-bs-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -311,3 +311,16 @@ html[data-fx="off"] .sl-night { display: none; }
 
 html[data-motion="lite"] :is(.sl-night,.sl-hero-dome,.sl-spill,.sl-bs-haze,.sl-veil-cv){display:none}
 html[data-motion="lite"] .sl-blessing{background:radial-gradient(ellipse at center,var(--sl-panel, #1a2740),transparent 72%)}
+
+.sl-bs-lines circle { fill: var(--sl-accent); transform-box: fill-box; transform-origin: center; scale: .42; opacity: .85; transition: scale .3s, opacity .3s; }
+.sl-blessing:is(.is-holding,.is-sealed) .sl-bs-lines circle { scale: 1; opacity: 1; }
+.sl-blessing.is-holding .sl-bs-lines circle { transition: scale .15s linear var(--lag), opacity .15s linear var(--lag); }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=lite],[data-reveal]) .sl-wrap .sh-cho { transition-duration: 1s; transition-timing-function: var(--sl-ease); }
+  html:not([data-motion=lite],[data-reveal]) .sl-wrap .sh-cho:not(.sh-hien) { translate: 0 22px; scale: .985; }
+}
+
+html[data-motion=lite] .sl-bs-lines :is(circle,path) { transition: none; }
+@media (prefers-reduced-motion:reduce) {
+  .sl-bs-lines circle { transition: none; }
+}
