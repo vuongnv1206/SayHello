@@ -64,8 +64,7 @@ function invitation(c,art,liner) {
     <p class="bf-label">Lời mời từ</p>
     <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p>
     <p class="bf-letter">${br(c.texts.letter||(c.kind==='cam-on'?'Cảm ơn bạn đã cùng chúng mình lưu lại những khoảnh khắc đáng nhớ.':c.announce?'Chúng mình xin được báo tin vui đến bạn.':'')||"Chúng mình mong được cùng bạn nâng ly, kể nhau nghe những câu chuyện cũ và lưu lại một kỷ niệm mới trong ngày thành hôn.")}</p>
-  </div>
-  ${c.has('guestbook')?html`<nav class="bf-tabs" aria-label="Trong thiệp"><a href="#su-kien">Lịch cưới</a><a href="#luu-but">Lời chúc</a></nav>`: ''}`;
+  </div>`;
 }
 
 // The original card stays in the first scene. The gate only intercepts taps during playback.
@@ -73,20 +72,6 @@ export function mountCover(el,c) {
   const scene=c.scene('loi-moi');
   const stage=scene.querySelector('.bf-stage');
   const replay=stage.querySelector('.bf-replay');
-  const tabs=scene.querySelector('.bf-tabs');
-  if(tabs) {
-    scene.after(tabs);
-    const wishes=c.scene('luu-but');
-    let selected;
-    const mark=()=>{
-      const active=wishes.getBoundingClientRect().top<innerHeight/2?1:0;
-      if(selected===active) return;
-      selected=active;
-      [...tabs.children].forEach((a,i)=>a.setAttribute('aria-current',i===active?'location':'false'));
-    };
-    window.addEventListener('scroll',mark,{passive:true});
-    mark();
-  }
   let timer;
   const finish=()=>{
     clearTimeout(timer);
@@ -137,28 +122,10 @@ function stay(line,art) {
 function stays(c,art) {
   const lines=c.data.stays.split('\n').filter(Boolean);
   return html`<h2>Nơi lưu trú</h2>
-    <div class="bf-stays" tabindex="0" role="region" aria-label="Gợi ý lưu trú">${lines.map(line=>stay(line,art))}</div>
-    ${lines.length>1?html`<div class="bf-dots">${lines.map((_,i)=>html`<button type="button" aria-label="Nơi ở ${i+1}"></button>`)}</div>`:''}`;
+    <div class="bf-stays" role="region" aria-label="Gợi ý lưu trú">${lines.map(line=>stay(line,art))}</div>`;
 }
 
-export function mountStays(el,c) {
-  const track=el.querySelector('.bf-stays');
-  const dots=[...el.querySelectorAll('.bf-dots button')];
-  if(!dots.length) return;
-  function sync() {
-    const middle=track.scrollLeft+track.clientWidth/2;
-    dots.forEach((dot,i)=>{
-      const item=track.children[i];
-      dot.setAttribute('aria-current',String(Math.abs(item.offsetLeft+item.offsetWidth/2-middle)<item.offsetWidth/2+8));
-    });
-  }
-  dots.forEach((button,i)=>button.onclick=()=>{
-    const item=track.children[i];
-    track.scrollTo({left:item.offsetLeft-(track.clientWidth-item.offsetWidth)/2,behavior:c.reduced||c.effectsOff?'instant':'smooth'});
-  });
-  track.addEventListener('scroll',sync,{passive:true});
-  sync();
-}
+export function mountStays() {}
 
 export function travel(c) {
   return html`<h2>Đường đến tiệc</h2>${c.data.travel.split('\n').filter(Boolean).map(row=>{

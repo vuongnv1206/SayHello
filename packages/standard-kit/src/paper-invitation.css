@@ -187,14 +187,11 @@
 .bf-intro dialog::backdrop{background:#26282288}
 .bf-intro dialog>button{position:absolute;right:4px;top:4px;width:44px;height:44px;background:none;border:none;font-size:26px!important}
 :is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) .sh-scene:nth-of-type(even){background:white}
-.bf-stays{display:flex;position:relative;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;gap:16px;padding:0 9%}
-.bf-stays article{flex:0 0 100%;min-width:0;scroll-snap-align:center;border:1px solid #67695f;padding:34px 22px;display:flex;align-items:center;justify-content:center;gap:25px}
-.bf-medallion{flex:none;width:110px;height:110px;border-radius:50%;background:var(--grain),#ebede4;color:var(--bf-leaf);overflow:hidden}
-.bf-medallion svg{width:85%;height:126%;transform:rotate(-15deg)}
-.bf-dots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.bf-dots button{background:none;border:none;padding:15px 10px}
-.bf-dots button:before{content:"";display:block;width:9px;height:9px;border-radius:50%;border:1px solid #505444}
-.bf-dots [aria-current=true]:before{background:#505444}
+.bf-stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:20px;max-width:860px;margin:0 auto;align-items:stretch}
+.bf-stays article{min-width:0;border:1px solid #67695f38;background:var(--bf-paper);padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:14px;box-shadow:0 8px 24px #332d220a}
+.bf-medallion{flex:none;width:104px;height:104px;border-radius:50%;background:var(--grain),#ebede4;color:var(--bf-leaf);overflow:hidden;display:grid;place-items:center}
+.bf-medallion svg{width:80%;height:112%;transform:rotate(-12deg)}
+.bf-dots{display:none}
 :is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) #di-lai article+article{margin-top:30px}
 :is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) .sh-form{margin-inline:auto;width:min(100%,500px)}
 .bf-signoff{padding-top:30px}
@@ -207,18 +204,16 @@
   .bf-answers button{flex:1}
 }
 
-.bf-tabs{position:sticky;top:0;z-index:6;display:flex;justify-content:center;gap:28px;background:#fffdf9f5;border-bottom:1px solid #38373120}
-.bf-tabs a{padding:12px 2px 9px;color:inherit;font-size:15px;text-decoration:none;border-bottom:3px solid transparent}
-.bf-tabs [aria-current=location]{border-color:currentColor}
-:is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) .sh-scene{scroll-margin-top:52px}
+.bf-tabs{display:none}
+:is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) .sh-scene{scroll-margin-top:24px}
 :is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) #di-lai:before{content:"";display:block;margin:0 auto 20px;width:64px;height:64px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%2348513d'%3E%3Cpath d='M4 8L23 15L41 8L60 15V56L41 49L23 56L4 49ZM23 15V56M41 8V49M10 24L16 30M16 24L10 30'/%3E%3Ccircle cx='51' cy='25' r='3'/%3E%3Cpath d='M13 32C15 48 35 47 35 33S43 19 48 24' stroke-dasharray='3 3'/%3E%3C/svg%3E")}
 
 .bf-tabs a{position:relative;border-bottom:0}
 .bf-tabs a:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:currentColor;scale:0 1}
 .bf-tabs a[aria-current=location]:after{scale:1 1}
 .bf-stays article{background:#fffcf7}
-.bf-stays .bf-link{display:block;width:100%;margin:16px auto 0}
-.bf-medallion{width:clamp(120px,42vw,180px);height:auto;aspect-ratio:1}
+.bf-stays .bf-link{display:inline-block;margin:12px auto 0}
+.bf-medallion{width:104px;height:104px;aspect-ratio:1}
 .bf-dots button:before{width:7px;height:7px}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion=lite],[data-fx=off]) .bf-tabs a:after{transition:scale .24s ease-out}
@@ -309,3 +304,22 @@
   .bf-memory{padding-left:42px}
   .bf-details-box .guest-details dl div{grid-template-columns:1fr;gap:2px}
 }
+
+/* Editorial photo grid — crisp, borderless, zero letterbox bars */
+:is(.theme-botanical-pressed-wildflower,.theme-wild-stems,.theme-wisteria-canopy) :is(#album,#khoanh-khac,#luu-tru){padding-inline:max(20px,calc((100vw - 880px)/2))}
+.bf-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.2vw,22px);max-width:860px;margin:0 auto;align-items:start}
+.bf-tile{margin:0;overflow:hidden;background:var(--bf-paper);box-shadow:0 12px 30px #332d2212}
+.bf-tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;cursor:pointer;transition:transform .55s cubic-bezier(.22,.68,.28,1)}
+.bf-tile.is-lead{grid-column:1/-1}
+.bf-tile.is-lead img{aspect-ratio:16/10}
+.bf-tile figcaption{padding:12px 14px;font-size:15px;color:var(--sh-muted);text-align:center}
+@media(hover:hover) and (pointer:fine){.bf-tile:hover img{transform:scale(1.03)}}
+@media(min-width:760px){
+  .bf-gallery:not(.bf-interlude):not(.has-lead){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bf-interlude{gap:24px}
+}
+@media(max-width:480px){
+  .bf-gallery{gap:10px}
+  .bf-tile.is-lead img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){.bf-tile img{transition:none}}
