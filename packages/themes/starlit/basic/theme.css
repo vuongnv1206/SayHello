@@ -324,3 +324,41 @@ html[data-motion=lite] .sl-bs-lines :is(circle,path) { transition: none; }
 @media (prefers-reduced-motion:reduce) {
   .sl-bs-lines circle { transition: none; }
 }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-fx=off],[data-motion=lite]) .sl-intro:is(.is-grab,.is-commit) .sl-cloth { filter:url(#sl-cloth); }
+}
+@media (min-width:1024px) {
+  .sl-hero:has(.sl-hero-frame) {
+    max-width: min(82vw,76rem);
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    column-gap:clamp(3rem,6vw,6.5rem);
+    grid-template-rows:1fr repeat(7,auto) 1fr;
+    text-align:left;
+    min-height:calc(100svh - 11rem);
+  }
+  .sl-hero:has(.sl-hero-frame)>:is(p,h1,nav,.sl-cd-wrap) {grid-column:1;justify-content:flex-start;margin-inline:0}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-label {grid-row:2}
+  .sl-hero .sl-hero-frame {grid-area:1/2/10/3;align-self:center;width:min(100%,52svh,31rem);margin:auto}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-dome {left:74%;top:50%;width:min(56vw,54rem)}
+  .sl-hero-moon {right:-3rem}
+  #chuyen .sl-wrap {max-width:58rem}
+  .sl-timeline {gap:1.25rem;padding-block:1rem}
+  .sl-tl-item {width:50%;padding:0 2.2rem;border:0;background:none;text-align:right}
+  .sl-tl-item:nth-child(even) {margin-left:auto;text-align:left}
+  .sl-tl-item p {margin-inline:0;max-width:none}
+  .sl-tl-item::before {content:"✦";position:absolute;right:-.6em;top:0;width:1.2em;text-align:center;color:var(--sl-accent)}
+  .sl-tl-item:nth-child(even)::before {right:auto;left:-.6em}
+  #album .sl-wrap-wide {max-width:60rem}
+  .sl-photo-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:4rem 2rem}
+  .sl-photo:nth-child(even) {margin-top:0}
+  .sl-photo:nth-child(3n+2) {margin-top:2rem}
+}
+@media (min-width:1024px) {
+  .sl-hero:has(.sl-hero-frame) .sl-hero-greeting {grid-row:3}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-names {grid-row:4}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-full {grid-row:5}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-date {grid-row:6}
+  .sl-hero:has(.sl-hero-frame) .sl-cd-wrap {grid-row:7}
+  .sl-hero:has(.sl-hero-frame) .sl-hero-nav {grid-row:8}
+}

@@ -43,8 +43,8 @@ html:not([data-motion=lite]) body:has(.ss-opening) .cn-scroll{animation:unroll 1
 .cn-instant{background:transparent;border:0;color:inherit;text-decoration:underline;padding:12px}
 
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-motion=lite],[data-reveal]) section .sh-cho{transition-duration:1s}
-  html:not([data-motion=lite],[data-reveal]) section .sh-cho:not(.sh-hien){translate:0 22px;scale:.975}
+  html:not([data-motion=lite],[data-reveal]) section .sh-cho.sh-hien{transition-duration:1s}
+  html:not([data-motion=lite],[data-reveal]) section .sh-cho:not(.sh-hien){translate:0 22px;scale:.975;transition:none}
   html:not([data-motion=lite],[data-fx=off]) .cn-light.lit i{animation:cn-rise 2.4s ease-in-out forwards}
 }
 @keyframes cn-rise{
@@ -73,3 +73,52 @@ html:not([data-motion=lite]) body:has(.ss-opening) .cn-scroll{animation:unroll 1
   30%{opacity:.85;scale:1.25 1}
   to{opacity:0;scale:2 1}
 }
+.cn-stage,.cn-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cn-stage{opacity:var(--yard-alpha,1)}
+.cn-ready .cn-yard,.cn-walk [data-open]{visibility:hidden}
+.sh-gate.cn-ready{background:transparent}
+#cam-on{position:relative;isolation:isolate;overflow:hidden}
+.cn-sky{z-index:-1}
+.cn-flying .cn-light.lit i{animation:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  body:has(.cn-walk) .cn-scroll{animation:unroll 1.6s ease 3s both}
+}
+@media(min-width:1000px){
+  #sanh,#album{
+    background-color:#91241e;
+    background-image:radial-gradient(ellipse,#b9342500 25%,#490a0e80),repeating-linear-gradient(45deg,#ffdc9210 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,#ffdc9210 0 1px,transparent 1px 9px);
+    color:#fff3dc;
+  }
+  #sanh{display:grid;align-content:center;position:relative;padding:5.5rem max(6.5rem,calc(50vw - 36rem))}
+  #sanh:before{content:"";position:absolute;inset:1.5rem;border:4px double #f6c78685;pointer-events:none}
+  .cn-hall:has(.cn-scroll){display:grid;grid-template-columns:minmax(0,1fr) min(33vw,49.5svh,30rem);gap:0 8vw;align-items:center;grid-template-rows:1fr auto auto auto 1fr}
+  .cn-hall .cn-lights{display:none}
+  .cn-hall:before{content:"囍";display:block;align-self:end;font:48px serif;color:#ffdf95}
+  .cn-hall .cn-scroll{grid-area:1/2/6/3;width:100%;margin:0;position:relative;box-shadow:0 12px 38px #35050873}
+  .cn-scroll img{max-height:none;aspect-ratio:3/4;object-fit:cover}
+  .cn-hall .cn-scroll:before,.cn-hall .cn-scroll:after{content:"囍";position:absolute;top:35%;height:30%;width:2rem;display:grid;place-items:center;border:1px solid #edbd7e;border-radius:18px;color:#ffda91}
+  .cn-hall .cn-scroll:before{right:calc(100% + 1.25rem)}
+  .cn-hall .cn-scroll:after{left:calc(100% + 1.25rem)}
+  .cn-hall h1{font-size:clamp(36px,3.8vw,60px)}
+  #album{padding-inline:max(4vw,calc(50vw - 42rem))}
+  #album .photo-strip-track{gap:1.4rem}
+  #album .photo-strip-track figure{flex-basis:28%;padding:10px;background:#fff3dc;color:#451914}
+  #album .photo-strip-track img{height:auto;aspect-ratio:3/4;object-fit:cover}
+  #album .photo-strip-thumbs [aria-current=true]{border-color:#ffda91}
+  .ss-end{max-width:30rem}
+}
+#cam-on{padding-top:0;background:#fff5dd;color:var(--sh-ink)}
+.cn-lake{
+  position:relative;isolation:isolate;width:100vw;left:50%;margin-left:-50vw;
+  min-height:clamp(520px,85svh,920px);margin-bottom:64px;
+  display:grid;align-content:center;justify-items:center;
+  color:#fff3d4;background-color:#210c15;
+  background-image:radial-gradient(circle at 50% 36%,#ffedb3 0 min(8vw,10vh),#ffbd5259 min(8vw + 2px,10vh + 2px),transparent 32%),
+    linear-gradient(#190818,#9d351c 44%,#3b1217 52%,#110717 54%,#310f19 80%,#160711);
+}
+.cn-lake:before{content:"";position:absolute;z-index:-2;inset:35% 0 46%;background:#200916;clip-path:polygon(0 25%,13% 58%,19% 41%,33% 82%,51% 95%,73% 70%,87% 31%,100% 54%,100% 100%,0 100%)}
+.cn-lake .cn-light{color:#fff3d4}
+.cn-lake :is(.cn-light span,.cn-instant,output){color:#fff3d4;background:#270a13;padding:8px 16px;border-radius:24px;max-width:90vw}
+.cn-lake .cn-light i{font-size:clamp(88px,13svh,132px)}
+.cn-lake .cn-instant{margin-top:10px;min-height:44px}
+.cn-lake .cn-sky{z-index:-1}

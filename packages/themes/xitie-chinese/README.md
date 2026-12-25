@@ -1,19 +1,35 @@
 # M09 · Song Hỷ · Đèn Hoa
 
-Mã công khai `xitie-chinese`. Bản dựng đầu `basic`. [Nguồn](https://xitie.co/demo/chinese/?to=An) · [Mã](basic/theme.js) · [CSS](basic/theme.css) · [Tiến độ](../../../docs/STATUS.md).
+Mã công khai `xitie-chinese`. Hạng kỹ thuật `basic`. [Nguồn](https://xitie.co/demo/chinese/?to=An) · [Mã](basic/theme.js) · [CSS](basic/theme.css) · [Tiến độ](../../../docs/STATUS.md).
 
 - [nguồn] Đọc HTML, `/templates/wedding-chinese/style.css` và `render.js`. Hai cánh cửa xoay vào trong quanh mép ngoài ±102°, phối cảnh max(1100px,115vw), mở 1,1 giây với đường linear có pha vượt nhẹ rồi lắng. Nguồn dùng album ngang và giữ đèn 900 ms ở cuối.
-- Bản Việt dùng CSS 3D và bindCoverPull, chạm hoặc kéo theo bán kính. Tranh mở bằng clip-path, ảnh riêng trên nền son. Nút Thắp ngay thay cho nhấn giữ. Chưa tái tạo chiều sâu của sân, tia sáng và cảnh trời khi thả đèn. Đèn và đinh cửa là hình CSS của dự án.
+- Bản dự phòng dùng CSS 3D và bindCoverPull, chạm hoặc kéo theo bán kính. Tranh mở bằng clip-path, ảnh riêng trên nền son. Nút Thắp ngay thay cho nhấn giữ. Cảnh sân và bầu trời WebGL có đường dựng riêng. Đèn và đinh cửa là hình CSS của dự án.
 - [đo] Từ lệnh chạm Playwright tới khi nút bìa ẩn lần lượt 1434 / 1416 / 1356 ms. Đây là thời gian bao gồm thao tác công cụ, không phải thời lượng CSS.
 
 [đo] So bìa và cảnh đầu nguồn tại 390 × 844. Bản Việt mở bằng chạm trên Chrome 320 × 568, 390 × 844, 1440 × 900. Không tràn ngang hoặc bật nhầm hộp thoại. Preview ba cỡ và bản nhẹ đạt. Bỏ qua và giảm chuyển động đi thẳng tới nội dung. Thân dùng lịch, địa điểm, album, hồi âm và lời chúc theo dữ liệu. Tài nguyên demo từ sampleWedding, không chép tài sản nguồn.
 
 Chưa thử lưu với ảnh khách, Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
-## Đối chiếu chuyển động ⑤ · đang kiểm
+## Lần đo trước khi chỉnh desktop
 
 [đo] Chrome 320 / 390 / 1440 px. Góc cánh trái lệch tuyệt đối trung bình 0,02 / 0,03 / 0,03 độ trên 108 / 109 / 107 khung. So đường CSS với gate3d=0, riêng 320 chặn ảnh và phông sau lỗi mạng. Chưa so được cùng điều kiện với WebGL mặc định. Cửa Việt nằm dưới mái thay vì phủ toàn màn. Đã thêm quầng sáng và nhịp vòng kéo. Qua sảnh, chuyện đôi, album, ngày, địa điểm, hồi âm, lưu bút, giữ đèn cuối thiệp. Đèn Việt bay bằng CSS trong 2,4 giây, chưa có bầu trời nhiều đèn như nguồn.
 
 Đo bằng requestAnimationFrame, nội suy theo currentTime của chuyển tiếp CSS đang chạy, bỏ khoảng lấy mẫu trên 55 ms. Kết quả chỉ áp dụng cho thuộc tính bìa nêu trên. Chưa tính độ trễ từ chạm tới khung đầu hoặc lúc gỡ lớp chặn. Phần thân ghi các cảnh trong vùng nhìn khi cuộn, chưa so đồng bộ từng khung của từng phần tử.
 
 [đo] Ghi được 562 / 380 / 495 khung cuộn nguồn và 561 / 400 / 455 khung Việt. Từ lúc giữ tới chuyển động kết, nguồn khoảng 910 / 909 / 925 ms và bản Việt 910 / 912 / 922 ms. Khác biệt còn thấy trong dữ liệu gồm ánh kim và đèn đung đưa của nguồn. Preview đạt 4/4. Chrome 390 px chuyển sang lite khi hệ điều hành yêu cầu giảm chuyển động và không ép tier. Đã kiểm trạng thái ✦ tắt rồi bật. Ở standard, nhả sau 350 ms không thắp, Enter thắp ngay. Ở lite chỉ cần chạm.
+
+## Desktop và đối chiếu ⑤
+
+[nguồn và bản Việt] Từ 1000 px, bản Việt chia sảnh thành chữ bên trái và ảnh 3:4 bên phải, cao tối đa 66svh. Album ngang có khung sáng trên nền son. Vẫn khác nguồn ở họa tiết mái, vật liệu cánh cửa, phản chiếu, số lượng đèn, timeline và nền hồi âm.
+
+[đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 13 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Chưa có bằng chứng đủ cho từng khung, lưu và tải lại ảnh khách, Safari iOS và Zalo thật.
+
+### Cảnh Three.js
+
+[nguồn] [night3d.js](https://xitie.co/templates/wedding-chinese/night3d.js) dùng Three.js 0.165. Bản Việt nạp theo nhu cầu qua c.lib('three') của engine (0.170). Xem [cảnh dựng tại dự án](basic/night.js). Camera 36°, cửa 1,95 × 5,4 mỗi bên, xoay tới 1,86 rad trong 1,75 giây. Camera bắt đầu tiến ở 0,3 giây và tới z = −40 ở 4,5 giây. Đo khung ảnh HTML để đặt ảnh cách camera 6 đơn vị. Camera kết 42°, đèn bay và mặt hồ có shader riêng.
+
+[đo] Chrome WebGL2 với SwiftShader. Đã quan sát canvas ở hai phía tại 320, 390 và 1440 px qua nhiều lượt. Một số lượt có cấp bản lưu đệm của đúng mô-đun CDN để tách thời gian mạng. Có lượt thư viện chưa sẵn sàng khi chạm nên cửa CSS mở. Giới hạn chờ nạp 4 giây, không chặn nút chạm. Thử mất ngữ cảnh khi mở, bỏ qua, lite, gate3d=0, mở thường, tắt ✦ khi thả đèn. Không dùng kết quả SwiftShader để suy ra tốc độ GPU điện thoại.
+
+[đo] Kiểm dựng HTML với tên dài, hai lễ khác ngày, dữ liệu qua parseInvitationInput, buildInviteData và 0/1/2/8/12 đường dẫn ảnh thử. Cả hai địa điểm xuất hiện, không có ảnh demo trong thẻ img, album thu gọn khi chỉ đủ ảnh đầu. Đã thử parseGuestInput cho lời chúc. Chưa kiểm tải ảnh qua trình tạo và lưu cơ sở dữ liệu với các bộ ảnh này.
+
+[đo] Lượt 40 cặp ảnh phía trên giúp phát hiện ảnh có thể đen lúc đến cuối sân. Lượt kiểm sau sửa dùng ảnh đã tải xong trên CanvasTexture, xác nhận ảnh hiện trong sân và khi về HTML, mặt hồ hiện dưới đèn. Lúc chạy nhiều lượt Chrome cùng lúc, kiểm bỏ qua có lần vượt 900 ms. Sau khi ngưng vẽ lúc cửa đứng yên và chạy riêng, preview đạt 4/4. Chưa xác định riêng phần ảnh hưởng của tải máy.

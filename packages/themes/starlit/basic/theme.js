@@ -47,6 +47,18 @@ function constellationSvg(first, second) {
 function cover(c) {
   return html`<div class="sl-intro">
     <i class="sl-intro-sky" aria-hidden="true"></i>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs><filter id="sl-cloth" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".012 .0035" type="fractalNoise" seed="11" numOctaves="2" result="grain"/>
+        <feFlood flood-color="white"/>
+        <feDiffuseLighting surfaceScale="0"><fePointLight x="180" y="600" z="150"/></feDiffuseLighting>
+        <feComponentTransfer result="falloff">
+          <feFuncR type="gamma" exponent="5"/><feFuncG type="gamma" exponent="5"/>
+        </feComponentTransfer>
+        <feComposite operator="arithmetic" in="grain" in2="falloff" k1="1" k3="-.5" k4=".5" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter></defs>
+    </svg>
     <div class="sl-intro-veil" aria-hidden="true">
       <canvas class="sl-veil-cv" width="420" height="720"></canvas>
       <i class="sl-veil-fold"></i>
@@ -105,6 +117,18 @@ function mountCover(el, c) {
     try { drawPane(veilCv, hostEl, { ang: -52, wid: 0.36, gain: 0.72, per: 340, seed: 13, big: 4 }); } catch {}
   }
 
+  // Keep the texture static on touch devices to avoid re-rasterizing the entire curtain.
+  if (veil && openBtn && !(navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2)) {
+    const light = el.querySelector('fePointLight');
+    openBtn.addEventListener('pointerdown', e => {
+      if (!light || c.reduced || c.effectsOff) return;
+      light.setAttribute('x', Math.round(e.clientX - veil.getBoundingClientRect().left));
+      light.setAttribute('y', veil.offsetHeight - 6);
+      veil.classList.add('sl-cloth');
+    });
+    openBtn.addEventListener('pointercancel', () => veil.classList.remove('sl-cloth'));
+  }
+
   const aimConstellation = () => {
     if (c.reduced || !cstBody) return null;
     const target = document.querySelector('.sl-hero-names');
@@ -156,6 +180,7 @@ function mountCover(el, c) {
       () => finishOpen(false),
       {
         reset: () => {
+          veil?.classList.remove('sl-cloth');
           intro.classList.remove('is-grab');
           intro.style.setProperty('--wk-open', '0');
         },

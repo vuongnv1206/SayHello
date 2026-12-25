@@ -36,3 +36,36 @@ h1 .hw-flake{margin:0;flex:none;width:28px}
 @keyframes hw-spin{to{transform:rotate(360deg)}}
 @keyframes hw-clear{from{scale:.6}to{scale:1}}
 @keyframes hw-visible{from{opacity:0}to{opacity:1}}
+.hw-ornaments{display:flex;justify-content:space-evenly;border-top:1px solid var(--sh-soft);margin-bottom:32px}
+.hw-ornaments i{display:grid;justify-items:center;align-content:start;transform-origin:50% 0}
+.hw-ornaments i:before{content:"";height:var(--thread);width:1px;background:var(--sh-muted)}
+.hw-ornaments b{width:22px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 28%,white,#ce8683 28%,#934648)}
+.hw-ornaments i:nth-child(4) b{background:radial-gradient(circle at 38% 28%,white,#8fb4a5 28%,#37635c)}
+#cam-on>.hw-flake{display:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite],[data-fx=off]) .hw-bulb{animation:hw-twinkle 2.4s ease-in-out var(--tw) infinite}
+ html:not([data-motion=lite],[data-fx=off]) .hw-ornaments i{animation:hw-sway 5s ease-in-out var(--offset) infinite}
+}
+@keyframes hw-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes hw-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.hw-side{display:none}
+@media(min-width:900px){
+  body.theme-hiyori-winter{background:radial-gradient(ellipse 18rem 27rem at 12% 62%,#deebf5,transparent),radial-gradient(ellipse 19rem 24rem at 90% 46%,#e0eaf2,transparent),#eff5fa;background-attachment:fixed}
+  .theme-hiyori-winter .sh-scene{width:480px;margin:auto;padding-inline:28px;background-color:var(--sh-bg)}
+  .theme-hiyori-winter #mua-dong{margin-top:48px;padding-inline:0}
+  .theme-hiyori-winter #cam-on{margin-bottom:48px}
+  .theme-hiyori-winter h2{font-size:36px}
+  #mua-dong h1{font-size:32px}
+  .hw-land{max-width:480px}
+  .theme-hiyori-winter .photo-strip-track img{height:390px}
+}
+@media(min-width:1040px){
+  .hw-side{display:block;pointer-events:none}
+  .hw-side .hw-ornaments{position:fixed;top:0;width:min(300px,calc(50vw - 250px));left:max(0px,calc(50vw - 560px));border:0}
+  .hw-side .hw-ornaments+.hw-ornaments{left:auto;right:max(0px,calc(50vw - 560px));transform:scaleX(-1)}
+  .hw-side i:before{height:calc(var(--thread)*2.3)}
+  .hw-side i:nth-child(4):before{height:54vh}
+  .hw-side i:nth-child(4) b{width:34px;height:39px}
+  .hw-side .hw-ornaments:before{content:"";position:absolute;inset:0 0 auto;height:60px;border-bottom:2px solid #809bab;border-radius:50%;background:radial-gradient(circle,#bd756c 3px,transparent 4px) 0 90%/30px 14px repeat-x}
+  .hw-side .hw-ornaments:after{content:"❄";position:absolute;top:76vh;left:18%;font-size:30px;color:#8eabba}
+}

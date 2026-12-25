@@ -11,7 +11,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 - **Hàng đợi đang làm:** Đã hoàn thiện nội dung, bố cục & **hiệu ứng đặc trưng từ Kho sáng tạo** cho 2 chủ đề hoa (**M21 Botanical**: cánh hoa thưa `ambient`, `clip-path` + parallax ảnh VOWS, giấy can mờ cào `bindScratch`, dấu triện lá ép `bindHoldAction`; **M22 Wild Stems**: bụi phấn hoa `touchFx`, vẽ nét SVG `strokeDraw`, chiều sâu `depth25d`, hoa nở `bindHoldAction`). Đã tách 2 helper dùng chung (`bindHoldAction`, `strokeDraw`) vào `@sayhello/engine` và cập nhật [Kho](san-xuat/KHO.md) + `catalog.ts`. Đã xoá hoàn toàn **M23 Wisteria Canopy**.
 - **M22 và M23** đã tách màu túi, lót phong bì và sửa phát lại khi tắt ✦. Đã đo quỹ đạo ở 320/390/1440 px, chỉnh nhịp riêng desktop và kiểm hồi quy M21. Đã lưu M22 → M23 → M22 trên cơ sở dữ liệu tạm và sửa thiếu họ tên đầy đủ ở lời mời. Node 24, đồng bộ 44 mẫu, 351 kiểm thử, lint, typecheck và build đạt. Xem README từng mẫu về sai lệch và các phép thử còn thiếu. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
-- M08–M10 đang kiểm ⑤. Đã đo đường chuyển động bìa ở ba cỡ và ghi các cảnh khi cuộn đến kết. Còn thiếu đối chiếu hình ảnh đồng bộ toàn thân, lưu ảnh khách và thiết bị thật. Xem README từng mẫu.
+- M08–M10 đang kiểm ⑤. Đã chỉnh bố cục desktop, đối chiếu các cặp ảnh ở 1440 px và thử WebGL2 M09 với đường CSS dự phòng. Còn thiếu đối chiếu liên tục từng khung, lưu và tải lại ảnh khách, thiết bị thật. Xem README từng mẫu.
 
 ## Lịch sử · hoàn thiện sáu mẫu trước khi dựng M22
 
@@ -153,7 +153,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wild-stems/README.md) |
 | 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | — | — | — | — | Đã xóa mẫu khỏi repo (25/12/2026) |
 | 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Đêm sao, chòm sao tên đôi, đèn sao dây treo và thắp sao tên khách](../packages/themes/starlit/README.md) · Đang đối chiếu, chưa xác nhận ⑤ |
-| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Cửa CSS và thắp đèn](../packages/themes/xitie-chinese/README.md) |
+| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Sân đèn Three.js, thả đèn và cửa CSS dự phòng](../packages/themes/xitie-chinese/README.md) |
 | 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ~ | ~ | — | [Vén sương và cảnh tuyết nhiều lớp](../packages/themes/hiyori-winter/README.md) |
 | 3 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | — | — | — | — | — | Chưa dựng |
