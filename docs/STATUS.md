@@ -4,6 +4,10 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
+## Đo chuyển động từng thành phần · 25/12/2026
+
+Đã áp dụng [quy trình](THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn) cho [bìa Stitch](../packages/themes/stitch/README.md#đo-lại-nghi-thức-mở--25122026). Sửa trục vạt, bóng, nhịp tháo chỉ và đường bay chữ lồng trên mobile và desktop. Node 24 đã đồng bộ, 348 kiểm thử, lint, typecheck và build đạt. Tiếp theo đo kéo và thả trên hai bản, rà từng đoạn còn lại. Chưa thay đổi trạng thái duyệt.
+
 ## Rà chi tiết năm mẫu sau Stitch · 25/12/2026
 
 Đã đối chiếu và sửa [VOWS](../packages/themes/vows/README.md), [Hiyori B](../packages/themes/hiyori-b/README.md), [Heritage](../packages/themes/heritage/README.md), [Exhibit](../packages/themes/exhibit/README.md) và [Botanical](../packages/themes/botanical-pressed-wildflower/README.md). Lượt này đã xem được Preview dành cho khách của Botanical. [Quy tắc đối chiếu](THEMES.md) áp dụng mặc định. Cập nhật hướng dẫn hai thao tác bìa trong Kho. Chưa thay đổi trạng thái duyệt của chủ dự án.

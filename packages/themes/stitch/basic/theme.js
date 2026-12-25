@@ -24,9 +24,9 @@ function openSeam(el,c){
 
   // Follow the finger at a consistent rate across refresh rates. Commit on release.
   let origin, shown=0, target=0, frame=0, last=0, cut=0;
-  function paint(value, count){
-    shown=value;
-    button.style.setProperty('--part',value*8+'deg');
+  function paint(count){
+    if(count===cut) return;
+    button.style.setProperty('--cut',count);
     button.style.setProperty('--pull',-count*10+'px');
     while(cut<count) stitches[cut++].style.strokeDashoffset='1';
     while(cut>count) stitches[--cut].style.strokeDashoffset='0';
@@ -36,7 +36,9 @@ function openSeam(el,c){
     last=now;
     const next=target+(shown-target)*Math.exp(-dt/45);
     const value=Math.abs(next-target)<.002?target:next;
-    paint(value,Math.round(value<.35?value*8/.35:8+(value-.35)*6/.65));
+    shown=value;
+    button.style.setProperty('--progress',value);
+    paint(Math.floor(value<.35?value*8/.35:8+(value-.35)*6/.65));
     frame=value===target?0:requestAnimationFrame(follow);
   }
   function track(value){
@@ -48,6 +50,7 @@ function openSeam(el,c){
   }
   button.onpointerdown=e=>{
     if(!e.isPrimary || e.button!==0 || c.opened) return;
+    button.classList.add('touched');
     origin={x:e.clientX,y:e.clientY,id:e.pointerId};
     button.setPointerCapture(e.pointerId);
   };
@@ -77,7 +80,7 @@ function openSeam(el,c){
     if(c.reduced || c.effectsOff){el.hidden=true;c.open();return;}
     const mono=button.querySelector('b');
     const from=mono.getBoundingClientRect();
-    const before=shown, pulled=cut;
+    const pulled=cut;
     const time=performance.now();
     const tag=document.querySelector('.st-tag');
     const to=tag.getBoundingClientRect();
@@ -85,12 +88,12 @@ function openSeam(el,c){
     mono.style.setProperty('--dy',to.top+to.height/2-from.top-from.height/2+'px');
     mono.style.setProperty('--ratio',parseFloat(getComputedStyle(tag).fontSize)/parseFloat(getComputedStyle(mono).fontSize));
     document.querySelector('.st-intro').classList.add('st-landing');
-    button.style.setProperty('--start-angle',before*8+'deg');
     c.open();
     function unravel(now){
       const t=Math.max(0,Math.min(1,(now-time)/260));
-      paint(before+(1-before)*t,Math.round(pulled+(stitches.length-pulled)*t));
+      paint(Math.round(pulled+(stitches.length-pulled)*t));
       if(t<1) requestAnimationFrame(unravel);
+      else button.classList.add('parted');
     }
     requestAnimationFrame(unravel);
   }
@@ -124,9 +127,9 @@ function invite(c){
   const tag=html`<span class="st-tag">${monogram(c)}</span>`;
   return html`<div class="st-intro">
     <small><em>sewn with love</em>Trân trọng kính mời ${c.guest('bạn')}</small>
-    ${c.data.images?.hero?html`<figure><img src="${c.img('hero')}" alt="${c.names.pair}">${tag}</figure>`:''}
+    ${c.data.images?.hero?html`<figure><img src="${c.img('hero')}" alt="${c.names.pair}"></figure>`:''}
+    ${tag}
     <div class="st-names">
-      ${c.data.images?.hero?"":tag}
       <h1><span>${c.names.first}</span><em>×</em><span>${c.names.second}</span></h1>
       ${e?html`<p class="st-date">${ngayDu(parts(e.date))}</p><p>${e.lunar||lunarText(e.date)}</p>
         <strong>${gioCua(e.date)} · ${e.venue}</strong>`:''}
@@ -264,7 +267,7 @@ function embroider(el,c) {
   c.on('effects',({on})=>{if(!on)advance(stitches.length);});
 }
 export default defineTheme({
- id:'stitch',version:'1.0.0',name:'Stitch',layout:'scroll',category:'hien-dai',tier:'basic',decorations:[],gateMs:1540,
+ id:'stitch',version:'1.0.0',name:'Stitch',layout:'scroll',category:'hien-dai',tier:'basic',decorations:[],gateMs:1500,
  topics:[{id:'linen',name:'Chỉ son',themeColor:'#f6efe2',swatch:['#f6efe2','#973327','#42332a']}],
  features:{album:'optional',countdown:'optional',story:'optional',gift:'optional',guestbook:'optional',map:'optional'},
  scenes:[

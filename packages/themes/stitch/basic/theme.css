@@ -3,17 +3,17 @@
 body{background:var(--linen);color:var(--sh-ink);font:18px/1.5 var(--sh-font-body)}
 .seam{position:absolute;inset:0;width:100%;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:2svh;font:inherit;color:inherit;flex-direction:column;cursor:pointer;touch-action:none;overflow:hidden}
 .seam>*{position:relative;transition:opacity .22s}
-.seam i{position:absolute;inset:0 50% 0 0;background:var(--linen);box-shadow:0 0 12px #50351e44;transition:transform .72s ease-in-out}
-.seam i:before{content:"";position:absolute;inset:16px 0 16px 16px;border:2px dashed #ad493a;border-right:0}
+.seam i{position:absolute;inset:-2% 49.5% -2% 0;background:var(--linen)}
+.seam i:before{content:"";position:absolute;inset:calc(2svh + 16px) 0 calc(2svh + 16px) 16px;border:2px dashed #ad493a;border-right:0}
 .seam i+i{scale:-1 1}
 .seam svg{stroke:var(--sh-accent);stroke-width:1.45;fill:var(--sh-accent)}
-.seam i svg{position:absolute;left:26px;top:26px;width:min(17vw,9svh)}
-.seam i svg+svg{top:auto;bottom:26px;scale:1 -1}
+.seam i svg{position:absolute;left:26px;top:calc(2svh + 26px);width:min(17vw,9svh)}
+.seam i svg+svg{top:auto;bottom:calc(2svh + 26px);scale:1 -1}
 .seam>svg{height:32svh}
 .seam b{font:italic min(22vw,12svh)/1 Stitch;color:var(--sh-accent)}
 .seam span:last-child{padding:8px;background:#eee1cc;color:var(--sh-accent)}
-.is-open .seam i{transform:translateX(-130%)}
-.is-open .seam>:not(i){opacity:0}
+.is-open .seam> :is(small,span){transition-duration:.3s}
+.is-open .seam>:not(i),.is-open .seam.touched span:last-child{opacity:0}
 .sh-scene{min-height:0;padding:45px max(24px,calc((100vw - 510px)/2));text-align:center;overflow-wrap:anywhere}
 .sh-scene small,.seam small{font-size:14px;letter-spacing:.12em;text-transform:uppercase}
 .sh-scene :is(h1,h2,h3){color:var(--sh-accent);font:normal 38px/1.15 Stitch;margin:16px auto;text-wrap:balance}
@@ -45,14 +45,25 @@ html[data-fx=off] .seam>*{transition:none}
 }
 .seam { padding: 0 24px; gap: 1.4svh; overflow-wrap: anywhere; }
 .seam span { max-width: 100%; }
-.seam i { box-shadow: 4px 0 24px #50351e4a, inset -5px 0 9px -7px #5339249c; transform-origin: 100% 41%; }
+.seam { --cut:0; --pivot:72%; --run:23%; --arc:40px; }
+@media(min-width:960px) { .seam { --pivot:76%; --run:32%; --arc:18px; } }
+.seam::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 42%,#50351e33 50%,transparent 58%),var(--linen); }
+.is-open .seam::before { opacity:0; transition:opacity .55s .51s; }
+.seam i::after { content:""; position:absolute; inset:0 0 0 auto; width:18px; background:linear-gradient(90deg,transparent,#56352320 85%,#fff9); }
+.seam i {
+  transform-origin:100% calc(var(--pivot) - var(--run) * var(--cut) / 18);
+  transform:translateX(calc(-.8px * var(--cut))) rotate(calc(.6deg * var(--cut)));
+  box-shadow:calc(.7px * var(--cut)) 0 calc(1.4px * var(--cut)) rgb(80 53 30 / calc(.026 * var(--cut)));
+}
+.seam.touched span:last-child { opacity:max(0,calc(.9 - var(--progress,0) * 3)); }
 .seam>svg path[pathLength] { stroke-dasharray: 1; transition:stroke-dashoffset .08s ease-in; }
 .seam>svg path:last-of-type, .seam>svg circle { transform: translateY(var(--pull,0)); transition:none; }
 .seam span:last-child { font-size: 16px; padding: 9px 18px; transform: rotate(-1deg); }
 .st-skip { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); background: none; border: 0; font: 16px Stitch; text-decoration: underline; color: #593728; min-height: 44px; cursor: pointer; }
 .is-open .st-skip { display: none; }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-motion=lite],[data-fx=off]) .is-open .seam i { animation:st-part 1.5s linear both; }
+  .seam:not(:active) i { transition:transform .5s cubic-bezier(.2,1.4,.4,1); }
+  .seam.parted i { transition:transform .7s cubic-bezier(.5,0,.3,1); transform:translateX(-104%) rotate(-5deg); }
 }
 html[data-motion=lite] .seam>* { transition: none; }
 @media(max-height: 610px) {
@@ -107,7 +118,7 @@ html[data-motion=lite] .seam>* { transition: none; }
 @media(min-width: 820px) {
   #loi-moi,#album { padding-inline: max(50px,calc((100% - 1020px)/2)); }
   .st-intro:has(figure) { grid-template-columns: 1.1fr 1fr; gap: 0 7%; }
-  .st-intro figure { grid-area: 1/1/3/2; }
+  .st-intro figure { grid-area: 1/1/4/2; }
   .st-intro:has(figure) small { grid-column: 2; }
   .st-names h1 { font-size: clamp(48px,5vw,72px); }
   .st-intro:not(:has(figure)) { max-width: 520px; margin: auto; }
@@ -135,11 +146,11 @@ html[data-motion=lite] .seam>* { transition: none; }
 .seam span:last-child { clip-path:polygon(0 0,100% 0,98% 50%,100% 100%,0 100%,2% 50%); }
 @media(prefers-reduced-motion:no-preference) {
   html:not([data-motion=lite],[data-fx=off]) .seam i::before { animation:st-sew 1s steps(20) backwards; }
-  html:not([data-motion=lite],[data-fx=off]) .seam i svg { animation:st-sew .75s steps(11) .4s backwards; }
+  html:not([data-motion=lite],[data-fx=off]) .seam i svg { animation:st-sew .7s steps(11) .45s backwards; }
   html:not([data-motion=lite],[data-fx=off]) .seam b { animation:st-sew 1.1s steps(22) .15s backwards; }
   html:not([data-motion=lite],[data-fx=off]) .sh-gate:not(.is-open) .seam>svg { animation:st-drop .85s steps(22) .18s backwards; }
-  html:not([data-motion=lite],[data-fx=off]) .sh-gate:not(.is-open) .seam:not(:active)>svg :is(path:last-of-type,circle) { animation:st-guide 2s ease-in-out 1.1s infinite; }
-  html:not([data-motion=lite],[data-fx=off]) .seam span:last-child { animation:st-guide 2s ease-in-out 1.1s infinite; }
+  html:not([data-motion=lite],[data-fx=off]) .sh-gate:not(.is-open) .seam:not(.touched)>svg :is(path:last-of-type,circle) { transform-origin:20px 175px; animation:st-sway 2.8s ease-in-out infinite; }
+  html:not([data-motion=lite],[data-fx=off]) .seam:not(.touched) span:last-child { animation:st-guide 2s ease-in-out 1.1s infinite; }
   html:not([data-motion=lite],[data-fx=off]) .st-thread:not(.st-sewn):not(:focus-within) { opacity:0; }
   html:not([data-motion=lite],[data-fx=off]) .st-grid figure:nth-child(odd) { --tilt:-3deg; }
   html:not([data-motion=lite],[data-fx=off]) .st-grid figure:nth-child(even) { --tilt:3deg; --lag:.13s; }
@@ -168,32 +179,47 @@ html[data-motion=lite] .seam>* { transition: none; }
 }
 
 /* Pull the cloth apart at the bottom, then carry the initials onto the photo. */
-.seam i { transform: rotate(var(--part,0deg)); transition:none; }
 .seam>svg { overflow:visible; }
 .seam>svg path:last-of-type { stroke-width:1; }
 .st-intro figure { position:relative; }
 #loi-moi figure { margin-top:48px; border:9px ridge #ccac82; padding:16px; background:#f4ecdf; }
 .st-intro figure::before { content:""; position:absolute; top:-15px; right:16%; width:14px; height:9px; background:linear-gradient(90deg,#ad8852,#ebd499,#ad8852); border-radius:2px; }
-.st-intro figure .st-tag { position:absolute; top:-58px; left:-17px; z-index:1; }
+.st-tag { justify-self:center; z-index:1; }
+@media(max-width:819px) {
+  .st-intro { grid-template-columns:100%; }
+  .st-intro figure { grid-area:2/1; }
+  .st-intro figure + .st-tag { grid-area:2/1; place-self:start; margin:-5px 0 0 -5px; }
+}
+@media(min-width:820px) {
+  .st-intro figure + .st-tag { grid-area:2/2; }
+  .seam > :is(small,span,b,svg) { top:-9svh; }
+}
+@media(min-width:1200px) {
+  .st-intro:has(figure) { grid-template-columns:55% 38%; }
+  .st-intro figure + .st-tag { margin-block:60px 18px; }
+}
+@media(max-height:610px) and (max-width:819px) {
+  .seam > :is(small,span,b,svg) { top:-2svh; }
+}
 .st-tag { font-size:clamp(26px,8vw,38px); line-height:1.2; padding:12px 20px; }
 .st-intro small { margin-top:10px; }
-@keyframes st-part {
-  0% {transform:rotate(var(--start-angle,0deg));}
-  17.33% {transform:rotate(8deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}
-  64% {transform:translateX(-104%) rotate(-5deg);opacity:1}
-  100% {transform:translateX(-112%) rotate(-5deg);opacity:0}
-}
+@keyframes st-sway { 0%,100% {rotate:-5deg} 50% {rotate:6deg} }
+/* Lift for 360 ms, then crest at 32% of the remaining 920 ms. */
 @keyframes st-flight {
-  0% {transform:translate(0,0) scale(1) rotate(0deg);opacity:1}
-  26% {transform:translate(0,-8px) scale(1.06) rotate(0deg);opacity:1;animation-timing-function:cubic-bezier(.42,0,.22,1)}
-  77% {transform:translate(var(--dx),var(--dy)) scale(var(--ratio)) rotate(-6deg);opacity:1}
-  100% {transform:translate(var(--dx),var(--dy)) scale(var(--ratio)) rotate(-6deg);opacity:0}
+  0% {transform:translate(0,0) scale(1) rotate(0deg); animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  28.125% {transform:translate(0,-8px) scale(1.06) rotate(0deg); filter:drop-shadow(0 8px 10px #50351e2e)}
+  51.125% {
+    transform:translate(calc(.78 * var(--dx)),calc(.78 * var(--dy) - var(--arc) + 6px)) scale(max(.7,var(--ratio) * 1.25)) rotate(0deg);
+    filter:drop-shadow(0 16px 16px #50351e38);
+  }
+  100% {transform:translate(var(--dx),var(--dy)) scale(var(--ratio)) rotate(-6deg); filter:drop-shadow(0 0 0 transparent)}
 }
+@keyframes st-handoff { from,to {color:transparent;outline-color:var(--sh-accent)} }
 @keyframes st-appear { from {opacity:0} to {opacity:1} }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-motion=lite],[data-fx=off]) .is-open .seam>b { animation:st-flight 1.28s ease-out both; }
-  html:not([data-motion=lite],[data-fx=off]) .is-open .seam>svg { animation:none; opacity:0; transition:opacity .12s .2s; }
-  html:not([data-motion=lite],[data-fx=off]) .st-landing .st-tag { animation:st-appear .25s .92s backwards; }
+  html:not([data-motion=lite],[data-fx=off]) .is-open .seam>b { opacity:1; animation:st-flight 1.28s cubic-bezier(.45,0,.25,1) both; }
+  html:not([data-motion=lite],[data-fx=off]) .is-open .seam>svg { animation:none; opacity:0; transition:opacity .3s .1s; }
+  html:not([data-motion=lite],[data-fx=off]) .st-landing .st-tag { animation:st-appear .45s .86s backwards,st-handoff 1.5s; }
   html:not([data-motion=lite],[data-fx=off]) .st-landing small { animation:st-appear .5s .7s backwards; }
   html:not([data-motion=lite],[data-fx=off]) .st-landing figure.st-sewn { animation:st-appear .55s .24s backwards; }
 }
@@ -240,7 +266,7 @@ html[data-motion=lite] .seam>* { transition: none; }
 }
 
 /* Linen, needlework and alternating section headings. */
-.seam { gap:1.95svh; padding-top:8svh; }
+.seam { gap:1.95svh; padding-top:10svh; }
 .seam small { font-size:13px; letter-spacing:.23em; }
 .seam>svg { height:33svh; }
 .seam i svg { width:min(19vw,10svh); }

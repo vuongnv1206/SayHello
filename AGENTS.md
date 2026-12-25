@@ -10,7 +10,8 @@
 
 ## 2. Sản xuất
 
-- **Mẫu có nguồn:** bắt buộc [tự đối chiếu và sửa từng đoạn](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn), kể cả hiệu ứng nhỏ, trước khi bàn giao. Áp dụng cả khi rà lại các mẫu đã làm.
+- **Ưu tiên giải pháp sẵn có** trong toàn dự án. Kiểm tra công cụ, API và thư viện phù hợp trước khi viết thêm. Cân nhắc giấy phép, độ chính xác, dung lượng, hiệu năng và bảo trì. Không tự xây công cụ đã có giải pháp đáp ứng. Giữ script đo tạm ngoài Git và ngoài mã giao khách.
+- **Mẫu có nguồn:** bắt buộc [đo từng thành phần, đối chiếu đồng thời và sửa từng đoạn](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn), kể cả hiệu ứng nhỏ, trước khi bàn giao. Áp dụng cả khi rà lại các mẫu đã làm.
 
 - Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
 

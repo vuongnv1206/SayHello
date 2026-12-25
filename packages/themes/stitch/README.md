@@ -54,6 +54,25 @@ Chrome 320, 390, 1440 px kiểm giữa chuyển động và cuộn ngược. Đ�
 
 Xem [kiểm chứng hiện tại](../../../docs/STATUS.md).
 
+## Đo lại nghi thức mở · 25/12/2026
+
+Đọc [trang demo](https://xitie.co/demo/stitch/?to=An), [CSS](https://xitie.co/templates/wedding-stitch/style.css) và [xử lý kéo](https://xitie.co/shared/intro-drag.js). Đo Chrome qua Playwright, lấy mốc 0 ở pointerup sau cú bấm tại giữa chiều ngang, y = 350 px. Mỗi khung đọc tâm chữ, đích, góc và tâm xoay vạt trái. Chỉ dùng thông số để dựng lại, không đưa bundle hay ảnh nguồn vào thiệp.
+
+- Chờ mở, đuôi chỉ đung đưa −5° đến 6° trong chu kỳ 2,8 s rồi dừng khi chạm. Kéo theo 28% chiều cao, lọc 45 ms, ngưỡng mở 0,35. Lấy phần nguyên số mũi đã tháo. Trục xoay đi lên theo từng mũi, bóng vạt mở rộng và đậm dần.
+- Khi mở, rút hết 18 mũi trong 260 ms. Hai vạt tách trong 700 ms theo cubic-bezier(.5,0,.3,1). Lớp lót mờ từ 510 đến 1060 ms. Chữ nhấc 8 px, phóng 1,06 lần rồi bay từ 360 đến 1280 ms theo cubic-bezier(.45,0,.25,1). Đỉnh cung ở 32% chặng bay. Bóng tăng rồi tan, nền nhãn hiện trước khi chuyển chữ ở 1500 ms. Dùng CSS và vòng lặp sẵn có. Nguồn dùng transition riêng cho nhịp nhấc, bản Việt gộp vào keyframes.
+
+Tâm chữ (x, y) theo px CSS, mỗi ô ghi nguồn → bản Việt. Lấy khung đầu tiên từ mốc yêu cầu, trễ tối đa 9 ms trong bảng.
+
+| Khung | 0 ms | 650 ms | 1280 ms |
+|---|---|---|---|
+| 320 × 568 | (160,213) → (160,212) | (93,146) → (94,147) | (74,171) → (76,173) |
+| 390 × 844 | (195,329) → (195,330) | (108,176) → (108,176) | (83,176) → (83,176) |
+| 1440 × 900 | (720,271) → (720,270) | (966,224) → (966,223) | (1036,226) → (1036,225) |
+
+Ở 390, trước sửa tại 653 ms chữ ở (113,218), trục vạt cố định y = 346 px. Sau sửa trục đi từ 632 đến 430 px như nguồn. Vẫn có lệch khi tăng tốc, nguồn (140,231) tại 507 ms và bản Việt (135,221) tại 506 ms. Ở 1440, chuyển nhãn từ góc ảnh bên trái (279,75) sang cột tên bên phải. Nét chữ, vải và bóng vẫn là bản dựng riêng.
+
+Đã thử kéo lên 20 px rồi thả và kéo 130 px để mở ở ba kích thước trên bản Việt. Kiểm thêm bỏ qua, lite và giảm chuyển động tại 390. Chưa đo đồng bộ các cử chỉ kéo với nguồn, các cảnh sau bìa, tên dài, thiếu ảnh hoặc Safari/Zalo thật trong lượt này. Chờ chủ dự án xem lại.
+
 ## Stitch · basic
 
 Mã công khai `stitch`. [Kiểu trình bày](basic/theme.css).
