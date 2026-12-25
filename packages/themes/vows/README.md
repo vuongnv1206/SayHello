@@ -1,8 +1,16 @@
 # M01 · VOWS
 
-## Rà chuyển động từng đoạn · 25/12/2026
+## Đối chiếu bìa từng khung · 25/12/2026
 
-Xitie case 2. Bìa gốc hé góc dưới bên phải trong lúc vuốt, chữ tên báo di chuyển riêng khỏi giấy. Trước đây bản Việt chỉ lật khi thả. [Kéo dở](review/motion-drag.webp) để kiểm góc giấy, thả ngắn để khép. Đã tách chữ VOWS khỏi mười dải giấy, đo điểm đích trước khi bay và chỉnh tốc độ lật. Các dòng bìa hiện lệch nhịp, ảnh tiến gần nhẹ trong 14 giây. Khi cuộn, đầu mục, ảnh, lịch, địa điểm và phiếu hồi âm hiện theo vùng nhìn. Thử chuyển mốc năm, mở thư, chọn họa tiết và đóng dấu bằng Enter. Vẫn dùng mã vạch riêng, khung ảnh và độ cong giấy xấp xỉ. Địa chỉ dẫn ra bản đồ ngoài.
+[Nguồn Xitie case 2](https://xitie.co/demo/?to=An&case=2) · [Mã bìa](basic/cover.js). Kéo lên hoặc sang trái để hé [góc gập](review/motion-drag.webp). Thả ngắn thì góc trở lại trong 600 ms. Khi mở, góc duỗi trong 200 ms. Giấy chia 58/21/21%, xoay quanh cạnh trái đến −118° trong 820 ms, phối cảnh 1300 px tại 50% 42%. Tại 34% hai khớp ngoài gập thêm 13° và 26°, còn 6° và 12° tại 72%, rồi thẳng lại. Vệt sáng, bóng gáy và mặt sau chạy riêng. Chữ trễ 40 ms, bay 800 ms tới vị trí đo trên ảnh. CSS 3D và Web Animations API cho phép điều khiển từng lớp.
+
+Chrome 320×568, 390×844 và 1440×900. Từ giữa ngang, cao 66% màn hình, kéo lên 15,4% chiều cao trong 10 bước, giữ 460 ms. Lấy lúc thả làm 0. Tua từng bước 1000/60 ms làm tròn tới ms và thêm mốc chuyển pha. 58 mốc mỗi cỡ từ 0 đến 820 ms. Sai lệch lớn nhất của tọa độ Y mép trên chữ VOWS lần lượt 0,04 / 0,65 / 0,47 px, dòng nhỏ tối đa 0,05 px. Mép phải tính từ hộp DOM của ba phần giấy trùng tới 0,01 px, kể cả tọa độ ngoài màn hình. Đây là phép đo hình học. Khi lớp chữ nguồn biến mất, kiểm tra chữ trên ảnh bằng mở thật, loại 833 và 840 ms khỏi thống kê.
+
+Ở [328 ms](review/motion-open.webp) trên 390 px, Y nguồn 227,03 px, bản cũ 137,24 px, bản mới 227,27 px. Mép giấy qua 369,5 → 223,5 → 28,9 px tại 200 → 328 → 410 ms. So thêm độ sáng trên hàng y=130 của 29 khung còn giấy rộng trên 20 px, bỏ 5 px hai biên. Chênh lệch tuyệt đối trung bình lớn nhất 16,1/255 tại 383 ms. Bóng và độ sáng chưa trùng hoàn toàn. Ảnh, lời Việt và mã vạch riêng. Đã thử chạm, kéo ngắn rồi vuốt trái, Enter, bỏ qua, lite, giảm chuyển động và tắt ✦ trên Chrome 390 px. Còn kiểm trên Safari iOS và Zalo thật.
+
+## Lần rà toàn trang · 25/12/2026
+
+Các dòng bìa hiện lệch nhịp, ảnh tiến gần nhẹ trong 14 giây. Khi cuộn, đầu mục, ảnh, lịch, địa điểm và phiếu hồi âm hiện theo vùng nhìn. Thử chuyển mốc năm, mở thư, chọn họa tiết và đóng dấu bằng Enter. Vẫn dùng mã vạch riêng, khung ảnh và độ cong giấy xấp xỉ. Địa chỉ dẫn ra bản đồ ngoài.
 
 Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
 

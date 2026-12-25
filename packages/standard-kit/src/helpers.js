@@ -270,7 +270,7 @@ export function paperChoice(c,cls='ex') {
 // A single decorative sheet, without form controls or IDs. Sample a continuous
 // curve so neighbouring strips meet at the same point throughout the turn.
 // The bend is theme-specific. Track the drag until release, including a cancelled gesture.
-export function bindCoverPull(sheet,ctx,update,commit){
+export function bindCoverPull(sheet,ctx,update,commit,{horizontal=false,reset}={}){
   let start, frame, curl=0, goal=0, last=0;
   function ease(now){
     curl+=(goal-curl)*(1-Math.exp(-Math.max(0,now-last)/45));
@@ -286,59 +286,32 @@ export function bindCoverPull(sheet,ctx,update,commit){
       frame=requestAnimationFrame(ease);
     }
   }
+  function revert(){
+    if(!reset){follow(0);return;}
+    if(frame)cancelAnimationFrame(frame);
+    curl=goal=frame=0;
+    reset();
+  }
   sheet.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return;
     start={x:e.clientX,y:e.clientY,id:e.pointerId};
     sheet.setPointerCapture(e.pointerId);
   };
-  const amount=e=>1-Math.pow(1-Math.max(0,Math.min(1,(start.y-e.clientY)/(innerHeight*.28))),1.5);
+  const amount=e=>{
+    const up=(start.y-e.clientY)/(innerHeight*.28);
+    const left=horizontal?(start.x-e.clientX)/(innerWidth*.55):0;
+    return 1-Math.pow(1-Math.min(1,Math.max(0,up,left)),1.5);
+  };
   sheet.onpointermove=e=>{if(e.pointerId===start?.id)follow(amount(e));};
   sheet.onpointerup=e=>{
     if(e.pointerId!==start?.id)return;
     const open=Math.hypot(start.x-e.clientX,start.y-e.clientY)<=8||amount(e)>.35;
     start=null;
-    if(open)commit();else follow(0);
+    if(open)commit();else revert();
   };
   sheet.onpointercancel=sheet.onlostpointercapture=e=>{
-    if(start?.id===e.pointerId){start=null;follow(0);}
+    if(start?.id===e.pointerId){start=null;revert();}
   };
   sheet.onclick=e=>{if(e.detail===0)commit();};
   ctx.on('open',()=>cancelAnimationFrame(frame));
-}
-
-export function turnPaper(sheet,ctx,{duration=820,count=10}={}){
-  const host=sheet.parentElement;
-  if(ctx.reduced||ctx.effectsOff||!sheet.animate||host.hidden)return;
-  const width=host.clientWidth,step=width/count;
-  if(!width)return;
-  const layer=document.createElement('div');
-  layer.setAttribute('aria-hidden','true');
-  layer.inert=true;
-  layer.style.cssText='position:absolute;inset:0;overflow:hidden;perspective:'+Math.max(width*1.6,950)+'px;perspective-origin:0 50%';
-  const frames=Array.from({length:count},()=>[]);
-  for(let f=0;f<=32;f++){
-    const t=f/32,progress=1-Math.pow(1-t,1.58);
-    let x=0,z=0;
-    frames.forEach((track,i)=>{
-      const u=(i+.5)/count;
-      const angle=Math.PI*(.68*progress+.19*(u-.5)*Math.sin(Math.PI*t));
-      track.push({
-        transform:'translate3d('+x+'px,0,'+z+'px) rotateY('+(-angle)+'rad)'
-      });
-      x+=step*Math.cos(angle);
-      z+=step*Math.sin(angle);
-    });
-  }
-  frames.forEach((track,i)=>{
-    const strip=document.createElement('div');
-    strip.style.cssText='position:absolute;inset:0 auto 0 0;overflow:hidden;transform-origin:left center;width:'+(step+1)+'px;backface-visibility:hidden';
-    const face=sheet.cloneNode(true);
-    face.style.cssText='transition:none;transform:none;box-shadow:none;width:'+width+'px;left:'+(-step*i)+'px';
-    strip.append(face);
-    layer.append(strip);
-    strip.animate(track,{duration,fill:'both'});
-  });
-  host.append(layer);
-  sheet.style.visibility='hidden';
-  layer.animate([{opacity:1,filter:'brightness(1)'},{opacity:1,filter:'brightness(.78)',offset:.7},{opacity:0,filter:'brightness(.75)'}],{duration,fill:'both'}).onfinish=()=>layer.remove();
 }

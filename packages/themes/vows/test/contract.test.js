@@ -3,6 +3,18 @@ import assert from 'node:assert/strict';
 import {buildContext,buildInviteData,parseInvitationInput,renderDocument} from '@sayhello/engine';
 import theme,{spread} from '../basic/theme.js';
 import demo from '../basic/demo.js';
+import {crease} from '../basic/cover.js';
+
+test('VOWS · góc gập khép kín và phản chiếu qua nếp giấy',()=>{
+  const flat=crease(320,568,0);
+  assert.equal(flat.depth,0);
+  assert.equal(flat.corner,'polygon(320px 568px,320px 568px,320px 568px)');
+  const folded=crease(400,500,1);
+  const [x,y]=folded.corner.match(/[\d.]+/g).slice(-2).map(Number);
+  assert.ok(Math.abs(Math.hypot(x-90,y-500)-310)<1e-6);
+  assert.ok(Math.abs(Math.hypot(x-400,y-252)-248)<1e-6);
+  assert.ok(Math.abs(Math.hypot(x-400,y-500)-2*folded.depth)<1e-6);
+});
 
 const render=data=>renderDocument(theme,data,{assetBase:'/_e/standard-kit/src/editions/'});
 const saved=vows=>{

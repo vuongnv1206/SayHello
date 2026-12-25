@@ -7,9 +7,7 @@ body.sh{counter-reset:chapter;margin:auto;background:var(--paper);font:17px/1.62
 .sh-gate button,.years button,.choices button,.seal{border:0;cursor:pointer;color:inherit;background:none;font:inherit;padding:0}
 .sh-gate .sheet{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--paper);transform-origin:left center;touch-action:none}
 .sh-gate.is-open>.sheet{visibility:hidden}
-.sh-gate.is-open:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#18120e48,transparent 45%);animation:v-spine .82s both}
-@keyframes v-spine{0%,100%{opacity:0}40%{opacity:1}}
-html:is([data-fx=off],[data-motion=lite]) .sh-gate.is-open:after{display:none}
+
 html:is([data-fx=off],[data-motion=lite]) .sh-gate.is-open{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.sh-gate.is-open:after{display:none}}
 .sh-gate.is-open [data-skip]{display:none}
@@ -325,11 +323,6 @@ html:is([data-motion=lite],[data-fx=off]) .v-nav{transition:none}
 }
 @keyframes v-drift{from{transform:translateY(-12%)}to{transform:translateY(0)}}
 
-/* Curl the corner while dragging. Keep the title separate as the paper turns. */
-
-.sheet{--fold:0px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
-.sheet::after{content:"";position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);background:linear-gradient(135deg,#bcb9ae,#fffdf6 38%,#e2dfd5 50%);clip-path:polygon(0 100%,15% 15%,100% 0);filter:drop-shadow(-3px -4px 6px #19161055)}
-.sh-gate.is-open .sheet .gesture{animation:none}
 @keyframes v-intro{from{opacity:0;translate:0 10px}to{opacity:1;translate:none}}
 @keyframes v-photo{from{scale:1.07}to{scale:1}}
 @keyframes v-breathe{50%{opacity:.5}}
@@ -348,3 +341,57 @@ html:is([data-motion=lite],[data-fx=off]) .v-nav{transition:none}
  html:not([data-fx=off],[data-motion=lite]) .choices.in-view button:nth-child(even){animation-delay:.12s}
  html:not([data-fx=off],[data-motion=lite]) :is(.v-read p,.signed:not([hidden])){animation:v-intro .5s backwards}
 }
+
+/* Outer paper clips the print. The nested joints inherit their parent's rotation. */
+.sh-gate{--depth:0px;--gleam:0px}
+.sh-gate .sheet{background:#f7f6f2;color:#22271f}
+.sh-gate .mast small,.cover .mast small{font-size:13px;letter-spacing:.4em;line-height:1.505}
+.sh-gate .mast small{color:#5c6156}
+.sheet .mast{gap:6.4px;margin-top:-11.75px}
+.cover .mast{color:#fdfcf8;gap:0}
+.sheet .mast strong{font-size:clamp(67.2px,20vw,108px)}
+.cover .mast strong{font-size:clamp(67.2px,19vw,102px);margin-top:-1.2px}
+.sh-gate .barcode{bottom:20px}
+.v-fold,.v-contact,.v-scene,.v-turn,.v-spine,.v-back,.v-front,.v-mask,.v-shade,.v-gloss{
+  position:absolute;inset:0;pointer-events:none
+}
+.v-contact{background:linear-gradient(321.34deg,#0c0e0a00,#0c0e0a1a calc(var(--depth)*.5),#0c0e0a75 var(--depth),transparent var(--depth))}
+.v-fold{clip-path:polygon(100% 100%,100% 100%,100% 100%);background:linear-gradient(321.34deg,transparent var(--depth),#c9c5b9 var(--depth),#ebe8e0 calc(var(--depth)*1.1),#fdfcf9 var(--gleam),#eeece5 calc(var(--depth)*1.78),#dedad0 calc(var(--depth)*2))}
+.v-fold-shadow{position:absolute;inset:0;pointer-events:none;z-index:2;filter:drop-shadow(-5px -6px 9px #14181238)}
+.v-contact{z-index:-1}
+.v-scene{z-index:1}
+.v-return:not(.is-open){--return:ease-out}
+@supports (transition-timing-function:linear(0,1)){
+  .v-return:not(.is-open){--return:linear(0,.06 2%,.23 5%,.53 10%,.8 16%,.95 22%,1.03 29%,1.05 35%,1.04 42%,1.01 55%,.995 70%,1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .v-return:not(.is-open) :is(.sheet,.v-fold){transition:clip-path .6s var(--return)}
+}
+.cover .mast strong{text-shadow:0 2px 28px #14181259}
+.cover .mast small{opacity:.9}
+html:has(.v-scene) :is(.sh-fx-btn,.sh-quick){visibility:hidden}
+.sh-gate .barcode,.cover .barcode{width:132px;color:#22271f;text-align:center}
+.sh-gate .barcode{height:66.5px}
+@media(min-width:960px){
+  .sh-gate .barcode{right:40px;bottom:41px}
+  .cover .barcode{right:40px;bottom:40px;height:64.5px}
+}
+.v-scene{perspective:1300px;perspective-origin:50% 42%}
+.v-turn,.v-seg{transform-origin:left center;transform-style:preserve-3d}
+.v-seg{position:absolute;top:0;left:0;height:100%}
+.v-seg>.v-seg{left:100%}
+.v-front,.v-back{backface-visibility:hidden;overflow:hidden}
+.v-front{right:-1px}
+.v-back{background:#e1e0dc;transform:rotateY(180deg)}
+.v-spine{background:linear-gradient(90deg,#0c0e0a80,#0c0e0a2e 38%,transparent 78%)}
+.v-shade{background:#141812}
+.v-mask{right:auto}
+.v-gloss:before{content:"";position:absolute;top:-8%;height:116%;width:36%;left:0;background:linear-gradient(90deg,transparent,#ffffff2e 30%,#fffc 50%,#ffffff2e 70%,transparent)}
+.v-mask .sheet .gesture,.v-mask .sheet .gesture i{animation:none!important}
+.v-flight-code{left:auto;bottom:auto;right:auto}
+@media(min-width:960px){
+  .sheet .mast strong,.cover .mast strong{font-size:clamp(118px,11vw,152px)}
+  .cover .mast strong{margin-top:12px}
+  .cover{padding-top:40px}
+}
+@media(max-width:360px) and (max-height:750px){.wide .mast strong{font-size:48px}}

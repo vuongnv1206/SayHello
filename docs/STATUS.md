@@ -2,6 +2,10 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
+### 25/12/2026 · Bìa M01 VOWS
+
+Đã thay cách lật mười dải bằng ba phần giấy nối khớp, tách nhịp chữ và đo lại [58 mốc mỗi cỡ màn hình](../packages/themes/vows/README.md) trên Chrome. Đã cập nhật quy tắc trong THEMES và mục lật giấy trong Kho. Đồng bộ Node 24, 349 kiểm thử, lint, typecheck và build đạt. Chờ xem lại cảm giác mở, bóng giấy và thử Safari iOS/Zalo thật. Chưa triển khai lên máy chủ.
+
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
 ## Đo chuyển động từng thành phần · 25/12/2026

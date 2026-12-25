@@ -64,6 +64,7 @@
   "standard-kit/src/editions/ao-dai-premium.js": "themes/ao-dai/premium/theme.js",
   "standard-kit/src/editions/ao-dai-premium.css": "themes/ao-dai/premium/theme.css",
   "standard-kit/src/editions/vows.js": "themes/vows/basic/theme.js",
+  "themes/vows/cover.js": "themes/vows/basic/cover.js",
   "standard-kit/src/editions/vows.css": "themes/vows/basic/theme.css",
   "standard-kit/src/editions/hiyori-b.js": "themes/hiyori-b/basic/theme.js",
   "standard-kit/src/layouts/hiyori-b.css": "themes/hiyori-b/basic/theme.css",

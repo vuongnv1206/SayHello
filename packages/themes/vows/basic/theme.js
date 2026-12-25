@@ -1,5 +1,6 @@
 import {bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
-import {turnPaper,bindCoverPull,contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
+import {mountCover} from './cover.js';
+import {contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const two=n=>String(n).padStart(2,'0');
 const date=c=>parts(c.main?.date||c.date);
@@ -127,33 +128,7 @@ export default defineTheme({
    ${mast()}<em>Chuyện tình trên trang giấy</em>
    <span class="gesture">Chạm hoặc vuốt lên để mở<i></i></span>
    <span class="barcode">FOREVER EDITION</span></button><button data-skip>Bỏ qua</button>`,
-   mount(el,ctx){
-     const sheet=el.querySelector('.sheet');
-     const title=sheet.querySelector('.mast');
-     bindCoverPull(sheet,ctx,value=>{
-       sheet.style.setProperty('--fold',value*Math.min(innerWidth*.62,230)+'px');
-     },()=>ctx.open());
-     ctx.on('open',({instant})=>{
-       if(instant || el.hidden || ctx.reduced || ctx.effectsOff || !sheet.animate)return;
-       const target=document.querySelector('.cover .mast');
-       const a=title.getBoundingClientRect(),b=target.getBoundingClientRect();
-       const fly=title.cloneNode(true);
-       fly.setAttribute('aria-hidden','true');
-       fly.style.cssText='position:absolute;z-index:2;top:'+a.top+'px;left:'+a.left+'px;width:'+a.width+'px;pointer-events:none';
-       fly.querySelector('strong').style.fontSize=getComputedStyle(title.querySelector('strong')).fontSize;
-       title.style.visibility='hidden';
-       turnPaper(sheet,ctx);
-       el.append(fly);
-       target.style.visibility='hidden';
-       const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
-       const end='translate('+dx+'px,'+dy+'px) scale('+b.width/a.width+')';
-       const flight=fly.animate([{transform:'none',color:getComputedStyle(sheet).color},
-         {transform:end,color:getComputedStyle(target).color}],{duration:790,easing:'cubic-bezier(.38,0,.17,1)',fill:'both'});
-       flight.onfinish=flight.oncancel=()=>{target.style.visibility='';fly.remove();};
-     });
-     sheet.onwheel=e=>{if(e.deltaY>8)ctx.open()};
-     el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;ctx.open()};
-   }},
+   mount:mountCover},
   {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:c=>html`
    <div class="cover ${front(c)?'':'bare'}">
     ${front(c)?html`<img class="portrait" src="${front(c)}" fetchpriority="high" alt="${c.names.pair}">`:''}
