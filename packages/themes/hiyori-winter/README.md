@@ -1,5 +1,12 @@
 # M10 · Hiyori Mùa Đông
 
+## Hướng mỹ thuật hiện tại
+
+Giữ lớp sương, dấu tuyết và tông xanh lạnh. Dùng một ảnh thật trong khung giấy sáng, bỏ phong cảnh vẽ và dây trang trí hai bên. Album cuộn dọc, ảnh đầu ngang toàn khổ, các ảnh tiếp theo chia hai cột. Giữ tỷ lệ ảnh và chú thích, dùng trình xem ảnh của engine.
+
+## Lịch sử thử nghiệm
+
+
 Mã công khai `hiyori-winter`. Hạng kỹ thuật `basic`. [Nguồn](https://wedding.knittinghiyori.com/c/) · [Mã](basic/theme.js) · [CSS](basic/theme.css) · [Tiến độ](../../../docs/STATUS.md).
 
 - [nguồn] HTML, CSS và script nội tuyến. Chạm bông tuyết 92 px xoay 40 giây mỗi vòng. Lớp sương mờ 16 px về 0 trong 1,6 giây, nguồn gỡ phần tử ở 1,8 giây. Minh họa phóng từ 0,6 với cubic-bezier(.2,.8,.2,1). Các đoạn chữ nguồn trượt 14 px và rõ dần trong 1,4 giây.

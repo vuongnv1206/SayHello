@@ -1,5 +1,12 @@
 # M09 · Song Hỷ · Đèn Hoa
 
+## Hướng mỹ thuật hiện tại
+
+Theo góp ý của chủ dự án, bản Việt chuyển sang thiệp giấy đỏ son, viền kép và dấu Song Hỷ. Tham khảo cách lấy tờ thiệp làm điểm nhìn của Botanical, nhịp mở ngắn của VOWS và bố cục ảnh riêng của Exhibit. Nút mở nâng tờ giấy nhẹ rồi chuyển vào nội dung. Cảnh cuối dùng ba đèn giấy treo tĩnh với ánh sáng ấm. Cảnh WebGL sân cưới và hồ thả đèn thuộc các lượt thử trước.
+
+## Lịch sử thử nghiệm
+
+
 Mã công khai `xitie-chinese`. Hạng kỹ thuật `basic`. [Nguồn](https://xitie.co/demo/chinese/?to=An) · [Mã](basic/theme.js) · [CSS](basic/theme.css) · [Tiến độ](../../../docs/STATUS.md).
 
 - [nguồn] Đọc HTML, `/templates/wedding-chinese/style.css` và `render.js`. Hai cánh cửa xoay vào trong quanh mép ngoài ±102°, phối cảnh max(1100px,115vw), mở 1,1 giây với đường linear có pha vượt nhẹ rồi lắng. Nguồn dùng album ngang và giữ đèn 900 ms ở cuối.
@@ -26,7 +33,7 @@ Chưa thử Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát 
 
 ### Cảnh Three.js
 
-[nguồn] [night3d.js](https://xitie.co/templates/wedding-chinese/night3d.js) dùng Three.js 0.165. Bản Việt nạp theo nhu cầu qua c.lib('three') của engine (0.170). Xem [cảnh dựng tại dự án](basic/night.js). Camera 36°, cửa 1,95 × 5,4 mỗi bên, xoay tới 1,86 rad trong 1,75 giây. Camera bắt đầu tiến ở 0,3 giây và tới z = −40 ở 4,5 giây. Đo khung ảnh HTML để đặt ảnh cách camera 6 đơn vị. Camera kết 42°, đèn bay và mặt hồ có shader riêng.
+[nguồn] [night3d.js](https://xitie.co/templates/wedding-chinese/night3d.js) dùng Three.js 0.165. Bản Việt nạp theo nhu cầu qua c.lib('three') của engine (0.170). Xem [cảnh dựng của bản thử trước](https://github.com/vuongnv1206/SayHello/blob/cea4212/packages/themes/xitie-chinese/basic/night.js). Camera 36°, cửa 1,95 × 5,4 mỗi bên, xoay tới 1,86 rad trong 1,75 giây. Camera bắt đầu tiến ở 0,3 giây và tới z = −40 ở 4,5 giây. Đo khung ảnh HTML để đặt ảnh cách camera 6 đơn vị. Camera kết 42°, đèn bay và mặt hồ có shader riêng.
 
 [đo] Chrome WebGL2 với SwiftShader. Đã quan sát canvas ở hai phía tại 320, 390 và 1440 px qua nhiều lượt. Một số lượt có cấp bản lưu đệm của đúng mô-đun CDN để tách thời gian mạng. Có lượt thư viện chưa sẵn sàng khi chạm nên cửa CSS mở. Giới hạn chờ nạp 4 giây, không chặn nút chạm. Thử mất ngữ cảnh khi mở, bỏ qua, lite, gate3d=0, mở thường, tắt ✦ khi thả đèn. Không dùng kết quả SwiftShader để suy ra tốc độ GPU điện thoại.
 
