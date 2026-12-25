@@ -79,7 +79,15 @@
 @keyframes bf-lower{0%,18%{top:14%}40%{top:42%}58%{top:71%}88%,100%{top:136%}}
 @keyframes bf-unfold{0%,14%{top:14%;visibility:visible;transform:rotateX(0)}24%{visibility:visible;transform:rotateX(90deg);top:18%}24.1%,100%{visibility:hidden}}
 @keyframes bf-lift{0%,24%{visibility:hidden;transform:rotateX(90deg)}24.1%{visibility:visible}38%,100%{transform:rotateX(180deg)}}
-@keyframes bf-draw{0%,23.9%{opacity:0;transform:rotate(-90deg) scale(.97);z-index:1}24%,30%{opacity:1;transform:translateY(7%) rotate(-90deg) scale(.99);z-index:1}51%{transform:translateY(16%) rotate(-90deg);z-index:1}61%{z-index:1;transform:translateY(7%) rotate(-73deg)}62%{z-index:3}79%{transform:translateY(-3%) rotate(-9deg);z-index:3}100%{transform:none;z-index:3}}
+/* The card clears the pocket before the 800 ms turn. */
+@keyframes bf-draw{
+  0%,23.9%{opacity:0;transform:rotate(-90deg) scale(.97);z-index:1}
+  24%,30%{opacity:1;transform:translateY(7%) rotate(-90deg) scale(.99);z-index:1}
+  51%{transform:translateY(16%) rotate(-90deg);z-index:1}
+  62.5%{z-index:1;transform:translateY(7%) rotate(-90deg);animation-timing-function:cubic-bezier(.33333,1,.66667,1)}
+  62.6%{z-index:3}
+  95.833%,100%{transform:translateY(0) rotate(0deg);z-index:3}
+}
 
 .theme-botanical-pressed-wildflower #anh-doi img,.theme-botanical-pressed-wildflower #cam-on figure img{width:100%;height:auto;max-height:78svh;object-fit:contain}
 .bf-fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px}

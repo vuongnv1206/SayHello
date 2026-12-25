@@ -172,12 +172,14 @@ for (const theme of ['heritage', 'stitch']) {
 }
 
 test('VOWS và Exhibit chỉ mở khi thả tay đủ xa, chạm hoặc dùng bàn phím', t=>{
-  const surface={setPointerCapture(){}};
+  const surface=new EventTarget();
+  surface.setPointerCapture=()=>{};
   const viewport=Object.getOwnPropertyDescriptor(globalThis,'innerHeight');
   t.after(()=>{if(viewport)Object.defineProperty(globalThis,'innerHeight',viewport);else delete globalThis.innerHeight;});
   globalThis.innerHeight=844;
   let opens=0;
   bindCoverPull(surface,{reduced:true,on(){}},()=>assert.fail('Không chuyển động ở lite'),()=>opens++);
+  assert.equal(surface.dispatchEvent(new Event("touchend",{cancelable:true})),false);
   const at=clientY=>({isPrimary:true,button:0,pointerId:1,clientX:175,clientY});
   surface.onpointerdown(at(480));
   surface.onpointermove(at(455));
@@ -198,4 +200,14 @@ test('VOWS và Exhibit chỉ mở khi thả tay đủ xa, chạm hoặc dùng b�
   surface.onpointerup(at(480));
   surface.onclick({detail:0});
   assert.equal(opens,3);
+  for(const radial of [false,true]){
+    let opened=false;
+    bindCoverPull(surface,{reduced:true,on(){}},()=>assert.fail('lite'),()=>{opened=true;},{radial});
+    surface.onpointerdown(at(420));
+    surface.onpointerup({...at(420),clientX:200});
+    assert.equal(opened,false);
+    surface.onpointerdown(at(420));
+    surface.onpointerup({...at(420),clientX:280});
+    assert.equal(opened,radial,'Chỉ màn Exhibit mở khi kéo ngang sang phải');
+  }
 });

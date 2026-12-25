@@ -1,5 +1,11 @@
 # Botanical Pressed Wildflower · M21
 
+## Đối chiếu chuyển động và cảm ứng · 25/12/2026
+
+[Paperless Post 48839](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839), Preview khách ở cửa sổ Chrome 390 × 844. Thu transform mỗi rAF trong iframe rồi tua animation bản Việt theo 233 dấu thời gian trong 0–2400 ms. Mốc 0 là lúc lớp thiệp nguồn nhận góc −90° và lúc bắt đầu bf-draw của bản Việt. Chỉ so góc nội bộ, kể cả lúc bị phong bì che. Chưa so thời gian tải trước đó.
+
+Giữ thiệp ngang đến 1500 ms, xoay về thẳng trong 800 ms theo đường cong bậc ba giảm tốc. Tại 1601 ms, nguồn −61,07°, trước sửa −38,04°, sau sửa −60,03°. Lệch góc tối đa từ 23,14° xuống 4,52° ở 1851 ms. Các lớp phong bì, hoa và tỷ lệ phóng chưa đối chiếu đủ từng khung.
+
 ## Rà chuyển động từng đoạn · 25/12/2026
 
 Đã vào được Preview dành cho khách của Paperless Post variant 48839, xem phong bì, thiệp, lời mời, điều hướng, lưu trú, đi lại và danh sách khách. Rút ngắn lúc bìa ngoài mờ đi để thấy phong bì sớm, thêm nhịp ruy băng, lời mời, gạch dưới thẻ đang xem và chấm trang. Tăng kích thước huy hiệu tròn và chiều rộng nút trên thẻ lưu trú. Đã thử chuyển thẻ và mở hộp hồi âm. Giữ hoa vẽ thay ảnh khách sạn khi không có ảnh, không đưa danh sách khách hay liên kết mua quà mẫu vào sản phẩm. Album, lời chúc và đoạn kết dùng dữ liệu của thiệp Việt.

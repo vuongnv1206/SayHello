@@ -1,5 +1,13 @@
 # Exhibit · M14
 
+## Đo màn vải · 25/12/2026
+
+[Demo case 2](https://xitie.co/demo/exhibit/?case=2&to=An) chạy nhánh WebGL g3-on trên Chrome. [Scene](https://xitie.co/templates/wedding-exhibit/scene.js) ghim mép trên, giữ điểm chạm rồi buông góc phải trước trái khoảng 100 ms. [CSS](https://xitie.co/templates/wedding-exhibit/style.css) có nhánh dự phòng 1,15 giây. Bản Việt trước đó trộn nhịp dự phòng với mô phỏng canvas và chỉ nhận kéo lên.
+
+Ở 390 × 844 kéo từ (195,360) sang phải 105 px trong 8 bước, giữ 150 ms. Cả hai bản mở khi thả, kéo 25 px thì hồi lại. Từ ảnh giữ tay, mép trái tại y ≈ 360 của nguồn khoảng x = 170. Bản Việt sau khi mới nhận kéo ngang còn ở khoảng x = 30, sau khi tính độ gom theo điểm chạm và hướng kéo đạt khoảng x = 170. Bóng chạy theo từng nếp. Gấu và độ sâu nếp vẫn khác vì bản Việt biến dạng dải Canvas 2D, nguồn dùng lưới 3D.
+
+Lấy mốc thả làm 0, ghi 186 mẫu rAF của nguồn và 173 mẫu bản Việt đến khi gỡ bìa. Nguồn bật sáng ở 340 ms theo đồng hồ cảnh, 452 ms theo thời gian thực. Bản Việt bắt đầu thấy sáng ở 351 ms. Vải mờ từ 860 đến 1300 ms, ánh sáng lên trong 1100 ms. Đồng hồ cảnh nguồn kết thúc ở 1700 ms, thời gian thực 2146 ms so với 1711 ms bản Việt. Chênh 435 ms trong lần chạy này. Chưa xác định sai lệch cực đại của mọi điểm lưới hay hiệu năng trên máy thật.
+
 ## Rà chuyển động từng đoạn · 25/12/2026
 
 Xitie case 2. Ở nguồn, [kéo màn](review/motion-drag.webp) làm vải gom về giữa rồi rơi khi buông. Bản trước chỉ lay theo chuột. Nay mép trên được ghim, từng dải phía dưới co và nhấc theo tay. Kéo ngắn để vải rủ lại, thả đủ xa hoặc chạm để mở trong 1,15 giây. Giữ vé và hai lối tắt. Thử xé vé, mở lựa chọn hồi âm và đóng hộp. Thêm nhịp hiện cho lịch, ảnh và chú thích trên điện thoại, giữ tường ảnh ngang trên desktop. Mô phỏng bằng dải canvas nên nếp gấp, độ dày và bóng khác vải gốc. Ảnh cuối và sổ lời chúc là lựa chọn của bản Việt.

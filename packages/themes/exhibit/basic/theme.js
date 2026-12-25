@@ -72,19 +72,28 @@ function dropCloth(canvas) {
   const w=sheet.width=canvas.width, h=sheet.height=canvas.height;
   sheet.getContext('2d').drawImage(canvas,0,0);
   const start=performance.now();
+  const rect=canvas.getBoundingClientRect();
+  const floor=Math.max(1,(innerHeight*.9-rect.top)/rect.height);
+  // A moving canvas keeps the hem visible below the original frame.
+  const strip=Math.ceil(w/100);
   function fold(now) {
-    const t=Math.min(1,(now-start)/920);
     if (canvas.closest('[hidden]') || document.documentElement.dataset.fx==='off') return;
+    const seconds=Math.max(0,(now-start)/1000);
+    function fall(delay){
+      const t=Math.max(0,(seconds-delay)/.9);
+      return 2.6*t*t*(.6+.4*Math.min(1,t));
+    }
+    const pile=y=>y-.72*Math.max(0,y-floor+.2);
+    const offset=pile(fall(.13));
+    canvas.style.translate='0 '+offset*100+'%';
     ctx.clearRect(0,0,w,h);
-    const strip=Math.ceil(w/100);
-    for (let x=0;x<w;x+=strip) {
-      const u=x/w;
-      const phase=Math.max(0,(t-.13*(1-u))/.87);
-      const top=phase*phase*(.89+.07*Math.cos(5*u));
-      const hem=1-.21*Math.sin(Math.PI*t)+.026*Math.sin(11*u)*Math.sin(Math.PI*t);
+    for(let x=0;x<w;x+=strip){
+      const release=.13-.1*x/w;
+      const top=pile(fall(release))-offset;
+      const hem=pile(1+fall(release+.05))-offset;
       ctx.drawImage(sheet,x,0,strip,h,x,top*h,strip,Math.max(.01,hem-top)*h);
     }
-    if(t<1) requestAnimationFrame(fold);
+    if(seconds<1.32) requestAnimationFrame(fold);
   }
   requestAnimationFrame(fold);
 }
@@ -97,6 +106,14 @@ function breeze(canvas,c,pull) {
   sheet.width=canvas.width;
   sheet.height=canvas.height;
   sheet.getContext('2d').drawImage(canvas,0,0);
+  const pleat=g.createLinearGradient(0,0,sheet.width,0);
+  pleat.addColorStop(0,'#38261655');
+  pleat.addColorStop(.12,'#fff9ed77');
+  pleat.addColorStop(.27,'#26190866');
+  pleat.addColorStop(.46,'#fff9ed33');
+  pleat.addColorStop(.69,'#21160888');
+  pleat.addColorStop(.83,'#fff9ed55');
+  pleat.addColorStop(1,'#20140733');
   let frame, last=-100, push=0;
   function gust(e) {
     if(e.pointerType==='mouse') push=Math.max(-1,Math.min(1,push+e.movementX/180));
@@ -109,17 +126,22 @@ function breeze(canvas,c,pull) {
     const t=now/1000, w=sheet.width, h=sheet.height;
     const strength=.15+.85*Math.pow(.5+.5*Math.sin(t*1.6),3);
     g.clearRect(0,0,w,h);
-    const step=Math.ceil(h/120);
+    const step=pull.value?1:Math.ceil(h/120);
     for(let y=0;y<h;y+=step){
       const v=y/h, lift=v*v*(strength*Math.sin(3*t-3*v)+push);
-      const pinch=pull.value*v*v;
-      const dx=-.032*w*lift+.035*w*pinch*Math.sin(12*v);
-      const fold=.048*w*Math.max(0,lift)+w*.56*pinch;
-      const rise=pinch*h*.32;
-      g.drawImage(sheet,0,y,w,step,dx+fold*(pull.value ? .5 : .16),y-rise,w-fold,step+1);
+      const pinch=pull.value*Math.min(1,v/.25)*Math.exp(-7*(v-pull.grab)**2);
+      const fold=.048*w*Math.max(0,lift)+w*.77*pinch;
+      const left=-.032*w*lift+fold*(.5+.48*pull.x);
+      const rise=Math.round(pull.value*v*v*h*(.07-.2*pull.y));
+      g.drawImage(sheet,0,y,w,step,left,y-rise,w-fold,step+1);
       if(pinch>.02){
-        g.fillStyle='rgba(63,42,25,'+(.21*pinch*(1+Math.sin(36*v)))+')';
-        g.fillRect(dx+fold*.5,y-rise,w-fold,step);
+        g.save();
+        g.translate(left,y-rise);
+        g.scale(1-fold/w,1);
+        g.globalAlpha=pinch;
+        g.fillStyle=pleat;
+        g.fillRect(0,0,w,step);
+        g.restore();
       }
     }
     push*=.87;
@@ -139,21 +161,25 @@ function mountCover(el,c) {
   const canvas=el.querySelector('canvas');
   const work=document.querySelector('.ex-hero') || document.querySelector('.ex-ticket');
   let stopWind=()=>{};
-  const pull={value:0};
+  const pull={value:0,x:0,y:0,grab:.5};
   const handle=el.querySelector('[data-open]');
-  bindCoverPull(handle,c,v=>{pull.value=v;},()=>{
+  handle.addEventListener('pointerdown',event=>{
+    const box=canvas.getBoundingClientRect();
+    if(box.height) pull.grab=Math.max(.25,Math.min(.9,(event.clientY-box.top)/box.height));
+  });
+  bindCoverPull(handle,c,(value,x,y)=>{Object.assign(pull,{value,x,y});},()=>{
     if(c.opened)return;
     if(c.effectsOff||c.reduced)el.hidden=true;
     c.open();
     if(!el.hidden)dropCloth(canvas);
-  });
+  },{radial:true});
   const align=()=>{
     if(c.opened) return;
     stopWind();
     const box=work.getBoundingClientRect();
-    const pad=Math.min(box.width*.06,32,box.left*.8);
-    const width=box.width+2*pad, height=box.height+3*pad;
-    Object.assign(canvas.style,{left:(box.left-pad)+'px',top:(box.top-pad)+'px',width:width+'px',height:height+'px'});
+    const pad=Math.min(box.width*.045,box.left*.8);
+    const width=box.width+2*pad, height=box.height*1.05;
+    Object.assign(canvas.style,{left:(box.left-pad)+'px',top:(box.top-box.height*.014)+'px',width:width+'px',height:height+'px'});
     paintCloth(canvas,width,height);
     stopWind=breeze(canvas,c,pull);
   };
@@ -240,8 +266,8 @@ function reply(c) {
 
 export default defineTheme({
   id:'exhibit',name:'Exhibit · Phòng Ảnh',version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',voice:'trang-trong',
-  tagline:'Một phòng ảnh nhỏ, một tấm vé mời dành riêng cho bạn.',gateMs:1180,decorations:['touch'],touch:{mode:'dust',shape:'tron',colors:['#97603d','#c4a172','#57463c']},
-  moment:{id:'unveil',verbLabel:'Mở tấm phủ',durationMs:1180},
+  tagline:'Một phòng ảnh nhỏ, một tấm vé mời dành riêng cho bạn.',gateMs:1700,decorations:['touch'],touch:{mode:'dust',shape:'tron',colors:['#97603d','#c4a172','#57463c']},
+  moment:{id:'unveil',verbLabel:'Mở tấm phủ',durationMs:1700},
   topics:[{id:'gallery',name:'Giấy Ngà · Mực Than',themeColor:'#efeee8',swatch:['#efeee8','#44413b','#9c4032']}],
   features:{album:'optional',story:'optional',countdown:'optional',gift:'optional',guestbook:'optional',map:'optional'},
   ...CARD_VARIANTS,

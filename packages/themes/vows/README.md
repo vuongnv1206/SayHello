@@ -1,5 +1,9 @@
 # M01 · VOWS
 
+## Đối chiếu chuyển động và cảm ứng · 25/12/2026
+
+Đưa xử lý touchend của bìa VOWS vào bindCoverPull trong standard-kit để Stitch và Exhibit cũng chặn cú chạm xuyên xuống ảnh sau pointerup. Giữ lựa chọn kéo ngang về trái và hồi giấy riêng của VOWS. Đã kiểm tra mở bằng cảm ứng giả lập, xem [phạm vi kiểm thử](../../../docs/STATUS.md). Không thay đổi các thông số lật giấy trong lượt này.
+
 ## Chữ, khung ảnh và thư · 25/12/2026
 
 Đọc [chuyển động Xitie](https://xitie.co/templates/wedding-editorial/fx.js), [dấu sáp](https://xitie.co/templates/wedding-editorial/render.js) và [lớp phủ](https://xitie.co/shared/utils.js). Xác nhận case 2 chạy album mặc định. Phép đo bìa bên dưới chỉ kiểm tên báo và giấy, chưa đánh giá tên đôi cưới hoặc thao tác chạm.

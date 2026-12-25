@@ -1,5 +1,11 @@
 # M02 · Hiyori B
 
+## Đối chiếu chuyển động và cảm ứng · 25/12/2026
+
+[Hiyori B](https://wedding.knittinghiyori.com/b/) trượt mỗi cửa 102% bề rộng cánh, mỗi cánh rộng 50,5% màn hình. Giữ 1,6 giây và cubic-bezier(.7,0,.2,1), nhịp lời mời bắt đầu sau 700 ms, gỡ bìa ở 1900 ms.
+
+Tua CSS transition cánh trái từ 0 đến 1600 ms ở Chrome, 97 mốc mỗi cỡ 320, 390, 1440 px. Tại 390 px và 800 ms, mép phải theo trục x từ 71,02 về 69,23 px, nguồn 69,23 px. Sai lệch mép lớn nhất ở desktop từ 14,54 xuống dưới 0,02 px, bề rộng cũng lệch dưới 0,02 px ở cả ba cỡ. Đây là tọa độ hình học gồm cả phần ngoài màn hình. Chưa đo từng cánh hoa hoặc độ trễ từng nét vẽ.
+
 ## Rà chuyển động từng đoạn · 25/12/2026
 
 Nguồn Knitting Hiyori B dùng hai cửa trượt 1,6 giây, cánh hoa nhiều màu, nét vẽ và con dấu xuất hiện ở các thời điểm riêng. Giữ hai cửa, đổi nhịp lời mở và tên, thêm nhịp đung đưa của cành, vạch hai bên dấu, luân phiên màu biểu tượng câu chuyện và lịch. Trang phục hiện lần lượt, ảnh album hiện khi cuộn và triện đáp xuống góc phiếu hồi âm. Đã thử đổi màu và mở hộp hồi âm. Bản Việt vẫn ưu tiên ảnh thật của đôi cưới thay cho nhân vật minh họa. Album và sổ lời chúc là phần mở rộng.

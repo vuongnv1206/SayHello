@@ -1,5 +1,5 @@
 import {defineTheme,html,calendar,bindScratch,countdown,mapUrl,parts,lunarText} from '@sayhello/engine';
-import {contacts,paperChoice,mountPaperChoice,guestDetails,hasGuestDetails,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock} from '../../../standard-kit/src/helpers.js';
+import {bindCoverPull,contacts,paperChoice,mountPaperChoice,guestDetails,hasGuestDetails,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock} from '../../../standard-kit/src/helpers.js';
 
 function flower(){
   const rows=['  x',' xxx   x','xxxxx xxx',' xxx xxxxx','  x x xxx',' x  xx x','xxx   x',' x     x','        x'];
@@ -22,8 +22,7 @@ function openSeam(el,c){
   const button=el.querySelector('.seam');
   const stitches=[...button.querySelectorAll('svg > path[pathLength]')].reverse();
 
-  // Follow the finger at a consistent rate across refresh rates. Commit on release.
-  let origin, shown=0, target=0, frame=0, last=0, cut=0;
+  let cut=0;
   function paint(count){
     if(count===cut) return;
     button.style.setProperty('--cut',count);
@@ -31,52 +30,14 @@ function openSeam(el,c){
     while(cut<count) stitches[cut++].style.strokeDashoffset='1';
     while(cut>count) stitches[--cut].style.strokeDashoffset='0';
   }
-  function follow(now){
-    const dt=Math.max(0,Math.min(now-last,64));
-    last=now;
-    const next=target+(shown-target)*Math.exp(-dt/45);
-    const value=Math.abs(next-target)<.002?target:next;
-    shown=value;
+  function draw(value){
     button.style.setProperty('--progress',value);
     paint(Math.floor(value<.35?value*8/.35:8+(value-.35)*6/.65));
-    frame=value===target?0:requestAnimationFrame(follow);
   }
-  function track(value){
-    target=value;
-    if(!frame && !c.reduced && !c.effectsOff){
-      last=performance.now();
-      frame=requestAnimationFrame(follow);
-    }
-  }
-  button.onpointerdown=e=>{
-    if(!e.isPrimary || e.button!==0 || c.opened) return;
-    button.classList.add('touched');
-    origin={x:e.clientX,y:e.clientY,id:e.pointerId};
-    button.setPointerCapture(e.pointerId);
-  };
-  function distance(e){
-    const d=Math.max(0,Math.min(1,(origin.y-e.clientY)/(.28*window.innerHeight)));
-    return 1-(1-d)**1.5;
-  }
-  button.onpointermove=e=>{
-    if(origin?.id===e.pointerId) track(distance(e));
-  };
-  button.onpointerup=e=>{
-    if(origin?.id!==e.pointerId) return;
-    const tap=Math.hypot(origin.x-e.clientX,origin.y-e.clientY)<=8;
-    const open=tap || distance(e)>.35;
-    origin=null;
-    if(open) commit(); else track(0);
-  };
-  button.onlostpointercapture=button.onpointercancel=e=>{
-    if(origin?.id!==e.pointerId) return;
-    origin=null;
-    track(0);
-  };
-  button.onclick=e=>{if(!e.detail) commit();};
+  button.addEventListener('pointerdown',()=>button.classList.add('touched'),{once:true});
+  bindCoverPull(button,c,draw,commit,{reset:()=>draw(0)});
   function commit(){
     if(c.opened) return;
-    cancelAnimationFrame(frame);
     if(c.reduced || c.effectsOff){el.hidden=true;c.open();return;}
     const mono=button.querySelector('b');
     const from=mono.getBoundingClientRect();
@@ -97,7 +58,7 @@ function openSeam(el,c){
     }
     requestAnimationFrame(unravel);
   }
-  el.querySelector('[data-skip]').onclick=()=>{cancelAnimationFrame(frame);el.hidden=true;c.open();};
+  el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;c.open();};
 }
 // Start only after the gate opens. Each seam stays sewn when scrolling back.
 const threadMotion = {
@@ -239,7 +200,7 @@ function embroider(el,c) {
     if(done<stitches.length) point(stitches[done]);
     if(done===stitches.length){
       pause();
-      needle.setAttribute('hidden','');
+      point(stitches.at(-1));
       button.classList.add('st-finished');
       el.querySelector('.st-sign').hidden=false;
       hint.textContent='Cảm ơn '+name+' đã thêu cùng chúng mình!';

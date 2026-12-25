@@ -67,7 +67,7 @@ function mount(el,ctx){
  });
 }
 export default defineTheme({
- id:'hiyori-b',version:'1.0.0',name:'Hiyori B',layout:'scroll',category:'hien-dai',tier:'basic',gateMs:1620,decorations:[],topics,
+ id:'hiyori-b',version:'1.0.0',name:'Hiyori B',layout:'scroll',category:'hien-dai',tier:'basic',gateMs:1900,decorations:[],topics,
  moment:{id:'paper-doors',verb:'slide',verbLabel:'Mở cửa giấy',trigger:'tap',durationMs:1600,reducedFallback:'instant'},
  features:{album:'optional',countdown:'optional',story:'optional',guestbook:'optional',gift:'optional',map:'optional'},
  scenes:[

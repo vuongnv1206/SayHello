@@ -1,5 +1,11 @@
 # Heritage · M03
 
+## Đối chiếu chuyển động và cảm ứng · 25/12/2026
+
+[Demo Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) dùng bản lề cạnh ngoài. Giữ vòm xanh ngọc, đổi trượt ngang thành xoay Y ±112° trong 1,8 giây, cubic-bezier(.6,.05,.25,1), khung hai cánh rộng tối đa 480 px. Lớp giữa thu còn 70% và mờ khi chạm.
+
+Tua CSS transition cánh trái từ 0 đến 1800 ms, 109 mốc mỗi cỡ 320, 390, 1440 px. Tại 390 px và 900 ms, bề rộng chiếu trước sửa là 195 px. Nguồn và bản mới cùng 50,40 px, góc −75,02°. Sai lệch lớn nhất sau sửa dưới 0,001 px ở bề rộng và mép phải tương đối với cạnh bản lề, góc bằng nhau khi đọc ma trận Chrome. Chỉ đo hình học cánh trái. Tranh, nền và chữ giữ bản Việt.
+
 ## Rà chuyển động từng đoạn · 25/12/2026
 
 Nguồn có hai cánh cửa mở 1,8 giây và chữ gợi ý thay đổi độ mờ theo chu kỳ 2,4 giây. Đã chỉnh theo hai thời lượng này, nối nhịp xuất hiện của ảnh với lời mời và giảm biên độ chuyển động khi cuộn qua thư, đếm ngược, lịch, kỷ niệm, album và hồi âm. Đã thử mở và đóng hộp hồi âm. Theo quyết định riêng, giữ cửa vòm xanh ngọc tối giản, số lễ thực tế và tranh mặt nước cuối trang. Các phần mở rộng không có cảnh đối ứng trực tiếp ở nguồn.

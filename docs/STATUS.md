@@ -2,6 +2,12 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
+### 25/12/2026 · Đối chiếu sáu mẫu đã dựng
+
+Đã đo kéo chỉ và thêu [Stitch](../packages/themes/stitch/README.md), kéo màn [Exhibit](../packages/themes/exhibit/README.md), góc thiệp [Botanical](../packages/themes/botanical-pressed-wildflower/README.md), cửa [Hiyori B](../packages/themes/hiyori-b/README.md) và [Heritage](../packages/themes/heritage/README.md). Dùng chung xử lý chạm của [VOWS](../packages/themes/vows/README.md) cho ba mẫu có bìa kéo. Xem README từng mẫu để biết thông số, phần còn khác và giới hạn đo. Đã cập nhật [Kho](san-xuat/KHO.md).
+
+Chrome cảm ứng giả lập, 30 lượt gồm 320, 390, 1440 px và lite, giảm chuyển động tại 390. Đã chạm mở, kiểm tra không tự bật hộp ảnh, có album và form, không tràn ngang, cuộn cuối và về đầu. Đo thêm hướng gom vải Exhibit sau lượt này. Chưa gửi biểu mẫu, đo hết các cảnh thân thiệp hoặc kiểm Safari iOS và Zalo thật. Giữ nguyên trạng thái duyệt. Ưu tiên tiếp phần cào, album, lời chúc và thêu của Stitch, sau đó các tương tác còn khác trong từng README. M22 Wild Stems là mẫu chưa dựng kế tiếp.
+
 ### 25/12/2026 · M01 VOWS, chữ trên ảnh, album và thư
 
 Đã đọc mã công khai và thử lại [ba tương tác](../packages/themes/vows/README.md). Dùng GSAP và ScrollTrigger có sẵn cho chữ và khung ảnh. Chặn chạm xuyên bìa, gỡ sáp riêng, chà theo diện tích và chỉnh đơn vị trong Admin. Chrome 320/390/1440 px, thử cả mất CDN, lite, giảm chuyển động, tắt ✦, mở ảnh và đọc thư. Chưa kiểm Safari iOS, Zalo thật hoặc nghiệm thu lại với chủ dự án. 350 kiểm thử đạt.

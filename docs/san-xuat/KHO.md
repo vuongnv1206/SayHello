@@ -4,7 +4,9 @@
 
 Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc theo phần thiệp, nhóm và thao tác. Theo kỹ thuật gom biến thể. Theo mẫu gốc dẫn đến nguồn, phong cách và gợi ý phối. Đọc [cách phát triển từ ý tưởng](../THEMES.md) khi tự sáng tạo.
 
-[Thêu tên khách](../../packages/themes/stitch/README.md) dùng lưới chữ thập cho tên ngắn trên nhãn vải hoặc khăn tay. Tên dài dùng chữ thường để giữ đủ dấu. Heritage chưa có kỹ thuật mới cần tách.
+[Thêu tên khách](../../packages/themes/stitch/README.md) dùng lưới chữ thập cho tên ngắn trên nhãn vải hoặc khăn tay. Tên dài dùng chữ thường để giữ đủ dấu. Rút kim và để vải lắng trước khi hiện chữ ký.
+
+[Kéo bìa](../../packages/standard-kit/src/helpers.js) dùng bindCoverPull cho tờ giấy hoặc vải có một vùng chạm riêng. Stitch kéo lên, VOWS cho kéo thêm về trái, Exhibit dùng radial để nhận mọi hướng và gom vải gần tay. Không gắn lên vùng chứa nút khác. Sau khi thả, kiểm tra bằng cảm ứng xem có vô tình mở ảnh phía dưới. [Cửa Heritage](../../packages/themes/heritage/README.md) xoay quanh bản lề, khác chuyển động trượt của [Hiyori B](../../packages/themes/hiyori-b/README.md). So cả độ rộng nhìn thấy và mép trong cánh ở giữa hành trình.
 
 **Tiêu chí đưa vào kho.** Chỉ chọn kỹ thuật có giá trị rõ ràng, có thể tái sử dụng và chỉ ra được tình huống cụ thể áp dụng cho mẫu khác. Ghi khi nào nên dùng và giới hạn trong applications. Nếu chỉ đổi hoa văn, màu hoặc nội dung, liên kết về kỹ thuật cũ khi cần. Chỉ tách biến thể có khác biệt đáng học về cách dùng hoặc hành vi. Một mẫu có thể không đóng góp mục nào. Ý tưởng chưa đủ sức thành sản phẩm có thể dừng ở ghi chú nghiên cứu. Không ép phối cho đủ thành phần hoặc đủ nhóm.
 

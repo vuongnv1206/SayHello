@@ -270,13 +270,17 @@ export function paperChoice(c,cls='ex') {
 // A single decorative sheet, without form controls or IDs. Sample a continuous
 // curve so neighbouring strips meet at the same point throughout the turn.
 // The bend is theme-specific. Track the drag until release, including a cancelled gesture.
-export function bindCoverPull(sheet,ctx,update,commit,{horizontal=false,reset}={}){
-  let start, frame, curl=0, goal=0, last=0;
+export function bindCoverPull(sheet,ctx,update,commit,{horizontal=false,radial=false,reset}={}){
+  // Opening on pointerup removes the hit target before mobile's synthetic click.
+  sheet.addEventListener('touchend',event=>{
+    if(event.cancelable)event.preventDefault();
+  },{passive:false});
+  let start, frame, curl=0, goal=0, last=0, directionX=0, directionY=0;
   function ease(now){
     curl+=(goal-curl)*(1-Math.exp(-Math.max(0,now-last)/45));
     last=now;
     if(Math.abs(goal-curl)<.002) curl=goal;
-    update(curl);
+    update(curl,directionX,directionY);
     frame=goal===curl?0:requestAnimationFrame(ease);
   }
   function follow(n){
@@ -298,7 +302,13 @@ export function bindCoverPull(sheet,ctx,update,commit,{horizontal=false,reset}={
     sheet.setPointerCapture(e.pointerId);
   };
   const amount=e=>{
-    const up=(start.y-e.clientY)/(innerHeight*.28);
+    const dx=e.clientX-start.x, dy=e.clientY-start.y;
+    const distance=radial?Math.hypot(dx,dy):-dy;
+    if(radial && distance){
+      directionX=dx/distance;
+      directionY=dy/distance;
+    }
+    const up=distance/(innerHeight*.28);
     const left=horizontal?(start.x-e.clientX)/(innerWidth*.55):0;
     return 1-Math.pow(1-Math.min(1,Math.max(0,up,left)),1.5);
   };

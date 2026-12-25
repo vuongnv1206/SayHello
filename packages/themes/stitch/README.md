@@ -1,5 +1,11 @@
 # M13 · Stitch · 25/12/2026
 
+## Đối chiếu chuyển động và cảm ứng · 25/12/2026
+
+Chrome 390 × 844, [nguồn](https://xitie.co/demo/stitch/?to=An) và bản Việt. Từ (190,420) kéo lên 5 bước đều, nghỉ 75 ms mỗi bước. Kéo 25 px cho 0, 1, 2, 2, 3 mũi rồi trả về 0 khi buông. Kéo 105 px cho 2, 5, 8, 9, 10 mũi ở cả hai bản. Sai lệch lớn nhất tại 10 mẫu là 0 mũi. Đây là mốc thao tác, chưa xác nhận độ trễ từng khung trong lúc di tay.
+
+Giữ thêu 1,8 giây. Ở 700 ms đã thấy kim dao động theo chu kỳ nửa nhịp 180 ms. Tại khoảng 1,9 giây, bản cũ ẩn kim ngay, nay cả hai bản đang rút kim. Sau khi thêu, kim đi sang phải 14 px và lên 24 px, mờ từ 200 đến 700 ms. Khung vải căng lại trong 600 ms sau trễ 100 ms. Nhãn tên đợi 1,5 giây thay vì 160 ms. Kiểm ở khoảng 2,65 giây nhãn còn ẩn và 3,65 giây đã hiện. Dấu tim Việt vẫn thay nút chỉ của nguồn. Chưa đo từng nét thêu và phần cào.
+
 [Bản nguồn](https://xitie.co/demo/stitch/?to=An) · [Demo local](http://127.0.0.1:3000/demo/stitch/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=stitch)
 
 Chrome 390 × 844, bìa nguồn có lề chỉ đỏ khoảng 17 px, bốn nhành hoa chữ thập, ngày và tên phía trên chữ cái lớn, chỉ kéo lên ở giữa. Đã thử kéo mở, xem ảnh xếp lệch, lời nhắn dưới lớp cào, hồi âm, giữ thêu tên và mở hộp kim chỉ ở nguồn. Kiểm tra thêm bố cục rộng 1440 px. Nội dung nguồn thay đổi theo lượt xem. Vẽ lại hoa bằng SVG, dệt nền bằng CSS, dùng bộ ảnh có sẵn trong dự án như demo VOWS. Không đưa tài sản nguồn vào ứng dụng.
