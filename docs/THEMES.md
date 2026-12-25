@@ -8,7 +8,7 @@ Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đ�
 
 ## 1. Khảo sát theo [quyết định sản xuất](san-xuat/README.md)
 
-Đọc [góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), [phân hạng](ALBUM-VA-PHAN-HANG.md) và [thiết kế](DESIGN.md). Ghi vào README chủ đề theo [phiếu](san-xuat/PHIEU.md). Với URL, ghi ngày xem, biến thể, kích thước, quyền dùng, nguồn và phần chưa quan sát. Với ý tưởng gốc, xác định trải nghiệm muốn đạt. Không suy diễn chuyển động từ ảnh tĩnh.
+Đọc [góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), [phân hạng](ALBUM-VA-PHAN-HANG.md) và [thiết kế](DESIGN.md). Ghi vào README chủ đề theo [phiếu](san-xuat/PHIEU.md). Với URL, ghi ngày xem, biến thể, kích thước, quyền dùng, nguồn và phần chưa quan sát. Với ý tưởng gốc, xác định trải nghiệm muốn đạt. Không suy diễn chuyển động từ ảnh tĩnh. Xem từ lúc tải lại trước khi chạm và cuộn qua từng phần. Đối chiếu riêng cách đường nét, chữ, ảnh, album và chi tiết nhỏ xuất hiện, thứ tự và độ trễ giữa các lớp. Kiểm tra giữa chuyển động và khi cuộn ngược. Kéo, cào hay nhấn giữ chỉ là một phần của trải nghiệm.
 
 Trải nghiệm từ mở đến kết. Phân tích năm lớp gồm dữ liệu, phân đoạn, mỹ thuật, chuyển động và hành vi. Đánh dấu giữ sát, Việt hóa, bổ sung, thay đổi hoặc chưa xác minh. Ghi đặc điểm bắt buộc, chỉ trình riêng thay đổi sáng tạo vượt phạm vi.
 

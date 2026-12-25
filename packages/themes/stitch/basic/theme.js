@@ -52,6 +52,29 @@ function openSeam(el,c){
   };
   el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;c.open();};
 }
+// Start only after the gate opens. Each seam stays sewn when scrolling back.
+const threadMotion = {
+  standard(el,c){
+    if(c.reduced || c.effectsOff || !window.IntersectionObserver) return;
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting) continue;
+        entry.target.classList.add('st-sewn');
+        observer.unobserve(entry.target);
+      }
+    },{rootMargin:'0px 0px -5% 0px'});
+    el.querySelectorAll('figure,h2,article,.st-names h1,.st-tag,.st-date,.sh-cal,.guest-details dl>div,.hoop').forEach(node=>{
+      node.classList.add('st-thread');
+      observer.observe(node);
+    });
+    function finish(){
+      observer.disconnect();
+      el.querySelectorAll('.st-thread').forEach(node=>node.classList.remove('st-thread','st-sewn'));
+    }
+    c.on('effects',({on})=>{if(!on)finish();});
+    c.on('motion',()=>{if(c.reduced)finish();});
+  }
+};
 function invite(c){
   const e=c.main||c.events[0];
   return html`<div class="st-intro">
@@ -59,7 +82,7 @@ function invite(c){
     ${c.data.images?.hero?html`<figure><img src="${c.img('hero')}" alt="${c.names.pair}"></figure>`:''}
     <div class="st-names">
       <span class="st-tag">${monogram(c)}</span>
-      <h1>${c.names.first}<em>×</em><span>${c.names.second}</span></h1>
+      <h1><span>${c.names.first}</span><em>×</em><span>${c.names.second}</span></h1>
       ${e?html`<p class="st-date">${ngayDu(parts(e.date))}</p><p>${e.lunar||lunarText(e.date)}</p>
         <strong>${gioCua(e.date)} · ${e.venue}</strong>`:''}
       ${c.has('countdown')?countdown(c):''}
@@ -168,18 +191,18 @@ export default defineTheme({
  features:{album:'optional',countdown:'optional',story:'optional',gift:'optional',guestbook:'optional',map:'optional'},
  scenes:[
  {id:'bia',kind:'gate',render:cover,mount:openSeam},
- {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:invite},
- {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>!!c.story.length,render:c=>html`<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article><time>${s.date}</time><h3>${s.title}</h3>${s.text}</article>`)}`},
- {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="st-grid" data-album-layout="editorial">${c.album.map((src,i)=>html`<figure><img loading="lazy" src="${src}" alt="${c.captions[i]||"Ảnh cưới "+(i+1)}">${c.captions[i]?html`<figcaption>${c.captions[i]}</figcaption>`:""}</figure>`)}</div>`},
- {id:'lich',label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${calendar(c,{date:c.main?.date||c.date})}${c.events.map((e,i)=>html`<article data-ev="${i}"><time>${gioCua(e.date)} · ${ngayDu(parts(e.date))}</time><h3>${e.title}</h3>${e.lunar||lunarText(e.date)}<p>${e.venue}<br>${e.address}</p>${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`},
- {id:'mau',label:'Đón khách',when:hasGuestDetails,render:guestDetails},
- {id:'loi-nhan',label:'Lời nhắn',when:c=>!!c.data.privateNote,render:c=>html`<h2>Đôi lời gửi ${c.guest('bạn')}</h2>
+ {id:'loi-moi',motion:threadMotion,label:'Lời mời',provides:['countdown'],render:invite},
+ {id:'chuyen',motion:threadMotion,label:'Chuyện đôi mình',provides:['story'],when:c=>!!c.story.length,render:c=>html`<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article><time>${s.date}</time><h3>${s.title}</h3>${s.text}</article>`)}`},
+ {id:'album',motion:threadMotion,label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="st-grid" data-album-layout="editorial">${c.album.map((src,i)=>html`<figure><img loading="lazy" src="${src}" alt="${c.captions[i]||"Ảnh cưới "+(i+1)}">${c.captions[i]?html`<figcaption>${c.captions[i]}</figcaption>`:""}</figure>`)}</div>`},
+ {id:'lich',motion:threadMotion,label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${calendar(c,{date:c.main?.date||c.date})}${c.events.map((e,i)=>html`<article data-ev="${i}"><time>${gioCua(e.date)} · ${ngayDu(parts(e.date))}</time><h3>${e.title}</h3>${e.lunar||lunarText(e.date)}<p>${e.venue}<br>${e.address}</p>${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`},
+ {id:'mau',motion:threadMotion,label:'Đón khách',when:hasGuestDetails,render:guestDetails},
+ {id:'loi-nhan',motion:threadMotion,label:'Lời nhắn',when:c=>!!c.data.privateNote,render:c=>html`<h2>Đôi lời gửi ${c.guest('bạn')}</h2>
    <div class="st-patch"><p>${c.data.privateNote}</p><canvas width="720" height="270" hidden aria-hidden="true"></canvas></div>
    <button type="button" hidden>Mở ngay</button>`,mount:patch},
- {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Bạn sẽ đến chứ?</h2>${c.data.deadline?html`<p>${c.data.deadline}</p>`:""}${paperChoice(c,'st')}${renderRsvpBlock(c,'st')}`,mount:mountPaperChoice},
+ {id:'rsvp',motion:threadMotion,label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Bạn sẽ đến chứ?</h2>${c.data.deadline?html`<p>${c.data.deadline}</p>`:""}${paperChoice(c,'st')}${renderRsvpBlock(c,'st')}`,mount:mountPaperChoice},
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>renderGiftBlock(c,'st')},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<details><summary>Gửi lời chúc</summary>${renderGuestbookBlock(c,'st')}</details>`},
- {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`
+ {id:'cam-on',motion:threadMotion,kind:'finale',label:'Cảm ơn',render:c=>html`
     <p>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p>
     <h2>${c.names.pair}</h2>
     <button type="button" class="hoop" disabled aria-label="Thêu tên trên vải">

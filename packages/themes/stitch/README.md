@@ -8,6 +8,19 @@ Bản Việt giữ lịch và hồi âm dễ tìm. Sau lời mời là kỷ ni�
 
 Nhịp tương tác gồm sáu bước. Bìa khép, kéo chỉ lên hoặc chạm, mũi chỉ rút dần, hai vạt tách, nội dung ổn định, cuối trang giữ để thêu tên và mở hộp kim chỉ. Thả tay để tạm dừng rồi giữ tiếp. Canvas lấy mẫu chữ trên lưới và vẽ các mũi chéo. Tên quá dài hoặc khi tắt hiệu ứng dùng chữ tĩnh. [Ảnh kết quả](../../../apps/web/public/creative/stitch-cam-on.webp).
 
+## Chuyển động tự diễn ra
+
+Đối chiếu khi tải lại và đọc CSS công khai ở 390 px. Nguồn dùng các bước cắt dần lớp chỉ. Album có nhiều biến thể. Bản Việt chọn ảnh nghiêng lệch nhịp. [Bìa giữa lúc thêu](review/sewing.png).
+
+1. Tải trang → hai nửa viền tiến vào giữa trong 1 giây.
+2. Sau 150 ms chữ lồng hiện theo 22 bước, đường khâu dọc đi xuống, hoa góc bắt đầu sau 400 ms.
+3. Chạm ngay hoặc kéo → chỉ rút, hai vạt mở. Bỏ qua để vào thẳng.
+4. Ảnh chính hạ xuống, viền hiện trong 1,35 giây. Hai tên cách nhau 450 ms.
+5. Cuộn → cúc xoay, đường chỉ nối mốc chạy xuống. Album đặt ảnh hai bên cách nhau 130 ms rồi thêu viền. Cuộn lại giữ nguyên.
+6. Khung cuối hiện khi vào màn hình, khách có thể giữ để thêu. Tắt hiệu ứng, lite và giảm chuyển động hiển thị nội dung tĩnh.
+
+Chrome 320, 390, 1440 px kiểm giữa chuyển động và cuộn ngược. Đã thử chạm đúp, lite và giảm chuyển động. Chưa kiểm riêng mạng chậm, trở về từ bản đồ hoặc máy thật.
+
 ## Ảnh trước đợt chỉnh · 24/12/2026
 
 | Chrome | Bìa | Sau mở |
