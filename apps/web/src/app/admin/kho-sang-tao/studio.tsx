@@ -123,7 +123,9 @@ function prepareFrame(
       if (p) p.textContent = opts.text;
     }
     if (canvas && context && openBtn && !canvas.hidden) {
-      bindScratch(canvas, context, () => openBtn.click(), { threshold: opts.threshold });
+      bindScratch(canvas, context, () => openBtn.click(), targetItem.theme === "vows"
+        ? { brush: 44, coverage: opts.threshold / 100 }
+        : { threshold: opts.threshold });
     } else {
       onError?.("Lớp cào đang tắt (có thể đang bật Bản nhẹ, giảm chuyển động hoặc tắt ✦).");
     }
@@ -346,20 +348,20 @@ function Trial({ item, items, data, isPinned, onTogglePin, select, close }: Prop
                   Ngưỡng mở lớp cào
                 </label>
                 <span className="rounded-[4px] bg-accent-soft px-2 py-0.5 font-mono text-[13px] font-semibold text-accent tabular-nums">
-                  {threshold} ô
+                  {threshold}{item.theme === "vows" ? "%" : " ô"}
                 </span>
               </div>
               <RangeSlider
                 id="studio-threshold"
                 min={1}
-                max={48}
+                max={item.theme === "vows" ? 95 : 48}
                 value={threshold}
                 onChange={setThreshold}
-                ariaLabel="Ngưỡng số ô cào để mở"
+                ariaLabel={item.theme === "vows" ? "Phần trăm diện tích cần chà" : "Ngưỡng số ô cào để mở"}
               />
               <div className="mt-1 flex justify-between text-[13px] text-ink-soft">
-                <span>1 ô (mở rất nhanh)</span>
-                <span>48 ô (cào kỹ)</span>
+                <span>{item.theme === "vows" ? "1%" : "1 ô"} (mở rất nhanh)</span>
+                <span>{item.theme === "vows" ? "95%" : "48 ô"} (cào kỹ)</span>
               </div>
             </div>
           )}

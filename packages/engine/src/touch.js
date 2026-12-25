@@ -159,8 +159,58 @@ export function touchFx(ctx, { shape = 'canh', colors, mode } = {}) {
 }
 
 // Track visited cells rather than pointer events so holding still cannot open the note.
-export function bindScratch(canvas,g,reveal,{threshold=9}={}) {
+export function bindScratch(canvas,g,reveal,{threshold=9,brush=0,coverage=0}={}) {
   g.globalCompositeOperation='destination-out';
+  // Continuous coating mode samples a small alpha mask on release and during long strokes.
+  if(brush && coverage){
+    const sample=canvas.ownerDocument.createElement('canvas');
+    sample.width=32;sample.height=18;
+    const probe=sample.getContext('2d',{willReadFrequently:true});
+    if(!probe){reveal();return;}
+    probe.imageSmoothingEnabled=false;
+    let active,previous,last=0,done=false;
+    function check(){
+      last=performance.now();
+      probe.clearRect(0,0,32,18);
+      probe.drawImage(canvas,0,0,32,18);
+      const pixels=probe.getImageData(0,0,32,18).data;
+      let clear=0;
+      for(let i=3;i<pixels.length;i+=4)if(pixels[i]<16)clear++;
+      if(clear>=coverage*32*18){done=true;reveal();}
+    }
+    function stroke(e){
+      if(done||e.pointerId!==active)return;
+      const r=canvas.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const x=e.clientX-r.left,y=e.clientY-r.top;
+      g.save();
+      g.scale(canvas.width/r.width,canvas.height/r.height);
+      g.lineWidth=brush;
+      g.lineCap='round';
+      g.globalCompositeOperation='destination-out';
+      g.beginPath();
+      g.moveTo(previous?.x??x,previous?.y??y);
+      g.lineTo(x,y);
+      g.stroke();
+      g.restore();
+      previous={x,y};
+      if(performance.now()-last>=300)check();
+    }
+    canvas.onpointerdown=e=>{
+      if(done||!e.isPrimary||e.button!==0)return;
+      active=e.pointerId;
+      previous=null;
+      canvas.setPointerCapture(active);
+      stroke(e);
+    };
+    canvas.onpointermove=stroke;
+    canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+      if(e.pointerId!==active)return;
+      active=undefined;
+      if(!done)check();
+    };
+    return;
+  }
   const visited=new Set();
   function rub(e){
     const r=canvas.getBoundingClientRect();

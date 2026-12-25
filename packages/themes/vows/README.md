@@ -1,5 +1,13 @@
 # M01 · VOWS
 
+## Chữ, khung ảnh và thư · 25/12/2026
+
+Đọc [chuyển động Xitie](https://xitie.co/templates/wedding-editorial/fx.js), [dấu sáp](https://xitie.co/templates/wedding-editorial/render.js) và [lớp phủ](https://xitie.co/shared/utils.js). Xác nhận case 2 chạy album mặc định. Phép đo bìa bên dưới chỉ kiểm tên báo và giấy, chưa đánh giá tên đôi cưới hoặc thao tác chạm.
+
+- [Mở bìa](review/motion-names.webp). Chrome cảm ứng từng phát sinh click vào ảnh phía dưới sau pointerup. Đã chặn click tổng hợp. Giấy dùng Web Animations, chữ trên ảnh dùng GSAP qua ctx.lib. Lời mời hiện từ 260 ms, tên từ 410 ms, mỗi ký tự cách 55 ms, lộ từ dưới lên trong 1,15 s. Tách cụm ký tự tiếng Việt bằng Intl.Segmenter, giữ từ khi xuống dòng. Tên dài khiến dấu & và ngày tới muộn hơn nguồn. Khi GSAP chưa sẵn sàng lúc chạm, dùng CSS dự phòng.
+- [Album](review/motion-album.webp). Trước đây khung cùng trượt lên. ScrollTrigger mở ảnh đầu nhóm từ khe giữa 6% trong 1,5 s, các ảnh còn lại nới mép 9% trong 1,05 s khi tới 86% màn hình. Dịch ảnh theo cuộn ±3% trên cảm ứng và ±6% trên máy dùng chuột. Giữ trình xem ảnh chung của SayHello.
+- [Thư](review/motion-rub.webp). Thay ngưỡng 9 ô bằng nét liên tục 44 px và ngưỡng 60% diện tích. Dấu sáp tự vẽ, chạm gỡ độc lập. Thử một nét ngang còn lớp phủ, gỡ sáp vẫn giữ vệt, chà tiếp thấy thư, giấy nhún và giấy vụn bung nhẹ. Không dùng tài sản trang trí của nguồn.
+
 ## Đối chiếu bìa từng khung · 25/12/2026
 
 [Nguồn Xitie case 2](https://xitie.co/demo/?to=An&case=2) · [Mã bìa](basic/cover.js). Kéo lên hoặc sang trái để hé [góc gập](review/motion-drag.webp). Thả ngắn thì góc trở lại trong 600 ms. Khi mở, góc duỗi trong 200 ms. Giấy chia 58/21/21%, xoay quanh cạnh trái đến −118° trong 820 ms, phối cảnh 1300 px tại 50% 42%. Tại 34% hai khớp ngoài gập thêm 13° và 26°, còn 6° và 12° tại 72%, rồi thẳng lại. Vệt sáng, bóng gáy và mặt sau chạy riêng. Chữ trễ 40 ms, bay 800 ms tới vị trí đo trên ảnh. CSS 3D và Web Animations API cho phép điều khiển từng lớp.

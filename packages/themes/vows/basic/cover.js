@@ -134,6 +134,10 @@ export function mountCover(el,ctx){
     draw(0);
   }
   sheet.addEventListener('pointerdown',()=>el.classList.remove('v-return'));
+  // Opening on pointerup removes the hit target before mobile's synthetic click.
+  sheet.addEventListener('touchend',event=>{
+    if(event.cancelable)event.preventDefault();
+  },{passive:false});
   bindCoverPull(sheet,ctx,draw,()=>ctx.open(),{horizontal:true,reset});
   ctx.on('open',({instant})=>{
     if(instant||el.hidden||ctx.reduced||ctx.effectsOff||!sheet.animate)return;

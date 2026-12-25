@@ -65,30 +65,152 @@ const stories=c=>c.story.filter(x=>x?.text||x?.title);
 function year(x){return String(x.date||x.year||'').match(/\d{4}/)?.[0]||''}
 
 function scratch(el,ctx){
-  const canvas=el.querySelector('canvas');
-  if(!canvas)return;
-  const reveal=()=>{
-    el.querySelector('.scratcher').classList.add('v-read');
-    canvas.hidden=true;
-    el.querySelector('.scratcher p').style.visibility='visible';
-    el.querySelector('.unseal').hidden=true;
-  };
-  el.querySelector('.unseal').onclick=reveal;
-  if(ctx.reduced||ctx.effectsOff){reveal();return}
+  const card=el.querySelector('.scratcher');
+  if(!card)return;
+  const canvas=card.querySelector('canvas');
+  const wax=el.querySelector('.v-wax');
+  const button=el.querySelector('.unseal');
+  let observer,read=false;
+  function lift(){
+    wax.classList.add('lifted');
+    setTimeout(()=>{wax.hidden=true;},700);
+  }
+  function reveal(){
+    if(read)return;
+    read=true;
+    observer?.disconnect();
+    button.hidden=true;
+    card.classList.add('v-read');
+    if(ctx.reduced||ctx.effectsOff||!card.animate){
+      canvas.hidden=wax.hidden=true;
+      return;
+    }
+    lift();
+    for(let i=0;i<10;i++){
+      const bit=document.createElement('i');
+      bit.className='v-confetti';
+      bit.setAttribute('aria-hidden','true');
+      bit.style.background=['#b49b68','#758369','#eddab6'][i%3];
+      card.append(bit);
+      const x=(i-4.5)*26,y=38+Math.random()*75;
+      bit.animate([
+        {transform:'scale(.4)',opacity:0},
+        {transform:'translate('+x*.7+'px,-'+y+'px) rotate('+i*47+'deg)',opacity:1,offset:.42},
+        {transform:'translate('+x+'px,48px) rotate('+i*93+'deg)',opacity:0}
+      ],{duration:800+Math.random()*340,easing:'ease-out'}).onfinish=()=>bit.remove();
+    }
+  }
+  wax.onclick=lift;
+  button.onclick=reveal;
+  if(ctx.reduced||ctx.effectsOff){reveal();return;}
   ctx.on('effects',({on})=>{if(!on)reveal();});
   ctx.on('motion',({motion})=>{if(motion==='lite')reveal();});
   const g=canvas.getContext('2d');
-  if(!g){reveal();return}
-  const width=canvas.width=Math.max(600,Math.round(canvas.clientWidth*2));
-  const height=canvas.height=Math.max(300,Math.round(canvas.clientHeight*2));
-  const wash=g.createLinearGradient(0,0,width,height);
-  wash.addColorStop(0,'#d4bf9e');
-  wash.addColorStop(.5,'#f4e7ce');
-  wash.addColorStop(1,'#d3bea0');
-  g.fillStyle=wash;g.fillRect(0,0,width,height);
-  g.fillStyle='#433c2e';g.textAlign='center';g.font='34px Georgia';
-  g.fillText('Chà nhẹ để đọc thư',width/2,height/2+12);
-  bindScratch(canvas,g,reveal);
+  if(!g){reveal();return;}
+  function paint(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h||read)return;
+    const scale=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*scale);
+    canvas.height=Math.round(h*scale);
+    g.save();
+    g.scale(scale,scale);
+    const wash=g.createLinearGradient(0,0,w,h);
+    wash.addColorStop(0,'#c4b294');
+    wash.addColorStop(.5,'#e2d6bf');
+    wash.addColorStop(1,'#c4b294');
+    g.fillStyle=wash;g.fillRect(0,0,w,h);
+    g.globalAlpha=.16;
+    for(let i=0;i<220;i++){
+      g.fillStyle=i%2?'white':'black';
+      g.fillRect(Math.random()*w,Math.random()*h,1.2,1.2);
+    }
+    g.restore();
+  }
+  paint();
+  if(window.ResizeObserver){
+    observer=new ResizeObserver(paint);
+    observer.observe(canvas);
+  }
+  canvas.addEventListener('pointerdown',()=>card.classList.add('rubbing'),{once:true});
+  bindScratch(canvas,g,reveal,{brush:44,coverage:.6});
+}
+
+// Keep Vietnamese combining marks with their base and let whole words wrap.
+function stageNames(el,ctx){
+  if(ctx.reduced||ctx.effectsOff||!Intl.Segmenter)return;
+  const box=el.querySelector('.covertext');
+  const heading=box.querySelector('h1');
+  const letters=new Intl.Segmenter('vi',{granularity:'grapheme'});
+  heading.setAttribute('aria-label',heading.textContent);
+  const glyphs=[];
+  for(const node of [...heading.childNodes]){
+    if(node.nodeType!==Node.TEXT_NODE)continue;
+    const fragment=document.createDocumentFragment();
+    for(const word of node.data.split(/(\s+)/)){
+      if(!word.trim()){fragment.append(word);continue;}
+      const run=document.createElement('span');
+      run.className='v-word';
+      for(const {segment} of letters.segment(word)){
+        const mask=document.createElement('span'),glyph=document.createElement('span');
+        glyph.textContent=segment;
+        glyph.className='v-glyph';
+        glyphs.push(glyph);
+        mask.append(glyph);run.append(mask);
+      }
+      fragment.append(run);
+    }
+    node.replaceWith(fragment);
+  }
+  // Load while the gate is visible. Never wait for a CDN to unlock the invitation.
+  let animator;
+  ctx.lib('gsap').then(({gsap})=>{animator=gsap;}).catch(()=>{});
+  box.classList.add('v-typeset');
+  ctx.on('open',({instant})=>{
+    box.classList.remove('v-typeset');
+    if(instant||ctx.reduced||ctx.effectsOff||document.querySelector('.sh-gate')?.hidden)return;
+    if(!animator){box.classList.add('v-fallback');return;}
+    const timeline=animator.timeline({defaults:{ease:'power4.out'}});
+    const amp=.81+Math.max(0,glyphs.length-1)*.055;
+    timeline.from(box.querySelector('p'),{opacity:0,duration:.9},.26)
+      .from(glyphs,{yPercent:118,stagger:.055,duration:1.15},.41)
+      .from(heading.querySelector('i'),{opacity:0,duration:.7},amp)
+      .from(box.querySelectorAll('em,.when'),{opacity:0,stagger:.12,duration:.9},amp+.15);
+    const counter=box.querySelector('.sh-cd');
+    if(counter)timeline.from(counter,{opacity:0,duration:.9},amp+.67);
+    ctx.on('effects',({on})=>{if(!on)timeline.progress(1);});
+    ctx.on('motion',({motion})=>{if(motion==='lite')timeline.progress(1);});
+  });
+}
+
+function mountGallery(el,ctx){
+  if(ctx.reduced||ctx.effectsOff)return;
+  const items=[...el.querySelectorAll('.plates figure')];
+  const range=matchMedia('(pointer:coarse)').matches?3:6;
+  ctx.lib('scroll').then(({gsap,ScrollTrigger})=>{
+    if(ctx.reduced||ctx.effectsOff||!ScrollTrigger)return;
+    const group=gsap.context(()=>{
+      el.classList.add('v-gallery');
+      items.forEach((frame,i)=>{
+        const photo=frame.querySelector('img');
+        if(items.length>1)gsap.fromTo(photo,{yPercent:-range},{
+          yPercent:range,ease:'none',
+          scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:true}
+        });
+        // Never hide an image already in view if the library arrived late.
+        if(frame.getBoundingClientRect().top<innerHeight)return;
+        const lead=i%4===0;
+        const enter=gsap.timeline({scrollTrigger:{trigger:frame,start:'top 86%',once:true}});
+        enter.from(frame,{opacity:0,y:28,duration:.9,ease:'expo.out'},0)
+          .fromTo(frame,{clipPath:lead?'inset(0% 47% 0% 47%)':'inset(9% 9% 9% 9%)'},
+            {clipPath:'inset(0% 0% 0% 0%)',duration:lead?1.5:1.05,ease:lead?'expo.inOut':'power3.out',clearProps:'clipPath'},0);
+        photo.addEventListener('focus',()=>enter.progress(1),{once:true});
+      });
+    },el);
+    function stop(){group.revert();el.classList.remove('v-gallery');}
+    ctx.on('effects',({on})=>{if(!on)stop();});
+    ctx.on('motion',({motion})=>{if(motion==='lite')stop();});
+  }).catch(()=>el.classList.remove('v-gallery'));
 }
 const stamp=(el,ctx)=>{
   let selected=0,timer;
@@ -146,6 +268,7 @@ export default defineTheme({
      ${c.events.some(e=>e.address||e.venue)?html`<a href="#dia-diem">Chỉ đường</a>`:''}
      ${c.events.length?html`<a href="#lich">Lịch cưới</a>`:''}
    </nav>`,mount(el,ctx){
+     stageNames(el,ctx);
      const nav=el.querySelector('.v-nav');
      const update=()=>nav.classList.toggle('visible',!!nav.children.length && scrollY>innerHeight*.72 && scrollY+innerHeight<document.documentElement.scrollHeight-120);
      window.addEventListener('scroll',update,{passive:true});
@@ -156,7 +279,7 @@ export default defineTheme({
            entry.target.classList.add('in-view');watch.unobserve(entry.target);
          }
        },{threshold:.08});
-       document.querySelectorAll('.chapter,.plates figure,.memory,.fabric i,.slot,.venue,.letter,.choices,.credits,.bouquet,.sh-cal,.v-form-box').forEach(node=>watch.observe(node));
+       document.querySelectorAll('.chapter,.memory,.fabric i,.slot,.venue,.letter,.choices,.credits,.bouquet,.sh-cal,.v-form-box').forEach(node=>watch.observe(node));
      }
      const im=el.querySelector('.portrait');
      if(!im){el.querySelector('h1').classList.toggle('stacked',el.querySelector('h1').textContent.length>26);return;}
@@ -203,7 +326,7 @@ export default defineTheme({
      ${list.map((src,i)=>html`<figure><div class="v-window"><img src="${src}" loading="lazy" alt="${c.captions[c.album.indexOf(src)]||'Ảnh cưới '+(i+1)}"></div>
        <figcaption>Fig. ${two(i+1)} ${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}
     </div>`;
-   }},
+   },mount:mountGallery},
   {id:'lich',label:'Ngày cưới',provides:['when'],when:c=>c.events.length>0,
    render:c=>html`<div class="v-side">${heading('The day','Ngày cưới')}</div><div class="v-column">
     ${dates(c)}
@@ -219,7 +342,7 @@ export default defineTheme({
     ${c.events.map((e,i)=>e.address||e.venue?html`<article class="venue" data-ev="${i}"><small>${e.title}</small><h3>${e.venue}</h3><p>${e.address}</p>
     <a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a></article>`:'')}
     ${c.data.tips?html`<aside class="v-notes"><header class="supplement">${fern(1)}<small>Phụ lục · Notes</small></header><h3>Lưu ý cho khách</h3>${rows(c.data.tips)}</aside>`:''}
-    ${c.data.privateNote?html`<aside class="letter"><header class="supplement">${floret('#b2bfd7')}<small>Phụ lục · Lời nhắn</small></header><h3>Lời nhắn gửi ${c.guest('bạn')}</h3><div class="scratcher"><p>${c.data.privateNote}</p><canvas width="600" height="300" aria-hidden="true"></canvas></div><button type="button" class="unseal">Mở thư ngay</button></aside>`:''}`,mount:scratch},
+    ${c.data.privateNote?html`<aside class="letter"><header class="supplement">${floret('#b2bfd7')}<small>Phụ lục · Lời nhắn</small></header><h3>Lời nhắn gửi ${c.guest('bạn')}</h3><div class="scratcher"><button type="button" class="v-wax" aria-label="Gỡ dấu sáp">V</button><p>${c.data.privateNote}</p><canvas width="600" height="300" aria-hidden="true"></canvas><span class="v-hint">Chà nhẹ để đọc thư</span></div><button type="button" class="unseal">Mở thư ngay</button></aside>`:''}`,mount:scratch},
   {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<div class="v-side">${heading('R.S.V.P.','Hồi âm',2)}</div><div class="v-column">${c.data.deadline?html`<p class="v-deadline">${c.data.deadline}</p>`:''}${paperChoice(c,'v')}${renderRsvpBlock(c,'v')}</div>`,mount:mountPaperChoice},
   {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>html`${heading('Wedding gift','Mừng cưới',1)}${renderGiftBlock(c,'v')}`},
   {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`${heading('Guest book','Lời chúc')}${renderGuestbookBlock(c,'v')}`},

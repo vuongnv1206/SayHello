@@ -2,6 +2,10 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
+### 25/12/2026 · M01 VOWS, chữ trên ảnh, album và thư
+
+Đã đọc mã công khai và thử lại [ba tương tác](../packages/themes/vows/README.md). Dùng GSAP và ScrollTrigger có sẵn cho chữ và khung ảnh. Chặn chạm xuyên bìa, gỡ sáp riêng, chà theo diện tích và chỉnh đơn vị trong Admin. Chrome 320/390/1440 px, thử cả mất CDN, lite, giảm chuyển động, tắt ✦, mở ảnh và đọc thư. Chưa kiểm Safari iOS, Zalo thật hoặc nghiệm thu lại với chủ dự án. 350 kiểm thử đạt.
+
 ### 25/12/2026 · Bìa M01 VOWS
 
 Đã thay cách lật mười dải bằng ba phần giấy nối khớp, tách nhịp chữ và đo lại [58 mốc mỗi cỡ màn hình](../packages/themes/vows/README.md) trên Chrome. Đã cập nhật quy tắc trong THEMES và mục lật giấy trong Kho. Đồng bộ Node 24, 349 kiểm thử, lint, typecheck và build đạt. Chờ xem lại cảm giác mở, bóng giấy và thử Safari iOS/Zalo thật. Chưa triển khai lên máy chủ.
