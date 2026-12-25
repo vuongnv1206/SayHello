@@ -8,7 +8,7 @@ Mã công khai `xitie-chinese`. Hạng kỹ thuật `basic`. [Nguồn](https://x
 
 [đo] So bìa và cảnh đầu nguồn tại 390 × 844. Bản Việt mở bằng chạm trên Chrome 320 × 568, 390 × 844, 1440 × 900. Không tràn ngang hoặc bật nhầm hộp thoại. Preview ba cỡ và bản nhẹ đạt. Bỏ qua và giảm chuyển động đi thẳng tới nội dung. Thân dùng lịch, địa điểm, album, hồi âm và lời chúc theo dữ liệu. Tài nguyên demo từ sampleWedding, không chép tài sản nguồn.
 
-Chưa thử lưu với ảnh khách, Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
+Chưa thử Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
 ## Lần đo trước khi chỉnh desktop
 
@@ -22,7 +22,7 @@ Chưa thử lưu với ảnh khách, Safari iOS hay Zalo thật. Chưa xác nh�
 
 [nguồn và bản Việt] Từ 1000 px, bản Việt chia sảnh thành chữ bên trái và ảnh 3:4 bên phải, cao tối đa 66svh. Album ngang có khung sáng trên nền son. Vẫn khác nguồn ở họa tiết mái, vật liệu cánh cửa, phản chiếu, số lượng đèn, timeline và nền hồi âm.
 
-[đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 13 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Chưa có bằng chứng đủ cho từng khung, lưu và tải lại ảnh khách, Safari iOS và Zalo thật.
+[đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 13 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Lần đối chiếu tĩnh này chưa bao gồm luồng lưu ảnh và ghi video liên tục.
 
 ### Cảnh Three.js
 
@@ -30,6 +30,16 @@ Chưa thử lưu với ảnh khách, Safari iOS hay Zalo thật. Chưa xác nh�
 
 [đo] Chrome WebGL2 với SwiftShader. Đã quan sát canvas ở hai phía tại 320, 390 và 1440 px qua nhiều lượt. Một số lượt có cấp bản lưu đệm của đúng mô-đun CDN để tách thời gian mạng. Có lượt thư viện chưa sẵn sàng khi chạm nên cửa CSS mở. Giới hạn chờ nạp 4 giây, không chặn nút chạm. Thử mất ngữ cảnh khi mở, bỏ qua, lite, gate3d=0, mở thường, tắt ✦ khi thả đèn. Không dùng kết quả SwiftShader để suy ra tốc độ GPU điện thoại.
 
-[đo] Kiểm dựng HTML với tên dài, hai lễ khác ngày, dữ liệu qua parseInvitationInput, buildInviteData và 0/1/2/8/12 đường dẫn ảnh thử. Cả hai địa điểm xuất hiện, không có ảnh demo trong thẻ img, album thu gọn khi chỉ đủ ảnh đầu. Đã thử parseGuestInput cho lời chúc. Chưa kiểm tải ảnh qua trình tạo và lưu cơ sở dữ liệu với các bộ ảnh này.
+[đo] Kiểm dựng HTML với tên dài, hai lễ khác ngày, dữ liệu qua parseInvitationInput, buildInviteData và 0/1/2/8/12 đường dẫn ảnh thử. Cả hai địa điểm xuất hiện, không có ảnh demo trong thẻ img, album thu gọn khi chỉ đủ ảnh đầu. Đã thử parseGuestInput cho lời chúc. Kiểm trình tạo bằng bộ 10 ảnh riêng bên dưới.
 
 [đo] Lượt 40 cặp ảnh phía trên giúp phát hiện ảnh có thể đen lúc đến cuối sân. Lượt kiểm sau sửa dùng ảnh đã tải xong trên CanvasTexture, xác nhận ảnh hiện trong sân và khi về HTML, mặt hồ hiện dưới đèn. Lúc chạy nhiều lượt Chrome cùng lúc, kiểm bỏ qua có lần vượt 900 ms. Sau khi ngưng vẽ lúc cửa đứng yên và chạy riêng, preview đạt 4/4. Chưa xác định riêng phần ảnh hưởng của tải máy.
+
+## Kiểm video và trình tạo
+
+[đo] Ghi Chrome liên tục ở 320 × 568, 390 × 844 và 1440 × 900, từ bìa đến cuối, cùng thao tác mở và cuộn theo tỉ lệ chiều dài trang trong 26 giây. Căn hai video theo mốc nhả tay, lấy phần thời gian chung ở 25 hình/giây. So chuỗi thay đổi độ sáng từng khung ở độ phân giải phân tích 96 × 96 và nhật ký vị trí cuộn, tương ứng 1102 / 1049 / 1268 cặp. Không tràn chiều ngang. Đây là phép đo chuyển động, không chứng minh giống từng pixel hoặc tốc độ thực trên điện thoại. Khi trình duyệt khựng, video có thể giữ lại hình trước.
+
+Ghi được cả hai sân WebGL2 ở ba cỡ, dùng mô-đun Three.js 0.170.0 đã lưu đệm cho bản Việt. Trước sửa, một lần 390 px có khoảng trống 4467 ms giữa hai callback lúc mở. Đã theo night3d.js giới hạn thời gian mô phỏng 50 ms mỗi khung, giảm tỉ lệ vẽ khi trung bình 24 khung vượt 26 ms và thoát khi quá chậm. Kiểm lại ba cỡ trên demo sau sửa, gồm trì hoãn 850 ms tại 390 px. Đã mở được, gỡ canvas cửa, dựng trời đèn và dừng khi tắt ✦. Lượt kiểm lại không tính vào thống kê video trước sửa.
+
+[đo] Tạo bản nháp qua API cục bộ, đăng nhập thử, dùng trình tạo tải 10 PNG thử khác nhau, dọc và ngang. Đổi ảnh đôi từ 1 sang 2 và ảnh kết từ 10 sang 9, bấm Lưu thay đổi, đổi mẫu rồi quay lại và tải lại. Kiểm tra mã ảnh, thứ tự, hai vị trí đã lưu và đủ 10 mã trong bản xem thử. Không dùng dữ liệu khách thật. Safari iOS và Zalo thật chưa thử.
+
+[đo] Kiểm tiếp ở phiên khách riêng trên Next.js với cơ sở dữ liệu tạm. Phát hiện ảnh kết bị album nhận trước dù đã lưu đúng vai trò. Đã ưu tiên bìa và kết khi khử trùng, thêm kiểm thử hồi quy. Chạy lại từ trình tạo, mở trang khách ở 390 px, kiểm giải mã ảnh, đúng ảnh 2 ở đầu và 9 ở cuối, đủ 10 ảnh, có địa điểm. URL ảnh thử trả 404 trước công khai và sau chuyển về riêng tư. Tất cả thay đổi trạng thái nằm trong môi trường thử cục bộ.

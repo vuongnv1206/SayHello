@@ -34,11 +34,16 @@ function stage(T, host, fov, lost) {
     block(g,0xffab38,0,-.78,0,.05,.42,.05);
     return g;
   }
-  let frame,stopped=false;
+  let frame,stopped=false,quality=1,drops=0;
+  let previous=null,elapsed=0,samples=0,clock=0;
+  function resetTiming(){
+    previous=null;
+    elapsed=samples=0;
+  }
   const fit = () => {
     const w=host.clientWidth,h=host.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,1200/Math.max(w,h)));
+    renderer.setPixelRatio(quality*Math.min(devicePixelRatio,1.5,1200/Math.max(w,h)));
     renderer.setSize(w,h,false);
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
@@ -53,6 +58,7 @@ function stage(T, host, fov, lost) {
     stopped=true;
     cancelAnimationFrame(frame);
     resize.disconnect();
+    document.removeEventListener('visibilitychange',resetTiming);
     canvas.removeEventListener('webglcontextlost',lost);
     canvas.remove();
     const shapes=new Set([box,ball]),paints=new Set(materials.values()),maps=new Set();
@@ -70,16 +76,35 @@ function stage(T, host, fov, lost) {
     canvas.className=className;
     canvas.setAttribute('aria-hidden','true');
     canvas.addEventListener('webglcontextlost',lost);
+    document.addEventListener('visibilitychange',resetTiming);
     fit();
     resize.observe(host);
     tick=now=>{
       frame=0;
       if(stopped)return;
       try {
-        const animate=paint(now);
+        // Do not skip the entire courtyard after a long GPU stall or a tab switch.
+        if(previous!==null){
+          const delta=Math.max(0,now-previous);
+          clock+=Math.min(delta,50);
+          elapsed+=delta;
+          samples++;
+          if(samples>=4 && elapsed/samples>700){dispose();lost();return}
+          if(samples===24){
+            if(elapsed/samples>26 && drops<2){
+              quality*=.72;
+              drops++;
+              fit();
+            }
+            elapsed=samples=0;
+          }
+        }
+        previous=now;
+        const animate=paint(clock);
         if(stopped)return;
         renderer.render(scene,camera);
         if(animate!==false)wake();
+        else resetTiming();
       }catch{dispose();lost()}
     };
     host.prepend(canvas);
@@ -236,8 +261,7 @@ export function buildCourtyard(T,host,lost,finish) {
     frame.position.set(x,y,-46.05);
     frame.scale.set((b.width+12)*units,(b.height+24)*units,.04);
   }
-  const born=performance.now();
-  let start=null,current=0,goal=0,last=born,from=0;
+  let start=null,current=0,goal=0,last=0,from=0;
   s.run('cn-stage',now=>{
     const playing=start!==null,t=playing?(now-start)/1000:0;
     const size=camera.aspect+':'+host.clientHeight;
@@ -259,16 +283,16 @@ export function buildCourtyard(T,host,lost,finish) {
     });
     const vertical=camera.aspect<1,k=2*Math.tan(Math.PI/10);
     const distance=(vertical?Math.max(4.95/camera.aspect,9.4):9)/k;
-    const z=distance+1.6*(1-clamp((now-born)/2400))**3-.9*(playing?from*(1-clamp(t)):current);
+    const z=distance+1.6*(1-clamp(now/2400))**3-.9*(playing?from*(1-clamp(t)):current);
     camera.position.set(0,mix(vertical?3.7:3.55,2.6,smooth(travel/.42))-.35*Math.sin(travel*Math.PI),mix(z,-40,travel));
     camera.lookAt(0,mix(vertical?3.8:3.53,2.6,smooth(travel/.5)),camera.position.z-20);
     host.style.setProperty('--yard-alpha',String(1-smooth((travel-.88)/.12)));
-    return playing || now-born<2400 || Math.abs(current-goal)>.001;
+    return playing || now<2400 || Math.abs(current-goal)>.001;
   });
   return {
     dispose:s.dispose,
     pull(v){goal=v;s.wake()},
-    play(){viewport='';from=current;start=performance.now();s.wake()},
+    play(){viewport='';from=current;start=last;s.wake()},
   };
 }
 
@@ -301,9 +325,8 @@ export function buildSky(T,host,lost){
   lake.position.z=-33;
   scene.add(lake);
   const lights=Array.from({length:32},(_,i)=>lantern(scene,0,0,0,i ? .32 : 1.05));
-  const start=performance.now();
   s.run('cn-sky',now=>{
-    const t=(now-start)/1000;
+    const t=now/1000;
     lake.material.uniforms.clock.value=t;
     camera.position.set(0,2.1+.5*smooth(t/7),11);
     camera.rotation.x=.11*smooth((t-.5)/6.5);

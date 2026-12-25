@@ -6,8 +6,9 @@ export function photographs(c) {
   const seen=new Set();
   const take=src=>src&&!seen.has(src)?(seen.add(src),src):'';
   const hero=take(c.data.images?.hero?c.img('hero'):c.album[0]);
-  const album=c.album.map((src,i)=>({src:take(src),caption:c.captions[i]||''})).filter(p=>p.src);
+  // The editor keeps assigned photos in the library order. Reserve both roles first.
   const thanks=take(c.data.images?.thanks?c.img('thanks'):'');
+  const album=c.album.map((src,i)=>({src:take(src),caption:c.captions[i]||''})).filter(p=>p.src);
   return {hero,album,thanks};
 }
 function albumSplit(c) {

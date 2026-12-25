@@ -223,3 +223,19 @@ test('VOWS và Exhibit chỉ mở khi thả tay đủ xa, chạm hoặc dùng b�
     assert.equal(opened,radial,'Chỉ màn Exhibit mở khi kéo ngang sang phải');
   }
 });
+
+test('Ảnh bìa và ảnh kết được giữ đúng vị trí khi vẫn có trong thứ tự thư viện', () => {
+  const album = Array.from({ length: 10 }, (_, i) => `/uploads/wedding-${i + 1}.webp`);
+  for (const id of ['starlit', 'xitie-chinese', 'hiyori-winter']) {
+    const images = { personal: true, album, hero: album[1], thanks: album[8] };
+    const doc = renderDocument(STANDARD_THEMES[id], { ...STANDARD_DEMOS[id], images }, { assetBase: `/_e/themes/${id}/` });
+    const gallery = doc.match(/<section[^>]*id="album"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+    const end = doc.match(/<section[^>]*id="cam-on"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+    assert.ok(doc.slice(0, doc.indexOf('id="album"')).includes(`src="${images.hero}"`), id);
+    assert.ok(end.includes(`src="${images.thanks}"`), id);
+    for (const src of album) {
+      assert.equal(doc.split(`src="${src}"`).length - 1, 1, id + ' ' + src);
+      assert.equal(gallery.includes(`src="${src}"`), src !== images.hero && src !== images.thanks, id);
+    }
+  }
+});

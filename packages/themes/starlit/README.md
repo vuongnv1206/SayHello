@@ -19,7 +19,7 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 - Rà lại bản đầu trên máy hiện tại. Đã sửa việc tắt ✦ tự mở lời nhắn cào, bỏ qua chuyển chòm sao khi mở bìa và rút thao tác giữ thắp sao thành chạm. Các nghi thức này chỉ rút gọn theo chế độ giảm chuyển động.
 - [đo] Bản nhẹ từng báo 11 canvas lớn. Đã bỏ vẽ vòm, quầng ảnh và tinh vân cuối ở chế độ nhẹ, dùng nền tĩnh và giữ trăng nhỏ. Đã qua 16/16 lượt (4 bảng màu × 320, 390, 1440, bản nhẹ) trên bản sao tài nguyên cố định và trên thư mục đồng bộ. Lỗi 404 ảnh kết từng xảy ra khi có các lượt đồng bộ đồng thời. Chưa xác lập nguyên nhân duy nhất.
 - [nguồn] Mở Xitie case 10 với tên An tại 390 × 844, đọc render.js, so chòm sao giữa bìa, tên khách, tên đôi, ngày và ảnh đầu. Đã thu khung ảnh và chỉnh góc, giữ hai lối tắt tiếng Việt. Chữ trên sao lấy tên ngắn hoặc ký tự đầu khi thắp. Lịch dùng chung engine với thời lượng mặc định 3 giờ.
-- [đo] Chrome cảm ứng 320/390/1440, không tự bật hộp thoại khi chạm. Nhả ở 350 ms chưa thắp, giữ 970 ms đã thắp. Đã kiểm lưu qua parseInvitationInput và buildInviteData cho lịch trình, lưu ý, liên hệ, thư, hạn hồi âm và thiệp giấy. Chưa thử lưu ảnh qua trình tạo trên máy thật.
+- [đo] Chrome cảm ứng 320/390/1440, không tự bật hộp thoại khi chạm. Nhả ở 350 ms chưa thắp, giữ 970 ms đã thắp. Đã kiểm lưu qua parseInvitationInput và buildInviteData cho lịch trình, lưu ý, liên hệ, thư, hạn hồi âm và thiệp giấy. Chưa thử trên máy thật.
 
 - Nâng độ sáng `--sl-soft` trên cả 4 bảng màu để đảm bảo tương phản `>= 4.5:1` trên bề mặt `#1a2740`.
 - Bộ lọc vải chỉ bật trong cử chỉ trên máy đủ khả năng. Máy yếu giữ lớp nếp gấp CSS.
@@ -38,8 +38,18 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 
 [nguồn và bản Việt] Từ 1024 px, nguồn chia cột 1,08 / 0,92. Bản Việt đặt chữ và đếm ngược bên trái, ảnh bên phải, giữ tên dài được xuống dòng. Timeline chia hai phía, album ba ảnh mỗi hàng. Thiếu ảnh đầu thì trở lại một cột. Màn kéo dùng nhiễu SVG, đèn điểm và độ dịch 22, giữ cố định trong một lần kéo để giảm chi phí. Chưa mô phỏng độ dịch thay đổi theo vận tốc trên desktop.
 
-[đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 22 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Chưa có bằng chứng đủ cho từng khung, lưu và tải lại ảnh khách, Safari iOS và Zalo thật.
+[đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 22 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Lần đối chiếu tĩnh này chưa bao gồm luồng lưu ảnh và ghi video liên tục.
 
-[đo] Kiểm dựng HTML với tên dài, hai lễ khác ngày, dữ liệu qua parseInvitationInput, buildInviteData và 0/1/2/8/12 đường dẫn ảnh thử. Cả hai địa điểm xuất hiện, không có ảnh demo trong thẻ img, album thu gọn khi chỉ đủ ảnh đầu. Đã thử parseGuestInput cho lời chúc. Chưa kiểm tải ảnh qua trình tạo và lưu cơ sở dữ liệu với các bộ ảnh này.
+[đo] Kiểm dựng HTML với tên dài, hai lễ khác ngày, dữ liệu qua parseInvitationInput, buildInviteData và 0/1/2/8/12 đường dẫn ảnh thử. Cả hai địa điểm xuất hiện, không có ảnh demo trong thẻ img, album thu gọn khi chỉ đủ ảnh đầu. Đã thử parseGuestInput cho lời chúc. Kiểm trình tạo bằng bộ 10 ảnh riêng bên dưới.
 
 [đo] Preview sau sửa desktop đạt 16/16 lượt gồm ba chiều rộng và bản nhẹ.
+
+## Kiểm video và trình tạo
+
+[đo] Ghi Chrome liên tục ở 320 × 568, 390 × 844 và 1440 × 900, từ bìa đến cuối, cùng thao tác mở và cuộn theo tỉ lệ chiều dài trang trong 26 giây. Căn hai video theo mốc nhả tay, lấy phần thời gian chung ở 25 hình/giây. So chuỗi thay đổi độ sáng từng khung ở độ phân giải phân tích 96 × 96 và nhật ký vị trí cuộn, tương ứng 1013 / 1153 / 1019 cặp. Không tràn chiều ngang. Đây là phép đo chuyển động, không chứng minh giống từng pixel hoặc tốc độ thực trên điện thoại. Khi trình duyệt khựng, video có thể giữ lại hình trước.
+
+Đã sửa phóng nền bìa. Trước đây canvas 420 × 720 bị cắt dọc khi phủ màn hình ngang. Giờ vẽ đúng tỷ lệ màn, tính lại khi đổi kích thước và dừng quan sát khi mở xong. Trên Chrome 1440 × 900, canvas và màn vải cùng kích thước 1440 × 916 (16 px dư để kéo). Chòm sao có chuyển động thu về tên đôi theo nguồn. Mục địa điểm đi sau lịch và gia đình nên lệch nhịp cuộn với nguồn.
+
+[đo] Tạo bản nháp qua API cục bộ, đăng nhập thử, dùng trình tạo tải 10 PNG thử khác nhau, dọc và ngang. Đổi ảnh đôi từ 1 sang 2 và ảnh kết từ 10 sang 9, bấm Lưu thay đổi, đổi mẫu rồi quay lại và tải lại. Kiểm tra mã ảnh, thứ tự, hai vị trí đã lưu và đủ 10 mã trong bản xem thử. Không dùng dữ liệu khách thật. Safari iOS và Zalo thật chưa thử.
+
+[đo] Kiểm tiếp ở phiên khách riêng trên Next.js với cơ sở dữ liệu tạm. Phát hiện ảnh kết bị album nhận trước dù đã lưu đúng vai trò. Đã ưu tiên bìa và kết khi khử trùng, thêm kiểm thử hồi quy. Chạy lại từ trình tạo, mở trang khách ở 390 px, kiểm giải mã ảnh, đúng ảnh 2 ở đầu và 9 ở cuối, đủ 10 ảnh, có địa điểm. URL ảnh thử trả 404 trước công khai và sau chuyển về riêng tư. Tất cả thay đổi trạng thái nằm trong môi trường thử cục bộ.

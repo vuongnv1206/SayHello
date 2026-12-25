@@ -94,7 +94,7 @@ body {
 html[data-topic="wine-night"] .sl-intro-veil { background: radial-gradient(130% 80% at 50% 10%, #2c1720 0%, #150a0f 62%); }
 html[data-topic="pine-night"] .sl-intro-veil { background: radial-gradient(130% 80% at 50% 10%, #16281f 0%, #09120d 62%); }
 html[data-topic="ember-night"] .sl-intro-veil { background: radial-gradient(130% 80% at 50% 10%, #262019 0%, #120e0a 62%); }
-.sl-veil-cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+.sl-veil-cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: .72; }
 .sl-veil-fold {
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: repeating-conic-gradient(from 4deg at var(--gx, 50%) var(--gy, 82%), rgba(0, 0, 0, .34) 0deg, rgba(255, 255, 255, .05) 5deg, rgba(0, 0, 0, .1) 9deg, rgba(255, 255, 255, .035) 13deg, rgba(0, 0, 0, .34) 17deg);
@@ -121,7 +121,7 @@ html[data-topic="ember-night"] .sl-intro-veil { background: radial-gradient(130%
 .sl-star-glow { position: absolute; left: 50%; top: 50%; width: 9rem; height: 9rem; margin: -4.5rem 0 0 -4.5rem; border-radius: 50%; background: radial-gradient(circle, rgba(var(--sl-glow-rgb), .22) 0%, transparent 66%); animation: sl-breathe 3.2s ease-in-out infinite alternate; }
 @keyframes sl-breathe { from { transform: scale(.86); opacity: .7; } to { transform: scale(1.06); opacity: 1; } }
 
-.sl-cst-svg { position: relative; display: block; height: clamp(6.4rem, 30vw, 9.5rem); width: auto; max-width: 84vw; aspect-ratio: var(--cst-ar, 1); overflow: visible; }
+.sl-cst-svg { position: relative; display: block; height: clamp(6.4rem, 31vw, 9.6rem); width: auto; max-width: 86vw; aspect-ratio: var(--cst-ar, 1); overflow: visible; }
 .sl-cs-c { fill: currentColor; }
 .sl-cs-h { fill: url(#sl-cs-glow); opacity: .7; }
 .sl-cs-dust { fill: currentColor; opacity: .38; }

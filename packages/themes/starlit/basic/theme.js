@@ -113,8 +113,25 @@ function mountCover(el, c) {
     c.on('effects', ({ on }) => { if (skyBox) skyBox.hidden = !on; if (on) paintSky(); });
   }
 
-  if (veilCv && !c.reduced && !c.effectsOff) {
-    try { drawPane(veilCv, hostEl, { ang: -52, wid: 0.36, gain: 0.72, per: 340, seed: 13, big: 4 }); } catch {}
+  if (veilCv && !c.reduced) {
+    const paintVeil = () => {
+      if (c.opened || c.effectsOff || c.reduced || !veilCv.clientWidth || !veilCv.clientHeight) return;
+      const scale = Math.min(devicePixelRatio, 1.5, 1600 / Math.max(veilCv.clientWidth, veilCv.clientHeight));
+      const width = Math.round(veilCv.clientWidth * scale);
+      const height = Math.round(veilCv.clientHeight * scale);
+      if (veilCv.width === width && veilCv.height === height && veilCv.dataset.painted) return;
+      veilCv.width = width;
+      veilCv.height = height;
+      try {
+        drawPane(veilCv, hostEl, { ang: -52, wid: 0.36, gain: 0.72, per: 340, seed: 13, big: 4, scale });
+        veilCv.dataset.painted = '1';
+      } catch {}
+    };
+    paintVeil();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(paintVeil) : null;
+    observer?.observe(veilCv);
+    c.on('effects', ({on}) => { if (on) paintVeil(); });
+    c.on('open', () => observer?.disconnect());
   }
 
   // Keep the texture static on touch devices to avoid re-rasterizing the entire curtain.
