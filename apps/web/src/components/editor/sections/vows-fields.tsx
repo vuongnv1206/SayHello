@@ -6,12 +6,12 @@ export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateN
 
 const editorialNames = new Map([
   ["vows", "VOWS"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
-  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["heritage", "Heritage"], ["stitch", "Stitch"],
+  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["wisteria-canopy", "Wisteria Canopy"], ["heritage", "Heritage"], ["stitch", "Stitch"],
 ]);
 export const hasEditorialFields = (theme: string) => editorialNames.has(theme);
 
 export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
-  const botanical = theme === "botanical-pressed-wildflower";
+  const botanical = ["botanical-pressed-wildflower", "wild-stems", "wisteria-canopy"].includes(theme);
   const exhibit = theme === "exhibit";
   const set=(fields:Partial<VowsCopy>)=>onChange({...value,...fields});
   const memory=(i:number,patch:Partial<Memory>)=>set({story:value.story.map((row,j)=>i===j?{...row,...patch}:row)});

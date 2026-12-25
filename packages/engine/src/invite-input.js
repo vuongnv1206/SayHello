@@ -1,3 +1,4 @@
+const paperThemes=['botanical-pressed-wildflower','wild-stems','wisteria-canopy'];
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
 // Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
 import { isInviteSlug } from './guest-input.js';
@@ -153,8 +154,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     Array.from({length:8}, (_,i) => ['album-'+(i+1), clean(body.chapters?.['album-'+(i+1)], 60)]).filter(([,v])=>v)
   ) : {};
   const rows = value => typeof value === 'string' ? value.split('\n').map(line=>clean(line,240)).filter(Boolean).slice(0,12).join('\n') : '';
-  const vows = ['vows','hiyori-b','exhibit','botanical-pressed-wildflower','heritage','stitch'].includes(body.theme) ? {
-    ...(body.theme==='botanical-pressed-wildflower'?{stays:rows(body.vows?.stays),travel:rows(body.vows?.travel)}:{}),
+  const vows = ['vows','hiyori-b','exhibit',...paperThemes,'heritage','stitch'].includes(body.theme) ? {
+    ...(paperThemes.includes(body.theme)?{stays:rows(body.vows?.stays),travel:rows(body.vows?.travel)}:{}),
     ...(['exhibit','vows','stitch'].includes(body.theme)?{contacts:rows(body.vows?.contacts),paperInvite:body.vows?.paperInvite===true}:{}),
     ...(['hiyori-b','exhibit','vows','heritage','stitch'].includes(body.theme)?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
     story: (Array.isArray(body.vows?.story) ? body.vows.story : []).slice(0, 6).map(row=>({
@@ -210,9 +211,9 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
       dressCode:content.vows?.dressCode || '',dressColors:content.vows?.dressColors || [],
       ...(!demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {})
     } : {}),
-    ...(demo.slug==='demo-botanical-pressed-wildflower'?{stays:content.vows?.stays||'',travel:content.vows?.travel||''}:{}),
+    ...(paperThemes.includes(demo.slug?.replace(/^demo-/,''))?{stays:content.vows?.stays||'',travel:content.vows?.travel||''}:{}),
     ...(demo.vowsDemo || demo.slug==='demo-exhibit' || demo.slug==='demo-stitch' ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
-    ...(['exhibit','botanical-pressed-wildflower'].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
+    ...(['exhibit',...paperThemes].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,

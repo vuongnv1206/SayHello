@@ -1,0 +1,11 @@
+@import "../../../standard-kit/src/paper-invitation.css";
+:root{--sh-accent:#59475f;--bf-paper:#fffdfb}
+.bf-face,.bf-stage{
+  background:var(--grain),repeating-linear-gradient(90deg,#83786419 0 1px,transparent 1px 3px),repeating-linear-gradient(#a09b8122 0 1px,transparent 1px 3px),#eeebdf;
+}
+.ws-border{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.bf-invitation .bf-copy{width:100%;padding:28cqw 18cqw 19cqw;gap:4cqw}
+.bf-names{font:400 clamp(17px,6.1cqw,30px)/1.1 var(--sh-font-display);letter-spacing:-.025em}
+.bf-names i{font:italic .85em var(--sh-font-display);margin:2cqw auto}
+.bf-silk{background-color:#c1b6c7}
+.bf-medallion{background-color:#eee6e9}

@@ -1,24 +1,24 @@
 # Phiếu đối chiếu một sản phẩm
 
-Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con.
+Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con. Xem [định nghĩa 5 lớp & quy trình Source-First](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
 
 - Mã, tên, [nguồn](../thu-vien-thiep/MAU-DA-UNG.md), ngày xem, thiết bị, đường dẫn bản Việt và mốc mã nguồn.
 - Điều chủ dự án thực sự thích, điều chưa rõ, giới hạn và phần gác.
 - Đôi nào chọn, ảnh nào tôn họ, điều khiến họ tự hào khi gửi và việc khách cần làm ngay.
-- Bằng chứng nguồn, điều chỉ suy đoán, phần tự bổ sung để dùng ở Việt Nam.
+- Cơ chế và thư viện thực tế của nguồn (`[nguồn]`), phần phải đo runtime (`[đo]`), phần chỉ suy đoán (`[ước lượng]`) và phần tự bổ sung để dùng ở Việt Nam.
 
 ## So trực tiếp
 
-Thêm, bớt hoặc đổi thứ tự dòng theo nguồn. Với ảnh tĩnh chỉ ghi đúng mặt đã quan sát. Mỗi hàng ghi cả tỷ lệ, vị trí, cách chuyển và phản ứng khi thao tác nhanh.
+Thêm, bớt hoặc đổi thứ tự dòng theo nguồn. Gắn nhãn `[nguồn]` / `[đo]` / `[ước lượng]` cho các thông số (`duration`, `delay`, `overlap`, `easing`, `origin`, bóng/chất liệu). Với ảnh tĩnh chỉ ghi đúng mặt đã quan sát.
 
-| Điểm xem | Nguồn và bằng chứng | Bản Việt | Sai khác và lý do | Ít ảnh, chữ dài, chuyển động tắt | Việc cần sửa |
-|---|---|---|---|---|---|
-| Bìa | | | | | |
-| Lúc mở | | | | | |
-| Ảnh, tên và lời mời | | | | | |
-| Hai họ và lịch | | | | | |
-| Khoảnh khắc và album | | | | | |
-| Hồi âm đến cảm ơn | | | | | |
+| Điểm xem | Lớp (cơ chế / chuyển động / chất liệu / bố cục / `fx`) | Nguồn và thông số `[nguồn]`/`[đo]` | Bản Việt | Sai khác và lý do | Ít ảnh, chữ dài, tắt `fx` / `lite` | Việc cần sửa |
+|---|---|---|---|---|---|---|
+| Bìa | | | | | | |
+| Lúc mở | | | | | | |
+| Ảnh, tên và lời mời | | | | | | |
+| Hai họ và lịch | | | | | | |
+| Khoảnh khắc và album | | | | | | |
+| Hồi âm đến cảm ơn | | | | | | |
 
 ## Nội dung Việt và tài sản
 

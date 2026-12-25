@@ -145,7 +145,10 @@ Object.assign(STANDARD_DEMOS.exhibit,{
   events:exhibitSample.events,date:exhibitSample.date,story:exhibitSample.story,
 });
 
-import botanical from '../../themes/botanical-pressed-wildflower/basic/theme.js';
+import botanicalTheme from '../../themes/botanical-pressed-wildflower/basic/theme.js';
+import wildStems from '../../themes/wild-stems/basic/theme.js';
+import wisteria from '../../themes/wisteria-canopy/basic/theme.js';
+for (const botanical of [botanicalTheme,wildStems,wisteria]) {
 const botanicalSample = sampleWedding();
 release(botanical,'lich-ban',botanical.tagline,{...botanicalSample.images});
 Object.assign(STANDARD_DEMOS[botanical.id],{
@@ -154,3 +157,4 @@ Object.assign(STANDARD_DEMOS[botanical.id],{
   travel:'Đường đến buổi tiệc | Hãy chọn đúng địa chỉ của buổi lễ bạn tham dự ở phần lịch cưới.\nNếu đi ô tô | Bạn có thể hỏi lễ tân về chỗ gửi xe khi đến sảnh.',
   events:botanicalSample.events,date:botanicalSample.date,story:[],
 });
+}

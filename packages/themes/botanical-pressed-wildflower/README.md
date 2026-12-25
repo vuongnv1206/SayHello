@@ -31,7 +31,7 @@ Mã công khai `botanical-pressed-wildflower`. Hạng kỹ thuật tạm `basic`
 
 ## Trạng thái và phạm vi
 
-Đã đối chiếu ngày 24/12/2026. [Demo](http://127.0.0.1:3000/demo/botanical-pressed-wildflower/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=botanical-pressed-wildflower) · [Phong bì, hồi âm và lưu trú](basic/stationery.js) · [Kho](../../../docs/san-xuat/KHO.md). Chủ dự án đã chốt M21 ngày 24/12/2026. Kiểm chứng phát hành là bước riêng.
+Đã đối chiếu ngày 24/12/2026. [Demo](http://127.0.0.1:3000/demo/botanical-pressed-wildflower/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=botanical-pressed-wildflower) · [Phong bì, hồi âm và lưu trú](../../standard-kit/src/stationery.js) · [Kho](../../../docs/san-xuat/KHO.md). Chủ dự án đã chốt M21 ngày 24/12/2026. Kiểm chứng phát hành là bước riêng.
 
 ## Quan sát nguồn và giới hạn
 

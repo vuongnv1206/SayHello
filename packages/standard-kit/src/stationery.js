@@ -1,13 +1,16 @@
 import {html,parts,br} from '@sayhello/engine';
-import {ngayDu,gioCua,bindReplyDialog} from '../../../standard-kit/src/helpers.js';
-import {wildflower} from './art.js';
+import {ngayDu,gioCua,bindReplyDialog} from './helpers.js';
+
 
 const duration=2450;
-export function cover(c) {
+export function stationery(art){
+  return {cover:c=>cover(c,art),invitation:c=>invitation(c,art),stays:c=>stays(c,art)};
+}
+function cover(c,art) {
   const when=c.main&&parts(c.main.date)?ngayDu(parts(c.main.date)):'';
   return html`<div class="bf-cover">
     <div class="bf-face">
-      ${wildflower()}
+      ${art()}
       <p class="bf-face-kicker">Trân trọng kính mời</p>
       <h1 class="bf-face-names"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
       ${when?html`<p class="bf-face-date">${when}</p>`:''}
@@ -18,10 +21,10 @@ export function cover(c) {
   </div>`;
 }
 
-function card(c) {
+function card(c,art) {
   const long=Math.max(c.names.first.length,c.names.second.length)>13;
   return html`<div class="bf-invitation${long?' bf-long':''}">
-    ${wildflower()}
+    ${art(true)}
     <div class="bf-copy">
       <h1 class="bf-names"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
       <div class="bf-print">
@@ -37,14 +40,14 @@ function card(c) {
   </div>`;
 }
 
-export function invitation(c) {
+function invitation(c,art) {
   return html`<div class="bf-stage">
     <div class="bf-ribbon" aria-hidden="true"></div>
     <div class="bf-set">
       <div class="bf-mail" aria-hidden="true">
-        <div class="bf-lid"><div class="bf-silk">${wildflower()}</div></div>
+        <div class="bf-lid"><div class="bf-silk">${art()}</div></div>
       </div>
-      ${card(c)}
+      ${card(c,art)}
       <div class="bf-pocket" aria-hidden="true"></div>
       <div class="bf-flap" aria-hidden="true"></div>
     </div>
@@ -115,7 +118,7 @@ export function mountCover(el,c) {
   });
 }
 
-function stay(line) {
+function stay(line,art) {
   const [name,info,link]=line.split('|').map(s=>s.trim());
   let href='';
   if(link) {
@@ -125,17 +128,17 @@ function stay(line) {
     } catch { /* Keep the address even when a link is invalid. */ }
   }
   return html`<article>
-    <div class="bf-medallion" aria-hidden="true">${wildflower()}</div>
+    <div class="bf-medallion" aria-hidden="true">${art()}</div>
     <div><h3>${name}</h3><p>${info||''}</p>
       ${href?html`<a class="bf-link" href="${href}" target="_blank" rel="noopener noreferrer">Xem nơi ở ↗</a>`:''}
     </div>
   </article>`;
 }
 
-export function stays(c) {
+function stays(c,art) {
   const lines=c.data.stays.split('\n').filter(Boolean);
   return html`<h2>Nơi lưu trú</h2>
-    <div class="bf-stays" tabindex="0" role="region" aria-label="Gợi ý lưu trú">${lines.map(stay)}</div>
+    <div class="bf-stays" tabindex="0" role="region" aria-label="Gợi ý lưu trú">${lines.map(line=>stay(line,art))}</div>
     ${lines.length>1?html`<div class="bf-dots">${lines.map((_,i)=>html`<button type="button" aria-label="Nơi ở ${i+1}"></button>`)}</div>`:''}`;
 }
 

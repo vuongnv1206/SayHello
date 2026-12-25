@@ -59,10 +59,10 @@ const flower = profile("botanical-pressed-wildflower");
 
 const entries = [
   profile("stitch")("cam-on", "Tương tác", "Thêu tên", "Thêu tên khách", "Nhấn giữ", "Giữ tay trên khung rồi thả và tiếp tục. Canvas lấy mẫu nét chữ trên lưới, mỗi điểm thành một mũi chéo.", "theme.js", ".hoop"),
-  vows("bia", "Hiệu ứng", "Mở giấy", "Lật trang tạp chí", "Vuốt", "Chạm hoặc vuốt lên. Kéo chậm để hé góc giấy. Khi lật, chữ VOWS bay tới đầu ảnh và ba phần giấy xoay trong 820 ms. Tên đôi cưới hiện từng chữ."),
-  exhibit("bia", "Hiệu ứng", "Vén màn", "Màn vải phòng tranh", "Chạm", "Chạm hoặc kéo màn lên rồi thả. Kéo ngắn để xem vải rủ về, kéo xa để gom nếp rồi buông màn."),
-  paper("bia", "Hiệu ứng", "Mở giấy", "Hai cánh cửa giấy", "Chạm", "Hai cánh tách trong 1,6 giây. Quan sát cách khung cửa dẫn mắt vào trục giữa."),
-  flower("bia", "Hiệu ứng", "Mở giấy", "Thiệp hoa ép", "Chạm", "Chạm vào mặt thiệp và theo dõi thứ tự các lớp giấy trước khi lời mời hiện ra.", "stationery.js"),
+  vows("bia", "Cơ chế mở", "Mở giấy", "Lật trang tạp chí", "Vuốt", "Chạm hoặc vuốt lên. Kéo chậm để hé góc giấy. Khi lật, chữ VOWS bay tới đầu ảnh và ba phần giấy xoay trong 820 ms. Tên đôi cưới hiện từng chữ."),
+  exhibit("bia", "Cơ chế mở", "Vén màn", "Màn vải phòng tranh", "Chạm", "Chạm hoặc kéo màn lên rồi thả. Kéo ngắn để xem vải rủ về, kéo xa để gom nếp rồi buông màn."),
+  paper("bia", "Cơ chế mở", "Mở giấy", "Hai cánh cửa giấy", "Chạm", "Hai cánh tách trong 1,6 giây. Quan sát cách khung cửa dẫn mắt vào trục giữa."),
+  flower("bia", "Cơ chế mở", "Mở giấy", "Thiệp hoa ép", "Chạm", "Chạm vào mặt thiệp và theo dõi thứ tự các lớp giấy trước khi lời mời hiện ra.", "stationery.js"),
   vows("dia-diem", "Tương tác", "Cào để đọc", "Thư niêm phong", "Cào", "Gỡ dấu sáp riêng, chà nét rộng 44 px. Thư tự mở khi lớp phủ đã mất 60% diện tích. Có nút mở ngay.", "theme.js", ".letter", 60),
   exhibit("loi-nhan", "Tương tác", "Cào để đọc", "Thư trong khung tranh", "Cào", "Lớp giấy vân dọc dùng cùng bindScratch với VOWS. Mở sau khi đi qua 16 ô riêng biệt.", "visit.js", ".ex-note", 16),
   vows("cam-on", "Tương tác", "Đóng dấu", "Dấu độc giả", "Nhấn giữ", "Chọn một trong năm họa tiết, giữ 650 ms để in dấu. Bàn phím cho phép kích hoạt ngay.", "theme.js", ".choices"),
