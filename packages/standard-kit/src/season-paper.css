@@ -1,0 +1,14 @@
+@import "./season-scenes.css";
+@font-face{font-family:Couple;src:url(/_e/standard-kit/assets/vibes.ttf);font-display:swap}
+@font-face{font-family:Book;src:url(/_e/standard-kit/assets/cormorantgaramond.ttf);font-weight:300 700;font-display:swap}
+:root{--sh-font-display:Book,Season,Georgia,serif;--sh-font-body:Season,Georgia,serif}
+body{font-size:19px}
+h2{font-size:clamp(34px,6vw,46px)}
+.ss-ev-time{font-size:17px;text-wrap:balance}
+.sh-gate [data-open]{display:grid;align-content:center;justify-items:center;padding:20px 16px 68px;gap:20px;color:inherit}
+.sh-gate [data-skip]{bottom:12px}
+#doi-uyen-uong img{display:block;width:100%}
+.ss-card{box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+  .sh-gate *{animation:none!important;transition:none!important}
+}

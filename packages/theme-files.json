@@ -1,4 +1,12 @@
 {
+  "standard-kit/src/editions/korean.js": "themes/korean/basic/theme.js",
+  "themes/korean/theme.css": "themes/korean/basic/theme.css",
+  "standard-kit/src/editions/jardim.js": "themes/jardim/basic/theme.js",
+  "themes/jardim/theme.css": "themes/jardim/basic/theme.css",
+  "standard-kit/src/editions/lanna.js": "themes/lanna/basic/theme.js",
+  "themes/lanna/theme.css": "themes/lanna/basic/theme.css",
+  "standard-kit/src/editions/hiyori-a.js": "themes/hiyori-a/basic/theme.js",
+  "themes/hiyori-a/theme.css": "themes/hiyori-a/basic/theme.css",
   "standard-kit/src/editions/hiyori-winter.js": "themes/hiyori-winter/basic/theme.js",
   "themes/hiyori-winter/theme.css": "themes/hiyori-winter/basic/theme.css",
   "standard-kit/src/editions/xitie-chinese.js": "themes/xitie-chinese/basic/theme.js",

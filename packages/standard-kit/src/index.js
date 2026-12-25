@@ -210,3 +210,20 @@ Object.assign(STANDARD_DEMOS['xitie-chinese'],sampleWedding(),{music:'',accounts
 import winter from '../../themes/hiyori-winter/basic/theme.js';
 release(winter,'lich-ban',winter.tagline,sampleWedding().images);
 Object.assign(STANDARD_DEMOS['hiyori-winter'],sampleWedding(),{music:'',accounts:[],guestGroups:[]});
+
+import hiyoriA from '../../themes/hiyori-a/basic/theme.js';
+import lanna from '../../themes/lanna/basic/theme.js';
+import jardim from '../../themes/jardim/basic/theme.js';
+import korean from '../../themes/korean/basic/theme.js';
+for(const [theme,hero,thanks] of [
+  [hiyoriA,still('thanks'),still('hero')],
+  [lanna,sun(3),sun(1)],
+  [jardim,beach('hero'),beach('thanks')],
+  [korean,beach('thanks'),beach('hero')],
+]){
+  const sample=sampleWedding();
+  const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
+  sample.images={hero,preview:hero,thanks,album};
+  release(theme,'lich-ban',theme.tagline,sample.images);
+  Object.assign(STANDARD_DEMOS[theme.id],sample,{music:'',accounts:[],guestGroups:[]});
+}

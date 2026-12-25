@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../src/index.js';
 
+const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean'];
+
 const XSS = {
   groom: { short: '<img src=x onerror=alert(1)>', full: '<script>alert(1)</script>' },
   bride: { short: '<b>Cô Dâu</b>', full: 'Trần & <script>' },
@@ -38,7 +40,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
     assert.ok(theme, `${entry.id}: thiếu theme`);
     assert.equal(theme.tier, ['le-duong-vip','thiep-noi-vip','thiep-noi-anh-vip'].includes(entry.id) ? 'signature' : ['hong-thiep-premium','trau-cau-premium','ao-dai-premium','hai-mien','phong-su-cuoi','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','le-duong-premium','cuon-phim', 'tiec-duoi-tan-cay'].includes(entry.id) ? 'premium' : 'basic', entry.id);
     assert.equal(theme.category, 'hien-dai', `${entry.id}: phải là category hien-dai`);
-    assert.ok(theme.topics.length >= (['vows', 'hiyori-b', 'stitch', 'heritage', 'exhibit', 'botanical-pressed-wildflower','wild-stems','hiyori-winter','xitie-chinese'].includes(entry.id) ? 1 : 3), `${entry.id}: cần đủ chủ đề`);
+    assert.ok(theme.topics.length >= (['vows', 'hiyori-b', 'stitch', 'heritage', 'exhibit', 'botanical-pressed-wildflower','wild-stems','hiyori-winter','xitie-chinese',...sourcePaper].includes(entry.id) ? 1 : 3), `${entry.id}: cần đủ chủ đề`);
     for (const kind of ['announce', 'engagement', 'thankyou']) {
       if (!['vows', 'hiyori-b', 'stitch', 'heritage'].includes(entry.id)) assert.ok(theme[kind], `${entry.id}: thiếu ${kind}`);
     }
@@ -66,7 +68,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(sharedPhotos.get(u) ?? full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['vows','hiyori-b','stitch', 'heritage','exhibit','botanical-pressed-wildflower','wild-stems','hiyori-winter','xitie-chinese','starlit','hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['vows','hiyori-b','stitch', 'heritage','exhibit','botanical-pressed-wildflower','wild-stems','hiyori-winter','xitie-chinese',...sourcePaper,'starlit','hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
@@ -226,7 +228,7 @@ test('VOWS và Exhibit chỉ mở khi thả tay đủ xa, chạm hoặc dùng b�
 
 test('Ảnh bìa và ảnh kết được giữ đúng vị trí khi vẫn có trong thứ tự thư viện', () => {
   const album = Array.from({ length: 10 }, (_, i) => `/uploads/wedding-${i + 1}.webp`);
-  for (const id of ['starlit', 'xitie-chinese', 'hiyori-winter']) {
+  for (const id of ['starlit', 'xitie-chinese', 'hiyori-winter', ...sourcePaper]) {
     const images = { personal: true, album, hero: album[1], thanks: album[8] };
     const doc = renderDocument(STANDARD_THEMES[id], { ...STANDARD_DEMOS[id], images }, { assetBase: `/_e/themes/${id}/` });
     const gallery = doc.match(/<section[^>]*id="album"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
@@ -236,6 +238,20 @@ test('Ảnh bìa và ảnh kết được giữ đúng vị trí khi vẫn có t
     for (const src of album) {
       assert.equal(doc.split(`src="${src}"`).length - 1, 1, id + ' ' + src);
       assert.equal(gallery.includes(`src="${src}"`), src !== images.hero && src !== images.thanks, id);
+    }
+  }
+});
+
+test('Nhóm thiệp giấy có nguồn giữ một bảng màu và không đưa ảnh mẫu vào thiệp trống', () => {
+  for (const id of sourcePaper) {
+    const theme = STANDARD_THEMES[id];
+    const demo = STANDARD_DEMOS[id];
+    assert.equal(theme.topics.length, 1, id);
+    assert.equal(new Set(demo.images.album).size, 8, id);
+    const doc = renderDocument(theme, {...demo, images:{personal:true, album:[]}});
+    assert.ok(!doc.includes('id="album"'), id);
+    for (const src of [demo.images.hero, demo.images.thanks, ...demo.images.album]) {
+      assert.ok(!doc.includes('src="'+src+'"'), id);
     }
   }
 });

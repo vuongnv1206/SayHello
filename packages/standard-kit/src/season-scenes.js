@@ -1,5 +1,5 @@
-import {html,br,calendar,countdown} from '@sayhello/engine';
-import {renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from './helpers.js';
+import {html,br,calendar,countdown,parts,defineTheme,reveal} from '@sayhello/engine';
+import {CARD_VARIANTS,ngayDu,renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from './helpers.js';
 import {photoStrip,mountPhotoStrip} from './photo-strip.js';
 
 import {photographs as pictures} from './paper-invitation.js';
@@ -38,4 +38,31 @@ export function openScene(el,c,ms){
     el.classList.add('ss-opening');
     timer=setTimeout(finish,ms);
   };
+}
+
+// The theme supplies the artwork, opening and reading order. Keep the data contract here.
+export function seasonTheme({id,name,tagline,colors,hero,gate,sections,mark,step=90}){
+  const [paper,accent,ink]=colors;
+  return defineTheme({
+    id,name,tagline,version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',
+    voice:'trang-trong',gateMs:0,decorations:[],touch:false,...CARD_VARIANTS,
+    features:{album:'optional',story:'optional',countdown:'optional',guestbook:'optional',gift:'optional',map:'optional'},
+    topics:[{id:'paper',name,themeColor:paper,swatch:[paper,accent,ink]}],
+    ...(gate?{moment:{id:gate.id,verbLabel:'Mở thiệp',durationMs:gate.duration}}:{}),
+    scenes:[
+      ...(gate?[{id:'bia',kind:'gate',render:gate.render,mount(el,c){
+        const start=openScene(el,c,gate.duration);
+        const button=el.querySelector('[data-open]');
+        if(gate.bind)gate.bind(button,c,start);
+        else button.onclick=start;
+      }}]:[]),
+      {id:'doi-uyen-uong',label:'Ngày cưới',render:hero,
+        motion:{standard(el,c){reveal(c,'#chuyen article,.ss-end,#cam-on h2',{step})}}},
+      ...sections(scenes(mark)),
+    ],
+  });
+}
+
+export function weddingDate(c){
+  return c.main?.date?ngayDu(parts(c.main.date)):'';
 }

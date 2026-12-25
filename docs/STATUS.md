@@ -8,7 +8,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 - **Bản đồ phần thiệp & biến thể hiệu ứng:** Đã ghi nhận kết quả brainstorm 25/12/2026 vào [Kho sáng tạo](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng) (11 phần của thiệp + 6 nhóm biến thể, tách rõ *đã có* và *đề xuất mở rộng*) cùng checklist prompt 1 lượt tại [THEMES.md](THEMES.md#gói-thông-tin-1-lượt-giảm-tối-đa-vòng-prompt).
 - **Trang chủ `apps/web/`:** Đã thiết kế lại theo phong cách xưởng giấy **Xanh Ô-liu Trầm (`#3F4D3A`)** kèm Light/Dark và commit lên `main` (`fbba189`).
 - **6 mẫu có nguồn đã hoàn tất lượt đối chiếu (Stitch, Exhibit, Botanical, Hiyori B, Heritage, VOWS):** Chủ dự án đã phản hồi ổn và yêu cầu chuyển tiếp sang các mẫu mới (giữ nguyên cột duyệt ⑥ bên dưới cho tới khi nghiệm thu cuối / thiết bị thật).
-- **Hàng đợi đang làm:** Đã hoàn thiện nội dung, bố cục & **hiệu ứng đặc trưng từ Kho sáng tạo** cho 2 chủ đề hoa (**M21 Botanical**: cánh hoa thưa `ambient`, `clip-path` + parallax ảnh VOWS, giấy can mờ cào `bindScratch`, dấu triện lá ép `bindHoldAction`; **M22 Wild Stems**: bụi phấn hoa `touchFx`, vẽ nét SVG `strokeDraw`, chiều sâu `depth25d`, hoa nở `bindHoldAction`). Đã tách 2 helper dùng chung (`bindHoldAction`, `strokeDraw`) vào `@sayhello/engine` và cập nhật [Kho](san-xuat/KHO.md) + `catalog.ts`. Đã xoá hoàn toàn **M23 Wisteria Canopy**.
+- **Thứ tự ưu tiên** — M04 Hiyori A → M05 Lanna → M06 Jardim → M16 Korean. Đã dựng bốn bản Standard để xem thử, chưa duyệt phát hành. Các mẫu chưa dựng khác xếp sau nhóm này, giữ mã và thứ tự tương đối.
+- **Lượt trước** — Đã hoàn thiện nội dung, bố cục & **hiệu ứng đặc trưng từ Kho sáng tạo** cho 2 chủ đề hoa (**M21 Botanical**: cánh hoa thưa `ambient`, `clip-path` + parallax ảnh VOWS, giấy can mờ cào `bindScratch`, dấu triện lá ép `bindHoldAction`; **M22 Wild Stems**: bụi phấn hoa `touchFx`, vẽ nét SVG `strokeDraw`, chiều sâu `depth25d`, hoa nở `bindHoldAction`). Đã tách 2 helper dùng chung (`bindHoldAction`, `strokeDraw`) vào `@sayhello/engine` và cập nhật [Kho](san-xuat/KHO.md) + `catalog.ts`. Đã xoá hoàn toàn **M23 Wisteria Canopy**.
 - **M22 và M23** đã tách màu túi, lót phong bì và sửa phát lại khi tắt ✦. Đã đo quỹ đạo ở 320/390/1440 px, chỉnh nhịp riêng desktop và kiểm hồi quy M21. Đã lưu M22 → M23 → M22 trên cơ sở dữ liệu tạm và sửa thiếu họ tên đầy đủ ở lời mời. Node 24, đồng bộ 44 mẫu, 351 kiểm thử, lint, typecheck và build đạt. Xem README từng mẫu về sai lệch và các phép thử còn thiếu. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
 - Chủ dự án đã phản hồi Starlit ổn và xác nhận bỏ sân 3D, hồ đèn của M09. M09 giữ giấy gấp và sen nở, dùng tranh màu nước và chữ viết tay của Đầm Sen. M10 giữ sương, thay dây đèn và tranh hình khối bằng nét thông mảnh, chữ Cormorant Garamond và ảnh viền bạc. Cả hai chờ chủ dự án xem, chưa duyệt phát hành.
@@ -155,15 +156,15 @@ git rev-list --left-right --count HEAD...origin/main
 | 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Đêm sao, chòm sao tên đôi, đèn sao dây treo và thắp sao tên khách](../packages/themes/starlit/README.md) · Đã kiểm Chrome, chờ máy thật |
 | 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Giấy son và sen nở](../packages/themes/xitie-chinese/README.md) |
 | 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Vén sương và cành thông nét mực](../packages/themes/hiyori-winter/README.md) |
-| 3 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | — | — | — | — | — | Chưa dựng |
-| 3 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | — | — | — | — | — | Chưa dựng |
-| 3 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | — | — | — | — | — | Chưa dựng |
-| 3 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | — | — | — | — | — | Chưa dựng |
-| 3 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
-| 3 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M05 | [Lanna](https://ecard.in.th/lanna) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | ✓ | — | — | — | — | — | Chưa dựng |
+| 3 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | ✓ | ✓ | ✓ | ~ | ~ | — | [Phong bì màu đào và vòm hoa](../packages/themes/hiyori-a/README.md) |
+| 3 | M05 | [Lanna](https://ecard.in.th/lanna) | ✓ | ✓ | ✓ | ~ | ~ | — | [Ảnh tràn trang và lối về lịch](../packages/themes/lanna/README.md) |
+| 3 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | ✓ | ✓ | ✓ | ~ | ~ | — | [Ảnh cong hai góc và thiệp ngắn](../packages/themes/jardim/README.md) |
+| 3 | M16 | [Korean](https://xitie.co/demo/korean/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Phong bì sáp và dấu kỷ niệm](../packages/themes/korean/README.md) |
+| 4 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M16 | [Korean](https://xitie.co/demo/korean/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |

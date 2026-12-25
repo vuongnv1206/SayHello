@@ -1,0 +1,40 @@
+@import "../../../standard-kit/src/season-paper.css";
+
+:root{--sh-ink:#313b2c;--sh-bg:#f5f2e7;--sh-surface:#fdfbf2;--sh-muted:#4a5a44;--sh-accent:#435e40;--sh-soft:#c7cbb5;--jd-ease:cubic-bezier(.2,.7,.2,1);--jd-start:1.45s}
+body{background:radial-gradient(ellipse at center,#fffdf5,transparent 78%),#efeddf;background-attachment:fixed}
+.sh-gate{background:transparent}
+.jd-medal{display:grid;place-items:center;width:min(46vw,190px);aspect-ratio:1;color:#40583d;font:italic 34px Season,serif;border:4px double #84967d;border-radius:50%;background:#f9f6eb;box-shadow:0 10px 30px #382e171f}
+#doi-uyen-uong{display:grid;justify-content:center;justify-items:center;gap:32px;padding:clamp(36px,8svh,86px) 20px 24px;overflow:hidden}
+.jd-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:min(100%,400px);min-height:min(112vw,500px);padding:38px 11% 44px;box-shadow:0 20px 35px -12px #382e1740,0 3px 8px #382e171a;background:#faf8ef url(/_e/standard-kit/assets/laid-paper.webp);background-blend-mode:screen;outline:1px solid #dedecd;outline-offset:-14px}
+#doi-uyen-uong .jd-card img{aspect-ratio:82/60;object-fit:cover;border-radius:2% 42% 2% 42%/3% 57% 3% 57%;margin-bottom:20px}
+.jd-card p{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.jd-card h1,.jd-note em{font:italic clamp(30px,8vw,44px)/1.1 Season,serif;color:var(--sh-accent);margin:9px auto 16px}
+.jd-card time,.jd-card small{font-size:16px;line-height:1.35}
+.jd-sprig{display:block;width:62px;margin:auto;pointer-events:none}
+.jd-card .jd-sprig{position:absolute;top:1%;left:1%;width:29%;z-index:1}
+.jd-card .jd-sprig+.jd-sprig{inset:auto 1% 1% auto;transform:rotate(180deg)}
+.jd-note{display:grid;width:min(88vw,340px);gap:12px}
+.jd-note a{color:var(--sh-accent);padding:10px}
+.jd-note .jd-answer{color:white;background:#496243;border-radius:40px;text-decoration:none}
+@media(max-width:879px){
+ #doi-uyen-uong{padding-top:30px;gap:16px}
+ .jd-note{gap:6px}
+ .jd-note em{margin:4px auto}
+}
+@media(min-width:880px){
+ :root{--jd-start:1.5s}
+ #doi-uyen-uong{grid-template-columns:minmax(0,440px) 350px;align-items:center;min-height:95svh;gap:6vw}
+ .jd-card{padding-inline:12%;min-height:510px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite]) .ss-opening .jd-medal{animation:jd-medal 1.85s var(--jd-ease) both}
+ html:not([data-motion=lite]) body:has(.ss-opening) .jd-card{animation:jd-focus 1.1s var(--jd-ease) var(--jd-start) both}
+ html:not([data-motion=lite]) body:has(.ss-opening) .jd-card img{animation:jd-photo 1s var(--jd-ease) calc(var(--jd-start) + .15s) both}
+ html:not([data-motion=lite]) body:has(.ss-opening) .jd-card h1{animation:jd-name .9s var(--jd-ease) calc(var(--jd-start) + .5s) both}
+ html:not([data-motion=lite]) body:has(.ss-opening) .jd-note{animation:jd-name .7s var(--jd-ease) 2.45s both}
+}
+@keyframes jd-medal{0%,100%{opacity:0;scale:.85}30%,70%{opacity:1;scale:1}}
+@keyframes jd-focus{from{opacity:0;filter:blur(8px);transform:scale(.94)}}
+@keyframes jd-photo{from{opacity:0;transform:scale(1.06)}}
+@keyframes jd-name{from{opacity:0;filter:blur(6px);transform:translateY(40px)}}
+.jd-card time strong{display:block;font-weight:500;letter-spacing:.08em;margin:4px auto}

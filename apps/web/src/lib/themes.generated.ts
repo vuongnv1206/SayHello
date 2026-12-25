@@ -438,6 +438,42 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "hiyori-a": {
+    id: "hiyori-a",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("hiyori-a") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["hiyori-a"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hiyori-a/",
+    preview: "/_e/standard-kit/assets/thanks.webp",
+  },
+  "lanna": {
+    id: "lanna",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("lanna") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["lanna"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/lanna/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh3.jpg",
+  },
+  "jardim": {
+    id: "jardim",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("jardim") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["jardim"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/jardim/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
+  "korean": {
+    id: "korean",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("korean") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["korean"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/korean/",
+    preview: "/_e/themes/bien-som/images/coast/thanks.webp",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);
