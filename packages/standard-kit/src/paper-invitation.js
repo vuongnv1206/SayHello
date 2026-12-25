@@ -20,7 +20,7 @@ function editorialGrid(items,cls='bf-gallery') {
   return html`<div class="${cls}${wideFirst?' has-lead':''}" data-album-layout="editorial">${items.map(({src,caption},i)=>html`<figure class="bf-tile${wideFirst&&i===0?' is-lead':''}"><img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy" width="900" height="1125">${caption?html`<figcaption>${caption}</figcaption>`:''}</figure>`)}</div>`;
 }
 const divider=art=>html`<div class="bf-divider" aria-hidden="true">${art()}</div>`;
-export function paperInvitation({art,liner,canopyArt,...options}){
+export function paperInvitation({art,liner,...options}){
   const {cover,invitation,stays}=stationery(art,liner);
   return defineTheme({
   ...options,
@@ -33,7 +33,7 @@ export function paperInvitation({art,liner,canopyArt,...options}){
     {id:'bia',kind:'gate',render:cover,mount:mountCover},
     {id:'loi-moi',label:'Lời mời',render:invitation,motion:{standard(el,c){reveal(c,'.bf-memory, .bf-signoff, #anh-doi figure, .bf-intro>p, #di-lai article, #luu-tru h2, #su-kien h2, .bf-note-card, .bf-details-box, .bf-tile, .bf-stays article',{step:65});}}},
     {id:'anh-doi',label:'Ảnh đôi',when:c=>!!photographs(c).hero,render:c=>html`<figure class="bf-hero-wrap"><img src="${photographs(c).hero}" alt="${c.names.pair}" width="900" height="1000" fetchpriority="high"></figure>`},
-    {id:'su-kien',label:'Lịch cưới',provides:['when','where','map','countdown'],render:c=>html`${canopyArt?html`<div class="bf-scene-crown" aria-hidden="true">${canopyArt(true)}</div>`:''}<h2>${c.texts.ceremony||'Lịch cưới'}</h2>${c.has('countdown')?countdown(c):''}${renderEvents(c,'bf')}`},
+    {id:'su-kien',label:'Lịch cưới',provides:['when','where','map','countdown'],render:c=>html`<h2>${c.texts.ceremony||'Lịch cưới'}</h2>${c.has('countdown')?countdown(c):''}${renderEvents(c,'bf')}`},
     {id:'khoanh-khac',label:'Khoảnh khắc',when:c=>albumSplit(c).interlude.length>0,render:c=>editorialGrid(albumSplit(c).interlude,'bf-gallery bf-interlude')},
     {id:'chuong-trinh',label:'Chương trình',when:c=>hasGuestDetails(c),render:c=>html`<h2>Lịch trình &amp; lưu ý</h2><div class="bf-details-box">${guestDetails(c)}</div>`},
     {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:c=>html`<h2>Chuyện đôi mình</h2><div class="bf-story-list">${c.story.map((s,i)=>html`<article class="bf-memory"><span class="bf-mem-no">${String(i+1).padStart(2,'0')}</span><time>${s.date}</time><h3>${s.title}</h3><p>${br(s.text)}</p></article>`)}</div>`},
@@ -45,7 +45,7 @@ export function paperInvitation({art,liner,canopyArt,...options}){
     {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'bf')}`},
     {id:'rsvp',label:'Xác nhận tham dự',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Xác nhận tham dự</h2>${c.data.deadline?html`<p class="bf-deadline">${c.data.deadline}</p>`:''}${renderRsvpBlock(c,'bf')}`},
     {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<h2>Lời chúc</h2>${renderGuestbookBlock(c,'bf')}`},
-    {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`${canopyArt?html`<div class="bf-scene-crown bf-crown-end" aria-hidden="true">${canopyArt(true)}</div>`:''}${photographs(c).thanks?html`<figure class="bf-thanks-fig"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<div class="bf-signoff">${art()}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c,'bf')}</div>`},
+    {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`${photographs(c).thanks?html`<figure class="bf-thanks-fig"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<div class="bf-signoff">${art()}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c,'bf')}</div>`},
   ],
 });
 }

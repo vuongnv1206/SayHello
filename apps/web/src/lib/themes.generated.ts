@@ -411,15 +411,6 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/wild-stems/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
-  "wisteria-canopy": {
-    id: "wisteria-canopy",
-    collection: "standard",
-    creator: "Standard Kit",
-    theme: getStandardTheme("wisteria-canopy") as unknown as ThemeSpec,
-    demo: STANDARD_DEMOS["wisteria-canopy"] as unknown as ThemeDemoData,
-    assetBase: "/_e/themes/wisteria-canopy/",
-    preview: "/_e/themes/bien-som/images/coast/hero.webp",
-  },
   "starlit": {
     id: "starlit",
     collection: "standard",

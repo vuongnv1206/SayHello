@@ -6,8 +6,6 @@
   "standard-kit/src/editions/starlit.js": "themes/starlit/basic/theme.js",
   "themes/starlit/night.js": "themes/starlit/basic/night.js",
   "themes/starlit/theme.css": "themes/starlit/basic/theme.css",
-  "standard-kit/src/editions/wisteria-canopy.js": "themes/wisteria-canopy/basic/theme.js",
-  "themes/wisteria-canopy/theme.css": "themes/wisteria-canopy/basic/theme.css",
   "standard-kit/src/editions/wild-stems.js": "themes/wild-stems/basic/theme.js",
   "themes/wild-stems/theme.css": "themes/wild-stems/basic/theme.css",
   "standard-kit/src/editions/exhibit.js": "themes/exhibit/basic/theme.js",

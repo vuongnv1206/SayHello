@@ -1,4 +1,4 @@
-const paperThemes=['botanical-pressed-wildflower','wild-stems','wisteria-canopy'];
+const paperThemes=['botanical-pressed-wildflower','wild-stems'];
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
 // Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
 import { isInviteSlug } from './guest-input.js';

@@ -6,12 +6,12 @@ export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateN
 
 const editorialNames = new Map([
   ["vows", "VOWS"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
-  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["wisteria-canopy", "Wisteria Canopy"], ["heritage", "Heritage"], ["stitch", "Stitch"], ["starlit", "Đêm Sao"], ["hiyori-winter", "Mùa Đông"], ["xitie-chinese", "Song Hỷ"],
+  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["heritage", "Heritage"], ["stitch", "Stitch"], ["starlit", "Đêm Sao"], ["hiyori-winter", "Mùa Đông"], ["xitie-chinese", "Song Hỷ"],
 ]);
 export const hasEditorialFields = (theme: string) => editorialNames.has(theme);
 
 export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
-  const botanical = ["botanical-pressed-wildflower", "wild-stems", "wisteria-canopy"].includes(theme);
+  const botanical = ["botanical-pressed-wildflower", "wild-stems"].includes(theme);
   const exhibit = theme === "exhibit";
   const set=(fields:Partial<VowsCopy>)=>onChange({...value,...fields});
   const memory=(i:number,patch:Partial<Memory>)=>set({story:value.story.map((row,j)=>i===j?{...row,...patch}:row)});

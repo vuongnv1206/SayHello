@@ -8,10 +8,10 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 - **Bản đồ phần thiệp & biến thể hiệu ứng:** Đã ghi nhận kết quả brainstorm 25/12/2026 vào [Kho sáng tạo](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng) (11 phần của thiệp + 6 nhóm biến thể, tách rõ *đã có* và *đề xuất mở rộng*) cùng checklist prompt 1 lượt tại [THEMES.md](THEMES.md#gói-thông-tin-1-lượt-giảm-tối-đa-vòng-prompt).
 - **Trang chủ `apps/web/`:** Đã thiết kế lại theo phong cách xưởng giấy **Xanh Ô-liu Trầm (`#3F4D3A`)** kèm Light/Dark và commit lên `main` (`fbba189`).
 - **6 mẫu có nguồn đã hoàn tất lượt đối chiếu (Stitch, Exhibit, Botanical, Hiyori B, Heritage, VOWS):** Chủ dự án đã phản hồi ổn và yêu cầu chuyển tiếp sang các mẫu mới (giữ nguyên cột duyệt ⑥ bên dưới cho tới khi nghiệm thu cuối / thiết bị thật).
-- **Hàng đợi đang làm:** Đã hoàn thiện nội dung & bản sắc thân thiệp cho bộ 3 chủ đề hoa (**M21 Botanical**, **M22 Wild Stems**, **M23 Wisteria Canopy**: bổ sung `chuong-trinh`, `loi-nhan`, `deadline`, `contacts`, câu chuyện & bảng màu trang phục riêng từng loài hoa, chặn lọt demo trong `buildInviteData`).
+- **Hàng đợi đang làm:** Đã hoàn thiện nội dung & bản sắc thân thiệp cho 2 chủ đề hoa (**M21 Botanical**, **M22 Wild Stems**: bổ sung `chuong-trinh`, `loi-nhan`, `deadline`, `contacts`, lưới ảnh editorial, xen ảnh `khoanh-khac`, lưới lưu trú cân đối; đã xoá hoàn toàn **M23 Wisteria Canopy** theo yêu cầu chủ dự án).
 - **M22 và M23** đã tách màu túi, lót phong bì và sửa phát lại khi tắt ✦. Đã đo quỹ đạo ở 320/390/1440 px, chỉnh nhịp riêng desktop và kiểm hồi quy M21. Đã lưu M22 → M23 → M22 trên cơ sở dữ liệu tạm và sửa thiếu họ tên đầy đủ ở lời mời. Node 24, đồng bộ 44 mẫu, 351 kiểm thử, lint, typecheck và build đạt. Xem README từng mẫu về sai lệch và các phép thử còn thiếu. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
-- M08 đã qua 16 lượt preview sau khi chỉnh bản nhẹ, xác minh lại ảnh kết và nối dữ liệu trình tạo. M09 và M10 đã có bản dựng đầu, mỗi mẫu qua ba cỡ Chrome và bản nhẹ. Xem sai khác, phạm vi đối chiếu và phần còn thiếu trong README từng mẫu. Chưa duyệt phát hành.
+- M08–M10 đang kiểm ⑤. Đã đo đường chuyển động bìa ở ba cỡ và ghi các cảnh khi cuộn đến kết. Còn thiếu đối chiếu hình ảnh đồng bộ toàn thân, lưu ảnh khách và thiết bị thật. Xem README từng mẫu.
 
 ## Lịch sử · hoàn thiện sáu mẫu trước khi dựng M22
 
@@ -151,10 +151,10 @@ git rev-list --left-right --count HEAD...origin/main
 | 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wild-stems/README.md) |
-| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wisteria-canopy/README.md) |
+| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | — | — | — | — | Đã xóa mẫu khỏi repo (25/12/2026) |
 | 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Đêm sao, chòm sao tên đôi, đèn sao dây treo và thắp sao tên khách](../packages/themes/starlit/README.md) · Đang đối chiếu, chưa xác nhận ⑤ |
-| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | — | — | [Bản dựng đầu](../packages/themes/xitie-chinese/README.md) |
-| 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ~ | — | — | [Bản dựng đầu](../packages/themes/hiyori-winter/README.md) |
+| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | ~ | — | [Cửa CSS và thắp đèn](../packages/themes/xitie-chinese/README.md) |
+| 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ~ | ~ | — | [Vén sương và cảnh tuyết nhiều lớp](../packages/themes/hiyori-winter/README.md) |
 | 3 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | — | — | — | — | — | Chưa dựng |
