@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "sao-roi": {
+    id: "sao-roi",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("sao-roi") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["sao-roi"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/sao-roi/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh1.jpg",
+  },
   "trang-non": {
     id: "trang-non",
     collection: "standard",

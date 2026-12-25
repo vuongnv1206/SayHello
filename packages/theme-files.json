@@ -1,6 +1,8 @@
 {
+  "standard-kit/src/editions/sao-roi.js": "themes/sao-roi/basic/theme.js",
   "standard-kit/src/editions/trang-non.js": "themes/trang-non/basic/theme.js",
   "standard-kit/src/editions/but-nghien.js": "themes/but-nghien/basic/theme.js",
+  "themes/sao-roi/theme.css": "themes/sao-roi/basic/theme.css",
   "themes/trang-non/theme.css": "themes/trang-non/basic/theme.css",
   "themes/but-nghien/theme.css": "themes/but-nghien/basic/theme.css",
   "standard-kit/src/editions/gam-son.js": "themes/gam-son/basic/theme.js",

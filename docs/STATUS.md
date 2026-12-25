@@ -166,7 +166,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 4 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | ✓ | ✓ | ✓ | ~ | — | Khuy Hỷ, chân dung thêu tròn, hai nhà xếp dọc | [Gấm Son](../packages/themes/gam-son/README.md) · chờ thử máy thật |
 | 4 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | ✓ | ✓ | ✓ | ~ | — | Tên trên giấy, chân dung như tranh cuộn, hai họ song song | [Bút Nghiên](../packages/themes/but-nghien/README.md) · chờ thử máy thật |
 | 4 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | ✓ | ✓ | ✓ | ~ | — | Trăng khuyết ở đầu, pha trăng ở lịch, trăng tròn lúc kết | [Trăng Non](../packages/themes/trang-non/README.md) · chờ thử máy thật |
-| 4 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | ✓ | ✓ | ✓ | ~ | — | Chòm sao nối chân dung tròn, ngày sáng trên lịch, album dạng lưới | [Sao Rơi](../packages/themes/sao-roi/README.md) · chờ thử máy thật |
 | 4 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
 | 4 | M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | ✓ | — | — | — | — | — | Chưa dựng |
