@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { Popover as RadixPopover } from "radix-ui";
 import { fieldGroup } from "@/components/ui/couple-styles";
 
 const MONTHS = [
@@ -122,37 +123,21 @@ function CalendarGrid({
   );
 }
 
-function usePopoverDismiss(open: boolean, setOpen: (v: boolean) => void, rootRef: React.RefObject<HTMLDivElement | null>, returnFocus: () => void) {
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: PointerEvent) => { if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false); };
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); returnFocus(); } };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
-  }, [open, setOpen, rootRef, returnFocus]);
-}
-
-export function WeddingDatePicker({ value, onChange }: { value: string; onChange: (next: string) => void }) {
+export function WeddingDatePicker({ value, onChange, label = "Ngày cưới" }: { value: string; onChange: (next: string) => void; label?: string }) {
   const [open, setOpen] = useState(false);
   const parsed = parseIsoDate(value);
   const [todayIso, setTodayIso] = useState("");
   const [view, setView] = useState(() => ({ y: parsed?.y ?? 2027, m: parsed?.m ?? 10 }));
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const dialogId = useId();
   const labelId = useId();
 
-  usePopoverDismiss(open, setOpen, rootRef, () => triggerRef.current?.focus());
-
-  const toggleOpen = () => {
-    if (!open) {
+  function handleOpenChange(nextOpen: boolean) {
+    if (nextOpen) {
       const now = new Date();
       setTodayIso(toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate()));
       setView(parsed ? { y: parsed.y, m: parsed.m } : { y: now.getFullYear(), m: now.getMonth() + 1 });
     }
-    setOpen((p) => !p);
-  };
+    setOpen(nextOpen);
+  }
 
   const shiftMonth = (delta: number) => setView((prev) => {
     const total = prev.y * 12 + (prev.m - 1) + delta;
@@ -162,32 +147,44 @@ export function WeddingDatePicker({ value, onChange }: { value: string; onChange
   const display = formatViDate(value);
 
   return (
-    <div ref={rootRef} className="relative flex min-w-0 flex-1 flex-col gap-1.5">
-      <span id={labelId} className="text-[13px] font-medium text-ink-muted">Ngày cưới</span>
-      <div className="flex min-h-[48px] items-center rounded-[6px] border border-line-strong transition-all duration-150 hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]" style={{ background: "var(--surface-input)" }}>
-        <button ref={triggerRef} type="button" aria-labelledby={labelId} aria-expanded={open} aria-controls={dialogId} onClick={toggleOpen} className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-[15px] focus:outline-none">
-          <span className={display ? "text-ink" : "text-ink-soft"}>{display || "Chọn ngày cưới"}</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px] shrink-0 text-accent">
-            <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </button>
-        {value && (
-          <button type="button" aria-label="Xoá ngày cưới" onClick={() => onChange("")} className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink">
-            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4"><path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </button>
-        )}
+    <RadixPopover.Root open={open} onOpenChange={handleOpenChange}>
+      <div className="relative flex min-w-0 flex-1 flex-col gap-1.5">
+        <span id={labelId} className="text-[13px] font-medium text-ink-muted">{label}</span>
+        <RadixPopover.Anchor asChild>
+          <div className="flex min-h-[48px] items-center rounded-[6px] border border-line-strong transition-all duration-150 hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]" style={{ background: "var(--surface-input)" }}>
+            <RadixPopover.Trigger asChild>
+              <button type="button" aria-labelledby={labelId} className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-[15px] focus:outline-none">
+                <span className={display ? "text-ink" : "text-ink-soft"}>{display || "Chọn ngày cưới"}</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px] shrink-0 text-accent">
+                  <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+              </button>
+            </RadixPopover.Trigger>
+            {value && (
+              <button type="button" aria-label="Xoá ngày cưới" onClick={() => onChange("")} className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4"><path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              </button>
+            )}
+          </div>
+        </RadixPopover.Anchor>
       </div>
-      {open && (
-        <div id={dialogId} role="dialog" aria-label="Chọn ngày cưới" className="absolute left-0 top-full z-40 mt-2 w-[300px] max-w-[calc(100vw-2rem)] rounded-[6px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl sm:left-auto sm:right-0">
+      <RadixPopover.Portal>
+        <RadixPopover.Content
+          sideOffset={8}
+          collisionPadding={12}
+          align="end"
+          aria-label="Chọn ngày cưới"
+          className="z-[60] w-[300px] max-w-[calc(100vw-24px)] rounded-[8px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl outline-none"
+        >
           <CalendarGrid view={view} todayIso={todayIso} selectedY={parsed?.y ?? view.y} selectedM={parsed?.m ?? view.m} selectedD={parsed?.d ?? 1} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={(y, m, d) => { onChange(toIsoDate(y, m, d)); setOpen(false); }} />
           <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5 text-[13px]">
             <button type="button" onClick={() => { onChange(""); setOpen(false); }} className="min-h-[36px] cursor-pointer rounded-[6px] px-3 text-ink-muted transition-colors hover:bg-subtle hover:text-ink">Xoá ngày</button>
             <button type="button" onClick={() => { const now = new Date(); onChange(toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate())); setOpen(false); }} className="min-h-[36px] cursor-pointer rounded-[6px] px-3 font-medium text-accent transition-colors hover:bg-accent-soft">Hôm nay</button>
           </div>
-        </div>
-      )}
-    </div>
+        </RadixPopover.Content>
+      </RadixPopover.Portal>
+    </RadixPopover.Root>
   );
 }
 
@@ -197,17 +194,18 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
   const parsed = parseIsoDateTime(value);
   const [todayIso, setTodayIso] = useState("");
   const [view, setView] = useState(() => ({ y: parsed?.y ?? 2027, m: parsed?.m ?? 10 }));
-  const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const dialogId = useId();
-
-  usePopoverDismiss(open, setOpen, rootRef, () => inputRef.current?.focus());
 
   function openPopover() {
     const now = new Date();
     setTodayIso(toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate()));
     setView(parsed ? { y: parsed.y, m: parsed.m } : { y: now.getFullYear(), m: now.getMonth() + 1 });
     setOpen(true);
+  }
+
+  function handleOpenChange(nextOpen: boolean) {
+    if (nextOpen) openPopover();
+    else setOpen(false);
   }
 
   function shiftMonth(delta: number) {
@@ -228,29 +226,42 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
   const timeStr = `${pad2(activeHH)}:${pad2(activeMM)}`;
 
   return (
-    <div ref={rootRef} className="relative">
-      <div className={`${fieldGroup} ${open ? "border-accent ring-2 ring-[var(--accent-ring)]" : ""}`}>
-        <input
-          ref={inputRef} id={id} type="text" required={required} value={draft ?? formatDateTimeDisplay(value)} placeholder="dd/mm/yyyy · 17:30" autoComplete="off"
-          onClick={() => { if (!open) openPopover(); }}
-          onChange={(e) => {
-            const raw = e.target.value;
-            if (!raw.trim()) { setDraft(null); onChange(""); return; }
-            const nextIso = parseInputDateTime(raw);
-            if (nextIso) { setDraft(null); onChange(nextIso); } else { setDraft(raw); }
+    <RadixPopover.Root open={open} onOpenChange={handleOpenChange}>
+      <RadixPopover.Anchor asChild>
+        <div className={`${fieldGroup} ${open ? "border-accent ring-2 ring-[var(--accent-ring)]" : ""}`}>
+          <input
+            ref={inputRef} id={id} type="text" required={required} value={draft ?? formatDateTimeDisplay(value)} placeholder="dd/mm/yyyy · 17:30" autoComplete="off"
+            onClick={() => { if (!open) openPopover(); }}
+            onChange={(e) => {
+              const raw = e.target.value;
+              if (!raw.trim()) { setDraft(null); onChange(""); return; }
+              const nextIso = parseInputDateTime(raw);
+              if (nextIso) { setDraft(null); onChange(nextIso); } else { setDraft(raw); }
+            }}
+            onBlur={() => setDraft(null)}
+            className="min-h-[46px] min-w-0 flex-1 bg-transparent px-4 text-[15px] text-ink placeholder:text-ink-soft tabular-nums focus:outline-none sm:text-[16px]"
+          />
+          <RadixPopover.Trigger asChild>
+            <button type="button" aria-label="Mở lịch chọn ngày và giờ" className="mr-1.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-accent transition-colors hover:bg-subtle">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px]">
+                <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          </RadixPopover.Trigger>
+        </div>
+      </RadixPopover.Anchor>
+      <RadixPopover.Portal>
+        <RadixPopover.Content
+          sideOffset={8}
+          collisionPadding={12}
+          align="start"
+          aria-label="Chọn ngày và giờ buổi lễ"
+          onOpenAutoFocus={(e) => {
+            if (document.activeElement === inputRef.current) e.preventDefault();
           }}
-          onBlur={() => setDraft(null)}
-          className="min-h-[46px] min-w-0 flex-1 bg-transparent px-4 text-[15px] text-ink placeholder:text-ink-soft tabular-nums focus:outline-none sm:text-[16px]"
-        />
-        <button type="button" aria-label="Mở lịch chọn ngày và giờ" aria-expanded={open} onClick={() => (open ? setOpen(false) : openPopover())} className="mr-1.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-accent transition-colors hover:bg-subtle">
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px]">
-            <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-      {open && (
-        <div id={dialogId} role="dialog" aria-label="Chọn ngày và giờ buổi lễ" className="absolute left-0 top-full z-40 mt-2 w-[min(520px,calc(100vw-2.5rem))] rounded-[6px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl">
+          className="z-[60] w-[min(520px,calc(100vw-24px))] rounded-[8px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl outline-none"
+        >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
             <CalendarGrid view={view} todayIso={todayIso} selectedY={activeY} selectedM={activeM} selectedD={activeD} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={pickDate} />
             <div className="flex flex-col justify-between border-t border-line pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
@@ -290,8 +301,8 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
             </div>
             <button type="button" onClick={() => { setOpen(false); inputRef.current?.focus(); }} className="min-h-[36px] cursor-pointer rounded-[6px] bg-accent px-4 font-semibold text-accent-ink transition-colors hover:bg-accent-hover">Xong</button>
           </div>
-        </div>
-      )}
-    </div>
+        </RadixPopover.Content>
+      </RadixPopover.Portal>
+    </RadixPopover.Root>
   );
 }

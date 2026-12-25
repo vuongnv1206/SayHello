@@ -131,8 +131,13 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
         {shown === "" && origin && qr("")}
       </div>
 
-      {!news && <details className={`${subCard} mt-3`}>
-        <summary className="cursor-pointer text-[14px] font-medium text-ink">Tuỳ chọn thêm: thiệp báo hỷ</summary>
+      {!news && <details className={`group ${subCard} mt-3`}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[14px] font-medium text-ink [&::-webkit-details-marker]:hidden">
+          <span>Tuỳ chọn thêm: thiệp báo hỷ</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </summary>
         <p className="mt-1 text-[14px] text-ink-muted">Gửi người bạn báo tin nhưng không mời tiệc: cùng mẫu, chỉ ghi lễ thành hôn hoặc vu quy, không có phiếu hồi âm và mừng cưới.</p>
         {canAnnounce ? <>
         <p className="mt-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">{announce}</p>

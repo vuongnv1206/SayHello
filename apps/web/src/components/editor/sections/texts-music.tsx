@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { card, field, ghost, label } from "@/components/ui/couple-styles";
-import { SectionHeader, Select } from "@/components/ui/form-controls";
+import { RangeSlider, SectionHeader, Select } from "@/components/ui/form-controls";
 import { RSVP_PRESETS, THANKS_PRESETS } from "../types";
 
 export function TextsMusicSection({
@@ -70,8 +70,8 @@ export function TextsMusicSection({
             {music && music !== "off" && (
               <div className="mt-2.5 flex items-center gap-3 text-[13px] text-ink-muted">
                 <label htmlFor="music-start" className="shrink-0">Bắt đầu điệp khúc (giây):</label>
-                <input id="music-start" type="range" min={0} max={120} step={5} value={musicStart} onChange={(e) => onMusicStart(Number(e.target.value))} className="w-full accent-[var(--accent-primary)]" />
-                <span className="w-10 text-right font-mono text-accent">{musicStart}s</span>
+                <RangeSlider id="music-start" min={0} max={120} step={5} value={musicStart} onChange={onMusicStart} />
+                <span className="w-10 text-right font-mono text-accent tabular-nums">{musicStart}s</span>
               </div>
             )}
           </div>

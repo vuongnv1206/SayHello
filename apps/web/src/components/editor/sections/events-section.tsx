@@ -1,8 +1,8 @@
 "use client";
 
 import { card, field, ghost, label } from "@/components/ui/couple-styles";
-import { WeddingDateTimePicker } from "@/components/ui/date-picker";
-import { SectionHeader } from "@/components/ui/form-controls";
+import { WeddingDatePicker, WeddingDateTimePicker } from "@/components/ui/date-picker";
+import { SectionHeader, Select } from "@/components/ui/form-controls";
 import { blankEvent, TITLES, type EventForm } from "../types";
 
 export function EventsSection({
@@ -21,8 +21,11 @@ export function EventsSection({
       {news ? (
         <div className={card}>
           <SectionHeader step="03" id="h-le" title="Ngày thành hôn" note="Tin Hỷ chỉ báo tin vui và nhận lời chúc. Có thể bỏ trống ngày. Thiệp không hiện giờ, địa chỉ, xác nhận dự tiệc hay mừng cưới." />
-          <label className={label} htmlFor="news-day">Ngày thành hôn (tuỳ chọn)</label>
-          <input className={field} id="news-day" type="date" value={events[main]?.date.slice(0, 10) || ""} onChange={(ev) => onPatchDate(main, ev.target.value ? `${ev.target.value}T12:00` : "")} />
+          <WeddingDatePicker
+            label="Ngày thành hôn (tuỳ chọn)"
+            value={events[main]?.date.slice(0, 10) || ""}
+            onChange={(iso) => onPatchDate(main, iso ? `${iso}T12:00` : "")}
+          />
         </div>
       ) : (
         <>
@@ -78,11 +81,14 @@ export function EventsSection({
                       <label className={label}>Địa phương trên bìa
                         <input id={`region${i}`} maxLength={36} className={field} value={e.region || ""} placeholder="Ví dụ, Huế" onChange={(ev) => onPatchEvent(i, { region: ev.target.value })} />
                       </label>
-                      <label className={label}>Chân dung trong lịch
-                        <select id={`family${i}`} className={field} value={e.familyRole || ""} onChange={(ev) => onPatchEvent(i, { familyRole: ev.target.value })}>
-                          <option value="">Không gắn chân dung</option><option value="bride">Cô dâu</option><option value="groom">Chú rể</option>
-                        </select>
-                      </label>
+                      <div>
+                        <label htmlFor={`family${i}`} className={label}>Chân dung trong lịch</label>
+                        <Select id={`family${i}`} value={e.familyRole || ""} onChange={(next) => onPatchEvent(i, { familyRole: next })}>
+                          <option value="">Không gắn chân dung</option>
+                          <option value="bride">Cô dâu</option>
+                          <option value="groom">Chú rể</option>
+                        </Select>
+                      </div>
                     </div>
                   )}
                   <label htmlFor={`v${i}`} className={label}>Địa điểm</label>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { field, ghost } from "@/components/ui/couple-styles";
+import { ghost } from "@/components/ui/couple-styles";
+import { Checkbox, Select } from "@/components/ui/form-controls";
 import { roles, type PhotoLayout } from "@/lib/photo-layout";
 import type { Photo } from "./use-photo-upload";
 
@@ -106,22 +107,23 @@ export function AlbumManager({
                     ) : (
                       <div aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border border-dashed border-line-strong bg-elevated text-[11px] text-ink-soft">Mẫu</div>
                     )}
-                    <label className="min-w-0 flex-1 text-[13px] font-medium text-ink-muted">
+                    <div className="min-w-0 flex-1 text-[13px] font-medium text-ink-muted">
                       <span className="mb-1 block truncate">{title}</span>
-                      <select
-                        className={`${field} !min-h-[40px] !px-2.5 !text-[13.5px]`}
+                      <Select
+                        size="sm"
+                        ariaLabel={title}
                         value={selectedId}
-                        onChange={(e) => {
+                        onChange={(next) => {
                           const assigned = { ...presentation.roles };
-                          if (e.target.value) assigned[role] = e.target.value;
+                          if (next) assigned[role] = next;
                           else delete assigned[role];
                           onSave({ ...presentation, roles: assigned });
                         }}
                       >
                         <option value="">Theo mẫu</option>
                         {library.map((p, i) => <option key={p.id} value={p.id}>Ảnh {i + 1}</option>)}
-                      </select>
-                    </label>
+                      </Select>
+                    </div>
                   </div>
                 );
               })}
@@ -148,15 +150,13 @@ export function AlbumManager({
                   </div>
                   <div className="flex flex-col gap-2 p-2.5">
                     <div className="flex items-center justify-between gap-1">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-ink">
-                        <input
-                          type="checkbox"
-                          checked={inAlbum}
-                          className="h-4 w-4 rounded-[4px] accent-[var(--accent)]"
-                          onChange={() => onSave({ ...presentation, order: inAlbum ? presentation.order.filter((id) => id !== p.id) : [...presentation.order, p.id] })}
-                        />
+                      <Checkbox
+                        checked={inAlbum}
+                        onChange={() => onSave({ ...presentation, order: inAlbum ? presentation.order.filter((id) => id !== p.id) : [...presentation.order, p.id] })}
+                        className="text-[13px] font-medium text-ink"
+                      >
                         <span className="truncate">Ảnh {i + 1}</span>
-                      </label>
+                      </Checkbox>
                       {inAlbum && (
                         <div className="flex shrink-0 items-center gap-1">
                           <button type="button" aria-label={`Đưa ảnh ${i + 1} lên trước`} disabled={!index} onClick={() => onMove(p.id, -1)} className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-[13px] text-ink hover:border-accent disabled:pointer-events-none disabled:opacity-40">←</button>
@@ -164,16 +164,16 @@ export function AlbumManager({
                         </div>
                       )}
                     </div>
-                    <select
-                      aria-label={`Vùng hiển thị ảnh ${i + 1}`}
-                      className={`${field} !min-h-[36px] !px-2.5 !text-[12.5px]`}
-                      value={presentation.focus[p.id] ?? 50}
-                      onChange={(e) => onSave({ ...presentation, focus: { ...presentation.focus, [p.id]: Number(e.target.value) } })}
+                    <Select
+                      size="xs"
+                      ariaLabel={`Vùng hiển thị ảnh ${i + 1}`}
+                      value={String(presentation.focus[p.id] ?? 50)}
+                      onChange={(next) => onSave({ ...presentation, focus: { ...presentation.focus, [p.id]: Number(next) } })}
                     >
                       <option value="20">Phía trên</option>
                       <option value="50">Ở giữa</option>
                       <option value="80">Phía dưới</option>
-                    </select>
+                    </Select>
                   </div>
                 </div>
               );

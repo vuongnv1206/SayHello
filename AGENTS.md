@@ -6,6 +6,7 @@
 - Giữ bản sắc từng nguồn, cho khách truy cập nhanh ngày giờ, địa điểm, chỉ đường và RSVP từ bìa hoặc lối tắt ở 320, 390 và 1440 px. Không ép đủ nội dung lên bìa.
 - **Ảnh thật của khách là nhân vật chính:** mọi vị trí ảnh phải tách khỏi nền, chữ và họa tiết; thiếu ảnh thì tự thu gọn, tuyệt đối không để ảnh demo lọt vào thiệp giao khách. Cấm dùng ảnh người do AI tạo trông như ảnh chụp người thật trong demo hay fixture.
 - **Không React trong trang thiệp:** `packages/engine/` và `packages/themes/*` chạy bằng HTML/JS/CSS thuần qua `renderDocument()` + `runtime.js`.
+- **Không dùng control mặc định trên `apps/web/`:** tuyệt đối không để lộ `<select>` menu native, `date`, `range`, `file`, `checkbox`/`radio` thô hay dấu `<summary>` mặc định của trình duyệt; dùng bộ điều khiển xây trên **`radix-ui`** đồng bộ Light/Dark tại `apps/web/src/components/ui/` theo [Hệ thiết kế](docs/DESIGN.md).
 
 ## 2. Sản xuất
 

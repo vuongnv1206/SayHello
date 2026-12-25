@@ -20,10 +20,11 @@ Chuẩn thiết kế chung cho mọi mẫu thiệp trên `@sayhello/engine` (`pa
    - **Topic / Palette (`topics[]` / `palettes[]`):** Bộ không khí thẩm mỹ gồm biến `--sh-*`, cặp font hỗ trợ `vietnamese`, chất liệu và `swatch`.
    - **Mở thiệp.** Mở theo nhịp nguồn, phản hồi ngay. Nghi thức dài có nút data-skip dễ thấy để vào ngay.
 3. **Đồng bộ bộ máy chung:** Mọi mẫu dùng trực tiếp `renderDocument()` + `client/runtime.js`; album/viewer dùng `client/photos.js`, hoa rơi dùng `ambient()`, chạm dùng `touchFx()`, hover dùng `hoverFx()`, cuộn dùng `reveal()`/`perform()`. Không tự viết bộ hành vi tương đương.
-4. **Giao diện Web & Cổng cặp đôi (`apps/web/`):**
-   - Tông tối ấm đồng nhất: nền `#14110F`, chữ kem ngà `#F4EDE1`, chữ phụ `#C9BCA6` / `#A89B86`, nhấn vàng champagne `#D9A86C`.
+4. **Giao diện Web, Cổng cặp đôi & Quản trị (`apps/web/`):**
+   - Hai chế độ màu đồng bộ qua Design Token trong `apps/web/src/app/globals.css`: **Giấy Bông Ấm (Light)** (`#F8F4EC`, mực `#1F1915`, nhấn đỏ son `#8F2432`) và **Đêm Tiệc Ấm (Dark)** (`#14110F`, kem ngà `#F5EFE4`, nhấn vàng champagne `#DCA969`).
    - Font web: `Cormorant Garamond` (tiêu đề) + `Be Vietnam Pro` (điều khiển & biểu mẫu), có subset `vietnamese`.
-   - Thành phần dùng chung ở `apps/web/src/components/ui/couple-ui.tsx` và `apps/web/src/lib/couple-styles.ts`.
+   - Thành phần dùng chung ở `apps/web/src/components/ui/` (`couple-ui.tsx`, `couple-styles.ts`, `form-controls.tsx`, `date-picker.tsx`).
+   - **Không dùng control mặc định thô của trình duyệt/hệ điều hành — chuẩn `radix-ui`:** cấm để lộ `<select>` mở menu native của OS, `<input type="date" | "datetime-local">`, `<input type="range">` thanh trượt mặc định, `<input type="file">` nút mặc định của trình duyệt, `<input type="checkbox" | "radio">` hộp tích mặc định, dấu tam giác mặc định của `<details>/<summary>` hay nút xoá mặc định của `<input type="search">`. Dùng **`radix-ui`** làm bộ headless UI primitives chuẩn (`Select`, `Slider`, `Checkbox`, `Switch`, `Popover`, `Dialog`...) bọc tại `apps/web/src/components/ui/` và phủ Design Token Light/Dark của SayHello thay vì tự viết tay logic định vị menu/trap focus rời rạc; đảm bảo điều hướng bàn phím, `aria-*`, `focus-visible`, không cắt mép và chữ `>= 13px`.
 
 ---
 

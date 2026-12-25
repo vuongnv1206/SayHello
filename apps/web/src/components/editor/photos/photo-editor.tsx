@@ -91,8 +91,13 @@ export function PhotoEditor({
           onRemove={(p) => void uploadState.remove(p)}
         />
         {renderSlots(slots.slice(0, 3))}
-        <details className={subCard}>
-          <summary className="cursor-pointer text-[15px] font-medium text-ink">Các vị trí album cũ (8 ảnh)</summary>
+        <details className={`group ${subCard}`}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[15px] font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <span>Các vị trí album cũ (8 ảnh)</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
           <div className="mt-4 flex flex-col gap-4">{renderSlots(slots.slice(3, 11))}</div>
         </details>
       </div>

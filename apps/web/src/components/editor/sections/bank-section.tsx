@@ -1,7 +1,7 @@
 "use client";
 
 import { card, field, label, subCard } from "@/components/ui/couple-styles";
-import { SectionHeader } from "@/components/ui/form-controls";
+import { SectionHeader, Select } from "@/components/ui/form-controls";
 import { WHO, type AccountForm } from "../types";
 
 export function BankSection({
@@ -31,15 +31,10 @@ export function BankSection({
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label htmlFor={`b${i}`} className={label}>Ngân hàng của {who.toLowerCase()}</label>
-                  <div className="relative">
-                    <select id={`b${i}`} value={accounts[i].bankCode} onChange={(e) => onPatchAccount(i, { bankCode: e.target.value })} className={`${field} appearance-none pr-10`}>
-                      <option value="">Không dùng</option>
-                      {banks.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
-                    </select>
-                    <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted">
-                      <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4"><path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </span>
-                  </div>
+                  <Select id={`b${i}`} value={accounts[i].bankCode} onChange={(next) => onPatchAccount(i, { bankCode: next })}>
+                    <option value="">Không dùng</option>
+                    {banks.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                  </Select>
                 </div>
                 <div>
                   <label htmlFor={`n${i}`} className={label}>Số tài khoản</label>

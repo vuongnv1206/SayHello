@@ -154,6 +154,15 @@ body {
   outline-offset: 2px;
 }
 
+/* Ẩn nút xoá mặc định của trình duyệt trên ô tìm kiếm để dùng nút tuỳ biến */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* Tinh chỉnh ô chọn ngày giờ theo theme hiện tại */
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   cursor: pointer;

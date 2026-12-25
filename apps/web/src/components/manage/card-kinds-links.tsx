@@ -46,8 +46,13 @@ export function CardKindsLinks() {
   const said = (id: string, idle: string) => (copied === id ? "Đã chép" : copied === `loi:${id}` ? "Chưa chép được" : idle);
 
   return (
-    <details className={`${card} mt-8`}>
-      <summary className="cursor-pointer text-[17px] font-medium text-ink">Tuỳ chọn thêm: lời mời ăn hỏi, lời cảm ơn sau cưới</summary>
+    <details className={`group ${card} mt-8`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[17px] font-medium text-ink [&::-webkit-details-marker]:hidden">
+        <span>Tuỳ chọn thêm: lời mời ăn hỏi, lời cảm ơn sau cưới</span>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
       <p className="mt-2 text-[16px] text-ink-muted">Không bắt buộc. Khách mời chỉ cần một link thiệp cưới của bạn.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         {ITEMS.map((item) => {

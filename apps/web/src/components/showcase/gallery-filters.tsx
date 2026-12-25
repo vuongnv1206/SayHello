@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/form-controls";
 import type { ColorTone, GalleryItem, WeddingStyle } from "./gallery-types";
 
 const STYLES: [WeddingStyle | "all", string][] = [
@@ -68,6 +69,18 @@ export function GalleryFilters({
             className="min-h-[44px] w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-ink-soft focus:outline-none"
             onChange={(e) => onSearch(e.target.value)}
           />
+          {search && (
+            <button
+              type="button"
+              aria-label="Xoá từ khoá tìm kiếm"
+              onClick={() => onSearch("")}
+              className="mr-1.5 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+            >
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4">
+                <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -103,15 +116,17 @@ export function GalleryFilters({
               })}
           </div>
 
-          <label className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-[6px] border border-line bg-subtle/60 px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-accent">
-            <input
-              type="checkbox"
-              checked={announceMode}
-              onChange={(e) => onAnnounceMode(e.target.checked)}
-              className="h-4 w-4 accent-[var(--accent-primary)]"
-            />
+          <Checkbox
+            checked={announceMode}
+            onChange={onAnnounceMode}
+            className={`min-h-[44px] shrink-0 rounded-[6px] border px-3.5 text-[13px] font-medium transition-colors ${
+              announceMode
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-line bg-subtle/60 text-ink hover:border-accent"
+            }`}
+          >
             <span>Bản Báo Hỷ</span>
-          </label>
+          </Checkbox>
         </div>
       </div>
 
