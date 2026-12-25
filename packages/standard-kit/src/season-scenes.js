@@ -41,10 +41,10 @@ export function openScene(el,c,ms){
 }
 
 // The theme supplies the artwork, opening and reading order. Keep the data contract here.
-export function seasonTheme({id,name,tagline,colors,hero,gate,sections,mark,step=90}){
+export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mark,step=90}){
   const [paper,accent,ink]=colors;
   return defineTheme({
-    id,name,tagline,version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',
+    id,name,tagline,fonts,version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',
     voice:'trang-trong',gateMs:0,decorations:[],touch:false,...CARD_VARIANTS,
     features:{album:'optional',story:'optional',countdown:'optional',guestbook:'optional',gift:'optional',map:'optional'},
     topics:[{id:'paper',name,themeColor:paper,swatch:[paper,accent,ink]}],

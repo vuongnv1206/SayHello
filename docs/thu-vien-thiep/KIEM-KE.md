@@ -78,7 +78,7 @@ SH là đối chứng trong bảng trên. Một nguồn mới có thể dùng l�
 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH3 · Áo Dài · Lụa | Làm mới | Mũi chỉ mở hai nửa, khung ảnh và cúc lịch. Bỏ ký tay. So với M11 khi tắt màu. |
 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH5 · Phóng Sự Cưới | Làm mới | Nhãn tác phẩm, ảnh lệch trục và thứ tự xem. Một ảnh bỏ số, không bắt viết chú thích. |
 | M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH10 · Lịch Bàn | Làm mới | Lịch xé, bóng cửa, ảnh nhìn qua khung nhà và ánh sáng kết. Không dựng nhà khối. |
-| M16 | [Korean](https://xitie.co/demo/korean/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH33 · Phong Thư | Sửa | Phong bì sáp tối giản, giờ theo cột, hồi âm có dấu. So độ dễ đọc trước và sau mở. |
+| M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | SH33 · Phong Thư | Sửa | Phong bì sáp tối giản, giờ theo cột, hồi âm có dấu. So độ dễ đọc trước và sau mở. |
 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | SH31 · Giờ Lành Premium | Làm mới | Pha trăng đi qua lịch đến trăng tròn. Không suy diễn ngày âm hoặc pha trăng thật. |
 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | SH36 · Dạ Yến | Làm mới | Chòm sao nối chân dung, nhấn ngày và lưới ảnh. Hạn chế hạt sáng, so trực tiếp M08. |
 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | SH35 · Sơn Mài VIP | Làm mới | Nét khắc, dấu vuông, hai ảnh dọc. Album quạt I02 là tùy chọn, kiểm cả khi tắt. |

@@ -36,7 +36,7 @@ M01–12 theo hai lần chọn đầu. M13–20 theo phản hồi đợt 5. M21�
 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đường chỉ đỏ, ảnh trong khung vải, cúc nối từng giờ và lời mời thêu tên ở kết. |
 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Hai tên như nhãn triển lãm, ảnh lệch trục, đánh số, có sổ khách ở cuối. |
 | M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Ngày lớn kiểu lịch xé, bóng song cửa, ảnh trong khung cửa sắt, cuối có quầng sáng. |
-| M16 | [Korean](https://xitie.co/demo/korean/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Phong bì sáp, lịch dọc gọn, lời mời đóng dấu phản hồi. |
+| M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | Phong bì sáp, lịch dọc gọn, lời mời đóng dấu phản hồi. |
 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | Trăng khuyết ở đầu, pha trăng ở lịch, trăng tròn lúc kết. |
 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | Chòm sao nối chân dung tròn, ngày sáng trên lịch, album dạng lưới. |
 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | Nét khắc, dấu vuông, hai chân dung như tranh dọc. |

@@ -27,9 +27,9 @@ function hero(c){
   const date=parts(c.main?.date);
   return html`${src?html`<img src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
     <div class="kr-top">Gửi ${c.guest()}, trân trọng mời
-      ${date?html`<div>${date.dd}<hr>${date.mm}</div>`:''}
+      ${date?html`<div>${date.mm}<hr>${date.dd}</div>`:''}
     </div>
-    <div class="kr-title"><h1>${c.names.first} <i>&amp;</i> ${c.names.second}</h1>
+    <div class="kr-title"><h1><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
       <time>${weddingDate(c)}</time>
     </div>`;
 }
@@ -43,7 +43,7 @@ function stamp(el,c){
 }
 export default seasonTheme({
   id:'korean',name:'Korean · Dấu Sáp',tagline:'Vén nắp thư màu ngà, đóng dấu kỷ niệm bên lời cảm ơn.',
-  colors:['#f7f1e7','#ad7862','#3a302b'],hero,mark:()=>html`<hr class="kr-rule">`,
+  colors:['#ebe6dd','#ad7862','#3a302b'],hero,mark:()=>html`<hr class="kr-rule">`,
   gate:{id:'wax-letter',render:cover,duration:2800,bind},
   sections:s=>[s.invite,s.day,s.events,s.album,s.story,s.details,s.note,s.reply,s.gift,s.book,
     {...s.end,mount:stamp,render:c=>html`${s.end.render(c)}

@@ -29,22 +29,26 @@ function cover(c){
 function hero(c){
   const {hero:src}=pictures(c);
   const hour=!c.announce&&c.main&&c.kind!=='cam-on'?gioCua(c.main.date):'';
-  return html`<div class="jd-card">
+  return html`<div class="jd-heading"><span>${initials(c)}</span>Thiệp mời dành cho bạn</div>
+    <div class="jd-card">
       ${sprig()}${sprig()}
       ${src?html`<img src="${src}" fetchpriority="high" alt="${c.names.pair}">`:''}
       <p>Thiệp mời thành hôn</p>
-      <h1>${c.names.first} &amp; ${c.names.second}</h1>
+      <div class="jd-names">${c.names.pair}</div>
       <time>${weddingDate(c)}${hour?html`<strong>${hour}</strong>`:''}</time>
       ${c.main?.venue?html`<small>${c.main.venue}</small>`:''}
     </div>
     <div class="jd-note">
-      <em>Trân trọng mời<br>${c.guest()}</em>
-      ${c.main?html`<a href="#su-kien">Lịch lễ và chỉ đường ↗</a>`:''}
+      <h1>${c.names.pair}</h1>
+      <em>Trân trọng mời ${c.guest()}</em>
+      <time>${weddingDate(c)} ${hour}</time>
+      ${c.main?html`<a href="#su-kien">${c.main.venue||'Lịch lễ và chỉ đường'} ↗</a>`:''}
       ${c.has('rsvp')?html`<a class="jd-answer" href="#rsvp">Xác nhận tham dự</a>`:''}
     </div>`;
 }
 export default seasonTheme({
   id:'jardim',name:'Jardim · Vườn Nhỏ',tagline:'Thiệp giấy màu ngà với ảnh cong hai góc, hoa trắng và lá xanh ô liu.',
+  fonts:'https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Lora:ital@0;1&display=swap',
   colors:['#f9f6eb','#5b7354','#323e30'],hero,mark:sprig,
   gate:{id:'garden-medal',duration:3100,render:cover,bind(button,c,start){
     const gate=button.closest('.sh-gate');
