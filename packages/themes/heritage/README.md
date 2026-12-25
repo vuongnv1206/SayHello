@@ -1,8 +1,16 @@
 # Heritage · M03
 
-## Bản rà soát mới
+## Bản tối giản · 25/12/2026
 
-[Demo](http://127.0.0.1:4341/demo/heritage/) · [Nguồn](https://weddingsbyuzair.pk/invitations/demo/heritage/) · [Kho kỹ thuật](../../../docs/san-xuat/KHO.md).
+[Demo](http://127.0.0.1:3000/demo/heritage/) · [Nguồn đã khảo sát](https://weddingsbyuzair.pk/invitations/demo/heritage/) · [Tạo hình của dự án](basic/art.js)
+
+Chủ dự án giữ mẫu để đa dạng phong cách, không chọn kỹ thuật từ nguồn để đưa vào Kho sáng tạo. Đã so bìa giấy ngà thoáng, thẻ giấy nền son và cửa xanh ngọc cùng dữ liệu. Chọn cửa xanh ngọc với một đường vòm và tranh nét mảnh để liên kết bìa với nền lịch. Cửa mở trong 1,1 giây. Ảnh đôi đặt cạnh lời mời ở màn hình rộng, phía trên tên trên điện thoại. Thiếu ảnh bìa thì thu gọn. Lịch ưu tiên ngày giờ, nơi tổ chức và thao tác cho từng lễ. Album dùng tỷ lệ ảnh thật. Giữ toàn cảnh mặt nước ở kết thiệp.
+
+Chrome trên build local đã mở bìa và biểu mẫu hồi âm tại 320 × 568, 390 × 844 và 1440 × 844, các cảnh vừa chiều rộng. Kiểm thêm bỏ qua và mở ảnh trong lite kèm giảm chuyển động. 345 bài kiểm, lint, typecheck và build đạt. Chưa thử gửi thật, Safari iOS hoặc Zalo. Chờ chủ dự án xem lại.
+
+## Lịch sử trước khi tối giản
+
+Ảnh và video cũ trong review ghi lại các vòng thiết kế trước.
 
 Đối chiếu Chrome ở 390 × 844 và 1440 × 900. Nguồn giữ khổ thiệp đứng trên desktop, lịch lễ xanh ngọc và chỉ đường gần hồi âm. Bản Việt giữ bộ cửa son và kiến trúc riêng. Cửa và cột đọc rộng 560 px trên desktop. Lối chỉ đường gần hồi âm dùng lễ chính khi nhóm khách được mời tới lễ đó. Mỗi lễ vẫn có đường dẫn riêng.
 

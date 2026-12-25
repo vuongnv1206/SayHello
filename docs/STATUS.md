@@ -2,7 +2,7 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
-**Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage chờ xem bản chạy. Kế tiếp M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
+**Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã sửa theo hướng tối giản, chờ chủ dự án xem lại. Kế tiếp M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
 ## Kho sáng tạo · 25/12/2026
 
@@ -51,7 +51,7 @@ Máy khác tiếp tục bằng Node 24, chạy `npm ci`, `node apps/web/scripts/
 - **Tích hợp M01 · VOWS & Hiyori B:** đưa `vows` và `hiyori-b` vào trình tạo và bộ sưu tập web.
 Đã rà lại cửa son, kiến trúc, lịch và hồi âm [Heritage](../packages/themes/heritage/README.md), đo lại [Trang phục Hiyori B](../packages/themes/hiyori-b/README.md). Bản cục bộ qua 266 bài kiểm và typecheck.
 Heritage phát triển riêng bộ nét kiến trúc và cửa son, xem [năm cảnh M03](../packages/themes/heritage/review/heritage-scenes.jpg). Đã đồng bộ bản chạy cục bộ.
-Heritage tiếp tục chỉnh vân gỗ, chạm nổi, phản chiếu kiến trúc và nút hồi âm. [Video M03](../packages/themes/heritage/review/heritage.mp4).
+Bản Heritage trước khi tối giản có vân gỗ và chạm nổi. [Video M03](../packages/themes/heritage/review/heritage.mp4).
 
 ## Bàn giao · Kiểm tra Git & môi trường trước khi làm
 
@@ -82,7 +82,7 @@ git rev-list --left-right --count HEAD...origin/main
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | M01 | [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Bìa lật, thước năm, album tạp chí và phụ lục](../packages/themes/vows/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn thử máy thật |
 | 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Cửa giấy, cành hoa desktop, album và hồi âm](../packages/themes/hiyori-b/README.md) |
-| 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Cửa son, lịch lễ, album và hồi âm](../packages/themes/heritage/README.md) |
+| 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Cửa xanh ngọc, ảnh đôi, lịch và album tối giản](../packages/themes/heritage/README.md) |
 | 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
 | 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
