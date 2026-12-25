@@ -158,3 +158,15 @@ Object.assign(STANDARD_DEMOS[botanical.id],{
   events:botanicalSample.events,date:botanicalSample.date,story:[],
 });
 }
+
+import starlit from '../../themes/starlit/basic/theme.js';
+const starlitSample = sampleWedding();
+release(starlit,'lich-ban',starlit.tagline,{...starlitSample.images});
+Object.assign(STANDARD_DEMOS.starlit,{
+  music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+  program:'17:30 | Đón khách | Chụp ảnh lưu niệm dưới ánh đèn\n18:30 | Lễ thành hôn | Trao nhẫn và nâng ly\n19:00 | Khai tiệc | Chung vui cùng hai gia đình',
+  tips:'Gửi xe | Bạn vui lòng giữ vé xe tại sảnh đón tiếp.\nThời tiết | Tiệc tối có không gian mở, bạn có thể mang thêm áo khoác mỏng.',
+  privateNote:'Cảm ơn bạn đã dành buổi tối quý giá đến chung vui cùng chúng mình. Giữa bầu trời đêm rộng lớn, sự hiện diện của bạn là ngôi sao sáng nhất.',
+  paperInvite:true,deadline:'Mong nhận hồi âm trước ngày 10 tháng 4 năm 2027.',
+  events:starlitSample.events,date:starlitSample.date,story:starlitSample.story,
+});

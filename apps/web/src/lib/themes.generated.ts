@@ -420,6 +420,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/wisteria-canopy/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "starlit": {
+    id: "starlit",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("starlit") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["starlit"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/starlit/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);

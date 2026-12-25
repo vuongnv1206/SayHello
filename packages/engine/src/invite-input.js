@@ -201,7 +201,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
 export function buildInviteData(demo, content, slug, { accepting = true } = {}) {
   const events = Array.isArray(content?.events) ? content.events : [];
   const { voice, music, texts } = content;
-  const hasStoryFields = demo.vowsDemo || demo.hiyoriDemo || ['demo-heritage', 'demo-stitch'].includes(demo.slug);
+  const hasStoryFields = demo.vowsDemo || demo.hiyoriDemo || ['demo-heritage', 'demo-stitch', 'demo-starlit'].includes(demo.slug);
   return {
     ...demo,
     ...(demo.images?.albumSlots ? {images: {...demo.images, chapterStarts:demo.images.albumSlots.map(slot=>content.chapters?.[slot] || '')}} : {}),
@@ -212,7 +212,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
       ...(!demo.images?.personal && !demo.images?.albumSlots ? {images:{album:[]}} : {})
     } : {}),
     ...(paperThemes.includes(demo.slug?.replace(/^demo-/,''))?{stays:content.vows?.stays||'',travel:content.vows?.travel||''}:{}),
-    ...(demo.vowsDemo || demo.slug==='demo-exhibit' || demo.slug==='demo-stitch' ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
+    ...(demo.vowsDemo || ['demo-exhibit', 'demo-stitch', 'demo-starlit'].includes(demo.slug) ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
     ...(['exhibit',...paperThemes].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,

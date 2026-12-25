@@ -66,7 +66,7 @@ test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4
       const full = u.startsWith('/_e/themes/') ? join(process.cwd(), 'packages', u.slice(4)) : u.startsWith('/assets/') ? join(process.cwd(), 'apps/web/public', u.slice(1)) : join(process.cwd(), 'packages', 'standard-kit', rel);
       assert.ok(existsSync(sharedPhotos.get(u) ?? full), `${entry.id}: thiếu ảnh ${full}`);
     }
-    if (!['vows','hiyori-b','stitch', 'heritage','exhibit','botanical-pressed-wildflower','wild-stems','wisteria-canopy','hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
+    if (!['vows','hiyori-b','stitch', 'heritage','exhibit','botanical-pressed-wildflower','wild-stems','wisteria-canopy','starlit','hong-thiep-premium','trau-cau-premium','ao-dai-premium','folio','hai-mien','phong-su-cuoi','tin-hy','desk','pressed','relief','tap-chi-an-pham','tan-cay-chang-vang','cuon-phim-am-ban','den-trang-bac','film','canopy','rose','aisle','postcard','mono','journal','program','hall','popup'].includes(entry.layoutId)) for(const role of ['hero','groom','bride','thanks'])assert.equal(demo.images[role],`/_e/standard-kit/assets/${role}.webp`,`${entry.id}: ảnh ${role} phải thuộc bộ cưới cùng tông`);
   }
 });
 
