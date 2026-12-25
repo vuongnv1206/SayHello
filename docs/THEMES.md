@@ -6,6 +6,10 @@
 
 Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đọc của Hiyori B, hoa ép ở mép giấy Botanical và thư cào VOWS ở cuối. Dùng một nghi thức mở duy nhất, vẽ lại tạo hình theo cùng bảng màu. Tận dụng API chung, tách kỹ thuật hữu ích khỏi theme gốc trước khi dùng lại.
 
+## Quy tắc bắt buộc khi làm hoặc rà mẫu có nguồn
+
+Tự đối chiếu từng đoạn từ trước cú chạm đầu tới tương tác cuối, kể cả mẫu đã chốt. Dùng cùng kích thước và biến thể, xem khi đứng yên, đang chạy và kết thúc. Thử kéo chậm, thả dở, chạm nhanh, cuộn xuôi/ngược và mở lại khi phù hợp. Đọc CSS, JS công khai khi cần để xác minh nhịp, cách các lớp nối nhau và phản hồi nhỏ. Tự sửa ngay sai lệch đã xác minh, chạy lại cùng thao tác, lưu bằng chứng và phần còn khác trong README. Không chờ chủ dự án nhắc từng chi tiết hay từng mẫu. Giữ các khác biệt đã chủ ý duyệt, khả năng truy cập và dữ liệu thật. Nếu nguồn bị chặn, ghi rõ đoạn chưa xem và tiếp tục các đoạn còn kiểm được.
+
 ## 1. Khảo sát theo [quyết định sản xuất](san-xuat/README.md)
 
 Đọc [góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), [phân hạng](ALBUM-VA-PHAN-HANG.md) và [thiết kế](DESIGN.md). Ghi vào README chủ đề theo [phiếu](san-xuat/PHIEU.md). Với URL, ghi ngày xem, biến thể, kích thước, quyền dùng, nguồn và phần chưa quan sát. Với ý tưởng gốc, xác định trải nghiệm muốn đạt. Không suy diễn chuyển động từ ảnh tĩnh. Xem từ lúc tải lại trước khi chạm và cuộn qua từng phần. Đối chiếu riêng cách đường nét, chữ, ảnh, album và chi tiết nhỏ xuất hiện, thứ tự và độ trễ giữa các lớp. Kiểm tra giữa chuyển động và khi cuộn ngược. Kéo, cào hay nhấn giữ chỉ là một phần của trải nghiệm.

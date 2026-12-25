@@ -269,6 +269,43 @@ export function paperChoice(c,cls='ex') {
 
 // A single decorative sheet, without form controls or IDs. Sample a continuous
 // curve so neighbouring strips meet at the same point throughout the turn.
+// The bend is theme-specific. Track the drag until release, including a cancelled gesture.
+export function bindCoverPull(sheet,ctx,update,commit){
+  let start, frame, curl=0, goal=0, last=0;
+  function ease(now){
+    curl+=(goal-curl)*(1-Math.exp(-Math.max(0,now-last)/45));
+    last=now;
+    if(Math.abs(goal-curl)<.002) curl=goal;
+    update(curl);
+    frame=goal===curl?0:requestAnimationFrame(ease);
+  }
+  function follow(n){
+    goal=n;
+    if(!frame && !ctx.reduced && !ctx.effectsOff){
+      last=performance.now();
+      frame=requestAnimationFrame(ease);
+    }
+  }
+  sheet.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+    sheet.setPointerCapture(e.pointerId);
+  };
+  const amount=e=>1-Math.pow(1-Math.max(0,Math.min(1,(start.y-e.clientY)/(innerHeight*.28))),1.5);
+  sheet.onpointermove=e=>{if(e.pointerId===start?.id)follow(amount(e));};
+  sheet.onpointerup=e=>{
+    if(e.pointerId!==start?.id)return;
+    const open=Math.hypot(start.x-e.clientX,start.y-e.clientY)<=8||amount(e)>.35;
+    start=null;
+    if(open)commit();else follow(0);
+  };
+  sheet.onpointercancel=sheet.onlostpointercapture=e=>{
+    if(start?.id===e.pointerId){start=null;follow(0);}
+  };
+  sheet.onclick=e=>{if(e.detail===0)commit();};
+  ctx.on('open',()=>cancelAnimationFrame(frame));
+}
+
 export function turnPaper(sheet,ctx,{duration=820,count=10}={}){
   const host=sheet.parentElement;
   if(ctx.reduced||ctx.effectsOff||!sheet.animate||host.hidden)return;
@@ -280,7 +317,7 @@ export function turnPaper(sheet,ctx,{duration=820,count=10}={}){
   layer.style.cssText='position:absolute;inset:0;overflow:hidden;perspective:'+Math.max(width*1.6,950)+'px;perspective-origin:0 50%';
   const frames=Array.from({length:count},()=>[]);
   for(let f=0;f<=32;f++){
-    const t=f/32,progress=t*t*(3-2*t);
+    const t=f/32,progress=1-Math.pow(1-t,1.58);
     let x=0,z=0;
     frames.forEach((track,i)=>{
       const u=(i+.5)/count;

@@ -1,5 +1,12 @@
 # M02 · Hiyori B
 
+## Rà chuyển động từng đoạn · 25/12/2026
+
+Nguồn Knitting Hiyori B dùng hai cửa trượt 1,6 giây, cánh hoa nhiều màu, nét vẽ và con dấu xuất hiện ở các thời điểm riêng. Giữ hai cửa, đổi nhịp lời mở và tên, thêm nhịp đung đưa của cành, vạch hai bên dấu, luân phiên màu biểu tượng câu chuyện và lịch. Trang phục hiện lần lượt, ảnh album hiện khi cuộn và triện đáp xuống góc phiếu hồi âm. Đã thử đổi màu và mở hộp hồi âm. Bản Việt vẫn ưu tiên ảnh thật của đôi cưới thay cho nhân vật minh họa. Album và sổ lời chúc là phần mở rộng.
+
+Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
+
+
 Mã công khai `hiyori-b`. Hạng Standard. Chủ dự án đã chốt bản chạy. [Demo](http://127.0.0.1:3000/demo/hiyori-b/) · [Trình tạo](http://127.0.0.1:3000/tao-thiep/?mau=hiyori-b) · [Nguồn Hiyori B](https://wedding.knittinghiyori.com/b/) · [Mã](basic/theme.js) · [CSS](basic/theme.css).
 
 Đối chiếu Chrome tại 1440 × 900 và 390 × 844 từ cửa mở đến lời cảm ơn. Nguồn giữ cột đọc hẹp trên desktop, có cành và cánh hoa ngoài lề, lời mời đứng giữa, triện chữ và bảng đổi bốn màu. Các cảnh gồm ngày cưới, chuyện đôi mình, lịch trình, trang phục, lưu ý, địa điểm, hồi âm và cảm ơn. Nút hồi âm nguồn dẫn ra Google Forms.

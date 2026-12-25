@@ -59,8 +59,8 @@ const flower = profile("botanical-pressed-wildflower");
 
 const entries = [
   profile("stitch")("cam-on", "Tương tác", "Thêu tên", "Thêu tên khách", "Nhấn giữ", "Giữ tay trên khung rồi thả và tiếp tục. Canvas lấy mẫu nét chữ trên lưới, mỗi điểm thành một mũi chéo.", "theme.js", ".hoop"),
-  vows("bia", "Hiệu ứng", "Mở giấy", "Lật trang tạp chí", "Vuốt", "Chạm hoặc vuốt lên. Các dải giấy xoay nối tiếp trong 820 ms, bóng gáy giúp thấy độ cong."),
-  exhibit("bia", "Hiệu ứng", "Vén màn", "Màn vải phòng tranh", "Chạm", "Di chuột rồi chạm vào màn. Canvas tạo nếp vải, chuyển từ lay nhẹ sang buông xuống khi mở."),
+  vows("bia", "Hiệu ứng", "Mở giấy", "Lật trang tạp chí", "Vuốt", "Chạm hoặc vuốt lên. Kéo chậm để hé góc giấy. Khi lật, chữ VOWS bay tới đầu ảnh và các dải giấy xoay trong 820 ms."),
+  exhibit("bia", "Hiệu ứng", "Vén màn", "Màn vải phòng tranh", "Chạm", "Chạm hoặc kéo màn lên rồi thả. Kéo ngắn để xem vải rủ về, kéo xa để gom nếp rồi buông màn."),
   paper("bia", "Hiệu ứng", "Mở giấy", "Hai cánh cửa giấy", "Chạm", "Hai cánh tách trong 1,6 giây. Quan sát cách khung cửa dẫn mắt vào trục giữa."),
   flower("bia", "Hiệu ứng", "Mở giấy", "Thiệp hoa ép", "Chạm", "Chạm vào mặt thiệp và theo dõi thứ tự các lớp giấy trước khi lời mời hiện ra.", "stationery.js"),
   vows("dia-diem", "Tương tác", "Cào để đọc", "Thư niêm phong", "Cào", "Canvas phủ lên lời nhắn. bindScratch đếm các ô khác nhau đã chạm trên lưới 12 × 6. Mở ngay là lối tắt.", "theme.js", ".letter", 9),

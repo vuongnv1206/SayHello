@@ -1,3 +1,4 @@
+import { bindCoverPull } from '../src/helpers.js';
 import { sharedPhotos } from '../../shared-photos.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -169,3 +170,32 @@ for (const theme of ['heritage', 'stitch']) {
     for (const text of [demo.images.hero, demo.privateNote, demo.story[0].title, demo.deadline]) assert.ok(!legacy.includes(text));
   });
 }
+
+test('VOWS và Exhibit chỉ mở khi thả tay đủ xa, chạm hoặc dùng bàn phím', t=>{
+  const surface={setPointerCapture(){}};
+  const viewport=Object.getOwnPropertyDescriptor(globalThis,'innerHeight');
+  t.after(()=>{if(viewport)Object.defineProperty(globalThis,'innerHeight',viewport);else delete globalThis.innerHeight;});
+  globalThis.innerHeight=844;
+  let opens=0;
+  bindCoverPull(surface,{reduced:true,on(){}},()=>assert.fail('Không chuyển động ở lite'),()=>opens++);
+  const at=clientY=>({isPrimary:true,button:0,pointerId:1,clientX:175,clientY});
+  surface.onpointerdown(at(480));
+  surface.onpointermove(at(455));
+  surface.onpointerup(at(455));
+  surface.onclick({detail:1});
+  assert.equal(opens,0);
+  surface.onpointerdown(at(480));
+  surface.onpointercancel(at(360));
+  surface.onpointerup(at(360));
+  assert.equal(opens,0);
+  surface.onpointerdown(at(480));
+  surface.onpointermove(at(360));
+  assert.equal(opens,0);
+  surface.onpointerup(at(360));
+  surface.onclick({detail:1});
+  assert.equal(opens,1);
+  surface.onpointerdown(at(480));
+  surface.onpointerup(at(480));
+  surface.onclick({detail:0});
+  assert.equal(opens,3);
+});

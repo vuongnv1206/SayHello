@@ -4,7 +4,13 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
-## Stitch và rà năm mẫu trước
+## Rà chi tiết năm mẫu sau Stitch · 25/12/2026
+
+Đã đối chiếu và sửa [VOWS](../packages/themes/vows/README.md), [Hiyori B](../packages/themes/hiyori-b/README.md), [Heritage](../packages/themes/heritage/README.md), [Exhibit](../packages/themes/exhibit/README.md) và [Botanical](../packages/themes/botanical-pressed-wildflower/README.md). Lượt này đã xem được Preview dành cho khách của Botanical. [Quy tắc đối chiếu](THEMES.md) áp dụng mặc định. Cập nhật hướng dẫn hai thao tác bìa trong Kho. Chưa thay đổi trạng thái duyệt của chủ dự án.
+
+Nguồn xem ở 390 × 844, có khác biệt dữ liệu và biến thể. Bản build chạy Chrome desktop, mô phỏng cảm ứng 320, 390, 1440 px, thêm lite 320 và giảm chuyển động 390. 25 lượt mở bìa, kiểm chiều ngang, có ảnh album và form, cuộn đến cuối rồi trở về đầu. Thử thêm hộp hồi âm và tương tác riêng ở 390 px. Node 24 đồng bộ, 348 bài kiểm, lint, typecheck và build đạt. Chưa thử trên máy thật, mạng chậm, Safari/Zalo hoặc lưu dữ liệu và gửi hồi âm trong lượt này. Chưa deploy.
+
+## Stitch và rà sơ bộ năm mẫu trước · lịch sử
 
 [Stitch](../packages/themes/stitch/README.md) đã sửa kéo thả và đối chiếu từng đoạn tới hộp kim. Đồng bộ Node 24, 347 bài kiểm, lint, typecheck và build đạt. Chưa duyệt, chưa phát hành.
 

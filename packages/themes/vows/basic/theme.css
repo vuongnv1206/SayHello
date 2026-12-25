@@ -176,7 +176,7 @@ html:is([data-fx=off],[data-motion=lite]) .sh-gate.is-open{visibility:hidden}
 body:has(.v-nav.visible) .sh-quick-btn,body:has(form :focus) .v-nav{visibility:hidden!important}
 body:has(.v-nav.visible) :is(.sh-fx-btn,.sh-music){bottom:78px}
 @media(prefers-reduced-motion:no-preference){
- html.sh-open:not([data-fx=off],[data-motion=lite]) .cover .mast{animation:v-rise .85s .24s both}
+
  html:not([data-fx=off],[data-motion=lite]) .in-view{animation:v-rise .65s both}
  html:not([data-fx=off],[data-motion=lite]) .fabric .in-view{animation:v-fade .6s both}
  html:not([data-fx=off],[data-motion=lite]) .gesture i{animation:v-prompt 1.8s ease-in-out infinite}
@@ -324,3 +324,27 @@ html:is([data-motion=lite],[data-fx=off]) .v-nav{transition:none}
   }
 }
 @keyframes v-drift{from{transform:translateY(-12%)}to{transform:translateY(0)}}
+
+/* Curl the corner while dragging. Keep the title separate as the paper turns. */
+
+.sheet{--fold:0px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
+.sheet::after{content:"";position:absolute;right:0;bottom:0;width:var(--fold);height:var(--fold);background:linear-gradient(135deg,#bcb9ae,#fffdf6 38%,#e2dfd5 50%);clip-path:polygon(0 100%,15% 15%,100% 0);filter:drop-shadow(-3px -4px 6px #19161055)}
+.sh-gate.is-open .sheet .gesture{animation:none}
+@keyframes v-intro{from{opacity:0;translate:0 10px}to{opacity:1;translate:none}}
+@keyframes v-photo{from{scale:1.07}to{scale:1}}
+@keyframes v-breathe{50%{opacity:.5}}
+@keyframes v-slide{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-fx=off],[data-motion=lite]) .sh-gate:not(.is-open) .sheet .mast small{animation:v-intro .7s .15s backwards}
+ html:not([data-fx=off],[data-motion=lite]) .sh-gate:not(.is-open) .sheet .mast strong{animation:v-intro .9s .25s backwards}
+ html:not([data-fx=off],[data-motion=lite]) .sh-gate:not(.is-open) .sheet em{animation:v-intro .8s .45s backwards}
+ html:not([data-fx=off],[data-motion=lite]) .sh-gate:not(.is-open) .barcode{animation:v-intro .8s .55s backwards}
+ html:not([data-fx=off],[data-motion=lite]) .gesture{animation:v-breathe 2.4s ease-in-out infinite}
+ html.sh-open:not([data-fx=off],[data-motion=lite]) .cover:not(.wide,.landscape) .portrait{animation:v-photo 14s ease-out backwards}
+ html.sh-open:not([data-fx=off],[data-motion=lite]) .covertext>*{animation:v-intro .75s .48s backwards}
+ html.sh-open:not([data-fx=off],[data-motion=lite]) .covertext>*:nth-child(n+3){animation-delay:.65s}
+ html:not([data-fx=off],[data-motion=lite]) .chapter.in-view .rule{animation:v-slide .76s ease-out backwards}
+ html:not([data-fx=off],[data-motion=lite]) .choices.in-view button{animation:v-intro .55s backwards}
+ html:not([data-fx=off],[data-motion=lite]) .choices.in-view button:nth-child(even){animation-delay:.12s}
+ html:not([data-fx=off],[data-motion=lite]) :is(.v-read p,.signed:not([hidden])){animation:v-intro .5s backwards}
+}

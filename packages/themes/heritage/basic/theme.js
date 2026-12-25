@@ -1,10 +1,10 @@
-import {defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
+import {defineTheme,html,countdown,mapUrl,parts,reveal} from '@sayhello/engine';
 import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from '../../../standard-kit/src/helpers.js';
 
 import {drawing,skyline} from './art.js';
 const mainDate=c=>c.main?.date||c.date;
 const coverDate=c=>ngayDu(parts(mainDate(c)));
-export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout:'scroll',category:'hien-dai',tier:'basic',decorations:[],gateMs:1120,
+export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout:'scroll',category:'hien-dai',tier:'basic',decorations:[],gateMs:1820,
  topics:[{id:'jade',name:'Ngọc bích · Giấy lụa',themeColor:'#faf8f2',swatch:['#faf8f2','#173f37','#975f43']}],
  features:{story:'optional',album:'optional',countdown:'optional',gift:'optional',guestbook:'optional',map:'optional'},
  scenes:[
@@ -23,7 +23,9 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
     el.querySelector('.hr-gate').onclick=()=>c.open();
     el.querySelector('.hr-skip').onclick=()=>{el.hidden=true;c.open();};
  }},
- {id:'loi-moi',label:'Lời mời',render:c=>html`
+ {id:'loi-moi',label:'Lời mời',motion:{standard(el,c){
+   reveal(c,'#thu p,#ngay .sh-cd,#lich article,#chuyen article,.hr-album figure,#rsvp h2,.guest-details dl>div',{step:85});
+ }},render:c=>html`
    ${c.data.images?.hero?html`<img class="hr-photo" src="${c.img('hero')}" alt="${c.names.pair}" fetchpriority="high">`:''}
    <div class="hr-invite">
      <small>Trân trọng kính mời</small>

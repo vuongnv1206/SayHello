@@ -1,5 +1,12 @@
 # Exhibit · M14
 
+## Rà chuyển động từng đoạn · 25/12/2026
+
+Xitie case 2. Ở nguồn, [kéo màn](review/motion-drag.webp) làm vải gom về giữa rồi rơi khi buông. Bản trước chỉ lay theo chuột. Nay mép trên được ghim, từng dải phía dưới co và nhấc theo tay. Kéo ngắn để vải rủ lại, thả đủ xa hoặc chạm để mở trong 1,15 giây. Giữ vé và hai lối tắt. Thử xé vé, mở lựa chọn hồi âm và đóng hộp. Thêm nhịp hiện cho lịch, ảnh và chú thích trên điện thoại, giữ tường ảnh ngang trên desktop. Mô phỏng bằng dải canvas nên nếp gấp, độ dày và bóng khác vải gốc. Ảnh cuối và sổ lời chúc là lựa chọn của bản Việt.
+
+Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
+
+
 Mã công khai `exhibit`. Hạng kỹ thuật tạm `basic`; chủ dự án đã cho phép triển khai theo kế hoạch, ưu tiên sát bản mẫu và tạm chưa xét phân hạng. [Mã](basic/theme.js) · [CSS](basic/theme.css).
 
 [Nguồn](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) · [Quy trình](../../../docs/THEMES.md) · [Tiến độ](../../../docs/STATUS.md)

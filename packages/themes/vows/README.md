@@ -1,5 +1,12 @@
 # M01 · VOWS
 
+## Rà chuyển động từng đoạn · 25/12/2026
+
+Xitie case 2. Bìa gốc hé góc dưới bên phải trong lúc vuốt, chữ tên báo di chuyển riêng khỏi giấy. Trước đây bản Việt chỉ lật khi thả. [Kéo dở](review/motion-drag.webp) để kiểm góc giấy, thả ngắn để khép. Đã tách chữ VOWS khỏi mười dải giấy, đo điểm đích trước khi bay và chỉnh tốc độ lật. Các dòng bìa hiện lệch nhịp, ảnh tiến gần nhẹ trong 14 giây. Khi cuộn, đầu mục, ảnh, lịch, địa điểm và phiếu hồi âm hiện theo vùng nhìn. Thử chuyển mốc năm, mở thư, chọn họa tiết và đóng dấu bằng Enter. Vẫn dùng mã vạch riêng, khung ảnh và độ cong giấy xấp xỉ. Địa chỉ dẫn ra bản đồ ngoài.
+
+Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
+
+
 [Demo tiếng Việt](http://127.0.0.1:3000/demo/vows/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=vows) · [Xitie](https://xitie.co/demo/?to=An) · [Case 2](https://xitie.co/demo/?to=An&case=2) · [Kho](../../../docs/san-xuat/KHO.md)
 
 Đã đối chiếu lại ngày 24/12/2026 ở Chrome desktop và mô phỏng điện thoại. Mã công khai `vows`. Hạng `basic`, chủ dự án đã chốt bản chạy. [Mã nguồn](basic/theme.js) · [Bố cục và chuyển động](basic/theme.css) · [Dữ liệu demo](basic/demo.js) · [Kiểm thử](test/contract.test.js). Các ảnh trong thư mục review ghi lại vòng cũ trước khi làm lại desktop.

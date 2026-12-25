@@ -21,7 +21,7 @@ export default defineTheme({
   ...CARD_VARIANTS,
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount:mountCover},
-    {id:'loi-moi',label:'Lời mời',render:invitation,motion:{standard(el,c){reveal(c,'.bf-memory, .bf-signoff, #anh-doi figure',{step:70});}}},
+    {id:'loi-moi',label:'Lời mời',render:invitation,motion:{standard(el,c){reveal(c,'.bf-memory, .bf-signoff, #anh-doi figure, .bf-intro>p, #di-lai article, #luu-tru h2, #su-kien h2',{step:70});}}},
     {id:'anh-doi',label:'Ảnh đôi',when:c=>!!photographs(c).hero,render:c=>html`<figure><img src="${photographs(c).hero}" alt="${c.names.pair}" width="900" height="1000" fetchpriority="high"></figure>`},
     {id:'su-kien',label:'Lịch cưới',provides:['when','where','map','countdown'],render:c=>html`<h2>${c.texts.ceremony||'Lịch cưới'}</h2>${c.has('countdown')?countdown(c):''}${renderEvents(c,'bf')}`},
     {id:'gia-dinh',label:'Hai gia đình',when:c=>c.families.length>0,render:c=>html`<h2>Hai gia đình</h2>${renderFamilies(c,'bf')}`},

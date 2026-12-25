@@ -10,6 +10,8 @@
 
 ## 2. Sản xuất
 
+- **Mẫu có nguồn:** bắt buộc [tự đối chiếu và sửa từng đoạn](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn), kể cả hiệu ứng nhỏ, trước khi bàn giao. Áp dụng cả khi rà lại các mẫu đã làm.
+
 - Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
 
 - Theo [quyết định sản xuất](docs/san-xuat/README.md) và [tiến độ](docs/STATUS.md). Làm trọn từng mẫu từ khảo sát đến nghiệm thu và tích lũy, chủ động chuyển tiếp sau bước ⑤. Chỉ chủ dự án xác nhận bước ⑥. Duyệt phát hành riêng.

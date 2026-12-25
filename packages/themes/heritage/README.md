@@ -1,5 +1,12 @@
 # Heritage · M03
 
+## Rà chuyển động từng đoạn · 25/12/2026
+
+Nguồn có hai cánh cửa mở 1,8 giây và chữ gợi ý thay đổi độ mờ theo chu kỳ 2,4 giây. Đã chỉnh theo hai thời lượng này, nối nhịp xuất hiện của ảnh với lời mời và giảm biên độ chuyển động khi cuộn qua thư, đếm ngược, lịch, kỷ niệm, album và hồi âm. Đã thử mở và đóng hộp hồi âm. Theo quyết định riêng, giữ cửa vòm xanh ngọc tối giản, số lễ thực tế và tranh mặt nước cuối trang. Các phần mở rộng không có cảnh đối ứng trực tiếp ở nguồn.
+
+Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
+
+
 ## Bản tối giản · 25/12/2026
 
 [Demo](http://127.0.0.1:3000/demo/heritage/) · [Nguồn đã khảo sát](https://weddingsbyuzair.pk/invitations/demo/heritage/) · [Tạo hình của dự án](basic/art.js)

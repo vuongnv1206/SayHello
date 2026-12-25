@@ -33,6 +33,7 @@ Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu,
 
 - [Cửa giấy Hiyori B](../../packages/themes/hiyori-b/README.md). Tách phông hoa desktop bằng một lớp trang trí cố định ngoài cột nội dung. Hai cửa tách từ gáy giữa, lời mời và triện nằm giữa khe. Bỏ qua hoặc mở trực tiếp khi giảm chuyển động. Đặt bảng màu trên các nút dưới màn hình và tăng vùng chạm khi xem trên điện thoại.
 
+- [Kéo mở bìa](../../packages/standard-kit/src/helpers.js) · bindCoverPull dùng chung ở VOWS và Exhibit. Theo dõi chuyển động theo thời gian, xử lý hủy, thả ngắn và kích hoạt qua bàn phím. Mỗi mẫu tự dựng biến dạng góc giấy hoặc mép màn. Chỉ dùng trên bìa có thể chạm để mở.
 - [Lật giấy VOWS](../../packages/standard-kit/src/helpers.js) · turnPaper nhận mặt giấy tĩnh và ngữ cảnh. [Nguồn và mẫu thử](../../packages/themes/vows/README.md). Chia theo chiều ngang thành 10 dải dọc, tính góc và điểm nối theo thời gian, dọn lớp tạm sau 820 ms. Chỉ dùng với nội dung trang trí không có ID hay biểu mẫu. Thay số dải và thời lượng cùng gateMs. Chạm, vuốt hoặc cuộn để mở. Bỏ qua, lite, giảm chuyển động và ✦ tắt thì mở trực tiếp. Đã xem Chrome desktop và mô phỏng điện thoại, còn đo máy yếu.
 - [Thiệp giấy và liên hệ](../../packages/standard-kit/src/helpers.js) · tách paperChoice, mountPaperChoice và contacts từ Exhibit để dùng lại tại VOWS. Sự lựa chọn được ghi vào ghi chú hồi âm, cần chừa chỗ cho phần này. Kiểm FormData mà không gửi thật. Chỉ hiện liên kết điện thoại hoặc HTTPS theo danh sách cho phép. Không đưa thông tin liên hệ mặc định vào thiệp khách.
 

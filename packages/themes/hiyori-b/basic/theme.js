@@ -62,7 +62,7 @@ function mount(el,ctx){
  const observer=new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('hy-in');observer.unobserve(e.target)}
  },{rootMargin:'0px 0px -4%'});
- document.querySelectorAll('.hy-head,.hy-row,.hy-clothes,.hy-chapel,.hy-reply,.hy-end,.hy-note,.hy-fams,.sh-cal,.sh-cd,.hy-place').forEach(node=>{
+ document.querySelectorAll('.hy-head,.hy-row,.hy-clothes,.hy-chapel,.hy-reply,.hy-end,.hy-note,.hy-fams,.sh-cal,.sh-cd,.hy-place,#album figure').forEach(node=>{
    node.classList.add('hy-wait');observer.observe(node);
  });
 }

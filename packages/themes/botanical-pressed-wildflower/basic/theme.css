@@ -14,7 +14,7 @@
 .theme-botanical-pressed-wildflower .sh-scene{min-height:0;padding:clamp(56px,8vw,102px) max(22px,calc((100vw - 760px)/2));overflow-wrap:anywhere;text-align:center}
 .theme-botanical-pressed-wildflower #loi-moi{padding:0}
 .bf-cover{position:absolute;inset:0}
-.bf-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:#464339;background:var(--grain),radial-gradient(ellipse at 36% 22%,#fffefa,#f4f2ef 65%,#eae6df);transition:opacity .6s ease}
+.bf-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:#464339;background:var(--grain),radial-gradient(ellipse at 36% 22%,#fffefa,#f4f2ef 65%,#eae6df);transition:opacity .32s ease}
 .bf-face>.bf-sprig{width:92px;height:150px;color:var(--bf-leaf)}
 .bf-face-kicker{font:13px/1.6 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .bf-face-names{font:400 clamp(30px,8vw,56px)/1.15 var(--sh-font-display);text-transform:uppercase;letter-spacing:.1em}
@@ -156,3 +156,19 @@
 .bf-tabs [aria-current=location]{border-color:currentColor}
 .theme-botanical-pressed-wildflower .sh-scene{scroll-margin-top:52px}
 .theme-botanical-pressed-wildflower #di-lai:before{content:"";display:block;margin:0 auto 20px;width:64px;height:64px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%2348513d'%3E%3Cpath d='M4 8L23 15L41 8L60 15V56L41 49L23 56L4 49ZM23 15V56M41 8V49M10 24L16 30M16 24L10 30'/%3E%3Ccircle cx='51' cy='25' r='3'/%3E%3Cpath d='M13 32C15 48 35 47 35 33S43 19 48 24' stroke-dasharray='3 3'/%3E%3C/svg%3E")}
+
+.bf-tabs a{position:relative;border-bottom:0}
+.bf-tabs a:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:currentColor;scale:0 1}
+.bf-tabs a[aria-current=location]:after{scale:1 1}
+.bf-stays article{background:#fffcf7}
+.bf-stays .bf-link{display:block;width:100%;margin:16px auto 0}
+.bf-medallion{width:clamp(120px,42vw,180px);height:auto;aspect-ratio:1}
+.bf-dots button:before{width:7px;height:7px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite],[data-fx=off]) .bf-tabs a:after{transition:scale .24s ease-out}
+ html:not([data-motion=lite],[data-fx=off]) .bf-dots button:before{transition:background-color .24s,scale .24s}
+ html:not([data-motion=lite],[data-fx=off]) .bf-dots button[aria-current=true]:before{scale:1.2}
+ html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-ribbon{animation:bf-silk 2.4s ease-out both}
+ html:not([data-motion=lite],[data-fx=off]) .bf-intro .sh-cho:not(.sh-hien){translate:0 10px}
+}
+@keyframes bf-silk{0%{opacity:0;translate:0 -12px}30%{opacity:1}100%{translate:none}}

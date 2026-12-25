@@ -1,5 +1,5 @@
 import {defineTheme,html,br,parts,countdown,reveal,pinGallery} from '@sayhello/engine';
-import {contacts,mountPaperChoice,paperChoice,bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
+import {bindCoverPull,contacts,mountPaperChoice,paperChoice,bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
 import {schedule,tips,note,mountNote} from './visit.js';
 
@@ -90,7 +90,7 @@ function dropCloth(canvas) {
 }
 
 // The upper edge stays pinned. A gust reaches the lower hem later than the centre.
-function breeze(canvas,c) {
+function breeze(canvas,c,pull) {
   const sheet=document.createElement('canvas');
   const g=canvas.getContext('2d');
   if (!g || c.reduced || c.effectsOff) return ()=>{};
@@ -104,7 +104,7 @@ function breeze(canvas,c) {
   function wave(now){
     if(c.opened || c.reduced || c.effectsOff || canvas.closest('[hidden]')) return;
     frame=requestAnimationFrame(wave);
-    if(now-last<40) return;
+    if(now-last<(pull.value?14:33)) return;
     last=now;
     const t=now/1000, w=sheet.width, h=sheet.height;
     const strength=.15+.85*Math.pow(.5+.5*Math.sin(t*1.6),3);
@@ -112,8 +112,15 @@ function breeze(canvas,c) {
     const step=Math.ceil(h/120);
     for(let y=0;y<h;y+=step){
       const v=y/h, lift=v*v*(strength*Math.sin(3*t-3*v)+push);
-      const dx=-.032*w*lift, fold=.048*w*Math.max(0,lift);
-      g.drawImage(sheet,0,y,w,step,dx+fold*.16,y,w-fold,step);
+      const pinch=pull.value*v*v;
+      const dx=-.032*w*lift+.035*w*pinch*Math.sin(12*v);
+      const fold=.048*w*Math.max(0,lift)+w*.56*pinch;
+      const rise=pinch*h*.32;
+      g.drawImage(sheet,0,y,w,step,dx+fold*(pull.value ? .5 : .16),y-rise,w-fold,step+1);
+      if(pinch>.02){
+        g.fillStyle='rgba(63,42,25,'+(.21*pinch*(1+Math.sin(36*v)))+')';
+        g.fillRect(dx+fold*.5,y-rise,w-fold,step);
+      }
     }
     push*=.87;
   }
@@ -122,6 +129,7 @@ function breeze(canvas,c) {
   return ()=>{
     cancelAnimationFrame(frame);
     canvas.parentElement.removeEventListener('pointermove',gust);
+    if(c.opened)return;
     g.clearRect(0,0,canvas.width,canvas.height);
     g.drawImage(sheet,0,0);
   };
@@ -131,6 +139,14 @@ function mountCover(el,c) {
   const canvas=el.querySelector('canvas');
   const work=document.querySelector('.ex-hero') || document.querySelector('.ex-ticket');
   let stopWind=()=>{};
+  const pull={value:0};
+  const handle=el.querySelector('[data-open]');
+  bindCoverPull(handle,c,v=>{pull.value=v;},()=>{
+    if(c.opened)return;
+    if(c.effectsOff||c.reduced)el.hidden=true;
+    c.open();
+    if(!el.hidden)dropCloth(canvas);
+  });
   const align=()=>{
     if(c.opened) return;
     stopWind();
@@ -139,7 +155,7 @@ function mountCover(el,c) {
     const width=box.width+2*pad, height=box.height+3*pad;
     Object.assign(canvas.style,{left:(box.left-pad)+'px',top:(box.top-pad)+'px',width:width+'px',height:height+'px'});
     paintCloth(canvas,width,height);
-    stopWind=breeze(canvas,c);
+    stopWind=breeze(canvas,c,pull);
   };
   align();
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(align):null;
@@ -154,10 +170,10 @@ function mountCover(el,c) {
   });
   el.addEventListener('click',event=>{
     const button=event.target.closest('button');
-    if (!button || c.opened) return;
-    if (!button.hasAttribute('data-open') || c.effectsOff || c.reduced) el.hidden=true;
+    if (!button || button===handle || c.opened) return;
+    el.hidden=true;
     c.open();
-    if (!el.hidden) dropCloth(canvas);
+
     const target=button.dataset.go && c.scene(button.dataset.go);
     if (target) {
       target.tabIndex=-1;
@@ -224,14 +240,15 @@ function reply(c) {
 
 export default defineTheme({
   id:'exhibit',name:'Exhibit · Phòng Ảnh',version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',voice:'trang-trong',
-  tagline:'Một phòng ảnh nhỏ, một tấm vé mời dành riêng cho bạn.',gateMs:1050,decorations:['touch'],touch:{mode:'dust',shape:'tron',colors:['#97603d','#c4a172','#57463c']},
-  moment:{id:'unveil',verbLabel:'Mở tấm phủ',durationMs:1050},
+  tagline:'Một phòng ảnh nhỏ, một tấm vé mời dành riêng cho bạn.',gateMs:1180,decorations:['touch'],touch:{mode:'dust',shape:'tron',colors:['#97603d','#c4a172','#57463c']},
+  moment:{id:'unveil',verbLabel:'Mở tấm phủ',durationMs:1180},
   topics:[{id:'gallery',name:'Giấy Ngà · Mực Than',themeColor:'#efeee8',swatch:['#efeee8','#44413b','#9c4032']}],
   features:{album:'optional',story:'optional',countdown:'optional',gift:'optional',guestbook:'optional',map:'optional'},
   ...CARD_VARIANTS,
   scenes:[
     {id:'bia',kind:'gate',render:cover,mount:mountCover},
-    {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:introduction,mount:mountTicket,motion:{standard(el,c){reveal(c,'.theme-exhibit .ex-timeline article',{step:65});}}},
+    {id:'loi-moi',label:'Lời mời',provides:['countdown'],render:introduction,mount:mountTicket,motion:{standard(el,c){reveal(c,'.ex-timeline article,.ex-calendar,.ex-ticket,#luu-y article,#cam-on figure',{step:65});
+      if(!matchMedia('(min-width:960px) and (min-height:560px)').matches)reveal(c,'.ex-gallery figure',{step:100});}}},
     {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:memories},
     {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photographs(c).album.length>0,render:gallery,mount:mountGallery},
     {id:'su-kien',label:'Lịch cưới',provides:['when','where','map'],render:schedule},

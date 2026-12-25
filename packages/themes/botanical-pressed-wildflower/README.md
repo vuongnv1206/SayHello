@@ -1,5 +1,12 @@
 # Botanical Pressed Wildflower · M21
 
+## Rà chuyển động từng đoạn · 25/12/2026
+
+Đã vào được Preview dành cho khách của Paperless Post variant 48839, xem phong bì, thiệp, lời mời, điều hướng, lưu trú, đi lại và danh sách khách. Rút ngắn lúc bìa ngoài mờ đi để thấy phong bì sớm, thêm nhịp ruy băng, lời mời, gạch dưới thẻ đang xem và chấm trang. Tăng kích thước huy hiệu tròn và chiều rộng nút trên thẻ lưu trú. Đã thử chuyển thẻ và mở hộp hồi âm. Giữ hoa vẽ thay ảnh khách sạn khi không có ảnh, không đưa danh sách khách hay liên kết mua quà mẫu vào sản phẩm. Album, lời chúc và đoạn kết dùng dữ liệu của thiệp Việt.
+
+Chrome 390 × 844 · [Trong lúc mở](review/motion-open.webp) · [Sau mở](review/motion-hero.webp) · [Album](review/motion-album.webp) · [Hồi âm](review/motion-rsvp.webp) · [Cảm ơn](review/motion-cam-on.webp). Ảnh chụp bản Việt. [Phạm vi kiểm tra và giới hạn](../../../docs/STATUS.md). Các ghi chú dưới đây thuộc lần dựng trước.
+
+
 Mã công khai `botanical-pressed-wildflower`. Hạng kỹ thuật tạm `basic`; chủ dự án đã cho phép triển khai, ưu tiên giống bản mẫu và tạm chưa xét tier. [Mã](basic/theme.js) · [CSS](basic/theme.css) · [Cành hoa tự vẽ](basic/art.js).
 
 [Nguồn · variant 48839](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) · [Quy trình](../../../docs/THEMES.md) · [Tiến độ](../../../docs/STATUS.md)

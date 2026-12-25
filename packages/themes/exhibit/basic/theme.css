@@ -40,7 +40,7 @@
 .ex-wall:has([data-open]:focus-visible) .ex-open-label{outline:3px solid var(--sh-accent)}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-fx=off],[data-motion=lite]) .is-open .ex-wall{animation:ex-lights 1s both}
-  html:not([data-fx=off],[data-motion=lite]) .is-open .ex-cloth{animation:ex-fall .95s cubic-bezier(.4,.05,.64,.72) both}
+  html:not([data-fx=off],[data-motion=lite]) .is-open .ex-cloth{animation:ex-fall 1.15s cubic-bezier(.4,.05,.64,.72) both}
 }
 .is-open .ex-wall :is(.ex-open-label,.ex-shortcuts,.ex-skip){visibility:hidden}
 @keyframes ex-lights{0%{background-color:#36281726}50%,85%{opacity:1;background:transparent}100%{opacity:0;background:transparent}}
@@ -242,3 +242,10 @@ html:has(.ex-reply[open]){overflow:hidden}
 .ex-contacts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:26px 0}
 .ex-contacts a,.ex-top{display:inline-block;min-height:44px;padding:10px 0;color:var(--sh-ink);font-size:16px;text-underline-offset:4px}
 .ex-top{margin-top:30px}
+
+.ex-wall [data-open]{touch-action:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite],[data-fx=off]) .ex-gallery .sh-hien figcaption{animation:ex-caption .68s .18s backwards}
+ html:not([data-motion=lite],[data-fx=off]) .ex-ticket.sh-hien{transition-delay:.36s}
+}
+@keyframes ex-caption{from{opacity:0;translate:0 8px}}

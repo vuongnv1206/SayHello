@@ -1,5 +1,5 @@
 import {bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
-import {turnPaper,contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
+import {turnPaper,bindCoverPull,contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const two=n=>String(n).padStart(2,'0');
 const date=c=>parts(c.main?.date||c.date);
@@ -67,6 +67,7 @@ function scratch(el,ctx){
   const canvas=el.querySelector('canvas');
   if(!canvas)return;
   const reveal=()=>{
+    el.querySelector('.scratcher').classList.add('v-read');
     canvas.hidden=true;
     el.querySelector('.scratcher p').style.visibility='visible';
     el.querySelector('.unseal').hidden=true;
@@ -127,14 +128,29 @@ export default defineTheme({
    <span class="gesture">Chạm hoặc vuốt lên để mở<i></i></span>
    <span class="barcode">FOREVER EDITION</span></button><button data-skip>Bỏ qua</button>`,
    mount(el,ctx){
-     let y;
      const sheet=el.querySelector('.sheet');
+     const title=sheet.querySelector('.mast');
+     bindCoverPull(sheet,ctx,value=>{
+       sheet.style.setProperty('--fold',value*Math.min(innerWidth*.62,230)+'px');
+     },()=>ctx.open());
      ctx.on('open',({instant})=>{
-       if(!instant && !el.hidden)turnPaper(sheet,ctx);
+       if(instant || el.hidden || ctx.reduced || ctx.effectsOff || !sheet.animate)return;
+       const target=document.querySelector('.cover .mast');
+       const a=title.getBoundingClientRect(),b=target.getBoundingClientRect();
+       const fly=title.cloneNode(true);
+       fly.setAttribute('aria-hidden','true');
+       fly.style.cssText='position:absolute;z-index:2;top:'+a.top+'px;left:'+a.left+'px;width:'+a.width+'px;pointer-events:none';
+       fly.querySelector('strong').style.fontSize=getComputedStyle(title.querySelector('strong')).fontSize;
+       title.style.visibility='hidden';
+       turnPaper(sheet,ctx);
+       el.append(fly);
+       target.style.visibility='hidden';
+       const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+       const end='translate('+dx+'px,'+dy+'px) scale('+b.width/a.width+')';
+       const flight=fly.animate([{transform:'none',color:getComputedStyle(sheet).color},
+         {transform:end,color:getComputedStyle(target).color}],{duration:790,easing:'cubic-bezier(.38,0,.17,1)',fill:'both'});
+       flight.onfinish=flight.oncancel=()=>{target.style.visibility='';fly.remove();};
      });
-     sheet.onclick=()=>ctx.open();
-     sheet.onpointerdown=e=>{y=e.clientY};
-     sheet.onpointerup=e=>{if(y-e.clientY>30)ctx.open();y=undefined;};
      sheet.onwheel=e=>{if(e.deltaY>8)ctx.open()};
      el.querySelector('[data-skip]').onclick=()=>{el.hidden=true;ctx.open()};
    }},
@@ -165,7 +181,7 @@ export default defineTheme({
            entry.target.classList.add('in-view');watch.unobserve(entry.target);
          }
        },{threshold:.08});
-       document.querySelectorAll('.chapter h2,.plates figure,.memory,.fabric i').forEach(node=>watch.observe(node));
+       document.querySelectorAll('.chapter,.plates figure,.memory,.fabric i,.slot,.venue,.letter,.choices,.credits,.bouquet,.sh-cal,.v-form-box').forEach(node=>watch.observe(node));
      }
      const im=el.querySelector('.portrait');
      if(!im){el.querySelector('h1').classList.toggle('stacked',el.querySelector('h1').textContent.length>26);return;}
