@@ -11,3 +11,9 @@
 .bf-silk svg{width:100%;height:100%;left:0;top:0;transform:rotateX(180deg)}
 
 .bf-medallion{background-color:#eee6e9}
+/* M22 Hoa Dại — nét vải lanh, khung thẻ mảnh dịu và bảng màu mận – xô thơm */
+.theme-wild-stems .bf-details-box{border-color:#59475f33;background:var(--grain),#fffdfb}
+.theme-wild-stems .bf-note-card{border:1px solid #59475f3d;outline:1px solid #59475f1f;outline-offset:-8px}
+.theme-wild-stems .bf-hero-wrap img{border-color:#59475f2e;background:#fffdfb}
+.theme-wild-stems .bf-memory{border-top-color:#59475f2a}
+.theme-wild-stems .bf-memory:last-child{border-bottom-color:#59475f2a}

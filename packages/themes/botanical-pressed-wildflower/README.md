@@ -53,3 +53,7 @@ Mã công khai `botanical-pressed-wildflower`. Hạng kỹ thuật tạm `basic`
 ## Kiểm bản local
 
 Chrome ở 320 × 568, 390 × 844 và 1440 × 900. Đã thử phát lại, mở hồi âm hai chiều, đổi thẻ lưu trú, phóng ảnh, lite và giảm chuyển động. Đã xem thử tên dài và địa điểm dài ở 320 qua API xem trước. Kiểm thử hợp đồng có 0/1/3/8/15 ảnh, dữ liệu trống, URL không hợp lệ, báo hỷ và cảm ơn. Lưu trú và đi lại tối đa 12 dòng mỗi mục. Còn kiểm Safari, Zalo trên máy thật, ảnh khách, lưu và gửi hồi âm thực tế.
+
+## Hoàn thiện chủ đề hoa (25/12/2026)
+
+Đã hoàn thiện thành chủ đề hoa hoàn chỉnh của SayHello: bổ sung cảnh tùy chọn `chuong-trinh` (lịch trình tiệc, lưu ý, bảng màu lá ép), `loi-nhan` căn trái kiểu trang tiêu bản, `deadline`, `contacts` và câu chuyện 4 mốc riêng sắc lá xám `#66745c`. Dữ liệu trống trên thiệp thật tự ẩn và chặn lọt demo. Giữ `#anh-doi` tách khỏi họa tiết SVG.

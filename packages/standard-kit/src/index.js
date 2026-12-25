@@ -148,15 +148,64 @@ Object.assign(STANDARD_DEMOS.exhibit,{
 import botanicalTheme from '../../themes/botanical-pressed-wildflower/basic/theme.js';
 import wildStems from '../../themes/wild-stems/basic/theme.js';
 import wisteria from '../../themes/wisteria-canopy/basic/theme.js';
+const floralDemos = {
+  'botanical-pressed-wildflower': {
+    story: [
+      ['2019.05', 'Buổi chiều ở thư viện', 'Hai đứa cùng mượn một cuốn sách thực vật học, rồi ngồi đọc đến tận lúc trời ngả vàng.'],
+      ['2021.02', 'Tấm bưu thiếp hoa ép', 'Mùa xuân năm ấy, giữa trang sách gửi từ Đà Lạt có một nhành hoa nhỏ còn nguyên hương giấy.'],
+      ['2024.08', 'Góc ban công đầu tiên', 'Vài chậu hương thảo, bình gốm trắng và những buổi sáng bình yên cuối tuần.'],
+      ['2027.04', 'Về chung một nhà', 'Chúng mình chọn sắc lá xanh xám và giấy kem giản dị cho ngày mời bạn tới chung vui.'],
+    ].map(([date,title,text])=>({date,title,text})),
+    program: '10:30 | Đón khách | Trà hoa và chụp hình lưu niệm\n11:30 | Lễ thành hôn | Trao nhẫn trước hai gia đình\n12:00 | Tiệc thân mật | Dùng bữa và nâng ly chúc mừng\n13:30 | Gửi lời chúc | Lưu lại chữ ký trên sổ hoa ép',
+    tips: 'Trang phục | Bạn có thể chọn các gam màu nhẹ nhàng, gần với giấy kem và xanh lá xám.\nThực đơn | Vui lòng nhắn trước khi hồi âm nếu bạn dùng thực đơn chay.\nGửi xe | Bãi đỗ xe rộng ngay phía sau sảnh chính.',
+    dressCode: 'Gợi ý bảng màu đồng điệu với thiệp hoa đồng nội.',
+    dressColors: ['#f4f0e5', '#9aa68f', '#66745c', '#414638'],
+    privateNote: 'Những điều giản dị nhất thường ở lại lâu nhất. Cảm ơn bạn đã là một phần thật đẹp trong chặng đường chúng mình đã đi qua.',
+    deadline: 'Mong nhận hồi âm của bạn trước ngày 10 tháng 4 năm 2027.',
+    stays: 'Khu vực gần nhà hát | Tiện đi bộ đến sảnh tiệc trong 5 phút và nhiều quán cà phê sáng.\nGần hồ Hoàn Kiếm | Phù hợp nếu bạn muốn dạo phố cùng gia đình dịp cuối tuần.\nHomestay vườn cây | Không gian yên tĩnh cho nhóm bạn thân đi cùng nhau.',
+    travel: 'Từ trung tâm thành phố | Đi theo chỉ dẫn bản đồ ở từng buổi lễ để đến đúng sảnh.\nĐi xe riêng | Có nhân viên đón và hướng dẫn gửi xe ngay trước cổng.',
+  },
+  'wild-stems': {
+    story: [
+      ['2018.10', 'Mùa hoa cỏ ven đường', 'Chuyến đi xe máy ngoại thành vô tình dừng lại bên một triền đồi đầy hoa dại tím nhạt.'],
+      ['2020.12', 'Chiếc bình gốm nhỏ', 'Bó hoa dại cắm vội trong chiếc lọ thủy tinh cũ thành thói quen mỗi cuối tuần của hai đứa.'],
+      ['2023.06', 'Lời hẹn dưới hiên', 'Một bữa tối tự nấu bên bàn vải lanh mộc mạc, ánh nến dịu và câu nói đồng ý.'],
+      ['2027.04', 'Ngày hái hoa chung đôi', 'Mời bạn đến dự buổi tiệc mộc mạc, tự nhiên như chính những nhành hoa dại quanh mép giấy.'],
+    ].map(([date,title,text])=>({date,title,text})),
+    program: '17:00 | Đón khách | Nhạc acoustic và cocktail nhẹ ngoài sân\n18:00 | Nghi thức cưới | Đọc lời hẹn ước giữa vòng tay người thân\n18:30 | Khai tiệc tối | Bàn dài ánh nến và trò chuyện thân mật\n20:30 | Cắt bánh & chụp hình | Lưu lại những khung hình tự nhiên nhất',
+    tips: 'Không gian tiệc | Tiệc có phần sân vườn ngoài trời, giày đế thấp sẽ dễ di chuyển hơn.\nThời tiết | Buổi tối có gió nhẹ, bạn có thể mang thêm khăn choàng hoặc áo khoác mỏng.\nTrẻ nhỏ | Hai gia đình luôn chào đón các bé đến chung vui.',
+    dressCode: 'Tông vải lanh ấm áp hoặc sắc tím – hồng đất nhẹ từ bó hoa dại.',
+    dressColors: ['#eeebdf', '#cb9187', '#89749b', '#626c44'],
+    privateNote: 'Chúng mình không cần một buổi tiệc quá cầu kỳ, chỉ mong bàn tiệc có thật nhiều tiếng cười của những người mình thương quý.',
+    deadline: 'Rất mong bạn xác nhận trước ngày 10 tháng 4 năm 2027 để hai nhà chuẩn bị chu đáo.',
+    stays: 'Gần sân vườn tiệc | Chỉ mất 7 phút đi taxi, phù hợp cho gia đình có người lớn tuổi.\nKhách sạn boutique trung tâm | Gần nhiều hàng ăn ngon để bạn khám phá thêm.\nĐi theo nhóm bạn | Có lựa chọn căn hộ 2–3 phòng ngủ rộng rãi.',
+    travel: 'Hướng di chuyển | Mở bản đồ ngay dưới từng buổi lễ để xem cung đường nhanh nhất.\nHỗ trợ đón xe | Nếu về muộn, lễ tân luôn hỗ trợ gọi xe đưa tận nơi.',
+  },
+  'wisteria-canopy': {
+    story: [
+      ['2019.04', 'Dưới tán hoa xanh', 'Lần đầu hẹn nhau dưới một giàn hoa rủ nắng sớm, hai đứa kể cho nhau nghe bao dự định còn dang dở.'],
+      ['2021.11', 'Bản nhạc mùa thu', 'Những buổi chiều cuối tuần chạy xe dọc con phố cũ và dừng lại nghe đĩa nhạc xưa.'],
+      ['2024.05', 'Căn nhà đầy gỗ ấm', 'Chiếc bàn ăn bằng gỗ mật đầu tiên — nơi chúng mình viết những tấm thiệp cưới hôm nay.'],
+      ['2027.04', 'Hẹn gặp dưới giàn tử đằng', 'Mong được đón bạn đến chia vui trong không gian dịu mát, thanh lịch và ấm cúng.'],
+    ].map(([date,title,text])=>({date,title,text})),
+    program: '11:00 | Đón khách | Mời nước thanh mát dưới giàn hoa\n11:45 | Nghi thức thành hôn | Hai họ phát biểu và trao nhẫn cưới\n12:15 | Khai tiệc trưa | Dùng bữa và nâng ly mừng hạnh phúc\n14:00 | Kết tiệc | Gửi quà nhỏ và chụp ảnh cùng hai gia đình',
+    tips: 'Sảnh tiệc | Sảnh chính nằm ở tầng 1, thuận tiện cho ông bà và người lớn tuổi.\nĐỗ xe | Có hầm gửi xe ô tô và xe máy ngay cạnh lối vào.\nChế độ ăn | Vui lòng ghi chú dị ứng thực phẩm hoặc suất ăn chay trong phần hồi âm.',
+    dressCode: 'Gợi ý gam xanh tử đằng dịu mắt, kem ngà hoặc nâu gỗ thanh lịch.',
+    dressColors: ['#efe8da', '#a7c5df', '#769cbe', '#704727'],
+    privateNote: 'Dưới tán hoa yên bình này, chúng mình mong được ngồi lại bên bạn lâu hơn một chút và nói lời cảm ơn thật chân thành.',
+    deadline: 'Vui lòng gửi hồi âm trước ngày 10 tháng 4 năm 2027 nhé.',
+    stays: 'Ở gần sảnh lễ | Thuận tiện nghỉ ngơi giữa giờ lễ sáng và tiệc trưa.\nQuanh phố cổ | Dễ dàng dạo chơi, thưởng thức ẩm thực địa phương.\nPhòng gia đình | Nên hỏi trước về giường phụ và giờ nhận phòng sớm.',
+    travel: 'Chỉ đường | Nhấn nút chỉ đường tại mục Lịch cưới để mở bản đồ trực tiếp.\nDi chuyển bằng taxi | Điểm trả khách có mái che ngay trước sảnh đón tiếp.',
+  },
+};
 for (const botanical of [botanicalTheme,wildStems,wisteria]) {
-const botanicalSample = sampleWedding();
-release(botanical,'lich-ban',botanical.tagline,{...botanicalSample.images});
-Object.assign(STANDARD_DEMOS[botanical.id],{
-  music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
-  stays:'Ở gần nơi tổ chức | Nếu muốn về phòng sau tiệc chỉ vài phút đi bộ, bạn có thể chọn chỗ nghỉ quanh phố Lý Thường Kiệt.\nỞ gần hồ Hoàn Kiếm | Phù hợp nếu bạn ở lại Hà Nội thêm một ngày để dạo phố.\nĐi cùng gia đình | Khi đặt phòng, bạn nhớ hỏi trước về giường phụ và giờ nhận phòng.',
-  travel:'Đường đến buổi tiệc | Hãy chọn đúng địa chỉ của buổi lễ bạn tham dự ở phần lịch cưới.\nNếu đi ô tô | Bạn có thể hỏi lễ tân về chỗ gửi xe khi đến sảnh.',
-  events:botanicalSample.events,date:botanicalSample.date,story:[],
-});
+  const botanicalSample = sampleWedding();
+  release(botanical,'lich-ban',botanical.tagline,{...botanicalSample.images});
+  Object.assign(STANDARD_DEMOS[botanical.id],{
+    music:'',guestGroups:[{id:'le',events:[0]},{id:'tiec',events:[1]}],accounts:[],
+    events:botanicalSample.events,date:botanicalSample.date,
+    ...floralDemos[botanical.id],
+  });
 }
 
 import starlit from '../../themes/starlit/basic/theme.js';
@@ -170,3 +219,7 @@ Object.assign(STANDARD_DEMOS.starlit,{
   paperInvite:true,deadline:'Mong nhận hồi âm trước ngày 10 tháng 4 năm 2027.',
   events:starlitSample.events,date:starlitSample.date,story:starlitSample.story,
 });
+
+import chinese from '../../themes/xitie-chinese/basic/theme.js';
+release(chinese,'lich-ban',chinese.tagline,sampleWedding().images);
+Object.assign(STANDARD_DEMOS['xitie-chinese'],sampleWedding(),{music:'',accounts:[],guestGroups:[]});

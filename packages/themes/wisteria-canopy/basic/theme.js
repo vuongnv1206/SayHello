@@ -29,7 +29,7 @@ function canopy(full){
   </svg>`;
 }
 export default paperInvitation({
-  id:'wisteria-canopy',name:'Wisteria Canopy',art:canopy,
+  id:'wisteria-canopy',name:'Wisteria Canopy',art:canopy,canopyArt:canopy,
   tagline:'Hoa tử đằng xanh rủ trên giấy ngà, đặt trên mặt gỗ ấm.',
   topics:[{id:'wisteria',name:'Tử đằng · Gỗ mật',themeColor:'#efe8da',swatch:['#efe8da','#769cbe','#704727']}],
 });

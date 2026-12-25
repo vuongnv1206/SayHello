@@ -1,1 +1,7 @@
 @import "../../../standard-kit/src/paper-invitation.css";
+/* M21 Hoa Đồng Nội — tiêu bản hoa ép: chữ lệch trái, nếp giấy sách thực vật */
+.theme-botanical-pressed-wildflower .bf-note-card{text-align:left;border-left:3px solid #66745c}
+.theme-botanical-pressed-wildflower .bf-note-card .bf-divider{justify-content:flex-start}
+.theme-botanical-pressed-wildflower .bf-note-card .bf-divider:before{display:none}
+.theme-botanical-pressed-wildflower .bf-details-box{border-radius:0;border-left:3px solid #66745c}
+.theme-botanical-pressed-wildflower .bf-hero-wrap img{border-color:#66745c38}

@@ -24,3 +24,7 @@ Mã công khai `wisteria-canopy`. Hạng kỹ thuật tạm `basic`; dùng chung
 - [đo] Mở trực tiếp trang Preview, phát lại và so như trên. 320 × 568 có 152 khung, 3,53 / 6,52 / 7,08 / 11,33 px. 1440 × 900 có 109 khung, 26,06 / 9,13 / 52,13 / 21,54 px. Trên desktop, giấy bắt đầu ở khoảng 0,908 lần kích thước cuối rồi đạt 1,041 lần trước khi dừng. Bản Việt tách đường phóng desktop, giữ cơ chế xoay chung. Mốc chuyển 960 px là [ước lượng] của bản Việt, chưa xác định điểm chuyển chính xác của nguồn. Khung lệch chiều rộng nhất ở khoảng 1754 ms trên timeline Việt. Đo lặp từ Preview trực tiếp ở 1440 × 900, 231 khung cho sai lệch lớn nhất 1,35 / 7,54 / 2,68 / 3,59 px. Chưa xác định nguyên nhân chênh giữa hai lượt nên giữ cả hai kết quả và chưa chỉnh riêng đường xoay.
 - [đo] Đã lưu Wild Stems → Wisteria Canopy → Wild Stems trong cơ sở dữ liệu tạm, mở lại trang khách từng lần ở 320 px giảm chuyển động. Đã sửa lỗi thiếu họ tên đầy đủ trong lời mời. Kiểm lại tên, thông tin gia đình, ngày âm, lời cảm ơn và chiều rộng. Chưa kiểm chuyển ảnh qua lại trong trình tạo.
 - Còn kiểm dữ liệu dài nhiều lễ, quay về từ bản đồ thật, Safari iOS và Zalo. Chưa chấm mỹ thuật.
+
+## Hoàn thiện chủ đề hoa (25/12/2026)
+
+Đã hoàn thiện thành chủ đề hoa hoàn chỉnh của SayHello: bổ sung `canopyArt` giàn tử đằng rủ trên đầu `su-kien` và `cam-on`, cảnh tùy chọn `chuong-trinh` (lịch trình tiệc trưa, lưu ý, bảng màu xanh tử đằng – gỗ mật), `loi-nhan`, `deadline`, `contacts` và câu chuyện 4 mốc riêng. Dữ liệu trống trên thiệp thật tự ẩn và chặn lọt demo. Giữ `#anh-doi` tách khỏi họa tiết SVG.

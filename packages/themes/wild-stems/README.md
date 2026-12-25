@@ -24,3 +24,7 @@ Mã công khai `wild-stems`. Hạng kỹ thuật tạm `basic`; dùng chung nề
 - [đo] Mở trực tiếp trang Preview, phát lại và so như trên. 320 × 568 có 145 khung, 3,36 / 11,42 / 6,68 / 7,95 px. 1440 × 900 có 96 khung, 3,36 / 7,82 / 6,72 / 9,85 px. Trên desktop, giấy bắt đầu ở khoảng 0,908 lần kích thước cuối rồi đạt 1,041 lần trước khi dừng. Bản Việt tách đường phóng desktop, giữ cơ chế xoay chung. Mốc chuyển 960 px là [ước lượng] của bản Việt, chưa xác định điểm chuyển chính xác của nguồn. Trước khi tách nhịp, sai lệch chiều rộng lớn nhất trên desktop là 162 px.
 - [đo] Đã lưu Wild Stems → Wisteria Canopy → Wild Stems trong cơ sở dữ liệu tạm, mở lại trang khách từng lần ở 320 px giảm chuyển động. Đã sửa lỗi thiếu họ tên đầy đủ trong lời mời. Kiểm lại tên, thông tin gia đình, ngày âm, lời cảm ơn và chiều rộng. Chưa kiểm chuyển ảnh qua lại trong trình tạo.
 - Còn kiểm dữ liệu dài nhiều lễ, quay về từ bản đồ thật, Safari iOS và Zalo. Chưa chấm mỹ thuật.
+
+## Hoàn thiện chủ đề hoa (25/12/2026)
+
+Đã hoàn thiện thành chủ đề hoa hoàn chỉnh của SayHello: bổ sung cảnh tùy chọn `chuong-trinh` (lịch trình tiệc tối, lưu ý, bảng màu mận – xô thơm), `loi-nhan` khung kép vải lanh, `deadline`, `contacts`, cùng câu chuyện 4 mốc riêng. Dữ liệu trống trên thiệp thật tự ẩn và chặn lọt demo. Giữ `#anh-doi` tách khỏi họa tiết SVG.
