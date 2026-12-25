@@ -1,5 +1,11 @@
 # Exhibit · M14
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Exhibit case 2](https://xitie.co/demo/exhibit/?case=2&to=An), Chrome 390 × 844. Dùng seek của scene công khai, lấy mảng position mỗi 1/60 s từ 16,67 đến 1316,67 ms. Sau đó lưới bị ẩn. Đối chiếu 79 × 1.575 bộ tọa độ, khoảng cách Euclid quy đổi sang px ở mặt tường bằng camera 28°, vùng dựng nguồn cao 872 px. Dùng cùng khung 335,59 × 447,45 và đường sàn y=750,31 để tách sai số thuật toán khỏi bố cục.
+
+Từ dáng treo riêng của mỗi bộ giải, trung bình giảm từ 47,41 xuống 0,33 px, cực đại 3,36 px làm tròn lên. Khi nạp chung mảng đỉnh đầu vào, trung bình 44,07 → 0,31 px. Đã sửa đơn vị trọng lực, kích thước khung so với vải, 70 bước ổn định, thứ tự ràng buộc, va chạm khung và chọn điểm theo phối cảnh. Three.js dùng bumpMap từ thớ lanh, vật liệu hai mặt và bóng PCF mềm. Không dùng sai số hình học này để kết luận ảnh render trùng từng pixel. Kéo tự do, gió, GPU, bố cục Việt và hậu kỳ ánh sáng còn có thể khác.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Màn chính đã chuyển sang WebGL 2 qua Three.js r170 của engine. Dùng lưới 34×44, điểm ghim mép trên, mô phỏng bước 1/90 giây, bảy lượt ràng buộc kéo, chéo và uốn. Ánh sáng xiên, vải hai mặt, bóng trên tường và tự che bóng. Khi thả, vải về dáng treo trong 220 ms đồng thời rơi lệch từng góc. Sáng từ 340 ms, mờ 860–1300 ms, thu hồi tài nguyên đồ họa và gỡ bìa sau 1700 ms. Canvas 2D bên dưới chỉ dùng trong lúc tải và khi mất WebGL. Bảng cũ về mép vải 2D bên dưới là lịch sử.

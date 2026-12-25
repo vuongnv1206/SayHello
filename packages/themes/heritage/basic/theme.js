@@ -24,8 +24,8 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
     el.querySelector('.hr-skip').onclick=()=>{el.hidden=true;c.open();};
  }},
  {id:'loi-moi',label:'Lời mời',motion:{standard(el,c){
-   if(c.reduced || !window.IntersectionObserver)return;
-   const blocks=document.querySelectorAll('#thu p,#ngay .sh-cd,#lich article,#chuyen article,.hr-album figure,#rsvp h2,.guest-details dl>div');
+   if(c.reduced||c.effectsOff||!window.IntersectionObserver)return;
+   const blocks=document.querySelectorAll('.hr-invite>small,.hr-invite>p,.hr-invite h1>*,#thu p,#ngay .sh-cd,#lich h2,#lich article,#chuyen article,.hr-album figure,#rsvp h2,.guest-details dl>div');
    const observer=new IntersectionObserver(entries=>{
      for(const entry of entries){
        if(entry.intersectionRatio<.25)continue;
@@ -35,7 +35,16 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
    },{threshold:.25});
    for(const block of blocks)block.classList.add('sh-cho');
    const start=()=>blocks.forEach(block=>observer.observe(block));
-   if(c.opened)start();else c.on('open',start);
+   // The engine emits open at the first frame. The reference starts the lettering
+   // after the doors leave, including when the guest skips the transition.
+   const gate=document.querySelector('.sh-gate');
+   const doors=new MutationObserver(()=>{
+     if(!gate.hidden)return;
+     doors.disconnect();
+     start();
+   });
+   if(!gate||gate.hidden)start();
+   else doors.observe(gate,{attributes:true,attributeFilter:['hidden']});
    const ticks=new MutationObserver(records=>{
      for(const {target} of records){
        if(target.dataset.last===target.textContent)continue;
@@ -44,18 +53,20 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
      }
    });
    for(const digit of document.querySelectorAll('#ngay [data-u]'))ticks.observe(digit,{childList:true});
-   c.on('motion',({motion})=>{
-     if(motion!=='lite')return;
+   const stop=()=>{
+     doors.disconnect();
      observer.disconnect();
      ticks.disconnect();
      blocks.forEach(block=>block.classList.remove('sh-cho','sh-hien'));
-   });
+   };
+   c.on('motion',({motion})=>{if(motion==='lite')stop();});
+   c.on('effects',({on})=>{if(!on)stop();});
  }},render:c=>html`
    ${c.data.images?.hero?html`<img class="hr-photo" src="${c.img('hero')}" alt="${c.names.pair}" fetchpriority="high">`:''}
    <div class="hr-invite">
      <small>Trân trọng kính mời</small>
      <p>${c.guest('bạn')} đến dự lễ cưới của</p>
-     <h1>${c.names.first}<em>&amp;</em>${c.names.second}</h1>
+     <h1><span>${c.names.first}</span><em>&amp;</em><span>${c.names.second}</span></h1>
      <p>${coverDate(c)}</p>
      ${c.data.city?html`<p>${c.data.city}</p>`:''}
      <a href="#lich">Xem lịch lễ ↓</a>
@@ -80,8 +91,10 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>renderGiftBlock(c,'hr')},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<details><summary>Gửi lời chúc</summary>${renderGuestbookBlock(c,'hr')}</details>`},
  {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<p>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p><h2>${c.names.pair}</h2><small>${coverDate(c)}</small>${skyline()}`,
-  mount(el){
-    if(!window.IntersectionObserver)return;
+  mount(el,c){
+    if(c.reduced||c.effectsOff||!window.IntersectionObserver)return;
+    for(const path of el.querySelectorAll('.hr-sky path:not([stroke="none"])'))path.setAttribute('pathLength','1');
+    el.classList.add('hr-trace');
     const reveal=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)return;
       el.classList.add('hr-visible');

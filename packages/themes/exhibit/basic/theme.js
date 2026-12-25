@@ -202,7 +202,7 @@ function mountCover(el,c) {
     if(c.opened||c.reduced||c.effectsOff||!window.WebGL2RenderingContext)return;
     c.lib('three').then(({THREE})=>{
       if(surface||c.opened||c.reduced||c.effectsOff||!el.isConnected||!canvas.offsetWidth)return;
-      surface=mountCloth(THREE,handle,canvas,fallback);
+      surface=mountCloth(THREE,handle,work,fallback,pull);
       if(surface){
         stopWind();
         canvas.style.visibility='hidden';

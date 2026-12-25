@@ -217,7 +217,7 @@ function scatter(card,count){
 }
 
 const stamp=(el,ctx)=>{
-  let selected=0,timer;
+  let selected=0,timer,pressedAt;
   const seal=el.querySelector('.seal');
   const pick=i=>{
     selected=i;
@@ -241,10 +241,17 @@ const stamp=(el,ctx)=>{
   seal.onpointerdown=e=>{
     if(ctx.reduced||ctx.effectsOff||!e.isPrimary||e.button!==0)return;
     if(seal.classList.contains('printed'))return;
+    pressedAt=performance.now();
+    seal.classList.remove('remind');
     seal.setPointerCapture(e.pointerId);
     clearTimeout(timer);timer=setTimeout(print,750);seal.classList.add('pressing');
   };
-  seal.onpointercancel=seal.onpointerleave=seal.onpointerup=()=>{clearTimeout(timer);seal.classList.remove('pressing')};
+  seal.onpointercancel=seal.onlostpointercapture=seal.onpointerup=e=>{
+    if(!e.isPrimary||!seal.classList.contains('pressing'))return;
+    clearTimeout(timer);
+    seal.classList.remove('pressing');
+    if(e.type==='pointerup'&&performance.now()-pressedAt<250)seal.classList.add('remind');
+  };
   const prompt=()=>{if(!seal.classList.contains('printed'))seal.querySelector('span').textContent=ctx.reduced||ctx.effectsOff?'Đóng dấu':'Giữ để đóng dấu';};
   ctx.on('motion',prompt);ctx.on('effects',prompt);prompt();
   seal.onclick=e=>{if(!e.detail||ctx.reduced||ctx.effectsOff)print()};

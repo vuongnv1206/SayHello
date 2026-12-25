@@ -1,5 +1,11 @@
 # Botanical Pressed Wildflower · M21
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Preview 48839](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839), iframe 390 × 687. Dùng lại bản ghi transform và hình chữ nhật cùng khung nguồn. Tua CSS theo 194 dấu thời gian 440–2392 ms, từ lúc thiệp hiện. Sai lệch tối đa trước → sau theo x 8,56 → 1,95 px, y 26,69 → 4,73 px, rộng 18,10 → 4,89 px, cao 27,20 → 7,86 px, góc 3,66° → 1,02° (làm tròn lên ở số sau). Tại 1200 ms, bản Việt x=0 y=322 rộng 390 cao 278. Tấm thiệp còn đi xuống tới khoảng 1300 ms rồi mới đi lên.
+
+Đã chỉnh trục xoay và điểm đổi mặt nắp. Tại 96 mốc 0–1001 ms, so rotateX sau đổi hệ trục 180°, sai lệch lớn nhất 3,17° làm tròn lên. Khác biệt còn lại gồm chiều sâu, cạnh giấy, vị trí túi ở đoạn dừng và chất liệu. Thử phát lại, chuyển thẻ, đổi tab, mở và đóng hồi âm.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Đo Preview 48839 trong iframe 390×687. Bám theo kích thước bao khi xoay, giảm độ phóng sớm và hạ phong bì cùng tấm thiệp trước khi tách lớp. So các mốc 600, 1200, 1550, 1800, 2200, 2400 ms, lấy mẫu nguồn gần nhất (lệch ≤2 ms). Ở 1200 ms, nguồn x=0 y=322 rộng 390 cao 278, trước sửa −17,232,424,303 và sau sửa 0,321,390,279. Cuối chuyển động nguồn 28,88,333,467 và bản Việt 28,88,334,467. Trong sáu mốc, lệch tối đa x 5 px, y 7 px, rộng 11 px và cao 17 px tại khung xoay nhanh. Đối chiếu lại 233 mốc góc vẫn lệch tối đa 4,52°. Chưa đồng nhất từng lớp nắp và vật liệu giấy.

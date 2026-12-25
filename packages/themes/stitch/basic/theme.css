@@ -109,7 +109,7 @@ html[data-motion=lite] .seam>* { transition: none; }
 
 .hoop:enabled { cursor: pointer; }
 
-.hoop canvas { width: 100%; }
+.st-crosses { display:none; }
 .st-hint { color: var(--sh-accent); }
 #cam-on { padding-bottom: 100px; }
 #cam-on summary { min-height: 44px; background: #eee1cc; }
@@ -231,16 +231,26 @@ html[data-motion=lite] .seam>* { transition: none; }
   box-shadow:inset 0 2px 7px #683d2130,6px 12px 20px -9px #65391b66;
   font:30px Stitch; color:var(--sh-accent); overflow-wrap:anywhere; touch-action:none; user-select:none;
 }
-.hoop canvas:not([hidden]) { display:block; }
+.hoop.st-active { aspect-ratio:auto; }
+.st-active .st-crosses { display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:.17; }
+.st-crosses path:first-child { stroke-width:.28;opacity:.72; }
+.st-crosses path:not(:first-child,.sewn) { opacity:0; }
+@keyframes st-cross { from{transform:scale(1.7);opacity:.3} to{transform:none;opacity:1} }
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .st-crosses .sewn { transform-box:fill-box; transform-origin:center; animation:st-cross .28s cubic-bezier(.3,1.6,.5,1); }
+}
 .hoop .st-needle { position:absolute; width:16%; height:auto; transform:translate(-2%,-98%); pointer-events:none; filter:drop-shadow(2px 3px 1px #54341e40); }
 .st-needle[hidden],.st-finished .st-needle { opacity:0; }
 @keyframes st-prick { to { translate:-2px 5px; } }
 @keyframes st-tension { 0%,100% {scale:1} 35% {scale:.985 .97} }
-.hoop.st-finished::after {
-  content:"♥"; display:grid; place-items:center; position:absolute; right:4px; bottom:4px;
-  width:30px; height:30px; color:#dd8a71; font-size:17px; border-radius:50%; background:#962e24;
-  box-shadow:inset 0 0 0 4px #b34634,inset 0 2px 5px #681915,0 2px 3px #63261155;
-}
+.st-snip { position:absolute; width:60px; height:36px; max-width:none; overflow:visible; margin:-18px 0 0 24px; color:var(--sh-accent); opacity:0; pointer-events:none; }
+.st-finished .st-snip { opacity:1; }
+.st-ring,.st-cut { opacity:0; }
+.st-knot,.st-ring { transform-origin:5px 12px; }
+.st-knot { transform:scale(2.6); }
+@keyframes st-tie { from{transform:scale(0)} 45%{transform:scale(3.6)} to{transform:scale(2.6)} }
+@keyframes st-ripple { from{opacity:1;transform:scale(.6)} to{opacity:0;transform:scale(5)} }
+@keyframes st-clip { from{opacity:1;transform:none} 25%{opacity:1;transform:translate(2px,-1px)} to{opacity:0;transform:translate(10px,30px) rotate(40deg)} }
 .st-sign:not([hidden]) { display:table; margin:8px 0 0 12%; transform:rotate(-5deg); background:#fffaf1; outline:1px dashed; outline-offset:-4px; padding:6px 14px; color:var(--sh-accent); box-shadow:0 3px 6px #63321126; }
 .st-hint { margin:22px auto 44px; min-height:30px; }
 #cam-on summary { list-style:none; border:0; margin-top:32px; }
@@ -255,10 +265,16 @@ html[data-motion=lite] .seam>* { transition: none; }
   }
   html:not([data-motion=lite],[data-fx=off]) .st-finished .st-needle {
     translate:14px -24px;
-    transition:translate .6s ease-out,opacity .5s .2s;
+    transition:translate .6s cubic-bezier(.16,1,.3,1),opacity .5s .2s;
   }
   html:not([data-motion=lite],[data-fx=off]) .hoop.st-finished { animation:st-tension .6s cubic-bezier(.3,1.6,.5,1) .1s; }
-  html:not([data-motion=lite],[data-fx=off]) .hoop.st-finished::after { animation:st-button .7s .05s backwards; }
+  html:not([data-motion=lite],[data-fx=off]) .st-finished .st-snip {
+    transition:opacity .2s .1s;
+    --out:cubic-bezier(.16,1,.3,1);
+    & .st-knot { animation:st-tie .7s cubic-bezier(.3,1.6,.5,1) .05s both; }
+    & .st-ring { animation:st-ripple .9s var(--out) .15s both; }
+    & .st-cut { animation:st-clip 1.1s var(--out) .8s both; }
+  }
   html:not([data-motion=lite],[data-fx=off]) .st-sign:not([hidden]) { animation:st-settle .6s 1.5s backwards; }
   html:not([data-motion=lite],[data-fx=off]) #cam-on details[open] p { animation:st-settle .48s backwards; }
   html:not([data-motion=lite],[data-fx=off]) #cam-on summary i::before { transition:transform .28s; }

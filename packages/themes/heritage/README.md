@@ -1,5 +1,11 @@
 # Heritage · M03
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/). Engine phát open khi cửa vừa chuyển động. Nay chờ cửa thực sự ẩn rồi mới bắt đầu hiện dòng chữ theo thứ tự và từng tên, bỏ qua thì đi thẳng. Giữ tranh Việt, chuẩn hóa pathLength=1 cho nét cuối, stroke-dashoffset 1 → 0 trong 3,2 s theo cubic-bezier(.4,0,.2,1).
+
+Chrome 390 × 844, so nét đầu có stroke ở cảnh cuối, cùng thời gian tính từ khi nhận lớp hiện. Cả 193 mốc cách nhau 1/60 giây có cùng dashoffset. Cửa trái 109 mốc mỗi kích thước 320/390/1440, lệch góc 0°, lệch mép dưới 0,001 px. Chưa đo từng đường của tranh khác hình, không đổi bảng màu đã chọn.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Đã cuộn từ cửa đến kết ở 390 px trên nguồn và bản Việt. Theo .rv và .cdn b.tk của nguồn, vào một lần ở ngưỡng 25%, dịch 6vw tối đa 28,8 px, mờ 1 s, dịch 1,1 s, trễ theo bậc 150 ms. Số mới rơi từ −30% trong 500 ms. Giữ tranh, ảnh và các phần dữ liệu Việt, không ép số đoạn bằng nguồn. Đã mở, đóng hộp hồi âm ở 320/390/1440 trên Chrome.

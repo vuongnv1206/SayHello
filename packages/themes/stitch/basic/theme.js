@@ -167,68 +167,70 @@ function embroider(el,c) {
   box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:"nearest",behavior:c.reduced||c.effectsOff?"instant":"smooth"});};
   const button=el.querySelector('.hoop');
   const label=button.querySelector('[data-guest]');
-  const canvas=button.querySelector('canvas');
-  const pen=canvas.getContext('2d');
-  const name=label.textContent.trim();
+  const grid=button.querySelector('.st-crosses');
+  const name=label.textContent.trim().normalize('NFC');
   button.setAttribute('aria-label','Thêu tên '+name);
-  if(!pen || !name || name.length>18 || c.reduced || c.effectsOff) return;
+  if(!name||name.length>18||c.reduced||c.effectsOff)return;
   const hint=el.querySelector('.st-hint');
+  // Sample a canvas once. Keep every Vietnamese character, including spaces and accents.
+  const chars=Array.from(name);
+  const rows=chars.length<=2?24:chars.length===3?19:chars.length===4?15:12;
+  const cols=rows*Math.min(6,chars.length);
   const mask=document.createElement('canvas');
-  mask.width=56;
-  mask.height=28;
+  mask.width=cols*8;
+  mask.height=rows*8;
   const ink=mask.getContext('2d');
-  if(!ink) return;
-  ink.font='24px Georgia';
-  const size=Math.min(23,24*46/ink.measureText(name).width);
-  if(size<7) return;
-  ink.font=size+'px Georgia';
+  if(!ink)return;
+  ink.font='700 '+mask.height+'px "PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif';
   ink.textAlign='center';
-  const bounds=ink.measureText(name);
-  ink.fillText(name,28,14+(bounds.actualBoundingBoxAscent-bounds.actualBoundingBoxDescent)/2);
+  ink.textBaseline='middle';
+  if(chars.length<=6)chars.forEach((ch,i)=>ink.fillText(ch,(i+.5)*mask.height,mask.height*.53,mask.height));
+  else ink.fillText(name,mask.width/2,mask.height*.53,mask.width-8);
   const pixels=ink.getImageData(0,0,mask.width,mask.height).data;
   const stitches=[];
-  for(let y=0;y<mask.height;y++){
-    for(let i=0;i<mask.width;i++){
-      const x=y%2 ? mask.width-1-i : i;
-      if(pixels[(y*mask.width+x)*4+3]>75) stitches.push([x*12+6,y*12+6]);
+  const dots=[];
+  const pad=1.2;
+  grid.setAttribute('viewBox',[-pad,-pad,cols+2*pad,rows+2*pad].join(' '));
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    let hits=0;
+    for(let j=2;j<6;j++)for(let i=2;i<6;i++){
+      if(pixels[4*((y*8+j)*mask.width+x*8+i)+3]>110)hits++;
     }
+    if(hits<5)continue;
+    const path=document.createElementNS(grid.namespaceURI,'path');
+    path.setAttribute('d','M'+(x+.16)+' '+(y+.16)+'l.68 .68m0 -.68l-.68 .68');
+    dots.push('M'+(x+.5)+' '+(y+.5)+'h.001');
+    stitches.push({x,y,path});
   }
-  if(!stitches.length) return;
-  canvas.hidden=false;
+  if(!stitches.length)return;
+  grid.querySelector('path').setAttribute('d',dots.join(''));
+  grid.append(...stitches.map(cell=>cell.path));
   button.disabled=false;
   label.classList.add('sh-sr');
   hint.hidden=false;
   el.querySelector('.st-invite-sew').hidden=false;
   const needle=button.querySelector('.st-needle');
-  function point([x,y]){
-    needle.style.left=x/canvas.width*100+'%';
-    needle.style.top=y/canvas.height*100+'%';
+  function point({x,y}){
+    needle.style.left=(x+.5+pad)/(cols+2*pad)*100+'%';
+    needle.style.top=(y+.5+pad)/(rows+2*pad)*100+'%';
   }
   point(stitches[0]);
   button.classList.add('st-active');
   needle.removeAttribute('hidden');
-  pen.lineWidth=2;
-  pen.lineCap='round';
-  function sew([x,y]){
-    pen.beginPath();
-    pen.moveTo(x-4,y-4); pen.lineTo(x+4,y+4);
-    pen.moveTo(x+4,y-4); pen.lineTo(x-4,y+4);
-    pen.stroke();
-  }
-  pen.fillStyle='#c15948';
-  for(const [x,y] of stitches) pen.fillRect(x-1.5,y-1.5,3,3);
-  pen.strokeStyle='#9c2d23';
   let done=0,frame=0;
   function pause(){
     cancelAnimationFrame(frame);
     frame=0;
   }
   function advance(end){
-    while(done<end) sew(stitches[done++]);
-    if(done<stitches.length) point(stitches[done]);
+    if(end<=done)return;
+    while(done<end)stitches[done++].path.classList.add('sewn');
+    point(stitches[done-1]);
     if(done===stitches.length){
       pause();
-      point(stitches.at(-1));
+      const snip=button.querySelector('.st-snip');
+      snip.style.left=needle.style.left;
+      snip.style.top=needle.style.top;
       button.classList.add('st-finished');
       el.querySelector('.st-sign').hidden=false;
       hint.textContent='Cảm ơn '+name+' đã thêu cùng chúng mình!';
@@ -250,7 +252,12 @@ function embroider(el,c) {
     button.setPointerCapture(e.pointerId);
     hold();
   };
-  button.onpointerup=button.onpointercancel=button.onlostpointercapture=pause;
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{
+    pause();
+    if(button.disabled||!done)return;
+    while(done)stitches[--done].path.classList.remove('sewn');
+    point(stitches[0]);
+  };
   button.onclick=e=>{if(e.detail===0) advance(stitches.length);};
   c.on('motion',()=>{if(c.reduced)advance(stitches.length);});
   c.on('effects',({on})=>{if(!on)advance(stitches.length);});
@@ -278,7 +285,12 @@ export default defineTheme({
     <h2>${c.names.pair}</h2>
     <p class="st-invite-sew" hidden>Thêu tên bạn vào tấm vải kỷ niệm</p>
     <button type="button" class="hoop" disabled aria-label="Thêu tên trên vải">
-      ${c.guest('Hỷ')}<canvas width="672" height="336" hidden aria-hidden="true"></canvas>
+      ${c.guest('Hỷ')}<svg class="st-crosses" aria-hidden="true"><path/></svg>
+      <svg class="st-snip" viewBox="0 0 40 24" aria-hidden="true">
+        <path class="st-cut" d="M5 12 Q12 5 20 12 T33 12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle class="st-ring" cx="5" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <g class="st-knot"><circle cx="5" cy="12" r="3.4" fill="currentColor"/><path d="M3 13a2.3 2.3 0 1 1 2 1.3q-2-1 0-3" fill="none" stroke="#f5d8b5" stroke-width=".8"/></g>
+      </svg>
       <svg class="st-needle" aria-hidden="true" hidden viewBox="0 0 48 64">
         <path d="M1 63L15 14" stroke="#827566" stroke-width="4" stroke-linecap="round"/>
         <path d="M2 59L15 15" stroke="white" stroke-width="1"/>

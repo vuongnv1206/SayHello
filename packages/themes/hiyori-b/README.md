@@ -1,5 +1,11 @@
 # M02 · Hiyori B
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Hiyori B](https://wedding.knittinghiyori.com/b/). Thay các phần tử CSS bằng Canvas 2D như nguồn. Dùng 9 hoặc 14 cánh, bảng ba màu theo chủ đề, giới hạn mật độ điểm ảnh 2. Khi giảm chuyển động, tắt ✦ hoặc ẩn tab, dừng vòng vẽ. Chuẩn hóa vận tốc theo thời gian lấy 60 Hz làm mốc.
+
+Chrome 390 × 844, cố định giá trị ngẫu nhiên 0,45 và cùng đồng hồ, so thông số ellipse, vị trí, xoay và độ co trên 120 khung liên tiếp. Sai số các hệ số ma trận dưới 1e-12. Đây là phép thử cùng đầu vào, không phải cam kết hai lần mở ngẫu nhiên giống nhau. Đối chiếu 97 khung cửa mỗi kích thước 320/390/1440, lệch mép tối đa 0,016 px. Ghi chú CSS bên dưới là bản cũ.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Đã cuộn nguồn và bản Việt từ cửa đến lời cảm ơn ở 390 px. Lấy vận tốc cánh hoa từ vòng lặp nguồn ở 60 fps, 7,2–18,2 px/s. Giữ lớp CSS riêng, tách rơi, nghiêng, xoay và gập. Không đồng nhất quỹ đạo ngẫu nhiên với canvas nguồn. Chỉnh tên, nhịp hiện chữ và nét vẽ. Chrome cảm ứng giả lập 320/390/1440 có 9/9/14 cánh, đổi màu, mở và đóng hộp hồi âm được.

@@ -13,9 +13,9 @@
 .ex-hour{display:block}
 /* Tấm phủ nằm trên chính khung ảnh của lời mời. */
 .theme-exhibit #loi-moi,.ex-wall{
-  --label:clamp(106px,15svh,142px);
-  --work:min(54svh,calc(100vw * 1.14),620px);
-  --width:min(calc(100vw - 40px),calc(var(--work) * .78));
+  --label:clamp(106px,16.74svh,142px);
+  --width:clamp(min(240px,100vw - 54.4px),min(100vw - 54.4px,(100svh - 390.4px)*.75),416px);
+  --work:calc(var(--width)*4/3);
 }
 .theme-exhibit #loi-moi{
   padding:0 max(20px,calc((100vw - var(--width))/2)) 30px;

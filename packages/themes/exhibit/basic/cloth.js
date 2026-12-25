@@ -3,33 +3,37 @@ const columns=34, rows=44, stride=columns+1;
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>{const t=clamp(x);return t*t*(3-2*t);};
 
-function fabric(geometry,rect,wall){
+// Convert the source camera's three scene units to screen pixels.
+const focal=1/(2*Math.tan(14*Math.PI/180));
+function fabric(geometry,rect,wall,floorY){
+  const unit=wall.height*focal/3;
   const {width:w,height:h}=rect;
   const xyz=geometry.attributes.position.array;
   const previous=new Float32Array(xyz.length);
   const links=[];
-  const dx=w/columns*1.045,dy=h/rows;
+  const dx=w*1.09/columns*1.045,dy=h*1.05/rows;
   const connect=(a,b,length,weight)=>links.push(a,b,length,weight);
   for(let j=0;j<=rows;j++)for(let i=0;i<=columns;i++){
     const k=(j*stride+i)*3,u=i/columns,v=j/rows;
-    xyz[k]=rect.left-wall.width/2+w*(.5+(u-.5)*(.97+.03*v));
-    xyz[k+1]=wall.height/2-rect.top-h*v-Math.abs(Math.sin(u*4*Math.PI))*h*.009;
-    xyz[k+2]=w*(.045+(.016+.034*v)*Math.sin(28*u+.6)*Math.cos(6*u+.4));
-    if(i)connect(k,k-3,dx,1);
-    if(j)connect(k,k-stride*3,dy,1);
-    if(i&&j){
+    const fold=(Math.sin(Math.PI*9*u+.6)+Math.sin(Math.PI*4.3*u))/2;
+    xyz[k]=rect.left-wall.width/2+w*(.5+1.09*(u-.5)*(.97+.03*v));
+    xyz[k+1]=wall.height/2-rect.top+h*(.014-1.05*v-(j?0:.01*Math.abs(Math.sin(4*Math.PI*u))));
+    xyz[k+2]=unit*(.085+fold*(.02+.045*v));
+    const below=k+stride*3;
+    if(i<columns)connect(k,k+3,dx,1);
+    if(j<rows)connect(k,below,dy,1);
+    if(i<columns&&j<rows){
       const diagonal=Math.hypot(dx,dy);
-      connect(k,k-3*stride-3,diagonal,.35);
-      connect(k-3,k-3*stride,diagonal,.35);
+      connect(k,below+3,diagonal,.35);
+      connect(k+3,below,diagonal,.35);
     }
-    if(i>1)connect(k,k-6,2*dx,.18);
-    if(j>1)connect(k,k-stride*6,2*dy,.12);
+    if(i+1<columns)connect(k,k+6,2*dx,.18);
+    if(j+1<rows)connect(k,k+stride*6,2*dy,.12);
   }
   previous.set(xyz);
   const pinned=stride*3;
   let grab=-1,base,anchor;
-  function step(time){
-    const wind=Math.max(0,Math.sin(time*1.25-1.2))**6;
+  function step(){
     for(let k=pinned;k<xyz.length;k+=3){
       if(k===grab)continue;
       for(let axis=k;axis<k+3;axis++){
@@ -37,11 +41,7 @@ function fabric(geometry,rect,wall){
         xyz[axis]+=(now-previous[axis])*.982;
         previous[axis]=now;
       }
-      xyz[k+1]-=wall.height*.00043;
-      if(grab<0&&wind>0){
-        const corner=Math.max(0,k/xyz.length-.79)*Math.max(0,(k/3%stride)/columns-.75);
-        xyz[k+2]+=wind*corner*w*.036;
-      }
+      xyz[k+1]-=5.2*unit/(90*90);
     }
     // Relax stretch, diagonal shear and two-edge bend constraints separately.
     for(let pass=0;pass<7;pass++){
@@ -56,37 +56,53 @@ function fabric(geometry,rect,wall){
         if(freeA){xyz[a]+=ax*shift;xyz[a+1]+=ay*shift;xyz[a+2]+=az*shift;}
         if(freeB){xyz[b]-=ax*shift;xyz[b+1]-=ay*shift;xyz[b+2]-=az*shift;}
       }
-      for(let z=pinned+2;z<xyz.length;z+=3)xyz[z]=Math.max(w*.018,xyz[z]);
+      if(pass===2||pass===5||pass===6){
+        const left=rect.left-wall.width/2,top=wall.height/2-rect.top;
+        for(let k=pinned;k<xyz.length;k+=3){
+          const inside=xyz[k]>left&&xyz[k]<left+w&&xyz[k+1]<top&&xyz[k+1]>top-h;
+          xyz[k+2]=Math.max(unit*(inside ? .04 : -.02),xyz[k+2]);
+        }
+      }
     }
   }
-  for(let i=0;i<36;i++)step(0);
+  for(let i=0;i<70;i++)step();
   previous.set(xyz);
   const rest=xyz.slice();
   let start;
   return {
     step,
+    gust(time){
+      if(grab>=0)return;
+      const force=unit*.00042*.06*Math.max(0,Math.sin(time*1.25-1.2))**6;
+      if(!force)return;
+      for(let j=0;j<10;j++)for(let i=0;i<10;i++){
+        previous[((rows-j)*stride+columns-i)*3+2]-=force*(10-i)*(10-j);
+      }
+    },
     hold(x,y){
       let nearest=Infinity;
-      for(let k=pinned;k<xyz.length;k+=3){
-        const distance=(xyz[k]-x+wall.width/2)**2+(xyz[k+1]+y-wall.height/2)**2;
+      for(let k=2*pinned;k<xyz.length;k+=3){
+        const perspective=1/(1-xyz[k+2]/(3*unit));
+        const distance=(xyz[k]*perspective-x+wall.width/2)**2+(xyz[k+1]*perspective+y-wall.height/2)**2;
         if(distance<nearest){nearest=distance;grab=k;}
       }
       anchor=[x,y];
       base=xyz.slice(grab,grab+3);
+      this.move(x,y);
     },
-    move(x,y){
+    move(x,y,progress=0){
       if(grab<0)return;
       const dx=x-anchor[0],dy=y-anchor[1];
       xyz[grab]=base[0]+.9*dx;
       xyz[grab+1]=base[1]-.9*dy;
-      xyz[grab+2]=base[2]+Math.min(w*.3,Math.hypot(dx,dy)*1.15);
+      xyz[grab+2]=base[2]+unit*(.05+.2*clamp(progress*2.2));
       previous.set(xyz.subarray(grab,grab+3),grab);
     },
     release(){grab=-1;},
     drop(t){
       start??=xyz.slice();
       const back=smooth(t/.22);
-      const floor=-wall.height*.4+h*.2;
+      const floor=floorY+h*.2;
       for(let k=0;k<xyz.length;k+=3){
         const u=(k/3%stride)/columns,v=Math.floor(k/3/stride)/rows;
         const fall=Math.max(0,(t-.13+.1*u-.05*v)/.9);
@@ -106,26 +122,38 @@ function linen(T){
   swatch.width=swatch.height=512;
   const g=swatch.getContext('2d');
   g.fillStyle='#f1eee7';g.fillRect(0,0,512,512);
+  const random=T.MathUtils.seededRandom;
+  random(5);
   for(let i=0;i<26000;i++){
-    g.fillStyle=i%2?'#735b4113':'#ffffff1a';
-    const len=1+Math.random()*5;
-    g.fillRect(Math.random()*512,Math.random()*512,i%4<2?len:1,i%4<2?1:len);
+    g.fillStyle=random()<.5?'#6c604a':'#fffdf6';
+    const vertical=random()<.5,length=2+random()*7;
+    g.globalAlpha=.03+random()*.07;
+    g.fillRect(random()*512,random()*512,vertical?1:length,vertical?length:1);
+  }
+  g.fillStyle='#78623e';
+  for(let i=0;i<90;i++){
+    g.globalAlpha=.1+random()*.16;
+    g.fillRect(random()*512,random()*512,4+random()*18,1);
   }
   const texture=new T.CanvasTexture(swatch);
   texture.wrapS=texture.wrapT=T.RepeatWrapping;
-  texture.repeat.set(1.5,2);
+  texture.repeat.set(1.6,2);
   texture.colorSpace=T.SRGBColorSpace;
   return texture;
 }
 
-export function mountCloth(T,host,cover,onLost){
+export function mountCloth(T,host,cover,onLost,pull){
   const view=document.createElement('canvas');
   const renderer=new T.WebGLRenderer({canvas:view,alpha:true,antialias:true});
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(28,1,1,10000);
   const texture=linen(T);
   const cloth=new T.Mesh(new T.PlaneGeometry(1,1,columns,rows),
-    new T.MeshStandardMaterial({map:texture,side:T.DoubleSide,roughness:1,transparent:true}));
+    new T.MeshStandardMaterial({
+      map:texture,bumpMap:texture,bumpScale:.6,roughness:.93,
+      emissive:0x2b2923,emissiveIntensity:.3,
+      side:T.DoubleSide,shadowSide:T.DoubleSide,transparent:true
+    }));
   cloth.castShadow=true;
   cloth.receiveShadow=true;
   cloth.frustumCulled=false;
@@ -136,7 +164,7 @@ export function mountCloth(T,host,cover,onLost){
   lamp.castShadow=true;
   lamp.shadow.mapSize.set(1024,1024);
   lamp.shadow.bias=-.0006;
-  lamp.shadow.normalBias=2;
+  lamp.shadow.radius=6;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   scene.add(cloth,shadow,lamp,lamp.target,fill);
@@ -150,17 +178,21 @@ export function mountCloth(T,host,cover,onLost){
     const {width:w,height:h}=wall;
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
     renderer.setSize(w,h,false);
-    camera.position.z=h/(2*Math.tan(14*Math.PI/180));
+    camera.position.z=h*focal;
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
     const center=box.left+box.width/2-w/2;
-    lamp.position.set(center-box.width*1.1,h*.5,h*1.3);
-    lamp.target.position.set(center,0,0);
-    const radius=Math.max(w,h);
-    Object.assign(lamp.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:1,far:radius*4});
+    const cy=h/2-box.top-box.height/2;
+    lamp.position.set(center-box.width*1.1,cy+box.height*.9,camera.position.z*.7);
+    lamp.target.position.set(center,cy,0);
+    shadow.position.z=-.01*camera.position.z;
+    const radius=Math.max(box.width,box.height)*1.1;
+    const unit=camera.position.z/3;
+    lamp.shadow.normalBias=.02*unit;
+    Object.assign(lamp.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.1*unit,far:8*unit});
     lamp.shadow.camera.updateProjectionMatrix();
     shadow.scale.set(w,h,1);
-    mesh=fabric(cloth.geometry,box,wall);
+    mesh=fabric(cloth.geometry,box,wall,-.4*h);
   }
   function dispose(){
     if(closed)return;
@@ -174,6 +206,7 @@ export function mountCloth(T,host,cover,onLost){
     renderer.dispose();
   }
   function fail(){dispose();onLost();}
+  const epoch=performance.now();
   function tick(now){
     if(closed)return;
     try{
@@ -188,7 +221,8 @@ export function mountCloth(T,host,cover,onLost){
         shadow.material.opacity=.3*(1-smooth((t-.5)/.45));
       }else{
         elapsed=Math.min(elapsed+now-last,4000/90);
-        while(elapsed>=1000/90){mesh.step(now/1000);elapsed-=1000/90;}
+        while(elapsed>=1000/90){mesh.step();elapsed-=1000/90;}
+        mesh.gust((now-epoch)/1000);
       }
       last=now;
       cloth.geometry.attributes.position.needsUpdate=true;
@@ -201,7 +235,7 @@ export function mountCloth(T,host,cover,onLost){
     resize();
     const listen=(node,type,fn)=>node.addEventListener(type,fn,{signal:events.signal});
     listen(host,'pointerdown',e=>{if(e.isPrimary&&e.button===0)mesh.hold(e.clientX,e.clientY);});
-    listen(host,'pointermove',e=>{if(e.isPrimary)mesh.move(e.clientX,e.clientY);});
+    listen(host,'pointermove',e=>{if(e.isPrimary)mesh.move(e.clientX,e.clientY,pull.value);});
     for(const type of ['pointerup','lostpointercapture','pointercancel'])listen(host,type,()=>mesh.release());
     listen(view,'webglcontextlost',fail);
     listen(window,'pagehide',e=>{if(!e.persisted)dispose();});

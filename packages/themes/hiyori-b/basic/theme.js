@@ -46,14 +46,73 @@ const icons=[
 const icon=i=>html`<svg class="hy-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" class="hy-line" d="${icons[i%icons.length]}"/></svg>`;
 const row=(i,title,note,time='')=>html`<div class="hy-row">${time?html`<time>${time}</time>`:''}${icon(i)}<div>${title}<small>${note}</small></div></div>`;
 const lines=s=>(s||'').split('\n').filter(Boolean).map(line=>line.split('|').map(x=>x.trim()));
+// Canvas petals, timed at the reference's 60 Hz so a fast screen keeps the same speed.
+function petals(canvas,ctx){
+ const g=canvas.getContext('2d');
+ if(!g)return;
+ const palettes={
+   rose:['#f2d4cd','#dbe5d0','#d6e2ec'],sage:['#dbe6cf','#f0d8d0','#d4e2dc'],
+   blue:['#d3e0eb','#eedadd','#dde6d8'],tea:['#eedcc6','#e9d5cc','#e2e2cf']
+ };
+ let items=[],frame=0,last=0,opened=ctx.opened;
+ const random=Math.random;
+ function create(reset){
+   return {x:random()*innerWidth,y:reset?-20-random()*innerHeight*.6:random()*innerHeight,
+     radius:3+random()*3,speed:7.2+10.8*random(),sway:18+random()*26,
+     angle:random()*6.28,phase:random()*6.28,color:Math.floor(random()*3)};
+ }
+ function size(){
+   const ratio=Math.min(devicePixelRatio,2);
+   canvas.width=innerWidth*ratio;
+   canvas.height=innerHeight*ratio;
+   g.setTransform(ratio,0,0,ratio,0,0);
+   items=range(innerWidth>900?14:9).map(()=>create(false));
+ }
+ function paint(now){
+   const dt=last?Math.min(.1,(now-last)/1000):1/60;
+   last=now;
+   const colors=palettes[document.documentElement.dataset.topic||ctx.topic?.id]||palettes.rose;
+   g.clearRect(0,0,innerWidth,innerHeight);
+   for(const p of items){
+     p.y+=dt*p.speed;
+     p.angle+=dt*.18;
+     if(p.y>innerHeight+20)Object.assign(p,create(true));
+     g.save();
+     g.translate(p.x+p.sway*Math.sin(p.phase+now/2800),p.y);
+     g.rotate(p.angle+.6*Math.sin(p.phase+now/3200));
+     g.scale(1,.5+.5*Math.abs(Math.cos(p.phase+now/2600)));
+     g.beginPath();
+     g.ellipse(0,0,p.radius,.6*p.radius,0,0,Math.PI*2);
+     g.fillStyle=colors[p.color];
+     g.globalAlpha=.9;
+     g.fill();
+     g.strokeStyle='#8d847e';
+     g.globalAlpha=.35;
+     g.lineWidth=.6;
+     g.stroke();
+     g.restore();
+   }
+   frame=requestAnimationFrame(paint);
+ }
+ function sync(){
+   cancelAnimationFrame(frame);
+   removeEventListener('resize',size);
+   last=0;
+   if(!opened||ctx.reduced||ctx.effectsOff||document.hidden)return;
+   size();
+   addEventListener('resize',size);
+   frame=requestAnimationFrame(paint);
+ }
+ ctx.on('open',()=>{opened=true;sync();});
+ ctx.on('motion',sync);
+ ctx.on('effects',sync);
+ document.addEventListener('visibilitychange',sync);
+ sync();
+}
+
 function mount(el,ctx){
  const root=document.documentElement;
- const sizePetals=()=>el.querySelectorAll('.hy-fall i').forEach(node=>{
-   const seconds=(innerHeight+40)/Number(node.style.getPropertyValue('--speed'));
-   node.style.setProperty('--fall',seconds+'s');
-   node.style.setProperty('--phase',-seconds*Number(node.style.getPropertyValue('--offset'))+'s');
- });
- sizePetals();
+ petals(el.querySelector('.hy-fall'),ctx);
 
  const buttons=el.querySelectorAll('.hy-colors button');
  buttons.forEach((button,i)=>button.onclick=()=>{
@@ -96,7 +155,7 @@ export default defineTheme({
  <div class="hy-note">${c.data.privateNote||c.texts?.letter||'Trân trọng kính mời bạn đến chung vui cùng hai gia đình trong ngày thành hôn của chúng mình.'}</div>
  ${renderFamilies(c,'hy')}
  <div class="hy-margins" aria-hidden="true"><svg viewBox="0 0 280 620">${vine(133,586,-13,23)}${vine(136,584,39,8)}</svg><svg viewBox="0 0 280 620">${vine(168,598,14,24)}${vine(168,587,-29,9)}</svg></div>
- <div class="hy-fall" aria-hidden="true">${range(14).map(i=>html`<i style="left:${(i*41+7)%100}%;--size:${6+i*5%7}px;--drift:${18+i*13%27}px;--offset:${((i*37+11)%100)/100};--speed:${7.2+(i*7%12)}"></i>`)}</div>
+ <canvas class="hy-fall" aria-hidden="true"></canvas>
  <aside class="hy-colors"><output></output>Màu ${topics.map(t=>html`<button type="button" title="${t.name}" aria-label="${t.name}" aria-pressed="${t.id===(c.topic?.id||'rose')?'true':'false'}" style="background:${t.swatch[1]}"></button>`)}</aside>`,mount},
  {id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>!!date(c),render:c=>html`${heading('Ngày cưới','Save the Date')}
  <div class="hy-month">${new Intl.DateTimeFormat('en',{month:'long'}).format(new Date(2020,date(c).mo-1,1))}</div>

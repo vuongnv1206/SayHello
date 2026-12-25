@@ -1,5 +1,9 @@
 # M01 · VOWS
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Xitie case 2](https://xitie.co/demo/?case=2&to=An), Chrome 390 × 844. Tại dấu cuối, khóa góc ngẫu nhiên −5° và lấy lúc xác nhận giữ làm mốc 0. Đối chiếu 34 mốc 0–550 ms ở 60 Hz. Ma trận 2D và độ mờ trùng ở từng mốc. Dấu thu từ 2,1 qua 0,94 lúc 62% rồi về 1. Lời cảm ơn hiện sau 250 ms, dịch 6 px trong 700 ms. Chạm ngắn dưới 250 ms nhắc giữ. Giữ họa tiết của bản Việt và nội dung theo tên khách. Chưa đo từng mảnh giấy ngẫu nhiên.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Đã cuộn [case 2](https://xitie.co/demo/?case=2&to=An) và bản Việt từ bìa đến dấu cuối ở 390 px. Theo render.js và WK.press, giữ 750 ms, vòng tiến độ chạy quanh dấu, nhả sớm hủy, góc −9° đến −1°, 12 mảnh giấy khi in. Chrome 320/390/1440 xác nhận hủy ở 350 ms, giữ đủ hiện tên khách và hoa đã chọn. Giữ hoa của bản Việt và bố cục theo dữ liệu, không đồng nhất số trang, độ dài lời nhắn hoặc hình con dấu với nguồn.

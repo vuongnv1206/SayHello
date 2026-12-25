@@ -11,7 +11,8 @@ Chủ dự án yêu cầu bám nguồn từ bìa tới cuối, làm trọn từn
 - [Stitch](../packages/themes/stitch/README.md) · lịch, album, cào thư. [Exhibit](../packages/themes/exhibit/README.md) · Three.js WebGL, vé, ký tại chỗ và treo chữ ký cạnh ảnh. [Botanical](../packages/themes/botanical-pressed-wildflower/README.md) · quỹ đạo phong bì và thiệp.
 - [Hiyori B](../packages/themes/hiyori-b/README.md) · cánh hoa và nhịp chữ. [Heritage](../packages/themes/heritage/README.md) · hiện từng đoạn và đếm ngược. [VOWS](../packages/themes/vows/README.md) · đóng dấu cuối.
 - Đã kiểm tra Chrome cảm ứng giả lập 320/390/1440 và lite, giảm chuyển động ở 390 trên sáu mẫu. Không tràn ngang, không bật nhầm hộp thoại khi mở. Node 24 đồng bộ, 350 kiểm thử, lint, typecheck và build đạt.
-- Còn đo sai số nếp vải Exhibit, so khung giữa các đoạn chưa đo, thử Safari iOS và Zalo thật. Chưa duyệt bước ⑥ hoặc phát hành.
+- Lượt đo tiếp theo ngày 25/12/2026 đã sửa cả sáu. Xem mục **Đối chiếu từng khung** đầu README từng mẫu. Stitch dùng mũi SVG và nút chỉ, Exhibit so 79 khung lưới 3D, Botanical đo cả nắp lẫn thiệp, Hiyori B dùng Canvas 2D, Heritage đợi cửa và vẽ nét cuối, VOWS đóng dấu 550 ms. Không suy từ sai số một thuộc tính ra độ giống toàn trang.
+- Tiếp tục ở sáu mẫu này. Cần kiểm thêm thao tác kéo tự do và hậu kỳ ánh sáng Exhibit, chiều sâu nắp Botanical, các đoạn cuộn với dữ liệu Việt dài, Safari iOS và Zalo thật. Chưa duyệt bước ⑥ hoặc phát hành.
 
 ### 25/12/2026 · Đối chiếu sáu mẫu đã dựng
 

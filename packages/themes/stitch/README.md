@@ -1,5 +1,11 @@
 # M13 · Stitch · 25/12/2026
 
+## Đối chiếu từng khung · 25/12/2026
+
+[Xitie Stitch](https://xitie.co/demo/stitch/?to=An), Chrome 390 × 844. Tên An dùng cùng phông hệ thống, lấy mẫu ô 8 × 8 trên canvas rồi dựng mũi chéo SVG theo hàng. Đối chiếu tọa độ trong viewBox của cả 208 mũi đều khớp. Mũi mới thu từ 1,7 về 1 trong 280 ms, độ mờ và ma trận khớp 18 mốc. Kim dừng ở mũi vừa khâu. Thả trước 1,8 giây sẽ tháo chỉ.
+
+Đo từ khi thêu xong, dùng Web Animations tua hai bản 0–1900 ms mỗi 1/60 giây. Nút, vòng và đuôi chỉ có độ mờ, ma trận cục bộ trùng cả 115 mốc. Nút xoay quanh (5,12), độ phóng 0 → 3,6 → 2,6. Giữ tên Việt dài hơn giới hạn sáu ký tự của nguồn và khung riêng. Tọa độ mũi phụ thuộc phông trên máy. Các ghi chú về dấu tim bên dưới là bản cũ.
+
 ## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
 
 Đối chiếu nguồn ?to=An và bản Việt ?k=An từ kéo chỉ qua chuyện, album, ngày, trang phục, địa điểm, cào, hồi âm, thêu và hộp kim. Bổ sung giữ 550 ms lật nhãn ngày, hai mặt đổi ở 300 ms rồi hoàn tất sau 600 ms. Trình duyệt Chrome 320, 390, 1440 đã thử giữ 590 ms rồi Enter lật về, mở và đóng ảnh, có 8 ảnh và các ô hồi âm. Chỉnh khung ảnh và chữ thêu, cho lịch nhận hiệu ứng khi vào vùng nhìn thấy. Trên desktop album lặp nhóm sáu ảnh, xử lý riêng đuôi lẻ.
