@@ -2,18 +2,17 @@
 
 Standard tạm thời. Mã công khai `hiyori-a`. [Nguồn](https://wedding.knittinghiyori.com/a/?photo) · [Bố cục](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Đường dẫn thử `/demo/hiyori-a/`.
 
-## Cơ chế và mỹ thuật
+## Đối chiếu bản có ảnh
 
-[nguồn] HTML, CSS và JS nội tuyến. Phong bì rộng min(320px, 84vw), lơ lửng 3,2 giây. Dấu thu trong 450 ms. Nắp trước co trục Y ở 250 ms, mặt sau mở ở 630 ms, mỗi mặt 380 ms. Thư lên 96 px từ 750 ms trong một giây. Bìa tan từ 1650 ms, gỡ ở 3000 ms. Khung ảnh nguồn 200 × 394.
+[nguồn] Chốt `/a/?photo`. Đọc HTML, CSS, SVG và JS nội tuyến, `assets/invite-gallery.js` và DOM sau khi bấm `#env`. Dùng Source Inspector và Chromium ở 320 × 568, 390 × 844, 1440 × 900. Cột thiệp tối đa 480 px. Desktop có hai nhánh hoa 260 × 560 px cố định. Chữ Anh Caveat, chữ chính LXGW WenKai TC, thêm Season cho glyph thiếu. Bản Việt co chữ theo độ dài tên và giữ chiều cao hàng tên.
 
-[bản Việt] Caveat cho lời chào và chữ Anh, LXGW WenKai TC với Season dự phòng. Giữ vùng tên cao 48–66 px, giảm cỡ theo độ dài tên Việt. Ảnh dọc trong vòm 200 × 394 trên hệ 400 × 512, ảnh ngang dùng contain. Hoa SVG riêng, mây và cánh hoa CSS trong vùng đầu. Chưa có bộ đổi màu và chuyển động canvas toàn trang của nguồn.
+- **Phong bì.** Rộng tối đa 320 px, nhịp nổi 3,2 giây, lời nhắc 2 giây. Tính từ chạm, dấu thu trong 450 ms, nắp trước và sau gập từ 250/630 ms trong 380 ms, giấy lên 96 px từ 750 ms. Bìa tan từ 1650 ms, cảnh đầu chạy từ 1850 ms, gỡ bìa tại 3000 ms. Bỏ qua vào thẳng.
+- **Vòm và nền.** Ảnh 200 × 394 trong hệ 400 × 512, nét vòm 1,4 giây, ảnh trễ 400 ms, tên trễ 300 ms rồi cách 80 ms. Dùng getPointAtLength trên đường cong, lá theo tiếp tuyến bước 11/13 đơn vị, hạt giống cố định. Canvas 10 hoặc 16 cánh, rơi theo thời gian thực, tạm dừng khi tab ẩn, tắt ✦ hoặc bản nhẹ. Mây cuộn theo hệ số 0,22 và 0,35.
+- **Thân thiệp.** Theo dõi phần vào màn hình với ngưỡng 0,15 và lề dưới −8%. Dịch 18 px trong một giây, lệch 90 ms. Vòng hoa chữ đầu, lịch và đếm ngược, đường chuyện dọc, album, lịch trình so le, trang phục, lưu ý, địa điểm, bưu thiếp hồi âm, lời cảm ơn. Album dùng CSS snap và ngưỡng 60%, dừng ở hai đầu. Giữ trình xem ảnh, chỉ đường, lịch, biểu mẫu, lưu bút và quà theo hợp đồng của engine.
+- **Dữ liệu.** Lịch trình, lưu ý, trang phục và hạn trả lời đi qua parseInvitationInput và buildInviteData. Không lấy nội dung mẫu khi trường của khách trống. Bảy màu xem thử chỉ có trên trang demo độc lập. Khách vẫn có một chủ đề mặc định.
 
-## Kiểm chứng
+## Kiểm chứng và khác biệt
 
-[đo] Chạm phong bì tại t=0, so thêm ở 1100, 2300 và 4800 ms. Bắt đầu vẽ vòm từ 1850 ms cộng trễ từng nét, tên bật cách nhau 80 ms. 390 px, hàng tên bắt đầu y=104 ở cả hai, cao 60 px nguồn và 59 px bản Việt. Ảnh Việt x=98, y=254, 195 × 384. 1440 px, hàng tên y=144/145, cao 66 px. Khác nét vẽ và độ đậm màu chữ.
+[đo] So trước chạm, 1100, 2300 và 4800 ms, sau đó cuộn qua các phần. Khung đầu nguồn và Việt cao lần lượt 589/589, 690/689, 812/810 px. Không tràn trang ở ba khổ. Kiểm tra chuyển ảnh bằng vuốt mô phỏng và nút, mở lớn, Escape, đổi màu, ✦, mở thẳng, lite và reduced motion. Kiểm thử dữ liệu 0/1/3/8/15 ảnh, mỗi đường dẫn khách xuất hiện một lần. Khi chỉ có album, ảnh đầu dùng làm ảnh chính.
 
-[đo] Đối chiếu nguồn và bản Việt trong Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Kiểm tra chiều ngang trang, bìa, nội dung mở và tám ảnh album riêng. Ảnh minh họa từ kho dự án chỉ dùng cho demo. Khi không có ảnh đầu, theme giữ tên và thông tin lễ.
-
-[đo] Mở ảnh đầu album tại 390 px, chuyển sang ảnh kế bằng phím mũi tên, thấy bộ đếm 3 / 10 gồm cả ảnh đầu và ảnh kết, đóng bằng Escape. Có hai liên kết chỉ đường ngoài và biểu mẫu hồi âm. Không gửi phản hồi.
-
-Chưa đo sai lệch xuyên suốt từng khung, chưa kiểm lại lưu qua trình tạo, phản hồi tài khoản thật, Safari iOS và Zalo trên thiết bị. Chờ chủ dự án xem, chưa duyệt phát hành.
+[Khác nguồn] Hoa, huy hiệu và nhà vẽ riêng, màu chữ đậm hơn để đọc rõ. Ảnh thật theo dữ liệu, ảnh ngang giữ trọn trong vòm. Demo dùng tranh có sẵn của dự án. Bảng màu thu gọn trên màn nhỏ để tránh lối tắt. Story tiếng Việt dài hơn, hai địa điểm, RSVP trực tiếp và lưu bút làm thay đổi chiều cao. Ảnh kết hiện giữa hai nhánh hoa nếu đã chọn. Chưa thử Safari iOS/Zalo máy thật hoặc gửi RSVP thật. Chờ chủ dự án duyệt.

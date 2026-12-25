@@ -227,3 +227,11 @@ for(const [theme,hero,thanks] of [
   release(theme,'lich-ban',theme.tagline,sample.images);
   Object.assign(STANDARD_DEMOS[theme.id],sample,{music:'',accounts:[],guestGroups:[]});
 }
+
+Object.assign(STANDARD_DEMOS['hiyori-a'],{
+  program:'08:30 | Đón gia đình\n09:00 | Lễ thành hôn\n11:00 | Đón khách\n11:30 | Khai tiệc\n12:30 | Chụp ảnh\n13:30 | Tiễn khách',
+  dressCode:'Những sắc màu dịu nhẹ của mùa xuân',
+  dressColors:['#F6C0D1','#FBE3A8','#BFE3CF','#C9DFF5'],
+  tips:'Gửi xe | Theo biển hướng dẫn tại sảnh\nChụp ảnh | Cùng lưu lại khoảnh khắc đẹp\nThực đơn | Báo trước nếu bạn ăn chay\nĐi cùng | Ghi số khách khi hồi âm',
+  deadline:'Mong bạn hồi âm trước 10.04.2027',
+});

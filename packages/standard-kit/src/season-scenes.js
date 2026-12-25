@@ -41,7 +41,7 @@ export function openScene(el,c,ms){
 }
 
 // The theme supplies the artwork, opening and reading order. Keep the data contract here.
-export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mark,step=90}){
+export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mark,step=90,autoReveal=true}){
   const [paper,accent,ink]=colors;
   return defineTheme({
     id,name,tagline,fonts,version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',
@@ -57,7 +57,7 @@ export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mar
         else button.onclick=start;
       }}]:[]),
       {id:'doi-uyen-uong',label:'Ngày cưới',render:hero,
-        motion:{standard(el,c){reveal(c,'#chuyen article,.ss-end,#cam-on h2',{step})}}},
+        motion:{standard(el,c){if(autoReveal)reveal(c,'#chuyen article,.ss-end,#cam-on h2',{step})}}},
       ...sections(scenes(mark)),
     ],
   });

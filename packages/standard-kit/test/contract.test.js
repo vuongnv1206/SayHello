@@ -255,3 +255,27 @@ test('Nhóm thiệp giấy có nguồn giữ một bảng màu và không đưa 
     }
   }
 });
+
+test('Hiyori A · ảnh khách chỉ xuất hiện một lần và không lẫn lịch trình mẫu', () => {
+  const demo=STANDARD_DEMOS['hiyori-a'];
+  const {value}=parseInvitationInput({
+    theme:'hiyori-a',slug:'hoa-thang-tu',groom:'Huy',bride:'An',
+    events:[{title:'Tiệc cưới',date:'2027-04-20T18:00',venue:'Sảnh Lan'}],
+    vows:{program:'18:00 | Đón bạn',tips:'Gửi xe | Tầng B1',dressCode:'Xanh lá'}
+  });
+  const data=buildInviteData(demo,value.content,'hoa-thang-tu');
+  const empty=renderDocument(STANDARD_THEMES['hiyori-a'],buildInviteData(demo,{...value.content,vows:undefined},'hoa-thang-tu'));
+  assert.doesNotMatch(empty,/id="luu-y"|id="album"|class="ha-arch"|class="ss-end"|10\.04\.2027/);
+  for(const n of [0,1,3,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
+    const doc=renderDocument(STANDARD_THEMES['hiyori-a'],{...data,images:{personal:true,album}});
+    assert.match(doc,/Đón bạn/);
+    assert.match(doc,/Tầng B1/);
+    assert.match(doc,/Xanh lá/);
+    assert.doesNotMatch(doc,/Tiễn khách|Những sắc màu dịu nhẹ|10\.04\.2027/);
+    assert.equal(doc.includes('class="ha-arch"'),n>0);
+    assert.equal(doc.includes('id="album"'),n>1);
+    for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
+    for(const src of [demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
+  }
+});
