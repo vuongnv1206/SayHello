@@ -1,5 +1,11 @@
 # Exhibit · M14
 
+## Lưới khi giữ và thả vải
+
+[nguồn] Case 2, `wedding-exhibit/scene.js`, `shared/stage3d.js` và hàm fit trong HTML. Khớp khung tranh và chiều cao vùng dựng theo vé và sàn. Trên mobile, tính đường sàn từ đáy tranh cộng khoảng vé 161,6 px, cộng 121,6 px cho sàn rồi giới hạn vùng dựng ở 120% màn hình. Đây là cách quy đổi bố cục demo, vẫn cho tên Việt làm cao phần đầu. Điểm kéo theo ngón tay qua từng bước ràng buộc. Độ nhấc tiếp tục tiến tới đích trong lúc giữ, hằng số 60 ms. Tích lũy giây thay vì mili giây để khớp thứ tự bước 90 Hz.
+
+[đo] Chromium WebGL với SwiftShader, kéo rồi thả ở 320/390/1440. Kích thước tranh Việt lần lượt 240 × 320, 335,63 × 447,45 và 492 × 656 px. Vùng dựng cao 681,59 / 871,92 / 900 px so với 681,59 / 872,20 / 900 px của nguồn. So riêng bộ giải ở 390 px bằng cùng khung và sàn, chọn từ (195,352) đến (223,440), giữ 300 ms với tiến độ 0,45, 18 khung 60 Hz. Khoảng cách lớn nhất trên 1.575 đỉnh quy đổi về mặt tường là 0,07 px khi giữ và xấp xỉ 0,01 px hoặc thấp hơn tại 200/500/800/1100 ms sau thả (làm tròn hai chữ số). Không suy rộng sang ánh sáng, gió ngẫu nhiên, tốc độ máy hay thao tác tay tự do.
+
 ## Đối chiếu từng khung · 25/12/2026
 
 [Exhibit case 2](https://xitie.co/demo/exhibit/?case=2&to=An), Chrome 390 × 844. Dùng seek của scene công khai, lấy mảng position mỗi 1/60 s từ 16,67 đến 1316,67 ms. Sau đó lưới bị ẩn. Đối chiếu 79 × 1.575 bộ tọa độ, khoảng cách Euclid quy đổi sang px ở mặt tường bằng camera 28°, vùng dựng nguồn cao 872 px. Dùng cùng khung 335,59 × 447,45 và đường sàn y=750,31 để tách sai số thuật toán khỏi bố cục.

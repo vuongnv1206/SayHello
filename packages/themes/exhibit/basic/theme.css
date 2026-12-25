@@ -13,7 +13,7 @@
 .ex-hour{display:block}
 /* Tấm phủ nằm trên chính khung ảnh của lời mời. */
 .theme-exhibit #loi-moi,.ex-wall{
-  --label:clamp(106px,16.74svh,142px);
+  --label:141.28125px;
   --width:clamp(min(240px,100vw - 54.4px),min(100vw - 54.4px,(100svh - 390.4px)*.75),416px);
   --work:calc(var(--width)*4/3);
 }
@@ -134,10 +134,10 @@ html:has(.ex-reply[open]){overflow:hidden}
 .ex-shortcuts{z-index:2}
 @media(min-width:960px) and (min-height:560px){
   .theme-exhibit #loi-moi{
-    --work:min(73svh,44vw,900px);
+    --work:clamp(384px,100svh - max(89.6px,10svh) - 147.2px,min(656px,56vw));
     --width:calc(var(--work)*.75);
     display:grid;grid-template-columns:1fr var(--width) 1fr;
-    grid-template-rows:minmax(90svh,auto) auto;padding:0;
+    grid-template-rows:minmax(calc(100svh - max(89.6px,10svh)),auto) auto;padding:0;
     background:linear-gradient(#fcfbf8,#ece9e3 90%,#e2ded6)
   }
   .ex-heading{grid-column:1;grid-row:1;align-self:start;min-height:0;padding:8svh 3vw 24px 6vw}

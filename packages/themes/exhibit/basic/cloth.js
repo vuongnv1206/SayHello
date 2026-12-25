@@ -32,10 +32,9 @@ function fabric(geometry,rect,wall,floorY){
   }
   previous.set(xyz);
   const pinned=stride*3;
-  let grab=-1,base,anchor;
+  let grab=-1,base,anchor,dxFinger=0,dyFinger=0,lift=0;
   function step(){
     for(let k=pinned;k<xyz.length;k+=3){
-      if(k===grab)continue;
       for(let axis=k;axis<k+3;axis++){
         const now=xyz[axis];
         xyz[axis]+=(now-previous[axis])*.982;
@@ -45,6 +44,11 @@ function fabric(geometry,rect,wall,floorY){
     }
     // Relax stretch, diagonal shear and two-edge bend constraints separately.
     for(let pass=0;pass<7;pass++){
+      if(grab>=0){
+        xyz[grab]=base[0]+.9*dxFinger;
+        xyz[grab+1]=base[1]-.9*dyFinger;
+        xyz[grab+2]=base[2]+unit*(.05+.2*clamp(lift*2.2));
+      }
       for(let n=0;n<links.length;n+=4){
         const a=links[n],b=links[n+1],rest=links[n+2],stiff=links[n+3];
         const ax=xyz[b]-xyz[a],ay=xyz[b+1]-xyz[a+1],az=xyz[b+2]-xyz[a+2];
@@ -68,9 +72,19 @@ function fabric(geometry,rect,wall,floorY){
   for(let i=0;i<70;i++)step();
   previous.set(xyz);
   const rest=xyz.slice();
-  let start;
+  let start,elapsed=0;
   return {
-    step,
+    advance(progress,dt){
+      lift+=(progress-lift)*(1-Math.exp(-dt/.06));
+      elapsed+=dt;
+      let steps=0;
+      while(elapsed>=1/90&&steps<4){
+        step();
+        elapsed-=1/90;
+        steps++;
+      }
+      if(steps===4)elapsed=0;
+    },
     gust(time){
       if(grab>=0)return;
       const force=unit*.00042*.06*Math.max(0,Math.sin(time*1.25-1.2))**6;
@@ -90,13 +104,10 @@ function fabric(geometry,rect,wall,floorY){
       base=xyz.slice(grab,grab+3);
       this.move(x,y);
     },
-    move(x,y,progress=0){
+    move(x,y){
       if(grab<0)return;
-      const dx=x-anchor[0],dy=y-anchor[1];
-      xyz[grab]=base[0]+.9*dx;
-      xyz[grab+1]=base[1]-.9*dy;
-      xyz[grab+2]=base[2]+unit*(.05+.2*clamp(progress*2.2));
-      previous.set(xyz.subarray(grab,grab+3),grab);
+      dxFinger=x-anchor[0];
+      dyFinger=y-anchor[1];
     },
     release(){grab=-1;},
     drop(t){
@@ -171,11 +182,16 @@ export function mountCloth(T,host,cover,onLost,pull){
   view.className='ex-webgl';
   view.setAttribute('aria-hidden','true');
   const events=new AbortController();
-  let mesh,frame,closed=false,played,last=performance.now(),elapsed=0;
+  let mesh,frame,closed=false,played,last=performance.now();
   function resize(){
-    const wall=host.getBoundingClientRect(),box=cover.getBoundingClientRect();
-    if(!wall.height||!box.width||played!==undefined)return;
-    const {width:w,height:h}=wall;
+    const bounds=host.getBoundingClientRect(),art=cover.getBoundingClientRect();
+    if(!bounds.height||!art.width||played!==undefined)return;
+    const box={left:art.left-bounds.left,top:art.top-bounds.top,width:art.width,height:art.height};
+    // The Xitie mobile stage includes the ticket and floor below the frame.
+    const w=bounds.width,desktop=matchMedia('(min-width:960px) and (min-height:560px)').matches;
+    const floor=desktop?bounds.height-Math.max(89.6,bounds.height*.1):box.top+box.height+161.6;
+    const h=desktop?bounds.height:Math.min(bounds.height*1.2,Math.max(bounds.height,floor+121.6));
+    view.style.height=h+'px';
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
     renderer.setSize(w,h,false);
     camera.position.z=h*focal;
@@ -192,7 +208,7 @@ export function mountCloth(T,host,cover,onLost,pull){
     Object.assign(lamp.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.1*unit,far:8*unit});
     lamp.shadow.camera.updateProjectionMatrix();
     shadow.scale.set(w,h,1);
-    mesh=fabric(cloth.geometry,box,wall,-.4*h);
+    mesh=fabric(cloth.geometry,box,{width:w,height:h},h/2-floor);
   }
   function dispose(){
     if(closed)return;
@@ -220,8 +236,7 @@ export function mountCloth(T,host,cover,onLost,pull){
         cloth.material.opacity=1-smooth((t-.86)/.44);
         shadow.material.opacity=.3*(1-smooth((t-.5)/.45));
       }else{
-        elapsed=Math.min(elapsed+now-last,4000/90);
-        while(elapsed>=1000/90){mesh.step();elapsed-=1000/90;}
+        mesh.advance(pull.value,Math.max(0,Math.min(.05,(now-last)/1000)));
         mesh.gust((now-epoch)/1000);
       }
       last=now;
@@ -234,8 +249,13 @@ export function mountCloth(T,host,cover,onLost,pull){
   try{
     resize();
     const listen=(node,type,fn)=>node.addEventListener(type,fn,{signal:events.signal});
-    listen(host,'pointerdown',e=>{if(e.isPrimary&&e.button===0)mesh.hold(e.clientX,e.clientY);});
-    listen(host,'pointermove',e=>{if(e.isPrimary)mesh.move(e.clientX,e.clientY,pull.value);});
+    let origin;
+    listen(host,'pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      origin=host.getBoundingClientRect();
+      mesh.hold(e.clientX-origin.left,e.clientY-origin.top);
+    });
+    listen(host,'pointermove',e=>{if(e.isPrimary&&origin)mesh.move(e.clientX-origin.left,e.clientY-origin.top);});
     for(const type of ['pointerup','lostpointercapture','pointercancel'])listen(host,type,()=>mesh.release());
     listen(view,'webglcontextlost',fail);
     listen(window,'pagehide',e=>{if(!e.persisted)dispose();});

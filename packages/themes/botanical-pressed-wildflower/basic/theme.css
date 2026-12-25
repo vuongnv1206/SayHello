@@ -5,3 +5,15 @@
 .theme-botanical-pressed-wildflower .bf-note-card .bf-divider:before{display:none}
 .theme-botanical-pressed-wildflower .bf-details-box{border-radius:0;border-left:3px solid #66745c}
 .theme-botanical-pressed-wildflower .bf-hero-wrap img{border-color:#66745c38}
+.bf-silk .bf-sprig{width:30%;height:76%;left:35%;top:5%;filter:brightness(0) invert(1);opacity:.77}
+.bf-silk::after{content:"";position:absolute;inset:0;background:linear-gradient(#303a261c,transparent 18%),var(--grain)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-invitation>.bf-sprig{
+    transform-origin:50% 95%;animation:bf-press-leaf .78s 1.6s ease-out both
+  }
+}
+@keyframes bf-press-leaf{
+  from{filter:drop-shadow(3px 6px 3px #42452e4d);rotate:1.6deg}
+  65%{rotate:-.45deg}
+  to{filter:drop-shadow(0 0 0 transparent);rotate:0deg}
+}

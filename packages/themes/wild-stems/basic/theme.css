@@ -9,6 +9,21 @@
 .bf-names i{font:italic .85em var(--sh-font-display);margin:2cqw auto}
 .bf-silk{background-color:#fcfaf6}
 .bf-silk svg{width:100%;height:100%;left:0;top:0;transform:rotateX(180deg)}
+.bf-silk{background-image:var(--grain),linear-gradient(#dad8cc55,transparent 12%)}
+.ws-border>g{transform-box:fill-box;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .bf-playing .ws-border>g{
+    animation:ws-settle .62s ease-out 1.55s both
+  }
+  html:not([data-motion=lite],[data-fx=off]) .bf-playing .ws-border>g:nth-child(even){
+    --ws-angle:-4deg;animation-delay:1.72s
+  }
+}
+@keyframes ws-settle{
+  from{rotate:var(--ws-angle,4deg);opacity:.72}
+  58%{rotate:calc(var(--ws-angle,4deg) * -.33);opacity:1}
+  to{rotate:0deg;opacity:1}
+}
 
 .bf-medallion{background-color:#eee6e9}
 /* M22 Hoa Dại — nét vải lanh, khung thẻ mảnh dịu và bảng màu mận – xô thơm */

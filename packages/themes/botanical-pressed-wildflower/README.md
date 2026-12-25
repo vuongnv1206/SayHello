@@ -1,5 +1,11 @@
 # Botanical Pressed Wildflower · M21
 
+## Đường gấp và lớp lót sau khi mở
+
+[nguồn] Preview 48839, iframe composition, CSS .scenario và transform của các mặt .scene. Khôi phục phối cảnh theo chiều cao, dùng quỹ đạo phóng gần trên desktop. Đưa đường gấp từ 130% chiều cao thẻ về 109% trên điện thoại và 120% trên desktop. Kéo lớp lót xanh qua nếp gấp. Bản Việt thêm bóng dưới nếp giấy, nhánh hoa trắng trên lót và chuyển động ép nhánh hoa xuống thẻ khi hết xoay. Tắt ✦ giữ thao tác mở nhưng bỏ nhịp ép.
+
+[đo] Chrome 390 px, lấy mốc khi thẻ nguồn bắt đầu nằm ngang. Khung xem của nguồn và trang Việt cao khác nhau nên so theo mép trên thẻ khi dừng. Tại 1.200 ms, thẻ nguồn 390 × 278 px, thấp hơn vị trí cuối 233 px. Bản Việt 390 × 278 px, thấp hơn 234 px. Tại 1.500 ms lần lượt 447 × 324 và 445 × 323 px. Đã thử mở, bỏ qua, phát lại và hộp hồi âm trên bản Việt. Chưa đo trên Safari iOS hoặc Zalo.
+
 ## Đối chiếu từng khung · 25/12/2026
 
 [Preview 48839](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839), iframe 390 × 687. Dùng lại bản ghi transform và hình chữ nhật cùng khung nguồn. Tua CSS theo 194 dấu thời gian 440–2392 ms, từ lúc thiệp hiện. Sai lệch tối đa trước → sau theo x 8,56 → 1,95 px, y 26,69 → 4,73 px, rộng 18,10 → 4,89 px, cao 27,20 → 7,86 px, góc 3,66° → 1,02° (làm tròn lên ở số sau). Tại 1200 ms, bản Việt x=0 y=322 rộng 390 cao 278. Tấm thiệp còn đi xuống tới khoảng 1300 ms rồi mới đi lên.

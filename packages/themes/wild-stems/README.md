@@ -1,5 +1,11 @@
 # Wild Stems · M22
 
+## Nếp thư và hoa ở viền
+
+[nguồn] Preview 76411 trong iframe composition. Đọc CSS .scenario và ghi transform các mặt .scene từ khi tờ thiệp nằm ngang. Dùng phối cảnh theo chiều cao, đồng bộ đường gấp với Botanical, đưa lót trắng xuống bên trong túi xanh nhạt. Bản Việt thêm nhịp lắng của hai nhóm cành hoa xen kẽ từ 1,55 và 1,72 giây. Tắt ✦, lite hoặc giảm chuyển động sẽ bỏ nhịp hoa.
+
+[đo] Chrome 390 px, lấy mép trên thẻ khi dừng làm chuẩn vì iframe thấp hơn trang thiệp. Tại 1.200 ms, thẻ nguồn 389 × 278 px, hạ 233 px, bản Việt 390 × 278 px, hạ 234 px. Gần điểm xoay 1.500 ms nguồn còn 439 × 313 px, bản Việt đã bắt đầu xoay ở 445 × 323 px. Giữ chung nhịp mở để hai mẫu dùng cùng cơ chế. Đã thử mở, bỏ qua, phát lại và hộp hồi âm. Chưa đo trên Safari iOS hoặc Zalo.
+
 Mã công khai `wild-stems`. Hạng kỹ thuật tạm `basic`; dùng chung nền giấy và nghi thức phong bì từ [paper-invitation.js](../../standard-kit/src/paper-invitation.js). [Mã](basic/theme.js) · [CSS](basic/theme.css).
 
 [Nguồn · Paperless Post variant 76411](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) · [Quy trình Source-First](../../../docs/THEMES.md) · [Tiến độ](../../../docs/STATUS.md)
@@ -11,7 +17,7 @@ Mã công khai `wild-stems`. Hạng kỹ thuật tạm `basic`; dùng chung nề
 | Lớp | Nguồn và bản Việt |
 |---|---|
 | Cơ chế | [nguồn] Preview người nhận của Paperless Post có các mặt giấy xếp trong `.scenario` và `.scene`, nút phát lại. Bản Việt chờ chạm để mở, dùng cùng tờ thiệp cho hoạt cảnh và trạng thái đọc, có Bỏ qua. |
-| Chuyển động | [nguồn] CSS công khai đặt phối cảnh 100vh và tâm mặt giấy 50% 50%. [đo] Nắp mở, túi hạ xuống, thiệp nằm ngang rồi xoay đứng. Dùng lại keyframe trong standard-kit, phối cảnh 1500px, nắp xoay ở mép trên, các lớp chạy đồng thời 2400 ms, kết thúc sau 2450 ms. Đây là thông số triển khai. Chưa xác nhận thư viện điều khiển và easing gốc. |
+| Chuyển động | [nguồn] CSS công khai đặt phối cảnh 100vh và tâm mặt giấy 50% 50%. [đo] Nắp mở, túi hạ xuống, thiệp nằm ngang rồi xoay đứng. Bản Việt dùng keyframe trong standard-kit, phối cảnh 100svh, nắp xoay ở mép trên, các lớp chạy đồng thời 2400 ms, kết thúc sau 2450 ms. Chưa xác nhận thư viện điều khiển và easing gốc. |
 | Chất liệu | [đo] Nền lanh, giấy trắng, hoa nhỏ rải ở lề, tên giữa giấy. Túi xanh nhạt và lót in nhành hoa lặp lại thay phong bì xám. Dời nhành hoa ở hai bên ra ngoài vùng tên. SVG và CSS trong mẫu do dự án dựng. Không nhập tranh, ảnh nền hay mã của nhà cung cấp. Vân, bóng và nét vẽ chỉ gần đúng. |
 | Bố cục | [đo] Nguồn đặt hai lựa chọn dự tiệc gần đầu, tiếp theo có lời mời, ngày, địa chỉ, quà và lưu trú. Bản Việt có lối tắt thông tin nhanh, hai lựa chọn mở form, lịch và bản đồ theo sự kiện. Ảnh đôi, album, hồi âm, lời chúc và kết phụ thuộc dữ liệu. Không đưa tên khách hay nội dung mẫu của nguồn sang thiệp thật. |
 | Trang trí | Tắt ✦ vẫn mở và phát lại được. Chế độ nhẹ và giảm chuyển động dùng trạng thái cuối. Không thêm hoa rơi. |
