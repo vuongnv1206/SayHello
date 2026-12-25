@@ -31,4 +31,10 @@ export default paperInvitation({
   id:'wild-stems',name:'Wild Stems',art:stems,liner,
   tagline:'Những nhành hoa nhỏ trên giấy trắng, mở giữa nền vải lanh.',
   topics:[{id:'linen',name:'Hoa dại · Vải lanh',themeColor:'#eeebdf',swatch:['#eeebdf','#867491','#50543e']}],
+  fx:{
+    touch:{mode:'dust',shape:'tron',colors:['#89749b','#cb9187','#758050']},
+    strokeDraw:true,
+    depth:true,
+    closingRitual:{kind:'bloom',label:'Gửi lời chúc hoa nở',hint:'Nhấn giữ để thắp nhành hoa lưu niệm',done:'Nhành hoa dại đã nở rộ cùng lời chúc của bạn.',duration:750},
+  },
 });

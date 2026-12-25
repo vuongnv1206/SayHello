@@ -320,3 +320,28 @@
   .bf-tile.is-lead img{aspect-ratio:4/3}
 }
 @media(prefers-reduced-motion:reduce){.bf-tile img{transition:none}}
+
+/* Shared scratch-note & hold-ritual styles (respects reduced motion / fx-off) */
+.bf-scratch-box{overflow:hidden}
+.bf-scratch-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2;border-radius:inherit}
+.bf-scratch-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;padding:20px}
+.bf-scratch-label{font:italic 21px/1.3 var(--sh-font-display);color:#464d3e;text-align:center}
+.bf-scratch-btn{pointer-events:auto;padding:8px 20px;border:1px solid var(--sh-accent);background:#fffdf9f2;color:var(--sh-ink);font-size:14px;cursor:pointer}
+.bf-scratch-box.is-open .bf-scratch-cv,.bf-scratch-box.is-open .bf-scratch-ui{opacity:0;pointer-events:none;transition:opacity .45s ease}
+.bf-ritual{margin:28px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bf-hold-btn{position:relative;width:72px;height:72px;border-radius:50%;border:0;background:transparent;color:var(--sh-accent);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
+.bf-hold-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.bf-hold-track{fill:none;stroke:currentColor;stroke-opacity:.24;stroke-width:2}
+.bf-hold-prog{fill:none;stroke:currentColor;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s ease}
+.bf-hold-btn.is-holding .bf-hold-prog{stroke-dashoffset:0;transition:stroke-dashoffset var(--hold-ms,650ms) linear}
+.bf-hold-btn.is-done .bf-hold-prog{stroke-dashoffset:0}
+.bf-hold-icon{font-size:28px;line-height:1;transition:transform .45s cubic-bezier(.22,.68,.28,1)}
+.bf-ritual-seal .bf-hold-btn.is-done{background:#66745c;color:#fffdf9;box-shadow:0 8px 20px #4146382c;transform:rotate(-6deg);transition:transform .4s ease,background-color .4s ease}
+.bf-ritual-bloom .bf-hold-btn.is-done{background:#eee6e9;color:#59475f;box-shadow:0 0 0 8px #89749b18;transition:box-shadow .5s ease,background-color .4s ease}
+.bf-ritual-bloom .bf-hold-btn.is-done .bf-hold-icon{transform:scale(1.22) rotate(18deg)}
+.bf-hold-hint{font-size:14px;color:var(--sh-muted);margin:0}
+.bf-hold-done{font:italic 19px/1.4 var(--sh-font-display);color:var(--sh-accent);margin:0;max-width:300px}
+.bf-hold-now{background:none;border:0;color:var(--sh-accent);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:4px 8px}
+@media(prefers-reduced-motion:reduce){
+  .bf-hold-prog,.bf-hold-icon,.bf-scratch-cv{transition:none!important}
+}

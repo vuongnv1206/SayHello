@@ -60,3 +60,41 @@ export function reveal(ctx, targets, { step = 90, away = 80, classes: [WAIT, SHO
   ctx.on('motion', ({ motion }) => { if (motion === 'lite') stop(); });
   if (ctx.opened) start();
 }
+
+// Reusable scroll-triggered SVG stroke drawing (pathLength="1").
+export function strokeDraw(ctx, targets, { duration = 950, rootMargin = '0px 0px -10% 0px' } = {}) {
+  const roots = [...(typeof targets === 'string' ? document.querySelectorAll(targets) : targets)];
+  const shapes = roots.flatMap(el => (el.matches?.('path,line,polyline,circle') ? [el] : [...el.querySelectorAll('path,line,polyline,circle')]));
+  if (!shapes.length) return () => {};
+  const showAll = () => {
+    for (const s of shapes) {
+      s.style.strokeDashoffset = '0';
+      s.classList.add('is-drawn');
+    }
+  };
+  if (ctx?.reduced || ctx?.effectsOff || typeof IntersectionObserver === 'undefined') {
+    showAll();
+    return () => {};
+  }
+  for (const s of shapes) {
+    try { s.setAttribute('pathLength', '1'); } catch {}
+    s.style.strokeDasharray = '1';
+    s.style.strokeDashoffset = '1';
+    s.style.transition = `stroke-dashoffset ${duration}ms cubic-bezier(.22,.68,.28,1)`;
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const s of e.target.querySelectorAll('path,line,polyline,circle')) {
+        s.style.strokeDashoffset = '0';
+        s.classList.add('is-drawn');
+      }
+      if (e.target.matches?.('path,line,polyline,circle')) e.target.style.strokeDashoffset = '0';
+      io.unobserve(e.target);
+    }
+  }, { rootMargin });
+  for (const r of roots) io.observe(r);
+  ctx?.on?.('effects', ({ on }) => { if (!on) showAll(); });
+  ctx?.on?.('motion', ({ motion }) => { if (motion === 'lite') showAll(); });
+  return () => io.disconnect();
+}

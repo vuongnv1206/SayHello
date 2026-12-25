@@ -223,3 +223,45 @@ export function bindScratch(canvas,g,reveal,{threshold=9,brush=0,coverage=0}={})
   canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);rub(e)};
   canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rub(e)};
 }
+
+// Reusable long-press ritual helper (wax seal, bloom, embroidery, star constellation).
+export function bindHoldAction(el, ctx, { duration = 650, onComplete, onStart, onCancel } = {}) {
+  if (!el) return () => {};
+  el.style.setProperty('--hold-ms', `${duration}ms`);
+  let timer = 0, done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    el.classList.remove('is-holding');
+    el.classList.add('is-done');
+    onComplete?.();
+  };
+  const cancel = () => {
+    if (done) return;
+    clearTimeout(timer);
+    el.classList.remove('is-holding');
+    onCancel?.();
+  };
+  const down = e => {
+    if (done || e.button > 0) return;
+    if (ctx?.reduced || ctx?.effectsOff) { finish(); return; }
+    el.classList.add('is-holding');
+    onStart?.();
+    timer = setTimeout(finish, duration);
+  };
+  const key = e => {
+    if (done || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    finish();
+  };
+  el.addEventListener('pointerdown', down);
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.addEventListener(ev, cancel);
+  el.addEventListener('keydown', key);
+  return () => {
+    clearTimeout(timer);
+    el.removeEventListener('pointerdown', down);
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.removeEventListener(ev, cancel);
+    el.removeEventListener('keydown', key);
+  };
+}

@@ -73,6 +73,9 @@ const entries = [
   flower("loi-moi", "Mỹ thuật", "Trang trí thực vật", "Lá thư hoa ép", "Cuộn", "Quan sát hoa vẽ riêng, khoảng thở quanh lời mời và chữ ký.", "art.js"),
   vows("loi-moi", "Kiểu chữ", "Tên đôi cưới", "Tên báo và tiêu đề", "Cuộn", "So sánh vị trí tên trên điện thoại và khung rộng. Chữ lớn tạo phân cấp như bìa báo.", "theme.css"),
   flower("luu-tru", "Thành phần", "Thông tin đi lại", "Gợi ý lưu trú", "Chạm", "Chọn từng nơi lưu trú để đọc thông tin theo nhóm. Hợp với thiệp mời khách từ xa.", "stationery.js"),
+  flower("loi-nhan", "Tương tác", "Cào để đọc", "Giấy can mờ hoa ép", "Cào", "Tấm giấy can phủ bụi lá cào mở lời nhắn (bindScratch 44 px / 55%). Luôn kèm nút Mở ngay.", "paper-invitation.js", "#loi-nhan", 55),
+  flower("cam-on", "Tương tác", "Đóng dấu", "Nghi thức nhấn giữ dùng chung", "Nhấn giữ", "Helper bindHoldAction trong @sayhello/engine: dùng cho dấu lá ép M21 (650 ms), hoa nở M22 (750 ms) và bàn phím Enter.", "paper-invitation.js", "#cam-on", 650),
+  paper("loi-moi", "Mỹ thuật", "Trang trí thực vật", "Vẽ nét SVG khi cuộn", "Cuộn", "Helper strokeDraw trong @sayhello/engine dùng pathLength=\"1\" cho cành hoa tự vẽ khi cuộn (Hiyori B, Wild Stems).", "paper-invitation.js"),
   vows("lich", "Thành phần", "Lịch lễ", "Ngày cưới trên tạp chí", "Cuộn", "Các lễ cùng ngày dùng chung một lịch. Dấu tim gắn ngày cưới với lịch trình bên dưới."),
   exhibit("rsvp", "Thành phần", "Hồi âm", "Phiếu phòng tranh", "Chạm", "Mở phiếu và đổi lựa chọn tham dự để xem trạng thái biểu mẫu."),
 ];
