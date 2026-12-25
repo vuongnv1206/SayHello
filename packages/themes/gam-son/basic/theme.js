@@ -1,6 +1,6 @@
-import {html,br,reveal} from '@sayhello/engine';
+import {html,br} from '@sayhello/engine';
 import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
-import {renderCouplePortraits,renderFamilies} from '../../../standard-kit/src/helpers.js';
+import {redPaperSections} from '../../../standard-kit/src/red-paper.js';
 
 // Two embroidered halves share a single row of stitches across the middle.
 function hoop(){
@@ -42,19 +42,6 @@ function hero(c){
       ${c.has('rsvp')?html`<a href="#rsvp">Hồi âm</a>`:''}
     </nav>`;
 }
-function portraits(c){
-  const {hero,thanks}=pictures(c);
-  const seen=new Set([hero,thanks,...c.album]);
-  const people={};
-  for(const role of ['groom','bride']){
-    const src=c.data.images?.[role]?c.img(role):'';
-    if(src&&!seen.has(src)){people[role]=src;seen.add(src);}
-  }
-  return html`${seam()}<h2>Đôi uyên ương</h2>${renderCouplePortraits(c,people,'gs')}`;
-}
-function lines(value){
-  return (value||'').split('\n').map(row=>row.split('|').map(s=>s.trim()).filter(Boolean)).filter(row=>row.length);
-}
 function closing(c){
   const {thanks}=pictures(c);
   return html`${seam()}<h2>Trăm năm hảo hợp</h2>
@@ -67,19 +54,5 @@ export default seasonTheme({
   fonts:'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600;700&family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;600;700&display=swap',
   colors:['#76151e','#efcb7d','#f9edd8'],mark:seam,hero,
   gate:{id:'brocade-clasp',render:cover,duration:1000},
-  sections:s=>[
-    {...s.invite,mount(el,c){
-      reveal(c,'.gs-seam,.gs-portrait,.ss-fams article,#lich-trinh li,.sh-scene h2:not(#cam-on h2)',{step:75,classes:['gs-wait','gs-visible']});
-    },render:c=>html`${seam()}<h2>Trân trọng kính mời</h2><p class="gs-script">${c.guest()}</p>
-      <p>${br(c.texts.letter||'Đến chung vui cùng chúng mình và hai gia đình trong ngày thành hôn.')}</p>`},
-    {id:'gia-dinh',label:'Hai gia đình',when:c=>!!c.families?.length,render:c=>html`${seam()}<h2>Hai gia đình</h2>${renderFamilies(c,'ss')}`},
-    {id:'doi-minh',label:'Đôi uyên ương',render:portraits},
-    s.story,s.day,{...s.events,when:c=>c.events.length>0},
-    {id:'lich-trinh',label:'Lịch trình',when:c=>!!lines(c.data.program).length,render:c=>html`${seam()}<h2>Lịch trình</h2>
-      <ol>${lines(c.data.program).map(([key,...detail])=>html`<li><strong>${key}</strong>${detail.join(' · ')}</li>`)}</ol>`},
-    s.album,s.note,s.reply,s.gift,s.book,
-    {id:'luu-y',label:'Điều cần biết',when:c=>!!lines(c.data.tips).length,render:c=>html`${seam()}<h2>Điều cần biết</h2>
-      ${lines(c.data.tips).map(([key,...detail])=>detail.length?html`<details><summary>${key}</summary><p>${detail.join(' · ')}</p></details>`:html`<p>${key}</p>`)}`},
-    {...s.end,render:closing}
-  ]
+  sections:s=>redPaperSections(s,seam,closing)
 });

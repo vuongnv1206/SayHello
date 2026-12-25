@@ -154,10 +154,10 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     Array.from({length:8}, (_,i) => ['album-'+(i+1), clean(body.chapters?.['album-'+(i+1)], 60)]).filter(([,v])=>v)
   ) : {};
   const rows = value => typeof value === 'string' ? value.split('\n').map(line=>clean(line,240)).filter(Boolean).slice(0,12).join('\n') : '';
-  const vows = ['vows','gam-son','jardim','lanna','hiyori-a','hiyori-b','exhibit',...paperThemes,'heritage','xitie-chinese','hiyori-winter','stitch','starlit'].includes(body.theme) ? {
+  const vows = ['vows','but-nghien','gam-son','jardim','lanna','hiyori-a','hiyori-b','exhibit',...paperThemes,'heritage','xitie-chinese','hiyori-winter','stitch','starlit'].includes(body.theme) ? {
     ...(paperThemes.includes(body.theme)?{stays:rows(body.vows?.stays),travel:rows(body.vows?.travel)}:{}),
     ...(['exhibit','vows','stitch','starlit',...paperThemes].includes(body.theme)?{contacts:rows(body.vows?.contacts),paperInvite:body.vows?.paperInvite===true}:{}),
-    ...(['gam-son','jardim','lanna','hiyori-a','hiyori-b','exhibit','vows','xitie-chinese','hiyori-winter','heritage','stitch','starlit',...paperThemes].includes(body.theme)?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
+    ...(['but-nghien','gam-son','jardim','lanna','hiyori-a','hiyori-b','exhibit','vows','xitie-chinese','hiyori-winter','heritage','stitch','starlit',...paperThemes].includes(body.theme)?{program:rows(body.vows?.program),tips:rows(body.vows?.tips),deadline:clean(body.vows?.deadline,150)}:{}),
     story: (Array.isArray(body.vows?.story) ? body.vows.story : []).slice(0, 6).map(row=>({
       ...(body.theme==='vows' && Number.isSafeInteger(row?.photo) && row.photo>0 ? {photo:row.photo} : {}),
       date:clean(row?.date, 7),title:clean(row?.title, 64),text:clean(row?.text, 300)
@@ -201,7 +201,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
 export function buildInviteData(demo, content, slug, { accepting = true } = {}) {
   const events = Array.isArray(content?.events) ? content.events : [];
   const { voice, music, texts } = content;
-  const hasStoryFields = demo.vowsDemo || demo.hiyoriDemo || ['demo-gam-son', 'demo-jardim', 'demo-lanna', 'demo-hiyori-a', 'demo-xitie-chinese', 'demo-hiyori-winter', 'demo-heritage', 'demo-stitch', 'demo-starlit'].includes(demo.slug);
+  const hasStoryFields = demo.vowsDemo || demo.hiyoriDemo || ['demo-but-nghien', 'demo-gam-son', 'demo-jardim', 'demo-lanna', 'demo-hiyori-a', 'demo-xitie-chinese', 'demo-hiyori-winter', 'demo-heritage', 'demo-stitch', 'demo-starlit'].includes(demo.slug);
   return {
     ...demo,
     ...(demo.images?.albumSlots ? {images: {...demo.images, chapterStarts:demo.images.albumSlots.map(slot=>content.chapters?.[slot] || '')}} : {}),

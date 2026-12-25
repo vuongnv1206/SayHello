@@ -216,7 +216,9 @@ import lanna from '../../themes/lanna/basic/theme.js';
 import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
 import gamSon from '../../themes/gam-son/basic/theme.js';
+import butNghien from '../../themes/but-nghien/basic/theme.js';
 for(const [theme,hero,thanks] of [
+  [butNghien,sun(3),sun(1)],
   [gamSon,still('hero'),still('thanks')],
   [hiyoriA,still('thanks'),still('hero')],
   [lanna,sun(3),sun(1)],
@@ -226,8 +228,9 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
-  if(theme.id==='gam-son'){
-    sample.images={...sample.images,bride:still('bride'),groom:still('groom'),
+  if(theme.id==='gam-son'||theme.id==='but-nghien'){
+    const scroll=theme.id==='but-nghien';
+    sample.images={...sample.images,bride:scroll?sun(5):still('bride'),groom:scroll?sun(4):still('groom'),
       album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
     sample.program='09:00 | Lễ gia tiên\n11:00 | Đón khách\n11:30 | Khai tiệc\n13:00 | Chụp ảnh cùng hai gia đình';
     sample.tips='Tìm đường đến tiệc thế nào? | Bạn chọn Chỉ đường ở phần Lịch cưới để mở bản đồ.\nMình đi cùng người thân được không? | Khi hồi âm, bạn cho chúng mình biết tổng số khách để hai nhà chuẩn bị nhé.';

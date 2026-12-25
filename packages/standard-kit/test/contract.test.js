@@ -7,22 +7,22 @@ import { join } from 'node:path';
 import { renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../src/index.js';
 
-const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son'];
+const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien'];
 
-test('Gấm Son · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
-  const demo=STANDARD_DEMOS['gam-son'];
+for(const id of ['gam-son','but-nghien'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
+  const demo=STANDARD_DEMOS[id];
   const {value}=parseInvitationInput({
-    theme:'gam-son',slug:'ngay-thanh-hon',groom:'Huy',bride:'An',
+    theme:id,slug:'ngay-thanh-hon',groom:'Huy',bride:'An',
     events:[{title:'Tiệc cưới',date:'2027-04-20T18:00',venue:'Sảnh Lan'}],
     vows:{program:'18:00 | Đón gia đình',tips:'Gửi xe | Tầng B2',deadline:'Trước ngày 16'}
   });
-  const render=content=>renderDocument(STANDARD_THEMES['gam-son'],buildInviteData(demo,content,'ngay-thanh-hon'));
+  const render=content=>renderDocument(STANDARD_THEMES[id],buildInviteData(demo,content,'ngay-thanh-hon'));
   const bare=render({...value.content,vows:undefined});
   assert.doesNotMatch(bare,/id="lich-trinh"|id="luu-y"|class="gs-frame"|class="gs-portrait-img"|id="album"/);
   for(const n of [0,1,3,8,15]){
     const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
     const data=buildInviteData(demo,value.content,'ngay-thanh-hon');
-    const doc=renderDocument(STANDARD_THEMES['gam-son'],{...data,images:{personal:true,album}});
+    const doc=renderDocument(STANDARD_THEMES[id],{...data,images:{personal:true,album}});
     assert.match(doc,/Đón gia đình/);
     assert.match(doc,/Tầng B2/);
     assert.doesNotMatch(doc,/Tìm đường đến tiệc thế nào|Chụp ảnh cùng hai gia đình/);
