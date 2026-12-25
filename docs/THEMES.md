@@ -44,14 +44,23 @@ Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đ�
      - **`[nguồn]`**: đọc trực tiếp từ HTML/CSS/JS/shader công khai.
      - **`[đo]`**: đo trực tiếp trên runtime (dùng khi nguồn bị obfuscate, tính theo vật lý/WebGL/Canvas/video, hoặc kiểm chứng sau Việt hóa).
      - **`[ước lượng]`**: không đọc được nguồn lẫn không đo trực tiếp (phải nêu lý do).
-3. **Tái dựng đúng cơ chế và tận dụng giải pháp sẵn có.**
-   - Nếu nguồn dùng thư viện mà dự án đã có (GSAP, ScrollTrigger, Three.js, Lenis, Canvas 2D, SVG, CSS), dùng lại cho đúng tác vụ. Kiểm tra cả khi thư viện tải thất bại hoặc mất WebGL context.
-   - Không tự viết lại thuật toán/tool khi bên ngoài hoặc `@sayhello/engine` đã có sẵn.
+3. **Chọn công nghệ linh hoạt & tái dựng đúng cơ chế.**
+   - Dùng lại `@sayhello/engine`, `standard-kit` và `client/lib.js` (`gsap` + `ScrollTrigger`, `three` + `three-post`, `lenis`) khi đáp ứng tốt.
+   - **Không ép cứng “chỉ dùng thư viện có sẵn”:** nếu mẫu gốc dùng thư viện khác (như Lottie, Rive nhẹ, spring physics…) giúp sát trải nghiệm và làm nhanh hơn thì chủ động đề xuất cài/nạp thêm (ưu tiên lazy-load sau bìa, xét giấy phép, dung lượng, hiệu năng Safari iOS/Zalo và fallback khi `lite` / lỗi CDN / mất WebGL). Chỉ tránh tự viết lại thứ đã có sẵn.
+   - Để phân biệt rõ từng nhóm biến thể (hoa rơi, hover, click/chạm, mở bìa, album ngang/dọc, chuyển động ảnh), tra cứu [Bản đồ 11 phần và biến thể hiệu ứng trong Kho](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng).
 4. **Kiểm chứng runtime & đối chiếu đồng bộ (`[đo]`).**
    - Dùng runtime để **xác minh** bản Việt chạy khớp thông số đã trích từ nguồn — nhất là khi gặp vật lý 3D/Canvas/video, thao tác kéo/chạm (chạm nhanh, kéo chậm, thả dở, cuộn xuôi/ngược, mở lại, cảm ứng thật vs chuột), tên Việt dài và font tiếng Việt.
    - Khi đối chiếu, chạy cùng kích thước và biến thể, đặt mốc `0` tại cùng sự kiện (ví dụ lúc thả tay), kiểm các khung trước/giữa/sau mỗi điểm chuyển pha. Ghi rõ sai lệch lớn nhất nếu có, phần chỉ so bằng mắt, phần còn khác và giới hạn chưa đo (ví dụ Safari iOS/Zalo thật).
    - Ảnh bìa và trang đã mở ở `lite` chỉ đủ kiểm bố cục tĩnh, **chưa đủ** để kết luận cơ chế/chuyển động đạt.
    - Nếu nguồn bị chặn, ghi rõ đoạn chưa đọc/chưa xem và tiếp tục các đoạn còn kiểm được. Chỉ lưu ảnh bản Việt trong repo. Lặp sửa → kiểm lại tới khi hết sai lệch đã xác minh. Không tự xác nhận đạt khi thiếu bằng chứng hoặc thay chủ dự án duyệt.
+
+### Gói thông tin 1 lượt (giảm tối đa vòng prompt)
+Khi bắt đầu dựng hoặc sửa một mẫu có nguồn, gom đủ 5 mục trước khi code:
+1. URL nguồn + biến thể (`?case=`, `?variant=`) + viewport chuẩn (`390×844`, `1440×900`).
+2. Bảng thông số 5 lớp `[nguồn]` (lát cắt dọc cơ chế đinh `bia` + `loi-moi` trước khi làm toàn bộ các cảnh).
+3. Chốt ngay thư viện dùng lại từ repo vs **cài/nạp thêm từ ngoài**.
+4. Ràng buộc Việt hoá & dữ liệu khuyết (`when` ẩn cảnh thiếu, `Intl.Segmenter('vi')`, `dt` theo giây, chặn chạm xuyên `touchend`).
+5. Tiêu chí kiểm chứng `[đo]` (mốc `t = 0`, `320/390/1440`, `0/1/3/8/15` ảnh, `lite`, `reduced-motion`, `data-fx="off"`).
 
 ---
 

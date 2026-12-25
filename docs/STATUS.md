@@ -4,7 +4,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại (25/12/2026)
 
-- **Quy trình & định nghĩa:** Đã chuẩn hoá lại theo nguyên tắc **Source-First** (đọc mã nguồn công khai trước để lấy đúng cơ chế & thông số `[nguồn]`, dùng đo runtime `[đo]` để kiểm chứng) và bảng **5 lớp chuẩn** tại [THEMES.md](THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
+- **Quy trình & định nghĩa:** Đã chuẩn hoá lại theo nguyên tắc **Source-First** (đọc mã nguồn công khai trước để lấy đúng cơ chế & thông số `[nguồn]`, dùng đo runtime `[đo]` để kiểm chứng), linh hoạt **dùng lại hoặc cài/nạp thêm thư viện ngoài** khi sát nguồn/hiệu quả hơn, và bảng **5 lớp chuẩn** tại [THEMES.md](THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
+- **Bản đồ phần thiệp & biến thể hiệu ứng:** Đã ghi nhận kết quả brainstorm 25/12/2026 vào [Kho sáng tạo](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng) (11 phần của thiệp + 6 nhóm biến thể, tách rõ *đã có* và *đề xuất mở rộng*) cùng checklist prompt 1 lượt tại [THEMES.md](THEMES.md#gói-thông-tin-1-lượt-giảm-tối-đa-vòng-prompt).
 - **Trang chủ `apps/web/`:** Đã thiết kế lại theo phong cách xưởng giấy **Xanh Ô-liu Trầm (`#3F4D3A`)** kèm Light/Dark và commit lên `main` (`fbba189`).
 - **6 mẫu có nguồn đã hoàn tất lượt đối chiếu (Stitch, Exhibit, Botanical, Hiyori B, Heritage, VOWS):** Chủ dự án đã phản hồi ổn và yêu cầu chuyển tiếp sang các mẫu mới (giữ nguyên cột duyệt ⑥ bên dưới cho tới khi nghiệm thu cuối / thiết bị thật).
 - **Hàng đợi đang làm:** Chuyển sang lô mẫu kế tiếp **M22 Wild Stems → M23 Wisteria Canopy** → M08 Starlit → M09 Xitie Chinese → M10 Hiyori Winter. (Hiện working tree đang có WIP `packages/themes/wild-stems/`, `packages/themes/wisteria-canopy/` và tách `stationery.js` sang `packages/standard-kit/src/`.)

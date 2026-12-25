@@ -16,6 +16,41 @@ Khảo sát theo quy trình Source-First ([THEMES.md](../THEMES.md#quy-tắc-b�
 
 Tra theo 5 lớp chuẩn tại [THEMES.md](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng) và nhóm hiển thị trong Admin (`Cơ chế mở`, `Tương tác`, `Bố cục`, `Thành phần`, `Mỹ thuật`, `Kiểu chữ`). Mỗi mục ghi nguồn, mẫu đầu tiên, nơi dùng, cách thử, phần điều chỉnh được, bản tĩnh, giới hạn và mức kiểm chứng. Liên kết mã dùng chung hoặc bài học trong README, tránh chép lại triển khai.
 
+## Bản đồ 11 phần của thiệp và biến thể hiệu ứng
+
+Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của một tấm thiệp có **nhiều kiểu/biến thể hiệu ứng** (không chỉ là một công tắc bật/tắt `data-fx="off"`). Tách bạch **đã có trong repo** và **đề xuất mở rộng** (chưa triển khai).
+
+### Cấu trúc 11 phần của một tấm thiệp SayHello
+- **0. Lớp toàn trang & tiện ích nổi:** `.sh-quick-btn`, `#sh-quick`, `.sh-music`, `.sh-fx-btn` (`✦`), `.sh-progress`, `.sh-loi-noi`, `.sh-roi`, `.sh-cham`, `[data-sh="group-note"]`.
+- **1. Mở bìa (`kind: 'gate'`, `bia`):** `[data-open]`, `[data-skip]`, `.sh-keo-goi`.
+- **2. Lời mời & mở màn (`loi-moi`, `mo-man`, `thu`):** tên đôi, `[data-guest]`, ảnh hero, đếm ngược, neo nhảy nhanh, đổi bảng màu.
+- **3. Hai gia đình & đôi uyên ương (`hai-gia-dinh`, `gia-dinh`, `doi-lua`).**
+- **4. Câu chuyện / mốc thời gian (`chuyen`):** dòng thời gian, thước năm dính trái (`vows`), gài ảnh dư (`exhibit`).
+- **5. Album ảnh cưới (`album`, `trang-doi`):** cuộn ngang (`bindFilmstrip`) hoặc dọc/editorial (`data-album-layout="editorial"`), nối `createLightbox()`.
+- **6. Ngày cưới, lịch lễ & hậu cần (`ngay`, `su-kien`, `lich`, `mau`, `luu-y`, `trang-phuc`, `luu-tru`, `di-lai`).**
+- **7. Địa điểm & bản đồ (`dia-diem`).**
+- **8. Lời nhắn bí mật (`loi-nhan` / `.letter`).**
+- **9. Hồi âm RSVP & mừng cưới (`rsvp`, `mung-cuoi`).**
+- **10. Sổ lời chúc & trang kết (`luu-but`, `cam-on`).**
+
+### Biến thể theo từng nhóm hiệu ứng & tương tác
+
+| Nhóm | Đã có trong repo | Đề xuất mở rộng (chưa dựng) |
+|---|---|---|
+| **Hoa rơi / Ambient** (`ambient.js`, `loi-noi.js`) | `AMBIENT_SHAPES`: `canh`, `giay`, `bot` (`down`/`up`); `FX_PRESETS`: `auto`, `hoa-roi`, `anh-sao`, `kim-tuyen`, `em-diu`; cánh hoa Canvas 2D chuẩn `dt` (`hiyori-b`); lời chúc nổi; `.sh-progress` | Ma trận **Hình thái × Quỹ đạo** trên cùng `.sh-roi`: giữ `petal-flutter`, `petal-outline`, `bokeh-rise`, `confetti-drift`; thêm `firefly-hover`, `snow-soft`, `sunbeam-dust` |
+| **Lướt chuột / Nghiêng / Ánh sáng** (`hover.js`, `depth25d.js`, `foil.js`, `light.js`) | `hoverFx` (`--rx/--ry/--mx/--my/--hv`), `parallax`, `depth25d` (chuột/cuộn/gyro/3D), `foilFx`, `anhSang` (`am`/`vang`/`lanh`), vệt hạt hover + `dodge` | Tách preset hover độc lập (`card-tilt-3d`, `card-foil-glint`, `photo-spotlight`, `photo-depth-25d`, `pointer-trail`); thêm `card-lift-shadow`, `magnetic-cta`, `image-gentle-zoom` |
+| **Click / Chạm, Nhấn giữ, Cào & Ký** (`touch.js`, `perform.js`, `helpers.js`) | `touchFx` (`canh`, `tim`, `sao`, `tron`, `giay`; 4 mode `minimal`/`dust`/`refined`/`signature` + `bloom()`); `burst()`; `bindScratch()` (lưới `12×6` hoặc nét liền `brush: 44, coverage: 0.6`); nhấn giữ (`vows` `750 ms`, `stitch` `1800 ms` / lật `550 ms`); xé vé `44 px` & ký bút (`exhibit`) | Đóng gói module tương tác rõ ràng: `ripple-minimal`/`dust-burst`/`petal-burst`/`bloom-signature`; `scratch-brush-percent`/`scratch-grid-cells`/`scratch-peel-wax`; gom `bindHoldAction()`; `tear-perforation`; `ink-signature` |
+| **Mở bìa (`kind: 'gate'`)** | Kéo/vuốt: `page-curl-3seg` (`vows`), `curtain-cloth-3d` (`exhibit` Three.js `34×44` + Canvas 2D), `stitch-unravel` (`stitch`), `ribbon-pull-down` (`thap-ly`), `sheet-slide-up`. Chạm mở: `doors-hinge-3d` (`heritage`), `doors-slide-apart` (`hiyori-b`), `envelope-unfold` (`stationery.js`/`botanical`), `popup-shutter-handoff` (`relief`), `paper-fold-unveil` (`paper.js`) | Phân nhóm `Cử chỉ × Ẩn dụ vật lý`, thêm `tap-wax-break` (chạm bẻ dấu sáp); luôn giữ chung `[data-skip]` + `lite` |
+| **Album ảnh & Chuyển động ảnh** (`photos.js`, `filmstrip.js`, `canh-cuon.js`) | Ngang: `bindFilmstrip` loop 3× (`basic`/`premium`/`signature`), `pinGallery` + `canhCuon` (`exhibit`), `mountStays` (`stationery.js`). Dọc/Editorial: `vows` nhịp 4 ảnh + ScrollTrigger `clip-path`/`yPercent`, `hiyori-b`/`lookbook.js` 2 cột lệch, `heritage`, `relief` `trang-doi`. Chuyển động ảnh: `.sh-dolly`/`v-photo` `14s`, `depth25d`, `canhCuon` | Ma trận **`albumMode` (ngang / dọc)** × **`photoMotion`** (`none`, `reveal-slide`, `curtain-clip-expand`, `inner-frame-parallax`, `dolly-ken-burns`, `depth-25d`, `pin-layer-drift`); thêm `card-fan-deck` (Mộc Bản) và `editorial-masonry` |
+| **Khối nội dung & Kiểu chữ** (`reveal.js`, `perform.js`) | `reveal()` (`mo-dan`, `truot-len`, `phong-nhe`, `vien-sang`), vẽ nét SVG `pathLength="1"` (`hiyori-b`, `heritage`, `stitch`), tách chữ Việt `Intl.Segmenter` (`vows`), lật số đếm ngược (`heritage`) | Gom thành `svg-stroke-draw`, `vi-grapheme-rise`, `flip-digit` |
+
+### Hướng tổ chức gọn trên 3 tầng hiện có (khi triển khai sau)
+- **`@sayhello/engine`:** mở rộng tham số biến thể cho `ambient`, `touchFx`, `reveal` + gom `bindHoldAction()`.
+- **`@sayhello/standard-kit`:** giữ hành vi/bố cục tái dùng theo cảnh (`bindCoverPull`, `bindReplyDialog`, `mountPaperChoice`, `photoStrip`, `stationery`).
+- **`apps/web/src/app/admin/kho-sang-tao/catalog.ts`:** gắn thêm 3 thẻ tra cứu cho mỗi entry (`layer: 1..5`, `variantId`, `deps & fallback`).
+
+---
+
 ## Album
 
 - [Khung album Heritage](../../packages/themes/heritage/README.md). Nhịp một ảnh ngang và các ảnh nhỏ hơn dùng viền kép như vòm giấy. Giữ nguyên tỉ lệ ảnh trong khung, dùng trình xem chung khi chạm. Không có ảnh thì thu gọn cả chương.

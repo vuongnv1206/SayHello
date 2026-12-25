@@ -10,7 +10,7 @@
 
 ## 2. Sản xuất
 
-- **Ưu tiên giải pháp sẵn có** trong toàn dự án. Kiểm tra công cụ, API và thư viện phù hợp trước khi viết thêm. Cân nhắc giấy phép, độ chính xác, dung lượng, hiệu năng và bảo trì. Không tự xây công cụ đã có giải pháp đáp ứng. Giữ script đo tạm ngoài Git và ngoài mã giao khách.
+- **Linh hoạt chọn công cụ & thư viện:** kiểm tra giải pháp sẵn có trước (`@sayhello/engine`, `standard-kit`, `client/lib.js`, DevTools, Playwright). Nếu công cụ/thư viện sẵn có đáp ứng tốt thì dùng lại; **nếu cài/nạp thêm thư viện ngoài (nhất là đúng thư viện mẫu gốc dùng) giúp sát nguồn và nhanh hơn thì chủ động dùng**, cân nhắc giấy phép, dung lượng (lazy-load sau bìa), hiệu năng Safari iOS/Zalo, fallback và chi phí bảo trì. Chỉ tránh tự code lại công cụ/thư viện đã có sẵn. Giữ script đo tạm ngoài Git và ngoài mã giao khách.
 - **Mẫu có nguồn (Source-First):** bắt buộc theo [quy trình và định nghĩa 5 lớp hiệu ứng](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn) — **đọc mã nguồn công khai trước** để lấy đúng cơ chế và thông số thật, dùng đúng thư viện/cơ chế quyết định trải nghiệm, rồi mới **đo runtime & đối chiếu khung hình** để kiểm chứng và bù phần khó đọc. Áp dụng cả khi rà lại các mẫu đã làm.
 
 - Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
