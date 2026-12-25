@@ -109,12 +109,26 @@ Object.assign(STANDARD_DEMOS['hiyori-b'],{
 import heritage from '../../themes/heritage/basic/theme.js';
 const heritageSample = sampleWedding();
 release(heritage,'lich-ban','Lời mời qua vòm cổng, lịch lễ trên nền ngọc bích.',{...heritageSample.images});
-Object.assign(STANDARD_DEMOS.heritage,{music:'',guestGroups:[],accounts:[],events:heritageSample.events,date:heritageSample.date});
+const reception = {
+  program:'11:30 | Đón khách | Chụp hình cùng hai gia đình\n12:00 | Lễ thành hôn | Trao nhẫn và nâng ly\n12:15 | Khai tiệc | Dùng bữa cùng chúng mình',
+  tips:'Đường đến sảnh | Từ sảnh chính, bạn đi theo bảng tên Minh Anh và Quang Huy.\nThực đơn | Nếu bạn ăn chay, hãy nhắn cho chúng mình khi hồi âm nhé.',
+  deadline:'Mong bạn hồi âm trước ngày 10 tháng 4 năm 2027.',
+};
+Object.assign(STANDARD_DEMOS.heritage,{
+  ...reception, music:'', guestGroups:[], accounts:[], events:heritageSample.events, date:heritageSample.date,
+  privateNote:'Từ buổi chiều ngồi chung một chiếc bàn bên cửa sổ đến ngày cùng nhau dựng một mái nhà, chúng mình đã đi qua nhiều mùa vui. Trong ngày cưới, chúng mình mong được ngồi lại cùng những người thân thương nhất.',
+  story:heritageSample.story,
+});
 
 import stitch from '../../themes/stitch/basic/theme.js';
 const stitchSample = sampleWedding();
 release(stitch,'lich-ban','Mở đường chỉ son, theo từng chiếc cúc đến ngày chung đôi.',{...stitchSample.images});
-Object.assign(STANDARD_DEMOS.stitch,{music:'',guestGroups:[],accounts:[],events:stitchSample.events,date:stitchSample.date,story:stitchSample.story});
+Object.assign(STANDARD_DEMOS.stitch,{
+  ...reception, music:'', guestGroups:[], accounts:[], events:stitchSample.events, date:stitchSample.date, story:stitchSample.story,
+  privateNote:'Đến sớm một chút nhé. Chúng mình muốn có một tấm ảnh cùng bạn trước khi vào tiệc.',
+  dressCode:'Nếu thích, bạn có thể chọn một màu trong hộp chỉ của chúng mình.',
+  dressColors:['#963326','#d39885','#eadcc4','#526853'],
+});
 
 import exhibit from '../../themes/exhibit/basic/theme.js';
 const exhibitSample = sampleWedding();

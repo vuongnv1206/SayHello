@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { lunarText } from "@sayhello/engine/lunar";
 import { HANDOFF_STORAGE_KEY } from "@/components/showcase/gallery";
 import type { LivePreviewPayload } from "./live-preview";
-import { blankVows, type VowsCopy } from "./sections/vows-fields";
+import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
 import {
   blankEvent, blankFamilies, choiceForDraft, DRAFT_KEY, SIDES, slugOf, WHO,
   type AccountForm, type EventForm, type Family, type Stored, type ThemeChoice,
@@ -165,7 +165,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
-    const hasInput = Boolean((["vows", "hiyori-b", "exhibit", "botanical-pressed-wildflower"].includes(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
+    const hasInput = Boolean((hasEditorialFields(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
     if (!hasInput) return;
     const timer = window.setTimeout(() => {
       try {
@@ -209,7 +209,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         body: JSON.stringify({
           slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
           groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters,
-          vows: ["vows", "hiyori-b", "exhibit", "botanical-pressed-wildflower"].includes(theme) ? vows : undefined, rsvpLead, thanks,
+          vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
           families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),

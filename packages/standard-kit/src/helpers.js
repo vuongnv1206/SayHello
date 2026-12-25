@@ -12,6 +12,25 @@ import {
 } from '@sayhello/engine';
 
 export const pad2 = (n) => String(n).padStart(2, '0');
+
+export function guestDetails(c) {
+  const {program, tips, dressColors = [], dressCode} = c.data;
+  const colors = dressColors.filter(hex => /^#[a-f\d]{6}$/i.test(hex));
+  const list = (title, text) => {
+    const lines = (text || '').split('\n').map(line => line.split('|').map(s => s.trim()).filter(Boolean)).filter(row => row.length);
+    if (!lines.length) return '';
+    return html`<h3>${title}</h3><dl>${lines.map(([key, ...detail]) =>
+      html`<div><dt>${key}</dt><dd>${detail.join(' · ')}</dd></div>`)}</dl>`;
+  };
+  return html`<div class="guest-details">
+    ${list('Lịch trình buổi tiệc', program)}
+    ${list('Gửi khách mời', tips)}
+    ${dressCode || colors.length ? html`<h3>Gợi ý trang phục</h3><p>${dressCode || ''}</p>
+      ${colors.map(hex => html`<i role="img" aria-label="${hex}" style="background-color:${hex}"></i>`)}` : ''}
+  </div>`;
+}
+
+export const hasGuestDetails = c => Boolean(c.data.program || c.data.tips || c.data.dressCode || c.data.dressColors?.length);
 export const motDong = (s) => String(s || '').replace(/\s*\n\s*/g, ', ').trim();
 export const ngayDu = (p) => (p ? `${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}` : '');
 export const gioCua = (iso) => {

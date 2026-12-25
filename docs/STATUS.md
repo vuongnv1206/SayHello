@@ -2,13 +2,17 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
-**Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã sửa theo hướng tối giản, chờ chủ dự án xem lại. Kế tiếp M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
+**Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
+
+## Heritage và Stitch · 25/12/2026
+
+Cả hai đã có trường nhập kỷ niệm, lời nhắn, chương trình, lưu ý và hạn hồi âm. Nội dung trống tự ẩn kể cả thiệp cũ. Chrome 320, 390, 1440 px đã kiểm tra mở bìa, chuyện đôi mình và hộp hồi âm Heritage, kéo chỉ hoặc chạm, album và thêu tên Stitch. Node 24.19.0 đạt 347 bài kiểm, lint, typecheck và build. Đã thử nhập nội dung, API xem trước cùng nguồn và Stitch lite, giảm chuyển động ở 320 px. Cần thử ảnh khách, gửi hồi âm và kiểm tra Safari iOS/Zalo trên máy thật. Chưa phát hành.
 
 ## Kho sáng tạo · 25/12/2026
 
-[Kho trong Admin](san-xuat/KHO.md) có 16 mục thuộc 11 kỹ thuật từ VOWS, Exhibit, Hiyori B và Botanical. Khi tiếp tục Heritage, dùng [quy trình từ ý tưởng](THEMES.md) và chỉ tích lũy kỹ thuật có giá trị dùng lại. Một mẫu có thể không thêm mục nào.
+[Kho trong Admin](san-xuat/KHO.md) có 17 mục thuộc 12 kỹ thuật từ VOWS, Exhibit, Hiyori B, Botanical và Stitch. Khi phát triển mẫu mới, chỉ tích lũy kỹ thuật có giá trị dùng lại. Một mẫu có thể không thêm mục nào.
 
-Node 24.19.0 đồng bộ 42 mẫu, 345 bài kiểm đạt, lint, typecheck và build đạt. Chrome trên dev với Auth giả lập kiểm 401/403/200, ba chế độ duyệt, mở 16 mục, thử cào hai biến thể, đổi ngưỡng, đặt lại, thay lời nhắn và ảnh đầu album. Kiểm danh mục và phòng thử VOWS ở 320, 390 và 1440 px cùng trường hợp giảm chuyển động. Điều chỉnh tốc độ áp dụng cho CSS. Chưa kiểm phiên Admin thật, Safari iOS, Zalo hoặc tương tác trên máy chủ production. Chưa triển khai lên website.
+Đợt đầu của Kho dùng Node 24.19.0 đồng bộ 42 mẫu, 345 bài kiểm đạt, lint, typecheck và build đạt. Chrome trên dev với Auth giả lập kiểm 401/403/200, ba chế độ duyệt, mở 16 mục, thử cào hai biến thể, đổi ngưỡng, đặt lại, thay lời nhắn và ảnh đầu album. Kiểm danh mục và phòng thử VOWS ở 320, 390 và 1440 px cùng trường hợp giảm chuyển động. Điều chỉnh tốc độ áp dụng cho CSS. Chưa kiểm phiên Admin thật, Safari iOS, Zalo hoặc tương tác trên máy chủ production. Chưa triển khai lên website.
 
 ## Chuẩn hóa trên main · 24/12/2026
 
@@ -83,7 +87,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 1 | M01 | [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Bìa lật, thước năm, album tạp chí và phụ lục](../packages/themes/vows/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn thử máy thật |
 | 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Cửa giấy, cành hoa desktop, album và hồi âm](../packages/themes/hiyori-b/README.md) |
 | 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Cửa xanh ngọc, ảnh đôi, lịch và album tối giản](../packages/themes/heritage/README.md) |
-| 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ~ | ~ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
+| 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
 | 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
 | 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | — | — | — | — | — | Chưa dựng |

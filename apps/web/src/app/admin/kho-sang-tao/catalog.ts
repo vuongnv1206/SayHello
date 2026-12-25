@@ -1,6 +1,11 @@
 import "server-only";
 
 const sources = {
+  stitch: {
+    name: "Stitch", url: "https://xitie.co/demo/stitch/?to=An",
+    style: "Vải lanh · thêu chữ thập · chỉ son",
+    direction: "Chọn một điểm cá nhân hóa trên vải. Để tên khách là điểm kết và dành khoảng trống quanh khung thêu.",
+  },
   vows: {
     name: "VOWS", url: "https://xitie.co/demo/?to=An&case=2",
     style: "Tạp chí · giấy in · ô liu",
@@ -26,6 +31,7 @@ const sources = {
 type Source = keyof typeof sources;
 // Mỗi kỹ thuật cần có tình huống dùng lại cụ thể trước khi đưa vào kho.
 const applications = {
+  "Thêu tên": "Hợp với chữ ký trên khăn tay hoặc nhãn vải của một món quà. Dùng tên ngắn để giữ rõ dấu tiếng Việt. Tên dài chuyển sang chữ tĩnh.",
   "Mở giấy": "Hợp với thiệp lấy cảm hứng từ văn phòng phẩm. Chọn lật trang cho tạp chí, mở hai cánh cho thiệp gấp hoặc chạm vào mặt giấy cho thư ngắn.",
   "Vén màn": "Dùng khi ảnh đầu tiên đủ sức làm điểm nhấn. Mở màn xong nên cho khách ngắm ảnh trước chuyển động tiếp theo.",
   "Cào để đọc": "Dành cho lời nhắn bất ngờ. Giữ nút mở ngay và đặt thông tin thời gian, địa điểm ở ngoài lớp cào.",
@@ -52,6 +58,7 @@ const paper = profile("hiyori-b");
 const flower = profile("botanical-pressed-wildflower");
 
 const entries = [
+  profile("stitch")("cam-on", "Tương tác", "Thêu tên", "Thêu tên khách", "Nhấn giữ", "Giữ tay trên khung rồi thả và tiếp tục. Canvas lấy mẫu nét chữ trên lưới, mỗi điểm thành một mũi chéo.", "theme.js", ".hoop"),
   vows("bia", "Hiệu ứng", "Mở giấy", "Lật trang tạp chí", "Vuốt", "Chạm hoặc vuốt lên. Các dải giấy xoay nối tiếp trong 820 ms, bóng gáy giúp thấy độ cong."),
   exhibit("bia", "Hiệu ứng", "Vén màn", "Màn vải phòng tranh", "Chạm", "Di chuột rồi chạm vào màn. Canvas tạo nếp vải, chuyển từ lay nhẹ sang buông xuống khi mở."),
   paper("bia", "Hiệu ứng", "Mở giấy", "Hai cánh cửa giấy", "Chạm", "Hai cánh tách trong 1,6 giây. Quan sát cách khung cửa dẫn mắt vào trục giữa."),

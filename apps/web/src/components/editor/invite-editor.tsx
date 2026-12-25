@@ -12,7 +12,7 @@ import { EventsSection } from "./sections/events-section";
 import { BankSection } from "./sections/bank-section";
 import { TextsMusicSection } from "./sections/texts-music";
 import { PublishSection } from "./sections/publish-section";
-import { VowsFields } from "./sections/vows-fields";
+import { hasEditorialFields, VowsFields } from "./sections/vows-fields";
 import { useInviteDraft } from "./use-invite-draft";
 import type { ThemeChoice } from "./types";
 
@@ -116,7 +116,7 @@ export function InviteEditor({
           onSetEvents={s.setEvents} onSetMain={s.setMain} onPatchEvent={s.patchEvent} onPatchDate={s.patchDate} onCity={s.setCity}
         />
 
-        {["vows", "hiyori-b", "exhibit", "botanical-pressed-wildflower"].includes(s.theme) && <VowsFields botanical={s.theme==="botanical-pressed-wildflower"} exhibit={s.theme === "exhibit"} hiyori={s.theme === "hiyori-b"} value={s.vows} onChange={s.setVows} />}
+        {hasEditorialFields(s.theme) && <VowsFields theme={s.theme} value={s.vows} onChange={s.setVows} />}
 
         <section className={card} aria-labelledby="h-anh">
           <SectionHeader step="Ảnh" id="h-anh" title="Ảnh cưới của hai bạn" />

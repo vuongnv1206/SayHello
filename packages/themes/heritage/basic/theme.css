@@ -162,3 +162,28 @@ html:is([data-motion=lite],[data-fx=off]) .hr-gate * { transition: none; }
   .hr-invite h1 { margin: 14px auto; font-size: 36px; }
   .hr-invite a { margin-top: 4px; }
 }
+
+#thu { padding-top: 0; }
+#thu p { max-width: 39ch; margin: auto; font-size: clamp(21px,3vw,27px); line-height: 1.55; text-wrap: pretty; white-space: pre-line; }
+#thu em { display: block; color: var(--sh-accent); margin-top: 22px; }
+#chuyen { background: #f1eee5; }
+#chuyen h2 { margin-bottom: 42px; }
+#chuyen article, .guest-details dl > div {
+  display: grid;
+  grid-template-columns: minmax(70px,22%) minmax(0,1fr);
+  gap: clamp(14px,4vw,46px);
+  text-align: left;
+  max-width: 630px;
+  margin: auto;
+  padding: 20px 0;
+  border-top: 1px solid #173f3730;
+}
+#chuyen time, .guest-details dt, .hr-deadline { color: var(--sh-accent); }
+#chuyen h3 { font-size: 26px; margin-bottom: 8px; }
+.guest-details h3 { font-size: clamp(29px,4vw,38px); }
+.guest-details dl { margin: 25px auto 42px; }
+.guest-details dl:last-child { margin-bottom: 0; }
+.guest-details dd { margin: 0; }
+.guest-details i { display: inline-block; margin: 16px 4px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #173f3730; }
+#rsvp .hr-deadline { margin-top: 12px; font-style: italic; }
+.hr-album img { aspect-ratio: auto 4 / 5; }

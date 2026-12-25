@@ -4,11 +4,19 @@ type Memory = {photo?:number; date:string; title:string; text:string};
 export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; privateNote:string; program?:string; tips?:string; deadline?:string; contacts?:string; paperInvite?:boolean; stays?:string; travel?:string};
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
-export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?:boolean;exhibit?:boolean;hiyori?:boolean;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
+const editorialNames = new Map([
+  ["vows", "VOWS"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
+  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["heritage", "Heritage"], ["stitch", "Stitch"],
+]);
+export const hasEditorialFields = (theme: string) => editorialNames.has(theme);
+
+export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;onChange:(v:VowsCopy)=>void}){
+  const botanical = theme === "botanical-pressed-wildflower";
+  const exhibit = theme === "exhibit";
   const set=(fields:Partial<VowsCopy>)=>onChange({...value,...fields});
   const memory=(i:number,patch:Partial<Memory>)=>set({story:value.story.map((row,j)=>i===j?{...row,...patch}:row)});
   return <section className={card} aria-labelledby="vows-heading">
-    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {botanical?"Hoa Đồng Nội":exhibit?"Exhibit":hiyori?"Hiyori B":"VOWS"}</h2>
+    <h2 id="vows-heading" className="text-xl font-semibold">Những trang riêng của {editorialNames.get(theme)}</h2>
     <p className="mt-2 text-sm text-ink-muted">Bạn có thể để trống. Thiệp chỉ hiện những mục đã điền.</p>
     {botanical&&<>
       <label className={label+" mt-5 block"}>Nơi lưu trú, mỗi dòng một nơi (tối đa 12 dòng)
@@ -29,7 +37,7 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
         <input className={field} maxLength={150} value={value.deadline||""} onChange={e=>set({deadline:e.target.value})}/>
       </label>
     </>}
-    {!botanical&&!hiyori&&<>
+    {(theme==="vows"||exhibit||theme==="stitch")&&<>
       <label className="mt-4 flex items-center gap-2">
         <input type="checkbox" checked={!!value.paperInvite} onChange={e=>set({paperInvite:e.target.checked})}/>
         Hỏi khách có muốn nhận thiệp giấy khi hồi âm
@@ -48,7 +56,7 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
       <label className={label}>Tiêu đề
         <input className={field} maxLength={64} value={row.title} onChange={e=>memory(i,{title:e.target.value})}/>
       </label>
-      {!hiyori&&!exhibit&&!botanical&&<label className={label}>Chuyển ảnh số mấy từ album vào mốc này? (tùy chọn)
+      {theme==="vows"&&<label className={label}>Chuyển ảnh số mấy từ album vào mốc này? (tùy chọn)
         <input className={field} type="number" min={1} step={1} placeholder="Ví dụ 2 là ảnh thứ hai" value={row.photo??""} onChange={e=>memory(i,{photo:e.target.value?Number(e.target.value):undefined})}/>
       </label>}
       <label className={label}>Kỷ niệm
@@ -67,7 +75,7 @@ export function VowsFields({value,onChange,hiyori,exhibit,botanical}:{botanical?
       {value.dressColors.length<4&&<button type="button" className={ghost} onClick={()=>set({dressColors:[...value.dressColors,["#8a9a7b","#f0e9dc","#c8b89a","#5f6b52"][value.dressColors.length]]})}>Thêm màu</button>}
       {value.dressColors.length>0&&<button type="button" className={ghost} onClick={()=>set({dressColors:value.dressColors.slice(0,-1)})}>Bỏ màu cuối</button>}
     </div></>}
-    {!botanical&&<><label className={label+" mt-6 block"}>{hiyori?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
+    {!botanical&&<><label className={label+" mt-6 block"}>{theme==="stitch"?"Lời nhắn dưới miếng vải":theme==="heritage"||theme==="hiyori-b"?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
       <textarea className={field} maxLength={400} rows={3} value={value.privateNote} onChange={e=>set({privateNote:e.target.value})}/>
     </label>
     <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p></>}

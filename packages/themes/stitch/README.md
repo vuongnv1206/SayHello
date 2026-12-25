@@ -1,10 +1,14 @@
-# M13 · Stitch · 24/12/2026
+# M13 · Stitch · 25/12/2026
 
 [Bản nguồn](https://xitie.co/demo/stitch/?to=An) · [Demo local](http://127.0.0.1:3000/demo/stitch/?k=An) · [Tạo thiệp](http://127.0.0.1:3000/tao-thiep/?mau=stitch)
 
-Chrome 390 × 844, bìa nguồn có lề chỉ đỏ khoảng 17 px, bốn nhành hoa chữ thập, ngày và tên phía trên chữ cái lớn, chỉ kéo lên ở giữa. Đã xem bìa và đọc cấu trúc trang nguồn. Chưa đối chiếu trực tiếp từng chuyển động thân và kết. Vẽ lại hoa bằng SVG, dệt nền bằng CSS, dùng bộ ảnh có sẵn trong dự án như demo VOWS. Không đưa tài sản nguồn vào ứng dụng.
+Chrome 390 × 844, bìa nguồn có lề chỉ đỏ khoảng 17 px, bốn nhành hoa chữ thập, ngày và tên phía trên chữ cái lớn, chỉ kéo lên ở giữa. Đã thử kéo mở, xem ảnh xếp lệch, lời nhắn dưới lớp cào, hồi âm, giữ thêu tên và mở hộp kim chỉ ở nguồn. Kiểm tra thêm bố cục rộng 1440 px. Nội dung nguồn thay đổi theo lượt xem. Vẽ lại hoa bằng SVG, dệt nền bằng CSS, dùng bộ ảnh có sẵn trong dự án như demo VOWS. Không đưa tài sản nguồn vào ứng dụng.
 
-Bản Việt dùng tên ngắn, mở bằng chạm hoặc kéo lên 48 px, tách vạt trong 780 ms. Đưa địa điểm và RSVP lên đầu, thêm hai họ, giữ chuyện đôi mình, ảnh, lịch cúc áo. Gộp bản đồ theo từng lễ. Cuối trang có khung thêu tên khách tĩnh. Chưa có hiệu ứng thêu từng mũi, bí mật cào, hộp kim chỉ hay cuộn chỉ màu.
+Bản Việt giữ lịch và hồi âm dễ tìm. Sau lời mời là kỷ niệm, album so le, lịch và hướng dẫn dự tiệc. Có thể nhập riêng lời nhắn để cào hoặc mở ngay, liên hệ và tùy chọn nhận thiệp giấy.
+
+Nhịp tương tác gồm sáu bước. Bìa khép, kéo chỉ lên hoặc chạm, mũi chỉ rút dần, hai vạt tách, nội dung ổn định, cuối trang giữ để thêu tên và mở hộp kim chỉ. Thả tay để tạm dừng rồi giữ tiếp. Canvas lấy mẫu chữ trên lưới và vẽ các mũi chéo. Tên quá dài hoặc khi tắt hiệu ứng dùng chữ tĩnh. [Ảnh kết quả](../../../apps/web/public/creative/stitch-cam-on.webp).
+
+## Ảnh trước đợt chỉnh · 24/12/2026
 
 | Chrome | Bìa | Sau mở |
 |---|---|---|
@@ -12,7 +16,7 @@ Bản Việt dùng tên ngắn, mở bằng chạm hoặc kéo lên 48 px, tách
 | 390 kéo lên bằng chuột | [Bìa](review/390-gate.jpg) | [Trang](review/390.jpg) |
 | 1440 | [Bìa](review/1440-gate.jpg) | [Trang](review/1440.jpg) |
 
-Không tràn ngang, có form và album chung. Test render kiểm ngày âm, 8 ảnh và thiếu ảnh. Cần so tiếp với nguồn, thử tên dài, lite, ảnh khách qua trình tạo và gửi hồi âm trên môi trường thử, Safari iOS/Zalo. Chờ chủ dự án xem trước M14. Chỉ local, chưa duyệt hay phát hành.
+Xem [kiểm chứng hiện tại](../../../docs/STATUS.md).
 
 ## Stitch · basic
 

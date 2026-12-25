@@ -4,6 +4,8 @@
 
 [Demo](http://127.0.0.1:3000/demo/heritage/) · [Nguồn đã khảo sát](https://weddingsbyuzair.pk/invitations/demo/heritage/) · [Tạo hình của dự án](basic/art.js)
 
+Nguồn có ba nghi lễ kèm mô tả ngắn và hạn hồi âm. Bản Việt theo số lễ thực tế. Bổ sung lời mời cá nhân, bốn mốc kỷ niệm trong demo, chương trình, trang phục, lưu ý và hạn hồi âm khi có dữ liệu. Để khách tra nhanh, vẫn giữ lối tắt tới lịch và hồi âm.
+
 Chủ dự án giữ mẫu để đa dạng phong cách, không chọn kỹ thuật từ nguồn để đưa vào Kho sáng tạo. Đã so bìa giấy ngà thoáng, thẻ giấy nền son và cửa xanh ngọc cùng dữ liệu. Chọn cửa xanh ngọc với một đường vòm và tranh nét mảnh để liên kết bìa với nền lịch. Cửa mở trong 1,1 giây. Ảnh đôi đặt cạnh lời mời ở màn hình rộng, phía trên tên trên điện thoại. Thiếu ảnh bìa thì thu gọn. Lịch ưu tiên ngày giờ, nơi tổ chức và thao tác cho từng lễ. Album dùng tỷ lệ ảnh thật. Giữ toàn cảnh mặt nước ở kết thiệp.
 
 Chrome trên build local đã mở bìa và biểu mẫu hồi âm tại 320 × 568, 390 × 844 và 1440 × 844, các cảnh vừa chiều rộng. Kiểm thêm bỏ qua và mở ảnh trong lite kèm giảm chuyển động. 345 bài kiểm, lint, typecheck và build đạt. Chưa thử gửi thật, Safari iOS hoặc Zalo. Chờ chủ dự án xem lại.

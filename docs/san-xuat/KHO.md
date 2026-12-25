@@ -4,6 +4,8 @@
 
 Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc theo phần thiệp, nhóm và thao tác. Theo kỹ thuật gom biến thể. Theo mẫu gốc dẫn đến nguồn, phong cách và gợi ý phối. Đọc [cách phát triển từ ý tưởng](../THEMES.md) khi tự sáng tạo.
 
+[Thêu tên khách](../../packages/themes/stitch/README.md) dùng lưới chữ thập cho tên ngắn trên nhãn vải hoặc khăn tay. Tên dài dùng chữ thường để giữ đủ dấu. Heritage chưa có kỹ thuật mới cần tách.
+
 **Tiêu chí đưa vào kho.** Chỉ chọn kỹ thuật có giá trị rõ ràng, có thể tái sử dụng và chỉ ra được tình huống cụ thể áp dụng cho mẫu khác. Ghi khi nào nên dùng và giới hạn trong applications. Nếu chỉ đổi hoa văn, màu hoặc nội dung, liên kết về kỹ thuật cũ khi cần. Chỉ tách biến thể có khác biệt đáng học về cách dùng hoặc hành vi. Một mẫu có thể không đóng góp mục nào. Ý tưởng chưa đủ sức thành sản phẩm có thể dừng ở ghi chú nghiên cứu. Không ép phối cho đủ thành phần hoặc đủ nhóm.
 
 Khi có kỹ thuật đạt tiêu chí, cập nhật [danh mục trong Git](../../apps/web/src/app/admin/kho-sang-tao/catalog.ts) cùng mã. Khai báo nguồn, phong cách, nguyên tắc phối, ID cảnh, nhóm, kỹ thuật, tên biến thể, thao tác, cách làm và tệp triển khai. Kiểm tra cảnh trong demo. Ảnh thẻ là ảnh chụp demo SayHello ở 390 × 680 lưu WebP tại `apps/web/public/creative/<theme>-<scene>.webp`, dùng hậu tố riêng nếu cần cận cảnh. Chỉ dùng tài sản demo được phép công khai. Dùng chung tên kỹ thuật cho các biến thể. Cảnh độc lập dùng chính demo với những phần khác ẩn đi. Giữ toàn trình cho trải nghiệm phụ thuộc nhiều cảnh.

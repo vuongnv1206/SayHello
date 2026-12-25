@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { renderDocument } from '@sayhello/engine';
+import { renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../src/index.js';
 
 const XSS = {
@@ -150,3 +150,22 @@ test('Stitch hiển thị ngày âm, giao đủ ảnh cho album chung và thu g�
   const empty = renderDocument(STANDARD_THEMES.stitch, {...demo, images:{}});
   assert.doesNotMatch(empty, /id="album"|<figure>/);
 });
+
+for (const theme of ['heritage', 'stitch']) {
+  test(theme + ' giữ nội dung riêng và loại dữ liệu demo ở thiệp cũ', () => {
+    const demo = STANDARD_DEMOS[theme];
+    const body = {
+      theme, slug:'mua-thu', groom:'Nam', bride:'Mai',
+      events:[{title:'Tiệc cưới', date:'2027-12-01T18:00', venue:'Sảnh A'}],
+      vows:{story:[{date:'2025', title:'Một ngày ở Huế', text:'Cùng đi dạo'}],
+        program:'18:30 | Khai tiệc', tips:'Đỗ xe | Cổng B', privateNote:'Mong gặp bạn', deadline:'Trước thứ sáu'}
+    };
+    const {value} = parseInvitationInput(body);
+    const render = content => renderDocument(STANDARD_THEMES[theme], buildInviteData(demo,content,body.slug));
+    const html = render(value.content);
+    for (const text of ['Một ngày ở Huế','Khai tiệc','Cổng B','Mong gặp bạn','Trước thứ sáu']) assert.ok(html.includes(text));
+    const legacy = render({...value.content, vows:undefined});
+    assert.doesNotMatch(legacy, /id="chuyen"|id="album"|id="loi-nhan"|id="thu"|id="luu-y"|id="mau"/);
+    for (const text of [demo.images.hero, demo.privateNote, demo.story[0].title, demo.deadline]) assert.ok(!legacy.includes(text));
+  });
+}

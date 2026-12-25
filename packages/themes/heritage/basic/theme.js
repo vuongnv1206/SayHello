@@ -1,12 +1,12 @@
 import {defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
-import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock} from '../../../standard-kit/src/helpers.js';
+import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from '../../../standard-kit/src/helpers.js';
 
 import {drawing,skyline} from './art.js';
 const mainDate=c=>c.main?.date||c.date;
 const coverDate=c=>ngayDu(parts(mainDate(c)));
 export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout:'scroll',category:'hien-dai',tier:'basic',decorations:[],gateMs:1120,
  topics:[{id:'jade',name:'Ngọc bích · Giấy lụa',themeColor:'#faf8f2',swatch:['#faf8f2','#173f37','#975f43']}],
- features:{album:'optional',countdown:'optional',gift:'optional',guestbook:'optional',map:'optional'},
+ features:{story:'optional',album:'optional',countdown:'optional',gift:'optional',guestbook:'optional',map:'optional'},
  scenes:[
  {id:'bia',kind:'gate',render:c=>html`
   <button class="hr-gate" aria-label="Mở thiệp">
@@ -33,12 +33,19 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
      ${c.data.city?html`<p>${c.data.city}</p>`:''}
      <a href="#lich">Xem lịch lễ ↓</a>
    </div>`},
+ {id:'thu',label:'Lời mời riêng',when:c=>!!c.data.privateNote,render:c=>html`
+   <p>${c.data.privateNote}</p><em>${c.names.pair}</em>`},
  {id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>c.has('countdown')||c.families.length>0,
   render:c=>html`${renderFamilies(c,'hr')}${c.has('countdown')?html`<small>Ngày chung đôi</small>${countdown(c)}`:''}`},
  {id:'lich',label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${c.events.map((e,i)=>html`<article data-ev="${i}"><small>${ngayDu(parts(e.date))} <span>· ${gioCua(e.date)}</span></small><h3>${e.title}</h3><em>${e.venue}</em><p>${e.address}</p>${e.arrival?html`<p class="hr-arrival">${e.arrival}</p>`:''}${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`
  },
+ {id:'luu-y',label:'Đón khách',when:hasGuestDetails,render:guestDetails},
+ {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.has('story'),render:c=>html`
+   <h2>Chuyện đôi mình</h2>
+   ${c.story.map(s=>html`<article><time>${s.date}</time><div><h3>${s.title}</h3><p>${s.text}</p></div></article>`)}`},
  {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="hr-album" data-album-layout="editorial">${[...new Set(c.album)].map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" loading="lazy" decoding="async">${c.captions[c.album.indexOf(src)]?html`<figcaption>${c.captions[c.album.indexOf(src)]}</figcaption>`:''}</figure>`)}</div>`},
  {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Bạn sẽ đến chứ?</h2><p>${c.texts.rsvpLead||'Mong bạn hồi âm để hai gia đình chuẩn bị đón tiếp.'}</p>
+ ${c.data.deadline?html`<p class="hr-deadline">${c.data.deadline}</p>`:''}
  <div class="hr-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div>
  ${c.main&&(c.main.address||c.main.venue)?html`<a class="hr-main-map" data-ev="${c.events.indexOf(c.main)}" href="${mapUrl({...c.main,label:c.main.venue})}" target="_blank" rel="noopener noreferrer">Chỉ đường đến tiệc ↗</a>`:""}
  <dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h3>Hồi âm</h3></dialog>
