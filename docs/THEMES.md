@@ -26,41 +26,28 @@ Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đ�
 
 ## Quy tắc bắt buộc khi làm hoặc rà mẫu có nguồn
 
-**Nguyên tắc gốc: Source-First (Đọc mã nguồn công khai trước → Tái dựng đúng cơ chế → Kiểm chứng runtime & đối chiếu đồng bộ).**
+### Từ một URL đến bản chờ duyệt
 
-Đọc trực tiếp mã nguồn công khai gửi xuống trình duyệt (HTML/DOM, CSS, `@keyframes`, JS bundle pretty-print, SVG path, shader GLSL, cấu hình thư viện) **nhanh hơn và chính xác hơn rất nhiều** so với nhìn giao diện rồi đoán thông số bằng mắt. Không bỏ qua bước đọc nguồn để tự ước lượng `setTimeout` hay công thức xấp xỉ.
+1. Giữ URL và biến thể, tra STATUS và README để chọn đúng ID, giữ khác biệt đã duyệt. Chạy Source Inspector bên dưới. Đọc HTML, CSS, JS và tài nguyên công khai trước. Xác định đoạn thực sự điều khiển mỗi cảnh, kể cả nhánh mobile. Có tải GSAP chưa chứng minh bìa dùng GSAP.
+2. Áp dụng **Reuse → Port → Rebuild** theo [AGENTS.md](../AGENTS.md). Làm cơ chế đặc trưng trước, sau đó đi từ bìa đến kết. Giữ DOM cần thiết, hệ tọa độ, thứ tự lớp, chất liệu, trigger và timeline. Dùng đúng thư viện quyết định trải nghiệm. Kiểm tra [Kho](san-xuat/KHO.md) và engine để tránh viết lại phần tương đương.
+3. Kết nối dữ liệu, tách ảnh, chữ và họa tiết. Kiểm tra dấu, tên Việt dài, cảnh thiếu dữ liệu, album 0/1/3/8/15 ảnh, lối tắt và RSVP. Kiểm bản tĩnh, bỏ qua, lite, reduced-motion và tắt ✦.
+4. Tự kiểm từ mở đến kết ở 320/390/1440 px với cùng biến thể. Với bố cục tĩnh, so trực tiếp và kiểm tràn. Với chuyển động chính, đồng bộ cùng sự kiện (ví dụ thả tay), so trước/giữa/sau chuyển pha. Đo sâu khi có vật lý, WebGL, kéo/chạm, nguồn khó đọc hoặc còn lệch. Thử hủy, mở lại và cuộn ngược khi có. Ảnh lite không chứng minh chuyển động đạt. Sửa và chạy lại phần bị ảnh hưởng trước khi bàn giao.
 
-Ưu tiên dựng sát bản đang chạy của nguồn từ bìa đến cuối. Chọn cùng cơ chế và thư viện khi cơ chế đó quyết định cảm giác tương tác (ví dụ: nếu nguồn biến dạng lưới vải trong không gian 3D bằng Three.js thì bản 2D chỉ là phương án dự phòng). Giữ khác biệt đã được duyệt, dữ liệu khách và khả năng truy cập. Đề xuất riêng mọi thay đổi mỹ thuật vượt nguồn. Khi đổi phiên, đọc hàng đợi đang làm trong [STATUS](STATUS.md) và README mẫu trước khi chọn việc tiếp theo.
+Dùng 5 lớp làm danh sách kiểm, không bắt buộc lập bảng trước khi code. Trong README ghi ngắn căn cứ quan trọng (tệp/hàm), phần phải dựng lại và lý do, khác biệt, kết quả và giới hạn. Phân biệt thông số [nguồn], [đo] và [ước lượng] kèm lý do. Nếu bị chặn, tiếp tục phần kiểm được, không tự duyệt. Chỉ lưu ảnh bản Việt trong repo.
 
-### Quy trình 4 bước (từ mở đến kết)
+### Source Inspector
 
-1. **Đọc mã nguồn công khai trước (`[nguồn]`).**
-   - Dùng DevTools, Playwright hoặc công cụ sẵn có để đọc DOM, CSS, `@keyframes`, JS bundle, SVG, WebGL shader và tài nguyên công khai (chỉ tích hợp mã/tài sản có quyền phù hợp).
-   - Xác định **thư viện & cơ chế thực sự điều khiển từng lớp** (một trang tải GSAP chưa chắc nghi thức mở dùng GSAP) — kể cả nhánh riêng cho mobile/desktop.
-   - Ưu tiên chứng minh lại cơ chế đặc trưng khiến chủ dự án chọn mẫu trước khi hoàn thiện toàn bộ phần còn lại.
-2. **Lập bảng thông số thật và gắn nhãn nguồn gốc.**
-   - Với từng thành phần theo 5 lớp trên, ghi rõ: `trigger`, thứ tự, `delay`, `duration`, `overlap`, `easing`, vị trí đầu/cuối, `transform-origin`, `scale`, quỹ đạo, bóng tiếp xúc động, ánh sáng và nhịp lắng.
-   - Mọi con số trong README theme gắn nhãn rõ:
-     - **`[nguồn]`**: đọc trực tiếp từ HTML/CSS/JS/shader công khai.
-     - **`[đo]`**: đo trực tiếp trên runtime (dùng khi nguồn bị obfuscate, tính theo vật lý/WebGL/Canvas/video, hoặc kiểm chứng sau Việt hóa).
-     - **`[ước lượng]`**: không đọc được nguồn lẫn không đo trực tiếp (phải nêu lý do).
-3. **Chọn công nghệ linh hoạt & tái dựng đúng cơ chế.**
-   - Dùng lại `@sayhello/engine`, `standard-kit` và `client/lib.js` (`gsap` + `ScrollTrigger`, `three` + `three-post`, `lenis`) khi đáp ứng tốt.
-   - **Không ép cứng “chỉ dùng thư viện có sẵn”:** nếu mẫu gốc dùng thư viện khác (như Lottie, Rive nhẹ, spring physics…) giúp sát trải nghiệm và làm nhanh hơn thì chủ động đề xuất cài/nạp thêm (ưu tiên lazy-load sau bìa, xét giấy phép, dung lượng, hiệu năng Safari iOS/Zalo và fallback khi `lite` / lỗi CDN / mất WebGL). Chỉ tránh tự viết lại thứ đã có sẵn.
-   - Để phân biệt rõ từng nhóm biến thể (hoa rơi, hover, click/chạm, mở bìa, album ngang/dọc, chuyển động ảnh), tra cứu [Bản đồ 11 phần và biến thể hiệu ứng trong Kho](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng).
-4. **Kiểm chứng runtime & đối chiếu đồng bộ (`[đo]`).**
-   - Dùng runtime để **xác minh** bản Việt chạy khớp thông số đã trích từ nguồn — nhất là khi gặp vật lý 3D/Canvas/video, thao tác kéo/chạm (chạm nhanh, kéo chậm, thả dở, cuộn xuôi/ngược, mở lại, cảm ứng thật vs chuột), tên Việt dài và font tiếng Việt.
-   - Khi đối chiếu, chạy cùng kích thước và biến thể, đặt mốc `0` tại cùng sự kiện (ví dụ lúc thả tay), kiểm các khung trước/giữa/sau mỗi điểm chuyển pha. Ghi rõ sai lệch lớn nhất nếu có, phần chỉ so bằng mắt, phần còn khác và giới hạn chưa đo (ví dụ Safari iOS/Zalo thật).
-   - Ảnh bìa và trang đã mở ở `lite` chỉ đủ kiểm bố cục tĩnh, **chưa đủ** để kết luận cơ chế/chuyển động đạt.
-   - Nếu nguồn bị chặn, ghi rõ đoạn chưa đọc/chưa xem và tiếp tục các đoạn còn kiểm được. Chỉ lưu ảnh bản Việt trong repo. Lặp sửa → kiểm lại tới khi hết sai lệch đã xác minh. Không tự xác nhận đạt khi thiếu bằng chứng hoặc thay chủ dự án duyệt.
+Chạy từ thư mục gốc với Node 24 và Playwright Chromium (nếu thiếu trình duyệt, chạy `npx playwright install chromium`).
 
-### Gói thông tin 1 lượt (giảm tối đa vòng prompt)
-Khi bắt đầu dựng hoặc sửa một mẫu có nguồn, gom đủ 5 mục trước khi code:
-1. URL nguồn + biến thể (`?case=`, `?variant=`) + viewport chuẩn (`390×844`, `1440×900`).
-2. Bảng thông số 5 lớp `[nguồn]` (lát cắt dọc cơ chế đinh `bia` + `loi-moi` trước khi làm toàn bộ các cảnh).
-3. Chốt ngay thư viện dùng lại từ repo vs **cài/nạp thêm từ ngoài**.
-4. Ràng buộc Việt hoá & dữ liệu khuyết (`when` ẩn cảnh thiếu, `Intl.Segmenter('vi')`, `dt` theo giây, chặn chạm xuyên `touchend`).
-5. Tiêu chí kiểm chứng `[đo]` (mốc `t = 0`, `320/390/1440`, `0/1/3/8/15` ảnh, `lite`, `reduced-motion`, `data-fx="off"`).
+```sh
+npm run inspect:source -- "https://xitie.co/demo/?case=2&to=An"
+npm run inspect:source -- "https://xitie.co/demo/?case=2&to=An" "--open=#intro" --scroll --screenshots
+npm run test:inspector
+```
+
+Chỉ dùng URL demo công khai, không đưa token hoặc dữ liệu khách vào lệnh. Agent tự tìm selector mở từ DOM và mã, chỉ dùng `--open` cho thao tác mở an toàn. Mặc định không bấm, không chụp. Sau khi đọc nguồn, chạy lại với thao tác phù hợp để lấy module tải muộn. Kiểm tra trạng thái thực tế sau thao tác. Cuộn tối đa 30 bước, trang ghim, iframe, kéo đặc biệt hoặc cảnh dài cần kiểm tiếp bằng Playwright/DevTools.
+
+Mỗi lần chạy in đường dẫn tạm ngoài Git. Trong từng thư mục 320/390/1440, đọc `network.json` để nối URL với tệp mã, `index.html.txt` để xem phản hồi gốc, `initial`, `opened`, `scrolled` để xem DOM, CSS và JSON từng giai đoạn. JSON gồm media query đọc được, SVG, canvas, thư viện toàn cục và tối đa 500 animation trình duyệt quan sát được. Đọc bundle để xác minh GSAP, WebGL và vòng lặp JS. Xem `issues.json`, lỗi HTTP và stylesheet khác miền trong `unreadable`. Tệp tạm có thể chứa dữ liệu của trang, không commit hoặc phát hành. Agent tiếp tục chuyển mã và kiểm thử.
 
 ---
 

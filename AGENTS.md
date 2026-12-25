@@ -11,7 +11,8 @@
 ## 2. Sản xuất
 
 - **Linh hoạt chọn công cụ & thư viện:** kiểm tra giải pháp sẵn có trước (`@sayhello/engine`, `standard-kit`, `client/lib.js`, DevTools, Playwright). Nếu công cụ/thư viện sẵn có đáp ứng tốt thì dùng lại; **nếu cài/nạp thêm thư viện ngoài (nhất là đúng thư viện mẫu gốc dùng) giúp sát nguồn và nhanh hơn thì chủ động dùng**, cân nhắc giấy phép, dung lượng (lazy-load sau bìa), hiệu năng Safari iOS/Zalo, fallback và chi phí bảo trì. Chỉ tránh tự code lại công cụ/thư viện đã có sẵn. Giữ script đo tạm ngoài Git và ngoài mã giao khách.
-- **Mẫu có nguồn (Source-First):** bắt buộc theo [quy trình và định nghĩa 5 lớp hiệu ứng](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn) — **đọc mã nguồn công khai trước** để lấy đúng cơ chế và thông số thật, dùng đúng thư viện/cơ chế quyết định trải nghiệm, rồi mới **đo runtime & đối chiếu khung hình** để kiểm chứng và bù phần khó đọc. Áp dụng cả khi rà lại các mẫu đã làm.
+- **Mẫu có nguồn (Source-First):** Trong ngữ cảnh sản xuất, chỉ cần link mẫu thiệp là đủ để triển khai trọn mẫu theo [quy trình](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn). Giữ biến thể, tự tìm ID đã có để tránh trùng, chạy `npm run inspect:source -- "<URL>"` và đọc mã công khai trước. Áp dụng cả khi rà mẫu cũ.
+- **Reuse → Port → Rebuild.** Dùng lại mã, tài nguyên và thư viện có quyền phù hợp. Khi chuyển sang engine, giữ cơ chế, hình học, nhịp và responsive của nguồn. Chỉ dựng lại phần có trở ngại cụ thể. Ưu tiên độ sát nguồn hơn sự tiện lợi của helper nội bộ. Không đoán bằng ảnh khi đọc được mã. Tự kiểm tra, sửa và kiểm lại đến bước ⑤.
 
 - Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
 
