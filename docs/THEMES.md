@@ -1,5 +1,11 @@
 # Từ ý tưởng đến thiệp được duyệt
 
+## Khi chủ dự án nêu phong cách hoặc ý tưởng
+
+Đọc [kho](san-xuat/KHO.md) và tìm theo cảm giác, vật liệu, bố cục, cử chỉ trong [danh mục](../apps/web/src/app/admin/kho-sang-tao/catalog.ts). Đánh giá ý tưởng trước. Nếu chỉ một chi tiết đáng học, giữ nó ở mức nghiên cứu. Khi có hướng đủ thuyết phục, tự chọn chủ đề, dựng nhịp bìa → thân → kết và chỉ dùng kỹ thuật hỗ trợ được nhịp đó. Có thể tự phát triển cách mới khi kho chưa có lựa chọn phù hợp. Chốt hệ chữ, tỷ lệ, màu và vật liệu nhất quán. Kiểm tra xung đột cử chỉ, chuyển cảnh, ảnh ít và tên dài. Ghi lý do phối và phần tự phát triển trong README mẫu. Chủ dự án chỉ cần mô tả điều mình thích. Với yêu cầu bám sát một nguồn cụ thể, vẫn đối chiếu nguồn trước khi đề xuất sáng tạo vượt phạm vi.
+
+Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đọc của Hiyori B, hoa ép ở mép giấy Botanical và thư cào VOWS ở cuối. Dùng một nghi thức mở duy nhất, vẽ lại tạo hình theo cùng bảng màu. Tận dụng API chung, tách kỹ thuật hữu ích khỏi theme gốc trước khi dùng lại.
+
 ## 1. Khảo sát theo [quyết định sản xuất](san-xuat/README.md)
 
 Đọc [góc nhìn người mua](GOC-NHIN-NGUOI-MUA.md), [phân hạng](ALBUM-VA-PHAN-HANG.md) và [thiết kế](DESIGN.md). Ghi vào README chủ đề theo [phiếu](san-xuat/PHIEU.md). Với URL, ghi ngày xem, biến thể, kích thước, quyền dùng, nguồn và phần chưa quan sát. Với ý tưởng gốc, xác định trải nghiệm muốn đạt. Không suy diễn chuyển động từ ảnh tĩnh.

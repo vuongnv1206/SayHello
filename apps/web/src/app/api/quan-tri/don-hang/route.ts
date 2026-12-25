@@ -1,16 +1,7 @@
 // API quản trị đơn thanh toán đang chờ duyệt: chỉ tài khoản có email trong ADMIN_EMAILS mới truy cập được.
-import { isSecure, readJson, reply } from "@/lib/api";
-import { currentUser } from "@/lib/auth";
-import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
-import { isAdminEmail } from "@/lib/payment";
-
-async function requireAdmin(request: Request) {
-  if (!guestStoreReady()) return { error: reply({ error: "Nơi lưu dữ liệu chưa được bật." }, 503) };
-  const user = await currentUser(isSecure(request));
-  if (!user) return { error: reply({ error: "Bạn cần đăng nhập trước." }, 401) };
-  if (!user.emailVerified || !isAdminEmail(user.email)) return { error: reply({ error: "Không có quyền quản trị." }, 403) };
-  return { user };
-}
+import { readJson, reply } from "@/lib/api";
+import { requireAdmin } from "@/lib/require-admin";
+import { callGuestFunction } from "@/lib/guest-store";
 
 export async function GET(request: Request) {
   const gate = await requireAdmin(request);

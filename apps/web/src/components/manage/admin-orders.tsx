@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { card, ghost, primary } from "@/components/ui/couple-styles";
 import { formatTime } from "@/lib/guests";
 
@@ -68,6 +69,7 @@ export function AdminOrders() {
     <>
       <p className="mb-6 text-[14px] text-ink-muted">
         Quản trị viên: <strong className="font-medium text-ink">{email}</strong>
+        <Link className="ml-4 underline" href="/admin/kho-sang-tao/">Kho sáng tạo →</Link>
       </p>
       {error && (
         <p role="alert" className="mb-4 rounded-[6px] border border-danger-border bg-danger-soft px-4 py-3 text-[14px] text-danger">

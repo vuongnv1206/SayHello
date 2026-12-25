@@ -1,0 +1,84 @@
+.atelier {
+  width: 100%;
+  color-scheme: light;
+  --pine: #214c40;
+  color: #243d35;
+  max-width: 1480px;
+  margin: auto;
+  padding: clamp(18px, 4vw, 64px);
+  font-size: 16px;
+}
+body:has(.atelier) { background: #f8f5ed; }
+.atelier header, .atelier nav, .facets, .workbench .switches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.atelier header { justify-content: space-between; margin: 24px 0; }
+.atelier h1, .atelier h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; }
+.atelier h1 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.04em; }
+.atelier h2 { font-size: 30px; margin: 12px 0; }
+.atelier a, .atelier summary { text-decoration: underline; text-underline-offset: 4px; }
+.atelier button, .atelier select, .atelier summary { cursor: pointer; }
+.atelier input, .atelier select, .atelier nav button, .workbench button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #b7c4bd;
+  background: white;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+}
+.atelier input[type=search] { width: min(100%, 360px); }
+.atelier nav { border-bottom: 1px solid #ccd5d0; padding-bottom: 20px; }
+.atelier button[aria-pressed=true], .workbench .replay { color: white; background: var(--pine); }
+.facets { margin: 20px 0 32px; }
+.atelier section { margin-bottom: 42px; }
+.research { max-width: 760px; margin-bottom: 22px; }
+.research p { margin-bottom: 8px; }
+.samples { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,245px),1fr)); gap: 28px 20px; }
+.samples button { text-align: left; min-width: 0; align-self: start; }
+.sample-image {
+  display: block;
+  aspect-ratio: 1.22;
+  border-radius: 14px;
+  background: #e8e2d6 center 30% / cover;
+  border: 1px solid #243d3520;
+  position: relative;
+}
+.sample-image span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: var(--pine);
+  color: white;
+  border-radius: 50%;
+  padding: 10px 0;
+  width: 44px;
+  text-align: center;
+}
+.samples button:hover .sample-image { outline: 2px solid var(--pine); outline-offset: 3px; }
+.atelier small { display: block; color: #505f59; margin: 14px 0 4px; font-size: 14px; }
+.samples strong { font-size: 19px; font-weight: 600; }
+.atelier dialog { width: 96vw; height: 94dvh; margin: auto; background: #fffdf7; color: inherit; border-radius: 18px; padding: 0; }
+.atelier dialog::backdrop { background: #0e211ecd; }
+body:has(.atelier dialog[open]) { overflow: hidden; }
+.workbench { display: grid; grid-template-columns: 360px minmax(0,1fr); height: 100%; }
+.workbench aside { padding: 20px; overflow: auto; }
+.workbench label, .workbench .switches { display: flex; margin-top: 16px; }
+.workbench label { flex-direction: column; gap: 6px; }
+.workbench details { margin-top: 16px; }
+.workbench details > * { margin-bottom: 12px; }
+.workbench code { display: block; overflow-wrap: anywhere; font-size: 14px; }
+.workbench .close-trial { float: right; font-size: 24px; padding: 2px 14px; }
+.stage { background: #d9e1db; display: grid; justify-items: center; min-height: 0; }
+.stage iframe { height: 100%; border: 0; background: white; }
+@media(max-width: 800px) {
+  .atelier dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .workbench { grid-template-columns: minmax(0,1fr); grid-template-rows: 55% 45%; }
+  .stage { grid-row: 1; }
+  .workbench aside { padding: 14px; }
+  .workbench .close-trial { position: sticky; top: 0; }
+  .atelier nav button { padding-inline: 9px; }
+}

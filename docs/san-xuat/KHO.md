@@ -1,5 +1,15 @@
 # Kho kỹ thuật và kiến thức thiết kế
 
+## Kho sáng tạo trong Admin
+
+Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc theo phần thiệp, nhóm và thao tác. Theo kỹ thuật gom biến thể. Theo mẫu gốc dẫn đến nguồn, phong cách và gợi ý phối. Đọc [cách phát triển từ ý tưởng](../THEMES.md) khi tự sáng tạo.
+
+**Tiêu chí đưa vào kho.** Chỉ chọn kỹ thuật có giá trị rõ ràng, có thể tái sử dụng và chỉ ra được tình huống cụ thể áp dụng cho mẫu khác. Ghi khi nào nên dùng và giới hạn trong applications. Nếu chỉ đổi hoa văn, màu hoặc nội dung, liên kết về kỹ thuật cũ khi cần. Chỉ tách biến thể có khác biệt đáng học về cách dùng hoặc hành vi. Một mẫu có thể không đóng góp mục nào. Ý tưởng chưa đủ sức thành sản phẩm có thể dừng ở ghi chú nghiên cứu. Không ép phối cho đủ thành phần hoặc đủ nhóm.
+
+Khi có kỹ thuật đạt tiêu chí, cập nhật [danh mục trong Git](../../apps/web/src/app/admin/kho-sang-tao/catalog.ts) cùng mã. Khai báo nguồn, phong cách, nguyên tắc phối, ID cảnh, nhóm, kỹ thuật, tên biến thể, thao tác, cách làm và tệp triển khai. Kiểm tra cảnh trong demo. Ảnh thẻ là ảnh chụp demo SayHello ở 390 × 680 lưu WebP tại `apps/web/public/creative/<theme>-<scene>.webp`, dùng hậu tố riêng nếu cần cận cảnh. Chỉ dùng tài sản demo được phép công khai. Dùng chung tên kỹ thuật cho các biến thể. Cảnh độc lập dùng chính demo với những phần khác ẩn đi. Giữ toàn trình cho trải nghiệm phụ thuộc nhiều cảnh.
+
+Khảo sát cả mỹ thuật và kỹ thuật, đọc HTML, CSS và JS công khai khi có thể. Kỹ thuật chưa dùng chỉ ghi trong README nghiên cứu, nêu rõ quan sát, suy luận và phần chưa kiểm chứng. Khi sản phẩm cần mới dựng và đánh giá lại theo tiêu chí trên. Kho lớn theo sản phẩm, không cần nhập liệu thủ công trong Admin hay tải website gốc về.
+
 Tra theo mở thiệp, chuyển động, album, bố cục, chữ, vật liệu, tương tác, kể chuyện, trang trí và UX. Mỗi mục ghi nguồn, mẫu đầu tiên, nơi dùng, cách thử, phần điều chỉnh được, bản tĩnh, giới hạn và mức kiểm chứng. Liên kết mã dùng chung hoặc bài học trong README, tránh chép lại triển khai.
 
 ## Album

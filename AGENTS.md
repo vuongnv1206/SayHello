@@ -9,6 +9,8 @@
 
 ## 2. Sản xuất
 
+- Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
+
 - Theo [quyết định sản xuất](docs/san-xuat/README.md) và [tiến độ](docs/STATUS.md). Làm trọn từng mẫu từ khảo sát đến nghiệm thu và tích lũy, chủ động chuyển tiếp sau bước ⑤. Chỉ chủ dự án xác nhận bước ⑥. Duyệt phát hành riêng.
 - Mẫu mới tạm Standard (basic). Theme quyết định bố cục và hiệu ứng. Mở theo nhịp nguồn, phản hồi ngay, nghi thức dài có data-skip dễ tìm. Tôn trọng ✦, ?tier=lite và prefers-reduced-motion.
 - [Album](docs/ALBUM-VA-PHAN-HANG.md) demo tối thiểu 8 ảnh khác nhau. Tự do bố cục, dùng lại kỹ thuật phù hợp của engine.

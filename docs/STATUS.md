@@ -4,6 +4,12 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage chờ xem bản chạy. Kế tiếp M13 Stitch**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
+## Kho sáng tạo · 25/12/2026
+
+[Kho trong Admin](san-xuat/KHO.md) có 16 mục thuộc 11 kỹ thuật từ VOWS, Exhibit, Hiyori B và Botanical. Khi tiếp tục Heritage, dùng [quy trình từ ý tưởng](THEMES.md) và chỉ tích lũy kỹ thuật có giá trị dùng lại. Một mẫu có thể không thêm mục nào.
+
+Node 24.19.0 đồng bộ 42 mẫu, 345 bài kiểm đạt, lint, typecheck và build đạt. Chrome trên dev với Auth giả lập kiểm 401/403/200, ba chế độ duyệt, mở 16 mục, thử cào hai biến thể, đổi ngưỡng, đặt lại, thay lời nhắn và ảnh đầu album. Kiểm danh mục và phòng thử VOWS ở 320, 390 và 1440 px cùng trường hợp giảm chuyển động. Điều chỉnh tốc độ áp dụng cho CSS. Chưa kiểm phiên Admin thật, Safari iOS, Zalo hoặc tương tác trên máy chủ production. Chưa triển khai lên website.
+
 ## Chuẩn hóa trên main · 24/12/2026
 
 **Đợt chuẩn hóa được đóng gói để commit và push lên main. Chưa deploy.** [34 chủ đề](../packages/themes/) chứa 40 lựa chọn theo hạng. Xem [quy trình](THEMES.md), [ánh xạ tệp](../packages/theme-files.json) và chạy `npm run themes` sau khi đồng bộ. Giữ ID, URL cũ và nguồn tài sản của Đầm Sen, Sơn Mài, Thập Lý. Các mã M chỉ còn là khóa tra cứu trong đợt 23 mẫu. VOWS, Hiyori B, Heritage và Stitch có hồ sơ và tư liệu tại thư mục chủ đề.

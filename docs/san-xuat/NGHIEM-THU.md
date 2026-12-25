@@ -1,5 +1,7 @@
 # Kiểm bản Việt trước khi trình
 
+Khi có nội dung đạt tiêu chí và được thêm vào [Kho sáng tạo](KHO.md), kiểm tra trong cùng đợt thay đổi. Tìm cảnh từ cả ba chế độ, so bản thử với demo, kiểm tra đặt lại, xem trên điện thoại và khung rộng. Thao tác thử chỉ có hiệu lực trong phiên, không gửi biểu mẫu thật. Kiểm tra quyền quản trị khi thay API.
+
 Mỗi phép thử ghi đã đạt, lỗi, chưa thử hoặc không áp dụng kèm lý do. Chuẩn đối chiếu mỹ thuật lúc này là chính sản phẩm nguồn. Không đặt mục tiêu điểm để ép các mẫu giống nhau.
 
 ## Ba lớp nghiệm thu
