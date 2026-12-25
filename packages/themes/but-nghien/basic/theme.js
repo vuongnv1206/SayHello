@@ -1,6 +1,6 @@
 import {html,br} from '@sayhello/engine';
 import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
-import {redPaperSections} from '../../../standard-kit/src/red-paper.js';
+import {redPaperSections,doubleHappiness} from '../../../standard-kit/src/red-paper.js';
 
 function swash(){
   return html`<svg class="bn-stroke" viewBox="0 0 200 18" fill="currentColor" aria-hidden="true">
@@ -10,10 +10,7 @@ function swash(){
 }
 function stamp(){
   return html`<span class="bn-stamp" aria-hidden="true">
-    <svg viewBox="0 0 82 72" fill="none" stroke="currentColor" stroke-width="3">
-      ${[0,38].map(x=>html`<path transform="translate(${x})" d="M22 3V17M4 9H40M9 16H35M10 22H34V32H10ZM15 33L19 41M30 33L26 41M9 48H35V65H9Z"/>`)}
-      <path d="M2 41H80"/>
-    </svg>
+    ${doubleHappiness()}
   </span>`;
 }
 const seam=()=>html`<span class="gs-seam" aria-hidden="true">◆</span>`;

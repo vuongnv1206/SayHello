@@ -216,10 +216,12 @@ import lanna from '../../themes/lanna/basic/theme.js';
 import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
 import gamSon from '../../themes/gam-son/basic/theme.js';
+import mocBan from '../../themes/moc-ban/basic/theme.js';
 import saoRoi from '../../themes/sao-roi/basic/theme.js';
 import trangNon from '../../themes/trang-non/basic/theme.js';
 import butNghien from '../../themes/but-nghien/basic/theme.js';
 for(const [theme,hero,thanks] of [
+  [mocBan,still('hero'),still('thanks')],
   [saoRoi,sun(1),sun(3)],
   [trangNon,still('thanks'),still('hero')],
   [butNghien,sun(3),sun(1)],
@@ -232,7 +234,7 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
-  if(['gam-son','but-nghien','trang-non','sao-roi'].includes(theme.id)){
+  if(['gam-son','but-nghien','trang-non','sao-roi','moc-ban'].includes(theme.id)){
     const scroll=['but-nghien','sao-roi'].includes(theme.id);
     sample.images={...sample.images,bride:scroll?sun(5):still('bride'),groom:scroll?sun(4):still('groom'),
       album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};

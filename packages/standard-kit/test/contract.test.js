@@ -21,9 +21,9 @@ test('Bìa mở ngay khi tắt hiệu ứng hoặc giảm chuyển động dù �
   }
 });
 
-const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi'];
+const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban'];
 
-for(const id of ['gam-son','but-nghien','trang-non','sao-roi'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
+for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];
   const {value}=parseInvitationInput({
     theme:id,slug:'ngay-thanh-hon',groom:'Huy',bride:'An',

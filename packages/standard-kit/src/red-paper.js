@@ -33,3 +33,10 @@ export function redPaperSections(s,seam,closing){
     {...s.end,render:closing}
   ];
 }
+
+export function doubleHappiness(){
+  return html`<svg viewBox="0 0 82 72" fill="none" stroke="currentColor" stroke-width="3">
+      ${[0,38].map(x=>html`<path transform="translate(${x})" d="M22 3V17M4 9H40M9 16H35M10 22H34V32H10ZM15 33L19 41M30 33L26 41M9 48H35V65H9Z"/>`)}
+      <path d="M2 41H80"/>
+    </svg>`;
+}

@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "moc-ban": {
+    id: "moc-ban",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("moc-ban") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["moc-ban"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/moc-ban/",
+    preview: "/_e/standard-kit/assets/hero.webp",
+  },
   "sao-roi": {
     id: "sao-roi",
     collection: "standard",
