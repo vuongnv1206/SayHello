@@ -1,5 +1,9 @@
 # M08 · Starlit (Đêm Sao)
 
+## Rà lại bằng Source Inspector
+
+[nguồn] star-breathe đi từ 0,86 tới 1,05 trong 3,2 giây. Đã hạ giới hạn cũ 1,06. [đo] Chrome 320/390/1440 có sl-breathe trên bìa và dừng khi tắt ✦. Giữ nền sao canvas riêng.
+
 Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.js) · [Bầu trời & chòm sao](basic/night.js) · [CSS](basic/theme.css) · [Kiểm thử](test/contract.test.js).
 
 [Nguồn · Xitie Starlit case 10](https://xitie.co/demo/starlit/?case=10&to=An) · [Quy trình Source-First](../../../docs/THEMES.md) · [Tiến độ](../../../docs/STATUS.md)

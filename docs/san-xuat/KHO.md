@@ -1,5 +1,7 @@
 # Kho kỹ thuật và kiến thức thiết kế
 
+**Khảo sát mẫu có phần xem trước.** Với [Paperless Post](../../packages/themes/botanical-pressed-wildflower/README.md), mở Preview rồi tìm iframe có đường dẫn `/composition/` trước khi đọc chuyển động. Trang danh mục có animation và nút phát riêng. DOM ban đầu có thể chưa có iframe. Với [Jardim](../../packages/themes/jardim/README.md), kiểm tra khung giữa khi hoa tách và chữ phía dưới bắt đầu hiện. Cho phép nét lá vượt viewBox nhưng cắt toàn cảnh tại mép bìa.
+
 ## Kho sáng tạo trong Admin
 
 Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc theo phần thiệp, nhóm và thao tác. Theo kỹ thuật gom biến thể. Theo mẫu gốc dẫn đến nguồn, phong cách và gợi ý phối. Đọc [cách phát triển từ ý tưởng](../THEMES.md) khi tự sáng tạo.

@@ -1,5 +1,9 @@
 # M10 · Hiyori Mùa Đông
 
+## Rà lại bằng Source Inspector
+
+[nguồn] .intro-hint giảm độ mờ giữa chu kỳ blink 2,4 giây. Đã thêm vào lời nhắc vén sương, giữ cành thông riêng. [đo] Chrome 320/390/1440 có hw-hint và hw-spin. Tắt ✦ dừng hw-hint.
+
 ## Hướng mỹ thuật hiện tại
 
 **Bản Việt, chờ duyệt** — Chủ dự án nhận xét bản trước trông trẻ con. Bỏ dây đèn nhiều màu, núi khối, cây thông hình học và biểu tượng hoạt hình. Giữ sương và dấu tuyết. Cormorant Garamond từ [VOWS](../vows/README.md) cho tiêu đề, EB Garamond cho thân. Ảnh thật đủ khung có đường viền bạc, cành thông vẽ nét mực ở góc. Không gắn tranh vào ảnh. Giữ album ngang.

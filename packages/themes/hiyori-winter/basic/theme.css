@@ -12,6 +12,10 @@ h2{font-size:clamp(32px,7vw,44px);font-weight:500}
 .sh-gate em{font:400 clamp(29px,8vw,44px)/1.2 var(--sh-font-display)}
 .sh-gate span{letter-spacing:.06em}
 .sh-gate span:last-child,.hw-title{font-size:13px;text-transform:uppercase;letter-spacing:.21em}
+@keyframes hw-hint{50%{opacity:.35}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .sh-gate [data-open]>span:last-child{animation:hw-hint 2.4s ease-in-out infinite}
+}
 .hw-flake{width:29px;display:block;margin:0 auto;color:var(--sh-accent)}
 .sh-gate .hw-flake{width:92px}
 #mua-dong{background:linear-gradient(#dae6eb,var(--sh-bg));padding:clamp(36px,8svh,78px) 0 26px}

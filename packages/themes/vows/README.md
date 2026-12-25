@@ -1,5 +1,9 @@
 # M01 · VOWS
 
+## Rà lại bằng Source Inspector
+
+[nguồn] wedding-editorial/fx.js kích hoạt lưới ở top 82%. Mỗi ngày hiện trong 320 ms, cách nhau 16 ms. Tim bắt đầu sớm 150 ms, xoay từ −28° và nảy trong 700 ms. Áp dụng riêng từng tháng, bỏ qua ô trống và thứ. [đo] Chrome 320/390/1440, opacity ngày đầu từ 0 về 1 sau cuộn. Bản Việt dùng tim CSS bọc số thay cho path riêng.
+
 ## Đối chiếu từng khung · 25/12/2026
 
 [Xitie case 2](https://xitie.co/demo/?case=2&to=An), Chrome 390 × 844. Tại dấu cuối, khóa góc ngẫu nhiên −5° và lấy lúc xác nhận giữ làm mốc 0. Đối chiếu 34 mốc 0–550 ms ở 60 Hz. Ma trận 2D và độ mờ trùng ở từng mốc. Dấu thu từ 2,1 qua 0,94 lúc 62% rồi về 1. Lời cảm ơn hiện sau 250 ms, dịch 6 px trong 700 ms. Chạm ngắn dưới 250 ms nhắc giữ. Giữ họa tiết của bản Việt và nội dung theo tên khách. Chưa đo từng mảnh giấy ngẫu nhiên.

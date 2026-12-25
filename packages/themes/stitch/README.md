@@ -1,5 +1,9 @@
 # M13 · Stitch · 25/12/2026
 
+## Rà lại bằng Source Inspector
+
+[nguồn] .stitch-rule svg chạy 16 bước trong 1,2 giây sau 200 ms. .timeline-item chạy 9 bước trong 1 giây sau 350 ms. Chuyển nhịp tương ứng sang đường chỉ tiêu đề và đường dọc sự kiện. [đo] Chrome 320/390/1440 mở và cuộn đến cuối, có RSVP. Chưa đo từng mũi chỉ.
+
 ## Đối chiếu từng khung · 25/12/2026
 
 [Xitie Stitch](https://xitie.co/demo/stitch/?to=An), Chrome 390 × 844. Tên An dùng cùng phông hệ thống, lấy mẫu ô 8 × 8 trên canvas rồi dựng mũi chéo SVG theo hàng. Đối chiếu tọa độ trong viewBox của cả 208 mũi đều khớp. Mũi mới thu từ 1,7 về 1 trong 280 ms, độ mờ và ma trận khớp 18 mốc. Kim dừng ở mũi vừa khâu. Thả trước 1,8 giây sẽ tháo chỉ.

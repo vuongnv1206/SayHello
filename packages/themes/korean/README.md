@@ -1,5 +1,9 @@
 # M16 · Korean · Dấu Sáp
 
+## Rà lại bằng Source Inspector
+
+[nguồn] wk-grain trên body::after dùng fractalNoise, ô 280 px và 8 vị trí mỗi 840 ms. Đã bổ sung lớp hạt không bắt chạm. [đo] Chrome 320/390/1440 nhận kr-grain và dừng khi tắt ✦. Đã thử lại mở và cuộn desktop sau lần đầu chờ quá hạn. Chưa kiểm chi phí trên máy thật.
+
 Standard tạm thời. Mã công khai `korean`. [Nguồn](https://xitie.co/demo/korean/?to=An&case=7) · [Bố cục](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Đường dẫn thử `/demo/korean/`.
 
 ## Cơ chế và mỹ thuật

@@ -171,6 +171,25 @@ function stageNames(el,ctx){
   });
 }
 
+function mountDates(el,ctx){
+  if(ctx.reduced||ctx.effectsOff)return;
+  ctx.lib('scroll').then(({gsap,ScrollTrigger})=>{
+    if(ctx.reduced||ctx.effectsOff||!ScrollTrigger)return;
+    const group=gsap.context(()=>{
+      for(const grid of el.querySelectorAll('.sh-cal-grid')){
+        if(grid.getBoundingClientRect().top<innerHeight)continue;
+        const days=grid.querySelectorAll('span:not(:empty)');
+        const heart=grid.querySelector('.is-day i');
+        const timeline=gsap.timeline({scrollTrigger:{trigger:grid,start:'top 82%',once:true}});
+        timeline.from(days,{opacity:0,duration:.32,stagger:.016,ease:'power1.out'});
+        if(heart)timeline.from(heart,{scale:0,rotation:-28,duration:.7,ease:'back.out(2.4)'},'-=.15');
+      }
+    });
+    ctx.on('effects',({on})=>{if(!on)group.revert();});
+    ctx.on('motion',({motion})=>{if(motion==='lite')group.revert();});
+  }).catch(()=>{ /* The static calendar is already visible. */ });
+}
+
 function mountGallery(el,ctx){
   if(ctx.reduced||ctx.effectsOff)return;
   const items=[...el.querySelectorAll('.plates figure')];
@@ -343,7 +362,7 @@ export default defineTheme({
        <figcaption>Fig. ${two(i+1)} ${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}
     </div>`;
    },mount:mountGallery},
-  {id:'lich',label:'Ngày cưới',provides:['when'],when:c=>c.events.length>0,
+  {id:'lich',label:'Ngày cưới',provides:['when'],when:c=>c.events.length>0,mount:mountDates,
    render:c=>html`<div class="v-side">${heading('The day','Ngày cưới')}</div><div class="v-column">
     ${dates(c)}
     ${c.events.map((e,i)=>html`<article class="slot" data-ev="${i}"><em>${gioCua(e.date)}</em><div><h3>${e.title}</h3>${ngayDu(parts(e.date))}<p>${e.lunar||''}</p>${e.gcal?html`<a target="_blank" rel="noopener noreferrer" href="${e.gcal}">Google Calendar ↗</a>`:''}${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Tải lịch .ics ↓</a>`:''}</div></article>`)}

@@ -1,5 +1,9 @@
 # M02 · Hiyori B
 
+## Rà lại bằng Source Inspector
+
+[nguồn] .intro-hint dùng blink 2,4 giây với ease-in-out. Đã sửa đường cong mặc định ease của lời nhắc. [đo] Chrome 320/390/1440 có hy-hint ở bìa, tắt ✦ dừng nhịp.
+
 ## Đối chiếu từng khung · 25/12/2026
 
 [Hiyori B](https://wedding.knittinghiyori.com/b/). Thay các phần tử CSS bằng Canvas 2D như nguồn. Dùng 9 hoặc 14 cánh, bảng ba màu theo chủ đề, giới hạn mật độ điểm ảnh 2. Khi giảm chuyển động, tắt ✦ hoặc ẩn tab, dừng vòng vẽ. Chuẩn hóa vận tốc theo thời gian lấy 60 Hz làm mốc.

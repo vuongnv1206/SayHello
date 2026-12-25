@@ -1,5 +1,23 @@
 @import "../../../standard-kit/src/season-paper.css";
 
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) body::after{
+    content:"";position:fixed;inset:-280px;z-index:60;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H280V280H0Z' filter='url(%23paper)' opacity='.7'/%3E%3C/svg%3E");
+    animation:kr-grain .84s steps(1) infinite;
+  }
+}
+@keyframes kr-grain{
+  0%,100%{transform:translate(0);opacity:.13}
+  12.5%{transform:translate(-142px,58px);opacity:.1}
+  25%{transform:translate(94px,-176px);opacity:.16}
+  37.5%{transform:translate(-218px,-72px);opacity:.12}
+  50%{transform:translate(176px,122px);opacity:.15}
+  62.5%{transform:translate(-58px,204px);opacity:.1}
+  75%{transform:translate(236px,-34px);opacity:.14}
+  87.5%{transform:translate(-188px,-148px);opacity:.13}
+}
+
 :root{--sh-bg:#ebe6dd;--sh-ink:#392e27;--sh-muted:#655449;--sh-soft:#c4ad98;--sh-accent:#784737;--sh-surface:#fffbf3;--sh-radius:0}
 .sh-gate{--ew:min(76vw,46svh);--eh:calc(var(--ew)*1.25);--tip:56.5%;--wax:calc(var(--ew)*.215);background:#efe7db;color:#44382f}
 .sh-gate [data-open]{gap:32px;padding-top:104px}

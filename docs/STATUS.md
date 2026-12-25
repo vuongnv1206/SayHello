@@ -4,6 +4,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại (25/12/2026)
 
+- **Rà Source Inspector theo mã mẫu.** Đã sửa [M01](../packages/themes/vows/README.md), [M02](../packages/themes/hiyori-b/README.md), [M06](../packages/themes/jardim/README.md), [M08](../packages/themes/starlit/README.md), [M10](../packages/themes/hiyori-winter/README.md), [M13](../packages/themes/stitch/README.md), [M16](../packages/themes/korean/README.md). Chrome 320/390/1440 đã thử mở, cuộn, kiểm tra tràn ngang, tắt fx và mở thẳng lite với reduced motion trên 14 bản Việt. Đây là kiểm tra kỹ thuật, chưa duyệt ⑥.
+- **Phần còn khác hoặc chưa xác minh.** M03 có cùng nhịp cửa 1,8 giây và lời nhắc 2,4 giây. M04 đang sửa riêng, cần kiểm lại nhịp lời nhắc sau tích hợp. M05 nguồn có DOM nhưng tải trang quá hạn. M09 giữ sen và chữ riêng. M14 chưa đối chiếu lại mô phỏng vải từng khung. M21 và M22 đã mở Preview tại 390 px, mỗi iframe có 8 canvas, chưa đo lại quỹ đạo phong bì. Chưa thử Safari iOS, Zalo, lưu và gửi RSVP thật.
+
 - **Quy trình & định nghĩa:** Đã chuẩn hoá lại theo nguyên tắc **Source-First** (đọc mã nguồn công khai trước để lấy đúng cơ chế & thông số `[nguồn]`, dùng đo runtime `[đo]` để kiểm chứng), linh hoạt **dùng lại hoặc cài/nạp thêm thư viện ngoài** khi sát nguồn/hiệu quả hơn, và bảng **5 lớp chuẩn** tại [THEMES.md](THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
 - **Bản đồ phần thiệp & biến thể hiệu ứng:** Đã ghi nhận kết quả brainstorm 25/12/2026 vào [Kho sáng tạo](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng) (11 phần của thiệp + 6 nhóm biến thể, tách rõ *đã có* và *đề xuất mở rộng*) cùng checklist prompt 1 lượt tại [THEMES.md](THEMES.md#gói-thông-tin-1-lượt-giảm-tối-đa-vòng-prompt).
 - **Trang chủ `apps/web/`:** Đã thiết kế lại theo phong cách xưởng giấy **Xanh Ô-liu Trầm (`#3F4D3A`)** kèm Light/Dark và commit lên `main` (`fbba189`).

@@ -78,7 +78,7 @@ html[data-motion=lite] .hy-line{animation:none}
 @keyframes hy-lift{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
 @keyframes hy-wave{from{rotate:-2deg}to{rotate:2deg}}
 @media(prefers-reduced-motion:no-preference){
- html:not([data-motion=lite],[data-fx=off]) .hy-address small{animation:hy-hint 2.4s infinite}
+ html:not([data-motion=lite],[data-fx=off]) .hy-address small{animation:hy-hint 2.4s ease-in-out infinite}
  html.sh-open:not([data-motion=lite],[data-fx=off]) :is(.hy-top>em,.hy-top>p,.hy-top h1){display:block;animation:bloom 1.4s .7s backwards}
  html.sh-open:not([data-motion=lite],[data-fx=off]) .hy-top h1{display:flex;animation-delay:1.3s}
  html:not([data-motion=lite],[data-fx=off]) .hy-art>svg{transform-origin:50% 92%;animation:hy-wave 7s ease-in-out infinite alternate}

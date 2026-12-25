@@ -1,5 +1,9 @@
 # M06 · Jardim · Vườn Nhỏ
 
+## Rà lại bằng Source Inspector
+
+[nguồn] iv-j-breeze và iv-j-part tách ba lớp trước, giữa, sau từ 1,16 / 1,22 / 1,28 giây. Dùng lại nhành SVG của bản Việt, vị trí theo khung màn hình, giữ huy hiệu và độ mờ đầu 8 px trên điện thoại, 10 px trên desktop. [đo] Chrome 320/390/1440 chạy jd-breeze và jd-part. Đã che chữ lộ sau bìa và cho lá vượt khung SVG, xem lại tại 390 px. Họa tiết không trùng nguồn.
+
 Standard tạm thời. Mã công khai `jardim`. [Nguồn](https://amorei.com.br/exemplo-de-convite/jardim) · [Bố cục](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Đường dẫn thử `/demo/jardim/`.
 
 ## Cơ chế và mỹ thuật

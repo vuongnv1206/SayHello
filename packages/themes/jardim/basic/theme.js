@@ -23,6 +23,9 @@ function initials(c){
 }
 function cover(c){
   return html`<button type="button" data-open data-ritual aria-label="Mở thiệp">
+    <span class="jd-garden" aria-hidden="true">
+      ${['back','mid','front'].map(layer=>html`<span class="jd-${layer}">${sprig()}${sprig()}</span>`)}
+    </span>
     <span class="jd-medal">${initials(c)}</span>
   </button><button type="button" data-skip>Bỏ qua</button>`;
 }
