@@ -1,5 +1,13 @@
 # Exhibit · M14
 
+## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
+
+Màn chính đã chuyển sang WebGL 2 qua Three.js r170 của engine. Dùng lưới 34×44, điểm ghim mép trên, mô phỏng bước 1/90 giây, bảy lượt ràng buộc kéo, chéo và uốn. Ánh sáng xiên, vải hai mặt, bóng trên tường và tự che bóng. Khi thả, vải về dáng treo trong 220 ms đồng thời rơi lệch từng góc. Sáng từ 340 ms, mờ 860–1300 ms, thu hồi tài nguyên đồ họa và gỡ bìa sau 1700 ms. Canvas 2D bên dưới chỉ dùng trong lúc tải và khi mất WebGL. Bảng cũ về mép vải 2D bên dưới là lịch sử.
+
+Đọc scene, render, CSS công khai, cuộn case 2 từ bìa qua chuyện, tường ảnh, lịch, địa điểm, cào thư, hồi âm tới ký tên. Xé cuống ngang trên mobile hoặc xuống trên desktop khi vượt 44 px, cũng nhận click và bàn phím. Nhịp 950 ms với điểm đổi góc 18%. Sổ cuối nhận bút 1–2,9 px theo tốc độ, dừng một giây để đóng dấu ngày xem. Nét bút chỉ trên canvas tại chỗ, không gửi kèm RSVP hay lời chúc. Sau dấu ngày 1,5 s, treo nét ký hoặc tên nhập bằng bàn phím cạnh ảnh bìa nếu có, hiện dần 900 ms. Dùng lại canvas trong DOM, không xuất tệp. Ký lại trả giấy về sổ và xóa nét.
+
+Chrome 320/390/1440 đã xác nhận canvas WebGL hoạt động, giữ kéo, buông, gỡ canvas sau mở, xé ngắn không mất vé, xé 65 px, vào và đóng hồi âm, ký và ký lại. 390 thử chặn CDN và mất context vẫn mở được. Đối chiếu nếp vải bằng hình và thông số, chưa đo sai số từng đỉnh. Khung ảnh và văn bản thay đổi theo dữ liệu. Chưa xác minh GPU điện thoại thật.
+
 ## Đo màn vải · 25/12/2026
 
 [Demo case 2](https://xitie.co/demo/exhibit/?case=2&to=An) chạy nhánh WebGL g3-on trên Chrome. [Scene](https://xitie.co/templates/wedding-exhibit/scene.js) ghim mép trên, giữ điểm chạm rồi buông góc phải trước trái khoảng 100 ms. [CSS](https://xitie.co/templates/wedding-exhibit/style.css) có nhánh dự phòng 1,15 giây. Bản Việt trước đó trộn nhịp dự phòng với mô phỏng canvas và chỉ nhận kéo lên.

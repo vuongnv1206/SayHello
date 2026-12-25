@@ -1,5 +1,6 @@
 {
   "standard-kit/src/editions/exhibit.js": "themes/exhibit/basic/theme.js",
+  "themes/exhibit/cloth.js": "themes/exhibit/basic/cloth.js",
   "themes/exhibit/visit.js": "themes/exhibit/basic/visit.js",
   "themes/exhibit/theme.css": "themes/exhibit/basic/theme.css",
   "standard-kit/src/editions/botanical-pressed-wildflower.js": "themes/botanical-pressed-wildflower/basic/theme.js",

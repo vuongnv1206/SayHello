@@ -2,6 +2,17 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
+## Hàng đợi đang làm · hoàn thiện sáu mẫu trước khi dựng M22
+
+Chủ dự án yêu cầu bám nguồn từ bìa tới cuối, làm trọn từng mẫu theo thứ tự **Stitch → Exhibit → Botanical → Hiyori B → Heritage → VOWS**. Tự chuyển tiếp, không đợi nhắc. Đây là lượt hoàn thiện riêng, giữ nguyên cột duyệt của chủ dự án trong bảng sản xuất. Theo [quy trình](THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn), cập nhật kết quả và giới hạn ở README từng mẫu rồi ghi điểm tiếp tục ngay tại đây. Chưa sang M22.
+
+Đã rà lần lượt cả sáu từ bìa đến cuối. Ưu tiên làm giống nguồn trước, dùng đúng cơ chế và thư viện sẵn có khi phù hợp. Không tự sáng tạo thêm hoặc đổi hướng khi chưa được yêu cầu. Đọc mục đầu README từng mẫu trước khi sửa tiếp.
+
+- [Stitch](../packages/themes/stitch/README.md) · lịch, album, cào thư. [Exhibit](../packages/themes/exhibit/README.md) · Three.js WebGL, vé, ký tại chỗ và treo chữ ký cạnh ảnh. [Botanical](../packages/themes/botanical-pressed-wildflower/README.md) · quỹ đạo phong bì và thiệp.
+- [Hiyori B](../packages/themes/hiyori-b/README.md) · cánh hoa và nhịp chữ. [Heritage](../packages/themes/heritage/README.md) · hiện từng đoạn và đếm ngược. [VOWS](../packages/themes/vows/README.md) · đóng dấu cuối.
+- Đã kiểm tra Chrome cảm ứng giả lập 320/390/1440 và lite, giảm chuyển động ở 390 trên sáu mẫu. Không tràn ngang, không bật nhầm hộp thoại khi mở. Node 24 đồng bộ, 350 kiểm thử, lint, typecheck và build đạt.
+- Còn đo sai số nếp vải Exhibit, so khung giữa các đoạn chưa đo, thử Safari iOS và Zalo thật. Chưa duyệt bước ⑥ hoặc phát hành.
+
 ### 25/12/2026 · Đối chiếu sáu mẫu đã dựng
 
 Đã đo kéo chỉ và thêu [Stitch](../packages/themes/stitch/README.md), kéo màn [Exhibit](../packages/themes/exhibit/README.md), góc thiệp [Botanical](../packages/themes/botanical-pressed-wildflower/README.md), cửa [Hiyori B](../packages/themes/hiyori-b/README.md) và [Heritage](../packages/themes/heritage/README.md). Dùng chung xử lý chạm của [VOWS](../packages/themes/vows/README.md) cho ba mẫu có bìa kéo. Xem README từng mẫu để biết thông số, phần còn khác và giới hạn đo. Đã cập nhật [Kho](san-xuat/KHO.md).

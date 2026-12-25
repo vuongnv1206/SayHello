@@ -1,7 +1,8 @@
 import {defineTheme,html,br,parts,countdown,reveal,pinGallery} from '@sayhello/engine';
 import {bindCoverPull,contacts,mountPaperChoice,paperChoice,bindReplyDialog,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,CARD_VARIANTS} from '../../../standard-kit/src/helpers.js';
 
-import {schedule,tips,note,mountNote} from './visit.js';
+import {mountCloth} from './cloth.js';
+import {schedule,tips,note,mountNote,signBook} from './visit.js';
 
 export function photographs(c) {
   const seen=new Set();
@@ -160,7 +161,7 @@ function breeze(canvas,c,pull) {
 function mountCover(el,c) {
   const canvas=el.querySelector('canvas');
   const work=document.querySelector('.ex-hero') || document.querySelector('.ex-ticket');
-  let stopWind=()=>{};
+  let surface,stopWind=()=>{};
   const pull={value:0,x:0,y:0,grab:.5};
   const handle=el.querySelector('[data-open]');
   handle.addEventListener('pointerdown',event=>{
@@ -171,7 +172,7 @@ function mountCover(el,c) {
     if(c.opened)return;
     if(c.effectsOff||c.reduced)el.hidden=true;
     c.open();
-    if(!el.hidden)dropCloth(canvas);
+    if(!el.hidden && !surface)dropCloth(canvas);
   },{radial:true});
   const align=()=>{
     if(c.opened) return;
@@ -180,6 +181,7 @@ function mountCover(el,c) {
     const pad=Math.min(box.width*.045,box.left*.8);
     const width=box.width+2*pad, height=box.height*1.05;
     Object.assign(canvas.style,{left:(box.left-pad)+'px',top:(box.top-box.height*.014)+'px',width:width+'px',height:height+'px'});
+    if(surface){surface.resize();return;}
     paintCloth(canvas,width,height);
     stopWind=breeze(canvas,c,pull);
   };
@@ -188,8 +190,31 @@ function mountCover(el,c) {
   observer?.observe(work);
   observer?.observe(document.querySelector('.ex-heading'));
   window.addEventListener('resize',align);
-  c.on('motion',()=>{if(c.reduced && !c.opened) stopWind();});
-  c.on('open',()=>{
+  function fallback(){
+    surface?.dispose();
+    surface=null;
+    stopWind();
+    if(c.opened){el.hidden=true;return;}
+    canvas.style.visibility='';
+    align();
+  }
+  function upgrade(){
+    if(c.opened||c.reduced||c.effectsOff||!window.WebGL2RenderingContext)return;
+    c.lib('three').then(({THREE})=>{
+      if(surface||c.opened||c.reduced||c.effectsOff||!el.isConnected||!canvas.offsetWidth)return;
+      surface=mountCloth(THREE,handle,canvas,fallback);
+      if(surface){
+        stopWind();
+        canvas.style.visibility='hidden';
+      }
+    }).catch(()=>{/* Keep the painted cover when the CDN or WebGL is unavailable. */});
+  }
+  upgrade();
+  c.on('motion',()=>{if(c.reduced)fallback();});
+  c.on('effects',({on})=>{if(!on)fallback();else upgrade();});
+  c.on('open',({instant})=>{
+    if(instant||el.hidden||c.reduced||c.effectsOff)surface?.dispose();
+    else surface?.play();
     stopWind();
     observer?.disconnect();
     window.removeEventListener('resize',align);
@@ -221,17 +246,43 @@ function mountTicket(el,c) {
     if(returnFocus)
       choices.querySelector('button').focus({preventScroll:true});
   };
-  let tear;
-  c.on('effects',({on})=>{if (!on && tear?.playState==='running') tear.finish();});
-  button.addEventListener('click',()=>{
-    if (tear) return;
-    if (c.effectsOff || c.reduced || !button.animate) return showChoices();
+  let tear,start,dragged=false;
+  const vertical=()=>getComputedStyle(button).getPropertyValue('--tear-axis').trim()==='y';
+  const finish=()=>{if(tear?.playState==='running')tear.finish();};
+  c.on('effects',({on})=>{if(!on)finish();});
+  c.on('motion',()=>{if(c.reduced)finish();});
+  function detach(){
+    if(tear||button.hidden)return;
+    if(c.effectsOff||c.reduced||!button.animate)return showChoices();
+    const down=vertical();
     tear=button.animate([
-      {transform:'none'}, {transform:'translate(5px,4px) rotate(5deg)',offset:.4},
-      {transform:'translate(7px,54%) rotate(8deg)',opacity:0}
-    ],{duration:440,easing:'ease-in'});
+      {transform:down?'rotate(3deg)':'rotate(-4deg)'},
+      {transform:down?'translate(3px,8px) rotate(8deg)':'translate(5px,2px) rotate(-10deg)',offset:.18},
+      {transform:down?'translate(28px,13rem) rotate(20deg)':'translate(18px,11rem) rotate(16deg)',opacity:0}
+    ],{duration:950,easing:'cubic-bezier(.45,0,.8,.55)',fill:'forwards'});
     tear.onfinish=showChoices;
-  });
+  }
+  button.onpointerdown=e=>{
+    if(tear||!e.isPrimary||e.button!==0)return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+    dragged=false;
+    button.setPointerCapture(e.pointerId);
+  };
+  function distance(e){return vertical()?e.clientY-start.y:e.clientX-start.x;}
+  button.onpointermove=e=>{
+    if(start?.id!==e.pointerId)return;
+    if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)dragged=true;
+    if(c.effectsOff||c.reduced)return;
+    const d=Math.max(0,distance(e)),angle=Math.min(9,d/7);
+    button.style.transform=vertical()?'translateY('+d*.12+'px) rotate('+angle+'deg)':'translateX('+d*.12+'px) rotate(-'+angle+'deg)';
+  };
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+    if(start?.id!==e.pointerId)return;
+    if(e.type==='pointerup'&&distance(e)>44)detach();
+    start=null;
+    button.style.transform='';
+  };
+  button.onclick=e=>{if(!e.detail||!dragged)detach();};
 }
 function ticket(c) {
   const date=parts(c.main?.date);
@@ -283,6 +334,19 @@ export default defineTheme({
     {id:'rsvp',label:'Xác nhận tham dự',provides:['rsvp'],mount:mountPaperChoice,when:c=>c.has('rsvp'),render:reply},
     {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'ex')}`},
     {id:'luu-but',label:'Sổ lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<div class="ex-guest-page"><h2>Sổ lời chúc</h2><p>Mời ${c.guest()} để lại đôi lời.</p>${renderGuestbookBlock(c,'ex')}</div>`},
-    {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`${photographs(c).thanks?html`<figure class="ex-closing ex-frame"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c)}<a class="ex-top" href="#loi-moi">Về đầu thiệp ↑</a>`},
+    {id:'cam-on',kind:'finale',label:'Cảm ơn',mount:signBook,render:c=>html`
+      <div class="ex-register">
+        <h3>Sổ khách tham quan</h3>
+        <p>Ký tên trên giấy để nhận dấu ngày ghé thăm. Nét bút chỉ hiện trên máy bạn.</p>
+        <button class="ex-paper" type="button" aria-label="Ký tên, hoặc nhấn Enter để in tên khách">
+          <canvas width="960" height="320" aria-hidden="true"></canvas>
+          <span hidden>${c.guest('Khách mời')}</span><time hidden></time>
+        </button>
+        <div class="ex-signed" hidden>
+          <div class="ex-autograph ex-frame"><div></div></div>
+          <p><strong>${c.guest('Khách mời')}</strong><br>Chữ ký ngày <time></time><br>Trưng bày cùng ${c.names.pair}</p>
+        </div>
+        <button class="ex-clear" type="button" hidden>Ký lại</button>
+      </div>${photographs(c).thanks?html`<figure class="ex-closing ex-frame"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c)}<a class="ex-top" href="#loi-moi">Về đầu thiệp ↑</a>`},
   ],
 });

@@ -86,19 +86,7 @@ function scratch(el,ctx){
       return;
     }
     lift();
-    for(let i=0;i<10;i++){
-      const bit=document.createElement('i');
-      bit.className='v-confetti';
-      bit.setAttribute('aria-hidden','true');
-      bit.style.background=['#b49b68','#758369','#eddab6'][i%3];
-      card.append(bit);
-      const x=(i-4.5)*26,y=38+Math.random()*75;
-      bit.animate([
-        {transform:'scale(.4)',opacity:0},
-        {transform:'translate('+x*.7+'px,-'+y+'px) rotate('+i*47+'deg)',opacity:1,offset:.42},
-        {transform:'translate('+x+'px,48px) rotate('+i*93+'deg)',opacity:0}
-      ],{duration:800+Math.random()*340,easing:'ease-out'}).onfinish=()=>bit.remove();
-    }
+    scatter(card,10);
   }
   wax.onclick=lift;
   button.onclick=reveal;
@@ -212,6 +200,22 @@ function mountGallery(el,ctx){
     ctx.on('motion',({motion})=>{if(motion==='lite')stop();});
   }).catch(()=>el.classList.remove('v-gallery'));
 }
+function scatter(card,count){
+    for(let i=0;i<count;i++){
+      const bit=document.createElement('i');
+      bit.className='v-confetti';
+      bit.setAttribute('aria-hidden','true');
+      bit.style.background=['#b49b68','#758369','#eddab6'][i%3];
+      card.append(bit);
+      const x=(i-(count-1)/2)*26,y=38+Math.random()*75;
+      bit.animate([
+        {transform:'scale(.4)',opacity:0},
+        {transform:'translate('+x*.7+'px,-'+y+'px) rotate('+i*47+'deg)',opacity:1,offset:.42},
+        {transform:'translate('+x+'px,48px) rotate('+i*93+'deg)',opacity:0}
+      ],{duration:800+Math.random()*340,easing:'ease-out'}).onfinish=()=>bit.remove();
+    }
+}
+
 const stamp=(el,ctx)=>{
   let selected=0,timer;
   const seal=el.querySelector('.seal');
@@ -226,14 +230,19 @@ const stamp=(el,ctx)=>{
   function print(){
     clearTimeout(timer);
     seal.classList.remove('pressing');
+    if(seal.classList.contains('printed'))return;
+    seal.style.setProperty('--tilt',(Math.random()*8-9)+'deg');
     seal.classList.add('printed');
+    if(!ctx.reduced&&!ctx.effectsOff&&seal.animate)scatter(seal,12);
     el.querySelector('.signed').hidden=false;
     seal.querySelector('[aria-live]').textContent=['Dương xỉ','Cúc kem','Cúc vàng','Bạch đàn','Thạch thảo'][selected]+' · '+el.querySelector('[data-guest]').textContent;
     seal.querySelector('b').replaceChildren(el.querySelectorAll('.choices button')[selected].firstElementChild.cloneNode(true));
   }
   seal.onpointerdown=e=>{
     if(ctx.reduced||ctx.effectsOff||!e.isPrimary||e.button!==0)return;
-    clearTimeout(timer);timer=setTimeout(print,650);seal.classList.add('pressing');
+    if(seal.classList.contains('printed'))return;
+    seal.setPointerCapture(e.pointerId);
+    clearTimeout(timer);timer=setTimeout(print,750);seal.classList.add('pressing');
   };
   seal.onpointercancel=seal.onpointerleave=seal.onpointerup=()=>{clearTimeout(timer);seal.classList.remove('pressing')};
   const prompt=()=>{if(!seal.classList.contains('printed'))seal.querySelector('span').textContent=ctx.reduced||ctx.effectsOff?'Đóng dấu':'Giữ để đóng dấu';};

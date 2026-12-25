@@ -8,6 +8,8 @@ Ví dụ với “thư tay Nhật, nhẹ, có bất ngờ”, chọn trục đ�
 
 ## Quy tắc bắt buộc khi làm hoặc rà mẫu có nguồn
 
+Ưu tiên dựng sát bản đang chạy của nguồn từ bìa đến cuối. Chọn cùng cơ chế khi cơ chế đó quyết định cảm giác tương tác. Ví dụ, nếu nguồn biến dạng lưới vải trong không gian 3D thì bản 2D chỉ là phương án dự phòng. Đo và sửa trước khi cân nhắc sáng tạo. Giữ khác biệt đã được duyệt, dữ liệu khách và khả năng truy cập. Đề xuất riêng mọi thay đổi mỹ thuật vượt nguồn. Khi đổi phiên, đọc hàng đợi đang làm trong STATUS và README mẫu trước khi chọn việc tiếp theo.
+
 Tự đối chiếu từng đoạn từ trước cú chạm đầu tới tương tác cuối, kể cả mẫu đã chốt. Dùng cùng kích thước và biến thể, xem khi đứng yên, đang chạy và kết thúc. Thử kéo chậm, thả dở, chạm nhanh, cuộn xuôi/ngược và mở lại khi phù hợp. Đọc CSS, JS công khai khi cần để xác minh nhịp, cách các lớp nối nhau và phản hồi nhỏ. Tự sửa ngay sai lệch đã xác minh, chạy lại cùng thao tác, lưu bằng chứng và phần còn khác trong README. Không chờ chủ dự án nhắc từng chi tiết hay từng mẫu. Giữ các khác biệt đã chủ ý duyệt, khả năng truy cập và dữ liệu thật. Nếu nguồn bị chặn, ghi rõ đoạn chưa xem và tiếp tục các đoạn còn kiểm được.
 
 1. Ưu tiên kiểm chứng hiệu ứng khiến chủ dự án chọn mẫu trước khi hoàn thiện phần còn lại. Dùng DevTools, Playwright hoặc công cụ sẵn có phù hợp. Đọc DOM, CSS, JS và tài nguyên công khai để xác định cơ chế thực sự điều khiển từng lớp. Việc trang tải một thư viện chưa chứng minh hiệu ứng dùng nó. Chủ động dùng thư viện nếu cải thiện chất lượng hoặc giảm mã tự duy trì. Chỉ tích hợp mã và tài sản có quyền phù hợp.

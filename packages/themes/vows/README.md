@@ -1,5 +1,9 @@
 # M01 · VOWS
 
+## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
+
+Đã cuộn [case 2](https://xitie.co/demo/?case=2&to=An) và bản Việt từ bìa đến dấu cuối ở 390 px. Theo render.js và WK.press, giữ 750 ms, vòng tiến độ chạy quanh dấu, nhả sớm hủy, góc −9° đến −1°, 12 mảnh giấy khi in. Chrome 320/390/1440 xác nhận hủy ở 350 ms, giữ đủ hiện tên khách và hoa đã chọn. Giữ hoa của bản Việt và bố cục theo dữ liệu, không đồng nhất số trang, độ dài lời nhắn hoặc hình con dấu với nguồn.
+
 ## Đối chiếu chuyển động và cảm ứng · 25/12/2026
 
 Đưa xử lý touchend của bìa VOWS vào bindCoverPull trong standard-kit để Stitch và Exhibit cũng chặn cú chạm xuyên xuống ảnh sau pointerup. Giữ lựa chọn kéo ngang về trái và hồi giấy riêng của VOWS. Đã kiểm tra mở bằng cảm ứng giả lập, xem [phạm vi kiểm thử](../../../docs/STATUS.md). Không thay đổi các thông số lật giấy trong lượt này.

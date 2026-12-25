@@ -1,5 +1,9 @@
 # Heritage · M03
 
+## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
+
+Đã cuộn từ cửa đến kết ở 390 px trên nguồn và bản Việt. Theo .rv và .cdn b.tk của nguồn, vào một lần ở ngưỡng 25%, dịch 6vw tối đa 28,8 px, mờ 1 s, dịch 1,1 s, trễ theo bậc 150 ms. Số mới rơi từ −30% trong 500 ms. Giữ tranh, ảnh và các phần dữ liệu Việt, không ép số đoạn bằng nguồn. Đã mở, đóng hộp hồi âm ở 320/390/1440 trên Chrome.
+
 ## Đối chiếu chuyển động và cảm ứng · 25/12/2026
 
 [Demo Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) dùng bản lề cạnh ngoài. Giữ vòm xanh ngọc, đổi trượt ngang thành xoay Y ±112° trong 1,8 giây, cubic-bezier(.6,.05,.25,1), khung hai cánh rộng tối đa 480 px. Lớp giữa thu còn 70% và mờ khi chạm.

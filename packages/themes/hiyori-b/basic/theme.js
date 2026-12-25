@@ -48,6 +48,13 @@ const row=(i,title,note,time='')=>html`<div class="hy-row">${time?html`<time>${t
 const lines=s=>(s||'').split('\n').filter(Boolean).map(line=>line.split('|').map(x=>x.trim()));
 function mount(el,ctx){
  const root=document.documentElement;
+ const sizePetals=()=>el.querySelectorAll('.hy-fall i').forEach(node=>{
+   const seconds=(innerHeight+40)/Number(node.style.getPropertyValue('--speed'));
+   node.style.setProperty('--fall',seconds+'s');
+   node.style.setProperty('--phase',-seconds*Number(node.style.getPropertyValue('--offset'))+'s');
+ });
+ sizePetals();
+
  const buttons=el.querySelectorAll('.hy-colors button');
  buttons.forEach((button,i)=>button.onclick=()=>{
    for(const [k,v] of Object.entries(topics[i].vars))root.style.setProperty(k,v);
@@ -56,15 +63,21 @@ function mount(el,ctx){
    const toast=el.querySelector('output');
    toast.textContent=topics[i].name;
    clearTimeout(toast.timer);
-   toast.timer=setTimeout(()=>toast.textContent='',1500);
+   toast.timer=setTimeout(()=>toast.textContent='',1900);
  });
  if(ctx.reduced||ctx.effectsOff||!window.IntersectionObserver)return;
  const observer=new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('hy-in');observer.unobserve(e.target)}
- },{rootMargin:'0px 0px -4%'});
+ },{rootMargin:'0px 0px -8%',threshold:.15});
  document.querySelectorAll('.hy-head,.hy-row,.hy-clothes,.hy-chapel,.hy-reply,.hy-end,.hy-note,.hy-fams,.sh-cal,.sh-cd,.hy-place,#album figure').forEach(node=>{
    node.classList.add('hy-wait');observer.observe(node);
  });
+ const showAll=()=>{
+   observer.disconnect();
+   document.querySelectorAll('.hy-wait').forEach(node=>node.classList.remove('hy-in','hy-wait'));
+ };
+ ctx.on('effects',({on})=>{if(!on)showAll();});
+ ctx.on('motion',()=>{if(ctx.reduced)showAll();});
 }
 export default defineTheme({
  id:'hiyori-b',version:'1.0.0',name:'Hiyori B',layout:'scroll',category:'hien-dai',tier:'basic',gateMs:1900,decorations:[],topics,
@@ -83,7 +96,7 @@ export default defineTheme({
  <div class="hy-note">${c.data.privateNote||c.texts?.letter||'Trân trọng kính mời bạn đến chung vui cùng hai gia đình trong ngày thành hôn của chúng mình.'}</div>
  ${renderFamilies(c,'hy')}
  <div class="hy-margins" aria-hidden="true"><svg viewBox="0 0 280 620">${vine(133,586,-13,23)}${vine(136,584,39,8)}</svg><svg viewBox="0 0 280 620">${vine(168,598,14,24)}${vine(168,587,-29,9)}</svg></div>
- <div class="hy-fall" aria-hidden="true">${range(17).map(i=>html`<i style="left:${(i*41)%99}%;animation-duration:${12+i%7}s;animation-delay:-${i*3.33}s"></i>`)}</div>
+ <div class="hy-fall" aria-hidden="true">${range(14).map(i=>html`<i style="left:${(i*41+7)%100}%;--size:${6+i*5%7}px;--drift:${18+i*13%27}px;--offset:${((i*37+11)%100)/100};--speed:${7.2+(i*7%12)}"></i>`)}</div>
  <aside class="hy-colors"><output></output>Màu ${topics.map(t=>html`<button type="button" title="${t.name}" aria-label="${t.name}" aria-pressed="${t.id===(c.topic?.id||'rose')?'true':'false'}" style="background:${t.swatch[1]}"></button>`)}</aside>`,mount},
  {id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>!!date(c),render:c=>html`${heading('Ngày cưới','Save the Date')}
  <div class="hy-month">${new Intl.DateTimeFormat('en',{month:'long'}).format(new Date(2020,date(c).mo-1,1))}</div>

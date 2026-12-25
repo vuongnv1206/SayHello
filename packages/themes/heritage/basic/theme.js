@@ -1,4 +1,4 @@
-import {defineTheme,html,countdown,mapUrl,parts,reveal} from '@sayhello/engine';
+import {defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
 import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from '../../../standard-kit/src/helpers.js';
 
 import {drawing,skyline} from './art.js';
@@ -24,7 +24,32 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
     el.querySelector('.hr-skip').onclick=()=>{el.hidden=true;c.open();};
  }},
  {id:'loi-moi',label:'Lời mời',motion:{standard(el,c){
-   reveal(c,'#thu p,#ngay .sh-cd,#lich article,#chuyen article,.hr-album figure,#rsvp h2,.guest-details dl>div',{step:85});
+   if(c.reduced || !window.IntersectionObserver)return;
+   const blocks=document.querySelectorAll('#thu p,#ngay .sh-cd,#lich article,#chuyen article,.hr-album figure,#rsvp h2,.guest-details dl>div');
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(entry.intersectionRatio<.25)continue;
+       entry.target.classList.add('sh-hien');
+       observer.unobserve(entry.target);
+     }
+   },{threshold:.25});
+   for(const block of blocks)block.classList.add('sh-cho');
+   const start=()=>blocks.forEach(block=>observer.observe(block));
+   if(c.opened)start();else c.on('open',start);
+   const ticks=new MutationObserver(records=>{
+     for(const {target} of records){
+       if(target.dataset.last===target.textContent)continue;
+       target.dataset.last=target.textContent;
+       target.animate([{translate:'0 -30%',opacity:.2},{translate:'0 0',opacity:1}],{duration:500,easing:'ease'});
+     }
+   });
+   for(const digit of document.querySelectorAll('#ngay [data-u]'))ticks.observe(digit,{childList:true});
+   c.on('motion',({motion})=>{
+     if(motion!=='lite')return;
+     observer.disconnect();
+     ticks.disconnect();
+     blocks.forEach(block=>block.classList.remove('sh-cho','sh-hien'));
+   });
  }},render:c=>html`
    ${c.data.images?.hero?html`<img class="hr-photo" src="${c.img('hero')}" alt="${c.names.pair}" fetchpriority="high">`:''}
    <div class="hr-invite">

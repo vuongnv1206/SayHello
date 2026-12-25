@@ -54,9 +54,88 @@ export function mountNote(el,c) {
   g.textAlign='center';
   g.font='30px Georgia';
   g.fillText('Chà nhẹ để đọc thư',280,356);
-  bindScratch(canvas,g,show,{threshold:16});
+  bindScratch(canvas,g,show,{brush:44,coverage:.6});
   open.addEventListener('click',show);
   c.on('effects',({on})=>{if(!on)show();});
   c.on('motion',({motion})=>{if(motion==='lite')show();});
   canvas.hidden=open.hidden=false;
+}
+
+
+// An ephemeral drawing on the guest's device. Never included in the reply or guestbook.
+export function signBook(el,c){
+  const paper=el.querySelector('.ex-paper'),clear=el.querySelector('.ex-clear');
+  const sheet=paper.querySelector('canvas'),pen=sheet.getContext('2d');
+  const stamp=paper.querySelector('time'),name=paper.querySelector('span');
+  const wall=el.querySelector('.ex-signed'),frame=wall.querySelector('.ex-autograph div');
+  const hero=document.querySelector('.ex-hero img');
+  let last,idle,hangTimer;
+  function hang(){
+    const visible=paper.getBoundingClientRect().bottom>0&&paper.getBoundingClientRect().top<innerHeight;
+    if(hero?.naturalWidth&&!wall.querySelector('img')){
+      const picture=hero.cloneNode();
+      picture.className='ex-frame';
+      picture.alt='';
+      wall.prepend(picture);
+    }
+    frame.append(name.hidden?sheet:name);
+    wall.querySelector('time').textContent=stamp.textContent;
+    paper.hidden=true;
+    wall.hidden=false;
+    if(visible&&!c.reduced&&!c.effectsOff)wall.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  function seal(){
+    const today=new Date();
+    stamp.textContent=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(v=>String(v).padStart(2,'0')).join('.');
+    stamp.hidden=false;
+    hangTimer=setTimeout(hang,1500);
+    clear.hidden=false;
+  }
+  clear.onclick=()=>{
+    clearTimeout(hangTimer);
+    wall.hidden=true;
+    paper.prepend(sheet,name);
+    paper.hidden=false;
+    clearTimeout(idle);
+    last=null;
+    pen?.clearRect(0,0,sheet.width,sheet.height);
+    stamp.hidden=name.hidden=clear.hidden=true;
+    paper.focus({preventScroll:true});
+  };
+  paper.onclick=e=>{
+    if((!e.detail||!pen)&&stamp.hidden&&!last){
+      clearTimeout(idle);
+      name.hidden=false;
+      seal();
+    }
+  };
+  if(!pen)return;
+  pen.strokeStyle='#372d25';
+  pen.lineCap='round';
+  function draw(e){
+    const r=sheet.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top,t=performance.now();
+    const speed=last?Math.hypot(x-last.x,y-last.y)/Math.max(8,t-last.t):0;
+    pen.setTransform(sheet.width/r.width,0,0,sheet.height/r.height,0,0);
+    pen.lineWidth=2.9-1.9*Math.min(1,speed/1.15);
+    pen.beginPath();
+    pen.moveTo(last?.x??x-.1,last?.y??y);
+    pen.lineTo(x,y);
+    pen.stroke();
+    pen.resetTransform();
+    last={x,y,t,id:e.pointerId};
+  }
+  paper.onpointerdown=e=>{
+    if(!stamp.hidden||!e.isPrimary||e.button!==0)return;
+    clearTimeout(idle);
+    paper.setPointerCapture(e.pointerId);
+    clear.hidden=false;
+    draw(e);
+  };
+  paper.onpointermove=e=>{if(last?.id===e.pointerId)draw(e);};
+  paper.onpointercancel=paper.onlostpointercapture=paper.onpointerup=e=>{
+    if(last?.id!==e.pointerId)return;
+    last=null;
+    idle=setTimeout(seal,1000);
+  };
 }

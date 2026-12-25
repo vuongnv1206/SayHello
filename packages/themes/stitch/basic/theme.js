@@ -70,8 +70,8 @@ const threadMotion = {
         entry.target.classList.add('st-sewn');
         observer.unobserve(entry.target);
       }
-    },{rootMargin:'0px 0px -5% 0px'});
-    el.querySelectorAll('figure,h2,#chuyen article,#lich article,.st-names h1,.st-date,.guest-details h3,.guest-details dl>div,.guest-details i,.st-patch,.st-form-box,.hoop').forEach(node=>{
+    },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    el.querySelectorAll('figure,h2,.sh-cal,#chuyen article,#lich article,.st-names h1,.st-date,.guest-details h3,.guest-details dl>div,.guest-details i,.st-patch,.st-form-box,.hoop').forEach(node=>{
       node.classList.add('st-thread');
       observer.observe(node);
     });
@@ -92,7 +92,9 @@ function invite(c){
     ${tag}
     <div class="st-names">
       <h1><span>${c.names.first}</span><em>×</em><span>${c.names.second}</span></h1>
-      ${e?html`<p class="st-date">${ngayDu(parts(e.date))}</p><p>${e.lunar||lunarText(e.date)}</p>
+      ${e?html`<button type="button" class="st-date" aria-pressed="false" title="Nhấn giữ để lật nhãn ngày cưới">
+          <span>${ngayDu(parts(e.date))}</span><span>Gửi ${c.guest('bạn')}</span>
+        </button><p>${e.lunar||lunarText(e.date)}</p>
         <strong>${gioCua(e.date)} · ${e.venue}</strong>`:''}
       ${c.has('countdown')?countdown(c):''}
       ${c.has('rsvp')?html`<a href="#rsvp">Xác nhận tham dự</a>`:''}
@@ -100,14 +102,38 @@ function invite(c){
   </div>${renderFamilies(c,'st')}`;
 }
 
+function dateTag(el){
+  const tag=el.querySelector('.st-date');
+  if(!tag)return;
+  let timer;
+  const cancel=()=>{clearTimeout(timer);tag.classList.remove('holding');};
+  const flip=()=>{
+    cancel();
+    tag.setAttribute('aria-pressed',String(tag.getAttribute('aria-pressed')!=='true'));
+  };
+  tag.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    cancel();
+    tag.classList.add('holding');
+    timer=setTimeout(flip,550);
+  };
+  tag.onpointerup=tag.onpointercancel=tag.onpointerleave=tag.onblur=cancel;
+  tag.oncontextmenu=e=>e.preventDefault();
+  tag.onclick=e=>{if(e.detail===0)flip();};
+}
+
 function patch(el,c) {
   const canvas=el.querySelector('canvas');
   const brush=canvas.getContext('2d');
   if (!brush || c.reduced || c.effectsOff) return;
   const open=el.querySelector('button');
+  const panel=canvas.parentElement;
   const show=()=>{
-    canvas.hidden=open.hidden=true;
-    el.querySelector('.st-patch').classList.add('st-uncovered');
+    if(open.hidden)return;
+    open.hidden=true;
+    panel.classList.add('st-uncovered');
+    if(c.reduced||c.effectsOff)canvas.hidden=true;
+    else canvas.animate([{opacity:1},{opacity:0}],{duration:600}).onfinish=()=>{canvas.hidden=true;};
   };
   brush.fillStyle='#ebddc6';
   brush.fillRect(0,0,canvas.width,canvas.height);
@@ -126,7 +152,9 @@ function patch(el,c) {
   brush.moveTo(292,178);
   brush.lineTo(428,178);
   brush.stroke();
-  bindScratch(canvas,brush,show);
+  brush.setLineDash([]);
+  canvas.addEventListener('pointerdown',()=>panel.classList.add('st-rubbing'),{once:true});
+  bindScratch(canvas,brush,show,{brush:44,coverage:.6});
   open.onclick=show;
   canvas.hidden=open.hidden=false;
   c.on('effects',({on})=>{if(!on)show();});
@@ -233,7 +261,7 @@ export default defineTheme({
  features:{album:'optional',countdown:'optional',story:'optional',gift:'optional',guestbook:'optional',map:'optional'},
  scenes:[
  {id:'bia',kind:'gate',render:cover,mount:openSeam},
- {id:'loi-moi',motion:threadMotion,label:'Lời mời',provides:['countdown'],render:invite},
+ {id:'loi-moi',motion:threadMotion,label:'Lời mời',provides:['countdown'],render:invite,mount:dateTag},
  {id:'chuyen',motion:threadMotion,label:'Chuyện đôi mình',provides:['story'],when:c=>!!c.story.length,render:c=>html`<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article><time>${s.date}</time><h3>${s.title}</h3>${s.text}</article>`)}`},
  {id:'album',motion:threadMotion,label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="st-grid" data-album-layout="editorial">${c.album.map((src,i)=>html`<figure><img loading="lazy" src="${src}" alt="${c.captions[i]||"Ảnh cưới "+(i+1)}">${c.captions[i]?html`<figcaption>${c.captions[i]}</figcaption>`:""}</figure>`)}</div>`},
  {id:'lich',motion:threadMotion,label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${calendar(c,{date:c.main?.date||c.date})}${c.events.map((e,i)=>html`<article data-ev="${i}"><time>${gioCua(e.date)} · ${ngayDu(parts(e.date))}</time><h3>${e.title}</h3>${e.lunar||lunarText(e.date)}<p>${e.venue}<br>${e.address}</p>${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`},

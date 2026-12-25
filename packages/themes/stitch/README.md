@@ -1,5 +1,11 @@
 # M13 · Stitch · 25/12/2026
 
+## Từ bìa đến cuối · lượt hoàn thiện sáu mẫu
+
+Đối chiếu nguồn ?to=An và bản Việt ?k=An từ kéo chỉ qua chuyện, album, ngày, trang phục, địa điểm, cào, hồi âm, thêu và hộp kim. Bổ sung giữ 550 ms lật nhãn ngày, hai mặt đổi ở 300 ms rồi hoàn tất sau 600 ms. Trình duyệt Chrome 320, 390, 1440 đã thử giữ 590 ms rồi Enter lật về, mở và đóng ảnh, có 8 ảnh và các ô hồi âm. Chỉnh khung ảnh và chữ thêu, cho lịch nhận hiệu ứng khi vào vùng nhìn thấy. Trên desktop album lặp nhóm sáu ảnh, xử lý riêng đuôi lẻ.
+
+Ở 390 × 844, năm khung ảnh đầu nguồn lần lượt 340×420, 161×161, 161×208, 161×134, 161×196 px. Bản Việt 342×423, 162×162, 162×210, 162×133, 162×198 px. Cào bằng đầu chổi 44 px, đo diện tích 60%. Thử năm nét ngang dài gần hết chiều rộng ở các cao độ 1/6 đến 5/6. Cả hai mở sau nét thứ tư. Đã mở sổ lời chúc, thêu bằng bàn phím, mở hộp và sửa nhịp rơi của đê khâu 900 ms. Giữ dữ liệu lễ và tiện ích Việt. Chưa gửi form, chưa đo mọi khung của nút chỉ cuối, chưa kiểm máy thật.
+
 ## Đối chiếu chuyển động và cảm ứng · 25/12/2026
 
 Chrome 390 × 844, [nguồn](https://xitie.co/demo/stitch/?to=An) và bản Việt. Từ (190,420) kéo lên 5 bước đều, nghỉ 75 ms mỗi bước. Kéo 25 px cho 0, 1, 2, 2, 3 mũi rồi trả về 0 khi buông. Kéo 105 px cho 2, 5, 8, 9, 10 mũi ở cả hai bản. Sai lệch lớn nhất tại 10 mẫu là 0 mũi. Đây là mốc thao tác, chưa xác nhận độ trễ từng khung trong lúc di tay.

@@ -29,7 +29,7 @@
 .bf-replay{left:16px;width:44px;border-radius:50%;font-size:25px!important}
 .sh-locked .bf-replay{visibility:hidden}
 .bf-stage{
-  --card:min(86vw,53svh,516px);
+  --card:min(85.6vw,53svh,516px);
   position:relative;isolation:isolate;display:grid;place-items:center;
   padding-block:65px;min-height:max(82svh,calc(var(--card)*1.4 + 130px));overflow:hidden;
   background:var(--grain),radial-gradient(ellipse at 36% 22%,#fffefa,#f4f2ef 65%,#eae6df);
@@ -69,24 +69,45 @@
 .bf-pocket{z-index:2;clip-path:polygon(0 0,41% 45%,42% 51%,58% 51%,59% 45%,100% 0,100% 100%,0 100%);background:conic-gradient(from 0deg at 50% 46%,#444548 0 54deg,#4a4b4d 55deg 125deg,#404144 126deg 233deg,#4a4a4c 234deg 305deg,#414144 306deg)}
 .bf-flap{z-index:4;visibility:hidden;aspect-ratio:1.63}
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-set{animation:bf-approach 2.4s both}
-  .bf-playing .bf-mail,.bf-playing .bf-pocket{animation:bf-lower 2.4s both}
+  html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-set{animation:bf-approach 2.4s linear both}
+  .bf-playing .bf-mail,.bf-playing .bf-pocket{animation:bf-lower 2.4s linear both}
   .bf-playing .bf-lid{animation:bf-lift 2.4s both}
   .bf-playing .bf-flap{animation:bf-unfold 2.4s both}
   .bf-playing .bf-invitation{animation:bf-draw 2.4s both}
 }
-@keyframes bf-approach{0%{transform:translateY(24%) scale(.56);opacity:0}12%,30%{transform:translateY(3%) scale(.68);opacity:1}60%{transform:scale(.92)}100%{transform:none}}
-@keyframes bf-lower{0%,18%{top:14%}40%{top:42%}58%{top:71%}88%,100%{top:136%}}
-@keyframes bf-unfold{0%,14%{top:14%;visibility:visible;transform:rotateX(0)}24%{visibility:visible;transform:rotateX(90deg);top:18%}24.1%,100%{visibility:hidden}}
-@keyframes bf-lift{0%,24%{visibility:hidden;transform:rotateX(90deg)}24.1%{visibility:visible}38%,100%{transform:rotateX(180deg)}}
+@keyframes bf-approach{
+  0%,12.5%{transform:scale(.68)}
+  25%{transform:scale(.69)}
+  37.5%{transform:scale(.733)}
+  50%{transform:scale(.835)}
+  64.58%{transform:scale(.95)}
+  75%{transform:scale(.982)}
+  92%,100%{transform:scale(1)}
+}
+@keyframes bf-lower{
+  0%,12.5%{top:12%}
+  25%{top:16%}
+  37.5%{top:31%}
+  50%{top:59%}
+  64.58%{top:99%}
+  75%{top:119%}
+  92%,100%{top:136%}
+}
+@keyframes bf-unfold{0%{top:12%;visibility:visible;transform:rotateX(0)}18%{visibility:visible;transform:rotateX(90deg);top:14%}18.1%,100%{visibility:hidden}}
+@keyframes bf-lift{0%,18%{visibility:hidden;transform:rotateX(90deg)}18.1%{visibility:visible}42%,100%{transform:rotateX(180deg)}}
 /* The card clears the pocket before the 800 ms turn. */
 @keyframes bf-draw{
-  0%,23.9%{opacity:0;transform:rotate(-90deg) scale(.97);z-index:1}
-  24%,30%{opacity:1;transform:translateY(7%) rotate(-90deg) scale(.99);z-index:1}
-  51%{transform:translateY(16%) rotate(-90deg);z-index:1}
-  62.5%{z-index:1;transform:translateY(7%) rotate(-90deg);animation-timing-function:cubic-bezier(.33333,1,.66667,1)}
+  0%,17.9%{opacity:0;translate:0 1%;transform:rotate(-90deg) scale(1);z-index:1}
+  18%{opacity:1;translate:0 1%;animation-timing-function:linear}
+  25%{translate:0 4.5%;animation-timing-function:linear}
+  37.5%{translate:0 18%;animation-timing-function:linear}
+  50%{translate:0 35.5%;animation-timing-function:ease-in-out}
+  62.5%{z-index:1;transform:rotate(-90deg) scale(1);animation-timing-function:cubic-bezier(.33333,1,.66667,1)}
   62.6%{z-index:3}
-  95.833%,100%{transform:translateY(0) rotate(0deg);z-index:3}
+  64.58%{translate:0 20.5%;animation-timing-function:linear}
+  75%{translate:0 6.8%;animation-timing-function:ease-out}
+  92%{translate:0 0}
+  95.833%,100%{transform:rotate(0deg) scale(1);z-index:3}
 }
 
 .theme-botanical-pressed-wildflower #anh-doi img,.theme-botanical-pressed-wildflower #cam-on figure img{width:100%;height:auto;max-height:78svh;object-fit:contain}
@@ -152,7 +173,7 @@
 .bf-signoff{padding-top:30px}
 .bf-signoff>.bf-sprig{width:100px;height:160px;color:var(--bf-leaf)}
 @media(max-width:620px){
-  .bf-stage{min-height:96svh;padding-bottom:max(65px,calc(24svh - 18vw))}
+  .bf-stage{min-height:98svh;padding-bottom:max(65px,calc(24svh - 18vw))}
   .bf-stays article{flex-direction:column;gap:10px}
   .bf-fams{grid-template-columns:1fr}
   .theme-botanical-pressed-wildflower .photo-strip-track img{height: min(105vw,435px)}
