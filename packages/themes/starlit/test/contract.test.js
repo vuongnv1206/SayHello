@@ -61,3 +61,22 @@ test('Starlit: blank invitation omits optional demo sections', () => {
   assert.match(doc, /Google Calendar/);
   assert.match(doc, /download="lich-cuoi\.ics"/);
 });
+
+test('Starlit giữ nội dung riêng sau khi lưu và không thay bằng nội dung demo', () => {
+  const vows = {
+    program: '17:00 | Đón khách tại sảnh Trăng', tips: 'Gửi xe | Cổng phía Nam',
+    privateNote: 'Hẹn bạn ở bàn số bảy.', paperInvite: true,
+    contacts: 'Minh | 0912345678', deadline: 'Trước ngày thứ sáu',
+  };
+  const parsed = parseInvitationInput({
+    theme: 'starlit', slug: 'dem-sao-moi', groom: 'Minh', bride: 'An', vows,
+    events: [{ title: 'Lễ cưới', date: '2027-04-18T18:00', venue: 'Sảnh Sao' }],
+  });
+  assert.ok(parsed.ok);
+  const data = buildInviteData(demo, parsed.value.content, 'dem-sao-moi');
+  for (const [key, value] of Object.entries(vows)) assert.equal(data[key], value, key);
+  const doc = render(data);
+  assert.match(doc, /Hẹn bạn ở bàn số bảy/);
+  assert.match(doc, /Đón khách tại sảnh Trăng/);
+  assert.doesNotMatch(doc, /Giữa bầu trời đêm rộng lớn/);
+});

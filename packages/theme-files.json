@@ -1,4 +1,8 @@
 {
+  "standard-kit/src/editions/hiyori-winter.js": "themes/hiyori-winter/basic/theme.js",
+  "themes/hiyori-winter/theme.css": "themes/hiyori-winter/basic/theme.css",
+  "standard-kit/src/editions/xitie-chinese.js": "themes/xitie-chinese/basic/theme.js",
+  "themes/xitie-chinese/theme.css": "themes/xitie-chinese/basic/theme.css",
   "standard-kit/src/editions/starlit.js": "themes/starlit/basic/theme.js",
   "themes/starlit/night.js": "themes/starlit/basic/night.js",
   "themes/starlit/theme.css": "themes/starlit/basic/theme.css",

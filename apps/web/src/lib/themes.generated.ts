@@ -429,6 +429,24 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/starlit/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "xitie-chinese": {
+    id: "xitie-chinese",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("xitie-chinese") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["xitie-chinese"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/xitie-chinese/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
+  "hiyori-winter": {
+    id: "hiyori-winter",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("hiyori-winter") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["hiyori-winter"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/hiyori-winter/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
 };
 
 export const THEME_LIST: ThemeRegistryEntry[] = Object.values(THEMES);

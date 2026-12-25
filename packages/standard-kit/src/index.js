@@ -223,3 +223,7 @@ Object.assign(STANDARD_DEMOS.starlit,{
 import chinese from '../../themes/xitie-chinese/basic/theme.js';
 release(chinese,'lich-ban',chinese.tagline,sampleWedding().images);
 Object.assign(STANDARD_DEMOS['xitie-chinese'],sampleWedding(),{music:'',accounts:[],guestGroups:[]});
+
+import winter from '../../themes/hiyori-winter/basic/theme.js';
+release(winter,'lich-ban',winter.tagline,sampleWedding().images);
+Object.assign(STANDARD_DEMOS['hiyori-winter'],sampleWedding(),{music:'',accounts:[],guestGroups:[]});

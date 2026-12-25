@@ -1,0 +1,43 @@
+@import "../../../standard-kit/src/season-scenes.css";
+:root{--sh-bg:#fff5dd;--sh-surface:#fffaf0;--sh-ink:#451914;--sh-muted:#684137;--sh-accent:#8f2219;--sh-soft:#c69d6b;--sh-radius:2px}
+.sh-gate{color:#ffe1a2;perspective:max(1100px,115vw)}
+.cn-yard{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 7%,#ffe6a3,#542017 30%,#290907 66%,#180706);transition:background-color 1s}
+.cn-roof{position:absolute;top:8%;width:100%;height:21%;background:repeating-linear-gradient(90deg,#3c1714,#7b3625 8px,#280c08 19px);border-block:8px double #be8445;box-shadow:0 20px 0 #5d170e,inset 0 -35px #370e09}
+.cn-roof b{position:absolute;bottom:-22px;left:50%;translate:-50%;font-size:36px;background:#4b130b;border:4px double #daaa67;padding:0 24px;z-index:2}
+.cn-doors{position:absolute;inset:32% max(7%,calc(50vw - 360px)) 19%;display:flex;perspective:max(1100px,115vw)}
+.cn-panel{position:relative;width:50%;border:5px double #b5743d;background:radial-gradient(circle,#f3c56c 1%,#a26832 9%,#45120b 13%,transparent 15%) center/20% 13%,linear-gradient(90deg,#61160e,#a3311a,#5a110b);transform-origin:right;transform:rotateY(calc(var(--turn,0deg) * var(--side) * -1));backface-visibility:hidden;box-shadow:inset 0 0 40px #250705}
+.cn-panel:first-child{transform-origin:left}
+.cn-panel i{position:absolute;top:56%;left:12%;width:clamp(28px,8vw,54px);aspect-ratio:1;border:5px ridge #d6a256;border-radius:50%;box-shadow:0 -12px 0 #542810,0 4px 8px #250606}
+.cn-panel:first-child i{left:auto;right:12%}
+.cn-pair,.cn-lights div{display:flex;justify-content:space-between}
+.cn-pair{position:absolute;inset:32% 5% auto}
+.sh-gate [data-open] span{position:absolute;bottom:12%;left:0;width:100%;background:#290907;color:#fff0cf;text-shadow:0 1px 4px #200}
+.ss-opening .cn-yard{background:transparent}
+.ss-opening .cn-panel{transform:rotateY(calc(-102deg * var(--side)));transition:transform 1.1s cubic-bezier(.33,.02,.2,1);transition-timing-function:linear(0,.02 3%,.09 8%,.27 16%,.52 26%,.74 37%,.88 48%,.965 60%,1.012 71%,1.018 79%,1.006 89%,1)}
+.ss-opening :is(.cn-roof,.cn-pair,[data-open]){opacity:0;transition:opacity .45s}
+.cn-lamp{position:relative;display:inline-grid;place-items:center;width:1em;height:.94em;margin:.3em auto .55em;color:#ffdf8e;font:normal 40px/1 serif;background:repeating-radial-gradient(ellipse 30% 120%,transparent 0 27%,#921c0c66 29% 33%),radial-gradient(#ffad38,#dd3815 58%,#7d1108);border-radius:46%;box-shadow:0 0 .45em #ffac4155}
+.cn-lamp b{font-size:.5em}
+.cn-lamp:before,.cn-lamp:after{content:"";position:absolute;width:36%;height:10%;top:-6%;background:#b98639;border-radius:20%}
+.cn-lamp:after{top:95%;box-shadow:0 .14em 0 -.025em #b31a0c,0 .23em 0 -.03em #bd260f}
+.cn-pair .cn-lamp{font-size:min(17vw,110px);margin-inline:0}
+#sanh,#cam-on{background:radial-gradient(ellipse at top,#b83b1b,#72160e 60%,#420e0a),#72160e;color:#ffebbc}
+#sanh{padding-top:0;min-height:100svh}
+.cn-lights div{border-top:2px solid #542018;border-radius:50%;justify-content:space-around}
+.cn-lights div:nth-child(1) i{font-size:min(21vw,105px)}
+.cn-lights div:nth-child(2) i{font-size:min(13vw,72px)}
+.cn-lights div:nth-child(3) i{font-size:min(8vw,46px)}
+.cn-scroll{width:min(58vw,340px);margin:22px auto;border-block:8px ridge #e2ae51;padding:5px;background:#f5db9c}
+.cn-scroll img{display:block;width:100%;height:auto;max-height:46svh;object-fit:contain}
+.cn-hall h1 i{font:normal .65em serif}
+.cn-light{display:grid;margin:auto;background:none;border:0;gap:12px}
+.cn-light i{font-size:84px}
+.cn-light.holding i,.cn-light.lit i{box-shadow:0 0 65px #ffcd61;transition:box-shadow .9s}
+.cn-light.lit span,#cam-on>.cn-lamp{display:none}
+#cam-on output{display:block;margin:22px auto}
+#cam-on output[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion=lite]) body:has(.ss-opening) .cn-scroll{animation:unroll 1.6s ease both}
+}
+@keyframes unroll{from{clip-path:inset(0 0 96%)}to{clip-path:inset(0)}}
+
+.cn-instant{background:transparent;border:0;color:inherit;text-decoration:underline;padding:12px}

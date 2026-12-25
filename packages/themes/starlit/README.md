@@ -17,7 +17,9 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 ## Việt hoá & Giới hạn
 
 - Rà lại bản đầu trên máy hiện tại. Đã sửa việc tắt ✦ tự mở lời nhắn cào, bỏ qua chuyển chòm sao khi mở bìa và rút thao tác giữ thắp sao thành chạm. Các nghi thức này chỉ rút gọn theo chế độ giảm chuyển động.
-- Bộ preview chạy bốn bảng màu báo lỗi bản nhẹ vì đếm mọi canvas lớn đang hiển thị là canvas động. Mã vẽ chất liệu trong `night.js` có canvas tĩnh, cần phân loại và kiểm runtime trước khi kết luận. Một lượt ember-night 1440 px báo ảnh kết tải lỗi dù tài nguyên đã đồng bộ có trên máy. Chưa xác nhận đạt bước ④ hoặc ⑤.
+- [đo] Bản nhẹ từng báo 11 canvas lớn. Đã bỏ vẽ vòm, quầng ảnh và tinh vân cuối ở chế độ nhẹ, dùng nền tĩnh và giữ trăng nhỏ. Đã qua 16/16 lượt (4 bảng màu × 320, 390, 1440, bản nhẹ) trên bản sao tài nguyên cố định và trên thư mục đồng bộ. Lỗi 404 ảnh kết từng xảy ra khi có các lượt đồng bộ đồng thời. Chưa xác lập nguyên nhân duy nhất.
+- [nguồn] Mở Xitie case 10 với tên An tại 390 × 844, đọc render.js, so chòm sao giữa bìa, tên khách, tên đôi, ngày và ảnh đầu. Đã thu khung ảnh và chỉnh góc, giữ hai lối tắt tiếng Việt. Chữ trên sao lấy tên ngắn hoặc ký tự đầu khi thắp. Lịch dùng chung engine với thời lượng mặc định 3 giờ.
+- [đo] Chrome cảm ứng 320/390/1440, không tự bật hộp thoại khi chạm. Nhả ở 350 ms chưa thắp, giữ 970 ms đã thắp. Đã kiểm lưu qua parseInvitationInput và buildInviteData cho lịch trình, lưu ý, liên hệ, thư, hạn hồi âm và thiệp giấy. Chưa đối chiếu sai số từng khung, chưa đo hết phần thân, chưa thử lưu ảnh qua trình tạo trên máy thật.
 
 - Nâng độ sáng `--sl-soft` trên cả 4 bảng màu để đảm bảo tương phản `>= 4.5:1` trên bề mặt `#1a2740`.
 - Chưa dùng bộ lọc SVG `feDisplacementMap` vải ướt khi kéo màn (chỉ dùng lớp nếp gấp `repeating-conic-gradient` nhẹ để tránh giật 220–290 ms khung đầu trên mobile).

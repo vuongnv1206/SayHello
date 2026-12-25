@@ -1,5 +1,5 @@
 import {
-  defineTheme, html, br, parts, countdown, calendar, mapUrl, reveal, bindScratch,
+  defineTheme, html, br, parts, countdown, calendar, gcalUrl, icsUrl, mapUrl, reveal, bindScratch,
 } from '@sayhello/engine';
 import {
   bindCoverPull, contacts, mountPaperChoice, paperChoice,
@@ -9,42 +9,15 @@ import {
   buildConstellation, drawPane, drawSky, drawDome, drawMoon, drawSpill, drawSwags,
 } from './night.js';
 
-export function photosOf(c) {
-  const seen = new Set();
-  const take = src => (src && !seen.has(src) ? (seen.add(src), src) : '');
-  const hero = take(c.data.images?.hero ? c.img('hero') : c.album[0]);
-  const album = c.album.map((src, i) => ({ src: take(src), caption: c.captions[i] || '' })).filter(p => p.src);
-  const thanks = take(c.data.images?.thanks ? c.img('thanks') : '');
-  return { hero, album, thanks };
-}
+import {photographs as photosOf} from '../../../standard-kit/src/paper-invitation.js';
+export {photosOf};
 
-function icsHref(c, ev) {
-  const d = new Date(ev.date);
-  if (Number.isNaN(d.getTime())) return '';
-  const fmt = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const end = new Date(d.getTime() + 2 * 3600000);
-  const body = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SayHello//Starlit//VI', 'BEGIN:VEVENT',
-    `DTSTART:${fmt(d)}`, `DTEND:${fmt(end)}`,
-    `SUMMARY:${c.names.pair} - ${ev.title || 'Lễ cưới'}`,
-    ev.venue || ev.address ? `LOCATION:${[ev.venue, ev.address].filter(Boolean).join(', ')}` : '',
-    'END:VEVENT', 'END:VCALENDAR',
-  ].filter(Boolean).join('\r\n');
-  return `data:text/calendar;charset=utf-8,${encodeURIComponent(body)}`;
-}
-
-function gcalHref(c, ev) {
-  const d = new Date(ev.date);
-  if (Number.isNaN(d.getTime())) return '';
-  const fmt = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const end = new Date(d.getTime() + 2 * 3600000);
-  const p = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: `${c.names.pair} · ${ev.title || 'Lễ cưới'}`,
-    dates: `${fmt(d)}/${fmt(end)}`,
-    location: [ev.venue, ev.address].filter(Boolean).join(', '),
-  });
-  return `https://calendar.google.com/calendar/render?${p}`;
+function calendarEvent(c, ev) {
+  return {
+    title: c.names.pair + ' · ' + (ev.title || 'Lễ cưới'),
+    date: ev.date,
+    place: [ev.venue, ev.address].filter(Boolean).join(', '),
+  };
 }
 
 function constellationSvg(first, second) {
@@ -169,7 +142,7 @@ function mountCover(el, c) {
       aimed?.classList.add('is-landed');
       el.hidden = true;
       c.open();
-    }, 900);
+    }, 940);
   };
 
   if (openBtn && intro) {
@@ -243,9 +216,9 @@ function mountIntro(el, c) {
   const domeCv = el.querySelector('.sl-hero-dome');
   const moonCv = el.querySelector('.sl-moon-cv');
   const heroImg = el.querySelector('.sl-hero-photo');
-  if (domeCv) requestAnimationFrame(() => { try { drawDome(domeCv, c.main?.date, hostEl); } catch {} });
+  if (domeCv && !c.reduced) requestAnimationFrame(() => { try { drawDome(domeCv, c.main?.date, hostEl); } catch {} });
   if (moonCv) { try { drawMoon(moonCv, c.main?.date, 42); } catch {} }
-  if (heroImg) drawSpill(heroImg.closest('.sl-hero-frame'), heroImg);
+  if (heroImg && !c.reduced) drawSpill(heroImg.closest('.sl-hero-frame'), heroImg);
 
   el.addEventListener('click', e => {
     const btn = e.target.closest('button[data-go]');
@@ -346,12 +319,12 @@ function gallery(c) {
   </div>`;
 }
 
-function mountGallery(el) {
+function mountGallery(el, c) {
   const grid = el.querySelector('.sl-photo-grid');
   if (!grid) return;
   grid.querySelectorAll('.sl-photo').forEach(fig => {
     const img = fig.querySelector('img');
-    if (img) drawSpill(fig, img);
+    if (img && !c.reduced) drawSpill(fig, img);
   });
   requestAnimationFrame(() => drawSwags(grid));
   if (typeof ResizeObserver === 'function') {
@@ -391,8 +364,8 @@ function schedule(c) {
         ${ev.address ? html`<p class="sl-ev-addr">${ev.address}</p>` : ''}
         <div class="sl-ev-actions">
           ${ev.venue || ev.address ? html`<a class="sl-btn-ghost" href="${mapUrl(ev)}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
-          ${ev.date ? html`<a class="sl-btn-ghost" href="${gcalHref(c, ev)}" target="_blank" rel="noopener">Google Calendar</a>` : ''}
-          ${ev.date ? html`<a class="sl-btn-ghost" href="${icsHref(c, ev)}" download="lich-cuoi.ics">Tải lịch .ics</a>` : ''}
+          ${ev.date ? html`<a class="sl-btn-ghost" href="${gcalUrl(calendarEvent(c, ev))}" target="_blank" rel="noopener">Google Calendar</a>` : ''}
+          ${ev.date ? html`<a class="sl-btn-ghost" href="${icsUrl(calendarEvent(c, ev))}" download="lich-cuoi.ics">Tải lịch .ics</a>` : ''}
         </div>
       </article>`)}
     </div>` : ''}
@@ -433,7 +406,7 @@ function mountNote(el, c) {
   };
   btn?.addEventListener('click', revealNote);
   if (c.reduced) {
-    cv.hidden = true;
+    revealNote();
     return;
   }
   const g = cv.getContext('2d');
@@ -491,7 +464,7 @@ function mountFinale(el, c) {
   const bless = el.querySelector('[data-sl-blessing]');
   if (!bless) return;
   const hz = bless.querySelector('.sl-bs-haze');
-  if (hz) { try { drawPane(hz, document.documentElement, { ang: -32, wid: 0.3, gain: 0.95, per: 330, scale: 2, seed: 41 }); } catch {} }
+  if (hz && !c.reduced) { try { drawPane(hz, document.documentElement, { ang: -32, wid: 0.3, gain: 0.95, per: 330, scale: 2, seed: 41 }); } catch {} }
   const seal = bless.querySelector('.sl-bs-seal');
   const hint = bless.querySelector('.sl-bs-hint');
   const doneEl = bless.querySelector('.sl-bs-done');
@@ -499,6 +472,12 @@ function mountFinale(el, c) {
   const ignite = () => {
     if (bless.classList.contains('is-sealed')) return;
     bless.classList.add('is-sealed');
+    const anchor = bless.querySelector('.sl-bs-dot');
+    const name = bless.querySelector('.sl-bs-name')?.textContent.trim();
+    if (anchor && name) {
+      const letters = Array.from(name.normalize('NFC'));
+      anchor.textContent = letters.length <= 4 ? name : letters[0];
+    }
     const who = bless.querySelector('.sl-bs-name')?.textContent?.trim();
     if (doneEl) {
       doneEl.textContent = who && who !== '✦'
@@ -533,10 +512,10 @@ export default defineTheme({
   category: 'hien-dai',
   voice: 'trang-trong',
   tagline: 'Màn đêm kéo lên lộ chòm sao tên đôi, đèn sao ký ức và thắp sao tên khách.',
-  gateMs: 900,
+  gateMs: 0,
   decorations: ['touch'],
   touch: { mode: 'dust', shape: 'tron', colors: ['#d4b483', '#ede8dd', '#b7c8bb'] },
-  moment: { id: 'curtain-night', verbLabel: 'Mở màn đêm', durationMs: 900 },
+  moment: { id: 'curtain-night', verbLabel: 'Mở màn đêm', durationMs: 940 },
   fonts: [
     'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap',
   ],

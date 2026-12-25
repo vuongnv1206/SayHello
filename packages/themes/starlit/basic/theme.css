@@ -147,7 +147,7 @@ html[data-topic="ember-night"] .sl-intro-veil { background: radial-gradient(130%
 .sl-hero-label { font-family: var(--sl-serif); font-style: italic; font-size: 1.15rem; letter-spacing: .12em; color: var(--sl-accent); margin: 0 0 .85rem; padding-right: 1.5rem; }
 .sl-hero-greeting { font-size: 1rem; color: var(--sl-soft); margin: 0 auto 1rem; max-width: 22rem; line-height: 1.65; }
 .sl-greet-name { color: var(--sl-accent); font-weight: 500; }
-.sl-hero-names { font-family: var(--sl-serif); font-size: clamp(2.15rem, 8.2vw, 3.3rem); font-weight: 500; line-height: 1.15; letter-spacing: .04em; margin: 0; color: var(--sl-ink); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .18em .38em; }
+.sl-hero-names { font-family: var(--sl-serif); font-size: clamp(1.7rem, 7.3vw, 3.3rem); font-weight: 500; line-height: 1.15; letter-spacing: .04em; margin: 0; color: var(--sl-ink); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .18em .38em; }
 .sl-hero-names.is-landed { opacity: 1 !important; animation: sl-ignite 1.2s ease-out backwards; }
 @keyframes sl-ignite { from { text-shadow: 0 0 18px rgba(var(--sl-glow-rgb), .95), 0 0 42px rgba(var(--sl-glow-rgb), .55); } to { text-shadow: 0 0 24px rgba(var(--sl-glow-rgb), .2); } }
 .sl-amp { font-style: italic; font-size: .72em; color: var(--sl-accent); font-weight: 400; }
@@ -156,11 +156,11 @@ html[data-topic="ember-night"] .sl-intro-veil { background: radial-gradient(130%
 .sl-hero-lunar { display: block; font-size: .9rem; color: var(--sl-soft); margin-top: .25rem; }
 
 .sl-hero-frame {
-  position: relative; width: min(82%, 21rem); margin: 1.65rem auto 0; aspect-ratio: 3 / 4; border-radius: var(--sl-radius);
+  position: relative; --sl-radius:4px; width: min(78%, 21rem); margin: 1.65rem auto 0; aspect-ratio: 3 / 4; border-radius: var(--sl-radius);
   box-shadow: 0 0 0 1px rgba(var(--sl-glow-rgb), .48), 0 0 34px rgba(var(--sl-glow-rgb), .14), 0 24px 60px -24px rgba(0, 0, 0, .55);
   animation: sl-float 7s ease-in-out infinite alternate;
 }
-.sl-hero-frame::after { content: ""; position: absolute; inset: -.75rem; border: 1px solid rgba(var(--sl-glow-rgb), .28); border-radius: calc(var(--sl-radius) * 1.32); pointer-events: none; }
+.sl-hero-frame::after { content: ""; position: absolute; inset: -.35rem; border: 1px solid rgba(var(--sl-glow-rgb), .42); border-radius: calc(var(--sl-radius) * 1.32); pointer-events: none; }
 .sl-hero-frame::before { content: "\2726"; position: absolute; top: -1.18rem; right: -1rem; font-size: .95rem; color: var(--sl-accent); text-shadow: 0 0 12px rgba(var(--sl-glow-rgb), .8); z-index: 2; }
 .sl-hero-photo { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: var(--sl-radius); display: block; z-index: 1; }
 @keyframes sl-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
@@ -308,3 +308,6 @@ html[data-fx="off"] .sl-night { display: none; }
   .sl-photo-grid { gap: 1.6rem .65rem; }
   .sl-program li { grid-template-columns: 3.9rem 1fr; }
 }
+
+html[data-motion="lite"] :is(.sl-night,.sl-hero-dome,.sl-spill,.sl-bs-haze,.sl-veil-cv){display:none}
+html[data-motion="lite"] .sl-blessing{background:radial-gradient(ellipse at center,var(--sl-panel, #1a2740),transparent 72%)}

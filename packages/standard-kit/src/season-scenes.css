@@ -1,0 +1,31 @@
+@font-face{font-family:Season;src:url('/_e/standard-kit/assets/garamond.ttf');font-display:swap}
+:root{--sh-font-display:Season,Georgia,serif;--sh-font-body:Arial,sans-serif;--sh-panel:var(--sh-surface);--sh-accent-ink:white;--sh-radius:8px}
+body{background:var(--sh-bg);color:var(--sh-ink);font:17px/1.65 var(--sh-font-body);text-align:center;overflow-wrap:anywhere}
+.sh-scene{min-height:0;padding:clamp(44px,7vw,90px) max(20px,calc((100vw - 700px)/2))}
+.sh-scene:last-child,#cam-on{padding-bottom:130px}
+h1,h2,h3{font-family:var(--sh-font-display);line-height:1.12;text-wrap:balance;font-weight:500}
+h1,h2{font-size:clamp(34px,8vw,56px);margin:20px 0}
+h3{font-size:26px}
+figure,p{margin:0}
+p+p,.ss-events,.sh-form,.sh-cd{margin-top:18px}
+.ss-end{width:100%;max-height:70svh;object-fit:contain;display:block;margin:0 auto 34px}
+:where(button){font:inherit;cursor:pointer;color:inherit}
+.sh-gate [data-open]{position:absolute;inset:0;width:100%;border:0;background:none;touch-action:none}
+.sh-gate [data-skip]{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);min-height:44px;padding:8px 20px;border:1px solid currentColor;border-radius:40px;background:var(--sh-bg);color:var(--sh-ink);font-size:14px;z-index:4}
+.ss-card,#chuyen article{background:var(--sh-surface);padding:clamp(18px,4vw,36px);margin:18px auto;border:1px solid var(--sh-soft);border-radius:var(--sh-radius)}
+.ss-kicker,.ss-ev-venue{font-weight:bold}
+.ss-link{display:inline-block;padding:12px;color:var(--sh-accent)}
+.sh-form{max-width:520px;margin-inline:auto;text-align:left}
+.guest-details dt{font-weight:bold}
+.guest-details dd{margin:0 0 20px}
+.photo-strip-track,.photo-strip-thumbs{display:flex;gap:12px;overflow:auto;position:relative;scrollbar-width:none;overscroll-behavior-x:contain}
+.photo-strip-track figure{flex:0 0 88%;min-width:0}
+.photo-strip-track img{width:100%;height:min(108vw,490px);object-fit:contain}
+.photo-strip-thumbs{margin:16px 0}
+.photo-strip-thumbs button{padding:2px;background:none;border:1px solid transparent;flex:none}
+.photo-strip-thumbs img{width:44px;height:50px;object-fit:cover}
+.photo-strip-thumbs [aria-current=true]{border-color:var(--sh-accent)}
+.photo-strip-nav{display:flex;gap:18px;align-items:center;justify-content:center}
+.photo-strip-nav button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:none}
+.photo-strip-hint{font-size:14px;margin-top:12px}
+.sh-form .sh-btn{color:var(--sh-accent-ink);background:var(--sh-accent)}

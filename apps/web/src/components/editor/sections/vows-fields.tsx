@@ -6,7 +6,7 @@ export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateN
 
 const editorialNames = new Map([
   ["vows", "VOWS"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
-  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["wisteria-canopy", "Wisteria Canopy"], ["heritage", "Heritage"], ["stitch", "Stitch"],
+  ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["wisteria-canopy", "Wisteria Canopy"], ["heritage", "Heritage"], ["stitch", "Stitch"], ["starlit", "Đêm Sao"], ["hiyori-winter", "Mùa Đông"], ["xitie-chinese", "Song Hỷ"],
 ]);
 export const hasEditorialFields = (theme: string) => editorialNames.has(theme);
 
@@ -37,7 +37,7 @@ export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;o
         <input className={field} maxLength={150} value={value.deadline||""} onChange={e=>set({deadline:e.target.value})}/>
       </label>
     </>}
-    {(theme==="vows"||exhibit||theme==="stitch")&&<>
+    {(theme==="vows"||exhibit||theme==="stitch"||theme==="starlit")&&<>
       <label className="mt-4 flex items-center gap-2">
         <input type="checkbox" checked={!!value.paperInvite} onChange={e=>set({paperInvite:e.target.checked})}/>
         Hỏi khách có muốn nhận thiệp giấy khi hồi âm
@@ -75,7 +75,7 @@ export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;o
       {value.dressColors.length<4&&<button type="button" className={ghost} onClick={()=>set({dressColors:[...value.dressColors,["#8a9a7b","#f0e9dc","#c8b89a","#5f6b52"][value.dressColors.length]]})}>Thêm màu</button>}
       {value.dressColors.length>0&&<button type="button" className={ghost} onClick={()=>set({dressColors:value.dressColors.slice(0,-1)})}>Bỏ màu cuối</button>}
     </div></>}
-    {!botanical&&<><label className={label+" mt-6 block"}>{theme==="stitch"?"Lời nhắn dưới miếng vải":theme==="heritage"||theme==="hiyori-b"?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
+    {!botanical&&<><label className={label+" mt-6 block"}>{theme==="starlit"?"Lời nhắn dưới lớp tinh vân":theme==="stitch"?"Lời nhắn dưới miếng vải":theme==="heritage"||theme==="hiyori-b"?"Lời mời mở đầu":"Lời nhắn dưới lớp giấy"}
       <textarea className={field} maxLength={400} rows={3} value={value.privateNote} onChange={e=>set({privateNote:e.target.value})}/>
     </label>
     <p className="text-sm text-ink-muted">Mọi người có liên kết thiệp đều đọc được lời nhắn này.</p></>}

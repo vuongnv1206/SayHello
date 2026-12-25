@@ -66,6 +66,8 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 
 ## Mở thiệp và tương tác
 
+- [Đêm Sao](../../packages/themes/starlit/README.md) ghép chữ đầu thành chòm sao. Khi thử lại, so chạm ngắn và giữ đủ thời gian, tắt ✦ riêng với chế độ nhẹ. [Song Hỷ](../../packages/themes/xitie-chinese/README.md) và [Mùa Đông](../../packages/themes/hiyori-winter/README.md) dùng chung xử lý bỏ qua trong [season-scenes.js](../../packages/standard-kit/src/season-scenes.js). Hai bản dựng đang đối chiếu, chưa đưa vào danh mục Admin.
+
 - [Trục đọc Heritage](../../packages/themes/heritage/README.md). Căn cửa và thân theo cùng một khổ trên desktop. Lịch lễ đổi màu trong khổ thiệp, để lề ngoài giữ màu giấy. Đặt lối chỉ đường của lễ chính ngay dưới hồi âm, áp dụng lọc sự kiện của engine.
 
 - [Cửa giấy Hiyori B](../../packages/themes/hiyori-b/README.md). Tách phông hoa desktop bằng một lớp trang trí cố định ngoài cột nội dung. Hai cửa tách từ gáy giữa, lời mời và triện nằm giữa khe. Bỏ qua hoặc mở trực tiếp khi giảm chuyển động. Đặt bảng màu trên các nút dưới màn hình và tăng vùng chạm khi xem trên điện thoại.
