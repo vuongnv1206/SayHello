@@ -16,6 +16,9 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 
 ## Việt hoá & Giới hạn
 
+- Rà lại bản đầu trên máy hiện tại. Đã sửa việc tắt ✦ tự mở lời nhắn cào, bỏ qua chuyển chòm sao khi mở bìa và rút thao tác giữ thắp sao thành chạm. Các nghi thức này chỉ rút gọn theo chế độ giảm chuyển động.
+- Bộ preview chạy bốn bảng màu báo lỗi bản nhẹ vì đếm mọi canvas lớn đang hiển thị là canvas động. Mã vẽ chất liệu trong `night.js` có canvas tĩnh, cần phân loại và kiểm runtime trước khi kết luận. Một lượt ember-night 1440 px báo ảnh kết tải lỗi dù tài nguyên đã đồng bộ có trên máy. Chưa xác nhận đạt bước ④ hoặc ⑤.
+
 - Nâng độ sáng `--sl-soft` trên cả 4 bảng màu để đảm bảo tương phản `>= 4.5:1` trên bề mặt `#1a2740`.
 - Chưa dùng bộ lọc SVG `feDisplacementMap` vải ướt khi kéo màn (chỉ dùng lớp nếp gấp `repeating-conic-gradient` nhẹ để tránh giật 220–290 ms khung đầu trên mobile).
 - Chưa thêm vào `activeThemeIds` (giữ bản xem thử nội bộ tới khi chủ dự án duyệt bước ⑥).

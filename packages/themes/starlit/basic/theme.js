@@ -133,7 +133,7 @@ function mountCover(el, c) {
   }
 
   const aimConstellation = () => {
-    if (c.reduced || c.effectsOff || !cstBody) return null;
+    if (c.reduced || !cstBody) return null;
     const target = document.querySelector('.sl-hero-names');
     if (!target) return null;
     const b = target.getBoundingClientRect();
@@ -156,7 +156,7 @@ function mountCover(el, c) {
     if (done) return;
     done = true;
     const target = document.querySelector('.sl-hero-names');
-    if (instant || c.reduced || c.effectsOff) {
+    if (instant || c.reduced) {
       el.hidden = true;
       target?.classList.add('is-landed');
       c.open();
@@ -432,9 +432,8 @@ function mountNote(el, c) {
     cv.hidden = true;
   };
   btn?.addEventListener('click', revealNote);
-  if (c.reduced || c.effectsOff) {
+  if (c.reduced) {
     cv.hidden = true;
-    btn?.addEventListener('click', revealNote);
     return;
   }
   const g = cv.getContext('2d');
@@ -445,7 +444,6 @@ function mountNote(el, c) {
     ang: -38, wid: 0.34, gain: 0.88, per: 220, seed: 23, big: 4,
   });
   bindScratch(cv, g, revealNote, { brush: 44, coverage: 0.6 });
-  c.on('effects', ({ on }) => { if (!on) revealNote(); });
 }
 
 function reply(c) {
@@ -516,7 +514,7 @@ function mountFinale(el, c) {
   if (seal) {
     seal.addEventListener('pointerdown', e => {
       if (e.button > 0 || bless.classList.contains('is-sealed')) return;
-      if (c.reduced || c.effectsOff) { ignite(); return; }
+      if (c.reduced) { ignite(); return; }
       bless.classList.add('is-holding');
       timer = setTimeout(ignite, 900);
     });

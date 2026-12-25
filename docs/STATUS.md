@@ -13,6 +13,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Lịch sử · hoàn thiện sáu mẫu trước khi dựng M22
 
+Lượt rà sau commit `bbed803` xác nhận M08 mới có bản dựng đầu. Preview còn báo lỗi canvas ở bản nhẹ và một lượt tải ảnh kết. Đã sửa ranh giới nút ✦ với nghi thức mở, cào thư và giữ thắp sao. Cần hoàn tất kiểm chứng trong README M08 trước khi chuyển sản xuất M09. M22 và M23 vẫn còn các mục nghiệm thu đã ghi trong hồ sơ từng mẫu.
+
 Chủ dự án trước đó yêu cầu bám nguồn từ bìa tới cuối theo thứ tự **Stitch → Exhibit → Botanical → Hiyori B → Heritage → VOWS**, ưu tiên làm giống nguồn trước, dùng đúng cơ chế và thư viện sẵn có khi phù hợp. Đọc mục đầu README từng mẫu khi cần rà lại.
 
 - [Stitch](../packages/themes/stitch/README.md) · lịch, album, cào thư. [Exhibit](../packages/themes/exhibit/README.md) · Three.js WebGL, vé, ký tại chỗ và treo chữ ký cạnh ảnh. [Botanical](../packages/themes/botanical-pressed-wildflower/README.md) · quỹ đạo phong bì và thiệp.
