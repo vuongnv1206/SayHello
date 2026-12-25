@@ -70,7 +70,7 @@
 .bf-pocket{z-index:2;clip-path:polygon(0 0,41% 45%,42% 51%,58% 51%,59% 45%,100% 0,100% 100%,0 100%);background:conic-gradient(from 0deg at 50% 46%,#444548 0 54deg,#4a4b4d 55deg 125deg,#404144 126deg 233deg,#4a4a4c 234deg 305deg,#414144 306deg)}
 .bf-flap{z-index:4;visibility:hidden;aspect-ratio:1.63}
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-set{animation:bf-approach 2.4s linear both}
+  html:not([data-motion=lite]) .bf-playing .bf-set{animation:var(--bf-approach,bf-approach) 2.4s linear both}
   .bf-playing .bf-mail,.bf-playing .bf-pocket{animation:bf-lower 2.4s linear both}
   .bf-playing .bf-lid{animation:bf-lift 2.4s linear both}
   .bf-playing .bf-flap{animation:bf-unfold 2.4s linear both}
@@ -121,16 +121,16 @@
 @keyframes bf-draw{
   0%,17.9%{opacity:0;translate:0 1%;transform:rotate(-90deg);z-index:1}
   18%{opacity:1;translate:0 1.8%}
-  25%{translate:0 5.1%}
-  29.167%{translate:0 8.6%}
-  37.5%{translate:0 18.6%}
-  50%{translate:0 35.8%}
-  54.167%{translate:0 37%}
-  58.333%{translate:0 32.5%}
-  62.5%{translate:0 24.1%;z-index:1}
+  25%{translate:0 calc(5.1% * var(--bf-drop,1))}
+  29.167%{translate:0 calc(8.6% * var(--bf-drop,1))}
+  37.5%{translate:0 calc(18.6% * var(--bf-drop,1))}
+  50%{translate:0 calc(35.8% * var(--bf-drop,1))}
+  54.167%{translate:0 calc(37% * var(--bf-drop,1))}
+  58.333%{translate:0 calc(32.5% * var(--bf-drop,1))}
+  62.5%{translate:0 calc(24.1% * var(--bf-drop,1));z-index:1}
   62.6%{z-index:3}
   62.833%{transform:rotate(-90deg);animation-timing-function:cubic-bezier(.33333,1,.66667,1)}
-  66.667%{translate:0 17%}
+  66.667%{translate:0 calc(17% * var(--bf-drop,1))}
   75%{translate:0 6.95%}
   83.333%{translate:0 1.82%}
   92%{translate:0 0}
@@ -229,11 +229,36 @@
 }
 @keyframes bf-silk{0%{opacity:0;translate:0 -12px}30%{opacity:1}100%{translate:none}}
 
+/* On wide screens the paper starts closer and briefly overshoots its resting size. */
+@keyframes bf-approach-wide{
+  0%,18.75%{transform:scale(.908)}
+  25%{transform:scale(.912)}
+  33.333%{transform:scale(.923)}
+  41.667%{transform:scale(.944)}
+  50%{transform:scale(.981)}
+  54.167%{transform:scale(1)}
+  62.5%{transform:scale(1.032)}
+  66.667%{transform:scale(1.041)}
+  75%{transform:scale(1.023)}
+  83.333%{transform:scale(1.01)}
+  92%,100%{transform:scale(1)}
+}
+
 /* Centered letterpress layouts on the two upright cards. */
 :is(.theme-wild-stems,.theme-wisteria-canopy){
   .bf-ribbon,.bf-stage:before{display:none}
   .bf-invitation{color:#292724;background:var(--grain),var(--bf-paper);text-align:center;overflow:hidden}
   .bf-copy{justify-content:center}
+  .bf-stage{min-height:calc(100svh - 44px);padding-block:65px}
+  @media(min-width:960px){
+    .bf-stage{--bf-approach:bf-approach-wide;--bf-drop:.915;--card:min(56vw,57.7svh,650px);min-height:calc(100svh - 92px);padding-block:40px}
+  }
+  .bf-mail,.bf-pocket,.bf-flap{--env:linear-gradient(120deg,var(--envelope),var(--fold))}
+  .bf-mail{background:var(--fold)}
+  .bf-pocket{background:conic-gradient(from 0deg at 50% 46%,var(--fold) 0 54deg,var(--envelope) 55deg 125deg,var(--fold) 126deg 233deg,var(--envelope) 234deg 305deg,var(--fold) 306deg)}
+  .bf-print{font-size:clamp(16px,3.4cqw,17px)}
+  .bf-face{overflow:auto;justify-content:safe center;padding-block:72px}
+  .bf-replay{left:7.2%;top:40px;background:#fff}
   .bf-print{font-style:italic;letter-spacing:0;text-transform:none;line-height:1.19}
   .bf-print em{margin-top:3cqw}
   .bf-print .bf-date{margin-top:3cqw}

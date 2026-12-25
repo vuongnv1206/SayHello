@@ -11,8 +11,8 @@ export function photographs(c) {
   const thanks=take(c.data.images?.thanks?c.img('thanks'):'');
   return {hero,album,thanks};
 }
-export function paperInvitation({art,...options}){
-  const {cover,invitation,stays}=stationery(art);
+export function paperInvitation({art,liner,...options}){
+  const {cover,invitation,stays}=stationery(art,liner);
   return defineTheme({
   ...options,
   version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',voice:'trang-trong',

@@ -18,6 +18,18 @@ const XSS = {
   __proto__: { polluted: true },
 };
 
+test('Thiệp phong bì giữ thứ tự họ tên đầy đủ ở lời mời và tên ngắn trên giấy', () => {
+  for (const id of ['botanical-pressed-wildflower', 'wild-stems', 'wisteria-canopy']) {
+    const demo = STANDARD_DEMOS[id];
+    for (const order of ['bride-first', 'groom-first']) {
+      const [first, second] = order === 'bride-first' ? [demo.bride, demo.groom] : [demo.groom, demo.bride];
+      const doc = renderDocument(STANDARD_THEMES[id], { ...demo, order });
+      assert.ok(doc.includes(`<p>${first.full} &amp; ${second.full}</p>`), id);
+      assert.ok(doc.includes(`<span>${first.short}</span><i>&amp;</i><span>${second.short}</span>`), id);
+    }
+  }
+});
+
 test('standard-kit: mọi mẫu trong catalog hợp lệ, đủ 3 bảng màu, 4 biến thể và an toàn XSS', () => {
   assert.ok(STANDARD_CATALOG.length >= 0, 'Bộ mẫu chuẩn có thể trống');
   for (const entry of STANDARD_CATALOG) {

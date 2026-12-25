@@ -104,6 +104,10 @@ for (const topic of topics) {
       await assertVisibleImagesLoaded(page, label);
       await assertNoHorizontalOverflow(page, label);
       await assertReadableVietnameseText(page, { minPx: 13, label });
+      // Measure text at rest, after scroll-triggered opacity transitions settle.
+      await page.waitForFunction(() => !document.getAnimations().some(animation =>
+        animation.transitionProperty === 'opacity' && animation.playState === 'running'
+      ), null, { timeout: 5000 });
       await assertWcagContrast(page, { label: `${label} (mở)` });
       await assertReducedMotion(page, { label });
 

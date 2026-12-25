@@ -17,11 +17,18 @@ function sprig(x,y,rotation,ink,scale){
 }
 function stems(full){
   if(!full)return html`<svg class="bf-sprig" viewBox="-44 -100 88 110" aria-hidden="true">${sprig(-9,0,12,0,1)}${sprig(5,0,-25,1,.8)}</svg>`;
-  const border=[[30,42,-45,2,.76],[117,23,-14,1,.68],[254,71,-70,3,1.12],[369,96,-23,0,.94],[48,146,41,1,.96],[62,295,-29,0,1],[346,344,9,1,.91],[345,185,-44,2,.52],[22,361,-41,3,.75],[104,458,-34,2,.95],[299,486,26,0,.89],[378,430,33,1,.93],[147,520,-70,1,.84],[246,544,-24,0,.82],[36,560,-4,3,.94],[360,555,15,2,1]];
+  const border=[[30,42,-45,2,.76],[117,23,-14,1,.68],[254,71,-70,3,1.12],[369,96,-23,0,.94],[47,139,34,1,.78],[59,280,-27,0,.82],[351,344,9,1,.85],[357,185,-25,2,.5],[22,361,-41,3,.75],[75,450,-28,2,.8],[330,464,24,0,.75],[378,430,33,1,.93],[147,520,-70,1,.84],[246,544,-24,0,.82],[36,560,-4,3,.94],[360,555,15,2,1]];
   return html`<svg class="ws-border" viewBox="0 0 400 560" aria-hidden="true">${border.map(args=>sprig(...args))}</svg>`;
 }
+function liner(){
+  return html`<svg viewBox="0 0 480 260" aria-hidden="true">
+    ${[0,1,2].map(row=>[0,1,2,3,4,5].map(col=>sprig(
+      32+col*82+row%2*22,80+row*86,(row+col)%2?25:-20,(col+row)%4,.9
+    )))}
+  </svg>`;
+}
 export default paperInvitation({
-  id:'wild-stems',name:'Wild Stems',art:stems,
+  id:'wild-stems',name:'Wild Stems',art:stems,liner,
   tagline:'Những nhành hoa nhỏ trên giấy trắng, mở giữa nền vải lanh.',
   topics:[{id:'linen',name:'Hoa dại · Vải lanh',themeColor:'#eeebdf',swatch:['#eeebdf','#867491','#50543e']}],
 });

@@ -3,8 +3,8 @@ import {ngayDu,gioCua,bindReplyDialog} from './helpers.js';
 
 
 const duration=2450;
-export function stationery(art){
-  return {cover:c=>cover(c,art),invitation:c=>invitation(c,art),stays:c=>stays(c,art)};
+export function stationery(art,liner=art){
+  return {cover:c=>cover(c,art),invitation:c=>invitation(c,art,liner),stays:c=>stays(c,art)};
 }
 function cover(c,art) {
   const when=c.main&&parts(c.main.date)?ngayDu(parts(c.main.date)):'';
@@ -40,12 +40,12 @@ function card(c,art) {
   </div>`;
 }
 
-function invitation(c,art) {
+function invitation(c,art,liner) {
   return html`<div class="bf-stage">
     <div class="bf-ribbon" aria-hidden="true"></div>
     <div class="bf-set">
       <div class="bf-mail" aria-hidden="true">
-        <div class="bf-lid"><div class="bf-silk">${art()}</div></div>
+        <div class="bf-lid"><div class="bf-silk">${liner()}</div></div>
       </div>
       ${card(c,art)}
       <div class="bf-pocket" aria-hidden="true"></div>
@@ -62,7 +62,7 @@ function invitation(c,art) {
     </div>
     <dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h2>Hồi âm</h2></dialog>`:''}
     <p class="bf-label">Lời mời từ</p>
-    <p>${c.names.pair}</p>
+    <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p>
     <p class="bf-letter">${br(c.texts.letter||(c.kind==='cam-on'?'Cảm ơn bạn đã cùng chúng mình lưu lại những khoảnh khắc đáng nhớ.':c.announce?'Chúng mình xin được báo tin vui đến bạn.':'')||"Chúng mình mong được cùng bạn nâng ly, kể nhau nghe những câu chuyện cũ và lưu lại một kỷ niệm mới trong ngày thành hôn.")}</p>
   </div>
   ${c.has('guestbook')?html`<nav class="bf-tabs" aria-label="Trong thiệp"><a href="#su-kien">Lịch cưới</a><a href="#luu-but">Lời chúc</a></nav>`: ''}`;
@@ -95,21 +95,20 @@ export function mountCover(el,c) {
     if(!c.opened) c.open();
   };
   const play=()=>{
-    if(c.effectsOff||c.reduced) return finish();
+    if(c.reduced) return finish();
     if(stage.classList.contains('bf-playing')) return finish();
     stage.classList.add('bf-playing');
     el.querySelector('.bf-cover').classList.add('bf-opening');
     timer=setTimeout(finish,duration);
   };
   const update=()=>{
-    replay.hidden=c.effectsOff||c.reduced;
+    replay.hidden=c.reduced;
     if(replay.hidden) finish();
   };
   el.querySelector('[data-skip]').onclick=finish;
   el.querySelector('[data-open]').onclick=play;
   replay.onclick=play;
   c.on('motion',update);
-  c.on('effects',update);
   c.on('open',({instant})=>{if(instant)finish();});
   const choices=scene.querySelector('.bf-answers');
   if(choices) bindReplyDialog(scene,c,choices);

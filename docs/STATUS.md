@@ -8,7 +8,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 - **Bản đồ phần thiệp & biến thể hiệu ứng:** Đã ghi nhận kết quả brainstorm 25/12/2026 vào [Kho sáng tạo](san-xuat/KHO.md#bản-đồ-11-phần-của-thiệp-và-biến-thể-hiệu-ứng) (11 phần của thiệp + 6 nhóm biến thể, tách rõ *đã có* và *đề xuất mở rộng*) cùng checklist prompt 1 lượt tại [THEMES.md](THEMES.md#gói-thông-tin-1-lượt-giảm-tối-đa-vòng-prompt).
 - **Trang chủ `apps/web/`:** Đã thiết kế lại theo phong cách xưởng giấy **Xanh Ô-liu Trầm (`#3F4D3A`)** kèm Light/Dark và commit lên `main` (`fbba189`).
 - **6 mẫu có nguồn đã hoàn tất lượt đối chiếu (Stitch, Exhibit, Botanical, Hiyori B, Heritage, VOWS):** Chủ dự án đã phản hồi ổn và yêu cầu chuyển tiếp sang các mẫu mới (giữ nguyên cột duyệt ⑥ bên dưới cho tới khi nghiệm thu cuối / thiết bị thật).
-- **Hàng đợi đang làm:** Chuyển sang lô mẫu kế tiếp **M22 Wild Stems → M23 Wisteria Canopy** → M08 Starlit → M09 Xitie Chinese → M10 Hiyori Winter. (Hiện working tree đang có WIP `packages/themes/wild-stems/`, `packages/themes/wisteria-canopy/` và tách `stationery.js` sang `packages/standard-kit/src/`.)
+- **Hàng đợi đang làm:** Chuyển sang lô mẫu kế tiếp **M22 Wild Stems → M23 Wisteria Canopy** → M08 Starlit → M09 Xitie Chinese → M10 Hiyori Winter. Hai bản dựng và phần dùng chung đã vào main tại `b88361c`.
+- **M22 và M23** đã tách màu túi, lót phong bì và sửa phát lại khi tắt ✦. Đã đo quỹ đạo ở 320/390/1440 px, chỉnh nhịp riêng desktop và kiểm hồi quy M21. Đã lưu M22 → M23 → M22 trên cơ sở dữ liệu tạm và sửa thiếu họ tên đầy đủ ở lời mời. Node 24, đồng bộ 44 mẫu, 351 kiểm thử, lint, typecheck và build đạt. Xem README từng mẫu về sai lệch và các phép thử còn thiếu. Chưa xác nhận ⑤, ⑥ hoặc phát hành.
 
 ## Lịch sử · hoàn thiện sáu mẫu trước khi dựng M22
 
@@ -146,8 +147,8 @@ git rev-list --left-right --count HEAD...origin/main
 | 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
 | 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
 | 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
-| 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | — | — | — | — | — | Chưa dựng |
-| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | — | — | — | — | — | Chưa dựng |
+| 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wild-stems/README.md) |
+| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wisteria-canopy/README.md) |
 | 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |
 | 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | — | — | — | — | — | Chưa dựng |
