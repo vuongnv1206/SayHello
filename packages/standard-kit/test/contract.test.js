@@ -325,3 +325,24 @@ test('Lanna · dữ liệu lễ, trang phục, ảnh và điều hướng thuộ
     for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
   }
 });
+
+test('Jardim · thiệp ngắn dùng lịch, hạn hồi âm và ảnh của khách', () => {
+  const demo=STANDARD_DEMOS.jardim;
+  const {value}=parseInvitationInput({
+    theme:'jardim',slug:'vuon-nha',groom:'Huy',bride:'An',
+    events:[{title:'Tiệc cưới',date:'2027-04-20T18:00',venue:'Sảnh Hoa'}],
+    vows:{deadline:'Trước ngày mười hai'}
+  });
+  const data=buildInviteData(demo,value.content,'vuon-nha');
+  for(const n of [0,1,3,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
+    const doc=renderDocument(STANDARD_THEMES.jardim,{...data,images:{personal:true,album}});
+    assert.match(doc,/Trước ngày mười hai/);
+    assert.match(doc,/download="lich-cuoi.ics"/);
+    assert.match(doc,/class="jd-answer" href="#rsvp"/);
+    assert.ok(!doc.includes(demo.deadline));
+    assert.ok(!doc.includes('src="'+demo.images.hero+'"'));
+    assert.equal(doc.includes('id="album"'),n>1);
+    for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
+  }
+});

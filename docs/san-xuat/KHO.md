@@ -4,7 +4,7 @@
 
 **Vải và giấy.** [Exhibit](../../packages/themes/exhibit/README.md) cần thống nhất đơn vị thời gian và thứ tự bước vật lý trước khi so đỉnh lưới. Giữ điểm kéo qua nhiều khung kể cả khi con trỏ đứng yên. Với [Botanical](../../packages/themes/botanical-pressed-wildflower/README.md) và [Wild Stems](../../packages/themes/wild-stems/README.md), lấy mốc đầu khi mặt giấy quay ngang, so vị trí tương đối với thẻ lúc dừng để tách phần lệch do chiều cao iframe. Kiểm tra cả đường gấp và phần lót còn lộ sau khi túi hạ xuống.
 
-**Khảo sát mẫu có phần xem trước.** Với [Paperless Post](../../packages/themes/botanical-pressed-wildflower/README.md), mở Preview rồi tìm iframe có đường dẫn `/composition/` trước khi đọc chuyển động. Trang danh mục có animation và nút phát riêng. DOM ban đầu có thể chưa có iframe. Với [Jardim](../../packages/themes/jardim/README.md), kiểm tra khung giữa khi hoa tách và chữ phía dưới bắt đầu hiện. Cho phép nét lá vượt viewBox nhưng cắt toàn cảnh tại mép bìa.
+**Khảo sát mẫu có phần xem trước.** Với [Paperless Post](../../packages/themes/botanical-pressed-wildflower/README.md), mở Preview rồi tìm iframe có đường dẫn `/composition/` trước khi đọc chuyển động. Trang danh mục có animation và nút phát riêng. DOM ban đầu có thể chưa có iframe. Với [Jardim](../../packages/themes/jardim/README.md), kiểm tra khung giữa khi hoa tách và chữ phía dưới bắt đầu hiện. Đo riêng tọa độ thẻ, hàng ngày giờ và thanh hồi âm sau khi font tải xong. Một dòng tên dài có thể đẩy lịch xuống dù ảnh đã khớp. Cho phép nét lá vượt viewBox nhưng cắt toàn cảnh tại mép bìa.
 
 ## Kho sáng tạo trong Admin
 

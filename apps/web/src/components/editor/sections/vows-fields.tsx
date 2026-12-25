@@ -6,7 +6,7 @@ export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateN
 
 const editorialNames = new Map([
   ["gam-son", "Gấm Son Thêu Hỷ"],
-  ["vows", "VOWS"], ["hiyori-a", "Hiyori A"], ["lanna", "Lanna"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
+  ["vows", "VOWS"], ["hiyori-a", "Hiyori A"], ["lanna", "Lanna"], ["jardim", "Jardim"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
   ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["heritage", "Heritage"], ["stitch", "Stitch"], ["starlit", "Đêm Sao"], ["hiyori-winter", "Mùa Đông"], ["xitie-chinese", "Song Hỷ"],
 ]);
 export const hasEditorialFields = (theme: string) => editorialNames.has(theme);

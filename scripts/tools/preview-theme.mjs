@@ -120,6 +120,8 @@ for (const topic of topics) {
         await page.locator('#sh-quick [data-sh="quick-close"]').first().click();
       }
 
+      const answer = page.locator('.jd-short .jd-answer');
+      if (await answer.isVisible()) await answer.click({ timeout: 5000 });
       for (const [kind, field] of [['rsvp', null], ['wish', 'message']]) {
         const form = page.locator(`.sh-scene form[data-sh="${kind}"]`).first();
         if (!(await form.count())) {
