@@ -8,6 +8,14 @@ Bản Việt giữ lịch và hồi âm dễ tìm. Sau lời mời là kỷ ni�
 
 Nhịp tương tác gồm sáu bước. Bìa khép, kéo chỉ lên hoặc chạm, mũi chỉ rút dần, hai vạt tách, nội dung ổn định, cuối trang giữ để thêu tên và mở hộp kim chỉ. Thả tay để tạm dừng rồi giữ tiếp. Canvas lấy mẫu chữ trên lưới và vẽ các mũi chéo. Tên quá dài hoặc khi tắt hiệu ứng dùng chữ tĩnh. [Ảnh kết quả](../../../apps/web/public/creative/stitch-cam-on.webp).
 
+## Mở bìa và kết thiệp · đối chiếu lần hai
+
+Ở 390 × 844, bấm giữa đường chỉ rồi xem từng khung từ 0,21 giây đến khi mở xong. Trang gốc tải GSAP và ScrollTrigger. Mã công khai ở trang điều phối mở, [intro-drag.js](https://xitie.co/shared/intro-drag.js) xử lý kéo và [render.js](https://xitie.co/templates/wedding-stitch/render.js) nối thao tác giữ với tiến độ thêu. Không cần cài thêm thư viện để dựng hai đoạn này.
+
+- Chạm hoặc kéo làm 18 mũi rút từ dưới lên. Hai vạt xoay rồi tách. Đo đích trước khi mở để chữ thu nhỏ về nhãn góc ảnh. Kết thúc sau khoảng 1,5 giây. [Khung mở giữa chừng](review/opening.webp).
+- Giữ 1,8 giây, kim chỉ đi theo từng hàng dấu chéo. Kết thúc có dấu son và nhãn tên kèm ngày. SayHello dùng Canvas, kim SVG, dấu tim và lời cảm ơn tiếng Việt. Xem [kết quả](../../../apps/web/public/creative/stitch-cam-on.webp).
+- Khác biệt còn lại gồm quỹ đạo kéo, nét thêu theo phông chữ, hình dấu son, thông tin liên hệ và cách mở hộp kim chỉ. Không suy rộng cách làm của Stitch cho tất cả nguồn khác.
+
 ## Chuyển động tự diễn ra
 
 Đối chiếu khi tải lại và đọc CSS công khai ở 390 px. Nguồn dùng các bước cắt dần lớp chỉ. Album có nhiều biến thể. Bản Việt chọn ảnh nghiêng lệch nhịp. [Bìa giữa lúc thêu](review/sewing.png).

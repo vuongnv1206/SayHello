@@ -4,6 +4,10 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 **Đã chốt M14 Exhibit và M21 Botanical. Đã chốt M01 VOWS. Đã chốt M02 Hiyori B. M03 Heritage đã bổ sung nội dung và M13 Stitch đã hoàn thiện thêm tương tác, chờ chủ dự án xem lại**, sau đó các mã còn lại theo bảng. Xem lại nguồn và hoàn thiện từng trải nghiệm. Các kết quả trước đây chưa thay thế nghiệm thu mới.
 
+## Stitch · đối chiếu mở bìa và cảm ơn
+
+Đã sửa cách rút chỉ, tách vải, đưa chữ lồng tới nhãn ảnh và thêu tên bằng kim, đóng dấu, gắn ngày. Kiểm Chrome 320, 390, 1440 px, thử thêm tên dài, lite và giảm chuyển động ở 390 px. 347 bài kiểm, lint, typecheck, build đạt. [Khác biệt còn lại](../packages/themes/stitch/README.md). Chưa duyệt, chưa deploy.
+
 ## Stitch · chỉnh chuyển động
 
 Bản trước thiếu chuyển động tự diễn ra. Đã đối chiếu lại từ lúc tải, bổ sung đường thêu trên bìa, ảnh, chữ, lịch và album. [Bằng chứng và giới hạn](../packages/themes/stitch/README.md). Chờ xem lại.
