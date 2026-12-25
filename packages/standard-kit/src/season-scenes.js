@@ -33,7 +33,7 @@ export function openScene(el,c,ms){
   el.querySelector('[data-skip]').onclick=finish;
   c.on('open',()=>{clearTimeout(timer);el.hidden=true});
   return ()=>{
-    if(c.reduced)return finish();
+    if(c.reduced||c.effectsOff||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return finish();
     if(timer||c.opened)return;
     el.classList.add('ss-opening');
     timer=setTimeout(finish,ms);

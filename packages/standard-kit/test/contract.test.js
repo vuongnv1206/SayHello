@@ -1,3 +1,4 @@
+import { openScene } from '../src/season-scenes.js';
 import { bindCoverPull } from '../src/helpers.js';
 import { sharedPhotos } from '../../shared-photos.mjs';
 import { test } from 'node:test';
@@ -7,9 +8,22 @@ import { join } from 'node:path';
 import { renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../src/index.js';
 
-const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien'];
+test('Bìa mở ngay khi tắt hiệu ứng hoặc giảm chuyển động dù ép mức standard', t=>{
+  const original=globalThis.matchMedia;
+  t.after(()=>{if(original)globalThis.matchMedia=original;else delete globalThis.matchMedia;});
+  for(const effectsOff of [false,true]){
+    globalThis.matchMedia=()=>({matches:!effectsOff});
+    const el={querySelector:()=>({})};
+    let opened=0;
+    openScene(el,{reduced:false,effectsOff,on(){},open(){opened++}},1600)();
+    assert.equal(opened,1);
+    assert.equal(el.hidden,true);
+  }
+});
 
-for(const id of ['gam-son','but-nghien'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
+const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non'];
+
+for(const id of ['gam-son','but-nghien','trang-non'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];
   const {value}=parseInvitationInput({
     theme:id,slug:'ngay-thanh-hon',groom:'Huy',bride:'An',

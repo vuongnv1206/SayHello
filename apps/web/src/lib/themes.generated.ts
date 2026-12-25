@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "trang-non": {
+    id: "trang-non",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("trang-non") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["trang-non"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/trang-non/",
+    preview: "/_e/standard-kit/assets/thanks.webp",
+  },
   "but-nghien": {
     id: "but-nghien",
     collection: "standard",

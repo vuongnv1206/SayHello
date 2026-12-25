@@ -5,6 +5,7 @@ export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; 
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
 const editorialNames = new Map([
+  ["trang-non", "Trăng Non Hẹn Rằm"],
   ["but-nghien", "Bút Nghiên Thảo Ước"],
   ["gam-son", "Gấm Son Thêu Hỷ"],
   ["vows", "VOWS"], ["hiyori-a", "Hiyori A"], ["lanna", "Lanna"], ["jardim", "Jardim"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],

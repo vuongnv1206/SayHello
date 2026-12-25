@@ -216,8 +216,10 @@ import lanna from '../../themes/lanna/basic/theme.js';
 import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
 import gamSon from '../../themes/gam-son/basic/theme.js';
+import trangNon from '../../themes/trang-non/basic/theme.js';
 import butNghien from '../../themes/but-nghien/basic/theme.js';
 for(const [theme,hero,thanks] of [
+  [trangNon,still('thanks'),still('hero')],
   [butNghien,sun(3),sun(1)],
   [gamSon,still('hero'),still('thanks')],
   [hiyoriA,still('thanks'),still('hero')],
@@ -228,7 +230,7 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
-  if(theme.id==='gam-son'||theme.id==='but-nghien'){
+  if(['gam-son','but-nghien','trang-non'].includes(theme.id)){
     const scroll=theme.id==='but-nghien';
     sample.images={...sample.images,bride:scroll?sun(5):still('bride'),groom:scroll?sun(4):still('groom'),
       album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
