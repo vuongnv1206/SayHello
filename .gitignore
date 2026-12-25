@@ -8,6 +8,7 @@ supabase/.temp/
 .firebase/
 *.log
 test-results/
+.playwright-mcp/
 *.local.gs
 
 # Next.js

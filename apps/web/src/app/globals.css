@@ -174,6 +174,83 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
 }
 
 /* Quầng sáng dịu sau nền trang, tự thích ứng Light / Dark */
+.trang-chu,
+html:has(.trang-chu) {
+  --surface-canvas: #f6f5f1;
+  --surface-elevated: #fdfcfa;
+  --surface-subtle: #eceae2;
+  --surface-header: rgba(246, 245, 241, 0.88);
+  --surface-input: #fdfcfa;
+  --surface-input-focus: #ffffff;
+  --ink-primary: #22271f;
+  --ink-secondary: #4e5449;
+  --ink-tertiary: #5c6256;
+  --accent-primary: #3f4d3a;
+  --accent-hover: #313d2d;
+  --accent-ink: #f5f4ef;
+  --accent-soft: rgba(63, 77, 58, 0.1);
+  --accent-ring: rgba(63, 77, 58, 0.26);
+  --border-subtle: rgba(34, 39, 31, 0.13);
+  --border-strong: rgba(34, 39, 31, 0.26);
+  --shadow-card: 0 12px 32px rgba(34, 39, 31, 0.06), 0 1px 2px rgba(34, 39, 31, 0.04);
+  --shadow-phone: 0 26px 58px rgba(26, 31, 23, 0.18), 0 0 0 1px rgba(34, 39, 31, 0.12);
+  --ambient-a: rgba(63, 77, 58, 0.07);
+  --ambient-b: rgba(182, 158, 118, 0.1);
+  --scrollbar-thumb: rgba(63, 77, 58, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.trang-chu),
+  :root:not([data-theme="light"]) .trang-chu {
+    --surface-canvas: #141713;
+    --surface-elevated: #1c201a;
+    --surface-subtle: #252a22;
+    --surface-header: rgba(20, 23, 19, 0.88);
+    --surface-input: #111410;
+    --surface-input-focus: #181c16;
+    --ink-primary: #f1efe8;
+    --ink-secondary: #c1c4b8;
+    --ink-tertiary: #9ea394;
+    --accent-primary: #a8bc9b;
+    --accent-hover: #b9ccb0;
+    --accent-ink: #141912;
+    --accent-soft: rgba(168, 188, 155, 0.14);
+    --accent-ring: rgba(168, 188, 155, 0.28);
+    --border-subtle: rgba(241, 239, 232, 0.12);
+    --border-strong: rgba(241, 239, 232, 0.25);
+    --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-phone: 0 36px 76px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(241, 239, 232, 0.16);
+    --ambient-a: rgba(168, 188, 155, 0.1);
+    --ambient-b: rgba(63, 77, 58, 0.22);
+    --scrollbar-thumb: rgba(168, 188, 155, 0.34);
+  }
+}
+
+:root[data-theme="dark"]:has(.trang-chu),
+:root[data-theme="dark"] .trang-chu {
+  --surface-canvas: #141713;
+  --surface-elevated: #1c201a;
+  --surface-subtle: #252a22;
+  --surface-header: rgba(20, 23, 19, 0.88);
+  --surface-input: #111410;
+  --surface-input-focus: #181c16;
+  --ink-primary: #f1efe8;
+  --ink-secondary: #c1c4b8;
+  --ink-tertiary: #9ea394;
+  --accent-primary: #a8bc9b;
+  --accent-hover: #b9ccb0;
+  --accent-ink: #141912;
+  --accent-soft: rgba(168, 188, 155, 0.14);
+  --accent-ring: rgba(168, 188, 155, 0.28);
+  --border-subtle: rgba(241, 239, 232, 0.12);
+  --border-strong: rgba(241, 239, 232, 0.25);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-phone: 0 36px 76px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(241, 239, 232, 0.16);
+  --ambient-a: rgba(168, 188, 155, 0.1);
+  --ambient-b: rgba(63, 77, 58, 0.22);
+  --scrollbar-thumb: rgba(168, 188, 155, 0.34);
+}
+
 .trang-chu {
   position: relative;
   isolation: isolate;
@@ -195,11 +272,54 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
   }
 }
 
+/* Dải thiệp trôi ngang 2 hàng trên trang chủ */
+.sh-wall-track,
+.sh-wall-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.sh-wall-track {
+  animation: sh-wall-drift 56s linear infinite;
+}
+.sh-wall-track-reverse {
+  animation: sh-wall-drift-rev 62s linear infinite;
+}
+.sh-wall-rows:hover .sh-wall-track,
+.sh-wall-rows:hover .sh-wall-track-reverse,
+.sh-wall-rows:focus-within .sh-wall-track,
+.sh-wall-rows:focus-within .sh-wall-track-reverse,
+.sh-wall-rows[data-paused="true"] .sh-wall-track,
+.sh-wall-rows[data-paused="true"] .sh-wall-track-reverse {
+  animation-play-state: paused;
+}
+@keyframes sh-wall-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes sh-wall-drift-rev {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .trang-chu::before {
     animation: none;
+  }
+  .sh-wall-track,
+  .sh-wall-track-reverse {
+    animation: none !important;
+    transform: none !important;
   }
 }

@@ -1,12 +1,13 @@
 "use client";
 
-import type { TryNamesState } from "./names-context";
+import { demoHrefFor, type TryNamesState } from "./names-context";
 import { Phone } from "./phone-preview";
 import { buildCreateHref, COLLECTION_LABELS, saveHandoff, type GalleryItem } from "./gallery-types";
 
 export function ThemeCard({
   entry,
   names,
+  activeGuest,
   announceMode,
   isPicked,
   activeVariant,
@@ -15,21 +16,19 @@ export function ThemeCard({
 }: {
   entry: GalleryItem;
   names: TryNamesState;
+  activeGuest: string;
   announceMode: boolean;
   isPicked: boolean;
   activeVariant: string;
   onTogglePick: () => void;
   onSelectVariant: (variantId: string) => void;
 }) {
-  const demoHref = announceMode && entry.hasAnnounce
-    ? `/demo/${entry.id}/bao-hy/`
-    : activeVariant
-      ? `/demo/${entry.id}/${encodeURIComponent(activeVariant)}/`
-      : `/demo/${entry.id}/`;
+  const demoHref = demoHrefFor(entry.id, activeGuest, activeVariant, announceMode && entry.hasAnnounce);
+  const liteHref = `/demo/${entry.id}/?tier=lite&k=${encodeURIComponent(activeGuest)}`;
 
   return (
-    <article className="flex flex-col items-center rounded-[6px] border border-line bg-elevated/70 p-5 sm:border-transparent sm:bg-transparent sm:p-0">
-      <div className="w-full max-w-[248px] transition-transform duration-300 motion-reduce:transition-none sm:max-w-[282px] sm:hover:-translate-y-1.5">
+    <article className="flex flex-col items-center">
+      <div className="w-full max-w-[248px] transition-transform duration-300 motion-reduce:transition-none sm:max-w-[276px] sm:hover:-translate-y-1.5">
         <Phone
           id={entry.id}
           name={entry.name}
@@ -39,14 +38,14 @@ export function ThemeCard({
         />
       </div>
 
-      <div className="mt-5 flex w-full max-w-[300px] flex-col gap-2.5">
+      <div className="mt-5 flex w-full max-w-[300px] flex-col gap-2.5 border-t border-line pt-4">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="font-[family-name:var(--font-serif)] text-[32px] font-medium leading-[1.08] text-ink">
+            <h3 className="font-[family-name:var(--font-serif)] text-[30px] font-medium leading-[1.08] text-ink">
               {entry.name}
             </h3>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px]">
-              <span className="rounded-[6px] bg-accent-soft px-2.5 py-0.5 font-medium text-accent">
+              <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-medium text-accent">
                 {COLLECTION_LABELS[entry.collection]}
               </span>
               {entry.verbLabel && <span className="text-ink-muted">{entry.verbLabel}</span>}
@@ -56,10 +55,10 @@ export function ThemeCard({
             type="button"
             aria-pressed={isPicked}
             onClick={onTogglePick}
-            className={`inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-[6px] border px-3 text-[13px] font-medium transition-colors ${
+            className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
               isPicked
                 ? "border-accent bg-accent-soft text-accent"
-                : "border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
+                : "border-line bg-elevated/80 text-ink-muted hover:border-accent hover:text-ink"
             }`}
           >
             {isPicked ? "Đã chọn" : "+ So sánh"}
@@ -78,17 +77,17 @@ export function ThemeCard({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => onSelectVariant(variant.id)}
-                  className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-3 text-[13px] transition-colors ${
+                  className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] transition-colors ${
                     isSelected
                       ? "border-accent bg-accent-soft font-medium text-accent"
-                      : "border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
+                      : "border-line bg-elevated/80 text-ink-muted hover:border-accent hover:text-ink"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3 w-3 shrink-0 rounded-[6px] border border-line-strong"
+                    className="inline-block h-3 w-3 shrink-0 rounded-full border border-line-strong"
                     style={{
-                      background: `linear-gradient(135deg, ${variant.swatch[0] || "#D9A86C"} 50%, ${variant.swatch[1] || "#8E1B2C"} 50%)`,
+                      background: `linear-gradient(135deg, ${variant.swatch[0] || "#A8BC9B"} 50%, ${variant.swatch[1] || "#3F4D3A"} 50%)`,
                     }}
                   />
                   {variant.name}
@@ -98,17 +97,17 @@ export function ThemeCard({
           </div>
         )}
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
+        <div className="mt-1.5 flex flex-wrap items-center gap-3">
           <a
             href={buildCreateHref(entry.id, names, activeVariant)}
             onClick={() => saveHandoff(entry.id, names, activeVariant)}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-[6px] bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
           >
             Dùng mẫu này
           </a>
           <a
             href={demoHref}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[44px] items-center justify-center border-b border-ink/40 px-1 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {announceMode && entry.hasAnnounce ? "Xem báo hỷ" : "Xem mẫu"}
           </a>
@@ -116,14 +115,14 @@ export function ThemeCard({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-soft">
           <a
-            href={`/demo/${entry.id}/?tier=lite`}
+            href={liteHref}
             className="inline-flex min-h-[36px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
           >
             Bản nhẹ
           </a>
           {entry.hasAnnounce && (
             <a
-              href={`/demo/${entry.id}/bao-hy/`}
+              href={demoHrefFor(entry.id, activeGuest, "", true)}
               className="inline-flex min-h-[36px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
             >
               Thiệp báo hỷ

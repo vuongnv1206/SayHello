@@ -34,7 +34,7 @@ function subscribeTheme(callback: () => void) {
   };
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string } = {}) {
   const theme = useSyncExternalStore<ThemeMode | null>(subscribeTheme, readActiveTheme, () => null);
 
   function toggle() {
@@ -59,7 +59,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-elevated/80 text-ink-muted transition-colors hover:border-accent hover:text-ink"
+      className={`inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-elevated/80 text-ink-muted transition-colors hover:border-accent hover:text-ink ${className}`}
     >
       {isDark ? (
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px]">

@@ -13,7 +13,7 @@ export { HANDOFF_STORAGE_KEY, type ColorTone, type GalleryItem, type WeddingStyl
 const PAGE_SIZE = 12;
 
 export function Gallery({ themes }: { themes: GalleryItem[] }) {
-  const { names } = useNames();
+  const { names, activeGuest } = useNames();
   const [collection, setCollection] = useState<"all" | "premium" | "standard" | "signature">("all");
   const [style, setStyle] = useState<WeddingStyle | "all">("all");
   const [tone, setTone] = useState<ColorTone | "all">("all");
@@ -103,13 +103,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         </div>
       )}
 
-      <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-3">
         {!visible.length && (
-          <div role="status" className="col-span-full rounded-[6px] border border-line bg-elevated p-8 text-center">
+          <div role="status" className="col-span-full rounded-[14px] border border-line bg-elevated p-8 text-center">
             <p className="text-[16px] text-ink">Chưa có mẫu thiệp khớp với bộ lọc hiện tại.</p>
             <button
               type="button"
-              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] bg-accent px-5 text-[14px] font-semibold text-accent-ink hover:bg-accent-hover"
+              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-full bg-accent px-6 text-[14px] font-semibold text-accent-ink hover:bg-accent-hover"
               onClick={resetFilters}
             >
               Xem lại tất cả mẫu
@@ -122,6 +122,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             key={entry.id}
             entry={entry}
             names={names}
+            activeGuest={activeGuest}
             announceMode={announceMode}
             isPicked={picked.includes(entry.id)}
             activeVariant={selectedVariants[entry.id] || ""}
@@ -137,14 +138,14 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       </div>
 
       {totalPages > 1 && (
-        <nav aria-label="Phân trang mẫu thiệp" className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
+        <nav aria-label="Phân trang mẫu thiệp" className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
           <p className="text-[14px] text-ink-muted tabular-nums">
             {showAll ? `Đang hiển thị tất cả ${visible.length} mẫu` : `Trang ${safePage} / ${totalPages} (${visible.length} mẫu)`}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {!showAll && (
               <>
-                <button type="button" disabled={safePage <= 1} onClick={() => goToPage(safePage - 1)} className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="button" disabled={safePage <= 1} onClick={() => goToPage(safePage - 1)} className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40">
                   Trước
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
@@ -153,14 +154,14 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
                     type="button"
                     aria-current={num === safePage ? "page" : undefined}
                     onClick={() => goToPage(num)}
-                    className={`inline-flex h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[6px] px-3 text-[14px] font-medium tabular-nums transition-colors ${
+                    className={`inline-flex h-[42px] min-w-[42px] cursor-pointer items-center justify-center rounded-full px-3 text-[14px] font-medium tabular-nums transition-colors ${
                       num === safePage ? "border border-accent bg-accent text-accent-ink" : "border border-line bg-elevated text-ink-muted hover:border-accent hover:text-ink"
                     }`}
                   >
                     {num}
                   </button>
                 ))}
-                <button type="button" disabled={safePage >= totalPages} onClick={() => goToPage(safePage + 1)} className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="button" disabled={safePage >= totalPages} onClick={() => goToPage(safePage + 1)} className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40">
                   Sau
                 </button>
               </>
@@ -168,7 +169,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-line-strong bg-subtle px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[42px] cursor-pointer items-center rounded-full border border-line-strong bg-subtle px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
             >
               {showAll ? "Thu gọn theo trang" : `Xem tất cả (${visible.length})`}
             </button>
@@ -177,22 +178,30 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       )}
 
       {picked.length > 0 && (
-        <div role="region" aria-label="Thanh so sánh mẫu" className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-[6px] border border-accent/40 bg-elevated px-4 py-3 text-[14px] text-ink shadow-2xl">
+        <div role="region" aria-label="Thanh so sánh mẫu" className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-full border border-accent/40 bg-elevated px-5 py-2.5 text-[14px] text-ink shadow-2xl">
           <span className="text-ink-muted">
             So sánh: <strong className="font-semibold text-ink">{picked.map((id) => themes.find((t) => t.id === id)?.name || id).join(" & ")}</strong> ({picked.length}/2)
           </span>
           <div className="flex items-center gap-2">
-            <button type="button" disabled={!comparePair} onClick={() => setComparing(true)} className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45">
+            <button type="button" disabled={!comparePair} onClick={() => setComparing(true)} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full bg-accent px-4 text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45">
               So sánh ngay
             </button>
-            <button type="button" onClick={() => { setPicked([]); setComparing(false); }} className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-line-strong px-4 text-[13px] font-medium text-ink-muted hover:border-accent hover:text-ink">
+            <button type="button" onClick={() => { setPicked([]); setComparing(false); }} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-line-strong px-4 text-[13.5px] font-medium text-ink-muted hover:border-accent hover:text-ink">
               Bỏ chọn
             </button>
           </div>
         </div>
       )}
 
-      {comparing && comparePair && <CompareDialog pair={comparePair} announce={announceMode} names={names} onClose={() => setComparing(false)} />}
+      {comparing && comparePair && (
+        <CompareDialog
+          pair={comparePair}
+          announce={announceMode}
+          names={names}
+          activeGuest={activeGuest}
+          onClose={() => setComparing(false)}
+        />
+      )}
     </>
   );
 }

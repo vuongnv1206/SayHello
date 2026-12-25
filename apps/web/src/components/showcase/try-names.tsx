@@ -60,20 +60,20 @@ export function TryNames() {
   ].filter(Boolean);
 
   return (
-    <fieldset className="mx-auto w-full max-w-6xl">
+    <fieldset className="w-full rounded-[14px] border border-line bg-elevated/80 p-5 sm:p-6">
       <legend className="sr-only">Thử tên hai bạn lên thiệp</legend>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-5">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-6">
         <div className="lg:w-64 lg:shrink-0">
-          <h2 className="font-[family-name:var(--font-serif)] text-[26px] font-medium leading-tight text-ink">
-            Thử tên hai bạn lên thiệp
-          </h2>
+          <h3 className="font-[family-name:var(--font-serif)] text-[26px] font-medium leading-tight text-ink">
+            Thử ghép tên hai bạn
+          </h3>
           <p className="mt-1 text-[14px] leading-snug text-ink-muted" aria-live="polite">
             {active ? (
               <>
                 Đang áp dụng: <strong className="font-medium text-accent">{summary.join(" — ")}</strong>
               </>
             ) : (
-              "Nhập tên hoặc ngày cưới rồi chạm điện thoại bên dưới."
+              "Điền tên chú rể, cô dâu và ngày cưới rồi chạm điện thoại bên dưới."
             )}
           </p>
         </div>
@@ -88,7 +88,7 @@ export function TryNames() {
           <button
             type="button"
             onClick={() => set(EMPTY_NAMES)}
-            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
+            className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-elevated px-5 text-[14px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-ink"
           >
             Đặt lại
           </button>
