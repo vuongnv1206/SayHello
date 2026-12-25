@@ -2,18 +2,17 @@
 
 Standard tạm thời. Mã công khai `lanna`. [Nguồn](https://ecard.in.th/lanna) · [Bố cục](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Đường dẫn thử `/demo/lanna/`.
 
-## Cơ chế và mỹ thuật
+## Từ nguồn đến bản Việt
 
-[nguồn] HTML và assets/css/theme-lanna.css. Ảnh mở 100svh, vị trí tâm 42%, bóng ngang 88% → 62% → 12% và bóng chân 55%. Nội dung trượt 24 px và rõ dần trong 800 ms. Nguồn dùng LightGallery và thanh điều hướng.
+[nguồn] `https://ecard.in.th/lanna`, không có nghi thức mở. Đọc HTML, CSS nội tuyến, `assets/css/theme-lanna.css` và logic menu, bộ đếm, IntersectionObserver, gallery và biểu mẫu. Kiểm tra DOM khi cuộn qua 14 phần. Source Inspector thu được 21 tệp mã ở cả ba khổ. Sự kiện load quá hạn ở hai khổ nhỏ. Đã mở lại trang, bỏ tải media và khung nhúng bên ngoài khi đo, kiểm tra phần nhìn thấy từ đầu đến chân trang.
 
-[bản Việt] Lobster cho tên, Charmonman cho dấu & và lời hẹn, Sarabun cho thân bài, Bai Jamjuree cho điều hướng. Dùng nền ảnh phủ tối và hai dòng tên. Thanh nhỏ giữ liên kết lễ và hồi âm. Không có menu đầy đủ hay thanh năm mục như nguồn.
+- Nền ngà #f4eddf, nâu #3a281f, màu nút theo ghi đè #7c5946. Tên và tiêu đề Lobster, dấu & và chữ ký Charmonman, Pridi cho lịch, Bai Jamjuree điều hướng, Sarabun thân bài. Season dự phòng cho ký tự thiếu. Nâng nhãn lên 13 px và tăng tương phản.
+- Thanh trên cố định, menu thu gọn ở 900 px, thanh năm lối tắt dưới cùng. Menu đóng khi chọn mục, nhấn Escape hoặc chạm ngoài. Dành nút ✦ cho chuyển động nếu demo không có nhạc. Ảnh bìa phủ bóng hai lớp, điểm ảnh mặc định 42% desktop và 58% ngang mobile. Đảo chiều riêng tranh bìa demo để đôi đứng bên phải, giữ nguyên ảnh khách.
+- Phần lời mời hai cột với tiêu đề bám khi cuộn, dải đếm ngược, hai thẻ chân dung, bản kể chuyện chồng ảnh 90 px ngang hoặc 80 px dọc. Lịch chia ba cột giờ, nét chỉ, nội dung. Địa điểm dùng khung nâu mờ đặt trên ảnh và liên kết bản đồ, lịch từng lễ. Bảng màu chuyển từ hai cột sang xếp dọc. Album chín ảnh, ba cột hoặc hai cột. Tiếp theo là hồi âm, lưu bút, quà nếu có tài khoản, chữ ký cuối.
+- `IntersectionObserver` ngưỡng 0,1, hiện một lần từ 24 px trong 800 ms. Ảnh album phóng 1,045 lần trong 600 ms khi trỏ chuột. Tắt ✦, bản nhẹ và reduced motion giữ nội dung tĩnh. Dùng cùng trình xem ảnh của engine để đồng bộ dữ liệu và điều hướng bàn phím. Nguồn dùng LightGallery 2.7.2 kèm lgZoom 500 ms. Chưa có giấy phép dự án cho thư viện này, thao tác zoom và chuyển ảnh còn khác.
 
-## Kiểm chứng
+## Đo và giới hạn
 
-[đo] Tại 390 px, nguồn dùng tên 50,7 px, khối cao 116 px. Tại 1440 px, cỡ 99,2 px và khối cao 228 px. Bản Việt đo cùng hai chiều cao. Ảnh demo có bố cục khác, không thể lấy cùng điểm nhấn gương mặt.
+[đo] Chromium 320 × 568, 390 × 844, 1440 × 900. Ở 390 px bìa 820 px, khối tên 50,7 px, hai thẻ và phần gia đình 1401 px so với 1402 px nguồn, chuyện 900 px so với 905 px. Desktop bìa 900 px, tên 99,2 px, đếm ngược 308 px, lịch 1185 px, trang phục 560 px. So từng phần khi cuộn, thử menu, đường dẫn nội bộ, hộp nhanh, mở ảnh, phím mũi tên, Escape, ✦ và bản nhẹ. Kiểm dữ liệu khách với 0/1/3/8/15 ảnh.
 
-[đo] Đối chiếu nguồn và bản Việt trong Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Kiểm tra chiều ngang trang, bìa, nội dung mở và tám ảnh album riêng. Ảnh minh họa từ kho dự án chỉ dùng cho demo. Khi không có ảnh đầu, theme giữ tên và thông tin lễ.
-
-[đo] Mở ảnh đầu album tại 390 px, chuyển sang ảnh kế bằng phím mũi tên, thấy bộ đếm 3 / 10 gồm cả ảnh đầu và ảnh kết, đóng bằng Escape. Có hai liên kết chỉ đường ngoài và biểu mẫu hồi âm. Không gửi phản hồi.
-
-Chưa đo sai lệch xuyên suốt từng khung, chưa kiểm lại lưu qua trình tạo, phản hồi tài khoản thật, Safari iOS và Zalo trên thiết bị. Chờ chủ dự án xem, chưa duyệt phát hành.
+[Khác biệt] Tranh và nền dệt từ kho hoặc dựng riêng. Thiếu dữ liệu thì thu gọn. Không lấy nhạc, video, QR hay thông tin tài khoản của cặp đôi nguồn. Bản demo không có video, thẻ quà hoặc nhạc. Dùng biểu mẫu SayHello cho hồi âm và lưu bút văn bản, không có tải ảnh lời chúc của nguồn. Chưa thử thiết bị thật, gửi biểu mẫu hoặc mở ứng dụng bản đồ ngoài. Chờ chủ dự án duyệt.

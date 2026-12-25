@@ -247,7 +247,7 @@ test('Nhóm thiệp giấy có nguồn giữ một bảng màu và không đưa 
     const theme = STANDARD_THEMES[id];
     const demo = STANDARD_DEMOS[id];
     assert.equal(theme.topics.length, 1, id);
-    assert.equal(new Set(demo.images.album).size, 8, id);
+    assert.equal(new Set(demo.images.album).size, id==='lanna'?9:8, id);
     const doc = renderDocument(theme, {...demo, images:{personal:true, album:[]}});
     assert.ok(!doc.includes('id="album"'), id);
     for (const src of [demo.images.hero, demo.images.thanks, ...demo.images.album]) {
@@ -277,5 +277,30 @@ test('Hiyori A · ảnh khách chỉ xuất hiện một lần và không lẫn 
     assert.equal(doc.includes('id="album"'),n>1);
     for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
     for(const src of [demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
+  }
+});
+
+test('Lanna · dữ liệu lễ, trang phục, ảnh và điều hướng thuộc đúng thiệp', () => {
+  const demo=STANDARD_DEMOS.lanna;
+  const {value}=parseInvitationInput({
+    theme:'lanna',slug:'hen-thang-tu',groom:'Huy',bride:'An',
+    events:[{title:'Tiệc cưới',date:'2027-04-20T18:00',venue:'Sảnh Hoa'}],
+    vows:{program:'17:45 | Đón gia đình',dressCode:'Màu xanh rêu',tips:'Gửi xe | Tầng 2'}
+  });
+  const data=buildInviteData(demo,value.content,'hen-thang-tu');
+  const bare=renderDocument(STANDARD_THEMES.lanna,buildInviteData(demo,{...value.content,vows:undefined},'hen-thang-tu'));
+  assert.doesNotMatch(bare,/id="luu-y"|id="album"|id="chuyen"|href="#chuyen"|href="#album"/);
+  for(const src of [demo.images.hero,demo.images.thanks,demo.images.bride,demo.images.groom,demo.images.storyPhoto,demo.images.venue,...demo.images.album]){
+    assert.ok(!bare.includes('src="'+src+'"'));
+  }
+  for(const n of [0,1,3,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
+    const doc=renderDocument(STANDARD_THEMES.lanna,{...data,images:{personal:true,album}});
+    assert.match(doc,/Đón gia đình/);
+    assert.match(doc,/Màu xanh rêu/);
+    assert.match(doc,/Tầng 2/);
+    assert.doesNotMatch(doc,/Sảnh tiệc|Chụp ảnh \| Cùng bạn bè|#ce8a44/);
+    assert.equal(doc.includes('id="album"'),n>1);
+    for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
   }
 });

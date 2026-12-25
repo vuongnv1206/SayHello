@@ -224,6 +224,14 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
+  if(theme.id==='lanna'){
+    sample.images={...sample.images,bride:sun(5),groom:sun(4),storyPhoto:sun(6),venue:sun(2),
+      album:[still('thanks'),still('gate'),still('tea'),still('hero'),still('street'),still('table'),sun(7),sun(8),still('garden-couple')]};
+    sample.story=[{text:'Chúng mình gặp nhau trong một quán cà phê nhỏ vào chiều mưa. Từ lời hẹn gặp lại hôm ấy, hai đứa đã đi qua bao mùa nắng, để hôm nay cùng nhau về một nhà.'}];
+    sample.program='09:00 | Lễ thành hôn | Tư gia nhà trai\n11:00 | Đón khách | Sảnh tiệc\n11:30 | Khai tiệc | Cùng nâng ly chúc mừng\n13:00 | Chụp ảnh | Cùng bạn bè và hai gia đình';
+    sample.dressCode='Nếu bạn muốn chọn màu áo cùng tông với tiệc cưới, chúng mình gợi ý những sắc nâu, đất nung và kem.';
+    sample.dressColors=['#ce8a44','#884518','#9f5231','#d2b58f'];
+  }
   release(theme,'lich-ban',theme.tagline,sample.images);
   Object.assign(STANDARD_DEMOS[theme.id],sample,{music:'',accounts:[],guestGroups:[]});
 }
