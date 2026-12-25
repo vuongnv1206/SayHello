@@ -2,7 +2,13 @@
 
 ## Hướng mỹ thuật hiện tại
 
-Giữ lớp sương, dấu tuyết và tông xanh lạnh. Dùng một ảnh thật trong khung giấy sáng, bỏ phong cảnh vẽ và dây trang trí hai bên. Album cuộn dọc, ảnh đầu ngang toàn khổ, các ảnh tiếp theo chia hai cột. Giữ tỷ lệ ảnh và chú thích, dùng trình xem ảnh của engine.
+**Bản Việt, chờ duyệt** — Giữ giấy xanh lạnh, mở sương bằng bông tuyết, dây trang trí và đồi thông. Bản chỉ có khung ảnh thiếu cảnh mùa đông. Bản ảnh vuông cạnh cứng che tranh. Chọn ảnh thật có mép mềm ở giữa tranh SVG tự vẽ. Sảnh cưới nhỏ dẫn vào lịch, phong thư dẫn vào hồi âm. Album ngang dùng trình xem ảnh chung. Giữ ảnh rời, tên và ngày là văn bản.
+
+- [nguồn] Đọc lại [HTML, CSS và JS](https://wedding.knittinghiyori.com/c/). Bông tuyết 92 px, chu kỳ 40 giây. Sương phủ 62%, blur 16 px về 0 trong 1,6 giây. Tranh từ 0,6 lên 1 trong 1,8 giây. Tiêu đề, ngày và tên trễ 0, 120 và 600 ms. Chữ đi 14 px và tan mờ 4 px.
+- [thiết kế] Bìa, chạm, sương tan, núi và cây hiện, tên rõ, tranh nhỏ nối lịch với hồi âm. Tách trạng thái tranh khỏi thời điểm ẩn bìa. Bỏ qua và bản nhẹ cho đọc ngay. ✦ tắt xoay, đung đưa và nhấp nháy. Bản Việt khác nguồn ở ảnh đôi thay minh họa nhân vật, chữ ngang tiếng Việt, chi tiết tranh và tuyết.
+- [đo] Chrome giả lập 320 × 568, 390 × 844 và 1440 × 900. So bìa và cảnh đầu nguồn tại 390 px, ghi video bản Việt 390 px. Đã sửa ảnh lộ sau sương trước chạm, chữ bị nút nhanh che ở 320 px. Chưa kiểm lại việc lưu qua trình tạo hay Safari iOS, Zalo thật trong lượt này.
+
+- [đo] Preview 4/4 gồm 320, 390, 1440 px và bản nhẹ. Thử riêng ba trường hợp ở 320 px gồm đặt data-fx="off", bấm Bỏ qua và prefers-reduced-motion. Nội dung hiện và trang không tràn ngang.
 
 ## Lịch sử thử nghiệm
 

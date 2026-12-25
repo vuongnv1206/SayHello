@@ -1,8 +1,16 @@
-# M09 · Song Hỷ · Đèn Hoa
+# M09 · Song Hỷ · Sen Son
 
 ## Hướng mỹ thuật hiện tại
 
-Theo góp ý của chủ dự án, bản Việt chuyển sang thiệp giấy đỏ son, viền kép và dấu Song Hỷ. Tham khảo cách lấy tờ thiệp làm điểm nhìn của Botanical, nhịp mở ngắn của VOWS và bố cục ảnh riêng của Exhibit. Nút mở nâng tờ giấy nhẹ rồi chuyển vào nội dung. Cảnh cuối dùng ba đèn giấy treo tĩnh với ánh sáng ấm. Cảnh WebGL sân cưới và hồ thả đèn thuộc các lượt thử trước.
+**Quyết định của chủ dự án** — Bỏ sân 3D và hồ đèn là đúng. Không dựng lại cổng đinh đồng, đèn lồng, thả đèn hay dùng lại những cảnh đó để bù thời lượng. Những ghi chép sau mục lịch sử chỉ mô tả thử nghiệm cũ.
+
+**Bản Việt, chờ duyệt** — So ba hướng cổng nghi lễ, tờ thiệp đóng dấu và giấy son gấp đôi. Chọn giấy gấp để giữ nhịp mở hai bên, dẫn thẳng vào ảnh thật. Một tranh sen SVG tự vẽ chia ở sống giấy, lặp lại thành dấu nhỏ ở thân và nụ sen ở kết. Giữ các khối dữ liệu và lời cảm ơn tùy chỉnh. Không sao chép ảnh nguồn. ID và URL cũ giữ nguyên.
+
+- [nguồn] CSS dự phòng của [Xitie](https://xitie.co/demo/chinese/?to=An) mở 102° trong 1,1 giây. [night3d.js](https://xitie.co/templates/wedding-chinese/night3d.js) dùng 1,75 giây cho cửa, 4,5 giây cho cả hành trình. Chỉ lấy chuyển động của bản CSS.
+- [thiết kế] Sáu mốc gồm giấy khép, chạm mở, chữ mờ trong 350 ms, bóng nếp đổi trong 650 ms, lộ ảnh trọn ở 1100 ms và chạm nụ sen ở cuối. Cánh xoay quanh gốc, ba lớp cách nhau 120 ms. Lời nhắn riêng hiện sau 300 ms, cuộn vừa đủ để tránh lối tắt. Bỏ qua mở trực tiếp. Giảm chuyển động hiện sẵn thư. Tắt ✦ vẫn mở được giấy và nụ. Không có lớp hạt hay canvas.
+- [đo] Chrome giả lập 320 × 568, 390 × 844 và 1440 × 900. Đã xem bìa và thân, đối chiếu nguồn 390 px, ghi video bản Việt 390 px. Sửa hai nửa tranh bị đảo, gốc cánh SVG rời nhụy và thư nằm sau lối tắt. Các kết quả cũ về WebGL, thiết bị và trình tạo không dùng để nghiệm thu bản này. Chưa thử lại Safari iOS, Zalo thật và lưu qua trình tạo.
+
+- [đo] Preview 4/4 gồm 320, 390, 1440 px và bản nhẹ. Thử riêng ba trường hợp ở 320 px gồm đặt data-fx="off", bấm Bỏ qua và prefers-reduced-motion. Nội dung hiện và trang không tràn ngang. Lời nhắn hiện sẵn khi giảm chuyển động, mở được bằng nút trong hai trường hợp còn lại.
 
 ## Lịch sử thử nghiệm
 

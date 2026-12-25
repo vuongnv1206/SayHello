@@ -1,13 +1,32 @@
 @import "../../../standard-kit/src/season-scenes.css";
 :root{--sh-bg:#faf2e3;--sh-surface:#fff9ef;--sh-ink:#471e19;--sh-muted:#693d32;--sh-accent:#882c26;--sh-soft:#c69d79}
-.sh-gate{background:radial-gradient(ellipse at 50% 35%,#956045,#34201a 72%);transition:opacity .7s ease}
-.sh-gate.ss-opening{opacity:0}
-.cn-cover{display:grid;place-items:center;padding:16px 16px 70px}
-.cn-card{display:grid;justify-items:center;gap:clamp(8px,2vh,22px);width:min(100%,510px);padding:clamp(18px,4vh,46px) 12px;color:#ffeac3;background:repeating-linear-gradient(93deg,#ffffff05 0 1px,transparent 1px 4px),#792b26;border:7px double #cfa476;box-shadow:0 18px 45px #21110c99;transition:transform .7s ease}
-.ss-opening .cn-card{transform:translateY(-24px)}
-.cn-card strong{font:500 clamp(30px,6vw,55px)/1.08 var(--sh-font-display)}
-.cn-seal{display:grid;place-items:center;width:64px;height:64px;border:3px double #e6bd7f;border-radius:50%;font-size:32px}
-.cn-cta{border-bottom:1px solid currentColor}
+.sh-gate{color:#ffe1a2;background-color:#711421}
+.sh-gate.ss-opening{background-color:transparent}
+.cn-paper,.cn-doors{position:absolute;inset:0;pointer-events:none}
+.cn-paper{z-index:1}
+.cn-doors{display:flex;perspective:max(1100px,115vw)}
+.cn-panel{position:relative;overflow:hidden;width:50%;transform-origin:right;transform:rotateY(calc(var(--turn,0deg) * var(--side) * -1));backface-visibility:hidden;
+  background:repeating-linear-gradient(93deg,#ffdb9405 0 1px,transparent 1px 4px),linear-gradient(110deg,#541020,#981e29 65%,#771221);
+  box-shadow:inset 0 0 60px #30041288,inset 0 0 0 1px #daa76d66}
+.cn-panel:first-child{transform-origin:left;background-position:0 0;background-image:repeating-linear-gradient(87deg,#ffdb9405 0 1px,transparent 1px 4px),linear-gradient(-110deg,#541020,#981e29 65%,#771221)}
+.cn-panel:after{content:"";position:absolute;inset:14px 0 14px 14px;border:3px double #ecc58588;border-right:0}
+.cn-panel:last-child:after{inset:14px 14px 14px 0;border:3px double #ecc58588;border-left:0}
+.cn-pond{position:absolute;bottom:-1%;width:min(215%,54svh);max-width:none;left:0;translate:-50%}
+.cn-panel:first-child .cn-pond{left:100%}
+@media(min-aspect-ratio:6/5){
+  .cn-pond{width:min(150%,86svh);bottom:-13svh}
+}
+@media(min-aspect-ratio:3/5){
+  .cn-pond{mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+}
+.sh-gate [data-open]{z-index:2;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:0 6vw 31svh;gap:1.9svh;color:#ffe7af;text-shadow:0 2px 10px #4e0916}
+.cn-heading{text-transform:uppercase;letter-spacing:.19em;font-size:clamp(13px,2.2svh,18px)}
+.sh-gate strong{font:italic clamp(28px,min(12vw,7svh),72px)/1.15 var(--sh-font-display);overflow-wrap:anywhere}
+.sh-gate strong em{display:block;font-size:.55em}
+.sh-gate .cn-long{font-size:clamp(22px,min(7vw,4.6svh),46px)}
+.cn-prompt{padding:9px 22px;border-radius:30px;background:#62121e;border:1px solid #dfaf77;font-size:15px}
+.ss-opening .cn-panel{transform:rotateY(calc(-102deg * var(--side)));transition:transform 1.1s cubic-bezier(.33,.02,.2,1);transition-timing-function:linear(0,.02 3%,.09 8%,.27 16%,.52 26%,.74 37%,.88 48%,.965 60%,1.012 71%,1.018 79%,1.006 89%,1)}
+.ss-opening [data-open]{opacity:0;transition:opacity .35s}
 #sanh{background:#782b25;color:#fff3dc}
 .cn-hall{display:grid;align-items:center}
 .cn-scroll{width:min(100%,320px);margin:auto;padding:8px;background:#f2deba}
@@ -16,9 +35,35 @@
  .cn-hall:has(.cn-scroll){grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:0 46px}
  .cn-hall .cn-scroll{grid-area:1/2/5/3}
 }
-.cn-lanterns{display:flex;gap:clamp(18px,8vw,72px);justify-content:center;align-items:flex-start;margin-bottom:36px;background:radial-gradient(ellipse at top,#f6d6a2,transparent 70%)}
-.cn-lanterns i{width:clamp(42px,12vw,80px);aspect-ratio:1/.82;border-radius:45%;margin-block:28px 32px;position:relative;background:repeating-linear-gradient(90deg,transparent 0 8px,#632b2c44 9px 10px),radial-gradient(ellipse,#f0ac63,#a84939 75%);box-shadow:0 0 22px #d58e5780}
-.cn-lanterns i:nth-child(2){margin-top:48px}
-.cn-lanterns i::before,.cn-lanterns i::after{content:"";position:absolute;left:50%;width:2px;background:#946749;height:28px;bottom:100%}
-.cn-lanterns i::after{top:100%;height:18px}
-@media(prefers-reduced-motion:reduce){.sh-gate,.cn-card{transition:none}}
+
+.cn-panel:before{content:"";position:absolute;inset:0;z-index:1;opacity:0;background:linear-gradient(90deg,#27081b88,#ffc98544);transition:opacity .65s}
+.ss-opening .cn-panel:before{opacity:1}
+.cn-guest{max-width:100%;overflow-wrap:anywhere;font:italic clamp(16px,2.5svh,21px) var(--sh-font-display)}
+.cn-mark{display:block;width:56px;margin:0 auto 16px;color:#96432e}
+#cam-on>.cn-mark{display:none}
+.cn-bloom{margin:36px auto 0;max-width:26rem}
+.cn-bloom button{background:transparent;border:0;color:var(--sh-accent);font:inherit;padding:12px;cursor:pointer}
+.cn-bloom button:disabled{opacity:1;cursor:default}
+.cn-bloom .cn-mark{width:160px;overflow:visible;margin:24px auto}
+.cn-bloom .cn-mark path{transform-box:fill-box;transform-origin:right bottom}
+.cn-bloom button[aria-expanded=false] g g path{rotate:var(--fold,37deg);scale:.84 1}
+.cn-bloom .cn-mark g g path:nth-child(2){--fold:22deg}
+.cn-bloom .cn-mark g g path:nth-child(3){--fold:8deg}
+.cn-bloom button[aria-expanded=true] span{visibility:hidden}
+.cn-bloom button[aria-expanded=true]{margin-bottom:-32px}
+#cn-letter{scroll-margin-bottom:88px;font:italic 21px/1.55 var(--sh-font-display);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite]) .cn-bloom .cn-mark path{transition:rotate 1s cubic-bezier(.2,.8,.2,1),scale .9s}
+  .cn-bloom .cn-mark path:nth-child(2){transition-delay:.12s}
+  .cn-bloom .cn-mark path:nth-child(3){transition-delay:.24s}
+  html:not([data-motion=lite]) #cn-letter:not([hidden]){animation:cn-letter .8s ease .3s both}
+}
+@keyframes cn-letter{from{opacity:0;translate:0 12px}}
+@media(max-height:620px){
+  .sh-gate [data-open]{gap:7px;padding-bottom:30svh}
+  .sh-gate strong{font-size:min(10vw,6svh)}
+  .cn-pond{width:min(215%,48svh)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sh-gate *{transition:none!important}
+}
