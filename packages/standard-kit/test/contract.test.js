@@ -32,7 +32,15 @@ test('Mộc Bản · quạt chỉ có dải chọn từ hai ảnh, không nhân 
   }
 });
 
-const sourcePaper = ['herbier', 'hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
+test('Papercloud · đổi khổ giấy theo ảnh bìa',()=>{
+  const theme=STANDARD_THEMES.papercloud,demo=STANDARD_DEMOS.papercloud;
+  assert.match(renderDocument(theme,demo),/class="pc-sheet" data-photo="true"/);
+  const empty=renderDocument(theme,{...demo,images:{personal:true,album:[]}});
+  assert.match(empty,/class="pc-sheet" data-photo="false"/);
+  assert.doesNotMatch(empty,/class="pc-stage"/);
+});
+
+const sourcePaper = ['papercloud', 'herbier', 'hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
 
 for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];

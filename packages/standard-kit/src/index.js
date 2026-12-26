@@ -217,6 +217,7 @@ import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
 import gamSon from '../../themes/gam-son/basic/theme.js';
 import herbier from '../../themes/herbier/basic/theme.js';
+import papercloud from '../../themes/papercloud/basic/theme.js';
 import chiHong from '../../themes/chi-hong/basic/theme.js';
 import mocBan from '../../themes/moc-ban/basic/theme.js';
 import saoRoi from '../../themes/sao-roi/basic/theme.js';
@@ -224,6 +225,7 @@ import trangNon from '../../themes/trang-non/basic/theme.js';
 import butNghien from '../../themes/but-nghien/basic/theme.js';
 for(const [theme,hero,thanks] of [
   [herbier,beach('hero'),beach('thanks')],
+  [papercloud,still('thanks'),still('hero')],
   [chiHong,sun(3),sun(1)],
   [mocBan,still('hero'),still('thanks')],
   [saoRoi,sun(1),sun(3)],

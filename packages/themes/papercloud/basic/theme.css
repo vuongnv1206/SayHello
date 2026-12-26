@@ -1,0 +1,71 @@
+@import "../../../standard-kit/src/season-scenes.css";
+:root{
+  --sh-bg:#f1f6f7;--sh-ink:#233e46;--sh-surface:#fff;--sh-panel:white;
+  --sh-muted:#455e64;--sh-accent:#294c55;--sh-soft:#315b6547;--sh-radius:0;
+  --sh-font-display:"Cormorant Garamond",Season,Georgia,serif;--sh-font-body:Spectral,Season,Georgia,serif
+}
+body{background:#dce5e7}
+.theme-papercloud{max-width:680px;margin:auto;container-type:inline-size;background:var(--sh-bg)}
+.sh-scene{padding:56px clamp(20px,7cqw,48px)}
+#doi-uyen-uong{padding:0}
+.pc-sheet{position:relative;isolation:isolate;overflow:clip;text-align:left;min-height:100svh;padding:48px 0 100px}
+.pc-fold{position:absolute;z-index:-1;pointer-events:none;right:-40%;top:-15%;width:100%;height:95%;transform:rotate(-14deg);display:grid;place-items:center}
+.pc-fold::before{content:"";width:100%;height:100%;max-height:150cqw;clip-path:polygon(6% 0,100% 0,100% 95%,0 100%,0 22%);
+  background:repeating-linear-gradient(15deg,#ffffff08 0 1px,transparent 1px 3px),
+    linear-gradient(144deg,#a6b8c655 8%,#fff9 14%,transparent 17%),
+    linear-gradient(232deg,#aabace 8%,#e3e9f1 34%,#fff 34.35%,#fffdf8 35.5%,#e6e6e1 48%,#fafaf7 64%,#c3d0da 95%)}
+.pc-overline,.pc-signature,.pc-stage figcaption{font:400 13px/1.5 Arial,sans-serif;letter-spacing:.08em;color:var(--sh-accent)}
+.pc-overline{display:flex;justify-content:space-between;gap:10px;text-transform:uppercase;margin:0 9cqw 24px}
+.pc-sheet h1{font:400 clamp(23px,var(--pc-size),56px)/1.02 var(--sh-font-display);letter-spacing:-.035em;margin:0 9cqw 28px}
+.pc-sheet h1 span{display:block}
+.pc-sheet h1 span+span{padding-left:14%;margin-top:4px}
+.pc-sheet h1 i{display:inline-block;width:13%;margin-left:-13%;font-size:.55em;color:var(--sh-accent)}
+.pc-stage{position:relative;margin:0;padding-right:13cqw}
+.pc-stage::before{content:"";position:absolute;inset:18px 8% -14px 9%;background:#eaeff0;transform:rotate(2deg);z-index:-1}
+.pc-photo{overflow:hidden;height:min(105cqw,41svh);min-height:220px;background:#eaeff0}
+.pc-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:68% 50%}
+.pc-stage figcaption{position:absolute;right:5cqw;top:0;writing-mode:vertical-rl;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.pc-signature{margin:35px 9cqw 0;border-top:1px solid var(--sh-soft);padding-top:15px;display:flex;justify-content:space-between;gap:14px}
+.pc-signature p{font:500 26px/1.1 var(--sh-font-display);letter-spacing:.06em}
+.pc-signature span{display:block;margin-top:4px}
+.pc-signature div{text-align:right;max-width:52%;letter-spacing:.04em}
+.pc-sheet nav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 9cqw 0;font-size:16px}
+.pc-sheet nav a{display:grid;align-items:center;min-height:44px;color:var(--sh-accent);text-underline-offset:4px}
+.pc-sheet[data-photo=false]{padding:100px 0 140px}
+[data-photo=false] .pc-fold{width:150%;height:110%;right:-62%;top:-2%}
+[data-photo=false] .pc-overline{margin-bottom:95px}
+[data-photo=false] h1{font-size:clamp(26px,var(--pc-size),90px);line-height:1.08;margin-bottom:65px}
+[data-photo=false] h1 span+span{margin-top:24px}
+[data-photo=false] .pc-signature{margin-top:0}
+.pc-rule{display:block;width:48%;height:1px;background:var(--sh-soft);margin:0 auto 18px}
+.sh-scene:nth-child(even){background:white}
+h2,h3{font-weight:400}
+@media(max-width:360px){
+  .pc-overline{letter-spacing:0}
+  .pc-stage figcaption{letter-spacing:.06em}
+  .pc-sheet nav{margin-inline:6cqw}
+}
+@keyframes pc-fold{from{opacity:0;transform:translate(12%,2%) rotate(-22deg)}}
+@keyframes pc-mount{from{opacity:0;transform:translateX(-24px)}}
+@keyframes pc-image{from{transform:scale(1.035)}}
+@keyframes pc-ink{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]){
+    .pc-fold{animation:pc-fold 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+    .pc-photo{animation:pc-mount 1.25s cubic-bezier(.2,.8,.2,1) .35s backwards}
+    .pc-photo img{animation:pc-image 1.6s ease .35s backwards}
+    .pc-overline,.pc-stage figcaption,.pc-sheet h1 span,.pc-signature{animation:pc-ink .95s ease .9s backwards}
+    .pc-sheet h1 span+span{animation-delay:1.1s}
+    .pc-signature{animation-delay:1.35s}
+  }
+}
+
+@media(max-height:660px) and (max-width:440px){
+  .pc-sheet[data-photo=true]{padding-top:18px}
+  [data-photo=true] .pc-overline{margin-bottom:12px}
+  [data-photo=true] h1{margin-bottom:15px;font-size:clamp(21px,var(--pc-size),34px)}
+  .pc-signature{margin-top:20px;padding-top:7px}
+  .pc-signature div{max-width:62%;letter-spacing:0;line-height:1.25}
+  .pc-signature p{font-size:22px}
+  .pc-sheet nav{margin-top:max(120px,calc(100svh - 415px))}
+}

@@ -5,6 +5,7 @@ export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; 
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
 const editorialNames = new Map([
+  ["papercloud", "Papercloud"],
   ["herbier", "Herbier"],
   ["chi-hong", "Chỉ Hồng Se Duyên"],
   ["moc-ban", "Mộc Bản Trao Duyên"],

@@ -447,6 +447,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/herbier/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "papercloud": {
+    id: "papercloud",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("papercloud") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["papercloud"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/papercloud/",
+    preview: "/_e/standard-kit/assets/thanks.webp",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",
