@@ -754,7 +754,7 @@ function buildBridgeScript(
     if(sameName || el.closest(".doi, .ky, .bf-names, #sanh h1, .st-names h1") || (coupleHead && isCoupleHeading(coupleHead))){
       ev.preventDefault(); ev.stopPropagation();
       clearHover();
-      post({ type: "sh-studio:couple-edit", groom: cfg.hints.groom, bride: cfg.hints.bride });
+      post({ type: "sh-studio:couple-edit" });
       return;
     }
     var info = classifyText(el);
@@ -1654,10 +1654,9 @@ export function StudioCanvas({
         }
       } else if (m.type === "sh-studio:couple-edit") {
         setCueDismissed(true);
-        setCouplePop({
-          groom: payloadRef.current.groom || m.groom || "",
-          bride: payloadRef.current.bride || m.bride || "",
-        });
+        // The rendered heading may contain demo names. Only edit the couple's own values.
+        const { groom, bride } = payloadRef.current;
+        setCouplePop({ groom, bride });
       } else if (m.type === "sh-studio:undo") {
         onUndoRequest?.();
       } else if (m.type === "sh-studio:redo") {
