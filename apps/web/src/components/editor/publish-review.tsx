@@ -6,19 +6,11 @@ import { listDraftPhotos } from "./photos/draft-photos";
 import { coverCheck, lowContrast } from "./photos/review-cover";
 import { framedBlob } from "./photos/frame-blob";
 
-export type ReviewTarget = "groom" | "bride" | "groomFull" | "brideFull" | "thanks" | "rsvpLead" | "bank" | "photos" | number;
+export type ReviewTarget = "groom" | "bride" | "groomFull" | "brideFull" | "thanks" | "rsvpLead" | "bank" | "photos" | number | { index: number; key: "title" | "venue" | "address" };
 type ReviewNote = { text: string; target?: ReviewTarget };
 type Report = (text: string, target?: ReviewTarget) => void;
 
-function fieldTarget(field: string, p: LivePreviewPayload): ReviewTarget | undefined {
-  if (field === "Lời cảm ơn") return "thanks";
-  if (field === "Lời mời xác nhận") return "rsvpLead";
-  for (const key of ["groom", "bride", "groomFull", "brideFull"] as const) {
-    if (p[key]?.trim().normalize("NFC") === field) return key;
-  }
-  const index = p.events.findIndex(event => [event.venue, event.address].some(value => value.trim().normalize("NFC") === field));
-  return index >= 0 ? index : undefined;
-}
+type ReviewField = { value: string; label: string; target?: ReviewTarget };
 
 const widths = [320, 390, 1440];
 const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trước khi gửi.";
@@ -26,14 +18,40 @@ const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trư�
 // Match the whole message once, then check each rendered line, including text after <br>.
 function reviewFields(doc: Document, p: LivePreviewPayload) {
   const normalize = (value = "") => value.normalize("NFC").replace(/\s+/g, " ").trim();
-  const messages = [
-    { value: normalize(p.thanks), label: "Lời cảm ơn", scene: /cam-on|thanks|closing/ },
-    { value: normalize(p.rsvpLead), label: "Lời mời xác nhận", scene: /rsvp|xac-nhan/ },
+  const messages: (ReviewField & { scene: RegExp })[] = [
+    { value: normalize(p.thanks), label: "Lời cảm ơn", target: "thanks" as const, scene: /cam-on|thanks|closing/ },
+    { value: normalize(p.rsvpLead), label: "Lời mời xác nhận", target: "rsvpLead" as const, scene: /rsvp|xac-nhan/ },
     { value: normalize(p.letter), label: "Lời nhắn", scene: /letter|thu-ngo/ },
   ].filter(item => item.value);
-  const labels = new WeakMap<Node, string>();
-  const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])]
-    .map(value => normalize(value)).filter(Boolean);
+  const labels = new WeakMap<Node, ReviewField>();
+  const names = (["groomFull", "brideFull", "groom", "bride"] as const).map(target => {
+    const value = normalize(p[target]);
+    return { value, label: value, target };
+  }).filter(item => item.value);
+  const ceremonies = p.events.map((event, index) =>
+    (["venue", "address", "title"] as const).map(key => {
+      const value = normalize(event[key]);
+      return { value, label: value, target: { index, key } };
+    }).filter(item => item.value));
+  const places = ceremonies.flat().filter(item => item.target.key !== "title");
+  const shared = new Map<string, ReviewField>();
+  for (const place of places) {
+    if (places.some(other => other !== place && other.value === place.value)) shared.set(place.value, { value: place.value, label: place.label });
+  }
+  const fallback = [...names, ...places].sort((a, b) => b.value.length - a.value.length);
+  function identify(el: Element, text: string, exact: boolean): ReviewField | undefined {
+    const matches = (item: ReviewField) => item.value === text ||
+      (!exact && item.value.length >= 2 && text.includes(item.value));
+    const marker = el.closest("[data-ev]")?.getAttribute("data-ev");
+    if (marker && /^\d+$/.test(marker)) {
+      const local = ceremonies[Number(marker)] || [];
+      const match = local.find(item => item.value === text) || local.find(matches);
+      if (match) return match;
+    }
+    const field = fallback.find(matches);
+    // Without a ceremony marker, warn about a shared address without guessing the event.
+    return field && typeof field.target === "object" ? shared.get(field.value) ?? field : field;
+  }
   // Only reassemble inline typography. Never join unrelated paragraphs or form controls.
   function collect(el: Element, nodes: Node[], split = false): string | null {
     if (el.hasAttribute("hidden")) return "";
@@ -62,25 +80,24 @@ function reviewFields(doc: Document, p: LivePreviewPayload) {
     if (!text) continue;
     const matches = messages.filter(item => item.value === text);
     const scene = el.closest("[data-scene]")?.getAttribute("data-scene") || "";
-    const label = (matches.find(item => item.scene.test(scene)) || matches[0])?.label ||
-      (fields.includes(text) ? text : "");
-    if (label) for (const node of nodes) if (!labels.has(node)) labels.set(node, label);
+    const field = matches.find(item => item.scene.test(scene)) || matches[0] || identify(el, text, true);
+    if (field) for (const node of nodes) if (!labels.has(node)) labels.set(node, field);
   }
-  return { labels, fields };
+  return { labels, identify, normalize };
 }
 
-function inspect(doc: Document, messages: WeakMap<Node, string>, issues: Set<string>, width: number, fields: string[], cuts: Map<string, Set<string>>) {
+function inspect(doc: Document, fields: ReturnType<typeof reviewFields>, issues: Set<string>, width: number, cuts: Map<ReviewField, Set<string>>) {
   const win = doc.defaultView!;
   const lines: DOMRect[] = [];
-  const seen = new Set<string>();
+  const seen = new Set<ReviewField>();
   const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
   const range = doc.createRange();
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const value = node.textContent?.trim();
     const el = node.parentElement;
     if (!value || !el || el.closest("script,style,svg,template,noscript,[hidden]")) continue;
-    if (!messages.has(node) && el.closest("[aria-hidden=true]")) continue;
-    const field = messages.get(node) || fields.find(text => text.length >= 2 && value.includes(text));
+    if (!fields.labels.has(node) && el.closest("[aria-hidden=true]")) continue;
+    const field = fields.labels.get(node) || fields.identify(el, fields.normalize(value), false);
     if (!field || seen.has(field)) continue;
     range.selectNodeContents(node);
     const bounds = range.getBoundingClientRect();
@@ -234,14 +251,14 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
     }
     const check = await coverCheck(doc, urls.get(Math.max(0, photos.findIndex(photo => photo.role === "hero"))));
     signal.throwIfAborted();
-    const { labels, fields } = reviewFields(doc, p);
-    const cuts = new Map<string, Set<string>>();
+    const fields = reviewFields(doc, p);
+    const cuts = new Map<ReviewField, Set<string>>();
     for (const width of widths) {
       frame.width = String(width);
       void frame.offsetWidth;
       await doc.fonts.ready;
       signal.throwIfAborted();
-      const lines = inspect(doc, labels, issues, width, fields, cuts);
+      const lines = inspect(doc, fields, issues, width, cuts);
       if (check) {
         const photoIssues = new Set<string>();
         check(photoIssues, lines);
@@ -249,8 +266,9 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
       }
     }
     for (const [field, devices] of cuts) {
-      const label = field.length > 28 ? field.slice(0, 28) + "…" : field;
-      report("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + [...devices].join(" và ") + ".", fieldTarget(field, p));
+      const label = field.label.length > 28 ? field.label.slice(0, 28) + "…" : field.label;
+      const context = typeof field.target === "object" ? " ở buổi " + (field.target.index + 1) : "";
+      report("Kiểm tra dòng “" + label + "”" + context + " có thể bị cắt trên " + [...devices].join(" và ") + ".", field.target);
     }
     return [...issues].map(text => ({ text, target: targets.get(text) }));
   } finally {

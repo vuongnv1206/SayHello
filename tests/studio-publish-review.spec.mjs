@@ -21,14 +21,18 @@ try {
         accounts:[{bankCode:"VCB",number:"0000000000",name:"TEST"},{bankCode:"",number:"",name:""}],
         main:1,
         events:[{title:"Lễ cưới",date:"2030-02-13T09:00",venue:"Tư gia",address:"Huế",lunar:""},
-          {title:"Tiệc cưới",date:"2030-02-14T18:30",venue:"Nhà riêng",mapLink:"https://maps.app.goo.gl/ABC123",address:"",lunar:""}]
+          {title:"Tiệc cưới",date:"2030-02-14T18:30",venue:"Nhà riêng",mapLink:"https://maps.app.goo.gl/ABC123",address:"Huế",lunar:""}]
       }));
     });
     await page.route("**/api/xem-thu/",async route=>{
       if (!route.request().postDataJSON().guestPreview) return route.continue();
       await route.fulfill({contentType:"text/html",body:`<!doctype html>
       <style>@media (width:${width}px){p{overflow:hidden;width:5px;white-space:nowrap}}</style>
-      <body><p><span class="split" aria-label="Quang"><span class="split-w"><span aria-hidden="true">Qu</span><span aria-hidden="true">ang</span></span></span></p>
+      <body>
+      <article data-ev="0"><p>Huế</p></article>
+      <article data-ev="1"><p>Huế</p><p>Tiệc cưới</p></article>
+      <p>Huế</p>
+      <p><span class="split" aria-label="Quang"><span class="split-w"><span aria-hidden="true">Qu</span><span aria-hidden="true">ang</span></span></span></p>
       <p aria-hidden="true">Như</p>
       <p><span class="split" aria-label="Khác"><span aria-hidden="true">Như</span></span></p>
       <section data-scene="cam-on"><div style="height:21px;line-height:20px;overflow-y:hidden">${width===390?"Cảm ơn bạn!<br>Hẹn gặp lại.":"Cảm <em>ơn bạn!</em><br><strong>Hẹn <span>gặp lại.</span></strong>"}</div></section>
@@ -73,6 +77,20 @@ try {
     await back.click();
     await page.getByText(/chỉ đường của buổi 2/).waitFor();
     assert.equal(await page.getByText(/Kiểm tra dòng “Lời cảm ơn”/).count(),0);
+    const dialog=page.getByRole("dialog");
+    const sharedAddress=dialog.getByText(/Kiểm tra dòng “Huế” có thể/);
+    assert.equal(await sharedAddress.evaluate(el=>el.closest("button")===null),true);
+    for (const [index,venue] of [[1,"Tư gia"],[2,"Nhà riêng"]]) {
+      await dialog.getByRole("button",{name:new RegExp("Kiểm tra dòng “Huế” ở buổi "+index)}).click();
+      const address=dialog.getByPlaceholder("Địa chỉ chi tiết (tuỳ chọn)");
+      await address.waitFor();
+      assert.ok(await address.evaluate(el=>el===document.activeElement));
+      assert.equal(await dialog.getByPlaceholder("Địa điểm",{exact:true}).inputValue(),venue);
+      await back.click();
+    }
+    await dialog.getByText(/Kiểm tra dòng “Tiệc cưới” ở buổi 2/).click();
+    assert.ok(await dialog.getByPlaceholder("Tên buổi lễ").evaluate(el=>el===document.activeElement));
+    await back.click();
     await page.getByText(/chỉ đường của buổi 2/).click();
     assert.equal(await page.getByPlaceholder("Địa điểm",{exact:true}).inputValue(),"Nhà riêng");
     await back.click();

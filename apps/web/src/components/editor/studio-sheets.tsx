@@ -556,12 +556,14 @@ export function StudioSheets({
   const dialog = useRef<HTMLDivElement>(null);
   function editWarning(target: ReviewTarget) {
     setReviewTarget(target);
-    selectEvent(typeof target === "number" ? target : null);
-    onOpenSheet?.(typeof target === "number" ? "event" : target === "photos" || target === "bank" ? target : "events");
+    const index = typeof target === "object" ? target.index : typeof target === "number" ? target : null;
+    selectEvent(index);
+    onOpenSheet?.(index !== null ? "event" : target === "photos" || target === "bank" ? target : "events");
   }
   useEffect(() => {
     if (reviewTarget === undefined || !sheet || !dialog.current) return;
-    const field = dialog.current.querySelector<HTMLElement>('[data-review-field="' + reviewTarget + '"]');
+    const key = typeof reviewTarget === "object" ? reviewTarget.key : reviewTarget;
+    const field = dialog.current.querySelector<HTMLElement>('[data-review-field="' + key + '"]');
     const details = field?.closest("details");
     if (details) details.open = true;
     dialog.current.scrollTop = 0;
@@ -710,7 +712,7 @@ export function StudioSheets({
                   </div>}
                   <div className="flex flex-col gap-2.5">
                     {show(`${i}.title`) && <>
-                    <input value={ev.title} maxLength={40} onChange={(e) => onPatchEvent(i, { title: e.target.value })} placeholder="Tên buổi lễ" className={studioInput} />
+                    <input data-review-field="title" value={ev.title} maxLength={40} onChange={(e) => onPatchEvent(i, { title: e.target.value })} placeholder="Tên buổi lễ" className={studioInput} />
                     <div className="flex flex-wrap gap-1.5">
                       {TITLES.slice(0, 4).map((t) => (
                         <button key={t} type="button" onClick={() => onPatchEvent(i, { title: t })} className="cursor-pointer rounded-full border border-[var(--studio-line)] bg-[var(--studio-input)] px-2.5 py-0.5 text-[13px] text-[var(--studio-muted)] transition-colors hover:border-[var(--studio-line-strong)] hover:text-[var(--studio-ink)]">
@@ -722,8 +724,8 @@ export function StudioSheets({
                     {show(`${i}.date`) && <EventDatePicker value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
                     {!quick && theme !== "tin-hy" && <EventMilestones rows={ev.milestones || []} inputClass={studioInput}
                       onChange={milestones => onPatchEvent(i, { milestones })} />}
-                    {show(`${i}.venue`) && <input value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
-                    {!quick && <input value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
+                    {show(`${i}.venue`) && <input data-review-field="venue" value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
+                    {!quick && <input data-review-field="address" value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
                     {!quick && <EventDirections key={events.length} event={ev} inputClass={studioInput} onChange={patch => onPatchEvent(i, patch)} />}
                   </div>
                 </div>
