@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Lịch mẫu nhiều buổi trong Studio. Kiểm tra mở từng thẻ trên Stitch 320 px, đóng giữ một buổi trống, xác nhận ngày chuyển về một thẻ thật trong `tests/studio-date-preview.spec.mjs`.
+
 - Kiểm tra lịch Stitch khi ẩn đếm ngược với ngày mẫu và ngày tự nhập, gồm giờ và phút, ở 320/390/1440 px trong `tests/studio-date-preview.spec.mjs`.
 
 - Thử bản trống, chỉ một tên thật và hai người cùng tên An trên Stitch, đổi thứ tự, sửa cô dâu, hủy và lưu qua tải lại. Xem `tests/studio-same-names.spec.mjs` ở 320/390/1440 px.

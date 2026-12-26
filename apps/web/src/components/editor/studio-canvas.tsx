@@ -38,6 +38,7 @@ type BridgeHints = {
   brideFull: string;
   brideFirst: boolean;
   mainIndex: number;
+  sampleSchedule: boolean;
   mainEventIso: string;
   separateCountdown: boolean;
   rsvpLead: string;
@@ -657,6 +658,12 @@ function buildBridgeScript(
         var index = Number(eventCard.dataset.ev);
         // A combined venue/address or date label cannot be saved as a single text field.
         var mainCard = index === cfg.hints.mainIndex;
+        if(cfg.hints.sampleSchedule && !(mainCard && isDateClickNode(rawEl))){
+          ev.preventDefault(); ev.stopPropagation();
+          clearHover();
+          post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: 0 });
+          return;
+        }
         var target = mainCard && editableTarget(rawEl);
         var fieldInfo = target && classifyText(target);
         var directField = fieldInfo && ["venue", "address", "eventTitle"].includes(fieldInfo.field);
@@ -1363,7 +1370,9 @@ export function StudioCanvas({
           groomFull: (p.groomFull || "").trim(),
           brideFull: (p.brideFull || "").trim(),
           brideFirst: p.order === "bride-first",
-          mainIndex: mainIdx,
+          sampleSchedule: serverHints?.sampleSchedule === true,
+          mainIndex: serverHints?.sampleSchedule && serverHints.mainIndex != null && serverHints.mainIndex >= 0
+            ? serverHints.mainIndex : mainIdx,
           mainEventIso: mainIso,
           separateCountdown: p.events.some((event, index) => index !== mainIdx && event.countdown && event.date),
           rsvpLead: p.rsvpLead.trim() || serverHints?.rsvpLead || "",

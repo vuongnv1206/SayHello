@@ -20,7 +20,21 @@ try {
     },date);
     await page.goto(origin+"/tao-thiep/?mau=stitch&mo=1");
     const frame=page.frameLocator("iframe.pointer-events-auto");
-    const target=frame.locator("html.sh-open "+(date?".sh-cal figcaption":"#lich article time")).first();
+    if(!date) {
+      const cards=frame.locator("html.sh-open #lich article[data-ev]");
+      await cards.nth(1).waitFor();
+      for(const i of [1,0]){
+        await cards.nth(i).locator("h3").tap();
+        const panel=page.getByRole("dialog");
+        await panel.getByText(/Lịch trên thiệp là ví dụ/).waitFor();
+        assert.equal(await panel.getByPlaceholder("Tên buổi lễ").inputValue(),"");
+        await panel.getByRole("button",{name:"Đóng",exact:true}).click();
+      }
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+      assert.equal(saved.events.length,1);
+      assert.equal(saved.events[0].title,"");
+    }
+    const target=frame.locator("html.sh-open "+(date?".sh-cal figcaption":"#lich article:last-of-type time")).first();
     if(width<768) await target.tap(); else await target.click();
     const picker=page.getByRole("dialog",{name:"Chỉnh ngày và giờ cưới"});
     await picker.waitFor();
@@ -31,6 +45,15 @@ try {
     await picker.getByRole("button",{name:"Huỷ"}).click();
     const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
     assert.equal(draft.events[0].date,date);
+    if(!date){
+      await target.tap();
+      await picker.getByRole("button",{name:"Áp dụng"}).click();
+      await page.waitForFunction(expected=>{
+        const draft=JSON.parse(localStorage.getItem("sayhello:nhap-thiep"));
+        const doc=document.querySelector("iframe.pointer-events-auto")?.contentDocument;
+        return draft.events[0].date===expected && doc?.querySelectorAll("#lich article[data-ev]").length===1;
+      },expected);
+    }
     console.log("PASS calendar without countdown",width,expected);
     await page.close();
   }

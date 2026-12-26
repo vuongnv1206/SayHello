@@ -123,6 +123,7 @@ export async function renderPreview(request: Request, input: unknown) {
     apiUrl: "",
   };
 
+  let sampleSchedule = false;
   // Only Studio uses illustrative content. Publishing keeps the engine's
   // strict empty-field and photo rules. Never copy examples into the draft.
   if (!guestPreview && !raw.photoSlug && raw.studio === true) {
@@ -146,7 +147,8 @@ export async function renderPreview(request: Request, input: unknown) {
     for (const key of ["groom", "bride"]) {
       if (typeof raw[key] !== "string" || !raw[key].trim()) data[key] = sample[key];
     }
-    if (!hasLocation && !rawEvents.some(e => e?.title || e?.date)) {
+    if (rawEvents.length <= 1 && !hasLocation && !rawEvents.some(e => e?.title || e?.date || readMilestones(e?.milestones).length)) {
+      sampleSchedule = true;
       for (const key of ["events", "date", "places"]) data[key] = sample[key];
     }
   }
@@ -172,6 +174,8 @@ export async function renderPreview(request: Request, input: unknown) {
   };
   const hintsHeader = encodeURIComponent(
     JSON.stringify({
+      sampleSchedule,
+      mainIndex: renderedAny.events?.findIndex(e => e.main),
       mainEventIso: (renderedAny.events?.find(e => e.main)?.date || renderedAny.date || renderedAny.events?.at(-1)?.date || "").slice(0, 16),
       groom: (renderedAny.groom?.short || "").trim(),
       bride: (renderedAny.bride?.short || "").trim(),

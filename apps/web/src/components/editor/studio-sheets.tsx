@@ -666,6 +666,9 @@ export function StudioSheets({
               )}
               {events.map((ev, i) => (quick || activeEvent === i) && (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
                 <div key={i} className={quick && i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
+                  {singleEvent && events.length === 1 && !ev.title && !ev.date && !ev.venue && !ev.address && !ev.mapLink && (
+                    <p className="mb-2 text-sm text-[var(--studio-muted)]">Lịch trên thiệp là ví dụ. Nhập buổi lễ của bạn bên dưới.</p>
+                  )}
                   {quick || singleEvent ? (
                     <p className={studioLabel}>{ev.title || `Buổi lễ ${i + 1}`}</p>
                   ) : <div className="mb-1 flex flex-wrap items-center gap-x-4 text-[13px] font-medium">
