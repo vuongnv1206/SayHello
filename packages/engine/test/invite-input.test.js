@@ -230,3 +230,23 @@ test('section layout is constrained to the selected theme and survives publicati
   assert.deepEqual(order(['swap:chuyen']), ['album', 'chuyen']);
   assert.deepEqual(order([]), ['chuyen', 'album']);
 });
+
+test('chỉ nhận đường dẫn Maps và không nhúng bản đồ trên các mẫu', async () => {
+  const events = body.events.map((e, i) => ({ ...e, mapLink: 'https://maps.app.goo.gl/Place' + i }));
+  for (const mapLink of ['javascript:alert(1)', 'https://google.com.evil/maps', 'https://maps.app.goo.gl@evil.com/a','https://www.google.com/url?q=x', 'https://www.google.com/maps/embed']) {
+    assert.equal(parseInvitationInput({ ...body, events: [{ ...events[0], mapLink }], main: 0 }).ok, false);
+  }
+  const { content } = parseInvitationInput({ ...body, events }).value;
+  const root = new URL('../../themes/', import.meta.url);
+  const problems = [];
+  for (const {id, entry} of listThemeSources()) {
+    const theme = (await import(new URL(id + '/' + entry, root))).default;
+    const demo = JSON.parse(readFileSync(new URL(id + '/demo.json', root), 'utf8'));
+    const page = renderDocument(theme, buildInviteData(demo, content, 'abc'));
+    assert.doesNotMatch(page, /output=embed|<iframe[^>]+google[^>]+maps/i, id);
+    if (!theme.features.map || theme.features.map === 'off') continue;
+    const links = [...page.matchAll(/href="(https:\/\/(?:maps.app.goo.gl|www.google.com\/maps)[^"]+)"/g)].map(m => m[1]);
+    if (!events.every(e => links.includes(e.mapLink)) || links.some(link => !events.some(e => e.mapLink === link))) problems.push([id,links]);
+  }
+  assert.deepEqual(problems, []);
+});

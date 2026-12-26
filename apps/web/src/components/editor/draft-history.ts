@@ -199,6 +199,8 @@ function eventsEqual(a: EventForm[], b: EventForm[]): boolean {
     if (
       (ea.region ?? "") !== (eb.region ?? "") ||
       (ea.familyRole ?? "") !== (eb.familyRole ?? "") ||
+      (ea.mapLink || "") !== (eb.mapLink || "") ||
+      (ea.mapFor || "") !== (eb.mapFor || "") ||
       Boolean(ea.countdown) !== Boolean(eb.countdown) ||
       (ea.arrival ?? "") !== (eb.arrival ?? "") ||
       ea.title !== eb.title ||

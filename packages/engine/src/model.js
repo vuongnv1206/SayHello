@@ -19,7 +19,8 @@ export function merge(base, over) {
   return out;
 }
 
-export const mapUrl = p => p ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.coords || p.address || p.label || '') : '';
+export { mapUrl } from './maps.js';
+import { mapUrl } from './maps.js';
 
 const safeQrUrl = u => {
   if (typeof u !== 'string') return '';

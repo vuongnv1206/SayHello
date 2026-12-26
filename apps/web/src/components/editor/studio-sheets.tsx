@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
+import { EventDirections } from "./event-directions";
 import { WheelTimePicker } from "./wheel-time-picker";
 import { lunarText } from "@sayhello/engine/lunar";
 import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
@@ -532,6 +533,7 @@ export function StudioSheets({
                     {show(`${i}.date`) && <EventDatePicker value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
                     {show(`${i}.venue`) && <input value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
                     {!quick && <input value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
+                    {!quick && <EventDirections key={events.length} event={ev} inputClass={studioInput} onChange={patch => onPatchEvent(i, patch)} />}
                   </div>
                 </div>
               ))}

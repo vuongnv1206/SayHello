@@ -1,4 +1,5 @@
 // Dựng HTML xem trước tức thì cho trình soạn thiệp (/tao-thiep/). Không ghi database; chỉ nhận yêu cầu cùng nguồn.
+import { googleMapsLink } from "@sayhello/engine/maps";
 import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
 import { readJson, reply, isSecure } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
@@ -10,7 +11,7 @@ type PreviewPayload = Record<string, unknown> & {
   theme?: string;
   palette?: string;
   kind?: string;
-  events?: Array<{ countdown?: boolean; title?: string; date?: string; venue?: string; address?: string; lunar?: string }>;
+  events?: Array<{ mapLink?: string; countdown?: boolean; title?: string; date?: string; venue?: string; address?: string; lunar?: string }>;
 };
 
 export async function POST(request: Request) {
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
             const venue = typeof ev?.venue === "string" && ev.venue.trim() ? ev.venue.trim() : fb.venue;
             const address = typeof ev?.address === "string" && ev.address.trim() ? ev.address.trim() : fb.address;
             const lunar = typeof ev?.lunar === "string" && ev.lunar.trim() ? ev.lunar.trim() : "";
-            return { title, date, venue, address, lunar, countdown: ev?.countdown === true && Boolean(ev.date) };
+            return { title, date, venue, address, lunar, mapLink: googleMapsLink(ev?.mapLink), countdown: ev?.countdown === true && Boolean(ev.date) };
           })
         : fallbackEvents;
 

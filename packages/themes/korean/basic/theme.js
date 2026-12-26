@@ -250,8 +250,7 @@ function venue(c){
   return html`${c.events.map((e,i)=>{
     const q=e.address||e.coords||e.venue;
     return html`<article data-ev="${i}" id="kr-place-${i}"><h2>${e.venue||e.title}</h2><p>${e.address}</p>
-      ${q?html`<iframe loading="lazy" title="Bản đồ ${e.venue||e.title}" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&amp;output=embed"></iframe>
-      <a class="kr-link" target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Chỉ đường ↗</a>`:''}
+      ${q?html`<a class="kr-link" target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Chỉ đường ↗</a>`:''}
     </article>`;
   })}`;
 }

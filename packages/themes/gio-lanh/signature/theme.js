@@ -90,8 +90,8 @@ function timetable(ctx) {
     <div class="venues">
       ${list.map(({e,i})=>{
         const address = [e.venue,e.address].filter(Boolean).join(', ');
-        const place = e.address && ctx.places.find(p=>p.address===e.address);
-        const url = place?.url || (address && mapUrl({address}));
+        const place = e.address && ctx.places.find(p=>!p.mapLink&&p.address===e.address);
+        const url = e.mapLink ? mapUrl(e) : place?.url || (address && mapUrl({address}));
         return html`<article data-ev="${i}">
           <p>${day(e.date)}</p>${e.lunar ? html`<small>${e.lunar}</small>` : ''}
           ${!ctx.announce ? html`<h3>${e.venue || ''}</h3><p>${br(e.address || '')}</p>

@@ -59,7 +59,6 @@ export function places(c){
     const q=e.address||e.coords||e.venue;
     const d=parts(e.date);
     return html`<article data-ev="${i}">
-      ${q?html`<iframe loading="lazy" title="Bản đồ ${e.venue||e.title}" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&amp;output=embed"></iframe>`:''}
       <h3>${e.title}</h3>
       ${d&&!c.announce&&c.kind!=='cam-on'?html`<time>${d.dd}/${d.mm}/${d.y} · ${d.h}:${d.mi}</time>`:''}
       <p>${e.venue}<br>${e.address}</p>

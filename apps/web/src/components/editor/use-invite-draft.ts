@@ -273,6 +273,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const list = item.content.events || [];
           next.events = list.length
             ? list.map((e) => ({
+                mapLink: "mapLink" in e && typeof e.mapLink === "string" ? e.mapLink : "",
+                mapFor: [e.venue, e.address].join("\n"),
                 countdown: "countdown" in e && e.countdown === true,
                 region: e.region,
                 familyRole: e.familyRole,

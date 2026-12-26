@@ -542,7 +542,7 @@ export default defineTheme({
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map', 'countdown'],
       render: ctx => {
         const { events, places, date, city, main } = ctx;
-        const duong = e => places.find(p => p.address && p.address === e.address)?.url
+        const duong = e => e.mapLink ? mapUrl(e) : places.find(p => !p.mapLink && p.address && p.address === e.address)?.url
           || (e.address || e.venue ? mapUrl({ address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') }) : '');
         // Thiệp chưa khai buổi lễ nào: một tấm ghi ngày cưới
         const ds = events.length ? events : [{ title: 'Lễ thành hôn', date, venue: city }];

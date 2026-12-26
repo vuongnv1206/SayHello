@@ -595,9 +595,9 @@ export default defineTheme({
           </div>
           <div class="gl-ds">
             ${ctx.events.map((e, i) => {
-              const noi = e.address && ctx.places.find(p => p.address === e.address);
+              const noi = e.address && ctx.places.find(p => !p.mapLink && p.address === e.address);
               const dich = [e.venue, e.address].filter(Boolean).join(', ');
-              const duong = noi ? noi.url : dich ? mapUrl({ address: dich }) : '';
+              const duong = e.mapLink ? mapUrl(e) : noi ? noi.url : dich ? mapUrl({ address: dich }) : '';
               const p = parts(e.date);
               return html`
               <article class="gl-buoi gl-x ${i % 2 ? 'x-phai' : 'x-trai'}" data-ev="${i}">

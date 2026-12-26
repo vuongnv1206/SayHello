@@ -384,7 +384,7 @@ export default defineTheme({
         // Cùng một con đường có thể có nhiều lối vào, ưu tiên toạ độ của đúng điểm hẹn.
         const duong = e => {
           const pin = places.find(p => p.coords && p.address === e.address && p.label === e.title);
-          return mapUrl({ coords: e.coords || pin?.coords, address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') });
+          return mapUrl({ mapLink: e.mapLink, coords: e.coords || pin?.coords, address: [e.venue, motDong(e.address)].filter(Boolean).join(', ') });
         };
         const ds = events.length ? events : [{ title: 'Lễ thành hôn', date, venue: city }];
         return html`

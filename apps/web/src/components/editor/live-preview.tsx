@@ -37,7 +37,7 @@ export type LivePreviewPayload = {
   rsvpLead: string;
   thanks: string;
   main: number;
-  events: { countdown?: boolean; title: string; date: string; venue: string; address: string; lunar: string }[];
+  events: { mapLink?: string; countdown?: boolean; title: string; date: string; venue: string; address: string; lunar: string }[];
   families: { side: string; father: string; mother: string; address: string }[];
   accounts: { who: string; bankCode: string; number: string; name: string }[];
 };

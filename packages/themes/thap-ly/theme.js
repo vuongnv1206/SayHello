@@ -468,8 +468,9 @@ export default defineTheme({
       id: 'thoi-gian', label: 'Thời gian và địa điểm', provides: ['when', 'where', 'map'],
       render: ({ events, places }) => {
         const chiDuong = e => {
+          if (e.mapLink) return mapUrl(e);
           const co = places.find(p => (p.address && p.address === e.address) || (p.label && p.label === e.title && !p.address));
-          if (co) return co.url;
+          if (co && !co.mapLink) return co.url;
           const diaChi = [e.venue, motDong(e.address)].filter(Boolean).join(', ');
           return diaChi ? mapUrl({ address: diaChi }) : '';
         };

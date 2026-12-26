@@ -460,7 +460,7 @@ export default defineTheme({
         const { hero } = chiaAnh(ctx);
         const chu = chuBuoi(ctx, ctx.main);
         const lunar = ctx.main?.lunar || '';
-        const map = mapUrl(ctx.main ? { address: ctx.main.address || ctx.main.venue, label: ctx.main.title || ctx.city } : null);
+        const map = mapUrl(ctx.main ? { mapLink: ctx.main.mapLink, address: ctx.main.address || ctx.main.venue, label: ctx.main.title || ctx.city } : null);
         const chapters = danhMucChuong(ctx);
         return html`
           <aside class="dx-stage" aria-label="Khung tranh và mục lục chương">
@@ -622,7 +622,7 @@ export default defineTheme({
               <div class="dx-ev-list">
                 ${events.map((e, i) => {
                   const isMain = i === mainIdx;
-                  const map = mapUrl({ address: e.address || e.venue || ctx.city, label: e.title });
+                  const map = mapUrl({ mapLink: e.mapLink, address: e.address || e.venue || ctx.city, label: e.title });
                   return html`
                     <article class="dx-ev-card dx-r${isMain ? ' is-main' : ''}" data-ev="${i}">
                       <div class="dx-ev-top">

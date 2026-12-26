@@ -1,3 +1,4 @@
+import { googleMapsLink } from './maps.js';
 import { initialLetter } from './monogram.js';
 import { readLayout } from './section-layout.js';
 const paperThemes=['botanical-pressed-wildflower','wild-stems'];
@@ -114,10 +115,12 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     if (!date) return fail(`Buổi ${i + 1} có ngày giờ không hợp lệ`);
     if (!news && !venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
     const lunar = clean(e.lunar, 40);
+    const mapLink = googleMapsLink(e.mapLink);
+    if (e.mapLink && !mapLink) return fail(`Buổi ${i + 1} cần liên kết Google Maps hợp lệ`);
     const arrival = body.theme === 'bien-som' ? clean(e.arrival, 240) : '';
     const region = body.theme === 'hai-mien' && clean(e.region, 36);
     const familyRole = body.theme === 'hai-mien' && ['bride','groom'].includes(e.familyRole) && e.familyRole;
-    events.push({ title, date, venue, ...(i === countdownIndex ? { countdown: true } : {}), ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
+    events.push({ title, date, venue, ...(mapLink ? { mapLink } : {}), ...(i === countdownIndex ? { countdown: true } : {}), ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];
@@ -228,7 +231,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.brideInitial ? { brideInitial: content.brideInitial } : {}),
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,
-    places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue })),
+    places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue, ...(e.mapLink ? { mapLink: e.mapLink } : {}) })),
     accounts: Array.isArray(content.accounts) ? content.accounts : [],
     families: Array.isArray(content.families) ? content.families : [], guestGroups: [],
     ...(voice ? { voice } : {}),
