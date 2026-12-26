@@ -46,10 +46,16 @@ export async function saveInvitation(body: unknown, user: SessionUser, existingS
         return reply({ error: "Mẫu này đã ngừng nhận thiệp mới. Hãy chọn mẫu khác." }, 400);
       }
     }
-    const outcome = await callGuestFunction<string>(existingSlug ? "update_invitation" : "create_invitation", {
+    const revision = existingSlug ? (body as {studioRevision?:unknown}).studioRevision : undefined;
+    if (revision !== undefined && (typeof revision !== "string" || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(revision))) {
+      return reply({error:"Phiên bản thiệp không hợp lệ."},400);
+    }
+    const outcome = await callGuestFunction<string>(revision ? "update_studio_invitation" : existingSlug ? "update_invitation" : "create_invitation", {
+      ...(revision ? {p_revision:revision} : {}),
       p_owner: user.id, p_slug: v.slug, p_theme: v.theme, p_palette: v.palette, p_content: v.content, p_published: v.published,
       p_accepting: v.accepting,
     });
+    if (outcome === "conflict") return reply({error:"Thiệp đã thay đổi ở nơi khác. Hãy giữ tab này và mở lại thiệp ở tab mới để đối chiếu trước khi cập nhật."},409);
     if (outcome === "ok") return reply({ ok: true, slug: v.slug }, existingSlug ? 200 : 201);
     const [status, error] = FAILURES[outcome] || [400, FAILURES.invalid[1]];
     return reply({ error }, status);

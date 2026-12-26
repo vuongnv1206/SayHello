@@ -463,5 +463,42 @@ try {
     await save(false);
     assert.deepEqual(await list(),[]);
   });
+  await step('xác nhận trước khi đổi trạng thái và chống ghi đè từ tab cũ', async () => {
+    const api=BASE+'/api/cua-toi/thiep/anh-rieng/';
+    const read=async()=> (await (await owner.request.get(api)).json()).item;
+    const existing=await read();
+    assert.ok(existing.studioRevision);
+    const content=async()=> (await guest.request.get(BASE+'/t/anh-rieng/')).text();
+    assert.ok(!(await content()).includes(existing.studioRevision));
+    const save=async (revision,groom)=>owner.request.put(api,{headers,data:{...form('phong-thu',true),studioRevision:revision,groom}});
+    const responses=await Promise.all([save(existing.studioRevision,'Bình'),save(existing.studioRevision,'An')]);
+    assert.deepEqual(responses.map(r=>r.status()).sort(),[200,409]);
+    const fresh=await read();
+    assert.notEqual(fresh.studioRevision,existing.studioRevision);
+    assert.equal((await save(existing.studioRevision,'Khác')).status(),409);
+    assert.equal((await read()).content.groom.short,fresh.content.groom.short);
+    assert.equal((await other.request.put(api,{headers,data:{...form('vows'),studioRevision:fresh.studioRevision}})).status(),404);
+    const admin=await owner.newPage();
+    admin.setDefaultTimeout(12000);
+    await admin.setViewportSize({width:390,height:844});
+    await admin.goto(BASE+'/tao-thiep/?sua=anh-rieng',{waitUntil:'domcontentloaded'});
+    const click=name=>admin.getByRole('button',{name,exact:true}).click();
+    await click('Gửi');
+    await admin.getByText('Nhận hồi âm và lời chúc',{exact:true}).click();
+    await click('Lưu thay đổi');
+    const confirm=admin.getByRole('alertdialog');
+    await confirm.getByText('Dừng nhận xác nhận tham dự',{exact:true}).waitFor();
+    await confirm.getByText('Quay lại sửa').click();
+    assert.equal((await read()).studioRevision,fresh.studioRevision);
+    await click('Lưu thay đổi');
+    const put=admin.waitForResponse(r=>r.url()===api && r.request().method()==='PUT');
+    await confirm.getByText('Cập nhật thiệp',{exact:true}).click();
+    const result=await put;
+    assert.equal(result.request().postDataJSON().studioRevision,fresh.studioRevision);
+    assert.equal(result.status(),200);
+    assert.equal((await read()).accepting,false);
+    assert.equal((await guest.request.get(BASE+'/t/anh-rieng/')).status(),200);
+    await admin.close();
+  });
 } catch (e) { console.error(log); throw e; }
 finally { await browser?.close(); child.kill(); await new Promise(r => gateway.close(r)); await db.close(); }

@@ -12,6 +12,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.3 · Xác nhận và chống ghi đè](STUDIO.md) đã kiểm tra trên PGlite và Playwright 390 px. Hai lần ghi cùng phiên bản cho một 200 và một 409, hủy giữ nguyên phiên bản, cập nhật giữ URL. Cần áp dụng migration phiên bản trên máy chủ, chưa có lịch sử phát hành.
+
 - [7.3 · Bố cục ảnh chia sẻ](STUDIO.md) đã giải mã PNG cho 137 trường hợp thuộc 64 mẫu gồm cả mẫu ẩn (113 standard-kit và 24 độc lập), luân phiên ngang và dọc, mỗi trường hợp một khổ. Kiểm tra kích thước và vùng ảnh với tên dài. Studio 390 px đã thử ảnh bên phải trên Hiyori B xanh lam. Chưa duyệt mỹ thuật toàn bộ cặp khổ và case.
 
 - [7.3 · Ảnh cá nhân trên PNG](STUDIO.md) đã có hai bố cục ngang và dọc, lựa chọn tải bản chữ, kiểm tra ảnh nháp cục bộ và đường dẫn công khai bằng `tests/studio-api.mjs`.

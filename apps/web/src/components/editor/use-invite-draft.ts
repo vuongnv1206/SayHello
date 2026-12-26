@@ -1,5 +1,6 @@
 "use client";
 
+import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialLetter } from "@sayhello/engine/monogram";
 import { readMilestones } from "@sayhello/engine/milestones";
@@ -78,6 +79,7 @@ function buildInitialSnapshot(themeId: string): InviteDraftSnapshot {
 }
 
 export function useInviteDraft(catalog: ThemeChoice[]) {
+  const [baseline,setBaseline] = useState<(ReleaseFields & {revision?:string}) | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [unavailableTheme, setUnavailableTheme] = useState("");
   const initialThemeId = useMemo(() => defaultThemeId(catalog.filter((t) => !t.archived)), [catalog]);
@@ -320,6 +322,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             return { shared: a?.who === "Tài khoản chung", bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
           });
 
+          if (editTarget) setBaseline({...cloneSnapshot(next),published:item.published,accepting:item.accepting!==false,
+            guestbook:item.content.guestbook===true,revision:item.studioRevision});
           clearBurst();
           historyRef.current = [];
           setCanUndo(false);
@@ -872,8 +876,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
+  const changes = importantChanges(baseline,{groom,bride,groomFull,brideFull,theme,main,events,accounts,published,accepting,guestbook});
+
+  async function submit() {
     if (saving) return;
     setSaving(true);
     setError("");
@@ -913,7 +918,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         const response = await fetch(update ? endpoint : base, {
           method: update ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, music: !update && audio ? "off" : music, published: visible }),
+          body: JSON.stringify({ ...payload, studioRevision:baseline?.revision, music: !update && audio ? "off" : music, published: visible }),
         });
         if (response.status === 401) {
           flushPending.current();
@@ -962,7 +967,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
-    editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    changes, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];

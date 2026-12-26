@@ -69,6 +69,7 @@ const FUNCTIONS = {
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },
   create_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },
+  update_studio_invitation: { args: ['p_owner','p_slug','p_theme','p_palette','p_content','p_published','p_accepting','p_revision'] },
   update_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },
   delete_invitation: { args: ['p_owner', 'p_slug'] },
   list_my_invitations: { args: ['p_owner'] },

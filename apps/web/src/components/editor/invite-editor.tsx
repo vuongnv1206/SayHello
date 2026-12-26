@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { ReleaseConfirm } from "./release-confirm";
 import { PreviewShare } from "./preview-share";
 import { StudioCanvas } from "./studio-canvas";
 import type { SceneEntry } from "./scene-index";
@@ -27,6 +28,7 @@ export function InviteEditor({
   revealStyles?: [string, string][];
 }) {
   const s = useInviteDraft(catalog);
+  const [confirming,confirmRelease] = useState(false);
   const { commitInlineField, commitCouple, undo, redo, canUndo, canRedo } = s;
   const [sheet, setSheet] = useState<StudioSheetKey>(null);
   const [coverFrame, setCoverFrame] = useState<CoverFrame>();
@@ -451,8 +453,14 @@ export function InviteEditor({
         saveProgress={s.saveProgress}
         error={s.error}
         needsAuthToSave={s.needsAuthToSave}
-        onSubmit={s.submit}
+        onSubmit={event=>{
+          event.preventDefault();
+          if (s.changes.length) confirmRelease(true);
+          else void s.submit();
+        }}
       />
+      {confirming && <ReleaseConfirm changes={s.changes} published={s.published}
+        onCancel={()=>confirmRelease(false)} onSave={()=>void s.submit()}/>}
     </div>
   );
 }

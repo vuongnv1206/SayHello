@@ -129,6 +129,8 @@ Phạm vi thử nghiệm trong `packages/engine/src/section-layout.js` gồm Pho
 
   - **Gửi → Xem và tải ảnh thiệp** dựng PNG ngang 1200 × 630 và dọc 1080 × 1350 theo dữ liệu nháp. Quản lý đọc bản công khai, giữ URL ảnh đường dẫn cũ. Dùng chung bộ dựng chữ, màu theo palette nếu có, cỡ chữ theo tên. Bản dọc thêm giờ và địa chỉ buổi chính. Khi mở ảnh, kiểm tra giải mã và kích thước trước khi tải. Dùng ảnh chính hoặc ảnh đầu đang hiện, tôn trọng mốc căn và khung ảnh. Nháp trên máy ghép bằng canvas, bản đã lưu lấy ảnh theo quyền đọc. Có thể chọn bản chữ khi tải, không đổi cấu hình link công khai. Dùng sáu nhóm bố cục và họa tiết theo mẫu, lấy màu từ case. Bản ngang Exhibit và Hiyori B màu xanh lam hoặc trà đặt ảnh bên phải. Còn tùy chỉnh lâu dài cho ảnh đường dẫn. Còn kiểm tra ứng dụng nhận link thật.
 
+  - Khi sửa thiệp đã lưu, Studio đối chiếu với bản mở ban đầu. Xác nhận trước khi thay đổi tên, mẫu, lễ chính, buổi lễ, ngày giờ, địa điểm, chỉ đường, tài khoản, RSVP, sổ lưu bút hoặc trạng thái công khai liên quan tới khách. Migration `20261226210000_studio_revision.sql` thêm mã phiên bản chỉ chủ đọc được. PUT từ Studio có mã cũ trả 409. Các API cũ thiếu mã vẫn hoạt động. Chưa tách nháp bền vững của thiệp đã lưu khỏi bản khách, chưa gộp ảnh vào lần phát hành hay có khôi phục lịch sử.
+
 **Nghiệm thu.** Kiểm tra quyền đọc/sửa, link bị thu hồi, xem thử không tạo phản hồi thật, đổi lịch sau phát hành, khôi phục và lỗi giữa chừng. Không gỡ bảo vệ API thật để thử local. Hoãn luồng tài khoản theo quyết định 16. Duyệt phát hành riêng sau khi đủ điều kiện.
 
 ## Việc để sau

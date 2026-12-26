@@ -26,6 +26,7 @@ export type Wording = { host: string; region: string };
 export type Family = { representative?: string; rank?: string; father: string; mother: string; address: string };
 export type AccountForm = { shared?: boolean; bankCode: string; number: string; name: string };
 export type Stored = {
+  studioRevision?: string;
   slug: string;
   theme: string;
   palette: string;
