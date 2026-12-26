@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  cloneSnapshot,
+  duplicateDraftEvent, cloneSnapshot,
   didStructuralChange,
   popHistory,
   pushHistory,
@@ -216,4 +216,17 @@ test('didStructuralChange returns false for palette-only change and true for any
   const eventChanged = cloneSnapshot(base);
   eventChanged.events[0].title = 'Lễ vu quy';
   assert.equal(didStructuralChange(base, eventChanged), true);
+});
+
+test('duplicate preserves event metadata, primary identity and four-event limit', () => {
+  const original = makeSnapshot({ main: 1, events: [{ title: 'Lễ', arrival: '09:00', familyRole: 'bride' }, { title: 'Tiệc' }] });
+  const copy = duplicateDraftEvent(original, 0);
+  assert.equal(copy.main, 2);
+  assert.equal(copy.events[2], original.events[1]);
+  assert.deepEqual(copy.events[1], original.events[0]);
+  assert.notEqual(copy.events[1], original.events[0]);
+  const full = duplicateDraftEvent(copy, 2);
+  assert.equal(full.main, 2);
+  assert.equal(duplicateDraftEvent(full, 1), full);
+  assert.equal(duplicateDraftEvent(original, -1), original);
 });

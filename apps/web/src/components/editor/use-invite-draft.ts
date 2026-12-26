@@ -13,6 +13,7 @@ import {
   switchDesign, originalDesign, readPlacements,
   type PhotoPlacement, type SavedDesigns,
   type InviteDraftSnapshot,
+  duplicateDraftEvent, MAX_DRAFT_EVENTS,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
 import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
@@ -487,9 +488,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const addEvent = useCallback(
     () =>
       commitSnapshot(
-        (cur) => (cur.events.length >= 4 ? cur : { ...cur, events: [...cur.events, blankEvent()] }),
+        (cur) => (cur.events.length >= MAX_DRAFT_EVENTS ? cur : { ...cur, events: [...cur.events, blankEvent()] }),
         { kind: "discrete" }
       ),
+    [commitSnapshot]
+  );
+
+  const duplicateEvent = useCallback(
+    (index: number) => commitSnapshot((cur) => duplicateDraftEvent(cur, index), { kind: "discrete" }),
     [commitSnapshot]
   );
 
@@ -873,7 +879,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
-    events, setEvents, addEvent, removeEvent, main, setMain, setMainEvent,
+    events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     pendingSlug, saveProgress, address, setSlug, published, setPublished, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),

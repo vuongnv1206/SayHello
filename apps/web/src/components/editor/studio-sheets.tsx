@@ -14,7 +14,8 @@ import {
 } from "@/lib/theme-styles";
 import { FavoriteHeart, favoriteId, useDesignFavorites } from "../design-favorites";
 import { PhotoEditor } from "./photos/photo-editor";
-import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
+import { MAX_DRAFT_EVENTS } from "./draft-history";
+import { SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
 import type { PhotoPlacement } from "./draft-history";
 import { isEditorialKey } from "@/lib/studio-sections";
@@ -291,9 +292,10 @@ export type StudioSheetsProps = {
   setChapters: (u: (c: Record<string, string>) => Record<string, string>) => void;
   events: EventForm[];
   main: number;
-  onSetEvents: (u: (l: EventForm[]) => EventForm[]) => void;
-  onSetMain: (u: (m: number) => number) => void;
-  onRemoveEvent?: (i: number) => void;
+  onAddEvent: () => void;
+  onDuplicateEvent: (i: number) => void;
+  onSetMain: (i: number) => void;
+  onRemoveEvent: (i: number) => void;
   onPatchEvent: (i: number, p: Partial<EventForm>) => void;
   onPatchDate: (i: number, d: string) => void;
   accounts: AccountForm[];
@@ -359,7 +361,8 @@ export function StudioSheets({
   setChapters,
   events,
   main,
-  onSetEvents,
+  onAddEvent,
+  onDuplicateEvent,
   onSetMain,
   onRemoveEvent,
   onPatchEvent,
@@ -402,6 +405,8 @@ export function StudioSheets({
 }: StudioSheetsProps) {
   const auto = monogram(theme, groom, bride, order);
   const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
+  const [selectedEvent, selectEvent] = useState<number | null>(null);
+  const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const quick = sheet === "quick";
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
@@ -417,7 +422,7 @@ export function StudioSheets({
   }
 
   return (
-    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { audioRef.current?.pause(); setPlaying(false); onClose(); } }}>
+    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { audioRef.current?.pause(); setPlaying(false); selectEvent(null); onClose(); } }}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
         <RadixDialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
@@ -465,33 +470,30 @@ export function StudioSheets({
                 </label>}
               </div>}
               {!quick && <h3 className="text-base font-medium">Lịch lễ</h3>}
-              {events.map((ev, i) => (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
-                <div key={i} className={i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
+              {!quick && events.length > 1 && (
+                <div className="grid grid-cols-2 gap-2" role="group" aria-label="Chọn buổi lễ">
+                  {events.map((event, index) => (
+                    <button key={index} type="button" aria-pressed={activeEvent === index}
+                      onClick={() => selectEvent(index)}
+                      className="min-h-11 cursor-pointer truncate rounded-xl border border-[var(--studio-line)] px-2 text-left text-sm aria-pressed:border-[var(--studio-ink)] aria-pressed:bg-[var(--studio-hover)]">
+                      {index + 1}. {index === main && "Chính · "}{event.title || "Buổi lễ"}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {events.map((ev, i) => (quick || activeEvent === i) && (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
+                <div key={i} className={quick && i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
                   {quick ? (
                     <p className={studioLabel}>{ev.title || `Buổi lễ ${i + 1}`}</p>
-                  ) : <div className="mb-2.5 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => onSetMain(() => i)}
-                      className={`cursor-pointer text-[13px] font-medium ${main === i ? "text-[var(--studio-ink)]" : "text-[var(--studio-muted)] hover:text-[var(--studio-ink)]"}`}
-                    >
-                      {events.length > 1 ? (main === i ? "● Buổi chính" : "○ Đặt làm buổi chính") : "Buổi lễ"}
-                    </button>
+                  ) : <div className="mb-1 flex flex-wrap items-center gap-x-4 text-[13px] font-medium">
+                    {events.length > 1 && main !== i && (
+                      <button type="button" className="min-h-11 cursor-pointer" onClick={() => onSetMain(i)}>Đặt làm buổi chính</button>
+                    )}
+                    {events.length < MAX_DRAFT_EVENTS && (
+                      <button type="button" className="min-h-11 cursor-pointer" onClick={() => { onDuplicateEvent(i); selectEvent(i + 1); }}>Nhân bản</button>
+                    )}
                     {events.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onRemoveEvent) {
-                            onRemoveEvent(i);
-                          } else {
-                            onSetEvents((l) => l.filter((_, j) => j !== i));
-                            onSetMain((m) => (m === i ? 0 : m > i ? m - 1 : m));
-                          }
-                        }}
-                        className="cursor-pointer text-[13px] text-[var(--studio-muted)] hover:text-red-500"
-                      >
-                        Xoá
-                      </button>
+                      <button type="button" className="ml-auto min-h-11 cursor-pointer text-[var(--studio-muted)] hover:text-red-500" onClick={() => { onRemoveEvent(i); selectEvent(null); }}>Xoá</button>
                     )}
                   </div>}
                   <div className="flex flex-col gap-2.5">
@@ -514,10 +516,10 @@ export function StudioSheets({
               {quick ? (
                 <RadixDialog.Close className="h-11 cursor-pointer rounded-full bg-[var(--studio-ink)] text-sm font-medium text-[var(--studio-bg)]">Xong</RadixDialog.Close>
               ) : <>
-              {events.length < 4 && (
+              {events.length < MAX_DRAFT_EVENTS && (
                 <button
                   type="button"
-                  onClick={() => onSetEvents((l) => [...l, blankEvent()])}
+                  onClick={() => { onAddEvent(); selectEvent(events.length); }}
                   className="h-9 cursor-pointer self-start rounded-full border border-[var(--studio-line)] px-4 text-[13px] font-medium hover:bg-[var(--studio-hover)]"
                 >
                   + Thêm buổi lễ

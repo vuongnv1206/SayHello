@@ -99,6 +99,16 @@ export type InviteDraftSnapshot = {
   slugTouched?: boolean;
 };
 
+export const MAX_DRAFT_EVENTS = 4;
+
+export function duplicateDraftEvent(current: InviteDraftSnapshot, index: number) {
+  const source = current.events[index];
+  if (!Number.isInteger(index) || !source || current.events.length >= MAX_DRAFT_EVENTS) return current;
+  const events = current.events.slice();
+  events.splice(index + 1, 0, { ...source });
+  return { ...current, events, main: current.main > index ? current.main + 1 : current.main };
+}
+
 export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
   return {
     // Immutable arrays are replaced as a unit, never edited in place.

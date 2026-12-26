@@ -367,8 +367,9 @@ export function InviteEditor({
         setChapters={s.setChapters}
         events={s.events}
         main={s.main}
-        onSetEvents={(u) => { s.setEvents(u); bumpStructure(); }}
-        onSetMain={(u) => { s.setMain(u); bumpStructure(); }}
+        onAddEvent={() => { s.addEvent(); bumpStructure(); }}
+        onDuplicateEvent={(i) => { s.duplicateEvent(i); bumpStructure(); }}
+        onSetMain={(i) => { s.setMainEvent(i); bumpStructure(); }}
         onRemoveEvent={(i) => { s.removeEvent(i); bumpStructure(); }}
         onPatchEvent={s.patchEvent}
         onPatchDate={s.patchDate}
