@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Địa điểm minh họa.** Xét tên, địa chỉ và link Google Maps của từng buổi cùng nhau khi điền dữ liệu mẫu. Khi thử địa điểm thật thiếu địa chỉ, kiểm tra cả gợi ý sửa trực tiếp lẫn HTML và URL đã mã hóa để phát hiện chỉ đường tới địa chỉ minh họa.
+
 - **Thử mẫu trong Studio.** Chỉ dựng thêm khung đọc khi khách chủ động thử. Giữ khung đang sửa trên trang và khóa tương tác để không mất vị trí. Khi giữ so sánh, ẩn khung thử bằng CSS. Kiểm tra nguồn thông điệp của từng iframe để tránh nhận nhầm sự kiện giữa hai thiệp. Không đưa vị trí ảnh vào dữ liệu gửi cho API dựng thử.
 
 - **Khôi phục từng phần.** Dùng một bước lịch sử cho mỗi nhóm thiết kế. Khi đặt lại khung ảnh, chỉ bỏ khung cắt và đưa tiêu điểm về giữa trên từng ảnh để giữ ghim, ghi chú và ảnh ẩn.

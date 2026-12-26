@@ -57,10 +57,15 @@ export async function renderPreview(request: Request, input: unknown) {
             };
             const title = typeof ev?.title === "string" && ev.title.trim() ? ev.title.trim() : fb.title;
             const date = typeof ev?.date === "string" && ev.date.trim() ? ev.date.slice(0, 16) : fb.date;
-            const venue = typeof ev?.venue === "string" && ev.venue.trim() ? ev.venue.trim() : fb.venue;
-            const address = typeof ev?.address === "string" && ev.address.trim() ? ev.address.trim() : fb.address;
+            // Never combine a real place or directions with the sample's address.
+            const typedVenue = typeof ev?.venue === "string" ? ev.venue.trim() : "";
+            const typedAddress = typeof ev?.address === "string" ? ev.address.trim() : "";
+            const mapLink = googleMapsLink(ev?.mapLink);
+            const personalPlace = Boolean(typedVenue || typedAddress || mapLink);
+            const venue = personalPlace ? typedVenue || "Tên địa điểm" : fb.venue;
+            const address = personalPlace ? typedAddress : fb.address;
             const lunar = typeof ev?.lunar === "string" && ev.lunar.trim() ? ev.lunar.trim() : "";
-            return { title, date, venue, address, lunar, milestones: readMilestones(ev?.milestones), mapLink: googleMapsLink(ev?.mapLink), countdown: ev?.countdown === true && Boolean(ev.date) };
+            return { title, date, venue, address, lunar, milestones: readMilestones(ev?.milestones), mapLink, countdown: ev?.countdown === true && Boolean(ev.date) };
           })
         : fallbackEvents;
 
@@ -124,6 +129,8 @@ export async function renderPreview(request: Request, input: unknown) {
       data.slug = sample.slug;
     }
     const personalFields = personalSceneFields(themeId, data);
+    const hasLocation = rawEvents.some(e => [e?.venue, e?.address].some(v => typeof v === "string" && v.trim()) || googleMapsLink(e?.mapLink));
+    if (hasLocation) personalFields.add("city");
     for (const key of ["story", "program", "tips", "deadline", "contacts", "travel", "stays",
       "privateNote", "dressCode", "dressColors", "paperInvite", "city", "accounts", "families"]) {
       if (personalFields.has(key)) continue;
@@ -133,7 +140,7 @@ export async function renderPreview(request: Request, input: unknown) {
     for (const key of ["groom", "bride"]) {
       if (typeof raw[key] !== "string" || !raw[key].trim()) data[key] = sample[key];
     }
-    if (!rawEvents.some(e => e?.title || e?.date || e?.venue || e?.address)) {
+    if (!hasLocation && !rawEvents.some(e => e?.title || e?.date)) {
       for (const key of ["events", "date", "places"]) data[key] = sample[key];
     }
   }
