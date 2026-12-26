@@ -1,0 +1,95 @@
+# Studio tạo thiệp · Quyết định sản phẩm và kế hoạch
+
+Đích đến là một người quen dùng Zalo có thể tự tạo và kiểm tra thiệp trên điện thoại. Trong khoảng 30 giây đầu, họ nên thấy tên mình trên thiệp. Mục tiêu thử nghiệm cho bản cơ bản là 2–4 phút nếu đã có dữ liệu, đo riêng thời gian chờ mạng và xử lý ảnh. Đây là mục tiêu cần đo, chưa phải kết quả.
+
+Tài liệu này gom các quyết định 01–56 theo hành trình của khách. [STATUS](STATUS.md) ghi tiến độ thực tế. Một lựa chọn đã chốt không đồng nghĩa với chức năng đã có. Khi ý kiến thay đổi, dùng quyết định sau cùng.
+
+## Những gì khách nhìn thấy
+
+| Điểm vào | Hành vi mong muốn | Câu |
+|---|---|---|
+| Tạo thiệp từ trang chủ | Một màn hình, hai tên, ngày và ảnh tùy chọn. Nhập tới đâu thấy thiệp đổi tới đó. Mẫu chính lớn, vuốt đổi, xem tất cả mở thư viện cá nhân hóa. Không bắt đăng nhập hoặc qua nhiều bước. | 01–02, 26 |
+| Thư viện độc lập | Mặc định mẫu gốc. Bật Thử với ảnh của tôi khi muốn. Mỗi theme có một đại diện, chọn case qua thumbnail, màu qua chấm màu. Tim lưu đúng case và màu. Nhớ bộ lọc, vị trí và mục yêu thích. | 20–21, 35 |
+| Demo | Dùng mẫu này chuyển sang sửa tại chỗ, giữ case, màu, vị trí cuộn và trạng thái bìa. Thử mẫu không ghi đè nháp. So sánh hai theme hoặc case theo từng phần, đặt cạnh nhau trên máy tính và vuốt trên điện thoại. | 36, 40–41 |
+| Studio | Thiệp là trung tâm. Chạm chữ hoặc ảnh để sửa. Bốn công cụ **Thiết kế · Nội dung · Ảnh · Thêm**. Không có trung tâm quản lý thứ hai hoặc dấu cộng rải trên thiệp. | 04, 18, 37, 55 |
+| Hoàn thiện | Một gợi ý theo ngữ cảnh. Checklist chỉ hỏi thông tin thiết yếu còn thiếu, nhập ngay tại đó hoặc chủ động nhảy đến vùng sửa. Không tự cuộn sang việc tiếp theo. Ghi nhớ khi khách tắt hướng dẫn. | 05, 26, 30 |
+| Xem thử | Xem ở vị trí hiện tại, từ đầu, toàn màn hình, chuyển khổ điện thoại và máy tính. Thử tên khách, nhạc, chỉ đường, hiệu ứng. RSVP và lời chúc mô phỏng, không ghi thật. Quay lại sửa đúng chỗ. | 17, 29 |
+| Gửi | Lưu nháp riêng, phát hành chủ động. Link chung hoặc mời đích danh từng người, chọn cách xưng hô, sao chép link hoặc cả tin nhắn. | 16, 27–28, 43–44 |
+
+### Nguyên tắc giao diện
+
+- **06, 30–31, 50–51.** Modern Minimalism. Giữ sự gọn gàng của Apple, cách bố trí công cụ của Figma và Linear. Màu trung tính, phản hồi nhẹ, chữ dễ hiểu, ít lớp giao diện. Light/Dark theo hệ thống, nhớ lựa chọn riêng, không đổi màu thiệp. Không onboarding bắt buộc hay video hướng dẫn.
+- Điện thoại làm được toàn bộ tác vụ. Thiệp tràn viền, thanh dưới thu gọn khi cuộn và luôn gọi lại được. Ngăn dưới vừa nội dung. Máy tính giữ đúng bố cục từng mẫu, thanh dọc và bảng bên, hỗ trợ kéo thả, phím tắt. Mở công cụ không làm nhảy breakpoint, vị trí cuộn hoặc chạy lại nghi thức.
+- Chữ ngắn sửa tại chỗ. Đoạn dài trên mobile mở bảng soạn thảo, desktop ưu tiên trực tiếp. Chọn sẵn chữ mẫu, giữ con trỏ khi sửa chữ thật, xử lý Telex, bàn phím ảo, chạm ngoài để nhận, Escape để hủy. Công cụ đổi theo thành phần. Cho bật hiển thị vùng sửa. Chỉ điều chỉnh vùng nhìn để tránh bàn phím che nội dung đang nhập.
+- **56.** Dừng mở rộng phạm vi. Bỏ nhập liệu từ văn bản dán, OCR thiệp giấy và trợ lý nhập bằng AI. Không thêm bước để dùng các chức năng này.
+
+## Kế hoạch triển khai theo phụ thuộc
+
+Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấu xong sau khi kiểm tra được cả đường thành công và tình huống lỗi. Không coi toàn bộ một đợt đã xong khi mới có giao diện.
+
+### Đợt 1 · Khách lần đầu vào Studio
+
+- [ ] **1.1** Kiểm kê bản Agy ở `apps/web/src/components/editor/`, route `/tao-thiep/` và API xem thử. Dùng lại iframe, lịch sử, bộ chọn mẫu, lịch ngày giờ và kho ảnh nháp. Tách thay đổi đang làm dở khỏi mốc có thể bàn giao.
+- [ ] **1.2** Mở lối sửa tên ngay khi chưa mở bìa. Gom điều khiển về bốn mục. Đưa Nhạc, Mừng cưới vào Thêm. Đưa tên, ngày giờ, địa điểm vào Nội dung. Cho xem thử và quay lại ngay trên mobile. Giữ truy cập bìa trong Studio.
+- [ ] **1.3** Gợi ý theo việc còn thiếu, tắt và nhớ tùy chọn. Dùng chung quy tắc kiểm tra thông tin giữa checklist và bước gửi. Nhập bổ sung ngay trong checklist, không hỏi lại trường có dữ liệu. Đóng bảng hoặc chuyển xem thử không mất chữ đang gõ.
+- [ ] **1.4** Từ trang chủ nối hai tên, ngày và ảnh vào cùng một bản nháp. Từ demo chuyển liền mạch. Khôi phục vị trí khi quay lại, không tự bật bàn phím hay phát nhạc.
+
+**Nghiệm thu.** Thử từ nháp trống, từ mẫu đã chọn và từ nháp có sẵn. Trên 320, 390, 430 và 1440 px, khách đổi tên, thêm ảnh, điền buổi lễ, mở bìa, xem thử, trở về sửa và tải lại. Không tràn ngang, không cần đăng nhập để thử. Kiểm tra Back, nhập tiếng Việt và đổi sáng tối.
+
+### Đợt 2 · Bảo vệ dữ liệu trước khi mở rộng mẫu
+
+- [ ] **2.1 (16, 19, 37).** Một bản nháp chính trên thiết bị. Tách dữ liệu cặp đôi, tài nguyên và tùy chỉnh từng theme/case. Bảo toàn ID, URL, schema và dữ liệu đang dùng. Kiểm thử đọc nháp cũ trước khi đổi định dạng. Khi có tài khoản sau này mới cho quản lý nhiều nháp.
+- [ ] **2.2.** Theo dõi kết quả ghi thật, trạng thái đang lưu, lỗi dung lượng, chờ mạng và tải lại tệp lỗi. Bảo vệ nháp cũ khi bắt đầu lại. Phân biệt ẩn, gỡ khỏi vị trí và xóa khỏi kho. Không nhân bản file nặng trong lịch sử.
+- [ ] **2.3.** Undo/Redo theo lượt sửa, thử trước khi áp dụng thay đổi lớn, giữ để so sánh, tạo điểm khôi phục tự động. Khôi phục từng phần hoặc thiết kế gốc vẫn giữ thông tin và ảnh. Đổi mẫu rồi quay lại phục hồi căn ảnh, ghim, màu, bố cục riêng.
+- [ ] **2.4 (05, 10, 25).** Phân biệt dữ liệu thật, minh họa cá nhân, lời văn dùng được và mục tùy chọn. Ảnh thật đầu tiên thay toàn bộ ảnh người mẫu, giữ họa tiết. Xem mẫu gốc riêng. Chế độ xem như khách và bản phát hành tuyệt đối không dùng thông tin, ảnh người hoặc lời chúc demo.
+
+**Nghiệm thu.** Đổi A → B → A, thay ngày trên B, kiểm tra ngày mới và bố cục cũ của A. Mô phỏng hết dung lượng, gián đoạn tải ảnh và tải lại. So sánh dữ liệu nháp, ảnh và HTML xuất ra với bộ dữ liệu thật tối thiểu. Không báo đã lưu khi ghi lỗi.
+
+### Đợt 3 · Thiết kế theo case và quản lý nội dung
+
+- [ ] **3.1 (04, 15, 20, 42, 53).** Đề xuất riêng hợp đồng khả năng theo theme/case trước khi thay đổi lớn ở engine. Thử trên một mẫu phong thư, một mẫu thiên về ảnh và một mẫu nhiều chuyển cảnh. Giữ cơ chế nguồn, chỉ mở những tùy chọn đã kiểm chứng. Bìa mặc định nguyên bản, chỉ tắt hoặc đổi kiểu khi case hỗ trợ. Có thể phát lại hiệu ứng trong Studio.
+- [ ] **3.2 (10, 40, 54–55).** Mục lục theo đúng thứ tự, thumbnail nhỏ và tổng quan lưới. Chỉ sắp xếp trong hai giao diện này, có nút lên/xuống. Khóa cảnh cốt lõi, giữ nhóm liên kết. Thêm theo vị trí do case quyết định, xem trước khi hữu ích, bật lại phần đã ẩn. Có thao tác ẩn các phần chưa dùng. Không có ba cấu hình độ dài thiệp.
+- [ ] **3.3 (02, 21, 35–36, 41).** Nối thư viện, demo, so sánh và yêu thích với dữ liệu đợt 2. Tạo thumbnail khi cần. Không chạy hàng loạt iframe. Không ghép bìa của mẫu này với album của mẫu khác.
+- [ ] **3.4 (15, 33, 39).** Kho hiệu ứng dành cho sản xuất. Chọn lọc từng case, thường chỉ 2–3 lựa chọn khi có giá trị. Tự tạo monogram, hỗ trợ Đ, dấu, ký tự trùng, đổi thứ tự và chỉnh chữ đại diện. Palette chỉ lấy từ bộ đã tuyển chọn.
+
+**Nghiệm thu.** Kiểm tra nội dung đã ẩn, phần không được hỗ trợ, đảo thứ tự, phục hồi, case cố định. Mọi mẫu cưới phải có cách thể hiện thông tin cốt lõi Việt Nam. Dữ liệu quan trọng bị thiếu trên bản hiển thị phải được cảnh báo. Rà theo [quy trình nguồn](THEMES.md) và [Kho sáng tạo](san-xuat/KHO.md) khi bắt đầu sản xuất từng mẫu.
+
+### Đợt 4 · Nội dung và lịch cưới Việt Nam
+
+- [ ] **4.1 (07, 24, 47, 49).** Chỉ hiện hai tên ban đầu. Tên ngắn, họ tên đầy đủ, đổi thứ tự, hai gia đình, đại diện, danh xưng, thứ bậc, địa chỉ và trường hợp chỉ có một bên. Chủ thể lời mời mặc định theo case, tách khỏi giọng văn. Thư viện câu chữ tiếng Việt cho từng vùng. Đồng bộ lời mặc định, giữ câu tự viết. Giữ ngoại ngữ nghệ thuật phù hợp, chuẩn bị nhãn đa ngôn ngữ.
+- [ ] **4.2 (08, 48).** Một buổi lễ mặc định. Thêm, nhân bản, chọn buổi chính và quản lý nhiều mốc giờ trong mỗi buổi. Chuyển âm–dương hai chiều, tháng nhuận, đồng bộ thứ, bìa, lịch và đếm ngược. Chọn mốc khác hoặc tắt các thành phần nếu được hỗ trợ.
+- [ ] **4.3 (09).** Tách địa chỉ hiển thị khỏi vị trí chỉ đường. Hỗ trợ địa chỉ, link Google Maps, vị trí hiện tại khi người dùng bấm và mở thử. Không nhúng bản đồ trong thiệp. Nhắc kiểm tra lại vị trí riêng khi đổi địa chỉ.
+
+**Nghiệm thu.** Kiểm tra cả tên dài, tên có dấu, một người đại diện, nhiều ngày và địa điểm. Đối chiếu âm lịch bằng mốc độc lập, đặc biệt tháng nhuận và giao năm. Đổi buổi chính không làm sai các buổi khác. Từ chối quyền vị trí vẫn nhập địa chỉ được.
+
+### Đợt 5 · Ảnh, nhạc và video
+
+- [ ] **5.1 (03, 22, 25, 32, 52).** Kho ảnh chung, chọn nhiều tệp, ảnh chính tùy chọn, hiển thị sớm, xử lý nền ưu tiên ảnh đang xem, phục hồi lỗi từng ảnh. Nhận diện trùng và gần giống, không xóa ảnh gần giống. Tự xếp, thử cách khác, giữ ảnh ghim và tự ghim khi chỉnh tay. Kéo, thu phóng, chọn vùng quan trọng, đổi chỗ, đặt lại, giữ ảnh gốc và độ trong suốt.
+- [ ] **5.2 (22–23, 33).** Thử phát hiện vùng mặt trên ảnh thu nhỏ tại thiết bị, lưu kết quả một lần. Không gửi bộ nhận diện xuống thiệp phát hành. Khi không chắc hoặc thiết bị yếu, giữ căn thủ công. Đánh giá vùng chữ, tương phản, đề xuất ảnh, mẫu, case và palette. Không ghi đè lựa chọn của khách. Chỉ bật mặc định khi kiểm chứng điện thoại thật.
+- [ ] **5.3 (11, 38).** Nhạc hợp quyền, mặc định theo case, lọc, yêu thích, nghe thử và upload. Mục nâng cao chỉnh đoạn, âm lượng, lặp, vào nhẹ. Tôn trọng lựa chọn tắt. Video qua link được hỗ trợ, ảnh đại diện, chỉ tải và phát khi yêu cầu. Tạm ngừng nhạc và chỉ khôi phục nếu trước đó đang phát.
+
+**Nghiệm thu.** Thử 0, 1, 2, 3–5, 8+, 20, 50 và 100 ảnh, kiểm tra xoay, ảnh trong suốt, lỗi đọc và bộ nhớ. Không áp giới hạn thương mại giai đoạn phát triển. Đo thời gian thấy ảnh đầu, khả năng tiếp tục nhập và cuộn. Kiểm tra Safari iOS, Android, Zalo. Không coi mô phỏng là bằng chứng hiệu năng máy thật.
+
+### Đợt 6 · Trải nghiệm người nhận
+
+- [ ] **6.1 (12).** QR mừng cưới từ ảnh, đọc QR hoặc tạo từ dữ liệu ngân hàng. Kiểm tra dữ liệu trước khi dùng. Tài khoản riêng/chung, sao chép, tải QR. Chỉ hiện trong hộp theo theme, không đặt QR trực tiếp trên mặt thiệp.
+- [ ] **6.2 (13–14).** RSVP và lời chúc độc lập, thao tác từng bước ngay tại chỗ. Sổ công khai mặc định tắt, cần sự đồng ý và kiểm duyệt. Chỉ dùng lời thật được duyệt, cho đọc lại và tắt chuyển động. Hiệu ứng bay ngang, toast, bong bóng theo case. Tham khảo [Thắng Trang](https://thiepcuoithangtrang.web.app/). Tạm dừng hiệu ứng khi nhập hoặc xem ảnh.
+- [ ] **6.3 (43–46).** Link chung và đích danh từng người. Tên xuất hiện tiết chế, tự điền phản hồi và cho sửa, không suy đoán quan hệ. Mỗi lần mở giữ trải nghiệm gốc. Sau cưới giữ nguyên thiệp, không đếm âm. Không tự đổi thành thiệp cảm ơn.
+
+**Lưu ý câu 45.** Chủ dự án không muốn thêm lối tắt thông tin mặc định vào thiệp nhận được. Ưu tiên bố trí thông tin ngay trong thiết kế bìa khi phù hợp. Trước khi thay đổi quy tắc chung về truy cập nhanh, đối chiếu [AGENTS](../AGENTS.md) và [THEMES](THEMES.md). Phân biệt điều khiển Studio với giao diện khách mời.
+
+### Đợt 7 · Xem thử an toàn, kiểm tra và phát hành
+
+- [ ] **7.1 (17, 29).** Xem thử đúng dữ liệu sẽ phát hành, gồm các chế độ ở bảng đầu. QR mở trên điện thoại, tải lại để lấy bản mới. Link xem trước riêng có thể thu hồi, không cấp quyền sửa, không ghi phản hồi, mặc định che thông tin ngân hàng khi chia sẻ. Cần nơi lưu bản xem trước và tài nguyên mà thiết bị thứ hai truy cập được. Không lộ URL chỉnh sửa.
+- [ ] **7.2 (05, 26, 34).** Kiểm tra nền trên dữ liệu và bản render nhiều khổ. Kiểm tra tràn chữ, che mặt, tương phản, lỗi tải, dữ liệu mẫu, sự kiện chính, chỉ đường, QR, RSVP và ảnh chia sẻ. Tự sửa trình bày an toàn. Chỉ cản phát hành khi lỗi bắt buộc. Không chấm điểm hay đưa mục tùy chọn vào số còn thiếu.
+- [ ] **7.3 (27–28, 43).** Ảnh xem trước đường dẫn theo case có tùy chỉnh nhẹ, tải QR và thiệp tĩnh. Sao chép lời mời. Nháp tách khỏi bản công khai. Xác nhận thay đổi quan trọng, cập nhật chủ động, giữ URL, QR và phản hồi. Lỗi cập nhật giữ nguyên bản cũ. Khôi phục lịch sử phát hành không xóa RSVP.
+
+**Nghiệm thu.** Kiểm tra quyền đọc/sửa, link bị thu hồi, xem thử không tạo phản hồi thật, đổi lịch sau phát hành, khôi phục và lỗi giữa chừng. Không gỡ bảo vệ API thật để thử local. Hoãn luồng tài khoản theo quyết định 16. Duyệt phát hành riêng sau khi đủ điều kiện.
+
+## Việc để sau
+
+Đăng nhập và quản lý nhiều nháp trên tài khoản, đặt tên phiên bản, cộng tác/góp ý, đồng bộ trực tiếp giữa thiết bị, nhiều nhóm khách và link hàng loạt, tìm kiếm/ghim bản đồ trong Studio, AI viết lời, sinh palette, logo riêng, tách nền và chiều sâu nhiều lớp, upload/cắt video, video hướng dẫn, trình diễn chuyển động nhanh, ảnh Story/bài đăng, thiệp cảm ơn và đa ngôn ngữ. Không dùng danh sách này để mở rộng giao diện hiện tại.
+
+## Cách bàn giao mỗi đợt
+
+Kiểm tra Git và quyền sở hữu phần Agy đang sửa. Không trộn thay đổi ngoài phạm vi. Kiểm tra luồng thực tế bằng Playwright trên ít nhất 320 × 568, 390 × 844 và 1440 × 900. Kiểm tra Light/Dark, bìa và nội dung, thao tác cảm ứng, bàn phím, Lite và giảm chuyển động khi liên quan. Chạy bộ test Studio riêng vì lệnh test gốc chưa bao gồm tất cả các tệp này. Dùng Node 24, đồng bộ engine khi sửa packages, chạy test, lint, typecheck và build trước khi đưa mốc ổn định lên main. Ghi kết quả và giới hạn ở [STATUS](STATUS.md).

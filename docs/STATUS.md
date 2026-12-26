@@ -4,6 +4,12 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
+### Studio tạo thiệp
+
+[Quyết định 01–56 và kế hoạch triển khai](STUDIO.md) là đầu mối cho `/tao-thiep/`. Ưu tiên đợt 1 trên bản Agy hiện có. Các hạng mục trong kế hoạch chưa phải xác nhận đã triển khai hay nghiệm thu.
+
+Đợt 1 đang làm tại máy, chưa phát hành. Đã thử bốn công cụ, sửa tên từ bìa, hoàn thiện nhanh theo trường thiếu và xem thử trên điện thoại. Kiểm tra nhập tên rồi tải lại ngay đạt ở 320, 390 và 1440 px trên Chromium. Còn kiểm tra luồng đổi mẫu sau khi thêm ảnh, nối hai điểm vào ở mục 1.4 và thử bàn phím tiếng Việt trên thiết bị thật.
+
 ### Rà 28 mẫu
 
 Đã kiểm tra các URL theo [bảng sản xuất](#mốc-sản-xuất) bằng Source Inspector và Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Đối chiếu ảnh và hành vi trên bản thường. Với Paperless Post vào Preview, với Harebiyori xem phần thiệp trong trình biên tập. Các lần cuộn và ảnh chụp ở vị trí tương đối dùng để tìm sai khác, không phải so khớp từng khung. Bản Việt dùng tài nguyên cục bộ, chặn tải ngoài trong lượt tự động. Xem ghi chú từng README về phần giữ và phần sửa.
