@@ -331,6 +331,7 @@ const SHEET_TITLES: Record<Exclude<StudioSheetKey, null>, string> = {
   quick: "Hoàn thiện nhanh",
   add: "Thêm vào thiệp",
   monogram: "Chữ lồng tên",
+  event: "Sửa buổi lễ",
   events: "Nội dung",
   photos: "Ảnh cưới",
   bank: "Mừng cưới",
@@ -553,6 +554,7 @@ export function StudioSheets({
   );
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const inPublish = sheet === "publish" && quickFields.size > 0;
+  const singleEvent = sheet === "event";
   const quick = sheet === "quick" || inPublish;
   const particle = touchOptions.get(theme);
   const remaining = sheet === "publish" ? missingFields(groom, bride, theme, events).size : 0;
@@ -597,11 +599,12 @@ export function StudioSheets({
           )}
 
           {sheet === "monogram" && initialFields}
-          {(sheet === "events" || quick) && (
+          {(sheet === "events" || singleEvent || quick) && (
             <div inert={saving} className={inPublish ? "mb-5 flex flex-col gap-3" : "flex flex-col gap-5"}>
               {inPublish && <p role="status" className="text-sm text-[var(--studio-muted)]">
                 {remaining ? `Còn ${remaining} mục cần điền` : "Đã đủ thông tin thiệp"}
               </p>}
+              {!singleEvent && <>
               {!quick && <SceneIndex onToggle={toggleSection} entries={sections} onSelect={onSelectSection} />}
               {(show("groom") || show("bride")) && <div className="grid grid-flow-col auto-cols-fr gap-2">
                 {show("groom") && <label className={studioLabel}>Chú rể
@@ -642,7 +645,8 @@ export function StudioSheets({
                   </div>
                 </details>
               )}
-              {!quick && onCountdown && !sectionLayout.includes("omit:countdown") && events.length > 1 && (
+              </>}
+              {!quick && (!singleEvent || countdownIndex === activeEvent) && onCountdown && !sectionLayout.includes("omit:countdown") && events.length > 1 && (
                 <details className="group">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm text-[var(--studio-muted)] [&::-webkit-details-marker]:hidden">
                     <span className="truncate">Đếm ngược · {countdownIndex < 0 ? "Buổi chính" : events[countdownIndex].title || "Buổi " + (countdownIndex + 1)}</span>
@@ -662,7 +666,7 @@ export function StudioSheets({
               )}
               {events.map((ev, i) => (quick || activeEvent === i) && (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
                 <div key={i} className={quick && i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
-                  {quick ? (
+                  {quick || singleEvent ? (
                     <p className={studioLabel}>{ev.title || `Buổi lễ ${i + 1}`}</p>
                   ) : <div className="mb-1 flex flex-wrap items-center gap-x-4 text-[13px] font-medium">
                     {events.length > 1 && main !== i && (
@@ -695,7 +699,9 @@ export function StudioSheets({
                   </div>
                 </div>
               ))}
-              {inPublish ? null : quick ? (
+              {singleEvent ? (
+                <button type="button" className="min-h-11 cursor-pointer self-start text-sm underline underline-offset-4" onClick={() => onOpenSheet?.("events")}>Quản lý lịch lễ</button>
+              ) : inPublish ? null : quick ? (
                 <RadixDialog.Close className="h-11 cursor-pointer rounded-full bg-[var(--studio-ink)] text-sm font-medium text-[var(--studio-bg)]">Xong</RadixDialog.Close>
               ) : <>
               {events.length < MAX_DRAFT_EVENTS && (

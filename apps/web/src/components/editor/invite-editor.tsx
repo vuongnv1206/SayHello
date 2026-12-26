@@ -152,7 +152,7 @@ export function InviteEditor({
   }, [isUndoBlocked, canUndo, canRedo, handleUndo, handleRedo]);
 
   const handleCloseSheet = useCallback(() => {
-    if ((sheet === "publish" && quickFields.size > 0) || sheet === "quick" || sheet === "events" || sheet === "bank" || sheet === "music" || sheet === "photos") {
+    if ((sheet === "publish" && quickFields.size > 0) || sheet === "quick" || sheet === "event" || sheet === "events" || sheet === "bank" || sheet === "music" || sheet === "photos") {
       bumpStructure();
     }
     selectEvent(null);
@@ -320,7 +320,7 @@ export function InviteEditor({
           onDateCommit={(iso) => s.patchDate(mainIndex, iso)}
           studioRevision={s.studioRevision}
           onPhotosUpdated={s.bumpPhotos}
-          onOpenSheet={(next, index) => { selectEvent(index ?? null); setSheet(next); }}
+          onOpenSheet={(next, index) => { selectEvent(index ?? null); setSheet(next === "events" && index !== undefined ? "event" : next); }}
           onOpenedChange={setOpened}
           onUndoRequest={handleUndoRequest}
           onRedoRequest={handleRedoRequest}

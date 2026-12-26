@@ -24,8 +24,20 @@ try {
     const title=page.getByPlaceholder("Tên buổi lễ");
     await title.waitFor();
     assert.equal(await title.inputValue(),"Vu quy");
+    const panel = page.getByRole("dialog");
+    assert.equal(await panel.getByRole("textbox",{name:"Chú rể",exact:true}).count(),0);
+    assert.equal(await panel.getByRole("button",{name:"Xoá",exact:true}).count(),0);
+    await page.waitForFunction(()=>{
+      const box=document.querySelector('input[placeholder="Tên buổi lễ"]')?.getBoundingClientRect();
+      return box && box.top>=0 && box.bottom<=innerHeight;
+    });
     await title.fill("Lễ nhà gái");
     const button=name=>page.getByRole("button",{name,exact:true});
+    if(width===1440) {
+      await button("Quản lý lịch lễ").click();
+      await panel.getByRole("group",{name:"Chọn buổi lễ"}).waitFor();
+      assert.equal(await title.inputValue(),"Lễ nhà gái");
+    }
     await button("Đóng").click();
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events[0].title==="Lễ nhà gái");
     await button("Nội dung").click();
