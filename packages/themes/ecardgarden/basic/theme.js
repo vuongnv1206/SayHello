@@ -37,12 +37,12 @@ function garland(){
 }
 function hero(c){
   const date=parts(c.main?.date);
-  const {hero,album}=pictures(c);
-  const schedule=c.data.program?'lich-trinh':'su-kien';
+  const {hero}=pictures(c);
+  const schedule=c.sceneVisible('lich-trinh')?'lich-trinh':'su-kien';
   const links=[
-    [c.story.length?'chuyen':'doi-minh','Our Story','Chuyện đôi mình'],
+    [c.sceneVisible('chuyen')?'chuyen':'doi-minh','Our Story','Chuyện đôi mình'],
     [schedule,'Wedding Day','Lịch trình ngày cưới'],
-    ...(album.length?[['album','Gallery','Xem ảnh cưới']]:[])
+    ...(c.sceneVisible('album')?[['album','Gallery','Xem ảnh cưới']]:[])
   ];
   return html`<div class="eg-back" aria-hidden="true">${branch()}${branch()}${filigree()}${filigree()}
     ${Array.from({length:10},(_,i)=>html`<i style="left:${3+i*10}%;animation-duration:${16+i*7%10}s;animation-delay:${i*5%12}s"></i>`)}

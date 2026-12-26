@@ -5,6 +5,27 @@ const layouts = new Map([
   ['hiyori-b', { optional: ['chuyen', 'album', 'trang-phuc', 'luu-y'], pair: ['trang-phuc', 'luu-y'] }],
 ]);
 
+// Only standalone scenes are optional. Grouped sections move or hide as a unit.
+function register(ids, optional, pair) {
+  for (const id of ids) layouts.set(id, { optional, pair });
+}
+const storyAlbum = ['chuyen', 'album'];
+const editorial = [...storyAlbum, 'luu-y', 'loi-nhan'];
+register(['tin-hy'], ['album']);
+register(['vows'], storyAlbum, storyAlbum);
+register(['heritage'], [...storyAlbum, 'thu', 'luu-y'], storyAlbum);
+register(['starlit'], [...storyAlbum, 'loi-nhan'], storyAlbum);
+register(['exhibit', 'xitie-chinese', 'hiyori-winter', 'herbier', 'kappan', 'hiyori-a'], editorial, storyAlbum);
+register(['papercloud', 'jardim'], editorial, ['album', 'chuyen']);
+register(['botanical-pressed-wildflower', 'wild-stems'],
+  [...storyAlbum, 'chuong-trinh', 'loi-nhan', 'luu-tru', 'di-lai'], storyAlbum);
+register(['korean'], [...editorial, 'dan-do'], storyAlbum);
+register(['omniweb'], editorial, ['luu-y', 'loi-nhan']);
+register(['a-good-day', 'alwaysus', 'ecardgarden'], [...editorial, 'lich-trinh'], ['luu-y', 'loi-nhan']);
+register(['chi-hong', 'moc-ban', 'sao-roi', 'trang-non', 'but-nghien', 'gam-son'],
+  [...editorial, 'lich-trinh'], ['album', 'loi-nhan']);
+register(['everafter', 'lanna'], editorial, ['album', 'loi-nhan']);
+
 // Only offer switches where the surrounding scene still makes sense without the block.
 const dateParts = new Map([
   ['stitch', ['calendar', 'lunar', 'countdown']],

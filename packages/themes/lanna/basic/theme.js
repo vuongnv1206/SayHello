@@ -7,12 +7,12 @@ function heading(kicker,title,sub=''){
 }
 function navigation(c){
   const links=[
-    ['loi-moi','Lời mời'],['doi-minh','Đôi mình'],['chuyen','Chuyện tình',c.story.length>0],
+    ['loi-moi','Lời mời'],['doi-minh','Đôi mình'],['chuyen','Chuyện tình',c.sceneVisible('chuyen')],
     ['lich-le','Lịch lễ',!!(c.events.length||c.data.program)],['su-kien','Địa điểm',!!c.events.length],
-    ['album','Album',pictures(c).album.length>0],['luu-but','Lời chúc',c.has('guestbook')],['rsvp','Hồi âm',c.has('rsvp')]
+    ['album','Album',c.sceneVisible('album')],['luu-but','Lời chúc',c.has('guestbook')],['rsvp','Hồi âm',c.has('rsvp')]
   ].filter(([, ,show=true])=>show);
   const bottom=[['doi-uyen-uong','Bìa','⌂'],['doi-minh','Đôi mình','♡'],
-    c.story.length?['chuyen','Chuyện','❦']:['loi-moi','Lời mời','❦'],
+    c.sceneVisible('chuyen')?['chuyen','Chuyện','❦']:['loi-moi','Lời mời','❦'],
     c.main?['lich-le','Lịch lễ','◷']:['cam-on','Cảm ơn','✧'],
     c.has('rsvp')?['rsvp','Hồi âm','✉']:['loi-moi','Lời mời','✉']].filter(([id],i,all)=>all.findIndex(item=>item[0]===id)===i);
   return html`<div class="ln-top">

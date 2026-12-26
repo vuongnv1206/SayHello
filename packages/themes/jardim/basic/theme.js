@@ -170,7 +170,7 @@ function hero(c){
       ${c.has('rsvp')?html`<div class="jd-cta"><a class="jd-answer" href="#rsvp">Xác nhận tham dự</a>
         ${deadline?html`<small>${deadline}</small>`:''}</div>`:''}
       <div class="jd-actions"><button type="button" class="jd-more" aria-expanded="false">Xem thêm ↓</button>
-        ${pictures(c).album.length?html`<a href="#album">Ảnh cưới</a>`:''}
+        ${c.sceneVisible("album")?html`<a href="#album">Ảnh cưới</a>`:''}
         ${c.events.length>1?html`<a href="#su-kien">Lịch các lễ</a>`:''}
       </div>
     </div>

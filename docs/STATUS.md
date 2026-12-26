@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [3.2](STUDIO.md) · Mở rộng ẩn phần theo mẫu cho 29 thiết kế và đổi thứ tự từng cặp trên 28 mẫu. Đã thử mục lục, tổng quan, điều hướng và hiện lại phần đã ẩn trên Chromium với Heritage 320, Hiyori B 390 và Stitch 1440 px.
+
 - [2.2](STUDIO.md) · Xếp lần lượt các lượt tự lưu nháp tạo mới giữa các tab bằng Web Locks. Đã thử giữ khóa, chỉnh sửa liên tiếp, tải lại tab xung đột, mô phỏng rời trang và trình duyệt thiếu Web Locks.
 
 - [2.2](STUDIO.md) · Phát hiện nháp tạo mới đã đổi ở tab khác khi lưu và gửi. Giữ bản xung đột trong tab, cho chọn bản cần giữ. Tệp gốc dùng chung.

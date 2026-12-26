@@ -85,10 +85,17 @@ export function renderDocument(theme, invite, opts = {}) {
   const editing = invite.studioEditor === true;
   const personal = editing && invite.studioContent
     ? buildContext(theme, invite.studioContent, { assetBase }) : null;
-  const scenes = arrangeScenes(theme, invite.sectionLayout).map(({ scene: s, optional, hidden, swap }) => {
-    if (bo(s) || (s.when && !s.when(ctx))) return '';
+  const layout = arrangeScenes(theme, invite.sectionLayout).filter(({ scene: s }) =>
+    !bo(s) && (!s.when || s.when(ctx))
+  ).map(entry => {
+    const { scene: s, optional } = entry;
     const unused = optional && personal && s.when && !s.when(personal);
     const autoHidden = unused && Array.isArray(invite.studioLayout) && invite.studioLayout.includes('unused:' + s.id);
+    return { ...entry, unused, autoHidden };
+  });
+  const visible = new Set(layout.filter(entry => !entry.hidden && !entry.autoHidden).map(entry => entry.scene.id));
+  ctx.sceneVisible = id => visible.has(id);
+  const scenes = layout.map(({ scene: s, optional, hidden, swap, unused, autoHidden }) => {
     if (hidden || autoHidden) return editing ? html`<template data-hidden-scene="${s.id}" data-auto-hidden="${autoHidden && !hidden ? 1 : 0}" aria-label="${s.label || s.id}"></template>` : '';
     const controls = editing && optional ? html` data-edit-optional="true" data-unused="${unused ? 1 : 0}" data-swap="${swap}"` : '';
     const body = s.render(ctx);

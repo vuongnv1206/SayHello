@@ -226,7 +226,7 @@ function mountCover(el, c) {
 }
 
 function introduction(c) {
-  const { hero, album } = photosOf(c);
+  const { hero } = photosOf(c);
   const p = c.main ? parts(c.main.date) : null;
   const full1 = c.data.order === 'bride-first' ? (c.data.bride?.full || '') : (c.data.groom?.full || '');
   const full2 = c.data.order === 'bride-first' ? (c.data.groom?.full || '') : (c.data.bride?.full || '');
@@ -248,7 +248,7 @@ function introduction(c) {
     ${c.has('countdown') && c.main ? html`<div class="sl-cd-wrap">${countdown(c, { date: c.main.date })}</div>` : ''}
     <nav class="sl-hero-nav" aria-label="Lối tắt">
       <button type="button" data-go="su-kien">Lịch &amp; địa điểm</button>
-      ${c.has('album') && album.length ? html`<button type="button" data-go="album">Album</button>` : ''}
+      ${c.sceneVisible('album') ? html`<button type="button" data-go="album">Album</button>` : ''}
       ${c.has('rsvp') ? html`<button type="button" data-go="rsvp">Hồi âm</button>` : ''}
     </nav>
   </div>`;

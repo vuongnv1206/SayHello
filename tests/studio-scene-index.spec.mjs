@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 
 const browser = await chromium.launch();
 try {
-  for (const [theme, width, height] of [["phong-thu", 320, 568], ["hiyori-b", 390, 844], ["stitch", 1440, 900]]) {
+  for (const [theme, width, height] of [["heritage", 320, 568], ["hiyori-b", 390, 844], ["stitch", 1440, 900]]) {
     const page = await browser.newPage({ viewport: { width, height }, isMobile: width < 768, hasTouch: width < 768 });
     page.setDefaultTimeout(12000);
     const button = name => page.getByRole("button", { name, exact: true });
@@ -12,6 +12,7 @@ try {
     let posts = 0;
     page.on("request", request => { if (request.url().includes("/api/xem-thu/")) posts++; });
     await page.goto(origin + "/tao-thiep/?mau=" + theme, { waitUntil: "domcontentloaded" });
+    await frame.locator("#album").waitFor({ state: "attached" });
     await button("Nội dung").click();
     const toc = page.getByRole("region", { name: "Các phần trên thiệp" });
     await toc.getByText(/Mục lục/).click();
@@ -40,7 +41,7 @@ try {
     await button("Nội dung").click();
     await toc.getByText(/Mục lục/).click();
     await button("Sắp xếp và ẩn").click();
-    if (theme === "stitch") {
+    if (theme === "stitch" || theme === "heritage") {
       await button("Đưa Chuyện đôi mình xuống").click();
       await frame.locator("#album + #chuyen").waitFor({ state: "attached" });
     }
@@ -49,7 +50,7 @@ try {
     assert.equal(await frame.locator("#album").count(), 0);
     await button("Hiện " + album).click();
     await frame.locator("#album").waitFor({ state: "attached" });
-    if (theme === "stitch") assert.equal(await frame.locator("#album + #chuyen").count(), 1);
+    if (theme === "stitch" || theme === "heritage") assert.equal(await frame.locator("#album + #chuyen").count(), 1);
     await toc.getByText(/Ẩn các phần chưa dùng/).click();
     await frame.locator('template[data-hidden-scene="album"][data-auto-hidden="1"]').waitFor({ state: "attached" });
     assert.equal(await toc.getByText(/Ẩn các phần chưa dùng/).count(), 0);

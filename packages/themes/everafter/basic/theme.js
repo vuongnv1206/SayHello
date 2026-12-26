@@ -16,7 +16,7 @@ function nav(c){
     ['doi-uyen-uong','⌂','Bìa'],
     ['doi-minh','♡','Đôi mình'],
     c.main?.date&&[c.data.program?'lich-trinh':'ngay','◷','Lịch'],
-    pictures(c).album.length&&['album','▧','Ảnh'],
+    c.sceneVisible('album')&&['album','▧','Ảnh'],
     c.has('rsvp')?['rsvp','✉','Hồi âm']:['su-kien','⌖','Địa chỉ']
   ].filter(Boolean);
   return html`<div class="ea-paper" aria-hidden="true">${flourish()}${flourish()}</div><header class="ea-bar">
