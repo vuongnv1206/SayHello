@@ -349,6 +349,7 @@ try {
     assert.equal(await ownerPage.locator('b', { hasText: '<i>Bạn cũ</i>' }).count(), 1); // HTML hiện nguyên chữ, không được dựng
 
     // link riêng và mã QR cho từng khách: bỏ dòng trống và tên trùng, tải lại vẫn còn danh sách
+    await ownerPage.getByRole('button',{name:/^Danh sách khách mời/}).click();
     await ownerPage.fill('#share-names', ['Cô Hoa', '', '  Gia đình   anh Nam ', 'Cô Hoa'].join(String.fromCharCode(10)));
     await ownerPage.getByRole('button', { name: 'Lưu danh sách', exact: true }).click();
     await ownerPage.getByText('Danh sách đã đồng bộ.', { exact: true }).waitFor();
@@ -362,6 +363,7 @@ try {
     assert.equal(await ownerPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     await shot(ownerPage, 'gui-thiep');
     await ownerPage.reload();
+    await ownerPage.getByRole('button',{name:/^Danh sách khách mời/}).click();
     await links.nth(1).waitFor();
 
     // khách chưa hồi âm: ghép theo tên, lọc được, in tờ mã QR cho đúng nhóm đang xem

@@ -103,6 +103,7 @@ try {
     await page.goto(`${BASE}/quan-ly/anh-rieng/`);
     await page.evaluate(() => localStorage.setItem('sayhello:khach-moi:anh-rieng', 'Cô Hoa, Nhà gái'));
     await page.reload();
+    await page.getByRole('button',{name:/^Danh sách khách mời/}).click();
     await page.waitForFunction(() => document.querySelector('#share-names')?.value === 'Cô Hoa, Nhà gái');
     await page.getByRole('button', { name: 'Lưu danh sách', exact: true }).click();
     await page.getByText('Danh sách đã đồng bộ.', { exact: true }).waitFor();
@@ -118,6 +119,7 @@ try {
     assert.equal((await (await second.request.get(contacts)).json()).text, 'Anh Nam, Nhà trai');
     page.on('dialog', dialog => dialog.accept());
     await page.reload();
+    await page.getByRole('button',{name:/^Danh sách khách mời/}).click();
     await page.waitForFunction(() => document.querySelector('#share-names')?.value === 'Anh Nam, Nhà trai');
     await second.close();
   });

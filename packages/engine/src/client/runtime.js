@@ -14,9 +14,11 @@ import { bindFilmstrip } from './filmstrip.js';
 import { bindFloatingWishes } from './loi-noi.js';
 import { lib, prefetch } from './lib.js';
 
+import { guestDisplayName } from '../guest-input.js';
+
 function guestName() {
   const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
-  return (q.get('k') || q.get('khach') || h.get('k') || h.get('khach') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return guestDisplayName(q.get('k') || q.get('khach') || h.get('k') || h.get('khach'));
 }
 
 // Nhóm khách (?n=nha-gai): chỉ giữ các buổi lễ của nhóm (phần tử [data-ev]), hiện lời chào riêng.
@@ -170,8 +172,22 @@ export async function boot(theme) {
   const guest = guestName();
 
   // Tên khách: chỉ đổi chữ hiển thị (textContent), không bao giờ chèn HTML từ đường dẫn
-  document.querySelectorAll('[data-guest]').forEach(el => { el.textContent = guest || el.dataset.fallback || ''; });
-  if (guest) document.querySelectorAll('[data-guest-value]').forEach(el => { if (!el.value) el.value = guest; });
+  function applyGuest(value) {
+    const name = guestDisplayName(value);
+    const used = new Set();
+    document.querySelectorAll('[data-guest]').forEach(el => {
+      const zone = el.closest('.sh-gate') ? 'cover' : 'invitation';
+      el.textContent = name && !used.has(zone) ? name : el.dataset.fallback || '';
+      used.add(zone);
+    });
+    document.querySelectorAll('[data-guest-value]').forEach(input => {
+      if (!input.value || input.value === input.defaultValue) {
+        input.defaultValue = name;
+        input.value = name;
+      }
+    });
+  }
+  applyGuest(guest);
 
   const signals = detectSignals(window);
   let motion = pickMotion(signals);
@@ -223,7 +239,7 @@ export async function boot(theme) {
   const tier = theme.tier || data.tier || 'basic';
   root.dataset.tier = tier;
   const ctx = {
-    decoration: decorationsFor(theme), theme, tier, data, say, guest, lib, root,
+    decoration: decorationsFor(theme), theme, tier, data, say, guest, applyGuest, lib, root,
     announce: !!data.announce,
     kind: data.kind || '',
     get motion() { return motion; },

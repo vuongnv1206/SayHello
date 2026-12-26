@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Mời đích danh** · Chuẩn hóa chữ Unicode trước khi tạo link và đọc tên từ link, bỏ ký tự điều khiển hướng văn bản. Không cắt đôi emoji. Dùng `textContent` cho tên trên thiệp. Ưu tiên vị trí đầu trên bìa và đầu thân thiệp, giữ lời gọi mặc định về sau. Kiểm tra tên có dấu, dấu & và #, sửa ô RSVP và chuyển về link chung. Không dùng tên trong link làm mã xác thực.
+
 - **Lời chúc chuyển động** · [Thắng Trang](https://thiepcuoithangtrang.web.app/) dùng `flyWish` và `flyAcross`, khởi động sau 5 giây, di chuyển khoảng 55 px/s và chừa khoảng giữa các lượt. Đã đọc JS, CSS và khảo sát 320/390/1440, không gửi phản hồi. SayHello dùng một dòng, đợi kết thúc trước lượt tiếp, không lặp tự động. Thông báo nhẹ và Bong bóng trích hai dòng, giữ toàn văn trong sổ. Chọn danh sách theo mẫu trong `packages/engine/src/wish-motion.js`. Chỉ dùng nội dung từ API công khai. Tạm dừng bằng `animation-play-state` để tiếp tục đúng vị trí.
 
 - **RSVP** · Bấm nhãn bao trọn câu trả lời trong kiểm thử trình duyệt. Mỗi mẫu có thể đặt chữ hoặc ô chọn trong suốt ở lớp trên. Khi đổi sang cáo lỗi, ẩn các trường tham dự và loại giá trị khỏi dữ liệu gửi. Không xóa lựa chọn trước đó trên màn hình để khách có thể đổi lại.

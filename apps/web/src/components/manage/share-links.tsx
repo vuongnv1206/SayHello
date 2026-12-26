@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Collapsible } from "radix-ui";
+import { guestDisplayName } from "@sayhello/engine/guest-input";
+import { Select } from "@/components/ui/form-controls";
 import qrcode from "qrcode-generator";
 import { card, field, ghost, label, primary, subCard } from "@/components/ui/couple-styles";
-import { announceLink, announceMessage, guestLink, inviteMessage, parseEntries, qrSheet, remindMessage, repliedNames } from "@/lib/share";
+import { announceLink, announceMessage, guestLink, personalMessage, senders, inviteMessage, parseEntries, qrSheet, remindMessage, repliedNames } from "@/lib/share";
 
 const never = () => () => {};
 
@@ -109,26 +112,54 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
       <div className="mt-3 flex flex-col items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh QR dựng tại chỗ dạng data URL */}
         <img src={qrImage(link)} alt={`Mã QR thiệp ${name ? `gửi ${name}` : "chung"}`} width={220} height={220} className="rounded-[6px] bg-white" />
-        <a className={ghost} href={qrImage(link)} download={`qr-${slug}${name ? `-${names.indexOf(name) + 1}` : ""}.svg`}>Tải mã QR</a>
+        <a className={ghost} href={qrImage(link)} download={`qr-${slug}${name ? `-${names.indexOf(name) + 1 || "rieng"}` : ""}.svg`}>Tải mã QR</a>
       </div>
     );
   };
 
-  const general = guestLink(origin, slug, "");
+  const [recipient, setRecipient] = useState("");
+  const [sender, setSender] = useState(senders[0]);
+  const person = guestDisplayName(recipient);
+  const url = guestLink(origin, slug, person);
+  const message = personalMessage(person, url, sender, news);
+  const linkKey = "direct-link:" + url;
+  const noteKey = "direct-message:" + message;
+  const manual = copied === "loi:" + linkKey ? url : copied === "loi:" + noteKey ? message : "";
   const announce = announceLink(origin, slug, "");
   return (
     <section className={`${card} mt-12`} aria-labelledby="h-share">
       <h2 id="h-share" className="font-[family-name:var(--font-serif)] text-[28px] font-medium text-ink">Gửi thiệp cho khách</h2>
-      <p className="mt-1 text-[15px] text-ink-muted">Khách chỉ mở được khi thiệp đã công khai. Lưu danh sách để dùng tiếp trên thiết bị khác.</p>
-
+      <p className="mt-1 text-base text-ink-muted">Chỉ gửi khi thiệp đã công khai. Để trống tên nếu bạn muốn dùng link chung.</p>
       <div className={`${subCard} mt-5`}>
-        <p className="text-[13px] font-medium text-ink">Link chung</p>
-        <p className="mt-1 font-mono text-[13px] text-ink-muted [overflow-wrap:anywhere]">{general}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className={ghost} onClick={() => copy("chung", general)}>{said("chung", "Chép link")}</button>
+        <label className={label} htmlFor="share-recipient">Tên khách trên thiệp</label>
+        <div className="flex items-center gap-2">
+          <input id="share-recipient" className={`${field} min-w-0 !text-base`} value={recipient} autoComplete="off"
+            placeholder="Ví dụ Cô Hoa hoặc Gia đình anh Nam" maxLength={60}
+            onChange={e => { setRecipient(e.target.value); setCopied(""); setShown(null); }} />
+          {recipient && <button type="button" className="min-h-11 shrink-0 text-sm underline" onClick={() => {
+            setRecipient(""); setCopied(""); setShown(null);
+            document.getElementById("share-recipient")?.focus();
+          }}>Xóa tên</button>}
+        </div>
+        <div className="mt-4">
+          <p className={label}>Cách xưng hô</p>
+          <Select ariaLabel="Cách xưng hô" value={sender} onChange={value => {setSender(value); setCopied("");}}>
+            {senders.map(item => <option key={item} value={item}>{item}</option>)}
+          </Select>
+        </div>
+        <p className="mt-4 whitespace-pre-line text-base text-ink [overflow-wrap:anywhere]" data-share-message>{message}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className={primary} disabled={!origin} onClick={() => copy(noteKey, message)}>
+            {said(noteKey, news ? "Chép lời báo hỷ" : "Chép lời mời")}
+          </button>
+          <button type="button" className={ghost} disabled={!origin} onClick={() => copy(linkKey, url)}>{said(linkKey, person ? "Chép link riêng" : "Chép link chung")}</button>
+          <a className={ghost} href={url} target="_blank" rel="noopener">Xem thiệp</a>
           <button type="button" className={ghost} aria-expanded={shown === ""} onClick={() => setShown(shown === "" ? null : "")}>Mã QR</button>
         </div>
-        {shown === "" && origin && qr("")}
+        {manual && <label className="mt-3 block text-sm">Chọn và sao chép thủ công
+          <textarea readOnly rows={3} value={manual} onFocus={e=>e.target.select()} className={field} />
+        </label>}
+        {shown === "" && origin && qr(person)}
       </div>
 
       {!news && <details className={`group ${subCard} mt-3`}>
@@ -148,6 +179,9 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
         </> : <p className="mt-2 text-[14px] text-accent">Thiệp chưa có thiệp báo hỷ: hãy thêm buổi “Lễ thành hôn” hoặc “Lễ vu quy”.</p>}
       </details>}
 
+      <Collapsible.Root className="mt-4">
+        <Collapsible.Trigger className={ghost}>Danh sách khách mời{entries.length ? " (" + entries.length + ")" : ""}</Collapsible.Trigger>
+        <Collapsible.Content>
       <label htmlFor="share-names" className={`${label} mt-6`}>Tên khách, mỗi dòng một người hoặc một gia đình (có thể kèm nhóm: <span className="font-mono text-accent">Tên, Nhà trai</span>)</label>
       <textarea id="share-names" className={`${field} py-3`} rows={5} value={text} disabled={revision === null || saving} onChange={(e) => change(e.target.value)} placeholder={"Cô Hoa, Nhà gái\nGia đình anh Nam, Nhà trai\nBạn Linh"} />
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -201,6 +235,8 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
           </ul>
         </>
       )}
+        </Collapsible.Content>
+      </Collapsible.Root>
     </section>
   );
 }

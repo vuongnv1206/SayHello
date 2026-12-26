@@ -143,6 +143,39 @@ try {
     admin.setDefaultTimeout(8000);
     await admin.goto(BASE+'/quan-ly/anh-rieng/');
     await admin.getByText('Gửi riêng',{exact:true}).waitFor();
+    await admin.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{
+      writeText:async value=>{window.testClipboard=value;}
+    },configurable:true}));
+    const share = admin.locator('section[aria-labelledby=h-share]');
+    const name = share.getByLabel('Tên khách trên thiệp');
+    const preview = share.locator('[data-share-message]');
+    const clipboard = () => admin.evaluate(()=>window.testClipboard);
+    for (const width of [320,390,1440]) {
+      await admin.setViewportSize({width,height:860});
+      assert.equal(await share.locator('#share-names').count(),0);
+      await name.fill('  Cô   Hoa & Chú #1 ');
+      const recipient = 'Cô Hoa & Chú #1';
+      const url = BASE+'/t/anh-rieng/?k='+encodeURIComponent(recipient);
+      assert.equal(await share.getByRole('link',{name:'Xem thiệp',exact:true}).getAttribute('href'),url);
+      await share.getByRole('combobox',{name:'Cách xưng hô'}).click();
+      await admin.getByRole('option',{name:'Chúng con'}).click();
+      assert.equal(await preview.textContent(),'Chúng con trân trọng kính mời '+recipient+' đến chung vui trong ngày cưới.\n'+url);
+      await share.getByRole('button',{name:'Chép lời mời',exact:true}).click();
+      await share.getByRole('button',{name:'Đã chép',exact:true}).waitFor();
+      assert.equal(await clipboard(),await preview.textContent());
+      await share.getByRole('button',{name:'Chép link riêng'}).click();
+      await share.getByRole('button',{name:'Chép lời mời',exact:true}).waitFor();
+      assert.equal(await clipboard(),url);
+      assert.ok(await share.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await share.getByRole('button',{name:'Xóa tên'}).click();
+      assert.equal(await share.getByRole('link',{name:'Xem thiệp',exact:true}).getAttribute('href'),BASE+'/t/anh-rieng/');
+      assert.ok(!(await preview.textContent()).includes(recipient));
+    }
+    await admin.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied');};});
+    await share.getByRole('button',{name:'Chép link chung'}).click();
+    assert.equal(await share.getByLabel('Chọn và sao chép thủ công').inputValue(),BASE+'/t/anh-rieng/');
+    await share.getByRole('button',{name:/^Danh sách khách mời/}).click();
+    assert.equal(await share.locator('#share-names').inputValue(),'');
     assert.equal(await admin.getByRole('button',{name:'Duyệt lời chúc của Lan'}).count(),0);
     const [privateWish] = (await db.query("select id from public.wishes where name='Lan'")).rows;
     assert.equal((await owner.request.post(api+'loi-chuc/',{headers,data:{id:privateWish.id,hidden:false}})).status(),404);

@@ -338,8 +338,7 @@ function buildBridgeScript(
   }
 
   function applyGuest(g){
-    if(!g) return;
-    document.querySelectorAll("[data-guest]").forEach(function(el){ el.textContent = g; });
+    window.__sayhello?.applyGuest?.(g || "");
   }
 
   function classifyText(el){

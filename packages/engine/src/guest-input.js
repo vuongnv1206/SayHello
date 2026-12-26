@@ -12,6 +12,11 @@ const clean = (v, max, { lines = false } = {}) => {
   return [...s.trim()].slice(0, max).join('').trim();
 };
 
+/** @param {unknown} value */
+export function guestDisplayName(value) {
+  return typeof value === 'string' ? clean(value.replace(/\s+/g,' ').replace(/[\ud800-\udfff]/gu,''),60) : '';
+}
+
 const fail = error => ({ ok: false, error });
 
 /**
@@ -22,7 +27,7 @@ const fail = error => ({ ok: false, error });
  */
 export function parseGuestInput(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return fail('Dữ liệu không đúng định dạng');
-  const name = clean(body.name, 60);
+  const name = guestDisplayName(body.name);
   if (!name) return fail('Thiếu tên');
 
   if (body.type === 'wish') {

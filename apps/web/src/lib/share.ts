@@ -1,5 +1,7 @@
 // Link thiệp riêng cho từng khách. Tên nằm trong ?k= (và nhóm trong ?n=) do trình duyệt của khách điền vào thiệp, máy chủ không lưu danh sách này.
 
+import { guestDisplayName } from "@sayhello/engine/guest-input";
+
 export const MAX_SHARE_NAMES = 300;
 
 export type ShareEntry = { name: string; group: string };
@@ -15,9 +17,9 @@ export function parseEntries(text: string): ShareEntry[] {
     const line = rawLine.trim();
     if (!line) continue;
     const parts = line.includes("\t") ? line.split("\t") : line.split(",");
-    const name = (parts[0] || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const name = guestDisplayName(parts[0]);
     if (!name || seen.has(name)) continue;
-    const group = (parts[1] || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    const group = [...guestDisplayName(parts[1])].slice(0, 40).join("");
     seen.add(name);
     out.push({ name, group });
     if (out.length >= MAX_SHARE_NAMES) break;
@@ -32,10 +34,20 @@ export function parseNames(text: string): string[] {
 
 export const guestLink = (origin: string, slug: string, name: string, group = "") => {
   const parts: string[] = [];
-  if (name) parts.push(`k=${encodeURIComponent(name)}`);
+  const recipient = guestDisplayName(name);
+  if (recipient) parts.push(`k=${encodeURIComponent(recipient)}`);
   if (group) parts.push(`n=${encodeURIComponent(group)}`);
   return `${origin}/t/${slug}/${parts.length ? `?${parts.join("&")}` : ""}`;
 };
+
+export const senders = ["Chúng tôi", "Chúng mình", "Chúng con", "Hai gia đình"];
+
+export function personalMessage(name: string, url: string, sender: string, news: boolean) {
+  const recipient = guestDisplayName(name) || (sender === "Chúng mình" ? "bạn" : "quý khách");
+  const intro = news ? "trân trọng báo tin vui đến" : sender === "Chúng mình" ? "mời" : "trân trọng kính mời";
+  const ending = news ? "." : " đến chung vui trong ngày cưới.";
+  return sender + " " + intro + " " + recipient + ending + "\n" + url;
+}
 
 export const inviteMessage = (name: string, link: string) => `Trân trọng kính mời ${name} tới dự lễ cưới của chúng tôi. Thiệp mời: ${link}`;
 
