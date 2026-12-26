@@ -501,6 +501,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/ecardgarden/",
     preview: "/_e/standard-kit/assets/garden-couple.webp",
   },
+  "everafter": {
+    id: "everafter",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("everafter") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["everafter"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/everafter/",
+    preview: "/_e/standard-kit/assets/hero.webp",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",
