@@ -19,7 +19,7 @@ body{font-size:16px;line-height:1.6;overflow-x:clip}
 .ag-wax{position:absolute;bottom:0;left:50%;translate:-50% 50%;width:23%;aspect-ratio:1;display:grid;place-items:center}
 .ag-wax:before,.ag-wax:after{content:"";position:absolute;border-radius:50%}
 .ag-wax:before{inset:6%;border-radius:48% 51% 50% 47%;background:radial-gradient(circle at 46% 39%,#a8465f,#8c3346 55%,#6f2738 56%,#8c3346 61%,#4a1522 69%);box-shadow:0 7px 13px #24060e80,inset 2px 2px 3px #efa1af80}
-.ag-wax:after{inset:-9%;border:1px solid #785a5459;animation:ag-pulse 2s infinite}
+.ag-wax:after{inset:-9%;border:1px solid #785a5459;opacity:0}
 .ag-wax svg{width:75%;position:relative;color:#622133;filter:drop-shadow(0 1px .5px #f2b9c47a)}
 .ss-opening .ag-wax{animation:ag-press .42s cubic-bezier(.35,0,.2,1) forwards}
 .ss-opening .ag-flap{transform:rotateX(-171deg);z-index:1}
@@ -28,7 +28,10 @@ body{font-size:16px;line-height:1.6;overflow-x:clip}
 .ss-opening .ag-stage{opacity:0;transform:translateY(-28px) scale(1.04)}
 .sh-gate.ss-opening{animation:ag-out .4s 3.9s forwards}
 .sh-gate [data-skip]{background:none;border:0;font:14px var(--sh-font-body);color:#67413b}
-@keyframes ag-pulse{from{scale:.8;opacity:.85}to{scale:1.25;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .sh-gate:not(.ss-opening) .ag-wax:after{animation:ag-pulse 2.6s ease-out infinite}
+}
+@keyframes ag-pulse{from{transform:scale(.95);opacity:.6}70%{transform:scale(1.2);opacity:0}to{transform:none;opacity:0}}
 @keyframes ag-press{45%{scale:.89}to{scale:1.12;opacity:0}}
 @keyframes ag-out{to{opacity:0}}
 .sh-scene{padding:0 16px;margin:144px auto;max-width:720px}

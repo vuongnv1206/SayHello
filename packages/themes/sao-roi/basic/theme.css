@@ -59,7 +59,7 @@ body,.sh-gate{background:#050712}
     .sr-letter{animation:sr-in 1.3s cubic-bezier(.22,1,.36,1) .25s backwards;transition:opacity .55s,transform .7s,filter .6s}
     .sr-open{animation:sr-pulse 2.6s ease-in-out infinite}
     .sr-names{animation:sr-glow 5.5s ease-in-out 1.2s infinite}
-    .sr-orbit::before{animation:sr-turn 38s linear infinite}
+    .sr-orbit::before{animation:sr-turn 46s linear infinite}
     .sh-gate.ss-opening{transition:none;animation:sr-out 1.7s ease forwards}
     .ss-opening .sr-letter{animation:none;opacity:0;transform:translateY(-26px) scale(.97);filter:blur(7px)}
   }
@@ -71,4 +71,17 @@ body,.sh-gate{background:#050712}
   .sr-orbit{width:66%;margin-block:16px}
   .sr-orbit figcaption{letter-spacing:.05em;padding:1px 7px}
   #doi-uyen-uong h1{margin:12px 0}
+}
+.sr-orbit{isolation:isolate}
+.sr-orbit::after{content:"";position:absolute;inset:-32%;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,#8b9cf54d,transparent 62%)}
+@keyframes sr-halo{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes sr-photo{0%,100%{box-shadow:0 0 30px #8b9cf54d}50%{box-shadow:0 0 54px #8b9cf580}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .sr-orbit::after{animation:sr-halo 6s ease-in-out infinite}
+  html:not([data-motion=lite],[data-fx=off]) .sr-orbit{animation:sr-photo 5s ease-in-out infinite}
+}
+.sr-constellation{display:block;width:min(68%,220px);margin:34px auto 0;color:#dee6ff;filter:drop-shadow(0 0 4px #96b0ff)}
+@keyframes sr-star{50%{opacity:.35}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .sr-constellation circle:nth-child(odd){animation:sr-star 4.5s ease-in-out infinite}
 }

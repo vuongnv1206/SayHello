@@ -124,20 +124,21 @@ export function renderCouplePortraits(ctx, anh, cls) {
   `;
 }
 
-export function renderEvents(ctx, cls, marker) {
+export function renderEvents(ctx, cls, marker, {hourInTitle=false}={}) {
   const list = ctx.events || [];
   return html`
     <div class="${cls}-events">
       ${list.map((e, index) => {
         const p = parts(e.date);
         const gio = ctx.announce || ctx.kind === 'cam-on' ? '' : gioCua(e.date);
+        const inlineHour = hourInTitle && p ? gio : '';
         const addr = motDong(e.address);
         const href = addr || e.venue || e.coords ? mapUrl({ ...e, label: e.venue }) : '';
         return html`
           <article class="${cls}-card ${cls}-ev ${cls}-r" data-ev="${index}">
             ${marker?.(e,index) || ''}
-            <p class="${cls}-kicker">${e.title || 'Lễ cưới'}</p>
-            ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${gio && cls === 'ed' ? html`<strong class="ed-hour">${gio}</strong>` : gio ? ` · ${gio}` : ''}</p>` : ''}
+            <p class="${cls}-kicker">${e.title || 'Lễ cưới'}${inlineHour ? html` <strong class="${cls}-hour">${inlineHour}</strong>` : ''}</p>
+            ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${inlineHour ? '' : gio && cls === 'ed' ? html`<strong class="ed-hour">${gio}</strong>` : gio ? ` · ${gio}` : ''}</p>` : ''}
             ${e.lunar ? html`<p class="${cls}-ev-lunar">${e.lunar}</p>` : ''}
             ${e.venue ? html`<p class="${cls}-ev-venue">${e.venue}</p>` : ''}
             ${addr ? html`<p class="${cls}-addr">${addr}</p>` : ''}

@@ -29,3 +29,5 @@ p+p,.ss-events,.sh-form,.sh-cd{margin-top:18px}
 .photo-strip-nav button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:none}
 .photo-strip-hint{font-size:14px;margin-top:12px}
 .sh-form .sh-btn{color:var(--sh-accent-ink);background:var(--sh-accent)}
+.ss-kicker:has(>.ss-hour){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;text-align:left}
+.ss-hour{margin-inline-start:auto;font:600 clamp(20px,5cqw,26px)/1.3 var(--sh-font-display);font-variant-numeric:tabular-nums;color:var(--sh-accent)}

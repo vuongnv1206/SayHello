@@ -34,3 +34,7 @@ Mã công khai `wild-stems`. Hạng kỹ thuật tạm `basic`; dùng chung nề
 ## Hoàn thiện chủ đề hoa (25/12/2026)
 
 Đã hoàn thiện thành chủ đề hoa hoàn chỉnh của SayHello: bổ sung cảnh tùy chọn `chuong-trinh` (lịch trình tiệc tối, lưu ý, bảng màu mận – xô thơm), `loi-nhan` khung kép vải lanh, `deadline`, `contacts`, cùng câu chuyện 4 mốc riêng. Dữ liệu trống trên thiệp thật tự ẩn và chặn lọt demo. Giữ `#anh-doi` tách khỏi họa tiết SVG.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M22](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411). Đối chiếu Preview 76411 trong iframe composition. Giữ hoa bao viền, dùng cành lá nối các mốc chuyện và nền lanh cho phiếu hồi âm. Ở 320 px có khung xem trước nhưng lần lấy mẫu chưa ghi được animation trong iframe. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

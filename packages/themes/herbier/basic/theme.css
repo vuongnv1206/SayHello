@@ -1,4 +1,5 @@
 @import "../../../standard-kit/src/season-scenes.css";
+@import "../../../standard-kit/src/scroll-entry.css";
 :root{
   --sh-bg:#f7f4e9;--sh-ink:#263c2c;--sh-surface:#fffef8;--sh-muted:#57644f;--sh-accent:#4c6045;
   --sh-soft:#4c60454d;--sh-panel:#fffef8;--sh-radius:0;
@@ -69,3 +70,19 @@ h2,h3{font-weight:400}
   .hb-plate:has(> .hb-sprig) .hb-note{top:-48px}
   .hb-page nav{margin-top:54px}
 }
+/* Các buổi lễ nằm trên cùng một trục, như nhãn tiêu bản ở bìa. */
+#su-kien,#rsvp h2{text-align:left}
+#su-kien .ss-events{border-left:1px solid var(--sh-accent);margin-left:6px}
+#su-kien .ss-ev{position:relative;border:0;margin:0;padding:0 0 0 clamp(18px,5cqw,34px)}
+#su-kien .ss-ev+.ss-ev{padding-top:36px}
+#su-kien .ss-kicker{font:500 clamp(26px,6cqw,36px)/1.15 var(--sh-font-display)}
+#su-kien .ss-kicker::before{content:"";position:absolute;left:-5px;margin-top:.4em;width:10px;height:10px;border-radius:100% 0;background:var(--sh-accent)}
+#su-kien .ss-ev-time{margin:8px 0 0;font-style:italic}
+#su-kien .ss-addr{margin-top:3px}
+#su-kien .ss-link{padding-inline:0;margin-right:18px}
+#rsvp .sh-form{border:0;border-top:1px solid var(--sh-accent);background:transparent}
+.sh-scene.entry-start{--entry-from:none;--entry-time:.8s}
+html:not([data-motion=lite],[data-fx=off]) .sh-scene.entry-live{transition-timing-function:ease}
+#chuyen article{padding:22px 0;border:0;border-top:1px solid var(--sh-soft);background:transparent;text-align:left;margin:0}
+#chuyen time{font-style:italic;color:var(--sh-accent)}
+#chuyen h3{margin:8px 0 12px}

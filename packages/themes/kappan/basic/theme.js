@@ -1,4 +1,5 @@
 import {html,parts} from '@sayhello/engine';
+import {revealSectionsOnce} from '../../../standard-kit/src/scroll-entry.js';
 import {seasonTheme,pictures} from '../../../standard-kit/src/season-scenes.js';
 
 const mark=()=>html`<span class="kp-divider" aria-hidden="true"></span>`;
@@ -21,9 +22,9 @@ function hero(c){
 export default seasonTheme({
   id:'kappan',name:'Kappan',tagline:'Hai tên in so le trên nền giấy ngà, ngăn ngày cưới bằng một nét mực.',
   fonts:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Spectral:wght@400;500&display=swap',
-  colors:['#f5f0e8','#5c4a2e','#1a1814'],hero,mark,
+  colors:['#f5f0e8','#5c4a2e','#1a1814'],hero,mark,autoReveal:false,hourInTitle:true,
   sections:s=>[
-    {...s.invite,render(c){
+    {...s.invite,mount:revealSectionsOnce,render(c){
       const {hero}=pictures(c);
       return html`${hero?html`<img class="kp-photo" alt="${c.names.pair}" src="${hero}">`:''}${s.invite.render(c)}`;
     }},

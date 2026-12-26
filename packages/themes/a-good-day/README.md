@@ -9,3 +9,7 @@ Mã công khai `a-good-day` · Standard · [Mẫu gốc](https://saranghada.com/
 [đo] Chromium 320 × 568, 390 × 844, 1440 × 900. So lúc chờ, sau chạm 440, 1050, 1900, 3350 và 6200 ms rồi cuộn đến kết. Phong bì 282 × 184, 343 × 225, 640 × 419. Ảnh đầu cao 700, 844, 900 px. Ở desktop nửa phải bắt đầu tại x=720. Bản có nhiều lễ và tên dài tự giãn. Chưa thử điện thoại thật, Safari iOS, Zalo hoặc gửi biểu mẫu. Chưa duyệt ⑥.
 
 [đo] Sau sửa ở 390 px, lời mời bắt đầu y=916, hai chân dung y=1361, đếm ngược y=1774 như nguồn. Dòng tên bắt đầu y=658/796/831 ở ba khổ. Lối tắt đặt phía trên tránh che tên. Đã thử lịch qua tháng sau và quay lại, thông tin nhanh, album và phím điều hướng, tắt ✦, lite. Kiểm thử dữ liệu khách 0/1/3/8/15 ảnh.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu T01](https://saranghada.com/th/templates/a-good-day/sample/). So dấu sáp và nhịp mở phong thư. Vòng nhắc mở đổi từ 2 thành 2,6 giây ease-out, phóng 0,95 → 1,2 rồi tắt ở 70%. Giữ ảnh và lời cảm ơn của đôi ở cuối. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

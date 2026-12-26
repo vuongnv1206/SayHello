@@ -7,3 +7,7 @@ Mã công khai `omniweb`. Standard tạm thời. [Nguồn](https://app.wedding.o
 Ảnh demo dùng tranh của dự án thay cho ảnh thương mại của nguồn. Tăng tương phản vùng tên, bổ sung nút dừng và dải vuốt tĩnh khi giảm chuyển động. Chưa thử máy thật, Zalo và gửi phản hồi thật.
 
 [đo] Chromium 320, 390, 1440 px. Từng cỡ đã thử dữ liệu mẫu, không ảnh ở lite và tên dài kèm giảm chuyển động. Không tràn ngang, mở được thông tin nhanh và phóng ảnh album. Chu kỳ ảnh đo được là 28 giây. Đã thử chạm khi ảnh di chuyển và khi dừng. Trên điện thoại, dịch chữ xuống để giữ rõ hai khuôn mặt.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu J07](https://app.wedding.omniweb.jp/designs/japanese). So dây kết, tiêu đề, dải ảnh và chu kỳ 28 giây. Nâng điểm neo ảnh bìa theo chiều dọc để giữ khuôn mặt trên màn rộng. Mức cắt vẫn phụ thuộc tỷ lệ ảnh khách. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

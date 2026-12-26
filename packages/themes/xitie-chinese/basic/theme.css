@@ -67,3 +67,11 @@ h2{font-size:clamp(34px,7vw,46px);font-weight:400}
 @media(prefers-reduced-motion:reduce){
   .sh-gate *{transition:none!important}
 }
+#su-kien .ss-events{background:linear-gradient(110deg,#611023,#8d182c 52%,#681321);color:#fff3dc;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;padding:10px;outline:1px solid #e4c193;outline-offset:-6px}
+#su-kien .ss-ev{border:0;border-radius:0;background:transparent;padding:28px 14px 16px;margin:0;box-shadow:inset 0 0 0 1px #dfb89066}
+#su-kien .ss-kicker{font:400 32px/1.3 SenScript,Season,serif;color:#ffe1a5}
+#su-kien .ss-link{color:#ffebc8}
+#su-kien .ss-ev-time,#su-kien .ss-addr{margin-top:6px}
+#rsvp .sh-form{border-radius:0;outline:1px solid var(--sh-soft);outline-offset:5px;border-block:3px double var(--sh-accent)}
+#chuyen article{background:transparent;border:0;border-bottom:1px solid var(--sh-soft);border-radius:0}
+#chuyen time{display:inline-block;padding:4px 12px;background:var(--sh-accent);color:var(--sh-surface)}

@@ -4,7 +4,16 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
-**Kho và quy trình.** [Tra theo nhu cầu](san-xuat/KHO.md) từ Admin hoặc `npm run ideas -- "ít ảnh"`. Đã rà cấu trúc 64 ID demo trong 58 thư mục, gồm biến thể ngoài bảng sản xuất. Chromium cục bộ ở 320/390/1440 px với `open=1&tier=lite` và giảm chuyển động, chặn mạng ngoài, không thấy tràn ngang cấp trang hay lỗi JS. Đã xem ảnh thu nhỏ vùng lịch và hồi âm ở 390 px khi cảnh hiện trực tiếp, ghi [nhóm dùng chung bố cục](san-xuat/KHO.md#khi-phần-thân-dễ-lặp). Chưa so lại từng nguồn, chuyển động hoặc duyệt mỹ thuật trong lượt này. I01 vẫn là thử nghiệm riêng.
+### Rà 28 mẫu
+
+Đã kiểm tra các URL theo [bảng sản xuất](#mốc-sản-xuất) bằng Source Inspector và Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Đối chiếu ảnh và hành vi trên bản thường. Với Paperless Post vào Preview, với Harebiyori xem phần thiệp trong trình biên tập. Các lần cuộn và ảnh chụp ở vị trí tương đối dùng để tìm sai khác, không phải so khớp từng khung. Bản Việt dùng tài nguyên cục bộ, chặn tải ngoài trong lượt tự động. Xem ghi chú từng README về phần giữ và phần sửa.
+
+- Chỉnh chuyển động hoặc bố cục M09, M10, M11, M12, M16, M18, M19, M20, M22, J02, J03, J04, J07, T01, T11, T12. Kiểm lại bản Việt với tên dài và thiếu dữ liệu. Các quyết định riêng về M03, M09, M10 vẫn được giữ.
+- M01 và M05 có chờ tải nguồn quá hạn, đã kiểm lại trang trong lượt riêng. Chưa xác nhận toàn bộ media nhúng, thao tác kéo, GPU thật, Safari iOS, Zalo và gửi biểu mẫu thật. Giữ mốc duyệt như cũ.
+
+### Kho và quy trình
+
+[Tra theo nhu cầu](san-xuat/KHO.md) từ Admin hoặc `npm run ideas -- "ít ảnh"`. Đã rà cấu trúc 64 ID demo trong 58 thư mục, gồm biến thể ngoài bảng sản xuất. Chromium cục bộ ở 320/390/1440 px với `open=1&tier=lite` và giảm chuyển động, chặn mạng ngoài, không thấy tràn ngang cấp trang hay lỗi JS. Đã xem ảnh thu nhỏ vùng lịch và hồi âm ở 390 px khi cảnh hiện trực tiếp, ghi [nhóm dùng chung bố cục](san-xuat/KHO.md#khi-phần-thân-dễ-lặp). Chưa so lại từng nguồn, chuyển động hoặc duyệt mỹ thuật trong lượt này. I01 vẫn là thử nghiệm riêng.
 
 **[Bảng sản xuất](#mốc-sản-xuất)** · 28/28 mẫu đang giữ đã có mã (20 M, 4 J, 4 T). M23 đã gỡ. I01 có bản thử riêng. I02 đã tích hợp vào M19. Mốc tiếp theo là thử Safari iOS, Zalo và luồng RSVP thật trước khi xin duyệt. Các lượt đối chiếu dưới đây chưa thay thế việc thử trên máy thật và duyệt phát hành.
 

@@ -16,3 +16,7 @@ Standard tạm thời. Mã công khai `lanna`. [Nguồn](https://ecard.in.th/lan
 [đo] Chromium 320 × 568, 390 × 844, 1440 × 900. Ở 390 px bìa 820 px, khối tên 50,7 px, hai thẻ và phần gia đình 1401 px so với 1402 px nguồn, chuyện 900 px so với 905 px. Desktop bìa 900 px, tên 99,2 px, đếm ngược 308 px, lịch 1185 px, trang phục 560 px. So từng phần khi cuộn, thử menu, đường dẫn nội bộ, hộp nhanh, mở ảnh, phím mũi tên, Escape, ✦ và bản nhẹ. Kiểm dữ liệu khách với 0/1/3/8/15 ảnh.
 
 [Khác biệt] Tranh và nền dệt từ kho hoặc dựng riêng. Thiếu dữ liệu thì thu gọn. Không lấy nhạc, video, QR hay thông tin tài khoản của cặp đôi nguồn. Bản demo không có video, thẻ quà hoặc nhạc. Dùng biểu mẫu SayHello cho hồi âm và lưu bút văn bản, không có tải ảnh lời chúc của nguồn. Chưa thử thiết bị thật, gửi biểu mẫu hoặc mở ứng dụng bản đồ ngoài. Chờ chủ dự án duyệt.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M05](https://ecard.in.th/lanna). Kiểm bố cục ảnh tràn, menu, dải lịch và album. Nguồn có CSS hover cho timeline-card nhưng không thấy phần tử tương ứng ở biến thể này. Inspector quá hạn load ba khổ, lượt riêng cuộn tới kết, chưa kiểm media nhúng. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

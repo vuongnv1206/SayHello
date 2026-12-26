@@ -93,11 +93,19 @@ function grid(c){
     ${pictures(c).album.map(({src,caption},i)=>html`<figure><img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy">${caption?html`<figcaption>${caption}</figcaption>`:''}</figure>`)}
   </div>`;
 }
+// Hai nhóm sao gặp nhau ở giữa trang, tách khỏi ảnh cảm ơn.
+function constellation(){
+  const stars=[[10,48],[34,22],[56,32],[73,10],[89,38],[111,38],[127,10],[144,32],[166,22],[190,48]];
+  return html`<svg class="sr-constellation" viewBox="0 0 200 60" aria-hidden="true">
+    <polyline points="${stars.map(pair=>pair.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+    ${stars.map(([x,y],i)=>html`<circle cx="${x}" cy="${y}" r="${i%3?1.4:2.2}" fill="currentColor"/>`)}
+  </svg>`;
+}
 function closing(c){
   const {thanks}=pictures(c);
   return html`${seam()}<h2>Cảm ơn bạn</h2>
     ${thanks?html`<img class="ss-end" src="${thanks}" alt="${c.names.pair}" loading="lazy">`:''}
-    <p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã đến chung vui và cùng chúng mình ghi dấu ngày này.')}</p>${names(c)}`;
+    <p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã đến chung vui và cùng chúng mình ghi dấu ngày này.')}</p>${constellation()}${names(c)}`;
 }
 export default seasonTheme({
   id:'sao-roi',name:'Sao Rơi Đúng Hẹn',tagline:'Tên đôi mình tan thành bụi sao dưới vòm trời xanh thẫm.',

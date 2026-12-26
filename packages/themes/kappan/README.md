@@ -7,3 +7,7 @@ Mã công khai `kappan`. Standard tạm thời. [Harebiyori](https://harebiyori.
 Bản Việt giữ bìa chữ và thêm ảnh khách ở lời mời, ẩn ảnh khi thiếu. Ngày theo thứ tự Việt Nam, các nhãn từ 13 px, có lối tắt và album. Chưa thử máy thật, Zalo và gửi phản hồi thật.
 
 [đo] Chromium 320, 390, 1440 px. Từng cỡ đã thử dữ liệu mẫu, không ảnh ở lite và tên dài kèm giảm chuyển động. Không tràn ngang, mở được thông tin nhanh và phóng ảnh album. Đã đo hai tên bắt đầu in tại 500 và 1.000 ms, đường kẻ tại 1.250 ms. Nhãn đầu ở 320 px gọn một dòng cao 21 px.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu J04](https://harebiyori.jp/invitation/edit?template=kappan). So chữ so le và đường kẻ. Thân đi từ 28 px trong 700 ms, kẻ nét 700 ms, tiêu đề ép mực 600 ms sau 280 ms. Giờ đặt bên tên buổi, chỉ đường cùng khối với địa chỉ. Số thứ tự đánh theo buổi của khách. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

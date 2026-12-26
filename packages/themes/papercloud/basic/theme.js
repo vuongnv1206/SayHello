@@ -1,4 +1,5 @@
 import {html,parts} from '@sayhello/engine';
+import {revealSectionsOnce} from '../../../standard-kit/src/scroll-entry.js';
 import {seasonTheme,pictures} from '../../../standard-kit/src/season-scenes.js';
 
 function mark(){
@@ -29,6 +30,6 @@ function hero(c){
 export default seasonTheme({
   id:'papercloud',name:'Papercloud',tagline:'Nếp giấy xanh nhạt mở chéo sau tên đôi mình và tấm ảnh sát mép.',
   fonts:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Spectral:wght@400;500&display=swap',
-  colors:['#f1f6f7','#294c55','#233e46'],hero,mark,
-  sections:s=>[s.invite,s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end]
+  colors:['#f1f6f7','#294c55','#233e46'],hero,mark,autoReveal:false,hourInTitle:true,
+  sections:s=>[{...s.invite,mount:revealSectionsOnce},s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end]
 });

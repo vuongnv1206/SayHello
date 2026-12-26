@@ -63,3 +63,7 @@ Trang nguồn chọn nội dung khác nhau giữa các lượt. Dùng case 2 đ�
 - Màn hình 320 × 568, 390 × 844 và 1440 × 900. Kiểm tra khung ảnh không tràn ngang, tên dài không ảnh, thước sáu năm, mở ảnh, mở thư và đóng dấu.
 - Đã thử lite, giảm chuyển động và công tắc hiệu ứng. Bìa mở trực tiếp khi tắt hiệu ứng. Các mục vẫn đọc được khi không có chuyển động.
 - Đã kiểm tra API xem thử và FormData thiệp giấy không gửi thật. Thử 0/1/3/8/15 ảnh trong kiểm thử hợp đồng. Cần kiểm tra tài khoản lưu thật, ảnh khách có chủ thể sát mép, Safari, Zalo và máy yếu trước phát hành.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M01](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). Giữ bìa tạp chí, nhịp chữ 700–900 ms và ảnh phóng 14 giây. Đã xem phần vé cuối trang. Inspector quá hạn load ở 1440 px, lượt chạy riêng cuộn được đến kết. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

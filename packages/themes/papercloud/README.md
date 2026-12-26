@@ -7,3 +7,7 @@ Mã công khai `papercloud`. Standard tạm thời. [Harebiyori](https://harebiy
 Bản Việt dựng nếp giấy bằng CSS vì chưa có quyền phân phối ảnh nền gốc, dùng ngày/tháng và giờ địa phương, nhãn từ 13 px. Giữ ảnh tách khỏi giấy. Chưa thử máy thật, Zalo và gửi phản hồi thật.
 
 [đo] Chromium 320, 390, 1440 px. Từng cỡ đã thử dữ liệu mẫu, không ảnh ở lite và tên dài kèm giảm chuyển động. Không tràn ngang, mở được thông tin nhanh và phóng ảnh album. Đã kiểm tra riêng khổ giấy mở rộng khi không có ảnh và hàng ngày giờ phía trên nút nổi ở 320 × 568.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu J03](https://harebiyori.jp/invitation/edit?template=papercloud). So nếp gấp 1,6 giây và nhịp ảnh sau 350 ms. Chỉnh dòng cuối 850 ms, thân mờ hiện 800 ms, nâng điểm neo ảnh. Lịch và lời nhắn dùng góc giấy gấp, giờ cạnh tên lễ. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

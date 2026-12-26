@@ -36,3 +36,7 @@ Mã công khai `hiyori-b`. Hạng Standard. Chủ dự án đã chốt bản ch�
 - Bản Việt bổ sung album tám ảnh theo nhịp khung giấy lệch hàng. Chạm xem ảnh gốc qua engine. Ảnh bìa hoặc ảnh kết đã dùng được lọc khỏi album. Khi album trống thì bỏ cảnh.
 - Hồi âm dùng một biểu mẫu trong hộp thoại, giữ nội dung khi đổi lựa chọn. Chỉ đường mở bên ngoài. Vẫn đọc được mục trang phục từ dữ liệu cũ. Không thêm trải nghiệm ký tên.
 - Cần kiểm Safari, Zalo, ảnh và lưu thiệp bằng tài khoản thật trước phát hành. [Kho kỹ thuật](../../../docs/san-xuat/KHO.md)
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M02](https://wedding.knittinghiyori.com/b/). Giữ cửa giấy, lời nhắc 2,4 giây và cành đung đưa 7 giây. Giữ ảnh đôi thay cho minh họa trong khung hoa, kiểm lại cảnh địa điểm và lời kết. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

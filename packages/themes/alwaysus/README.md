@@ -23,3 +23,7 @@ Sau lời mời là chân dung, đếm ngược, lịch đổi tháng, ảnh d�
 [nguồn] CSS anim-text và anim-photo dùng 1 giây với cubic-bezier(.22,1,.36,1), anim-item 700 ms. Chữ đi lên 25 px từ độ nhòe 3 px. Ảnh phóng từ 97%, cột sau lệch 80 ms. Tắt hiệu ứng để xem ngay.
 
 [đo] Sửa album từ 3:4 thành 2:3 với lề 16 px và khe 12 px. Kích thước từng ô sau sửa khớp nguồn ở ba khổ lần lượt 138 × 207, 173 × 260 và 338 × 507 px. Ảnh kết phủ chiều ngang, cao 600 px. Ở 390 px, đường kẻ trên Forever Love nằm cách đầu ảnh khoảng 347 px.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu T03](https://saranghada.com/th/templates/always-us/sample/). So hai lớp ảnh lần lượt 2,4 và 2 giây, chuyển mờ 400 ms, lịch và phiếu trả lời hai biểu tượng. Giữ ảnh kết mờ theo màu giấy. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

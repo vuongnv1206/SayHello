@@ -16,3 +16,7 @@ Standard tạm thời. Mã công khai `hiyori-a`. [Nguồn](https://wedding.knit
 [đo] So trước chạm, 1100, 2300 và 4800 ms, sau đó cuộn qua các phần. Khung đầu nguồn và Việt cao lần lượt 589/589, 690/689, 812/810 px. Không tràn trang ở ba khổ. Kiểm tra chuyển ảnh bằng vuốt mô phỏng và nút, mở lớn, Escape, đổi màu, ✦, mở thẳng, lite và reduced motion. Kiểm thử dữ liệu 0/1/3/8/15 ảnh, mỗi đường dẫn khách xuất hiện một lần. Khi chỉ có album, ảnh đầu dùng làm ảnh chính.
 
 [Khác nguồn] Hoa, huy hiệu và nhà vẽ riêng, màu chữ đậm hơn để đọc rõ. Ảnh thật theo dữ liệu, ảnh ngang giữ trọn trong vòm. Demo dùng tranh có sẵn của dự án. Bảng màu thu gọn trên màn nhỏ để tránh lối tắt. Story tiếng Việt dài hơn, hai địa điểm, RSVP trực tiếp và lưu bút làm thay đổi chiều cao. Ảnh kết hiện giữa hai nhánh hoa nếu đã chọn. Chưa thử Safari iOS/Zalo máy thật hoặc gửi RSVP thật. Chờ chủ dự án duyệt.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M04](https://wedding.knittinghiyori.com/a/?photo). Đối chiếu phong bì, nhịp nổi 3,2 giây, nhắc 2 giây và hai lớp trôi 26/34 giây. Giữ vòm ảnh thay được và nhịp hoa ở lời cảm ơn. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

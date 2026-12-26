@@ -17,3 +17,7 @@ Standard tạm thời. Mã công khai `jardim`. [Nguồn](https://amorei.com.br/
 [đo] Chromium 320 × 568, 390 × 844 và 1440 × 900. Thẻ hai bản lần lượt 280 × 350, 350 × 438 và 575 × 712 px theo khung bao. Ở 390 px dòng tên bắt đầu tại y=554, thông tin lễ tại y=657, thanh hồi âm tại y=727 cao 117 px. Tên tiếng Việt dài hơn nên điều chỉnh cỡ và cho phép xuống dòng. Các lối tắt bổ sung tăng chiều dài trang 56 px ở 390 px.
 
 [đo] Thử bỏ qua, xem lại, tải lịch, liên kết chỉ đường, mở hồi âm, bản nhẹ và ảnh khách 0/1/3/8/15. Ảnh minh họa trong kho chỉ dành cho demo. Chưa thử gửi dữ liệu thật, chuyển sang ứng dụng bản đồ hoặc kiểm trên Safari iOS và Zalo thật. Chưa duyệt ⑥.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M06](https://amorei.com.br/exemplo-de-convite/jardim). So hai góc hoa, nếp cong của ảnh và nút phản hồi. Desktop giữ thiệp ngắn trong một màn, bản hẹp cuộn được tới cuối. Chưa đo từng quỹ đạo cành. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

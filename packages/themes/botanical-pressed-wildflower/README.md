@@ -63,3 +63,7 @@ Chrome ở 320 × 568, 390 × 844 và 1440 × 900. Đã thử phát lại, mở 
 ## Hoàn thiện chủ đề hoa (25/12/2026)
 
 Đã hoàn thiện thành chủ đề hoa hoàn chỉnh của SayHello: bổ sung cảnh tùy chọn `chuong-trinh` (lịch trình tiệc, lưu ý, bảng màu lá ép), `loi-nhan` căn trái kiểu trang tiêu bản, `deadline`, `contacts` và câu chuyện 4 mốc riêng sắc lá xám `#66745c`. Dữ liệu trống trên thiệp thật tự ẩn và chặn lọt demo. Giữ `#anh-doi` tách khỏi họa tiết SVG.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M21](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839). Đối chiếu thẻ hoa ép trong iframe composition của Preview 48839 với thiệp mở. Giữ phần mở rộng bằng giấy can và lịch riêng. Khung Preview thấp hơn trang thật, chưa đo lại từng nếp gấp. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

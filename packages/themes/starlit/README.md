@@ -57,3 +57,7 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 [đo] Tạo bản nháp qua API cục bộ, đăng nhập thử, dùng trình tạo tải 10 PNG thử khác nhau, dọc và ngang. Đổi ảnh đôi từ 1 sang 2 và ảnh kết từ 10 sang 9, bấm Lưu thay đổi, đổi mẫu rồi quay lại và tải lại. Kiểm tra mã ảnh, thứ tự, hai vị trí đã lưu và đủ 10 mã trong bản xem thử. Không dùng dữ liệu khách thật. Safari iOS và Zalo thật chưa thử.
 
 [đo] Kiểm tiếp ở phiên khách riêng trên Next.js với cơ sở dữ liệu tạm. Phát hiện ảnh kết bị album nhận trước dù đã lưu đúng vai trò. Đã ưu tiên bìa và kết khi khử trùng, thêm kiểm thử hồi quy. Chạy lại từ trình tạo, mở trang khách ở 390 px, kiểm giải mã ảnh, đúng ảnh 2 ở đầu và 9 ở cuối, đủ 10 ảnh, có địa điểm. URL ảnh thử trả 404 trước công khai và sau chuyển về riêng tư. Tất cả thay đổi trạng thái nằm trong môi trường thử cục bộ.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M08](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). Giữ case 10. Nhịp sao thở 3,2 giây, khung ảnh nổi 7 giây, sao lấp lánh 9 giây. Đã đối chiếu từ màn sao tới lời nhắn trên nền tối. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

@@ -38,3 +38,8 @@ export function scrollEntry(c,selector,{offset=60,once=false}={}){
   }
   c.on('motion',sync);c.on('effects',sync);sync();
 }
+
+// Mount once per invitation. CSS defines how each theme enters.
+export function revealSectionsOnce(_el,c){
+  scrollEntry(c,'.sh-scene:not(#doi-uyen-uong)',{once:true,offset:0});
+}

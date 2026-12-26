@@ -9,3 +9,7 @@ Bản Việt dùng SVG và CSS tự dựng, ảnh demo sẵn có, không tái ph
 Giữ nền giấy sọc dọc và mép cuộn trơn để mắt dừng ở tên đôi uyên ương. Viền vàng đôi khiến ngọn bút chạm khung. Ở 390 × 844, giảm đệm đầu từ 54 xuống 28 px để chừa khoảng cho nút thông tin nhanh.
 
 Đã thử Chromium 320, 390, 1440 px với tài nguyên ngoài bị chặn, tên khách dài ở 320, mở thường, mở thẳng, bỏ qua ở lite kèm giảm chuyển động. Đã mở thông tin nhanh, hỏi đáp và phóng ảnh ở 390 px. Chưa thử máy thật, Zalo và gửi phản hồi thật.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M12](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc). So nét bút 700 ms sau 550 ms, bút đung đưa 3,6 giây. Gộp địa điểm trên một cuộn giấy với hai thanh chặn, tiếp tục chất giấy vào phiếu hồi âm. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

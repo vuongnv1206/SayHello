@@ -29,13 +29,13 @@ export function portraits(c,seam,cls){
   }
   return html`${seam()}<h2>Đôi uyên ương</h2>${renderCouplePortraits(c,people,cls)}`;
 }
-export function scenes(mark){
+export function scenes(mark,{hourInTitle=false}={}){
   return {
     invite:{id:'loi-moi',label:'Lời mời',render:c=>html`${mark()}<h2>Trân trọng kính mời<br>${c.guest()}</h2>
       <p>${br(c.texts.letter||'Mời bạn đến chung vui cùng hai gia đình trong ngày chúng mình thành hôn.')}</p>
       <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p>${renderFamilies(c,'ss')}`},
     day:{id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>!!c.main?.date,render:c=>html`${mark()}<h2>Ngày chung đôi</h2>${calendar(c,{date:c.main.date})}${c.has('countdown')?countdown(c):''}`},
-    events:{id:'su-kien',label:'Địa điểm',provides:['when','where','map'],render:c=>html`${mark()}<h2>Lịch cưới</h2>${renderEvents(c,'ss')}`},
+    events:{id:'su-kien',label:'Địa điểm',provides:['when','where','map'],render:c=>html`${mark()}<h2>Lịch cưới</h2>${renderEvents(c,'ss',undefined,{hourInTitle})}`},
     details:{id:'luu-y',label:'Lưu ý',when:hasGuestDetails,render:guestDetails},
     story:{id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.story.length>0,render:c=>html`${mark()}<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article><time>${s.date}</time><h3>${s.title}</h3><p>${br(s.text)}</p></article>`)}`},
     album:{id:'album',label:'Ảnh cưới',provides:['album'],when:c=>pictures(c).album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div data-album-layout="editorial">${photoStrip(pictures(c).album)}</div>`,mount:mountPhotoStrip},
@@ -65,7 +65,7 @@ export function openScene(el,c,ms){
 }
 
 // The theme supplies the artwork, opening and reading order. Keep the data contract here.
-export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mark,step=90,autoReveal=true}){
+export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mark,step=90,autoReveal=true,hourInTitle=false}){
   const [paper,accent,ink]=colors;
   return defineTheme({
     id,name,tagline,fonts,version:'1.0.0',tier:'basic',layout:'scroll',category:'hien-dai',
@@ -82,7 +82,7 @@ export function seasonTheme({id,name,tagline,colors,fonts,hero,gate,sections,mar
       }}]:[]),
       {id:'doi-uyen-uong',label:'Ngày cưới',render:hero,
         motion:{standard(el,c){if(autoReveal)reveal(c,'#chuyen article,.ss-end,#cam-on h2',{step})}}},
-      ...sections(scenes(mark)),
+      ...sections(scenes(mark,{hourInTitle})),
     ],
   });
 }

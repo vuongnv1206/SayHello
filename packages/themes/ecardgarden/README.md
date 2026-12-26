@@ -29,3 +29,7 @@ Thanh điều hướng lấy các phần có dữ liệu. Ba thẻ dẫn đến 
 [đo] Tại 390 và 1440 px, so đầu, giữa, cuối và cuộn ngược trong Chromium. Schedule từ scale .6 và y 100 px lên 1 và 0 trong 900 ms. Gallery cùng chuyển động, trễ 0/100/200/300 ms. Our Love Story trượt xen kẽ từ x ±100 px trên desktop, chuyển sang y 24 px dưới 768 px, trễ 0/100/200 ms theo nhóm ba. Huy hiệu phóng trễ hơn thẻ 100 ms. Khi ra khỏi khung và cuộn lại, các thẻ chạy lại. Vị trí giữa hai lần đo có chênh lệch do thời điểm lấy mẫu và lịch xử lý cuộn.
 
 [đo] Rê chuột ở 1440 px, thẻ lịch trình nâng 6 px, gạch trên rộng hết thẻ, đồng hồ phóng 1,14 lần. Thẻ truyện nâng 3 px. Tắt hiệu ứng loại trạng thái ẩn ở cả 320, 390 và 1440 px. Ảnh mốc truyện từ dữ liệu riêng, thiếu ảnh chỉ hiện chữ.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu T11](https://ecard.in.th/botanical). Đối chiếu nhánh AOS, vòm và cuộn ngược. Bổ sung nhịp 3,2 giây cho nhành lá chia cảnh, phóng 1,16 và nghiêng −6°. Kiểm hover lịch trình trên desktop. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

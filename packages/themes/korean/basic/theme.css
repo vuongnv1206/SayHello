@@ -224,3 +224,8 @@ html:has(.sh-form :is(input,textarea):focus) .kr-quick{visibility:hidden}
  .kr-guide{opacity:1}
 }
 :is([data-motion=lite],[data-fx=off]) .sh-gate *{animation:none!important;transition:none!important}
+.kr-stamp:not(.is-holding,.is-done) .kr-wax::after{content:"";position:absolute;inset:-12%;border:1px solid #875347aa;border-radius:50%;pointer-events:none}
+@keyframes kr-ring{0%,100%{scale:1}50%{scale:1.09}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .kr-stamp:not(.is-holding,.is-done) .kr-wax::after{animation:kr-ring 2.6s ease-in-out infinite}
+}

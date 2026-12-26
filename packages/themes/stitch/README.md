@@ -102,3 +102,7 @@ Mã công khai `stitch`. [Kiểu trình bày](basic/theme.css).
 ## Kiểm chứng chuyển cấu trúc · 24/12/2026
 
 Chrome desktop, chế độ lite và giảm chuyển động. Ảnh màn hình đầu ở 320, 390 và 1440 px khớp trước và sau chuyển. Chưa xác minh thiết bị thật hoặc chuyển động đầy đủ. [Phạm vi kiểm thử chung](../../../docs/STATUS.md).
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M13](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). So đường thêu, thao tác chạm mở, ảnh đóng khung và nhãn thêu ở kết. Giữ chữ Việt và cách cá nhân hóa sẵn có. Lượt này chưa đo lại thao tác kéo dở. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

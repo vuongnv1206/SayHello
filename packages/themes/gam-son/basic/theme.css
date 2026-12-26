@@ -57,3 +57,9 @@
   html:not([data-motion=lite],[data-fx=off]) .gs-clasp{animation:gs-pulse 2.6s ease-in-out infinite}
   .ss-opening .gs-hoop{transform:rotate(-7deg) scale(.86);opacity:.25;transition:transform .7s cubic-bezier(.5,0,.9,.4),opacity .7s ease}
 }
+@keyframes gs-tassel{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .gs-frame::before,
+  html:not([data-motion=lite],[data-fx=off]) .gs-frame::after{transform-origin:50% 0;animation:gs-tassel 3.4s ease-in-out infinite}
+  html:not([data-motion=lite],[data-fx=off]) .gs-frame::after{animation-delay:.6s}
+}

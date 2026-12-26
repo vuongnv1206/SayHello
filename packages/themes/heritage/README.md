@@ -71,3 +71,7 @@ Mã công khai `heritage`. [Kiểu trình bày](basic/theme.css).
 ## Kiểm chứng chuyển cấu trúc · 24/12/2026
 
 Chrome desktop, chế độ lite và giảm chuyển động. Ảnh màn hình đầu ở 320, 390 và 1440 px khớp trước và sau chuyển. Chưa xác minh thiết bị thật hoặc chuyển động đầy đủ. [Phạm vi kiểm thử chung](../../../docs/STATUS.md).
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M03](https://weddingsbyuzair.pk/invitations/demo/heritage/). Giữ cửa xanh ngọc theo lựa chọn riêng. Đối chiếu nhịp gõ 2,4 giây, mở bản lề và nét vẽ cuối trang. Khung ảnh sau cửa khác bản thư màu kem của nguồn. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

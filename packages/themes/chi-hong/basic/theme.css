@@ -55,3 +55,9 @@ h1 .ch-pair{font-size:32px}
   }
 }
 html[data-fx=off] .gs-rise{animation:none}
+#su-kien .ss-events{margin-left:9px;border-left:1px solid var(--sh-accent)}
+#su-kien .ss-ev{position:relative;background:transparent;margin:0;padding:8px 0 8px 22px;text-align:left;border:0;outline:0}
+#su-kien .ss-ev+.ss-ev{padding-top:30px}
+#su-kien .ss-kicker::before{content:"";position:absolute;left:-6px;margin-top:5px;width:11px;height:11px;background:var(--sh-bg);border:2px solid var(--sh-accent);border-radius:50%;box-shadow:0 0 0 3px var(--sh-bg)}
+#su-kien .ss-link{padding-left:0}
+#rsvp .sh-form{background:transparent;border:0;outline:0;border-top:1px solid var(--sh-accent);border-radius:0;padding-inline:0}

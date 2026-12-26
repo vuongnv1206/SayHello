@@ -32,3 +32,12 @@
 .theme-wild-stems .bf-hero-wrap img{border-color:#59475f2e;background:#fffdfb}
 .theme-wild-stems .bf-memory{border-top-color:#59475f2a}
 .theme-wild-stems .bf-memory:last-child{border-bottom-color:#59475f2a}
+/* Nối các mốc chuyện bằng một thân cành như ở viền thiệp. */
+.theme-wild-stems .bf-story-list{border-left:1px solid #697853;margin-inline:auto;padding-left:clamp(20px,4vw,36px)}
+.theme-wild-stems .bf-memory,.theme-wild-stems .bf-memory:last-child{border:0;padding:8px 0 32px}
+.theme-wild-stems .bf-mem-no{position:static;display:inline-block;margin-right:12px}
+.theme-wild-stems .bf-memory time{display:inline}
+.theme-wild-stems .bf-memory::before{content:"";position:absolute;top:12px;left:calc(-1 * clamp(20px,4vw,36px) - 6px);width:12px;height:16px;border-radius:100% 0;background:#697853}
+.theme-wild-stems .bf-memory:nth-child(even)::before{scale:-1 1;background:#89749b}
+.theme-wild-stems #rsvp{background:var(--grain),#eeebdf}
+.theme-wild-stems #rsvp .sh-form{background:var(--bf-paper);padding:clamp(16px,4vw,32px);outline:1px solid #59475f45;outline-offset:-7px}

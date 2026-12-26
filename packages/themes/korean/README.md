@@ -21,3 +21,7 @@ Standard tạm thời. Mã công khai `korean` · [Case 7](https://xitie.co/demo
 | 1440 × 900 | 756, 72 | 540 × 756 | 682 | 804 |
 
 [đo] Kiểm tra từ đầu đến cuối, tên dài không tràn trang, 0/1/3/8/15 ảnh qua renderDocument. Đã thử hủy kéo, mở, bỏ qua, album, cào, giữ ngắn/dài, P.S., tắt ✦, mở thẳng, lite và giảm chuyển động. Cả hai bản đồ nhúng tải được qua link LAN, nút Hồi âm đi đến form với tên An. Chưa gửi hồi âm, mở ứng dụng bản đồ ngoài hoặc thử Safari iOS/Zalo trên máy thật. Nội dung tiếng Việt, ảnh và số lễ làm thay đổi chiều dài các phần sau.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M16](https://xitie.co/demo/korean/?to=An&case=7). So case 7, hạt nhiễu 840 ms, rút thiệp 2,2 giây và dấu cuối trang. Bổ sung vòng quanh dấu khi chờ giữ, phóng tới 1,09 trong chu kỳ 2,6 giây, dừng khi giữ hoặc đóng xong. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).

@@ -1,11 +1,11 @@
 import { openScene } from '../src/season-scenes.js';
-import { bindCoverPull } from '../src/helpers.js';
+import { bindCoverPull, renderEvents } from '../src/helpers.js';
 import { sharedPhotos } from '../../shared-photos.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
+import { toStr, renderDocument, parseInvitationInput, buildInviteData } from '@sayhello/engine';
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../src/index.js';
 
 test('Bìa mở ngay khi tắt hiệu ứng hoặc giảm chuyển động dù ép mức standard', t=>{
@@ -427,4 +427,15 @@ for(const key of ['a-good-day','alwaysus','ecardgarden','everafter'])test(key+' 
     else assert.doesNotMatch(doc,/Lễ gia tiên|Chụp ảnh lưu niệm|#788697/);
     for(const src of [demo.images.bride,demo.images.groom,demo.images.hero,demo.images.thanks,demo.images.storyPhoto,demo.images.storyPhoto2,demo.images.storyPhoto3,demo.images.storyPhoto4,demo.images.venue,...demo.images.album].filter(Boolean))assert.ok(!doc.includes('src="'+src+'"'));
   }
+});
+
+test('Giờ cạnh tên lễ chỉ hiện một lần và giữ quy tắc thiệp báo hỷ, cảm ơn', ()=>{
+  const event={title:'Lễ <nhà>',date:'2027-04-18T11:30:00+07:00'};
+  const show=(ctx={})=>toStr(renderEvents({events:[event],...ctx},'ss',undefined,{hourInTitle:true}));
+  assert.match(show(),/Lễ &lt;nhà&gt; <strong class="ss-hour">11 giờ 30<\/strong>/);
+  assert.equal(show().match(/11 giờ 30/g).length,1);
+  for(const ctx of [{announce:true},{kind:'cam-on'},{events:[{...event,date:'2027-04-18'}]}]){
+    assert.doesNotMatch(show(ctx),/ss-hour| giờ/);
+  }
+  assert.match(toStr(renderEvents({events:[event]},'ss')),/ · 11 giờ 30/);
 });

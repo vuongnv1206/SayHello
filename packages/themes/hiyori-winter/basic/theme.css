@@ -59,3 +59,13 @@ h2{font-size:clamp(32px,7vw,44px);font-weight:500}
 @keyframes hw-spin{to{transform:rotate(360deg)}}
 @keyframes hw-clear{from{scale:.6;opacity:0}}
 @keyframes hw-fade{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+/* Nền sương liền mạch, một đường bạc giữa các buổi. */
+#su-kien .ss-events{background:linear-gradient(160deg,#e3edf1,#f9fbfc 52%,#e8f1f4);padding-inline:clamp(16px,5vw,32px)}
+#su-kien .ss-ev{border:0;background:none;margin:0;padding:28px 0 16px}
+#su-kien .ss-ev+.ss-ev{border-top:1px solid #93aeb8;border-radius:0}
+#su-kien .ss-kicker{font:500 30px/1.15 WinterSerif,serif}
+#su-kien .ss-ev-time{margin-top:6px}
+#su-kien .ss-addr{margin-top:0}
+#rsvp .sh-form{border:0;border-block:1px solid #93aeb8;border-radius:0;background:linear-gradient(#ebf2f5,transparent);padding:24px 14px}
+#chuyen article{border:0;border-top:1px solid var(--sh-soft);border-radius:0;background:none;text-align:left}
+#chuyen time{font-style:italic;color:var(--sh-muted)}

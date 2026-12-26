@@ -133,3 +133,10 @@ h2{font:400 36px/1.15 Couple,cursive;color:var(--sh-accent);margin:12px 0}
 .ea-bloom{position:absolute;bottom:-2%;left:-2%;width:min(22vw,270px);height:auto;opacity:.44}
 .ea-bloom+svg{inset:-2% -2% auto auto;rotate:180deg}
 @media(max-width:520px){.ea-bloom{opacity:.18}.ea-panel .ea-venue{line-height:24px}}
+@media(hover:hover) and (pointer:fine){
+  :is(.ea-button,.ea-bar [href="#rsvp"],.sh-form .sh-btn):hover{background:#5d4037;color:white;box-shadow:0 8px 20px #263c2d4d}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) :is(.ea-button,.ea-bar [href="#rsvp"],.sh-form .sh-btn){transition:translate .3s,background-color .3s,box-shadow .3s}
+  html:not([data-motion=lite],[data-fx=off]) :is(.ea-button,.ea-bar [href="#rsvp"],.sh-form .sh-btn):hover{translate:0 -2px}
+}

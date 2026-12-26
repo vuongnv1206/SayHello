@@ -1,4 +1,5 @@
 import {html} from '@sayhello/engine';
+import {revealSectionsOnce} from '../../../standard-kit/src/scroll-entry.js';
 import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
 
 function specimen(){
@@ -57,6 +58,6 @@ function hero(c){
 export default seasonTheme({
   id:'herbier',name:'Herbier',tagline:'Nhành lá ép trên giấy ngà, hai tên xếp như lời đề tặng.',
   fonts:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Spectral:wght@400;500&display=swap',
-  colors:['#f7f4e9','#4c6045','#263c2c'],hero,mark,
-  sections:s=>[s.invite,s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end]
+  colors:['#f7f4e9','#4c6045','#263c2c'],hero,mark,autoReveal:false,hourInTitle:true,
+  sections:s=>[{...s.invite,mount:revealSectionsOnce},s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end]
 });

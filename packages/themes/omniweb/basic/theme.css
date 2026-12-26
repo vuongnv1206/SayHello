@@ -10,7 +10,7 @@ body{background:#eae2d6}
 #doi-uyen-uong{min-height:100vh;display:grid;place-items:center;padding:8vw;isolation:isolate;overflow:clip}
 .oj-bg,.oj-bg::after{position:absolute;inset:0}
 .oj-bg{z-index:-1}
-.oj-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.oj-bg img{display:block;object-position:50% 30%;width:100%;height:100%;object-fit:cover}
 .oj-bg::after{content:"";pointer-events:none;background:linear-gradient(#f7f2ea4d,#f7f2ea26 40%,#f7f2ea8c)}
 .oj-title{position:relative;isolation:isolate;font-size:clamp(16px,4vw,22px);padding:20px 0;max-width:100%}
 .oj-title::before{content:"";position:absolute;inset:-12% max(-7vw,-22%);background:radial-gradient(ellipse,#f7f2eae8 10%,#f7f2eab3 48%,transparent 72%);z-index:-1;pointer-events:none}

@@ -9,3 +9,7 @@ Bản Việt dựng bằng CSS. Giữ trăng lưỡi liềm trên mặt nước,
 Chromium 320, 390, 1440 px, chặn tài nguyên ngoài. Thử mở, bỏ qua, mở thẳng, lite kèm giảm chuyển động và tên khách dài. Ở 390 × 844 trăng rộng 86 px, cách trái 58,5 px, cách trên 61,3 px. Chạm tại (86,375), bóng trăng dịch 26,4 / 75,8 / 117,5 px tại 154 / 704 / 1.254 ms. Bìa đã ẩn ở 1.668 ms. Đã mở thông tin, hỏi đáp và phóng ảnh. Chưa thử máy thật, Zalo và gửi RSVP thật.
 
 Kiểm hồi quy giảm chuyển động trên M11, M12 và M17 ở 320 px. Khi đường dẫn ép mức standard, bấm Enter vẫn bỏ bìa ngay nếu hệ điều hành bật giảm chuyển động.
+
+## Đối chiếu chuyển động và phần mở rộng
+
+[Tham chiếu M17](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram). Đối chiếu trăng khuyết, hai lớp trôi 44/56 giây, ánh nước 3,2 giây, ba nhịp sao 3,8/4,6/5,4 giây và trăng đầy lúc kết. Giữ bảng pha trăng liền lịch. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
