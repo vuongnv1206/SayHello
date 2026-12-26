@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Chạy `npm run test:couple` với `COUPLE_W` lần lượt là 320, 390, 1440 trên bản build. Trang chủ chỉ liệt kê mẫu đang mở. Để kiểm tra chủ sở hữu sửa thiệp dùng mẫu ẩn, tạo trạng thái đã có mẫu đó trong PGlite rồi sửa qua API như bình thường. Giữ kiểm tra từ chối tạo mới hoặc chuyển sang mẫu ẩn trong `tests/studio-api.mjs`.
+
 - Đổi mã phiên bản trên URL ảnh chia sẻ khi đổi dữ liệu công khai, giữ URL thiệp và QR. Không dùng mã sửa thiệp, khóa lưu trữ, tài khoản hoặc tên người nhận trong mã phiên bản. Truy cập ảnh theo quyền hiện tại kể cả URL có mã cũ. Khi đổi cách dựng ảnh toàn hệ thống, cập nhật mốc định dạng trong `card-page.ts`.
 
 - Với ảnh chia sẻ, phân biệt lựa chọn tải xuống tạm thời với lựa chọn đã lưu cho đường dẫn. Áp dụng lựa chọn đã lưu lúc dựng PNG ngang, trước bước đọc ảnh từ kho. Kiểm thử cả hai chiều trên cùng URL và xác nhận bản dọc, ảnh thiệp không đổi.

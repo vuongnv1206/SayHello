@@ -17,7 +17,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- [7.3 · Phiên bản ảnh chia sẻ](STUDIO.md) kiểm tra qua `tests/studio-api.mjs` trên PGlite và Chromium. Ảnh báo hỷ có đúng loại và kích thước, bản riêng tư không phát thẻ ảnh. Mã ảnh ổn định khi lưu lỗi, đổi khi thay ảnh hoặc chuyển bản chữ, phục hồi khi dùng lại ảnh cũ. Chưa xác minh thời gian làm mới trên ứng dụng thật. Bộ cũ `tests/couple-flow.mjs` dừng ở bước đối chiếu trang chủ với cả mẫu ẩn trước khi tới kiểm tra ảnh.
+- [Kiểm thử Studio](STUDIO.md) · `tests/couple-flow.mjs` dùng thư viện đang mở và các công cụ Studio hiện tại. Đã qua 17 bước ở 320 × 568, 390 × 844 và 1440 × 900 từ đăng nhập, tạo thiệp, chỉnh nội dung đến RSVP, duyệt lời chúc, CSV, QR, quyền riêng tư, khóa hồi âm và xóa. Kiểm tra riêng 13 thiết kế cũ ở 320 px bằng bản ghi mô phỏng trên PGlite. Dùng email giả và Chromium, chưa thử thiết bị hoặc dịch vụ thật.
+
+- [7.3 · Phiên bản ảnh chia sẻ](STUDIO.md) kiểm tra qua `tests/studio-api.mjs` trên PGlite và Chromium. Ảnh báo hỷ có đúng loại và kích thước, bản riêng tư không phát thẻ ảnh. Mã ảnh ổn định khi lưu lỗi, đổi khi thay ảnh hoặc chuyển bản chữ, phục hồi khi dùng lại ảnh cũ. Chưa xác minh thời gian làm mới trên ứng dụng thật.
 
 - [7.3 · Ảnh đường dẫn](STUDIO.md) đã kiểm tra Chromium 390 px và PGlite với lựa chọn dùng bản chữ, lưu nháp, tải lại, xác nhận cập nhật và bật lại ảnh. Ảnh ngang công khai chỉ đổi sau khi lưu. Thiệp ảnh dọc và ảnh trong thiệp giữ nguyên. Chưa kiểm tra bộ nhớ đệm Zalo và Messenger thật.
 
@@ -60,7 +62,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 - Đợt 6.2 · Đã tách lời chúc khỏi RSVP trên 63 mẫu mời cưới, kiểm tra HTML trong `tests/studio-guestbook.spec.mjs`. Kiểm tra chọn hai buổi, bỏ chọn hết, chọn lại, đổi sang cáo lỗi, tên điền sang lời chúc và xóa đồng ý bằng `tests/studio-api.mjs` trên Phong Thư. `tests/guest-api.mjs` kiểm tra nhánh tham dự trên Giờ Lành.
 
-- Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ. Bài cũ `tests/couple-flow.mjs` dừng trước bước kiểm duyệt khi chờ nút VIP trong bộ lọc Phân hạng chất lượng.
+- Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ.
 
 - Đợt 6.1 · `tests/gift-fold.spec.mjs` xác nhận 63 mẫu mời cưới có QR trong hộp đóng và có nút chép số. Tin Hỷ không chứa tài khoản. Chromium 320/390/1440 bấm mở và tải ảnh đúng từng byte trên Đầm Sen v2, Sơn Mài VIP, Dạ Yến, Phong Thư và Stitch. Thử thêm lỗi ảnh và lỗi tải trên Phong Thư 390 px. Dùng ảnh QR tổng hợp, chặn truy cập dịch vụ bên ngoài.
 
