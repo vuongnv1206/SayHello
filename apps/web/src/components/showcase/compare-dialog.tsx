@@ -45,7 +45,46 @@ function locate(frame: HTMLIFrameElement, part: Part) {
 
 const pill = "min-h-11 shrink-0 cursor-pointer rounded-full px-3 text-[14px] text-ink-muted hover:bg-subtle aria-pressed:bg-accent-soft aria-pressed:text-accent";
 
-function ComparisonPanel({ photos, announce, design, url, part, active, jump, names, guest }: {
+// Touch events inside an invitation do not bubble to the comparison dialog.
+function listenSwipe(root: HTMLElement, switchSide: (side: number) => void, card = false) {
+  let start: Touch | undefined;
+  const begin = (event: TouchEvent) => {
+    start = undefined;
+    if (event.touches.length !== 1 || event.defaultPrevented) return;
+    const point = event.touches[0];
+    if (card) {
+      const target = event.target as Element;
+      if (target.closest("button,a,input,textarea,select,canvas,video,dialog,[role=slider],[data-album],[contenteditable]")) return;
+      for (let node = target.parentElement; node && node !== root; node = node.parentElement) {
+        if (node.scrollWidth > node.clientWidth + 2 &&
+          /auto|scroll/.test(root.ownerDocument.defaultView?.getComputedStyle(node).overflowX ?? "")) return;
+      }
+    }
+    start = point;
+  };
+  const cancel = () => { start = undefined; };
+  const end = (event: TouchEvent) => {
+    const from = start;
+    cancel();
+    const to = event.changedTouches[0];
+    if (!from || !to || event.defaultPrevented || event.touches.length || from.identifier !== to.identifier) return;
+    const dx = to.clientX - from.clientX;
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(to.clientY - from.clientY) * 2) {
+      switchSide(dx < 0 ? 1 : 0);
+    }
+  };
+  root.addEventListener("touchstart", begin, { passive: true });
+  root.addEventListener("touchend", end, { passive: true });
+  root.addEventListener("touchcancel", cancel);
+  return () => {
+    root.removeEventListener("touchstart", begin);
+    root.removeEventListener("touchend", end);
+    root.removeEventListener("touchcancel", cancel);
+  };
+}
+
+function ComparisonPanel({ switchSide, photos, announce, design, url, part, active, jump, names, guest }: {
+  switchSide?: (side: number) => void;
   photos: PhotoTrial | null; announce: boolean; design: Comparison; url: string; part: Part; active: boolean; jump: number; names: TryNamesState; guest: string;
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -53,6 +92,10 @@ function ComparisonPanel({ photos, announce, design, url, part, active, jump, na
   const [missing, setMissing] = useState(false);
   const { item, variant } = design;
   const label = comparisonName(design);
+  useEffect(() => {
+    const root = ref.current?.contentDocument?.documentElement;
+    if (loaded && root && active && switchSide) return listenSwipe(root, switchSide, true);
+  }, [loaded, active, switchSide]);
   const { html, error } = usePhotoTrial(photos, item.id, variant, names, announce);
   useEffect(() => {
     const frame = ref.current;
@@ -120,6 +163,11 @@ export function CompareDialog({ photos, pair, announce, names, activeGuest, onCl
   const [part, setPart] = useState<Part>("cover");
   const mobile = useSyncExternalStore(listenWidth, () => window.matchMedia(mobileQuery).matches, () => false);
   const [side, setSide] = useState(0);
+  const tabs = useRef<HTMLDivElement>(null);
+  const swipe = mobile && pair.length === 2 ? setSide : undefined;
+  useEffect(() => {
+    if (tabs.current && swipe) return listenSwipe(tabs.current, swipe);
+  }, [swipe]);
   const [jump, setJump] = useState(0);
   const [replay, setReplay] = useState(0);
   useEffect(() => { ref.current?.showModal(); }, []);
@@ -138,7 +186,7 @@ export function CompareDialog({ photos, pair, announce, names, activeGuest, onCl
             setPart(key);
           }}>{label}</button>)}
       </div>
-      {pair.length > 1 && <div className="mb-2 grid grid-cols-2 gap-1 md:hidden">
+      {pair.length > 1 && <div ref={tabs} role="group" aria-label="Vuốt hoặc chọn mẫu A, B" className="mb-2 grid grid-cols-2 gap-1 md:hidden">
         {pair.map((design, i) => <button key={design.key} type="button" aria-pressed={side === i}
           className={pill + " rounded-lg px-1 text-[13px]"} onClick={() => setSide(i)}>
           {i ? "B" : "A"} · {comparisonName(design)}
@@ -146,7 +194,7 @@ export function CompareDialog({ photos, pair, announce, names, activeGuest, onCl
       </div>}
       <div className={pair.length > 1 ? "grid grid-cols-1 md:grid-cols-2 md:gap-5" : "mx-auto max-w-[390px]"}>
         {pair.map((design, i) => (
-          <ComparisonPanel photos={photos} announce={announce && design.item.hasAnnounce} key={design.key + replay} design={design} active={!mobile || side === i} part={part} jump={jump}
+          <ComparisonPanel switchSide={swipe} photos={photos} announce={announce && design.item.hasAnnounce} key={design.key + replay} design={design} active={!mobile || side === i} part={part} jump={jump}
             names={names} guest={activeGuest}
             url={previewUrl(design.item.id, names, announce && design.item.hasAnnounce, design.variant, activeGuest)} />
         ))}

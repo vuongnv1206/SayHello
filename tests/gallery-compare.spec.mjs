@@ -33,20 +33,58 @@ try {
       const rect = doc?.getElementById(ids[i])?.getBoundingClientRect();
       return doc?.documentElement?.classList.contains("sh-open") && rect && rect.top < 100 && rect.bottom > 0;
     }), ids);
+    const session = mobile ? await page.context().newCDPSession(page) : null;
+    const swipe = async (locator, direction, dy = 0) => {
+      const { x, y, width, height } = await locator.boundingBox();
+      for (let step = 0; step <= 6; step++) {
+        await session.send("Input.dispatchTouchEvent", {
+          type: step ? "touchMove" : "touchStart",
+          touchPoints: [{ x: x + width * (0.5 + direction * (step - 3) / 10), y: y + height / 2 + step * dy }],
+        });
+      }
+      await session.send("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
+    };
     await button(dialog, "Album").click();
     await positions(["album", "album"]);
     if (mobile) {
       assert.equal(await frames.first().isVisible(), true);
-      await dialog.getByRole("button", {name: /^B ·/}).click();
+      const album = frames.first().contentFrame().locator("#album");
+      await album.evaluate(el => {
+        const win = el.ownerDocument.defaultView;
+        for (const [type, x] of [["touchstart", 260], ["touchend", 50]]) {
+          const touch = new win.Touch({ identifier: 1, target: el, clientX: x, clientY: 100 });
+          el.dispatchEvent(new win.TouchEvent(type, {
+            touches: type === "touchstart" ? [touch] : [], changedTouches: [touch], bubbles: true,
+          }));
+        }
+      });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.ok(await frames.first().isVisible(), "album gestures must stay in the active invitation");
+      const tabs = dialog.getByRole("group",{name:/Vuốt/});
+      await swipe(tabs, -1);
       await frames.first().waitFor({state: "hidden"});
       assert.equal(await frames.last().isVisible(), true);
       await positions(["album", "album"]);
+      await swipe(tabs, 1);
+      await frames.first().waitFor({state:"visible"});
+      await dialog.getByRole("button", {name: /^B ·/}).click();
+      await frames.last().waitFor({state:"visible"});
     } else assert.ok(await frames.evaluateAll(fs => fs[0].getBoundingClientRect().right <= fs[1].getBoundingClientRect().left));
     await button(dialog, "Địa điểm").click();
     await positions(["dia-diem", same ? "dia-diem" : "lich"]);
     for (const [label, id] of [["Lịch lễ", "lich"], ["Câu chuyện", "chuyen"], ["Hồi âm", "rsvp"]]) {
       await button(dialog, label).click();
       await positions([id, id]);
+    }
+    if (mobile) {
+      await button(dialog, "Câu chuyện").click();
+      await positions(["chuyen","chuyen"]);
+      await swipe(frames.last(), 1);
+      await frames.first().waitFor({state:"visible"});
+      await positions(["chuyen","chuyen"]);
+      await swipe(frames.first(), 0, -12);
+      assert.ok(await frames.first().isVisible());
+      await dialog.getByRole("button", {name: /^B ·/}).click();
     }
     await button(dialog, "Bìa").click();
     await page.waitForFunction(() => [...document.querySelectorAll("dialog iframe")].every(frame => frame.contentDocument?.documentElement?.classList.contains("sh-locked")));
@@ -55,7 +93,7 @@ try {
     await button(dialog, "Đóng").click();
     await page.locator("dialog iframe").first().waitFor({state: "detached"});
     if (!mobile) {
-      await pick("Phong Thư");
+      await pick("Tin Hỷ");
       await button(page, "So sánh ngay").click();
       await button(dialog, "Câu chuyện").click();
       await dialog.getByRole("status").filter({hasText: "không có phần Câu chuyện"}).waitFor();
