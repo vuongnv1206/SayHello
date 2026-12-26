@@ -105,7 +105,9 @@ export function duplicateDraftEvent(current: InviteDraftSnapshot, index: number)
   const source = current.events[index];
   if (!Number.isInteger(index) || !source || current.events.length >= MAX_DRAFT_EVENTS) return current;
   const events = current.events.slice();
-  events.splice(index + 1, 0, { ...source });
+  const copy = { ...source };
+  delete copy.countdown;
+  events.splice(index + 1, 0, copy);
   return { ...current, events, main: current.main > index ? current.main + 1 : current.main };
 }
 
@@ -197,6 +199,7 @@ function eventsEqual(a: EventForm[], b: EventForm[]): boolean {
     if (
       (ea.region ?? "") !== (eb.region ?? "") ||
       (ea.familyRole ?? "") !== (eb.familyRole ?? "") ||
+      Boolean(ea.countdown) !== Boolean(eb.countdown) ||
       (ea.arrival ?? "") !== (eb.arrival ?? "") ||
       ea.title !== eb.title ||
       ea.date !== eb.date ||

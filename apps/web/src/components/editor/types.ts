@@ -9,12 +9,13 @@ export type ThemeChoice = {
   tier: "basic" | "premium" | "signature";
   poster: string;
   hasAnnounce?: boolean;
+  hasCountdown?: boolean;
   category?: ThemeCategory;
   styles?: WeddingStyle[];
   topics: { id: string; name: string; swatch: string[] }[];
 };
 
-export type EventForm = { region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
+export type EventForm = { countdown?: boolean; region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 export type Family = { father: string; mother: string; address: string };
 export type AccountForm = { bankCode: string; number: string; name: string };
 export type Stored = {

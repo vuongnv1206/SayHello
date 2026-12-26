@@ -32,6 +32,7 @@ type BridgeHints = {
   brideFull: string;
   mainIndex: number;
   mainEventIso: string;
+  separateCountdown: boolean;
   rsvpLead: string;
   thanks: string;
   letter: string;
@@ -154,6 +155,7 @@ function buildBridgeScript(
   var EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   function updateCountdownDom(iso){
+    if(cfg.hints.separateCountdown) return;
     var targetIso = iso.length === 16 ? iso + ":00+07:00" : iso;
     var ms = Date.parse(targetIso) - Date.now();
     document.querySelectorAll("[data-sh=countdown], .sh-cd").forEach(function(el){
@@ -319,7 +321,7 @@ function buildBridgeScript(
     var cap = fig.querySelector("figcaption");
     var m = cap ? /Tháng\\s*(\\d+)\\s*năm\\s*(\\d{4})/i.exec(cap.textContent || "") : null;
     var cd = document.querySelector("[data-sh=countdown], .sh-cd");
-    var tm = cd ? /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/.exec(cd.dataset.target || "") : null;
+    var tm = cd ? /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/.exec(cfg.hints.mainEventIso || cd.dataset.target || "") : null;
     var year = m ? Number(m[2]) : (tm ? Number(tm[1]) : 2027);
     var month = m ? Number(m[1]) : (tm ? Number(tm[2]) : 1);
     var dayEl = fig.querySelector(".is-day");
@@ -676,6 +678,7 @@ function buildBridgeScript(
       if(cdEl){
         ev.preventDefault(); ev.stopPropagation();
         clearHover();
+        if(cfg.hints.separateCountdown){ post({ type: "sh-studio:open-sheet", sheet: "events" }); return; }
         var rawTarget = (cdEl.dataset.target || "").slice(0, 16) || cfg.hints.mainEventIso || "";
         post({ type: "sh-studio:pick-datetime", iso: rawTarget });
         return;
@@ -1296,6 +1299,7 @@ export function StudioCanvas({
           brideFull: (p.brideFull || "").trim(),
           mainIndex: mainIdx,
           mainEventIso: mainIso,
+          separateCountdown: p.events.some((event, index) => index !== mainIdx && event.countdown && event.date),
           rsvpLead: p.rsvpLead.trim() || serverHints?.rsvpLead || "",
           thanks: p.thanks.trim() || serverHints?.thanks || "",
           letter: (p.letter || "").trim() || serverHints?.letter || "",

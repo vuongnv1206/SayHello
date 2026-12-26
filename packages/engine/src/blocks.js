@@ -61,7 +61,7 @@ export const wishList = (ctx, { cls = '' } = {}) => html`<div class="sh-wishes $
 
 // Đếm ngược: trình duyệt cập nhật các ô [data-u]
 export const countdown = (ctx, { labels = ['Ngày', 'Giờ', 'Phút', 'Giây'], done } = {}) => html`
-  <div class="sh-cd" data-sh="countdown" data-target="${ctx.date}" data-done="${done || ctx.say('countdownDone')}" role="timer">
+  <div class="sh-cd" data-sh="countdown" data-target="${ctx.events?.find(e => e.countdown)?.date || ctx.date}" data-done="${done || ctx.say('countdownDone')}" role="timer">
     ${labels.map((l, i) => html`<div class="u"><b data-u="${i}">00</b><span>${l}</span></div>`)}
   </div>`;
 

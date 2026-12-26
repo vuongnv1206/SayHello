@@ -104,6 +104,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (!Array.isArray(body.events) || (!news && body.events.length < 1) || body.events.length > MAX_EVENTS) return fail(`Thiệp cần từ 1 đến ${MAX_EVENTS} buổi lễ`);
   const main = Number.isInteger(body.main) && body.main >= 0 && body.main < body.events.length ? body.main : 0;
   const events = [];
+  const countdownIndex = body.events.findIndex(e => e?.countdown === true);
   for (const [i, raw] of body.events.entries()) {
     const e = raw && typeof raw === 'object' ? raw : {};
     const title = clean(e.title, 40);
@@ -116,7 +117,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     const arrival = body.theme === 'bien-som' ? clean(e.arrival, 240) : '';
     const region = body.theme === 'hai-mien' && clean(e.region, 36);
     const familyRole = body.theme === 'hai-mien' && ['bride','groom'].includes(e.familyRole) && e.familyRole;
-    events.push({ title, date, venue, ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
+    events.push({ title, date, venue, ...(i === countdownIndex ? { countdown: true } : {}), ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];

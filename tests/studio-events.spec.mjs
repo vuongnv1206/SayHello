@@ -30,6 +30,14 @@ try {
     await updatedDate.waitFor();
     await title.fill("Tân hôn");
     await button("Đặt làm buổi chính").click();
+    const timer = async day => page.waitForFunction(day => {
+      const doc = document.querySelector("iframe.pointer-events-auto")?.contentDocument;
+      return doc?.querySelector(".sh-cd")?.dataset.target.startsWith("2028-06-" + day) &&
+        doc.querySelector(".st-date")?.textContent.includes("24");
+    }, day);
+    await page.getByText("Đếm ngược · Buổi chính", { exact: true }).click();
+    await page.getByRole("button", { name: /^1.*Vu quy.*2028/ }).click();
+    await timer("23");
     await button("1. Vu quy").click();
     await button("Nhân bản").click();
     await button("3. Chính · Tân hôn").waitFor();
@@ -43,6 +51,11 @@ try {
     await button("1. Vu quy").click();
     await button("Xoá").click();
     await button("2. Chính · Tân hôn").waitFor();
+    await page.getByText("Đếm ngược · Buổi chính", { exact: true }).waitFor();
+    await timer("24");
+    await page.getByText("Đếm ngược · Buổi chính", { exact: true }).click();
+    await page.getByRole("button", { name: /^1.*Đón dâu.*2028/ }).click();
+    await timer("23");
     assert.ok(await page.getByRole("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.keyboard.press("Escape");
     await page.reload();
@@ -50,6 +63,7 @@ try {
     await button("1. Đón dâu").waitFor();
     assert.equal(await title.inputValue(), "Tân hôn");
     await updatedDate.waitFor();
+    await timer("23");
     await page.close();
   }
 } finally { await browser.close(); }

@@ -2,7 +2,7 @@ import { listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
+import { toStr, countdown, parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
 import { fitsContent } from '../src/invite-input.js';
 
 const body = {
@@ -10,6 +10,18 @@ const body = {
   events: [{ title: 'Lễ thành hôn', date: '2027-10-24T09:00', venue: 'Tư gia', address: '12 Lê Lợi' }, { title: 'Tiệc cưới', date: '2027-10-24T17:30', venue: 'Nhà hàng' }],
   main: 1, accounts: [{ who: 'Cô dâu', bankCode: 'VCB', number: '0000000000', name: 'Huỳnh Thanh Trúc' }, { who: 'Chú rể', number: '', name: '' }],
 };
+
+test('mốc đếm ngược độc lập với ngày chính và chỉ nhận một buổi', () => {
+  const theme = { id: 't', voice: 'trang-trong', scenes: [], defaults: {} };
+  for (const flag of [true, 'true', false]) {
+    const { value } = parseInvitationInput({ ...body, events: body.events.map(e => ({ ...e, countdown: flag })) });
+    const ctx = buildContext(theme, buildInviteData({}, value.content, value.slug));
+    assert.equal(ctx.date, '2027-10-24T17:30:00+07:00');
+    assert.equal(ctx.events.filter(e => e.countdown).length, flag === true ? 1 : 0);
+    const target = flag === true ? ctx.events[0].date : ctx.date;
+    assert.ok(toStr(countdown(ctx)).includes('data-target="' + target + '"'));
+  }
+});
 
 test('thiệp hợp lệ được chuẩn hoá', () => {
   const { ok, value } = parseInvitationInput(body);

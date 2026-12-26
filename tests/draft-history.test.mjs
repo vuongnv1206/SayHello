@@ -219,11 +219,13 @@ test('didStructuralChange returns false for palette-only change and true for any
 });
 
 test('duplicate preserves event metadata, primary identity and four-event limit', () => {
-  const original = makeSnapshot({ main: 1, events: [{ title: 'Lễ', arrival: '09:00', familyRole: 'bride' }, { title: 'Tiệc' }] });
+  const original = makeSnapshot({ main: 1, events: [{ title: 'Lễ', countdown: true, arrival: '09:00', familyRole: 'bride' }, { title: 'Tiệc' }] });
   const copy = duplicateDraftEvent(original, 0);
   assert.equal(copy.main, 2);
   assert.equal(copy.events[2], original.events[1]);
-  assert.deepEqual(copy.events[1], original.events[0]);
+  const { countdown, ...source } = original.events[0];
+  assert.equal(countdown, true);
+  assert.deepEqual(copy.events[1], source);
   assert.notEqual(copy.events[1], original.events[0]);
   const full = duplicateDraftEvent(copy, 2);
   assert.equal(full.main, 2);

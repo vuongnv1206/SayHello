@@ -273,6 +273,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const list = item.content.events || [];
           next.events = list.length
             ? list.map((e) => ({
+                countdown: "countdown" in e && e.countdown === true,
                 region: e.region,
                 familyRole: e.familyRole,
                 title: e.title,
@@ -507,6 +508,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         const nextMain = cur.main === index ? 0 : cur.main > index ? cur.main - 1 : cur.main;
         return { ...cur, events: nextEvents, main: nextMain };
       }, { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setCountdownEvent = useCallback(
+    (index: number) => commitSnapshot((cur) => ({
+      ...cur,
+      events: cur.events.map((event, i) => ({ ...event, countdown: i === index })),
+    }), { kind: "discrete" }),
     [commitSnapshot]
   );
 
@@ -879,7 +888,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
-    events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent,
+    events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     pendingSlug, saveProgress, address, setSlug, published, setPublished, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),

@@ -18,6 +18,7 @@ export default function CreatePage() {
     poster: existsSync(join(process.cwd(), "public", "posters", `${entry.id}.jpg`))
       ? `/posters/${entry.id}.jpg`
       : entry.preview,
+    hasCountdown: ["optional", "required"].includes(entry.theme.features?.countdown || ""),
     hasAnnounce: Boolean(entry.theme.announce),
     category: (entry.theme.category || "doc-ban") as ThemeCategory,
     styles: getThemeStyles(entry.id),

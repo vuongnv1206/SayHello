@@ -295,6 +295,7 @@ export type StudioSheetsProps = {
   main: number;
   onAddEvent: () => void;
   onDuplicateEvent: (i: number) => void;
+  onCountdown?: (i: number) => void;
   onSetMain: (i: number) => void;
   onRemoveEvent: (i: number) => void;
   onPatchEvent: (i: number, p: Partial<EventForm>) => void;
@@ -364,6 +365,7 @@ export function StudioSheets({
   main,
   onAddEvent,
   onDuplicateEvent,
+  onCountdown,
   onSetMain,
   onRemoveEvent,
   onPatchEvent,
@@ -407,6 +409,7 @@ export function StudioSheets({
   const auto = monogram(theme, groom, bride, order);
   const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
   const [selectedEvent, selectEvent] = useState<number | null>(null);
+  const countdownIndex = events.findIndex(event => event.countdown);
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const quick = sheet === "quick";
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
@@ -481,6 +484,24 @@ export function StudioSheets({
                     </button>
                   ))}
                 </div>
+              )}
+              {!quick && onCountdown && events.length > 1 && (
+                <details className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm text-[var(--studio-muted)] [&::-webkit-details-marker]:hidden">
+                    <span className="truncate">Đếm ngược · {countdownIndex < 0 ? "Buổi chính" : events[countdownIndex].title || "Buổi " + (countdownIndex + 1)}</span>
+                    <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+                  </summary>
+                  <div className="flex flex-col gap-1">
+                    {[-1, ...events.map((_, i) => i)].map(i => (
+                      <button key={i} type="button" aria-pressed={countdownIndex === i}
+                        disabled={i >= 0 && !events[i].date}
+                        className="min-h-11 cursor-pointer rounded-lg px-2 text-left text-sm aria-pressed:bg-[var(--studio-hover)] disabled:opacity-50"
+                        onClick={e => { e.currentTarget.closest("details")?.removeAttribute("open"); onCountdown(i); }}>
+                        {i < 0 ? "Theo buổi chính" : (i + 1) + ". " + (events[i].title || "Buổi lễ") + " · " + (events[i].date.replace("T", " ") || "Chưa có ngày")}
+                      </button>
+                    ))}
+                  </div>
+                </details>
               )}
               {events.map((ev, i) => (quick || activeEvent === i) && (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
                 <div key={i} className={quick && i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
