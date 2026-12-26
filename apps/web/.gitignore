@@ -42,4 +42,5 @@ next-env.d.ts
 
 # Bản chép engine + mẫu cho trình duyệt (scripts/sync-engine.mjs)
 /public/_e/
+/public/studio-face/
 !.env.example

@@ -1828,7 +1828,7 @@ export function StudioCanvas({
     setPhotoBanner(null);
     const curPayload = payloadRef.current;
     const prepared = curPayload.photoSlug
-      ? { file: await compressImage(file), analysis: {} }
+      ? { file: await compressImage(file), analysis: { focus: undefined } }
       : await prepareDraftImage(file).catch((error: Error) => {
           setPhotoBanner({ text: error.message });
           return null;
@@ -1846,7 +1846,7 @@ export function StudioCanvas({
         const id = crypto.randomUUID();
         // DOM keys restart at p1 on every render. Never use them to overwrite a stored file.
         await putDraftPhoto({
-          ...analysis, preserved: true, original: compressed === file ? undefined : file, id, name: compressed.name, role: "", focus: 50,
+          ...analysis, preserved: true, original: compressed === file ? undefined : file, id, name: compressed.name, role: "", focus: analysis.focus ?? 50,
           order: (records.at(-1)?.order ?? -1) + 1, createdAt: Date.now(), blob: compressed,
         });
         if (payloadRef.current.theme === curPayload.theme) {
@@ -1855,7 +1855,7 @@ export function StudioCanvas({
           }));
           const previous = photos[index];
           const replacement: PhotoPlacement = {
-            id, role: role || previous?.role || "", focus: 50, pinned: true,
+            id, role: role || previous?.role || "", focus: analysis.focus ?? 50, pinned: true,
           };
           if (previous) {
             next[index] = replacement;

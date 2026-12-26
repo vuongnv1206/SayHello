@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
   "dependencies": {
+    "@mediapipe/face_detection": "0.4.1646425229",
     "@sayhello/engine": "*",
     "next": "16.4.6",
     "qrcode-generator": "^2.0.4",

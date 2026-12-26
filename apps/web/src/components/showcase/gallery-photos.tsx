@@ -25,7 +25,7 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
           const { file: blob, analysis } = await prepareDraftImage(file);
           const record: DraftPhotoRecord = {
             id: "draft-" + crypto.getRandomValues(new Uint32Array(4)).join("-"), name: blob.name, createdAt: Date.now(),
-            ...analysis, preserved: true, original: blob === file ? undefined : file, order, focus: 50, role: order === 0 ? "hero" : "", blob,
+            ...analysis, preserved: true, original: blob === file ? undefined : file, order, focus: analysis.focus ?? 50, role: order === 0 ? "hero" : "", blob,
           };
           await putDraftPhoto(record);
           records.push(record);

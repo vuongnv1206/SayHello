@@ -1,9 +1,11 @@
+import { trialFocus } from "./face-focus";
+
 // Nén ảnh phía trình duyệt trước khi lưu nháp hoặc tải lên để ảnh chụp điện thoại (> 4 MB) luôn gửi được mượt.
 const MAX_DIMENSION = 2048;
 const SKIP_BELOW_BYTES = 1.5 * 1024 * 1024;
 const TARGET_MAX_BYTES = 3.5 * 1024 * 1024;
 
-type PhotoAnalysis = { sample?: Uint8ClampedArray; digest?: string };
+type PhotoAnalysis = { focus?: 20 | 50 | 80; sample?: Uint8ClampedArray; digest?: string };
 
 export async function prepareDraftImage(raw: File) {
   if (!/^image\/(jpeg|png|webp)$/i.test(raw.type)) throw new Error("Chọn ảnh JPG, PNG hoặc WebP.");
@@ -39,6 +41,7 @@ export async function compressImage(file: File, analysis?: PhotoAnalysis): Promi
     bitmap = await createImageBitmap(file);
     const { width, height } = bitmap;
     if (analysis) {
+      analysis.focus = await trialFocus(bitmap);
       try {
         const thumb = document.createElement("canvas");
         thumb.width = thumb.height = 8;

@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [Đợt 5.2](STUDIO.md) · `tests/studio-face-focus.spec.mjs` chạy mô hình thật trong Chromium với GPU phần mềm. Ảnh chân dung Biển Sớm căn trên, ảnh trống giữ giữa, căn tay giữ sau tải lại. Mặc định và giả lập máy yếu không tải mô hình. Chặn worker vẫn thêm được ảnh. Chưa đánh giá độ chính xác trên tập ảnh cưới hay thiết bị thật.
+
 - Đợt 5.1 · `tests/studio-photo-queue.spec.mjs` chạy trên Chromium với 40 tệp PNG thử. Bảng Ảnh ban đầu gán nguồn cho 4/4/6 ảnh thu nhỏ ở 320/390/1440 px. Đã kiểm tra cuộn đến cuối, đóng và mở bảng giữa lượt thêm, chờ khi lưu và giữ lỗi để xử lý. Chưa đo RAM hoặc thời gian trên máy thật.
 
 - Đợt 5.1 · Căn ảnh nháp, giữ vùng sau tải lại, hủy và đặt lại đã kiểm tra trên Chromium 320/390/1440 với `tests/studio-framing.spec.mjs`. Kiểm tra dữ liệu gửi và đổi vùng ảnh giữa hai lần thử lưu trong `tests/studio-upload-recovery.spec.mjs` bằng API giả lập. Chưa thử điện thoại thật hay tải lên máy chủ thật.

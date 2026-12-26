@@ -3,6 +3,7 @@ import { publicFiles, publicSource, sourcePath, themeFile } from '../../../packa
 // Chép mã chạy trên trình duyệt của bộ máy thiệp và các mẫu vào public/_e/ để phục vụ tĩnh (CDN của Vercel).
 // Tự động quét packages/themes/* để sinh public/_e/manifest.json và src/lib/themes.generated.ts (xoá nút thắt đăng ký 5 file).
 // Chạy tự động trước `next dev` và `next build` (predev/prebuild).
+import { createRequire } from 'node:module';
 import { sharedArtwork, sharedPhotos } from '../../../packages/shared-photos.mjs';
 import { cpSync, rmSync, mkdirSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
@@ -11,6 +12,25 @@ import { ARCHIVED_BASE, publishedSources, listThemeSources } from '../../../pack
 import { STANDARD_CATALOG, STANDARD_THEMES, STANDARD_DEMOS } from '../../../packages/standard-kit/src/index.js';
 
 const WEB = fileURLToPath(new URL('..', import.meta.url));
+// Studio-only worker assets. Keep these out of the invitation engine and its manifest.
+const facePackage = createRequire(import.meta.url).resolve('@mediapipe/face_detection/package.json');
+const faceDir = join(facePackage, '..');
+const facePublic = join(WEB, 'public', 'studio-face');
+mkdirSync(facePublic, { recursive: true });
+for (const file of readdirSync(faceDir)) {
+  if (/^face_detection.*\.(?:js|data|binarypb|tflite|wasm)$/.test(file) && !file.includes('_full')) {
+    if (file === 'face_detection.js') {
+      // Worker path in the pinned release omits the active GL context and imports binary data as JS.
+      const source = readFileSync(join(faceDir, file), 'utf8');
+      const patched = source.replace('importScripts.apply(null,D(d))', 'importScripts(...d.filter(url=>url.endsWith(".js")))')
+        .replace('a.h.GL.makeContextCurrent(g);', 'a.h.GL.makeContextCurrent(g);a.G=a.h.GL.currentContext.GLctx;');
+      if (!patched.includes('a.G=a.h.GL.currentContext.GLctx') || patched.includes('importScripts.apply(null,D(d))')) {
+        throw new Error('Review the MediaPipe worker adapter before updating face_detection');
+      }
+      writeFileSync(join(facePublic, file), '// Modified for SayHello: worker asset and WebGL context fixes.\n' + patched);
+    } else cpSync(join(faceDir, file), join(facePublic, file));
+  }
+}
 const PKG = join(WEB, '..', '..', 'packages');
 const OUT = join(WEB, 'public', '_e');
 const GENERATED_TS = join(WEB, 'src', 'lib', 'themes.generated.ts');

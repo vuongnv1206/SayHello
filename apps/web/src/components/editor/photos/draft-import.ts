@@ -77,7 +77,7 @@ async function run(files: File[], token: number, onChange: () => void) {
       const record: DraftPhotoRecord = {
         ...analysis, id: "draft-" + crypto.getRandomValues(new Uint32Array(4)).join("-"),
         preserved: true, original: raw === file ? undefined : raw, name: file.name, blob: file,
-        createdAt: Date.now(), role: order === 0 ? "hero" : "", focus: 50, order,
+        createdAt: Date.now(), role: order === 0 ? "hero" : "", focus: analysis.focus ?? 50, order,
       };
       try {
         await putDraftPhoto(record);

@@ -18,6 +18,9 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Thử nghiệm căn mặt Studio dùng @mediapipe/face_detection 0.4.1646425229 (Apache-2.0). Chạy npm install và node apps/web/scripts/sync-engine.mjs để tạo tài nguyên riêng trong public/studio-face, ngoài bộ thiệp. Bản cố định cần sửa hai chỗ khi sinh JS cho worker, bỏ tệp nhị phân khỏi importScripts và gán WebGL context hiện hành. Khi nâng phiên bản, kiểm lại bằng mô hình thật.
+- Chỉ chuyển ảnh thu nhỏ tối đa 384 px cho worker cục bộ. Trả về mốc dọc, bỏ tọa độ khuôn mặt. WASM khoảng 5,8 MB trước nén, cần đo lần đầu trên mạng di động. Dừng chờ sau 4 giây lần đầu hoặc 400 ms các lần tiếp theo, tắt khi lỗi và giải phóng worker sau 15 giây nhàn rỗi. Mốc giữa cũng có thể do không phát hiện mặt. Không dùng số ảnh có kết quả để suy ra độ chính xác.
+
 - Đặt hàng đợi ảnh nháp ngoài vòng đời bảng Ảnh. Khi mở lại, đăng ký nhận nhóm ảnh trước khi đọc IndexedDB, gộp theo ID để tránh mất hoặc trùng ảnh giữa hai thao tác. Chỉ gắn src cho ảnh thu nhỏ quanh vùng nhìn thấy, giữ kích thước khung ổn định để tránh nhảy khi cuộn. Phân biệt số nguồn thumbnail với bộ nhớ của toàn bộ thiệp.
 
 - Lưu vùng căn theo phần trăm khoảng có thể kéo ở mỗi trục. Dùng cùng dữ liệu cho transform-origin trong hộp căn và tọa độ cắt trên canvas. Dựng lại từ bản chưa cắt, dùng chung kết quả cho thumbnail, Studio, thử mẫu và tải lên. Nếu đổi vùng sau một lần lưu lỗi, cấp mã tải lên mới và chỉ gỡ các bản cũ có mã thuộc chính nháp đó.
