@@ -534,6 +534,10 @@ try {
     await open();
     await click('Quay lại bước trước');
     await open();
+    const draftKey='sayhello:studio-edit:v1:'+before.studioRevision;
+    await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.fields.groom==='An 10',draftKey);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByText(/Đã mở lại nháp trên thiết bị/).waitFor();
     assert.equal((await read()).studioRevision,before.studioRevision);
     await click('Gửi');
     await click('Lưu thay đổi');
@@ -551,6 +555,57 @@ try {
     assert.deepEqual(await rows('rsvps'),replies);
     assert.deepEqual(await rows('wishes'),wishes);
     await page.close();
+  });
+  await step('nháp nội dung riêng theo phiên bản, hai tab và lỗi lưu', async () => {
+    const api=BASE+'/api/cua-toi/thiep/anh-rieng/';
+    const read=async()=> (await (await owner.request.get(api)).json()).item;
+    const item=await read();
+    const key='sayhello:studio-edit:v1:'+item.studioRevision;
+    const pageFor=async()=>{
+      const page=await owner.newPage();
+      page.setDefaultTimeout(15000);
+      await page.setViewportSize({width:390,height:844});
+      await page.goto(BASE+'/tao-thiep/?sua=anh-rieng',{waitUntil:'domcontentloaded'});
+      await page.getByRole('button',{name:'Gửi',exact:true}).click();
+      await page.getByText('Lịch sử phát hành',{exact:true}).waitFor();
+      return page;
+    };
+    const first=await pageFor(), second=await pageFor();
+    const toggle=page=>page.getByText('Nhận hồi âm và lời chúc',{exact:true}).click();
+    await toggle(first);
+    await first.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.settings.accepting===true,key);
+    const original=await first.evaluate(k=>localStorage.getItem(k),key);
+    assert.ok(!original.includes(item.content.accounts[0].number));
+    await second.getByText('Mở công khai cho khách xem',{exact:true}).click();
+    await second.waitForFunction(k=>JSON.parse(sessionStorage.getItem(k))?.settings.published===false,key);
+    assert.equal(await first.evaluate(k=>localStorage.getItem(k),key),original);
+    await second.reload({waitUntil:'domcontentloaded'});
+    await second.getByText(/Tab khác đã sửa nháp/).waitFor();
+    await second.getByRole('button',{name:'Dùng bản trên máy chủ'}).click();
+    await second.waitForFunction(k=>!sessionStorage.getItem(k),key);
+    assert.equal(await first.evaluate(k=>localStorage.getItem(k),key),original);
+    await second.close();
+    await first.reload({waitUntil:'domcontentloaded'});
+    await first.getByText(/Đã mở lại nháp trên thiết bị/).waitFor();
+    assert.equal((await read()).studioRevision,item.studioRevision);
+    const click=name=>first.getByRole('button',{name,exact:true}).click();
+    await click('Gửi');
+    await first.route(api,route=>route.request().method()==='PUT'
+      ? route.fulfill({status:502,json:{error:'Gián đoạn thử nghiệm'}}):route.continue());
+    await click('Lưu thay đổi');
+    await first.getByRole('alertdialog').getByText('Mở xác nhận tham dự').waitFor();
+    await click('Cập nhật thiệp');
+    await first.getByText('Gián đoạn thử nghiệm').waitFor();
+    assert.equal((await read()).accepting,false);
+    assert.equal((await guest.request.get(BASE+'/t/anh-rieng/')).status(),200);
+    assert.ok(await first.evaluate(k=>localStorage.getItem(k),key));
+    await first.unroute(api);
+    await click('Lưu thay đổi');
+    await click('Cập nhật thiệp');
+    await first.waitForURL('**/quan-ly/');
+    assert.equal((await read()).accepting,true);
+    assert.equal(await first.evaluate(k=>localStorage.getItem(k),key),null);
+    await first.close();
   });
 } catch (e) { console.error(log); throw e; }
 finally { await browser?.close(); child.kill(); await new Promise(r => gateway.close(r)); await db.close(); }

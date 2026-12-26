@@ -1,5 +1,6 @@
 "use client";
 
+import { openEditDraft } from "./edit-draft";
 import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialLetter } from "@sayhello/engine/monogram";
@@ -137,6 +138,7 @@ function storedSnapshot(item:Pick<Stored, 'theme'|'palette'|'content'>, clone=fa
 }
 
 export function useInviteDraft(catalog: ThemeChoice[]) {
+  const editDraft = useRef<ReturnType<typeof openEditDraft> | null>(null);
   const [baseline,setBaseline] = useState<(ReleaseFields & {revision?:string}) | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [unavailableTheme, setUnavailableTheme] = useState("");
@@ -197,7 +199,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [saving, setSaving] = useState(false);
   const [clonedFrom, setClonedFrom] = useState("");
   const [draftRestored, setDraftRestored] = useState(false);
-  const [localSave, setLocalSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  const [localSave, setLocalSave] = useState<"idle" | "saving" | "saved" | "failed" | "tab">("idle");
   const flushPending = useRef<() => void>(() => {});
   const hasWrittenDraft = useRef(false);
   useEffect(() => () => flushPending.current(), []);
@@ -322,17 +324,26 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             next.slugTouched = true;
           }
           setHasPresetTheme(true);
-          setPublished(item.published);
-          setGuestbook(item.content.guestbook === true);
-          setWishChoices({[item.theme+"/"+(item.palette || "")]:wishStyle(item.theme,item.palette,item.content.wishMotion)});
-          setAccepting(item.accepting !== false);
-          setHasFamilies(!!item.content.families?.length);
-          if (editTarget) setBaseline({...cloneSnapshot(next),published:item.published,accepting:item.accepting!==false,
-            guestbook:item.content.guestbook===true,revision:item.studioRevision});
+          const settings = {published:item.published, accepting:item.accepting!==false,
+            guestbook:item.content.guestbook===true,
+            wishChoices:{[item.theme+"/"+(item.palette || "")]:wishStyle(item.theme,item.palette,item.content.wishMotion)}};
+          const base = {snapshot:cloneSnapshot(next),settings};
+          if (editTarget) setBaseline({...base.snapshot,...settings,revision:item.studioRevision});
+          const draft = editTarget && item.studioRevision ? openEditDraft(item.studioRevision,base,
+            id=>catalog.some(t=>t.id===id && (!t.archived || id===item.theme))) : null;
+          editDraft.current = draft;
+          const current = draft?.current ?? base;
+          setPublished(current.settings.published);
+          setGuestbook(current.settings.guestbook);
+          setWishChoices(current.settings.wishChoices);
+          setAccepting(current.settings.accepting);
+          setHasFamilies(current.snapshot.families.some(f=>Object.values(f).some(Boolean)));
+          setDraftRestored(current!==base);
+          if (draft?.failed) setLocalSave("failed");
           clearBurst();
-          historyRef.current = [];
-          setCanUndo(false);
-          snapshotRef.current = cloneSnapshot(next);
+          historyRef.current = current!==base ? [base.snapshot] : [];
+          setCanUndo(current!==base);
+          snapshotRef.current = cloneSnapshot(current.snapshot);
           applySnapshotToState(snapshotRef.current);
           setReady(true);
         })
@@ -464,9 +475,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const localDraft = useMemo(() => ({ pendingSlug, published, guestbook, wishChoices, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, guestbook, wishChoices, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
-    if (!ready || editing || clonedFrom) return;
+    if (!ready || clonedFrom || (editing && !editDraft.current)) return;
     const hasInput = Boolean((hasEditorialFields(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
-    if (!hasInput && !draftRestored && !hasPresetTheme && !palette && !placements?.length && !savedDesigns &&
+    if (!editing && !hasInput && !draftRestored && !hasPresetTheme && !palette && !placements?.length && !savedDesigns &&
       !hasWrittenDraft.current && !canUndo && !photoRevision) return;
     let pending = true;
     const indicator = window.setTimeout(() => setLocalSave("saving"), 0);
@@ -474,6 +485,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (!pending) return;
       clearTimeout(indicator);
       try {
+        if (editing && editDraft.current) {
+          const {published,accepting,guestbook,wishChoices} = localDraft;
+          const result = editDraft.current.save({snapshot:snapshotRef.current,
+            settings:{published,accepting,guestbook,wishChoices}});
+          pending = false;
+          setLocalSave(result);
+          return;
+        }
         window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
         hasWrittenDraft.current = true;
         pending = false;
@@ -896,6 +915,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   async function submit() {
     if (saving) return;
+    if (editing) flushPending.current();
     setSaving(true);
     setError("");
     setNeedsAuthToSave(false);
@@ -967,6 +987,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       } else {
         await save(Boolean(editing), published);
       }
+      if (editing) {
+        stopLocalSave.current();
+        try { editDraft.current?.clear(); } catch { /* Successful update has a new revision. */ }
+      }
       if (!editing && !clonedFrom) {
         stopLocalSave.current();
         for (const record of records) await deleteDraftPhoto(record.id);
@@ -983,6 +1007,16 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
+    resetEditDraft: () => {
+      const base = editDraft.current?.base;
+      if (!base) return;
+      commitSnapshot(()=>base.snapshot,{kind:"discrete"});
+      setPublished(base.settings.published);
+      setAccepting(base.settings.accepting);
+      setGuestbook(base.settings.guestbook);
+      setWishChoices(base.settings.wishChoices);
+      setDraftRestored(false);
+    },
     changes, restoreRelease, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {

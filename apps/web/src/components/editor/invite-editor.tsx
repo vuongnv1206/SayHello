@@ -240,9 +240,7 @@ export function InviteEditor({
             {s.saving
               ? "Đang lưu…"
               : s.editing
-                ? canUndo
-                  ? "Chưa lưu thay đổi"
-                  : "Chế độ chỉnh sửa"
+                ? s.localSave==="saved" ? "Đã lưu nháp trên thiết bị" : canUndo ? "Đang sửa" : "Chế độ chỉnh sửa"
                 : s.localSave === "saving" ? "Đang lưu…" : s.localSave === "saved" ? "Đã lưu trên thiết bị" : ""}
           </span>
           <button
@@ -272,6 +270,12 @@ export function InviteEditor({
           </button>
         </div>
       </header>
+      {s.editing && (s.localSave==="tab" || (s.draftRestored && s.localSave!=="idle")) && (
+        <div role="status" className="flex flex-wrap items-center justify-center gap-x-3 px-3 text-sm">
+          {s.localSave==="tab" ? "Tab khác đã sửa nháp. Thay đổi này chỉ lưu trong tab hiện tại." : "Đã mở lại nháp trên thiết bị."}
+          <button type="button" className="min-h-11 underline underline-offset-4" onClick={s.resetEditDraft}>Dùng bản trên máy chủ</button>
+        </div>
+      )}
       {s.localSave === "failed" && (
         <p role="alert" className="px-3 py-2 text-center text-[13px]">
           Chưa lưu được nháp. Kiểm tra dung lượng và quyền lưu của trình duyệt trước khi thoát.

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Nháp sửa thiệp đã lưu dùng mã phiên bản do máy chủ trả sau khi xác thực. So sánh với dữ liệu ban đầu để chỉ ghi phần thay đổi, tách khỏi nháp tạo mới. So giá trị đã đọc trước khi ghi hoặc xóa để tránh xóa nháp khác. Nếu tab khác đã ghi, chuyển sang bộ nhớ phiên và báo cho người dùng trước khi đóng tab.
+
 - Lịch sử chỉ lưu bản công khai trước khi bị thay thế trong cùng giao dịch. Đọc theo chủ và ID thiệp, không khôi phục bằng cách tạo lại thiệp vì RSVP và lời chúc gắn với ID cũ. Đưa bản đã chọn qua cùng hàm chuyển dữ liệu như khi mở Studio và thêm vào hàng đợi hoàn tác.
 
 - So phiên bản Studio và cập nhật trong cùng giao dịch sau khi khóa dòng thiệp theo chủ. Chỉ xoay mã khi nội dung, thiết kế hoặc trạng thái thay đổi. Lượt mở thiệp và phản hồi của khách không làm mất quyền cập nhật từ tab đang sửa. Không ghi số tài khoản vào hộp xác nhận.
