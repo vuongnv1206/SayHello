@@ -17,6 +17,7 @@ import {
   type WeddingStyleFilter,
 } from "@/lib/theme-styles";
 import { FavoriteHeart, favoriteId, useDesignFavorites } from "../design-favorites";
+import type { CoverFrame } from "./photos/cover-fit";
 import { PhotoEditor } from "./photos/photo-editor";
 import { listDraftPhotos } from "./photos/draft-photos";
 import { photoTone, suggestPalette } from "./photos/photo-palette";
@@ -314,6 +315,7 @@ export type StudioSheetsProps = {
   onSelectSection: (entry: SceneEntry) => void;
   calendarParts?: string[];
   sectionLayout?: string[];
+  coverFrame?: CoverFrame;
   toggleSection: (token: string | string[]) => void;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
@@ -395,7 +397,7 @@ export type StudioSheetsProps = {
 export function StudioSheets({
   quickFields,
   sections, onSelectSection,
-  calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements,
+  calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
   sheet,
   onClose,
   onOpenSheet,
@@ -737,6 +739,7 @@ export function StudioSheets({
 
           {sheet === "photos" && (
             <PhotoEditor
+              coverFrame={coverFrame}
               placements={placements}
               setPlacements={setPlacements}
               flush={flushPhotos}

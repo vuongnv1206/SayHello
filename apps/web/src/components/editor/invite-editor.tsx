@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { StudioCanvas } from "./studio-canvas";
 import type { SceneEntry } from "./scene-index";
+import type { CoverFrame } from "./photos/cover-fit";
 import { missingFields, StudioSheets, TemplatePickerPopover } from "./studio-sheets";
 import type { InlineFieldKey, StudioSheetKey } from "./studio-types";
 import { useInviteDraft } from "./use-invite-draft";
@@ -27,6 +28,7 @@ export function InviteEditor({
   const s = useInviteDraft(catalog);
   const { commitInlineField, commitCouple, undo, redo, canUndo, canRedo } = s;
   const [sheet, setSheet] = useState<StudioSheetKey>(null);
+  const [coverFrame, setCoverFrame] = useState<CoverFrame>();
   const [sections, setSections] = useState<SceneEntry[]>([]);
   const [destination, setDestination] = useState<SceneEntry | null>(null);
   const [quickFields, setQuickFields] = useState<ReadonlySet<string>>(new Set());
@@ -267,6 +269,7 @@ export function InviteEditor({
       {/* Sân khấu trung tâm: tấm thiệp thật chiếm trọn không gian */}
       {currentTheme && (
         <StudioCanvas
+          onCoverFrame={setCoverFrame}
           onSections={setSections}
           destination={destination}
           defaultHost={defaultHost}
@@ -346,6 +349,7 @@ export function InviteEditor({
       )}
 
       <StudioSheets
+        coverFrame={coverFrame}
         sections={sections}
         onSelectSection={(entry) => {
           setSheet(null);

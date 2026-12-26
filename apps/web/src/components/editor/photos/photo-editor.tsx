@@ -5,6 +5,7 @@ import { DropdownMenu } from "radix-ui";
 import { swapDraftPhotos, arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
+import { suggestCover, type CoverFrame } from "./cover-fit";
 import { framedBlob } from "./frame-blob";
 import { FrameDialog } from "./frame-dialog";
 import { PhotoNote } from "./photo-note";
@@ -28,7 +29,7 @@ const slots = [
 
 const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 80: "Dưới" };
 
-type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
+type PlacementProps = { coverFrame?: CoverFrame; placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
 
 type LibraryItem = DraftPhotoItem & PhotoPlacement & { blob: Blob };
 
@@ -68,11 +69,12 @@ function ImportProgress() {
   return status || "+ Kéo thả hoặc chọn ảnh cưới";
 }
 
-function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
+function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
   const [editingId, editFrame] = useState("");
   const [swapping, setSwapping] = useState("");
   const [library, setItems] = useState<LibraryItem[]>([]);
   const items = arrangeDraftPhotos(library, placements);
+  const suggestion = suggestCover(items, coverFrame);
   const editing = items.find(item => item.id === editingId);
   const originals = new Map<string, number>();
   const matches = items.map((item, i) => {
@@ -104,7 +106,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         seen.add(r.id);
         const url = URL.createObjectURL(r.blob);
         urls.add(url);
-        mapped.push({ blob: r.blob, preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size });
+        mapped.push({ ratio: r.ratio, blob: r.blob, preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size });
       }
       if (mapped.length) setItems(prev => [...prev, ...mapped].sort((a,b) => a.order - b.order || a.createdAt - b.createdAt));
     }
@@ -188,6 +190,14 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         changePlacement(editing.id, { frame, pinned: true, focus: 50 });
         editFrame("");
       }} />}
+      {!busy && !swapping && suggestion && (
+        <button type="button" className="mt-3 flex min-h-12 w-full items-center gap-3 rounded-xl bg-subtle p-2 text-left text-sm text-ink"
+          onClick={() => setPlacements(swapDraftPhotos(items, suggestion.hero, items[suggestion.index].id))}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- local draft */}
+          <img alt="" className="size-12 shrink-0 rounded-lg object-cover" src={items[suggestion.index].url} />
+          <span>Thử ảnh {suggestion.index + 1} làm bìa<span className="block text-[13px] text-ink-muted">Ảnh này ít bị cắt hơn trong khung hiện tại.</span></span>
+        </button>
+      )}
       {swapping && (
         <div className="sticky top-0 z-10 mt-2 flex items-center justify-between rounded-lg bg-subtle px-3 text-[13px] text-ink">
           Chọn ảnh đổi với ảnh {items.findIndex(item => item.id === swapping) + 1}
@@ -281,6 +291,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
 }
 
 export function PhotoEditor({
+  coverFrame,
   placements, setPlacements,
   flush,
   slug,
@@ -291,6 +302,7 @@ export function PhotoEditor({
   palette,
   restorePalette,
 }: {
+  coverFrame?: CoverFrame;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
   flush: { current: null | (() => Promise<void>) };
@@ -306,7 +318,7 @@ export function PhotoEditor({
   const uploadState = usePhotoUpload({ flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
 
   if (!slug) {
-    return <DraftPhotoUploader theme={theme} onChange={onChange} placements={placements} setPlacements={setPlacements} />;
+    return <DraftPhotoUploader coverFrame={coverFrame} theme={theme} onChange={onChange} placements={placements} setPlacements={setPlacements} />;
   }
 
   const renderSlots = (list: string[][]) =>

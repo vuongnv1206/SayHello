@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.2 · `tests/studio-cover-fit.spec.mjs` kiểm tra A Good Day trên Chromium. Cùng bộ ảnh thử, khung 320/390 px gợi ý ảnh dọc, 1440 px gợi ý ảnh vuông. Kiểm tra đổi kích thước hai chiều, ghim, chấp nhận và tải lại. `tests/studio-cover-fit.test.mjs` kiểm tra ngưỡng và loại trừ ảnh có lựa chọn riêng. Chưa kiểm chứng mọi mẫu hay điện thoại thật.
+
 - Đợt 5.2 · `tests/studio-photo-contrast.spec.mjs` kiểm tra A Good Day và Everafter trên Chromium 320/390/1440 px với nền trắng, đen, chia vùng và thử căn dọc ở A Good Day. Tỷ lệ thấp nhất tại các tâm vùng lấy mẫu trên nền bất lợi đồng màu là 8,88∶1 và 6,72∶1 tương ứng. Chưa đo toàn bộ ký tự, ảnh thật hay máy thật. Kiểm tra lại đủ nội dung 64 mẫu.
 
 - Đợt 5.2 · Đã kiểm tra gợi ý màu theo vùng cắt, bỏ qua ảnh ít màu và trường hợp màu đối lập bằng `tests/studio-palette.test.mjs`. Trên Hiyori B, Chromium 320/390/1440 giữ Trà sữa tới khi khách chọn Xanh xô thơm, đổi gợi ý thành Lam khói sau khi ẩn ảnh đầu. Xem `tests/studio-palette.spec.mjs`.

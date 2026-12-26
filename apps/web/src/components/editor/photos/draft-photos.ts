@@ -5,6 +5,7 @@ import { arrangeDraftPhotos, type PhotoPlacement } from "../draft-history";
 export type DraftPhotoMeta = {
   id: string;
   slotKey?: string;
+  ratio?: number;
   sample?: Uint8ClampedArray;
   digest?: string;
   name: string;

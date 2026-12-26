@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Gợi ý ảnh bìa trong Studio phải đối chiếu URL blob của ảnh chính theo đúng iframe đang dùng. A Good Day trên desktop có hai ảnh bằng nhau, ảnh phụ đứng trước trong DOM. Với object-fit cover, phần diện tích còn lại bằng tỉ lệ cạnh nhỏ hơn chia cho tỉ lệ cạnh lớn hơn giữa ảnh và khung. Chỉ gợi ý nếu ảnh hiện tại giữ dưới 70%, ảnh mới giữ ít nhất 65% và tăng ít nhất 20 điểm phần trăm. Không suy đoán nội dung bị mất sau mặt nạ trang trí.
+
 - Chỉ nạp `client/photo-contrast.js` khi ảnh cá nhân có data-contrast-photo="personal". Dành cho ảnh cover neo theo phần trăm. Đo vùng data-contrast-zone trong cùng phần tử cha sau khi ảnh và font tải xong, đo lại khi đổi kích thước. Lấy mẫu 64×32 theo vùng chữ, tính độ chói tương đối, tránh đổi màu toàn ảnh. Theme tự quyết định lớp phủ. Khi canvas bị chặn đọc pixel, dùng mức phủ bảo vệ. Đo trên ảnh chụp đã ẩn màu chữ để tránh lấy màu nét chữ làm nền. Kiểm tra riêng vùng có gradient hoặc mask.
 
 - Dùng lại mẫu RGBA 8×8 trong nháp cho gợi ý bảng màu. Chỉ xét tâm ô nằm trong vùng cắt. Bỏ ô trong suốt, gần xám và trường hợp các hướng màu triệt tiêu nhau. So màu với swatch có sẵn, ưu tiên mẫu hiện tại. Phép so màu này không đánh giá độ tương phản chữ trên ảnh.

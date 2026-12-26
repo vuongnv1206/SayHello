@@ -9,6 +9,7 @@ import { lunarText } from "@sayhello/engine/lunar";
 import type { LivePreviewPayload } from "./live-preview";
 import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
+import { observeCover, type CoverFrame } from "./photos/cover-fit";
 import { framedBlob } from "./photos/frame-blob";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { compressImage, prepareDraftImage } from "./photos/image-tools";
@@ -51,6 +52,7 @@ type BufferState = {
 };
 
 type StudioCanvasProps = {
+  onCoverFrame: (frame?: CoverFrame) => void;
   onSections: (entries: SceneEntry[]) => void;
   destination: SceneEntry | null;
   placements?: PhotoPlacement[];
@@ -989,7 +991,7 @@ html.sh-open:not(.sh-readonly) :is(.st-date,.bf-date.is-main,.bf-ev-time,.bf-ev-
 }
 
 export function StudioCanvas({
-  destination, onSections,
+  destination, onSections, onCoverFrame,
   placements,
   setPlacements,
   starting,
@@ -1062,6 +1064,9 @@ export function StudioCanvas({
   const photoUrlsByKeyRef = useRef<Map<string, string>>(new Map());
   const allObjectUrlsRef = useRef<Set<string>>(new Set());
   const draftBatchUrlsRef = useRef<[string[], string[]]>([[], []]);
+  const stopCoverObserver = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => stopCoverObserver.current?.(), []);
+  const heroIndexRef = useRef<[number, number]>([0, 0]);
   const draftIdsRef = useRef<[string[], string[]]>([[], []]);
 
   const syncFontLinks = useCallback((urls: unknown, fontFaces?: unknown) => {
@@ -1284,6 +1289,7 @@ export function StudioCanvas({
         }
         urls.forEach(url => allObjectUrlsRef.current.add(url));
         draftBatchUrlsRef.current[targetSlot] = urls;
+        heroIndexRef.current[targetSlot] = Math.max(0, photos.findIndex(photo => photo.role === "hero"));
         draftIdsRef.current[targetSlot] = photos.map(photo => photo.id);
         const rawHtml = html.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g,
           (path, index) => urls[Number(index)] || path);
@@ -1517,6 +1523,9 @@ export function StudioCanvas({
         const doc = iframeRefs.current[slot]?.contentDocument;
         if (doc && !readOnly) {
           onSections(readSceneIndex(doc));
+          stopCoverObserver.current?.();
+          const hero = heroIndexRef.current[slot];
+          stopCoverObserver.current = observeCover(doc, draftBatchUrlsRef.current[slot][hero], draftIdsRef.current[slot][hero], onCoverFrame);
           const jump = pendingSection.current;
           if (jump) {
             pendingSection.current = null;
@@ -1639,7 +1648,7 @@ export function StudioCanvas({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [starting, readOnly, guestPreview, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession, onSections]);
+  }, [starting, readOnly, guestPreview, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession, onSections, onCoverFrame]);
 
   const startEndInline = useCallback(
     (session: InlineEditSession, textToApply: string, commitValue?: string) => {

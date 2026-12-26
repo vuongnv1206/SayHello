@@ -5,7 +5,7 @@ const MAX_DIMENSION = 2048;
 const SKIP_BELOW_BYTES = 1.5 * 1024 * 1024;
 const TARGET_MAX_BYTES = 3.5 * 1024 * 1024;
 
-type PhotoAnalysis = { focus?: 20 | 50 | 80; sample?: Uint8ClampedArray; digest?: string };
+type PhotoAnalysis = { ratio?: number; focus?: 20 | 50 | 80; sample?: Uint8ClampedArray; digest?: string };
 
 export async function prepareDraftImage(raw: File) {
   if (!/^image\/(jpeg|png|webp)$/i.test(raw.type)) throw new Error("Chọn ảnh JPG, PNG hoặc WebP.");
@@ -24,6 +24,7 @@ export async function prepareDraftImage(raw: File) {
     try {
       image.src = url;
       await image.decode();
+      analysis.ratio = image.naturalWidth / image.naturalHeight;
     } catch {
       throw new Error("Không đọc được ảnh. Hãy chọn tệp khác.");
     } finally {
@@ -41,6 +42,7 @@ export async function compressImage(file: File, analysis?: PhotoAnalysis): Promi
     bitmap = await createImageBitmap(file);
     const { width, height } = bitmap;
     if (analysis) {
+      analysis.ratio = width / height;
       analysis.focus = await trialFocus(bitmap);
       try {
         const thumb = document.createElement("canvas");
