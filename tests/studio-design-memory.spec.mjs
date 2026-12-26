@@ -78,6 +78,7 @@ try {
   assert.equal((await draft()).groom, "Quang");
   await page.evaluate(() => window.restoreWrite());
   await button("Thử lưu lại").click();
+  await button("Thử lưu lại").waitFor({ state: "detached" });
   assert.equal((await draft()).groom, "Huy");
   console.log("PASS quota failure preserves previous draft and retries user edits");
 

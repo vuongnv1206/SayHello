@@ -1,6 +1,6 @@
 "use client";
 
-import { openLocalDraft } from "./local-draft";
+import { openLocalDraft, withDraftLock } from "./local-draft";
 import { openEditDraft, clearLocalHistory, readLocalHistory, saveLocalHistory } from "./edit-draft";
 import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -540,10 +540,20 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     function onHide() {
       if (document.hidden) save();
     }
-    const timer = window.setTimeout(save, 600);
+    // A queued save may outlive this edit. On pagehide the browser can freeze
+    // before granting a lock, so keep the synchronous last-chance flush above.
+    let active = true;
+    function schedule(replace: boolean) {
+      if (editing) return save();
+      void withDraftLock(() => {
+        if (active && pending) persist(replace);
+      });
+    }
+    const timer = window.setTimeout(() => schedule(false), 600);
     window.addEventListener("pagehide", save);
     document.addEventListener("visibilitychange", onHide);
     const stop = () => {
+      active = false;
       window.clearTimeout(timer);
       window.clearTimeout(indicator);
       window.removeEventListener("pagehide", save);
@@ -552,7 +562,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     flushPending.current = save;
     resolveDraft.current = replace => {
       pending = true;
-      persist(replace);
+      schedule(replace);
     };
     stopLocalSave.current = () => { pending = false; stop(); };
     return stop;
@@ -857,8 +867,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     [commitSnapshot]
   );
 
-  const clearDraft = useCallback(() => {
-    if (!deviceDraft.current?.clear()) return;
+  const clearDraft = useCallback(async () => {
+    if (!await withDraftLock(() => deviceDraft.current?.clear())) return;
     stopLocalSave.current();
     setLocalSave("idle");
     releaseAudio();
@@ -1016,14 +1026,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (pendingSlug || (!editing && audio) || records.some(record => !record.hidden)) {
         if (!pendingSlug) {
           // Check durable storage before creating a private invitation.
-          if (!clonedFrom && !editing && deviceDraft.current?.write(JSON.stringify(localDraft)) !== "saved") {
+          if (!clonedFrom && !editing && await withDraftLock(() => deviceDraft.current?.write(JSON.stringify(localDraft))) !== "saved") {
             setLocalSave("tab");
             throw new Error(conflict);
           }
           await save(false, false);
           stopLocalSave.current();
           setPendingSlug(address);
-          if (!clonedFrom && !editing && deviceDraft.current?.write(JSON.stringify({ ...localDraft, pendingSlug: address })) !== "saved") {
+          if (!clonedFrom && !editing && await withDraftLock(() => deviceDraft.current?.write(JSON.stringify({ ...localDraft, pendingSlug: address }))) !== "saved") {
             setLocalSave("tab");
             throw new Error(conflict);
           }
@@ -1047,7 +1057,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       }
       if (!editing && !clonedFrom) {
         stopLocalSave.current();
-        if (deviceDraft.current?.clear()) {
+        if (await withDraftLock(() => deviceDraft.current?.clear())) {
           for (const record of records) await deleteDraftPhoto(record.id);
         }
         clearLocalHistory();
@@ -1102,7 +1112,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, wishChoices, wishMotion, setWishMotion, accepting, setAccepting,
-    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, replaceLocalDraft: () => resolveDraft.current(true), retryLocalSave: () => flushPending.current(),
+    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, replaceLocalDraft: () => resolveDraft.current(true), retryLocalSave: () => resolveDraft.current(false),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };
 }

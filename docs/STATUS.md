@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.2](STUDIO.md) · Xếp lần lượt các lượt tự lưu nháp tạo mới giữa các tab bằng Web Locks. Đã thử giữ khóa, chỉnh sửa liên tiếp, tải lại tab xung đột, mô phỏng rời trang và trình duyệt thiếu Web Locks.
+
 - [2.2](STUDIO.md) · Phát hiện nháp tạo mới đã đổi ở tab khác khi lưu và gửi. Giữ bản xung đột trong tab, cho chọn bản cần giữ. Tệp gốc dùng chung.
 
 - [2.4](STUDIO.md) · Khi dựng thiệp lỗi trong lúc sửa cùng mẫu, Studio giữ bản xem gần nhất, hiển thị lỗi và cho thử lại. API bỏ cơ chế trả về toàn bộ dữ liệu mẫu khi thông tin không hợp lệ.

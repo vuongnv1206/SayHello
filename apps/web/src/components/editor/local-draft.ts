@@ -2,6 +2,23 @@ import { DRAFT_KEY } from "./types";
 
 const tabKey = DRAFT_KEY + ":tab";
 
+// Lock only the synchronous comparison and write, never the network or photo processing.
+export async function withDraftLock<T>(action: () => T): Promise<T> {
+  let started = false;
+  try {
+    if (navigator.locks) {
+      return await navigator.locks.request(DRAFT_KEY, () => {
+        started = true;
+        return action();
+      });
+    }
+  } catch (error) {
+    // Storage errors must reach the caller. Never replay a write that already ran.
+    if (started) throw error;
+  }
+  return action();
+}
+
 // A reload can rotate the history ID without changing the actual invitation.
 function sameDraft(a: string | null, b: string | null) {
   if (a === b) return true;

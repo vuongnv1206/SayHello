@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Khóa ghi nháp.** Chỉ giữ khóa khi đọc đối chiếu và ghi bộ nhớ trình duyệt. Kiểm tra lượt sửa còn hiệu lực khi nhận khóa. Khi trang sắp bị đóng băng, ghi ngay phần còn chờ. Nếu thao tác lưu đã chạy rồi báo lỗi, không chạy lại bên ngoài khóa.
+
 - **Cùng nháp ở hai tab.** So sánh nội dung trước khi tự lưu, gửi và dọn nháp sau khi gửi. Bỏ qua mã lịch sử thay đổi do tải lại. Thử hai trang trong cùng một browser context, kiểm tra cả hai hướng giải quyết và giữ bố cục ảnh khi tải lại.
 
 - **Bản xem lỗi.** Tách trường còn trống được phép minh họa khỏi lỗi kiểm tra dữ liệu. Không đổi toàn bộ thiệp về bản mẫu. Chỉ xóa cảnh báo sau khi đã dựng được HTML thay thế, tránh mất nút thử lại khi thao tác đóng bảng gây thêm yêu cầu.
