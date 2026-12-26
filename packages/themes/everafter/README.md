@@ -17,3 +17,6 @@ Sau bìa là hai thẻ chân dung, mốc truyện xen kẽ, lời mời gia đì
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu T12](https://ecard.in.th/demo). Đối chiếu thẻ kính hiện trong 1 giây, lịch khi cuộn ngược, album và thanh dưới. Phục hồi hover nâng 2 px, đổi nền và bóng cho nút hồi âm và gửi trên desktop. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+
+**Ảnh cá nhân.** Tăng độ đậm của nền xanh sau bảng thông tin khi ảnh quá sáng. Giữ màu chữ, khung và lớp mờ gốc. Demo giữ thiết kế gốc. Xem [kiểm tra tương phản](../../../tests/studio-photo-contrast.spec.mjs).

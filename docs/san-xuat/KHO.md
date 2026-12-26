@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Chỉ nạp `client/photo-contrast.js` khi ảnh cá nhân có data-contrast-photo="personal". Dành cho ảnh cover neo theo phần trăm. Đo vùng data-contrast-zone trong cùng phần tử cha sau khi ảnh và font tải xong, đo lại khi đổi kích thước. Lấy mẫu 64×32 theo vùng chữ, tính độ chói tương đối, tránh đổi màu toàn ảnh. Theme tự quyết định lớp phủ. Khi canvas bị chặn đọc pixel, dùng mức phủ bảo vệ. Đo trên ảnh chụp đã ẩn màu chữ để tránh lấy màu nét chữ làm nền. Kiểm tra riêng vùng có gradient hoặc mask.
+
 - Dùng lại mẫu RGBA 8×8 trong nháp cho gợi ý bảng màu. Chỉ xét tâm ô nằm trong vùng cắt. Bỏ ô trong suốt, gần xám và trường hợp các hướng màu triệt tiêu nhau. So màu với swatch có sẵn, ưu tiên mẫu hiện tại. Phép so màu này không đánh giá độ tương phản chữ trên ảnh.
 
 - Thử nghiệm căn mặt Studio dùng @mediapipe/face_detection 0.4.1646425229 (Apache-2.0). Chạy npm install và node apps/web/scripts/sync-engine.mjs để tạo tài nguyên riêng trong public/studio-face, ngoài bộ thiệp. Bản cố định cần sửa hai chỗ khi sinh JS cho worker, bỏ tệp nhị phân khỏi importScripts và gán WebGL context hiện hành. Khi nâng phiên bản, kiểm lại bằng mô hình thật.

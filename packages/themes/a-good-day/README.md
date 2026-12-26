@@ -13,3 +13,6 @@ Mã công khai `a-good-day` · Standard · [Mẫu gốc](https://saranghada.com/
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu T01](https://saranghada.com/th/templates/a-good-day/sample/). So dấu sáp và nhịp mở phong thư. Vòng nhắc mở đổi từ 2 thành 2,6 giây ease-out, phóng 0,95 → 1,2 rồi tắt ở 70%. Giữ ảnh và lời cảm ơn của đôi ở cuối. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+
+**Ảnh cá nhân.** Tăng lớp nền giấy sau tiêu đề và tên đôi uyên ương độc lập khi vùng ảnh bên dưới quá tối. Demo giữ thiết kế gốc. Xem [kiểm tra tương phản](../../../tests/studio-photo-contrast.spec.mjs).

@@ -30,8 +30,8 @@ function nav(c){
 }
 function hero(c){
   const {hero}=pictures(c),d=parts(c.main?.date);
-  return html`${hero?html`<img class="ea-photo" src="${hero}" alt="${c.names.pair}" fetchpriority="high">`:''}
-    <div class="ea-shell"><div class="ea-panel">
+  return html`${hero?html`<img class="ea-photo" data-contrast-photo="${c.data.images?.personal?'personal':'demo'}" src="${hero}" alt="${c.names.pair}" fetchpriority="high">`:''}
+    <div class="ea-shell"><div class="ea-panel" data-contrast-zone="panel">
       <h1>${c.names.first}<i>&amp;</i>${c.names.second}</h1>
       ${d?html`<p class="ea-date">${d.d} tháng ${d.mo} năm ${d.y}</p>`:''}
       ${c.main?.venue?html`<p class="ea-venue">${c.main.venue}</p>`:''}

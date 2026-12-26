@@ -32,9 +32,9 @@ function bind(button,c,start){
 function hero(c){
   const {hero:src}=pictures(c);
   return html`<div class="ag-side" aria-hidden="true"></div>
-    ${src?html`<img class="ag-photo" fetchpriority="high" src="${src}" alt="${c.names.pair}">`:''}
-    <div class="ag-title"><span>The</span>Wedding<small>OF</small></div>
-    <h1 class="ag-names"><span>${c.names.first}</span><b>✧</b><span>${c.names.second}</span></h1>`;
+    ${src?html`<img class="ag-photo" data-contrast-photo="${c.data.images?.personal?'personal':'demo'}" fetchpriority="high" src="${src}" alt="${c.names.pair}">`:''}
+    <div class="ag-title" data-contrast-zone="top"><span>The</span>Wedding<small>OF</small></div>
+    <h1 class="ag-names" data-contrast-zone="bottom"><span>${c.names.first}</span><b>✧</b><span>${c.names.second}</span></h1>`;
 }
 export default seasonTheme({
   id:'a-good-day',name:'A Good Day',tagline:'Chạm dấu sáp màu rượu vang để mở phong bì hồng và trang ảnh viết tay.',

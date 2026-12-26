@@ -242,6 +242,10 @@ export async function boot(theme) {
   if (ctx.decoration.depth) depth25d(document, ctx);
   if (ctx.decoration.foil) foilFx(document, ctx);
   bindPhotos(data, ctx);
+  const covers = document.querySelectorAll('img[data-contrast-photo="personal"]');
+  if (covers.length) import('./photo-contrast.js').then(({bindPhotoContrast}) => {
+    covers.forEach(bindPhotoContrast);
+  }).catch(() => { /* Original theme gradients remain available offline. */ });
   bindFloatingWishes(data, ctx);
 
   // Thanh tiến độ đọc ánh kim cho hạng Premium và VIP

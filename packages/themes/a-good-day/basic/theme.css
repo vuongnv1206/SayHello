@@ -39,7 +39,10 @@ body{font-size:16px;line-height:1.6;overflow-x:clip}
 #doi-uyen-uong:not(:has(.ag-photo)){min-height:350px}
 
 .ag-photo{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 40%;z-index:-1;mask-image:linear-gradient(#000 75%,#000c 85%,transparent)}
-#doi-uyen-uong:before{content:"";position:absolute;inset:0;background:linear-gradient(#fbf9f5de,transparent 37%,transparent 74%,var(--sh-bg));z-index:0;pointer-events:none}
+#doi-uyen-uong:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(#fbf9f5de,transparent 37%,transparent 74%,var(--sh-bg)),
+  linear-gradient(to bottom,rgba(251,249,245,var(--photo-top,0)) var(--photo-top-edge,0px),transparent calc(var(--photo-top-edge,0px) + 9%)),
+  linear-gradient(to top,rgba(248,248,247,var(--photo-bottom,0)) var(--photo-bottom-edge,0px),transparent calc(var(--photo-bottom-edge,0px) + 9%));z-index:0;pointer-events:none}
 .ag-title,.ag-names{font:400 clamp(24px,7.5vw,48px)/1.1 var(--sh-font-display);color:#39342f;position:relative;margin:0}
 .ag-title{width:min(50%,250px);font-size:min(17cqw,90px);transform:rotate(-7deg);line-height:.72;padding:8px 0}
 .ag-title span{display:block;font-size:.65em;margin-left:-38%}
