@@ -447,6 +447,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/herbier/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "a-good-day": {
+    id: "a-good-day",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("a-good-day") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["a-good-day"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/a-good-day/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
   "papercloud": {
     id: "papercloud",
     collection: "standard",

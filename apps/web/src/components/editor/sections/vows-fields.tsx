@@ -7,6 +7,7 @@ export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateN
 const editorialNames = new Map([
   ["omniweb", "OMNIWEB Japanese"],
   ["kappan", "Kappan"],
+  ["a-good-day", "A Good Day"],
   ["papercloud", "Papercloud"],
   ["herbier", "Herbier"],
   ["chi-hong", "Chỉ Hồng Se Duyên"],

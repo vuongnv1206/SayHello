@@ -40,7 +40,7 @@ test('Papercloud · đổi khổ giấy theo ảnh bìa',()=>{
   assert.doesNotMatch(empty,/class="pc-stage"/);
 });
 
-const sourcePaper = ['omniweb', 'kappan', 'papercloud', 'herbier', 'hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
+const sourcePaper = ['omniweb', 'a-good-day', 'kappan', 'papercloud', 'herbier', 'hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
 
 for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];
@@ -406,5 +406,23 @@ test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và l�
       const pos=doc.indexOf('id="'+id+'"');
       assert.ok(pos>prev,id);prev=pos;
     }
+  }
+});
+
+test('A Good Day · không lẫn ảnh và lịch trình mẫu vào thiệp khách',()=>{
+  const theme=STANDARD_THEMES['a-good-day'],demo=STANDARD_DEMOS['a-good-day'];
+  const {value}=parseInvitationInput({theme:'a-good-day',slug:'ngay-vui',bride:'Nguyễn Thị Minh Anh',groom:'Trần Hoàng Quang Huy',
+    events:[{title:'Tiệc cưới',date:'2027-06-18T17:30',venue:'Sảnh Sen'}],
+    vows:{program:'17:00 | Đón bạn ở sảnh',privateNote:'Hẹn nhau ở sân trước'}});
+  const data=buildInviteData(demo,value.content,'ngay-vui');
+  for(const n of [0,1,3,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/moment-'+i+'.webp');
+    const doc=renderDocument(theme,{...data,images:{personal:true,album}});
+    assert.equal(doc.includes('id="album"'),n>1);
+    assert.match(doc,/Đón bạn ở sảnh/);
+    assert.match(doc,/Hẹn nhau ở sân trước/);
+    assert.doesNotMatch(doc,/id="chan-dung"|Đón khách và chụp ảnh/);
+    for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
+    for(const src of [demo.images.bride,demo.images.groom,demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
   }
 });

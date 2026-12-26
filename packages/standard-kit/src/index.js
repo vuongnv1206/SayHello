@@ -217,6 +217,7 @@ import jardim from '../../themes/jardim/basic/theme.js';
 import korean from '../../themes/korean/basic/theme.js';
 import gamSon from '../../themes/gam-son/basic/theme.js';
 import herbier from '../../themes/herbier/basic/theme.js';
+import goodDay from '../../themes/a-good-day/basic/theme.js';
 import papercloud from '../../themes/papercloud/basic/theme.js';
 import kappan from '../../themes/kappan/basic/theme.js';
 import omniweb from '../../themes/omniweb/basic/theme.js';
@@ -227,6 +228,7 @@ import trangNon from '../../themes/trang-non/basic/theme.js';
 import butNghien from '../../themes/but-nghien/basic/theme.js';
 for(const [theme,hero,thanks] of [
   [herbier,beach('hero'),beach('thanks')],
+  [goodDay,beach('hero'),beach('thanks')],
   [papercloud,still('thanks'),still('hero')],
   [kappan,sun(3),sun(1)],
   [omniweb,still('hero'),still('thanks')],
@@ -251,6 +253,12 @@ for(const [theme,hero,thanks] of [
       album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
     sample.program='09:00 | Lễ gia tiên\n11:00 | Đón khách\n11:30 | Khai tiệc\n13:00 | Chụp ảnh cùng hai gia đình';
     sample.tips='Tìm đường đến tiệc thế nào? | Bạn chọn Chỉ đường ở phần Lịch cưới để mở bản đồ.\nMình đi cùng người thân được không? | Khi hồi âm, bạn cho chúng mình biết tổng số khách để hai nhà chuẩn bị nhé.';
+  }
+  if(theme.id==='a-good-day'){
+    sample.images={...sample.images,bride:beach('bride'),groom:beach('groom'),
+      album:[beach('walk'),beach('sail'),beach('dinner'),sun(6),sun(7),sun(8),still('garden-couple'),still('tea')]};
+    sample.program='09:00 | Đón khách và chụp ảnh\n09:30 | Lễ thành hôn\n11:00 | Gặp mặt hai gia đình\n11:30 | Khai tiệc';
+    sample.story=[];
   }
   if(theme.id==='korean'){
     sample.images.album=[beach('walk'),beach('bride'),beach('groom'),beach('sail'),beach('dinner'),sun(7),sun(8),sun(6)];

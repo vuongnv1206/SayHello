@@ -1,5 +1,6 @@
 {
   "standard-kit/src/editions/herbier.js": "themes/herbier/basic/theme.js",
+  "standard-kit/src/editions/a-good-day.js": "themes/a-good-day/basic/theme.js",
   "standard-kit/src/editions/papercloud.js": "themes/papercloud/basic/theme.js",
   "standard-kit/src/editions/kappan.js": "themes/kappan/basic/theme.js",
   "standard-kit/src/editions/omniweb.js": "themes/omniweb/basic/theme.js",
@@ -9,6 +10,7 @@
   "standard-kit/src/editions/trang-non.js": "themes/trang-non/basic/theme.js",
   "standard-kit/src/editions/but-nghien.js": "themes/but-nghien/basic/theme.js",
   "themes/herbier/theme.css": "themes/herbier/basic/theme.css",
+  "themes/a-good-day/theme.css": "themes/a-good-day/basic/theme.css",
   "themes/papercloud/theme.css": "themes/papercloud/basic/theme.css",
   "themes/kappan/theme.css": "themes/kappan/basic/theme.css",
   "themes/omniweb/theme.css": "themes/omniweb/basic/theme.css",

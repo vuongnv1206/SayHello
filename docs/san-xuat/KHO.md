@@ -6,6 +6,8 @@
 
 **Khảo sát mẫu có phần xem trước.** Với [Paperless Post](../../packages/themes/botanical-pressed-wildflower/README.md), mở Preview rồi tìm iframe có đường dẫn `/composition/` trước khi đọc chuyển động. Trang danh mục có animation và nút phát riêng. DOM ban đầu có thể chưa có iframe. Với [Jardim](../../packages/themes/jardim/README.md), kiểm tra khung giữa khi hoa tách và chữ phía dưới bắt đầu hiện. Đo riêng tọa độ thẻ, hàng ngày giờ và thanh hồi âm sau khi font tải xong. Một dòng tên dài có thể đẩy lịch xuống dù ảnh đã khớp. Cho phép nét lá vượt viewBox nhưng cắt toàn cảnh tại mép bìa.
 
+- **Mở phong bì bằng dấu sáp.** [A Good Day](../../packages/themes/a-good-day/README.md) dùng chiều rộng phong bì để tính cả dấu và nắp. Khi đo trang có lớp chờ, đợi hết pha mở 4,3 giây trước khi lấy khổ nội dung. Đo sớm có thể trả về cột rộng 0 px.
+
 ## Kho sáng tạo trong Admin
 
 Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc theo phần thiệp, nhóm và thao tác. Theo kỹ thuật gom biến thể. Theo mẫu gốc dẫn đến nguồn, phong cách và gợi ý phối. Đọc [cách phát triển từ ý tưởng](../THEMES.md) khi tự sáng tạo.
