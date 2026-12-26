@@ -653,7 +653,13 @@ function buildBridgeScript(
       var eventCard = rawEl.closest("[data-ev]");
       if(eventCard && !rawEl.closest("a,button,img,form,summary,[role=button],.sh-cal,.sh-cd,[data-sh=countdown]")){
         var index = Number(eventCard.dataset.ev);
-        if(Number.isInteger(index) && index >= 0 && index !== cfg.hints.mainIndex){
+        // A combined venue/address or date label cannot be saved as a single text field.
+        var mainCard = index === cfg.hints.mainIndex;
+        var target = mainCard && editableTarget(rawEl);
+        var fieldInfo = target && classifyText(target);
+        var directField = fieldInfo && ["venue", "address", "eventTitle"].includes(fieldInfo.field);
+        if(Number.isInteger(index) && index >= 0 &&
+           !(mainCard && (isDateClickNode(rawEl) || directField || target && target.tagName === "IMG"))){
           ev.preventDefault(); ev.stopPropagation();
           clearHover();
           post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: index });

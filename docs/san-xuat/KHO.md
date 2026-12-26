@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Địa điểm và địa chỉ có thể chung một đoạn, cách nhau bằng `<br>`. Không ghi toàn bộ `textContent` vào một trường. Dùng chỉ số buổi và cho sửa hai giá trị riêng.
+
 - Đặt `data-ev` theo chỉ số gốc trong danh sách lễ, kể cả khi đổi thứ tự hiển thị. Studio dùng chỉ số này để tránh sửa nhầm ngày buổi chính. Giữ liên kết bản đồ, nút, ảnh và lịch tương tác độc lập. Kiểm tra vị trí ô nhập trước khi điền vì Playwright có thể tự cuộn đến ô và che mất lỗi bố cục.
 
 - Khi cho sửa dấu sáp trong Studio, bắt thao tác trên cả dấu vì lớp ánh sáng có thể nằm trước chữ. Loại trừ bìa và nút mở phong thư. Thử mẫu đã ẩn bằng bản nháp cũ thay vì đường dẫn tạo mới.

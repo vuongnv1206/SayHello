@@ -44,10 +44,29 @@ try {
     await title.waitFor();
     assert.equal(await title.inputValue(),"Tân hôn");
     await button("Đóng").click();
+    if(theme==="stitch") {
+      const mainTime=frame.locator("html.sh-open #lich [data-ev='1'] time");
+      if(width<768) await mainTime.tap(); else await mainTime.click();
+      await button("Áp dụng").waitFor();
+      await button("Huỷ").click();
+      const venue=frame.locator("html.sh-open #lich [data-ev='1'] p").filter({hasText:"Nhà hàng 1"});
+      if(width<768) await venue.tap(); else await venue.click();
+      await title.waitFor();
+      assert.equal(await title.inputValue(),"Tân hôn");
+      await panel.getByPlaceholder("Địa chỉ chi tiết (tuỳ chọn)").fill("12 phố Huế");
+      await button("Đóng").click();
+      await page.waitForFunction(()=>document.querySelector("iframe.pointer-events-auto")?.contentDocument
+        ?.querySelector("#lich [data-ev='1']")?.textContent.includes("12 phố Huế"));
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events[1].address==="12 phố Huế");
+    }
     const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
     assert.equal(draft.main,1);
+    assert.equal(draft.events[0].address,"Hà Nội");
+    assert.equal(draft.events[1].venue,"Nhà hàng 1");
+    assert.equal(draft.groom,"Nam");
+    assert.equal(draft.bride,"Mai");
     assert.deepEqual(draft.events.map(e=>e.date),events.map(e=>e.date));
-    console.log("PASS secondary event",theme,width);
+    console.log("PASS event targeting",theme,width);
     await page.close();
   }
 } finally { await browser.close(); }
