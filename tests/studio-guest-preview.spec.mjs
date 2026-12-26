@@ -30,6 +30,13 @@ for (const theme of ids) {
   assert.deepEqual(data.accounts, [], theme);
   assert.ok(!data.slug.startsWith("demo-"));
   assert.ok(!html.includes("img.vietqr.io/image/"), theme);
+  const single = await preview({theme,draftRoles:"h",hasDraftPhotos:true});
+  assert.equal(single.status,200,theme);
+  const singleHtml = await single.text();
+  const sources = [...singleHtml.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)].map(match=>match[1]);
+  assert.ok(sources.length && sources.every(src=>src==="/api/thiep/xem-thu/anh/draft-0/"),theme);
+  const singleData = JSON.parse(singleHtml.match(/id="sh-data">([^<]+)<\/script>/)[1]);
+  assert.ok(singleData.photos.every(src=>src==="/api/thiep/xem-thu/anh/draft-0/"),theme);
 }
 console.log("PASS guest data and isolated replies", ids.length);
 

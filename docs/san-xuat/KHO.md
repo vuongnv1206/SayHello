@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Với thiệp riêng tư, chốt chế độ mô phỏng ngay lúc dựng HTML và bỏ cả hai địa chỉ gửi. Kiểm thử bằng cách giữ tab mở, công khai ở tab khác rồi gửi thử từ tab cũ. Kiểm tra không phát sinh POST. Tránh phục vụ HTML cũ sau khi đổi quyền truy cập, kể cả khi làm mới bộ nhớ đệm ngầm.
+
 - Trang /thu giữ slug minh họa vì một số mẫu như Hiyori B dùng slug để chọn tranh. Dùng simulate và bỏ địa chỉ nhận phản hồi khi dựng bản thử. Khi đổi ngày, giữ giờ từng lễ và tính lại lịch âm. Kiểm tra ngày trong nháp và bảo đảm địa điểm mẫu không bị điền theo.
 
 - Khi gộp demo, so sánh đúng mẫu đại diện mà trang đang dựng. Kiểm tra cả thứ tự các phần và danh sách ảnh trước khi nhập, sau khi tải ảnh đầu và khi ẩn hết ảnh. Dùng `node tests/studio-full-template.spec.mjs` với WEB_URL trỏ tới bản build. Ảnh minh họa chi phối cả số phần xen kẽ của Giờ Lành.

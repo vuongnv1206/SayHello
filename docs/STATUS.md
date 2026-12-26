@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.4 và 7.1 · Bản khách](STUDIO.md) đã thử 64 mẫu với 0 và 1 ảnh trong chế độ xem như khách. Chromium và PGlite đã kiểm tra tab chủ mở khi thiệp riêng tư vẫn chỉ mô phỏng RSVP và lời chúc sau khi phát hành ở tab khác. Lần mở mới nhận cấu hình thật, chuyển lại riêng tư thì khách nhận 404. HTML thiệp dùng no-store, chưa đo tải máy chủ và bộ nhớ đệm trên CDN thật.
+
 - [2.4 · Xem thử từ trang chủ](STUDIO.md) đã đối chiếu phần và ảnh minh họa của 64 mẫu trên /thu với bản gốc tương ứng, kể cả ID cũ. Đã kiểm tra ngày nhuận hợp lệ và sai, Hiyori B 390 px nền tối giữ ngày trong nháp và để trống địa điểm, Stitch giữ vị trí cuộn, trạng thái mở, tên đôi và tên khách. Chưa thử trên Safari hoặc Zalo thật.
 
 - [2.4 · Hiện đủ mẫu](STUDIO.md) đã đối chiếu thứ tự phần và ảnh của 64 đường dẫn demo với Studio, tính theo mẫu đại diện của sáu đường dẫn cũ đã ẩn. Giờ Lành dùng cùng bộ ảnh minh họa để giữ ba phần xen kẽ. Chromium đã bấm Dùng mẫu này và đối chiếu các phần trong iframe trên Vows 320, Hiyori B 390, Stitch 1440 px. Chưa đối chiếu từng hiệu ứng trên máy thật.

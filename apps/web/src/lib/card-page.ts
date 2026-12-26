@@ -22,7 +22,7 @@ const page = (status: number, title: string, text: string) =>
 
 const PREVIEW_BAR =
   `<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px 16px;background:#14110f;color:#f4ede1;font:14px/1.4 system-ui,sans-serif;text-align:center;border-top:1px solid #d9a86c">` +
-  `Bản xem thử: thiệp chưa công khai nên chỉ bạn thấy. <a href="/quan-ly/" style="color:#d9a86c">Về trang quản lý</a></div>`;
+  `Bản xem thử · Chỉ bạn thấy. Xác nhận và lời chúc thử sẽ không được lưu. <a href="/quan-ly/" style="color:#d9a86c">Về trang quản lý</a></div>`;
 
 export async function cardPage(request: Request, slug: string, { kind }: { kind?: CardKind } = {}) {
   if (!isInviteSlug(slug)) return page(404, "Không có thiệp này", "Đường dẫn thiệp chưa đúng, bạn kiểm tra lại giúp nhé.");
@@ -49,7 +49,9 @@ export async function cardPage(request: Request, slug: string, { kind }: { kind?
     const data = buildInviteData(decorated, stored.content, slug, { accepting: stored.accepting });
     // thiệp chưa khai đúng buổi lễ thì không có gì để mời hay báo
     if (spec && (!kindReady(kind!, data.events))) return page(404, `Chưa có ${spec.name}`, spec.needs);
-    const body = renderDocument(entry.theme, kind ? { ...data, kind } : data, {
+    // An owner can keep this tab open even after another tab publishes the invitation.
+    const view = preview ? { ...data, simulate: true, apiUrl: "", sheetUrl: "" } : data;
+    const body = renderDocument(entry.theme, kind ? { ...view, kind } : view, {
       assetBase: entry.assetBase, topic: stored.palette,
       url: preview ? "" : `${origin}/t/${slug}/${kind ? `${kind}/` : ""}`,
       ogImage: preview ? "" : `${origin}/t/${slug}/anh/${kind ? `?loai=${kind}` : ""}`,
@@ -59,7 +61,7 @@ export async function cardPage(request: Request, slug: string, { kind }: { kind?
     return new Response(preview ? body.replace("</body>", `${PREVIEW_BAR}</body>`) : body, {
       headers: preview
         ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }
-        : { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=30, stale-while-revalidate=300" },
+        : { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
     });
   } catch (error) {
     console.error(error);

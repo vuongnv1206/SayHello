@@ -218,7 +218,33 @@ try {
     assert.equal((await guest.request.get(url)).status(),404);
     const imageUrl = BASE+'/t/anh-rieng/anh/';
     assert.equal((await guest.request.get(imageUrl+'?kho=doc')).status(),404);
+    const privateTab = await owner.newPage();
+    const cardUrl = BASE+'/t/anh-rieng/';
+    const privateResponse = await privateTab.goto(cardUrl,{waitUntil:'domcontentloaded'});
+    assert.match(privateResponse.headers()['cache-control'],/private, no-store/);
+    await privateTab.waitForFunction(()=>window.__sayhello?.backend);
+    const requests=[];
+    privateTab.on('request',r=>{if(r.method()==='POST') requests.push(r.url())});
     assert.equal((await save(true)).status(),200);
+    // A tab opened while private must remain isolated after publication.
+    const simulated = await privateTab.evaluate(async()=>{
+      const {data,backend} = window.__sayhello;
+      await backend.send({type:'rsvp',name:'Thử',wish:'Thử trả lời'});
+      await backend.send({type:'wish',name:'Thử',message:'Thử lời chúc'});
+      return [data.simulate,data.apiUrl,data.sheetUrl,(await backend.wishes()).map(w=>w.message)];
+    });
+    assert.deepEqual(simulated,[true,'','',['Thử lời chúc','Thử trả lời']]);
+    assert.deepEqual(requests,[]);
+    await privateTab.close();
+    const publicCard = await guest.request.get(cardUrl);
+    assert.equal(publicCard.headers()['cache-control'],'no-store');
+    const liveData = JSON.parse((await publicCard.text()).match(/id="sh-data">([^<]+)<\/script>/)[1]);
+    assert.equal(liveData.apiUrl,'/api/thiep');
+    assert.ok(!liveData.simulate);
+    assert.equal((await save(false)).status(),200);
+    assert.equal((await guest.request.get(cardUrl)).status(),404);
+    assert.equal((await save(true)).status(),200);
+    console.log('PASS private tab remains simulated after publication and fresh access follows visibility');
     const image = async (args) => {
       const result=await guest.request.post(BASE+'/api/xem-thu/anh/',{headers,data:{...form(),...args}});
       assert.equal(result.status(),200);
