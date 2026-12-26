@@ -378,3 +378,17 @@ test('music preferences are bounded and disabled tracks carry no playback settin
   assert.equal(read({music:'off'}).musicOptions,undefined);
   assert.equal(read({music:'off'}).musicStart,undefined);
 });
+
+test("wedding video accepts supported sources and limits poster roles", () => {
+  for (const video of ["https://youtu.be/abcdefghijk", "https://vimeo.com/1234", "https://example.org/our.mp4?x=1", "https://example.org/our.webm"]) {
+    const parsed = parseInvitationInput({...body,video,videoPoster:"thanks"});
+    assert.equal(parsed.ok,true);
+    const data = buildInviteData({},parsed.value.content,'abc');
+    assert.equal(data.video,video);
+    assert.equal(data.videoPoster,"thanks");
+  }
+  for (const video of ["http://example.org/f.mp4","javascript:void(0)","https://vimeo.com/not-video","https://youtube.com/watch?v=oops","https://example.org/file.html"]) {
+    assert.equal(parseInvitationInput({...body,video}).ok,false);
+  }
+  assert.equal(parseInvitationInput({...body,video:"https://example.org/a.mp4",videoPoster:"unlisted"}).value.content.videoPoster,"hero");
+});

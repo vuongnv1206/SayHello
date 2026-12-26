@@ -1,3 +1,4 @@
+import { videoSource } from "./video.js";
 import { MUSIC_TRACKS, musicOptions } from './music.js';
 import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
@@ -147,6 +148,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const wording = news ? undefined : readWording(body.wording);
   const voice = clean(body.voice, 20);
   if (voice && !Object.hasOwn(VOICES, voice)) return fail('Giọng lời mời không hợp lệ');
+  const video = typeof body.video === 'string' ? body.video.trim() : '';
+  if (video && !videoSource(video)) return fail('Liên kết video chưa được hỗ trợ. Dùng YouTube, Vimeo hoặc tệp MP4, WebM qua HTTPS.');
   const music = clean(body.music, 20);
   if (music && music !== 'off' && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
   const fxPreset = clean(body.fxPreset, 20);
@@ -197,6 +200,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(wording ? { wording } : {}),
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
+    ...(video ? { video, videoPoster: ['thanks','none'].includes(body.videoPoster) ? body.videoPoster : 'hero' } : {}),
     ...(music ? { music } : {}),
     ...(musicStart ? { musicStart } : {}),
     ...(music && music !== 'off' && body.musicOptions ? { musicOptions: musicOptions(body.musicOptions,musicStart) } : {}),
@@ -252,6 +256,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.fxPreset ? { fxPreset: content.fxPreset } : {}),
     ...(content.sectionLayout ? { sectionLayout: content.sectionLayout } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
+    ...(content.video ? {video:content.video,videoPoster:content.videoPoster} : {}),
     ...(music ? { musicSelected: true, music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(content.musicOptions && music !== 'off' ? { musicOptions: musicOptions(content.musicOptions,content.musicStart) } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),

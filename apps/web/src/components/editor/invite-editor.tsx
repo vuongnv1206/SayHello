@@ -412,6 +412,7 @@ export function InviteEditor({
         thanks={s.thanks}
         onThanks={s.setThanks}
         voice={s.voice}
+        video={s.video} videoPoster={s.videoPoster} onVideo={s.setVideo}
         music={s.music}
         defaultMusic={s.defaultMusic}
         musicStart={s.musicStart}

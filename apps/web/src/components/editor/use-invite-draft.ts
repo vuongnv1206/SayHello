@@ -19,6 +19,7 @@ import {
 import type { LivePreviewPayload } from "./live-preview";
 import { musicOptions as readMusicOptions } from "@sayhello/engine/music";
 import type { MusicOptions } from "./types";
+import { videoSource } from "@sayhello/engine/video";
 import { cancelImport, finishImport } from "./photos/draft-import";
 import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
@@ -54,6 +55,7 @@ function buildInitialSnapshot(themeId: string): InviteDraftSnapshot {
     order: "groom-first",
     families: blankFamilies(),
     voice: "",
+    video: "", videoPoster: "hero",
     music: "",
     musicStart: 0,
     effects: true,
@@ -99,6 +101,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [hasFamilies, setHasFamilies] = useState(false);
   const [wording, applyWording] = useState<InviteDraftSnapshot["wording"]>();
   const [voice, setVoiceState] = useState("");
+  const [video, setVideoState] = useState("");
+  const [videoPoster, setPosterState] = useState("hero");
   const [music, setMusicState] = useState("");
   const [musicOptions, setOptionsState] = useState<MusicOptions>();
   const [musicStart, setMusicStartState] = useState(0);
@@ -165,6 +169,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setFamiliesState(next.families);
     applyWording(next.wording);
     setVoiceState(next.voice);
+    setVideoState(next.video ?? "");
+    setPosterState(next.videoPoster ?? "hero");
     setMusicState(next.music);
     setMusicStartState(next.musicStart);
     setOptionsState(next.musicOptions);
@@ -268,6 +274,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           setHasFamilies(!!item.content.families?.length);
           next.wording = item.content.wording;
           next.voice = item.content.voice || "";
+          next.video = item.content.video || "";
+          next.videoPoster = item.content.videoPoster || "hero";
           next.music = item.content.music || "";
           next.musicStart = Number(item.content.musicStart || 0);
           if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
@@ -369,6 +377,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           if (Array.isArray(d.families) && d.families.length === 2) next.families = d.families;
           if (typeof d.wording?.host === "string" && typeof d.wording.region === "string") next.wording = d.wording;
           if (typeof d.voice === "string") next.voice = d.voice;
+          if (typeof d.video === "string") next.video = d.video.slice(0,600);
+          if (d.videoPoster === "thanks" || d.videoPoster === "none") next.videoPoster = d.videoPoster;
           if (typeof d.music === "string") next.music = d.music;
           if (typeof d.musicStart === "number") next.musicStart = Math.max(0, Math.min(300, Math.floor(d.musicStart)));
           if (d.musicOptions) next.musicOptions = readMusicOptions(d.musicOptions, next.musicStart);
@@ -429,7 +439,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -601,6 +611,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const themeChoice = themes.find(t => t.id === theme);
   const defaultMusic = themeChoice?.topics.find(t => t.id === palette)?.music ?? themeChoice?.defaultMusic ?? "";
+  const setVideo = useCallback((url: string, poster: string) => {
+    commitSnapshot(cur => ({ ...cur, video: url, videoPoster: poster }), { kind: "burst", key: "video" });
+  }, [commitSnapshot]);
   const setMusic = useCallback(
     (v: string) => commitSnapshot((cur) => ({ ...cur, music: v, musicStart: 0, musicOptions: undefined }), { kind: "discrete" }),
     [commitSnapshot]
@@ -815,10 +828,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
     photoSlug: editing || undefined, photoRevision, defaultMusic, guest: guest || undefined, accepting,
-    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
+    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video: videoSource(video) ? video : "", videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -830,13 +843,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setNeedsAuthToSave(false);
     setSaveProgress("Đang kiểm tra thiệp…");
     try {
+      if (video.trim() && !videoSource(video)) throw new Error("Kiểm tra lại liên kết trong Thêm → Video cưới.");
       if (!navigator.onLine) throw new Error("Đang mất kết nối. Kết nối lại rồi thử lưu tiếp.");
       if (editing) await flushPhotos.current?.();
       if (!editing && !clonedFrom) await finishImport(setSaveProgress);
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
         slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-        groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
+        groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
         accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
@@ -909,7 +923,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     }), { kind: "discrete" }),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     wording, setWording: (value: InviteDraftSnapshot["wording"]) => commitSnapshot(cur => ({ ...cur, wording: value }), { kind: "discrete" }),
-    families, hasFamilies, patchFamily, voice, setVoice, music, defaultMusic, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
+    families, hasFamilies, patchFamily, voice, setVoice, video, videoPoster, setVideo, music, defaultMusic, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,

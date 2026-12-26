@@ -45,6 +45,8 @@ export type Stored = {
     wording?: Wording;
     voice?: string;
     music?: string;
+    video?: string;
+    videoPoster?: string;
     musicStart?: number;
     musicOptions?: MusicOptions;
     effects?: boolean;

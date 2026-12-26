@@ -10,6 +10,7 @@ import { EventDirections } from "./event-directions";
 import { invitationCopy } from "@sayhello/engine/invitation-copy";
 import { WheelTimePicker } from "./wheel-time-picker";
 import { lunarText } from "@sayhello/engine/lunar";
+import { videoSource } from "@sayhello/engine/video";
 import { MusicControls } from "./music-controls";
 import type { MusicOptions } from "./types";
 import { Select, Toggle } from "@/components/ui/form-controls";
@@ -374,6 +375,9 @@ export type StudioSheetsProps = {
   voice: string;
   music: string;
   defaultMusic: string;
+  video: string;
+  videoPoster: string;
+  onVideo: (url: string, poster: string) => void;
   musicStart: number;
   musicOptions?: MusicOptions;
   onMusicOptions: (value: MusicOptions) => void;
@@ -443,7 +447,7 @@ export function StudioSheets({
   defaultHost, defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
   voice,
   music,
-  defaultMusic, musicStart, musicOptions, onMusicOptions,
+  video, videoPoster, onVideo, defaultMusic, musicStart, musicOptions, onMusicOptions,
   tracks,
   onVoice,
   vows, onVows, onMusic,
@@ -501,6 +505,7 @@ export function StudioSheets({
           {sheet === "add" && (
             <div className="grid gap-1">
               <StudioExtras theme={theme} value={vows} onChange={onVows} sections={sections} toggleSection={toggleSection} />
+              <VideoFields url={video} poster={videoPoster} change={onVideo} />
               {(["music", "bank"] as const).map((key) => (
                 <button key={key} type="button" onClick={() => onOpenSheet?.(key)}
                   className="flex min-h-12 cursor-pointer items-center justify-between rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">
@@ -905,5 +910,35 @@ function EventDatePicker({ value, onChange }: { value: string; onChange: (next: 
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>
+  );
+}
+
+function VideoFields({ url, poster, change }: { url: string; poster: string; change: (url: string, poster: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const valid = videoSource(url);
+  return (
+    <div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className="flex min-h-12 w-full items-center justify-between rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">
+        Video cưới <span aria-hidden>{open ? "−" : valid ? "✓" : "›"}</span>
+      </button>
+      {open && <div className="space-y-3 px-2 pb-4">
+        <label className={studioLabel}>Liên kết video
+          <input type="url" inputMode="url" autoComplete="off" maxLength={600} value={url} className={studioInput}
+            placeholder="https://…" onChange={e => change(e.target.value,poster)} aria-invalid={!!url.trim() && !valid} />
+        </label>
+        <p className="text-[13px] text-[var(--studio-muted)]">YouTube, Vimeo hoặc tệp MP4, WebM qua HTTPS. Video chỉ tải khi khách bấm xem.</p>
+        {url.trim() && !valid && <p role="alert" className="text-[13px] text-danger">Kiểm tra lại liên kết video.</p>}
+        {valid && <div>
+          <span className={studioLabel}>Ảnh đại diện</span>
+          <Select ariaLabel="Ảnh đại diện video" size="sm" value={poster} onChange={value => change(url,value)}>
+            <option value="hero">Ảnh bìa</option>
+            <option value="thanks">Ảnh kết</option>
+            <option value="none">Chỉ hiện nút phát</option>
+          </Select>
+        </div>}
+        {url && <button type="button" className="min-h-11 text-sm underline" onClick={() => change("","hero")}>Gỡ video</button>}
+      </div>}
+    </div>
   );
 }

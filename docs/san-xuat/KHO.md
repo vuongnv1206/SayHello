@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Video cưới lưu liên kết và vai trò ảnh, không lưu HTML nhúng. `videoSource` dựng URL trình phát từ mã YouTube hoặc Vimeo, tệp MP4/WebM dùng phần tử video. Chỉ tạo iframe hoặc video khi bấm. Ảnh đại diện lấy từ thư viện cá nhân, không gọi thumbnail bên ngoài. Ghi nhớ trạng thái nhạc ngay trước khi mở và dọn trình phát khi đóng.
+
 - Nhạc mặc định dùng `themeMusic` trong engine. Trường `musicTrack` của topic hoặc palette nhận mã thư viện, `off` để im lặng, bỏ trường để kế thừa. Chỉ gán nhạc đã xác minh quyền. Dữ liệu khách đã chọn hoặc tắt nhạc luôn ưu tiên. Đừng dùng chuỗi URL của khách làm mã nhạc.
 
 - Nhạc theo đoạn cần truyền cả musicStart và musicOptions qua sh-data. Studio và trang khách dùng chung bindPlayback. Chỉ dùng loop của trình duyệt khi phát cả bài. Với đoạn cắt, quay về đúng mốc đầu thay vì giây 0. Khi thử tua bằng WAV im lặng trong Playwright, trả HTTP 206 và Content-Range cho yêu cầu Range để trình duyệt tua đúng vị trí.

@@ -139,6 +139,8 @@ export type InviteDraftSnapshot = {
   wording?: import("./types").Wording;
   voice: string;
   music: string;
+  video?: string;
+  videoPoster?: string;
   musicStart: number;
   musicOptions?: import("./types").MusicOptions;
   effects: boolean;
@@ -191,6 +193,7 @@ export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
     families: s.families.map((f) => ({ ...f })),
     ...(s.wording && { wording: { ...s.wording } }),
     voice: s.voice,
+    ...(s.video !== undefined && {video: s.video, videoPoster: s.videoPoster}),
     music: s.music,
     musicStart: s.musicStart,
     ...(s.musicOptions && { musicOptions: { ...s.musicOptions } }),
@@ -326,6 +329,7 @@ export function snapshotsEqual(a: InviteDraftSnapshot, b: InviteDraftSnapshot): 
     a.order === b.order &&
     a.wording?.host === b.wording?.host && a.wording?.region === b.wording?.region &&
     a.voice === b.voice &&
+    a.video === b.video && a.videoPoster === b.videoPoster &&
     a.music === b.music &&
     a.musicStart === b.musicStart &&
     JSON.stringify(a.musicOptions) === JSON.stringify(b.musicOptions) &&

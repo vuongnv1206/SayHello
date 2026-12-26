@@ -53,6 +53,53 @@ function applyGroup(data, ctx) {
 }
 
 // Nhạc nền: mặc định tắt để khách tự chọn nghe; chỉ phát khi khách bấm nút ♪.
+function bindFilm(button, ctx) {
+  button.addEventListener('click', () => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'sh-film-player';
+    dialog.setAttribute('aria-label','Video cưới');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Đóng video ×';
+    const direct = button.dataset.player === 'file';
+    const player = document.createElement(direct ? 'video' : 'iframe');
+    if (direct) {
+      player.controls = true;
+      player.playsInline = true;
+      player.addEventListener('ended', () => dialog.close());
+      player.addEventListener('error', () => {
+        if (dialog.open) {
+          const note = document.createElement('p');
+          note.textContent = 'Không phát được video. Hãy thử lại sau.';
+          player.replaceWith(note);
+        }
+      }, {once:true});
+    } else {
+      player.title = 'Video cưới';
+      player.allow = 'autoplay; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    dialog.append(close,player);
+    document.body.append(dialog);
+    dialog.showModal();
+    const resume = ctx.music?.playing;
+    if (resume) ctx.music.pause();
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (direct) {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+      dialog.remove();
+      if (resume && !ctx.music.playing) ctx.music.play();
+      button.focus({preventScroll:true});
+    }, {once:true});
+    player.src = button.dataset.source;
+    if (direct) player.play().catch(() => {});
+  });
+}
+
 function bindMusic(ctx) {
   const audio = document.getElementById('sh-audio'), btn = document.querySelector('[data-sh=music]');
   if (!audio || !btn) return;
@@ -209,6 +256,8 @@ export async function boot(theme) {
   ctx.bindFilmstrip = bindFilmstrip;
   applyGroup(data, ctx);
   bindMusic(ctx);
+  const film = document.querySelector('[data-film-play]');
+  if (film) bindFilm(film,ctx);
   bindEffects(data, ctx);
   bindServices(document, ctx);
   ctx.backend.wishes().then(list => { ctx.wishes.splice(0, ctx.wishes.length, ...list); ctx.emit('wishes', ctx.wishes); });

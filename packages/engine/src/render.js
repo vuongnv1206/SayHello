@@ -1,3 +1,4 @@
+import { videoSource } from "./video.js";
 import { themeMusic } from "./music.js";
 import { arrangeScenes } from './section-layout.js';
 import { decorationsFor } from './decoration.js';
@@ -94,6 +95,21 @@ export function renderDocument(theme, invite, opts = {}) {
     return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${controls}${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
   });
 
+  const video = videoSource(d.video);
+  if (video) {
+    const poster = !d.images?.personal || d.videoPoster === 'none' ? '' :
+      d.videoPoster === 'thanks' ? d.images.thanks || ctx.album.at(-1) : ctx.img('hero');
+    const block = html`<section class="sh-scene sh-film" id="phim-cuoi" data-scene="phim-cuoi" data-kind="video" data-no-zoom aria-label="Video cưới" tabindex="-1">
+      <button type="button" data-film-play data-source="${video.src}" data-player="${video.kind}" aria-haspopup="dialog">
+        ${poster ? html`<img src="${poster}" alt="" loading="lazy">` : ''}
+        <span>▶ Xem video cưới</span>
+      </button>
+    </section>`;
+    const album = scenes.findIndex(scene => toStr(scene).includes(' data-album'));
+    const reply = scenes.findIndex(scene => toStr(scene).includes('id="rsvp"'));
+    scenes.splice(album >= 0 ? album + 1 : reply >= 0 ? reply : Math.max(1,scenes.length - 1), 0, block);
+  }
+
   const clientTopics = variants.map(v => ({
     id: v.id,
     vars: sanitizeVars(v.vars),
@@ -154,6 +170,7 @@ ${themeFont ? html`<link rel="preload" as="style" href="${themeFont}" onload="th
 ${extraFont && extraFont !== themeFont ? html`<link rel="preload" as="style" href="${extraFont}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${extraFont}"></noscript>` : ''}
 <link rel="stylesheet" href="${engineUrl}base.css">
 <link rel="stylesheet" href="${themeUrl}theme.css">
+${video ? html`<link rel="stylesheet" href="${engineUrl}film.css">` : ''}
 <script type="importmap">${jsonScript({ imports })}</script>
 <link rel="modulepreload" href="${engineUrl}client/runtime.js">
 <link rel="modulepreload" href="${themeUrl}theme.js">

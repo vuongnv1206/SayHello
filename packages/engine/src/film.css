@@ -1,0 +1,9 @@
+.sh #phim-cuoi{max-width:760px;margin:32px auto;padding:0 16px;position:relative}
+.sh #phim-cuoi button{display:grid;place-items:center;position:relative;overflow:hidden;width:100%;padding:0;min-height:104px;border:0;border-radius:var(--sh-radius,12px);background:var(--sh-accent,#443731);cursor:pointer}
+.sh #phim-cuoi img{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.sh #phim-cuoi span,.sh-film-player button{position:relative;grid-area:1/1;background:rgba(15,14,14,.82);color:white;border:none;border-radius:32px;padding:14px 20px;font:500 16px/1.4 var(--sh-font-body,sans-serif)}
+dialog.sh-film-player{position:fixed;inset:0;margin:auto;width:min(94vw,960px);max-width:none;max-height:95dvh;border:none;padding:0;background:#111;color:#fff;border-radius:12px}
+.sh-film-player::backdrop{background:#000c}
+.sh-film-player button{display:block;margin:4px 4px 4px auto;cursor:pointer}
+.sh-film-player :is(video,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(95dvh - 64px);border:none}
+.sh-film-player p{padding:16px;font-size:16px}
