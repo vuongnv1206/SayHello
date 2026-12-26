@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi xuất QR PNG, vẽ từng ô theo số pixel nguyên trên nền trắng, chừa bốn ô mỗi cạnh. Kiểm tra bằng cách giải mã tệp tải xuống sau khi đổi người nhận và trở về link chung.
+
 - Chia sẻ lời mời bằng nội dung đang xem. Tin nhắn đã chứa link cá nhân hóa nên chỉ truyền trường `text` để ứng dụng nhận không chèn link lần hai.
 
 - Tạo tệp chia sẻ từ cùng blob PNG sau khi ghép ảnh. Kiểm tra hỗ trợ tệp trước khi hiện nút để có thể gọi trình chia sẻ ngay trong lượt chạm. Khi khách hủy, giữ ảnh hiện tại và nút tải.

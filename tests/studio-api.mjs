@@ -416,6 +416,18 @@ try {
     const name = share.getByLabel('Tên khách trên thiệp');
     const preview = share.locator('[data-share-message]');
     const clipboard = () => admin.evaluate(()=>window.testClipboard);
+    const checkQr = async (url,filename) => {
+      await share.getByRole("button",{name:"Mã QR",exact:true}).first().click();
+      const download=admin.waitForEvent("download");
+      await share.getByRole("button",{name:"Tải mã QR PNG"}).click();
+      const file=await download;
+      assert.equal(file.suggestedFilename(),filename+".png");
+      const {data,info}=await sharp(await file.path()).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+      assert.ok(info.width>=1024 && info.width===info.height);
+      const decode=createRequire(join(WEB,"package.json"))("jsqr");
+      assert.equal(decode(Uint8ClampedArray.from(data),info.width,info.height)?.data,url);
+      assert.equal(await share.getByRole("link",{name:"Tải SVG"}).getAttribute("download"),filename+".svg");
+    };
     for (const width of [320,390,1440]) {
       await admin.setViewportSize({width,height:860});
       assert.equal(await share.locator('#share-names').count(),0);
@@ -439,10 +451,12 @@ try {
       await share.getByRole('button',{name:'Chép link riêng'}).click();
       await share.getByRole('button',{name:'Chép lời mời',exact:true}).waitFor();
       assert.equal(await clipboard(),url);
+      await checkQr(url,'qr-anh-rieng-Cô-Hoa-Chú-1');
       assert.ok(await share.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await share.getByRole('button',{name:'Xóa tên'}).click();
       assert.equal(await share.getByRole('link',{name:'Xem thiệp',exact:true}).getAttribute('href'),BASE+'/t/anh-rieng/');
       assert.ok(!(await preview.textContent()).includes(recipient));
+      await checkQr(BASE+'/t/anh-rieng/','qr-anh-rieng');
       await send.click();
       assert.deepEqual(await admin.evaluate(()=>window.sent.at(-1)),{text:await preview.textContent()});
     }

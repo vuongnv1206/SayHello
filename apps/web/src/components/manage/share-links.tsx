@@ -10,11 +10,40 @@ import { announceLink, announceMessage, guestLink, personalMessage, senders, inv
 
 const never = () => () => {};
 
-function qrImage(link: string) {
+function makeQr(link: string) {
   const qr = qrcode(0, "M");
   qr.addData(link);
   qr.make();
+  return qr;
+}
+
+function qrImage(link: string) {
+  const qr = makeQr(link);
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr.createSvgTag({ cellSize: 8, margin: 32, scalable: true }))}`;
+}
+
+function downloadQr(link: string, filename: string) {
+  const qr = makeQr(link);
+  const count = qr.getModuleCount();
+  // Keep four white modules around the code and use whole pixels for every cell.
+  const cell = Math.ceil(1024 / (count + 8));
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = (count + 8) * cell;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return false;
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#000";
+  for (let y = 0; y < count; y++) {
+    for (let x = 0; x < count; x++) {
+      if (qr.isDark(y, x)) ctx.fillRect((x + 4) * cell, (y + 4) * cell, cell, cell);
+    }
+  }
+  const a = document.createElement("a");
+  a.download = filename + ".png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+  return true;
 }
 
 const read = (key: string) => {
@@ -109,11 +138,20 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
 
   const qr = (name: string, group = "") => {
     const link = guestLink(origin, slug, name, group);
+    const image = qrImage(link);
+    const suffix = name.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+    const filename = "qr-" + slug + (name ? "-" + (suffix || "rieng") : "");
     return (
       <div className="mt-3 flex flex-col items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh QR dựng tại chỗ dạng data URL */}
-        <img src={qrImage(link)} alt={`Mã QR thiệp ${name ? `gửi ${name}` : "chung"}`} width={220} height={220} className="rounded-[6px] bg-white" />
-        <a className={ghost} href={qrImage(link)} download={`qr-${slug}${name ? `-${names.indexOf(name) + 1 || "rieng"}` : ""}.svg`}>Tải mã QR</a>
+        <img src={image} alt={`Mã QR thiệp ${name ? `gửi ${name}` : "chung"}`} width={220} height={220} className="rounded-[6px] bg-white" />
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" className={ghost} onClick={() => {
+            if (!downloadQr(link, filename)) setCopied("qr-error:" + link);
+          }}>Tải mã QR PNG</button>
+          <a className="inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={image} download={filename + ".svg"}>Tải SVG</a>
+        </div>
+        {copied === "qr-error:" + link && <p role="status">Chưa tạo được PNG. Bạn có thể tải SVG.</p>}
       </div>
     );
   };

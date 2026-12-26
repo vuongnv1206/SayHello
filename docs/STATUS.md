@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Quản lý cho tải QR riêng và chung dạng PNG hoặc SVG. `tests/studio-api.mjs` giải mã PNG vừa tải để đối chiếu với link ở 320/390/1440 px.
+
 - Trang Quản lý hỗ trợ chia sẻ lời mời hoặc báo hỷ qua trình đơn hệ thống. Kiểm tra lời mời riêng, link chung, hủy và từ chối bằng Web Share mô phỏng trong `tests/studio-api.mjs`.
 
 - Chia sẻ PNG từ bản nháp hoặc Quản lý. `tests/studio-share-png.spec.mjs` kiểm tra khổ ngang và dọc, thử lại, tải xuống và Web Share mô phỏng trên Chromium. Chưa kiểm tra chuyển tệp sang ứng dụng thật.

@@ -137,7 +137,7 @@ Phạm vi thử nghiệm trong `packages/engine/src/section-layout.js` gồm Pho
 
 **Lưu ý câu 45.** Chủ dự án không muốn thêm lối tắt thông tin mặc định vào thiệp nhận được. Ưu tiên bố trí thông tin ngay trong thiết kế bìa khi phù hợp. Trước khi thay đổi quy tắc chung về truy cập nhanh, đối chiếu [AGENTS](../AGENTS.md) và [THEMES](THEMES.md). Phân biệt điều khiển Studio với giao diện khách mời.
 
-  - Trang Quản lý → Gửi thiệp cho khách có một ô tên, để trống dùng link chung. Chọn cách xưng hô, xem nội dung rồi chép link hoặc toàn bộ tin nhắn. Trên thiết bị hỗ trợ, chia sẻ trực tiếp đúng tin nhắn đang xem qua trình đơn hệ thống. Có thể xem thiệp, tải QR hoặc sao chép thủ công khi trình duyệt từ chối. Không tự lưu người vừa mời vào danh sách. Dữ liệu danh sách cũ vẫn được giữ trong mục thu gọn. Tên trong link là chữ hiển thị, không chứng minh danh tính. Giới hạn một lần trên bìa và một lần trong nội dung, điền vào ô còn trống và cho phép sửa. Chưa kiểm chứng chuyển tiếp trong Zalo hoặc trên thiết bị thật.
+  - Trang Quản lý → Gửi thiệp cho khách có một ô tên, để trống dùng link chung. Chọn cách xưng hô, xem nội dung rồi chép link hoặc toàn bộ tin nhắn. Trên thiết bị hỗ trợ, chia sẻ trực tiếp đúng tin nhắn đang xem qua trình đơn hệ thống. Có thể xem thiệp, tải QR dạng PNG hoặc SVG theo tên người nhận hoặc sao chép thủ công khi trình duyệt từ chối. Không tự lưu người vừa mời vào danh sách. Dữ liệu danh sách cũ vẫn được giữ trong mục thu gọn. Tên trong link là chữ hiển thị, không chứng minh danh tính. Giới hạn một lần trên bìa và một lần trong nội dung, điền vào ô còn trống và cho phép sửa. Chưa kiểm chứng chuyển tiếp trong Zalo hoặc trên thiết bị thật.
 
 ### Đợt 7 · Xem thử an toàn, kiểm tra và phát hành
 
