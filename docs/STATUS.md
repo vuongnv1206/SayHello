@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [1.4 · Từ trang chủ và demo sang Studio](STUDIO.md) · `tests/gallery-photos.spec.mjs` đã thử tên, ngày và ảnh cùng một nháp tại 320, 390, 430 và 1440 px. `tests/studio-handoff.spec.mjs` kiểm tra giữ vị trí khi trở lại demo Stitch đã mở, ảnh tải muộn làm đổi chiều cao phía trên, dừng căn khi khách cuộn, không tự phát nhạc và giữ màu Hiyori B khi quay lại bìa đóng. `tests/gallery-history.spec.mjs` kiểm tra lịch sử thư viện ở 320 và 1440 px. Chưa thử trên điện thoại thật.
+
 - [1.3 · Hoàn thiện nhanh](STUDIO.md) đã thử nhập trực tiếp các mục còn thiếu trong Gửi với `tests/studio-quick-edit.spec.mjs` trên Chromium 320, 390, 430 và 1440 px. Đã thử xóa giá trị, nhập lại, đóng và mở bảng, tải lại, chuyển xem thử, nháp hai buổi lễ trong chế độ tối. Chưa xác minh bàn phím tiếng Việt trên máy thật.
 
 - [Kiểm thử Studio](STUDIO.md) · `tests/couple-flow.mjs` dùng thư viện đang mở và các công cụ Studio hiện tại. Đã qua 17 bước ở 320 × 568, 390 × 844 và 1440 × 900 từ đăng nhập, tạo thiệp, chỉnh nội dung đến RSVP, duyệt lời chúc, CSV, QR, quyền riêng tư, khóa hồi âm và xóa. Kiểm tra riêng 13 thiết kế cũ ở 320 px bằng bản ghi mô phỏng trên PGlite. Dùng email giả và Chromium, chưa thử thiết bị hoặc dịch vụ thật.
@@ -100,7 +102,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 Đợt 1 đang triển khai, chưa duyệt phát hành. Nháp mới từ trang chủ cho nhập hai tên ngay trên màn hình đầu, ưu tiên thiệp mời cưới. Mẫu đã chọn và nháp cũ vào thẳng Studio. Dùng mẫu này trên demo thiệp cưới chuyển tên, ngày, khách, biến thể, trạng thái mở và vị trí cuộn sang Studio. Đổi mẫu vẫn giữ các buổi lễ. Ngày truyền vào chỉ đổi ngày của buổi chính.
 
-Kiểm tra Chromium bằng `tests/studio-quick-edit.spec.mjs` ở 320, 390, 430 và 1440 px cho tên trên bìa, checklist, lưu nhanh và xem thử. `tests/studio-handoff.spec.mjs` kiểm tra hai buổi lễ, ngày trên Botanical và chuyển từ bản thử Stitch đang mở. `tests/studio-tao-thiep.spec.mjs` kiểm tra sáng tối, chọn ngày, ảnh và đổi mẫu. Còn kiểm tra Back, bàn phím tiếng Việt trên thiết bị thật, vị trí sau khi ảnh tải muộn và đường vào từ các case khác. Tiếp tục mục 1.4 và bảo toàn tùy chỉnh từng mẫu ở đợt 2.
+Kiểm tra Chromium bằng `tests/studio-quick-edit.spec.mjs` ở 320, 390, 430 và 1440 px cho tên trên bìa, checklist, lưu nhanh và xem thử. `tests/studio-handoff.spec.mjs` kiểm tra hai buổi lễ, ngày trên Botanical và chuyển từ bản thử Stitch đang mở. `tests/studio-tao-thiep.spec.mjs` kiểm tra sáng tối, chọn ngày, ảnh và đổi mẫu. Còn kiểm tra bàn phím tiếng Việt trên thiết bị thật và đường vào từ các case khác. Tiếp tục bảo toàn tùy chỉnh từng mẫu ở đợt 2.
 
 Đã tách dữ liệu minh họa trong Studio khỏi bộ dựng bản phát hành. `tests/studio-full-template.spec.mjs` đối chiếu danh sách phần và nguồn ảnh với 64 bản demo, sau đó thử một vị trí ảnh thật. Kiểm tra này so sánh HTML, chưa đánh giá độ giống về chuyển động hoặc bố cục trên từng thiết bị.
 

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Từ demo sang Studio, lưu cả vị trí cuộn tuyệt đối và phần thiệp đang đọc. Thử Back khi trình duyệt phải dựng lại trang và khi dùng bộ nhớ đệm. Để phát hiện lỗi ảnh tải trễ, tắt cơ chế giữ vị trí tự động của trình duyệt trong bài thử, thêm ảnh chưa biết chiều cao trước phần đang xem rồi mới gán nguồn. Thử lại sau khi người dùng chủ động cuộn để tránh kéo họ về vị trí cũ.
+
 - Khi điền nhanh trong Gửi, chụp danh sách ô thiếu lúc mở bảng, tính lại số mục còn thiếu từ dữ liệu hiện tại. Nếu ẩn ô ngay sau ký tự đầu tiên, khách mất con trỏ khi gõ tên và địa điểm. Kiểm tra cả nháp nhiều buổi, xóa trắng, đóng bảng và xem như khách.
 
 - Chạy `npm run test:couple` với `COUPLE_W` lần lượt là 320, 390, 1440 trên bản build. Trang chủ chỉ liệt kê mẫu đang mở. Để kiểm tra chủ sở hữu sửa thiệp dùng mẫu ẩn, tạo trạng thái đã có mẫu đó trong PGlite rồi sửa qua API như bình thường. Giữ kiểm tra từ chối tạo mới hoặc chuyển sang mẫu ẩn trong `tests/studio-api.mjs`.

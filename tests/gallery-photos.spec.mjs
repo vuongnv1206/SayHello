@@ -4,8 +4,8 @@ import { chromium } from "playwright";
 const browser = await chromium.launch();
 const origin = process.env.WEB_URL || "http://localhost:3000";
 try {
-  for (const width of [320, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 840 }, isMobile: width < 768, hasTouch: width < 768 });
+  for (const width of [320,390,430,1440]) {
+    const page = await browser.newPage({ viewport: { width, height: width===320?568:width===1440?900:width===430?932:844 }, isMobile: width < 768, hasTouch: width < 768 });
     page.setDefaultTimeout(20000);
     const button = (name, root = page) => root.getByRole("button", { name, exact: true });
     const search = page.getByLabel("Tìm mẫu thiệp", { exact: true });
@@ -59,10 +59,21 @@ try {
     await page.reload({ waitUntil: "domcontentloaded" });
     await button("Thử với ảnh của tôi").click();
     await search.fill("Hiyori B");
+    await page.getByLabel("Tên chú rể",{exact:true}).fill("Khánh Minh");
+    await page.getByLabel("Tên cô dâu",{exact:true}).fill("Ngọc Hà");
+    await button("Ngày cưới").click();
+    await button("Năm sau").click();
+    await button("15",page.getByRole("dialog",{name:"Chọn ngày cưới"})).click();
     await button("Thử ảnh", card).click();
     await ready(1);
+    const selected=new URL(await link.getAttribute("href"),origin).searchParams;
+    assert.match(selected.get("ngay"),/^\d{4}-\d\d-15$/);
     await link.click();
     await page.locator("iframe.pointer-events-auto").contentFrame().locator('img[src^="blob:"]').first().waitFor({state: "attached"});
+    await page.waitForFunction(()=>localStorage.getItem("sayhello:nhap-thiep"));
+    const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+    assert.deepEqual([draft.theme,draft.groom,draft.bride,draft.events[draft.main].date.slice(0,10)],
+      ["hiyori-b","Khánh Minh","Ngọc Hà",selected.get("ngay")]);
     for (const r of requests) {
       assert.ok(!r.url().includes("/anh/"));
       assert.doesNotMatch(r.postData() || "", /local-test-|data:image|blob:|multipart\/form-data/);

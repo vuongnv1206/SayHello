@@ -33,7 +33,7 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 - [x] **1.1** Kiểm kê bản Agy ở `apps/web/src/components/editor/`, route `/tao-thiep/` và API xem thử. Dùng lại iframe, lịch sử, bộ chọn mẫu, lịch ngày giờ và kho ảnh nháp. Tách thay đổi đang làm dở khỏi mốc có thể bàn giao.
 - [x] **1.2** Mở lối sửa tên ngay khi chưa mở bìa. Gom điều khiển về bốn mục. Đưa Nhạc, Mừng cưới vào Thêm. Đưa tên, ngày giờ, địa điểm vào Nội dung. Cho xem thử và quay lại ngay trên mobile. Giữ truy cập bìa trong Studio.
 - [x] **1.3** Gợi ý theo việc còn thiếu, tắt và nhớ tùy chọn. Dùng chung quy tắc kiểm tra thông tin giữa checklist và bước gửi. Nhập bổ sung ngay trong checklist, không hỏi lại trường có dữ liệu. Đóng bảng hoặc chuyển xem thử không mất chữ đang gõ. Mục Gửi hiển thị ngay các ô còn thiếu khi mở, cập nhật số mục trong lúc gõ và giữ nguyên vị trí ô đến khi đóng bảng.
-- [ ] **1.4** Từ trang chủ nối hai tên, ngày và ảnh vào cùng một bản nháp. Từ demo chuyển liền mạch. Khôi phục vị trí khi quay lại, không tự bật bàn phím hay phát nhạc.
+- [x] **1.4** Từ trang chủ nối hai tên, ngày và ảnh vào cùng một bản nháp. Từ demo chuyển liền mạch. Khôi phục vị trí khi quay lại, không tự bật bàn phím hay phát nhạc. Dùng mẫu này ghi phần đang đọc và khoảng cách đến mép trên. Khi ảnh hoặc phông tải muộn, căn lại tối đa 5 giây và dừng ngay khi có thao tác chạm, cuộn chuột, bấm phím hoặc rời trang.
 
 **Nghiệm thu.** Thử từ nháp trống, từ mẫu đã chọn và từ nháp có sẵn. Trên 320, 390, 430 và 1440 px, khách đổi tên, thêm ảnh, điền buổi lễ, mở bìa, xem thử, trở về sửa và tải lại. Không tràn ngang, không cần đăng nhập để thử. Kiểm tra Back, nhập tiếng Việt và đổi sáng tối.
 

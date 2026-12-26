@@ -96,7 +96,7 @@ function scaleCssLength(value: string, factor: number): string {
 
 function buildBridgeScript(
   slotId: number,
-  init: { opened: boolean; scrollY: number; guest: string; hints: BridgeHints; readOnly?: boolean }
+  init: { opened: boolean; scrollY: number; anchor?: string; guest: string; hints: BridgeHints; readOnly?: boolean }
 ): string {
   const safe = JSON.stringify({ slotId, ...init }).replace(/</g, "\\u003c");
   return `<script data-sh-studio-bridge>(function(){
@@ -928,7 +928,8 @@ function buildBridgeScript(
       var g = document.querySelector(".sh-gate,[data-scene=gate],#gate");
       if(g){ g.classList.add("is-open"); g.setAttribute("aria-hidden","true"); g.hidden = true; }
       revealOpenEffects();
-      if(cfg.scrollY > 0){
+      if(cfg.anchor && ctx.resumeAt) ctx.resumeAt(cfg.scrollY,cfg.anchor);
+      else if(cfg.scrollY > 0){
         window.scrollTo({ top: cfg.scrollY, behavior: "instant" });
       }
     }
@@ -944,7 +945,7 @@ function buildBridgeScript(
       openIfNeeded(ctx);
       var emit = function(){
         requestAnimationFrame(function(){
-          if(cfg.opened && cfg.scrollY > 0) window.scrollTo({ top: cfg.scrollY, behavior: "instant" });
+          if(cfg.opened && !cfg.anchor && cfg.scrollY > 0) window.scrollTo({ top: cfg.scrollY, behavior: "instant" });
           post({
             type: "sh-studio:ready",
             opened: Boolean(ctx.opened || document.documentElement.classList.contains("sh-open")),
@@ -969,7 +970,7 @@ function buildBridgeScript(
 function injectStudioHtml(
   rawHtml: string,
   slotId: number,
-  init: { opened: boolean; scrollY: number; guest: string; hints: BridgeHints; readOnly?: boolean }
+  init: { opened: boolean; scrollY: number; anchor?: string; guest: string; hints: BridgeHints; readOnly?: boolean }
 ): string {
   const instantCss = init.opened
     ? `<style id="sh-studio-instant">.sh-gate,[data-scene="gate"],#gate{display:none!important}html.sh-locked{overflow:auto!important}</style>`
@@ -1340,6 +1341,7 @@ export function StudioCanvas({
         const patched = injectStudioHtml(rawHtml, targetSlot, {
           opened: !!pendingSection.current || prev.opened,
           scrollY: pendingSection.current ? 0 : prev.scrollY,
+          anchor: resume && !pendingSection.current ? query.get("moc") || undefined : undefined,
           guest: p.guest || "",
           hints,
           readOnly,

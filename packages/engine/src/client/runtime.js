@@ -123,6 +123,46 @@ function bindMusic(ctx) {
   ctx.music = { play, pause: () => audio.pause(), get playing() { return !audio.paused; } };
 }
 
+// Keep a demo handoff anchored while fonts and images above it settle.
+// Never correct the position once the visitor starts interacting.
+function restoreReadingPosition(y, anchor) {
+  if (!Number.isFinite(y) || y < 0) return;
+  const match = /^([\w-]{1,80}):(-?\d{1,7})$/.exec(anchor || '');
+  const scene = match && document.querySelector('[data-scene="'+match[1]+'"]');
+  const events = ['wheel','touchstart','pointerdown','keydown','pagehide'];
+  let done = false, raf, observer;
+  const restore = () => {
+    raf = 0;
+    if (done) return;
+    let top = y;
+    if (scene && scene.offsetHeight) {
+      const offset = Math.max(1-scene.offsetHeight, Number(match[2]));
+      top = scrollY + scene.getBoundingClientRect().top - offset;
+    }
+    if (Math.abs(top-scrollY)>1) scrollTo({top,behavior:'instant'});
+  };
+  const schedule = () => { if (!done && !raf) raf = requestAnimationFrame(restore); };
+  const stop = () => {
+    done = true;
+    clearTimeout(timer);
+    if (raf) cancelAnimationFrame(raf);
+    observer?.disconnect();
+    document.removeEventListener('load',schedule,true);
+    for (const event of events) window.removeEventListener(event,stop,true);
+  };
+  const timer = setTimeout(stop,5000);
+  for (const event of events) window.addEventListener(event,stop,{capture:true,passive:true});
+  document.addEventListener('load',schedule,true);
+  if (window.ResizeObserver) {
+    observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    for (const section of document.querySelectorAll('[data-scene]')) observer.observe(section);
+  }
+  document.fonts?.ready.then(schedule);
+  restore();
+  schedule();
+}
+
 // Nút ✦ điều khiển hiệu ứng và lưu lựa chọn trên trình duyệt.
 // Khi đôi cưới tắt hiệu ứng trong dữ liệu thiệp, nút không xuất hiện.
 function bindEffects(data, ctx) {
@@ -253,6 +293,10 @@ export async function boot(theme) {
     emit(ev, x) { (listeners[ev] || []).forEach(fn => { try { fn(x); } catch (e) { console.error(e); } }); },
     scene: id => document.getElementById(id),
     open: () => openInvite(false),
+    resumeAt(y,anchor) {
+      openInvite(true);
+      restoreReadingPosition(y,anchor);
+    },
     opened: false,
     downgrade(reason = 'fallback') {
       if (motion === 'lite') return;

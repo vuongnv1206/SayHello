@@ -58,6 +58,56 @@ try {
   const resumed = await demo.evaluate(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
   assert.deepEqual([resumed.theme, resumed.groom, resumed.bride, resumed.guest], ["stitch", "An", "Mai", "Lan"]);
   console.log("PASS mobile demo to Studio with open card, scroll, couple and guest");
+  await demo.goBack({waitUntil:"domcontentloaded"});
+  await demo.waitForFunction(y=>document.documentElement.classList.contains("sh-open") && Math.abs(scrollY-y)<5,y,{timeout:8000});
+  assert.ok(await demo.evaluate(()=>!window.__sayhello.music?.playing));
+  await demo.mouse.wheel(0,20);
+  await demo.waitForTimeout(100);
+  const scene = await demo.evaluate(()=>{
+    const sections=[...document.querySelectorAll(".sh-scene")].filter(s=>s.offsetHeight>100);
+    const target=sections[Math.floor(sections.length/2)];
+    window.scrollTo({top:scrollY+target.getBoundingClientRect().top+16,behavior:"instant"});
+    return target.dataset.scene;
+  });
+  await demo.getByRole("link",{name:"Dùng mẫu này"}).click();
+  await demo.getByRole("button",{name:"Xem bìa",exact:true}).waitFor({timeout:6000});
+  const active=demo.frameLocator("iframe.pointer-events-auto");
+  const section=active.locator('[data-scene="'+scene+'"]');
+  await section.waitFor({state:"attached",timeout:10000});
+  const delta=await section.evaluate(async el=>{
+    const doc=el.ownerDocument, win=doc.defaultView;
+    doc.documentElement.style.overflowAnchor="none";
+    doc.body.style.overflowAnchor="none";
+    const box=doc.createElement("img");
+    box.style.cssText="display:block;width:100px;height:auto";
+    el.before(box);
+    await new Promise(r=>win.requestAnimationFrame(r));
+    box.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="180"></svg>');
+    await box.decode();
+    const settle=()=>new Promise(r=>win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>win.requestAnimationFrame(r))));
+    await settle();
+    const after=el.getBoundingClientRect().top;
+    win.dispatchEvent(new win.WheelEvent("wheel"));
+    win.scrollBy({top:60,behavior:"instant"});
+    const y=win.scrollY;
+    box.style.height="280px";
+    await settle();
+    return [after,win.scrollY-y,!!win.__sayhello.music?.playing];
+  });
+  assert.ok(Math.abs(delta[0]+16)<5,JSON.stringify({scene,delta}));
+  assert.equal(delta[1],0);
+  assert.equal(delta[2],false);
+  console.log("PASS demo back, delayed image and manual scrolling",scene);
+  await demo.goto(new URL("/demo/hiyori-b/",url).href);
+  await demo.waitForFunction(()=>window.__sayhello);
+  assert.ok(await demo.evaluate(()=>window.__sayhello.setTopic("sage")));
+  await demo.getByRole("link",{name:"Dùng mẫu này"}).click();
+  await demo.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.palette==="sage",null,{timeout:8000});
+  assert.ok(await demo.evaluate(()=>!document.activeElement.matches("input,textarea")));
+  await demo.goBack({waitUntil:"domcontentloaded"});
+  await demo.waitForFunction(()=>window.__sayhello?.topic==="sage",null,{timeout:8000});
+  assert.equal(await demo.evaluate(()=>window.__sayhello.opened),false);
+  console.log("PASS live demo palette to Studio and back to closed cover");
 } finally {
   await browser.close();
 }

@@ -511,7 +511,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* storage disabled */ }
       if (!window.location.pathname.startsWith("/tao-thiep")) return;
       const url = new URL(window.location.href);
-      for (const key of ["mau", "mau-sac", "chu", "dau", "ngay", "guest", "k", "mo"]) url.searchParams.delete(key);
+      for (const key of ["mau", "mau-sac", "chu", "dau", "ngay", "guest", "k", "mo", "moc"]) url.searchParams.delete(key);
       if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
     }
     function onHide() {
