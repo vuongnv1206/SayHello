@@ -26,14 +26,27 @@ try {
     await page.goto((process.env.WEB_URL||"http://localhost:3000")+"/tao-thiep/?mau=stitch&mo=1");
     await button("Ảnh").click();
     await page.getByLabel("Tải ảnh cưới nháp").setInputFiles(await image("red"));
-    await button("Ghim ảnh 1").click();
     await color(true);
+    const currentFrame=page.locator("iframe.pointer-events-auto");
+    const previous=await currentFrame.elementHandle();
+    await button("Ghim ảnh 1").click();
+    await page.waitForFunction(el=>el!==document.querySelector("iframe.pointer-events-auto"),previous);
+    await color(true);
+    await currentFrame.contentFrame().locator("html.sh-open").waitFor();
     await button("Tùy chọn ảnh 1").click();
     await page.getByRole("menuitem",{name:"Căn ảnh"}).click();
     await page.getByRole("slider",{name:"Thu phóng ảnh"}).press("End");
     await button("Áp dụng").click();
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.placements?.[0]?.frame?.zoom===300);
     await button("Đóng").click();
+    await color(true);
+    const choose=async theme=>{
+      await page.goto((process.env.WEB_URL||"http://localhost:3000")+"/tao-thiep/?mau="+theme+"&mo=1");
+      await page.waitForFunction(theme=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.theme===theme,theme);
+    };
+    await choose("hiyori-b");
+    await color(true);
+    await choose("stitch");
     await color(true);
     const hero=page.frameLocator("iframe.pointer-events-auto").locator('figure img[src^="blob:"]').first();
     await page.frameLocator("iframe.pointer-events-auto").locator("html.sh-open").waitFor();
@@ -61,7 +74,14 @@ try {
     await button("Làm lại bước vừa hoàn tác").click();
     await color(false);
     await waitVisible(replacement[0].id);
-    console.log("PASS replace, undo and redo",width);
+    await choose("hiyori-b");
+    await color(true);
+    const saved=(await draft()).placements;
+    assert.equal(saved.find(photo=>photo.id===replacement[0].id)?.hidden,true);
+    await choose("stitch");
+    await color(false);
+    assert.equal((await draft()).placements.find(photo=>photo.id===original.id)?.hidden,true);
+    console.log("PASS replacement, undo, redo and saved theme isolation",width);
     await page.close();
   }
 } finally {await browser.close();}

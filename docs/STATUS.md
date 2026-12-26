@@ -17,7 +17,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- Thay ảnh trực tiếp, hoàn tác và làm lại trên Stitch. `tests/studio-replace-photo.spec.mjs` kiểm tra màu ảnh đang hiện, khung 300%, ghim và bản nháp ở 320/390/1440 px, có tải lại ở 390 px.
+- Thay ảnh trực tiếp, hoàn tác và làm lại trên Stitch, kiểm tra đổi qua lại với Hiyori B đã lưu. `tests/studio-replace-photo.spec.mjs` kiểm tra màu ảnh đang hiện, khung 300%, ghim và bản nháp ở 320/390/1440 px, có tải lại ở 390 px.
 
 - Thử ảnh trong thư viện tiếp tục sau tệp lỗi. `tests/gallery-photos.spec.mjs` kiểm tra ảnh hỏng, lỗi ghi ảnh thứ ba trong tám ảnh và chỉ ghi lại một tệp ở 320/390/430/1440 px.
 

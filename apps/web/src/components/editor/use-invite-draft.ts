@@ -588,23 +588,30 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     [commitSnapshot]
   );
 
-  const replaceCanvasPhoto = useCallback((items: PhotoPlacement[], addedId: string) => {
-    setPlacements(items);
-    // Files outlive undo. Hide the new file in earlier revisions of this design,
-    // otherwise arrangeDraftPhotos would treat it as a fresh album photo.
+  const replaceCanvasPhoto = useCallback((items: PhotoPlacement[], addedId: string, replacing: boolean) => {
+    // The new file stays in the shared library, but must not become an extra
+    // album entry in a previously saved design or an earlier undo snapshot.
     const theme = snapshotRef.current.theme;
     const hide = (list: PhotoPlacement[] = []): PhotoPlacement[] => [
       ...list, { id: addedId, role: "", focus: 50, hidden: true },
     ];
-    historyRef.current = historyRef.current.map(snapshot => {
-      if (snapshot.theme === theme) return { ...snapshot, placements: hide(snapshot.placements) };
-      const saved = snapshot.savedDesigns?.[theme];
-      if (!saved) return snapshot;
-      return { ...snapshot, savedDesigns: { ...snapshot.savedDesigns,
-        [theme]: { ...saved, placements: hide(saved.placements) },
-      } };
-    });
-  }, [setPlacements]);
+    const preserveDesigns = (saved?: SavedDesigns) => {
+      if (!saved) return saved;
+      const next = { ...saved };
+      for (const [id, design] of Object.entries(saved)) {
+        if (replacing || id === theme) next[id] = { ...design, placements: hide(design.placements) };
+      }
+      return next;
+    };
+    commitSnapshot(cur => ({
+      ...cur, placements: readPlacements(items), savedDesigns: preserveDesigns(cur.savedDesigns),
+    }), { kind: "discrete" });
+    historyRef.current = historyRef.current.map(snapshot => ({
+      ...snapshot,
+      placements: replacing || snapshot.theme === theme ? hide(snapshot.placements) : snapshot.placements,
+      savedDesigns: preserveDesigns(snapshot.savedDesigns),
+    }));
+  }, [commitSnapshot]);
 
   const setPalette = useCallback(
     (v: string) => commitSnapshot((cur) => ({ ...cur, palette: v }), { kind: "discrete" }),
