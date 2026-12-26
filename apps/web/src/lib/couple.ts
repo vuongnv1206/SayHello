@@ -4,7 +4,7 @@ import { isInviteSlug, MAX_INVITATIONS, parseInvitationInput } from "@sayhello/e
 import { currentUser, type SessionUser } from "@/lib/auth";
 import { isSecure, reply } from "@/lib/api";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
-import { THEMES, getThemeVariants } from "@/lib/themes";
+import { THEMES, getThemeVariants, isArchivedTheme } from "@/lib/themes";
 
 export async function requireUser(request: Request): Promise<{ user: SessionUser } | { error: Response }> {
   if (!guestStoreReady()) return { error: reply({ error: "Chưa bật nơi lưu thiệp" }, 503) };
@@ -38,6 +38,14 @@ export async function saveInvitation(body: unknown, user: SessionUser, existingS
   if (!entry) return reply({ error: "Bạn chưa chọn mẫu thiệp" }, 400);
   if (v.palette && !getThemeVariants(entry).some((variant) => variant.id === v.palette)) return reply({ error: "Chủ đề không thuộc mẫu này" }, 400);
   try {
+    if (isArchivedTheme(v.theme)) {
+      const saved = existingSlug
+        ? await callGuestFunction<{ theme: string } | null>("get_my_invitation", { p_owner: user.id, p_slug: existingSlug })
+        : null;
+      if (saved?.theme !== v.theme) {
+        return reply({ error: "Mẫu này đã ngừng nhận thiệp mới. Hãy chọn mẫu khác." }, 400);
+      }
+    }
     const outcome = await callGuestFunction<string>(existingSlug ? "update_invitation" : "create_invitation", {
       p_owner: user.id, p_slug: v.slug, p_theme: v.theme, p_palette: v.palette, p_content: v.content, p_published: v.published,
       p_accepting: v.accepting,

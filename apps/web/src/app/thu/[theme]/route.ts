@@ -30,7 +30,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const body = renderDocument(entry.theme, data, { assetBase: entry.assetBase, topic: clean(query.get("topic")) });
-  return new Response(withStudioLink(body), {
+  return new Response(withStudioLink(body, id), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
   });
 }

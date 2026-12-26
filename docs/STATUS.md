@@ -4,6 +4,12 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
+### Thanh lọc danh mục đợt 1
+
+- Trang chủ và Studio tạo mới có 29 mẫu gồm 28 mẫu có nguồn và Tin Hỷ. Danh sách 35 mã ngừng nhận thiệp mới nằm ở [themes.ts](../apps/web/src/lib/themes.ts). Giữ registry, demo cũ, giá và thiệp đang dùng. Khi duyệt mở lại từng mẫu, gỡ đúng mã khỏi danh sách này.
+- Bản nháp trong trình duyệt và bản nhân đôi xem lại được mẫu cũ. Để tạo thiệp mới, khách chọn thiết kế đang mở. Thiệp đã lưu trên máy chủ tiếp tục sửa và lưu đúng mẫu gốc. Kiểm tra bằng `node tests/studio-api.mjs` sau build.
+- Thứ tự đầu tư dự kiến gồm Giờ Lành, Lịch Bàn, Hai Miền, Bưu Thiếp Quê Nhà, Thư Tay, Áo Dài, Biển Sớm, Cuộn Phim, Sổ Lưu Niệm và Thiệp Nổi. Tiếp theo chuẩn bị bộ dữ liệu demo (case), thử trên Giờ Lành. Các cách thể hiện trong một mẫu dùng chung tier và giá. Phân hạng sau khi hoàn thiện.
+
 ### Studio tạo thiệp
 
 - [7.3 · Ảnh cá nhân trên PNG](STUDIO.md) đã có hai bố cục ngang và dọc, lựa chọn tải bản chữ, kiểm tra ảnh nháp cục bộ và đường dẫn công khai bằng `tests/studio-api.mjs`.

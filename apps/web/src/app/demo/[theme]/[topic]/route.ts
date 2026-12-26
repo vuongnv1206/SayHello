@@ -49,7 +49,7 @@ export async function GET(
     assetBase: entry.assetBase,
     topic: kind ? "" : topic,
   });
-  return new Response(kind ? body : withStudioLink(body), {
+  return new Response(kind ? body : withStudioLink(body, id), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",

@@ -163,6 +163,16 @@ export function InviteEditor({
 
   return (
     <div className="sh-studio flex h-[100svh] w-full flex-col overflow-hidden bg-[var(--studio-bg)] font-sans text-[var(--studio-ink)]">
+      {s.unavailableTheme && !currentTheme?.archived && (
+        <p role="status" className="shrink-0 px-4 py-2 text-center text-sm">
+          {s.unavailableTheme} đã ngừng nhận thiệp mới. Hãy chọn mẫu khác trong mục Thiết kế.
+        </p>
+      )}
+      {currentTheme?.archived && !s.editing && !s.pendingSlug && (
+        <p role="status" className="shrink-0 px-4 py-2 text-center text-sm">
+          Bạn đang xem lại {currentTheme.name}. Hãy chọn mẫu khác trong mục Thiết kế để tạo thiệp mới.
+        </p>
+      )}
       {/* Thanh trên mỏng 52px */}
       <header className="flex h-[52px] shrink-0 items-center justify-between gap-0 border-b border-[var(--studio-line)] bg-[var(--studio-chrome)] px-1 backdrop-blur-md sm:px-4">
         <div className="flex min-w-0 items-center sm:gap-2">

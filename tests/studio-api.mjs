@@ -39,7 +39,40 @@ try {
   const other = await browser.newContext();
   const guest = await browser.newContext();
   await login(owner, 'anh@thu.vn'); await login(other, 'khac@thu.vn');
-  assert.equal((await owner.request.post(`${BASE}/api/cua-toi/thiep/`, { headers, data: form() })).status(), 201);
+  await step('mẫu ẩn giữ thiệp cũ, không nhận thiệp mới hoặc đổi từ mẫu khác', async () => {
+    const api = BASE + '/api/cua-toi/thiep/';
+    for (const [id, available] of [['gio-lanh', false], ['tin-hy', true], ['vows', true]]) {
+      const demo = await guest.request.get(BASE + '/demo/' + id + '/');
+      assert.equal(demo.status(), 200);
+      assert.equal((await demo.text()).includes('/demo-studio.js'), available, id);
+    }
+    const create = theme => owner.request.post(api, { headers, data: form(theme) });
+    assert.equal((await create('da-yen')).status(), 400);
+    assert.equal((await create('vows')).status(), 201);
+    const update = () => owner.request.put(api + 'anh-rieng/', { headers, data: form('da-yen') });
+    assert.equal((await update()).status(), 400);
+    // Mô phỏng thiệp đã lưu trước khi Dạ Yến ngừng nhận đơn mới.
+    await db.query("update public.invitations set theme='da-yen' where slug='anh-rieng'");
+    assert.equal((await update()).status(), 200);
+    const page = await owner.newPage();
+    page.setDefaultTimeout(12000);
+    await page.goto(BASE + '/tao-thiep/?sua=anh-rieng', { waitUntil: 'domcontentloaded' });
+    await page.locator('button[title*="Dạ Yến"]').waitFor();
+    await page.goto(BASE + '/tao-thiep/?mau=gio-lanh', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('status').filter({ hasText: 'ngừng nhận thiệp mới' }).waitFor();
+    await page.evaluate(() => localStorage.setItem('sayhello:nhap-thiep', JSON.stringify({
+      theme: 'gio-lanh', groom: 'Minh', bride: 'Trúc', palette: 'son-tham',
+    })));
+    await page.goto(BASE + '/tao-thiep/', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('status').filter({ hasText: 'xem lại Giờ Lành' }).waitFor();
+    await page.waitForTimeout(800);
+    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('sayhello:nhap-thiep')));
+    assert.equal(draft.theme, 'gio-lanh');
+    assert.equal(draft.palette, 'son-tham');
+    assert.equal(draft.groom, 'Minh');
+    await page.evaluate(() => localStorage.removeItem('sayhello:nhap-thiep'));
+    await page.close();
+  });
   await step('bản xem riêng, cập nhật nguyên tử, hết hạn và thu hồi cả ảnh', async()=>{
     const editor = crypto.randomUUID();
     const post = (data,key=editor) => guest.request.post(BASE+'/api/ban-xem/',{headers:{...headers,'X-Preview-Editor':key},data});
@@ -221,6 +254,8 @@ try {
   });
   await step('sổ công khai cần đồng ý và duyệt, tắt là ngừng hiển thị', async () => {
     const api = BASE+'/api/cua-toi/thiep/anh-rieng/';
+    // Phần này kiểm tra sổ lời chúc trên thiệp Phong Thư đã lưu từ trước.
+    await db.query("update public.invitations set theme='phong-thu' where slug='anh-rieng'");
     const publicUrl = BASE+'/api/thiep/anh-rieng/';
     const list = async () => (await (await guest.request.get(publicUrl)).json()).wishes;
     const save = async (guestbook,wishMotion="off",palette="") => {

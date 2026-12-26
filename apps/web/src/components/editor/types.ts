@@ -70,7 +70,7 @@ const successors = new Map([
 
 export function choiceForDraft(catalog: ThemeChoice[], id: string) {
   const target = successors.get(id) ?? id;
-  return catalog.find((t) => !t.archived && t.id === target);
+  return catalog.find((t) => t.id === target);
 }
 
 export const TITLES = ["Lễ thành hôn", "Lễ vu quy", "Lễ đính hôn", "Tiệc cưới", "Tiệc mừng nhà trai", "Tiệc mừng nhà gái"];

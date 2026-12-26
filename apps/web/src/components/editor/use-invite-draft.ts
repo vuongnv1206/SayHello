@@ -79,12 +79,13 @@ function buildInitialSnapshot(themeId: string): InviteDraftSnapshot {
 
 export function useInviteDraft(catalog: ThemeChoice[]) {
   const [editing, setEditing] = useState<string | null>(null);
-  const [originalTheme, setOriginalTheme] = useState("");
-  const themes = useMemo(() => catalog.filter((t) => !t.archived || t.id === originalTheme), [catalog, originalTheme]);
+  const [unavailableTheme, setUnavailableTheme] = useState("");
   const initialThemeId = useMemo(() => defaultThemeId(catalog.filter((t) => !t.archived)), [catalog]);
   const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
-  const [theme, setThemeState] = useState(() => defaultThemeId(themes));
+  const [theme, setThemeState] = useState(initialThemeId);
+  // Chỉ giữ mẫu đã ẩn khi đang xem thiết kế gốc, kể cả lúc hoàn tác.
+  const themes = useMemo(() => catalog.filter(t => !t.archived || t.id === theme), [catalog, theme]);
   const [hasPresetTheme, setHasPresetTheme] = useState(false);
   const [guest, setGuest] = useState("");
   const flushPhotos = useRef<null | (() => Promise<void>)>(null);
@@ -260,7 +261,6 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             next.slug = `${item.slug}-2`.slice(0, 64);
             next.slugTouched = true;
           }
-          setOriginalTheme(item.theme);
           setHasPresetTheme(true);
           next.palette = item.palette;
           setPublished(item.published);
@@ -420,8 +420,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
     // A gallery selection changes the design, not the couple's existing events.
     if (!Number.isInteger(next.main) || !next.events[next.main]) next.main = 0;
-    if (handoff) {
-      const matched = typeof handoff.mau === "string" && handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
+    const matched = typeof handoff?.mau === "string" && handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
+    if (matched?.archived) {
+      setUnavailableTheme(matched.name);
+    } else if (handoff) {
       if (matched) {
         Object.assign(next, switchDesign(next, matched.id));
         setHasPresetTheme(true);
@@ -496,10 +498,13 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }, [ready, editing, clonedFrom, localDraft, draftRestored, hasPresetTheme, theme, vows, groom, bride, city, events, palette, placements, savedDesigns, canUndo, photoRevision]);
 
   const selectTheme = useCallback(
-    (id: string, variant?: string) => commitSnapshot((cur) => {
-      const design = switchDesign(cur, id);
-      return variant === undefined ? design : { ...design, palette: variant };
-    }, { kind: "discrete" }),
+    (id: string, variant?: string) => {
+      setUnavailableTheme("");
+      return commitSnapshot((cur) => {
+        const design = switchDesign(cur, id);
+        return variant === undefined ? design : { ...design, palette: variant };
+      }, { kind: "discrete" });
+    },
     [commitSnapshot]
   );
 
@@ -795,17 +800,18 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       window.localStorage.removeItem(DRAFT_KEY);
       window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
     } catch { /* ignore */ }
-    const blank = buildInitialSnapshot(defaultThemeId(themes));
+    const blank = buildInitialSnapshot(initialThemeId);
     commitSnapshot(() => blank, { kind: "discrete" });
     setGuestbook(false);
     setWishChoices({});
     setPendingSlug("");
+    setUnavailableTheme("");
     setHasPresetTheme(false);
     setGuest("");
     setDraftRestored(false);
     setNeedsAuthToSave(false);
     setError("");
-  }, [commitSnapshot, themes, releaseAudio]);
+  }, [commitSnapshot, initialThemeId, releaseAudio]);
 
   const undo = useCallback((): { applied: boolean; structuralChanged: boolean } => {
     clearBurst();
@@ -874,6 +880,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setNeedsAuthToSave(false);
     setSaveProgress("Đang kiểm tra thiệp…");
     try {
+      if (themeChoice?.archived && !editing && !pendingSlug) {
+        throw new Error("Mẫu này đã ngừng nhận thiệp mới. Hãy chọn mẫu khác để lưu thiệp.");
+      }
       if (video.trim() && !videoSource(video)) throw new Error("Kiểm tra lại liên kết trong Thêm → Video cưới.");
       if (!navigator.onLine) throw new Error("Đang mất kết nối. Kết nối lại rồi thử lưu tiếp.");
       if (editing) await flushPhotos.current?.();
@@ -953,7 +962,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
-    editing, themes, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];
