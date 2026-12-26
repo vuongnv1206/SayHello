@@ -1260,7 +1260,6 @@ export function StudioCanvas({
           : !readOnly && editPosition.current ? editPosition.current : current;
 
       try {
-        setError("");
         const library = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(guestPreview), placements);
         const photos = library.filter(photo => !photo.hidden);
         if (options?.signal?.aborted || version !== requestVersion.current) return;
@@ -1348,6 +1347,7 @@ export function StudioCanvas({
           hints,
           readOnly,
         });
+        setError("");
         const key = `${targetSlot}-${version}`;
         // The previous transition may still be scheduled to discard this slot.
         if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
@@ -2054,7 +2054,12 @@ export function StudioCanvas({
           </div>
         )}
 
-        {error && (
+        {error && !readOnly && buffers[activeSlot]?.payload.theme === payload.theme && !buffers[activeSlot]?.guestPreview ? (
+          <div role="alert" className="absolute inset-x-2 top-2 z-20 mx-auto flex max-w-md items-center gap-2 rounded-xl border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] px-3 py-2 text-[13px] shadow-sm">
+            <p className="flex-1">{error}<span className="block text-[var(--studio-muted)]">Đang hiển thị bản xem trước gần nhất.</span></p>
+            <button type="button" onClick={() => void loadIntoInactive()} className="min-h-11 cursor-pointer px-1 font-medium underline underline-offset-4">Thử lại</button>
+          </div>
+        ) : error && (
           <div role="alert" className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[var(--studio-sheet)] p-6 text-center">
             <p className="text-[14px] text-[var(--studio-muted)]">{error}</p>
             <button

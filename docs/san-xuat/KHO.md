@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Bản xem lỗi.** Tách trường còn trống được phép minh họa khỏi lỗi kiểm tra dữ liệu. Không đổi toàn bộ thiệp về bản mẫu. Chỉ xóa cảnh báo sau khi đã dựng được HTML thay thế, tránh mất nút thử lại khi thao tác đóng bảng gây thêm yêu cầu.
+
 - **Hộp mừng cưới trong Studio.** Kiểm tra thao tác nhập trên dòng gốc trước khi lọc dữ liệu chưa hoàn chỉnh để không vô tình đưa tài khoản mẫu trở lại. Khi thử QR qua giao diện, kiểm tra mã mẫu trong yêu cầu dựng thiệp vì mẫu đã ẩn có thể chuyển về mẫu mặc định.
 
 - **Địa điểm minh họa.** Xét tên, địa chỉ và link Google Maps của từng buổi cùng nhau khi điền dữ liệu mẫu. Khi thử địa điểm thật thiếu địa chỉ, kiểm tra cả gợi ý sửa trực tiếp lẫn HTML và URL đã mã hóa để phát hiện chỉ đường tới địa chỉ minh họa.

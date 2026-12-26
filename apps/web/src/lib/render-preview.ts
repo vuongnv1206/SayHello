@@ -94,7 +94,7 @@ export async function renderPreview(request: Request, input: unknown) {
     main: hasCustomDate || mergedEvents.length > 0 ? raw.main : 0,
   });
 
-  if (guestPreview && !normalized.ok) return reply({ error: normalized.error }, 400);
+  if (!normalized.ok) return reply({ error: normalized.error }, 400);
   let photoDemo = guestPreview ? { ...entry.demo, images: { personal: true, album: [] } } : entry.demo;
   if (typeof raw.photoSlug === "string" && /^[a-z0-9-]{3,64}$/.test(raw.photoSlug)) {
     const user = await currentUser(isSecure(request));
@@ -118,13 +118,14 @@ export async function renderPreview(request: Request, input: unknown) {
     };
     photoDemo = { ...entry.demo, images };
   }
-  const data: Record<string, unknown> = normalized.ok
-    ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu", { accepting: raw.accepting !== false }), apiUrl: "" }
-    : { ...photoDemo, apiUrl: "" };
+  const data: Record<string, unknown> = {
+    ...buildInviteData(photoDemo, normalized.value.content, "xem-thu", { accepting: raw.accepting !== false }),
+    apiUrl: "",
+  };
 
   // Only Studio uses illustrative content. Publishing keeps the engine's
   // strict empty-field and photo rules. Never copy examples into the draft.
-  if (!guestPreview && !raw.photoSlug && raw.studio === true && normalized.ok) {
+  if (!guestPreview && !raw.photoSlug && raw.studio === true) {
     // Test the theme's own section conditions before inserting sample content.
     data.studioContent = { ...data, images: roles || raw.hasDraftPhotos ? data.images : { personal: true, album: [] } };
     const sample = illustration(themeId, entry.demo) as Record<string, unknown>;
@@ -150,13 +151,10 @@ export async function renderPreview(request: Request, input: unknown) {
     }
   }
 
-  // A validation error elsewhere must not bring back illustrative recipients.
-  if (editingAccounts && !normalized.ok) data.accounts = [];
   data.sheetUrl = "";
   data.simulate = true;
   data.studioEditor = !guestPreview && raw.studio === true;
   if (data.studioEditor) data.studioLayout = raw.sectionLayout;
-  if (!normalized.ok) data.sectionLayout = raw.sectionLayout;
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);
   const renderedData = isAnnounce ? { ...data, kind: "bao-hy" } : data;
   const html = renderDocument(entry.theme, renderedData, {

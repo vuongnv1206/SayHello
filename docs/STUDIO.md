@@ -52,6 +52,8 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 
   - Hộp mừng cưới giữ minh họa khi cả hai dòng trống. Khi khách bắt đầu chọn ngân hàng hoặc nhập số, tên, chỉ xem trước tài khoản đã đủ dữ liệu. Tin Hỷ ẩn mục này, giữ dữ liệu trong nháp để có thể đổi mẫu. Xem `tests/studio-gift-preview.spec.mjs` và `tests/studio-gift.spec.mjs`.
 
+  - Khi dữ liệu vẫn không hợp lệ sau khi điền các ô trống bằng minh họa, API trả lỗi cụ thể. Trong lúc sửa cùng mẫu, giữ khung hợp lệ gần nhất và báo rõ bản xem chưa cập nhật. Không dùng khung sửa thay cho bản xem như khách hoặc cho mẫu khác. Nháp vẫn tự lưu để sửa tiếp. Xem `tests/studio-preview-error.spec.mjs`.
+
 **Nghiệm thu.** Đổi A → B → A, thay ngày trên B, kiểm tra ngày mới và bố cục cũ của A. Mô phỏng hết dung lượng, gián đoạn tải ảnh và tải lại. So sánh dữ liệu nháp, ảnh và HTML xuất ra với bộ dữ liệu thật tối thiểu. Không báo đã lưu khi ghi lỗi.
 
 ### Đợt 3 · Thiết kế theo case và quản lý nội dung
