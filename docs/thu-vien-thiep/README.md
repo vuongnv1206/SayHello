@@ -2,6 +2,8 @@
 
 28 mẫu đã triển khai. Tên mẫu mở bản gốc, mã mở hồ sơ SayHello. Xem [tiến độ và duyệt mẫu](../STATUS.md#mốc-sản-xuất).
 
+[Khám phá 100 mẫu quốc tế và 27 phân tích thiết kế, kỹ thuật](QUOC-TE.md) · Ưu tiên Hàn Quốc và Nhật Bản. Đây là các nguồn tham khảo cho đợt chọn mẫu tiếp theo.
+
 ## Chọn mẫu theo gu nào?
 
 Lấy **VOWS** và **Exhibit** làm mốc. Cả hai đã được chủ dự án duyệt. VOWS biến khách thành độc giả từ lúc lật bìa đến trang cuối. Exhibit dùng tên đôi như nhãn triển lãm, đánh số ảnh rồi kết bằng sổ khách. Cùng lấy ảnh cưới làm trọng tâm nhưng cách xem khác hẳn nhau.
