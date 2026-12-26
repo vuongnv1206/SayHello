@@ -483,6 +483,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/omniweb/",
     preview: "/_e/standard-kit/assets/hero.webp",
   },
+  "alwaysus": {
+    id: "alwaysus",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("alwaysus") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["alwaysus"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/alwaysus/",
+    preview: "/_e/standard-kit/assets/hero.webp",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",

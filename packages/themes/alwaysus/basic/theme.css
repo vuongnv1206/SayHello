@@ -1,0 +1,31 @@
+@import "../../../standard-kit/src/season-paper.css";
+:root{--sh-bg:#f8f0e8;--sh-surface:#fffaf5;--sh-ink:#2d1b0e;--sh-accent:#805637;--sh-soft:#e8d5c0;--sh-muted:#735339}
+.sh-gate{background:#f8f0e8}
+.sh-gate [data-open]{display:block;padding:0;color:white}
+.au-film{position:relative;margin:auto;display:grid;place-items:center;overflow:hidden;width:min(100%,56.25dvh);height:100%;background:#805637}
+.au-film img,.au-film:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.au-film:after{content:"";background:linear-gradient(#0009,#0003,#0009)}
+.au-heading,.au-script{position:absolute;z-index:1}
+.au-heading{top:calc(20px + env(safe-area-inset-top));left:24px;right:24px;display:flex;justify-content:space-between;text-transform:uppercase;font:13px Arial,sans-serif;letter-spacing:clamp(2px,1vw,5px)}
+.au-script,.au-date{font:clamp(40px,14vw,75px)/1.2 Couple,cursive}
+.au-script{bottom:15%;font-size:min(15vw,8dvh)}
+.sh-gate [data-skip]{color:white;background:#392418cc;border-radius:30px;padding:10px 20px;bottom:max(14px,env(safe-area-inset-bottom))}
+.ss-opening .au-film img:first-child{animation:au-pan 2.4s linear both}
+.au-film img+img{opacity:0}
+.ss-opening .au-film img+img{animation:au-zoom 2s linear 1.1s both,au-fade .4s ease-in-out 1.1s forwards}
+.sh-gate.ss-opening{animation:au-fade .4s 3.1s reverse forwards}
+@keyframes au-pan{from{transform:scale(1.2) translateX(-8%)}to{transform:scale(1.2) translateX(8%)}}
+@keyframes au-zoom{from{transform:scale(1.44) translate(3.2%,3.2%)}to{transform:scale(1.2)}}
+@keyframes au-fade{from{opacity:0}to{opacity:1}}
+#doi-uyen-uong{padding:0 0 5%;max-width:520px;margin:auto}
+#doi-uyen-uong img{height:min(73svh,690px);object-fit:cover}
+#doi-uyen-uong svg{margin-top:80px}
+.au-date{margin:32px 0 8px}
+#doi-uyen-uong h1{font-size:clamp(30px,8vw,44px);margin:8px 18px}
+#doi-uyen-uong p{letter-spacing:2px}
+.sh-scene svg[width="88"],h1 i{color:var(--sh-accent)}
+#loi-moi,#ngay,#rsvp,#album{background:#fffaf5}
+#doi-minh img{width:100%;max-width:310px;aspect-ratio:4/5;object-fit:cover}
+#cam-on .ss-end{object-fit:cover;mask-image:linear-gradient(transparent,#000 25% 60%,transparent)}
+@media(prefers-reduced-motion:reduce){.sh-gate.ss-opening,.ss-opening .au-film img{animation:none!important}}
+@media(max-height:700px){#doi-uyen-uong img{height:100svh}}

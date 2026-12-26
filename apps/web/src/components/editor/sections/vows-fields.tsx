@@ -5,6 +5,7 @@ export type VowsCopy = {story:Memory[]; dressCode:string; dressColors:string[]; 
 export const blankVows:VowsCopy = {story:[],dressCode:"",dressColors:[],privateNote:""};
 
 const editorialNames = new Map([
+  ["alwaysus", "Always Us"],
   ["omniweb", "OMNIWEB Japanese"],
   ["kappan", "Kappan"],
   ["a-good-day", "A Good Day"],
