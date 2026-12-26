@@ -21,7 +21,17 @@ try {
     const form=page.locator("form",{hasText:"Tên hai bạn"});
     const bride=form.getByLabel("Cô dâu");
     await names("An");
-    await open();
+    const secondName=heading.locator("span").nth(1);
+    await (width<768?secondName.tap():secondName.click());
+    await form.waitFor();
+    const fields=form.locator("input");
+    assert.deepEqual(await fields.evaluateAll(items=>items.map(item=>item.name)), reversed?["bride","groom"]:["groom","bride"]);
+    assert.ok(await fields.nth(1).evaluate(el=>el===document.activeElement));
+    assert.equal(await fields.first().getAttribute("enterkeyhint"),"next");
+    await fields.first().press("Enter");
+    assert.ok(await fields.nth(1).evaluate(el=>el===document.activeElement));
+    await fields.nth(1).dispatchEvent("keydown",{key:"Escape",isComposing:true});
+    assert.ok(await form.isVisible());
     assert.equal(await form.getByLabel("Chú rể").inputValue(),"An");
     await bride.fill("Bình");
     await names("Bình");
@@ -50,6 +60,8 @@ try {
     const form=page.locator("form",{hasText:"Tên hai bạn"});
     const groom=form.getByLabel("Chú rể");
     const bride=form.getByLabel("Cô dâu");
+    await form.waitFor();
+    assert.equal(await form.locator("input:focus").getAttribute("name"),first?"bride":"groom");
     assert.equal(await groom.inputValue(),first);
     assert.equal(await bride.inputValue(),second);
     assert.equal(await heading.locator("span").count(),2);

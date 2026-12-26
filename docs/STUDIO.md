@@ -96,6 +96,7 @@ Phạm vi thử nghiệm trong `packages/engine/src/section-layout.js` gồm Pho
 ### Đợt 4 · Nội dung và lịch cưới Việt Nam
 
 - [ ] **4.1 (07, 24, 47, 49).** Chỉ hiện hai tên ban đầu. Tên ngắn, họ tên đầy đủ, đổi thứ tự, hai gia đình, đại diện, danh xưng, thứ bậc, địa chỉ và trường hợp chỉ có một bên. Chủ thể lời mời mặc định theo case, tách khỏi giọng văn. Thư viện câu chữ tiếng Việt cho từng vùng. Đồng bộ lời mặc định, giữ câu tự viết. Giữ ngoại ngữ nghệ thuật phù hợp, chuẩn bị nhãn đa ngôn ngữ.
+  - Hộp Tên hai bạn theo thứ tự tên trên thiệp. Khi nhận diện được tên vừa chạm, đặt con trỏ vào ô đó. Chạm cả cụm ưu tiên tên còn thiếu. Enter ở ô đầu chuyển sang ô sau. Tên minh họa không điền vào hộp. Với ô sửa tại chỗ cho một tên đơn, chọn sẵn chữ minh họa.
   - Khi đoạn văn hoặc thanh công cụ không còn đủ chỗ, chuyển ô đang gõ thành bảng cuộn trong vùng nhìn. Giữ nguyên ô nhập đến khi kết thúc lần sửa để tránh mất chọn chữ và tránh đổi qua lại khi xóa bớt dòng. Bỏ qua phím tắt Enter và Escape trong lúc bộ gõ đang ghép chữ.
   - Thanh sửa chữ dùng một hàng nút cao 44 px. Trên khung hẹp, Hoàn tác dùng biểu tượng và giữ chỗ để nút Xong đứng yên khi đổi câu. Thanh chọn phía trên hoặc dưới ô theo khoảng trống trong vùng nhìn hiện tại.
   - Khi sửa trực tiếp lời xác nhận, cảm ơn và thư mời, đưa giọng đang dùng lên trước. Câu gợi ý theo người đứng tên mời của khách hoặc mặc định của case. Bấm lại để đổi câu trong cùng giọng. Hoàn tác trong ô trả về lời ban đầu.

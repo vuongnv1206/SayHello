@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Tên hai bạn · `tests/studio-same-names.spec.mjs` kiểm tra trên Stitch 320/390/1440 px. Chạm tên thứ hai khi hai người trùng tên, đổi thứ tự, chuyển ô bằng Enter, hủy, áp dụng và tải lại. Chạm cả cụm ưu tiên ô trống nếu thiếu tên.
+
 - Sửa lời dài · `tests/studio-inline-save.spec.mjs` thử 18 dòng, vùng nhìn cao 350 px, giữ vùng chọn và cuộn đến cuối trên Chromium 320/390 px. Kiểm tra Escape trong lúc ghép chữ dùng sự kiện mô phỏng. Chưa kiểm tra Telex với bàn phím thật.
 
 - Thanh sửa lời · `tests/studio-inline-save.spec.mjs` kiểm tra từng nút từ 44 × 44 px, nhãn vừa nút và thanh không đè ô lời cảm ơn trên Stitch ở 320/390/1440 px. Đã mô phỏng thay đổi chiều cao visualViewport trên Chromium ở hai khổ điện thoại. Cần thử bàn phím thật trên iOS và Android.

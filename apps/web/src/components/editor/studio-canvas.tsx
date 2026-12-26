@@ -776,7 +776,8 @@ function buildBridgeScript(
     if(sameName || el.closest(".doi, .ky, .bf-names, #sanh h1, .st-names h1") || (coupleHead && isCoupleHeading(coupleHead))){
       ev.preventDefault(); ev.stopPropagation();
       clearHover();
-      post({ type: "sh-studio:couple-edit" });
+      var tapped = collectNames().filter(function(item){ return rawEl.contains(item.node); });
+      post({ type: "sh-studio:couple-edit", focus: tapped.length === 1 ? tapped[0].role : undefined });
       return;
     }
     var info = classifyText(el);
@@ -835,7 +836,7 @@ function buildBridgeScript(
 
   // Remember text nodes by role, so two identical first names stay independent.
   var nameNodes;
-  function previewNames(message){
+  function collectNames(){
     if(!nameNodes){
       nameNodes = [];
       var pairs = new Map();
@@ -864,7 +865,10 @@ function buildBridgeScript(
         nameNodes.push(group[0], group[1]);
       }
     }
-    nameNodes.forEach(function(item){
+    return nameNodes;
+  }
+  function previewNames(message){
+    collectNames().forEach(function(item){
       var value = message[item.role].trim();
       item.node.nodeValue = value ? item.initial.replace(item.initial.trim(), function(){return value;}) : item.initial;
     });
@@ -1097,7 +1101,7 @@ export function StudioCanvas({
   const [stageHeight, setStageHeight] = useState(0);
   const [visibleStage, setVisibleStage] = useState<{ top: number; bottom: number } | null>(null);
   const [inline, setInline] = useState<InlineEditSession | null>(null);
-  const [couplePop, setCouplePop] = useState<{ groom: string; bride: string } | null>(null);
+  const [couplePop, setCouplePop] = useState<{ groom: string; bride: string; focus?: "groom" | "bride" } | null>(null);
   const [datePicker, setDatePicker] = useState<{ iso: string; initialIso: string } | null>(null);
   const [isCommitting, setIsCommitting] = useState(false);
   const [activeBoxWidth, setActiveBoxWidth] = useState(0);
@@ -1689,7 +1693,7 @@ export function StudioCanvas({
         setCueDismissed(true);
         // The rendered heading may contain demo names. Only edit the couple's own values.
         const { groom, bride } = payloadRef.current;
-        setCouplePop({ groom, bride });
+        setCouplePop({ groom, bride, focus: m.focus === "bride" || m.focus === "groom" ? m.focus : undefined });
       } else if (m.type === "sh-studio:undo") {
         onUndoRequest?.();
       } else if (m.type === "sh-studio:redo") {
@@ -1897,7 +1901,8 @@ export function StudioCanvas({
     el.focus({ preventScroll: true });
     try {
       const len = el.value.length;
-      el.setSelectionRange(len, len);
+      const sampleName = (inline.field === "groom" || inline.field === "bride") && !payloadRef.current[inline.field].trim();
+      el.setSelectionRange(sampleName ? 0 : len, len);
     } catch {
       // ignore if unsupported
     }
@@ -2054,6 +2059,8 @@ export function StudioCanvas({
     inlineFieldRef.current?.focus({ preventScroll: true });
   }
 
+  const nameOrder: ("groom" | "bride")[] = payload.order === "bride-first" ? ["bride", "groom"] : ["groom", "bride"];
+  const focusName = couplePop?.focus ?? nameOrder.find(role => !couplePop?.[role].trim()) ?? nameOrder[0];
   const boxWidth = inline ? Math.max(activeBoxWidth || inline.rect.width, inline.rect.width) : 0;
   const boxHeight = inline ? Math.max(activeBoxHeight || inline.rect.height, inline.rect.height) : 0;
   let boxLeft = inline ? inline.rect.left : 0;
@@ -2262,7 +2269,14 @@ export function StudioCanvas({
           >
             <form
               onPointerDown={(e) => e.stopPropagation()}
-              onKeyDown={e => { if (e.key === "Escape") { e.preventDefault(); cancelCouple(); } }}
+              onKeyDown={e => {
+                if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                if (e.key === "Escape") { e.preventDefault(); cancelCouple(); }
+                if (e.key === "Enter" && e.target instanceof HTMLInputElement && e.target.name === nameOrder[0]) {
+                  e.preventDefault();
+                  e.currentTarget.querySelectorAll("input")[1]?.focus();
+                }
+              }}
               onSubmit={(e) => {
                 e.preventDefault();
                 onCoupleCommit?.(couplePop.groom.trim(), couplePop.bride.trim());
@@ -2272,37 +2286,36 @@ export function StudioCanvas({
             >
               <p className="mb-3 text-[14px] font-semibold">Tên hai bạn</p>
               <div className="flex flex-col gap-2.5">
-                <label className="grid gap-1 text-[13px]">Chú rể
-                <input
-                  autoFocus
-                  maxLength={30}
-                  value={couplePop.groom}
-                  onChange={(e) => setCouplePop((c) => (c ? { ...c, groom: e.target.value } : c))}
-                  placeholder="Chú rể"
-                  className="h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] text-[var(--studio-ink)] outline-none focus:border-[var(--studio-ink)] sm:text-[14px]"
-                />
-                </label>
-                <label className="grid gap-1 text-[13px]">Cô dâu
-                <input
-                  maxLength={30}
-                  value={couplePop.bride}
-                  onChange={(e) => setCouplePop((c) => (c ? { ...c, bride: e.target.value } : c))}
-                  placeholder="Cô dâu"
-                  className="h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] text-[var(--studio-ink)] outline-none focus:border-[var(--studio-ink)] sm:text-[14px]"
-                />
-                </label>
+                {nameOrder.map((role, index) => {
+                  const label = role === "bride" ? "Cô dâu" : "Chú rể";
+                  return <label key={role} className="grid gap-1 text-[13px]">{label}
+                    <input
+                      name={role}
+                      autoFocus={role === focusName}
+                      enterKeyHint={index === 0 ? "next" : "done"}
+                      maxLength={30}
+                      value={couplePop[role]}
+                      onChange={e => {
+                        const value = e.target.value;
+                        setCouplePop(c => c ? { ...c, [role]: value } : c);
+                      }}
+                      placeholder={label}
+                      className="h-11 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] text-[var(--studio-ink)] outline-none focus:border-[var(--studio-ink)]"
+                    />
+                  </label>;
+                })}
               </div>
               <div className="mt-3.5 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={cancelCouple}
-                  className="inline-flex h-8 cursor-pointer items-center rounded-full px-3 text-[13px] text-[var(--studio-muted)] hover:bg-[var(--studio-hover)]"
+                  className="inline-flex h-11 cursor-pointer items-center rounded-full px-3 text-[13px] text-[var(--studio-muted)] hover:bg-[var(--studio-hover)]"
                 >
                   Huỷ
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-8 cursor-pointer items-center rounded-full bg-[var(--studio-ink)] px-4 text-[13px] font-medium text-[var(--studio-bg)]"
+                  className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[var(--studio-ink)] px-4 text-[13px] font-medium text-[var(--studio-bg)]"
                 >
                   Áp dụng
                 </button>
