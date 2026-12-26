@@ -12,6 +12,7 @@ Tài liệu này gom các quyết định 01–56 theo hành trình của khách
 | Thư viện độc lập | Mặc định mẫu gốc. Bật Thử với ảnh của tôi khi muốn. Mỗi theme có một đại diện, chọn case qua thumbnail, màu qua chấm màu. Tim lưu đúng case và màu. Nhớ bộ lọc, vị trí và mục yêu thích. | 20–21, 35 |
 | Demo | Dùng mẫu này chuyển sang sửa tại chỗ, giữ case, màu, vị trí cuộn và trạng thái bìa. Thử mẫu không ghi đè nháp. So sánh hai theme hoặc case theo từng phần, đặt cạnh nhau trên máy tính và vuốt trên điện thoại. | 36, 40–41 |
 | Studio | Thiệp là trung tâm. Chạm chữ hoặc ảnh để sửa. Bốn công cụ **Thiết kế · Nội dung · Ảnh · Thêm**. Không có trung tâm quản lý thứ hai hoặc dấu cộng rải trên thiệp. | 04, 18, 37, 55 |
+| Mẫu khi chưa nhập đủ dữ liệu | Hiện đầy đủ từ bìa tới cuối như demo, kể cả album, câu chuyện và lịch trình có trong mẫu. Thay dần bằng dữ liệu khách nhập. Ảnh thật đầu tiên thay toàn bộ ảnh người mẫu. Trong Thiết kế luôn có Xem mẫu gốc. Nội dung minh họa không được ghi vào nháp hoặc xuất bản. | 25, cập nhật khi thử Studio |
 | Hoàn thiện | Một gợi ý theo ngữ cảnh. Checklist chỉ hỏi thông tin thiết yếu còn thiếu, nhập ngay tại đó hoặc chủ động nhảy đến vùng sửa. Không tự cuộn sang việc tiếp theo. Ghi nhớ khi khách tắt hướng dẫn. | 05, 26, 30 |
 | Xem thử | Xem ở vị trí hiện tại, từ đầu, toàn màn hình, chuyển khổ điện thoại và máy tính. Thử tên khách, nhạc, chỉ đường, hiệu ứng. RSVP và lời chúc mô phỏng, không ghi thật. Quay lại sửa đúng chỗ. | 17, 29 |
 | Gửi | Lưu nháp riêng, phát hành chủ động. Link chung hoặc mời đích danh từng người, chọn cách xưng hô, sao chép link hoặc cả tin nhắn. | 16, 27–28, 43–44 |
@@ -29,8 +30,8 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 
 ### Đợt 1 · Khách lần đầu vào Studio
 
-- [ ] **1.1** Kiểm kê bản Agy ở `apps/web/src/components/editor/`, route `/tao-thiep/` và API xem thử. Dùng lại iframe, lịch sử, bộ chọn mẫu, lịch ngày giờ và kho ảnh nháp. Tách thay đổi đang làm dở khỏi mốc có thể bàn giao.
-- [ ] **1.2** Mở lối sửa tên ngay khi chưa mở bìa. Gom điều khiển về bốn mục. Đưa Nhạc, Mừng cưới vào Thêm. Đưa tên, ngày giờ, địa điểm vào Nội dung. Cho xem thử và quay lại ngay trên mobile. Giữ truy cập bìa trong Studio.
+- [x] **1.1** Kiểm kê bản Agy ở `apps/web/src/components/editor/`, route `/tao-thiep/` và API xem thử. Dùng lại iframe, lịch sử, bộ chọn mẫu, lịch ngày giờ và kho ảnh nháp. Tách thay đổi đang làm dở khỏi mốc có thể bàn giao.
+- [x] **1.2** Mở lối sửa tên ngay khi chưa mở bìa. Gom điều khiển về bốn mục. Đưa Nhạc, Mừng cưới vào Thêm. Đưa tên, ngày giờ, địa điểm vào Nội dung. Cho xem thử và quay lại ngay trên mobile. Giữ truy cập bìa trong Studio.
 - [ ] **1.3** Gợi ý theo việc còn thiếu, tắt và nhớ tùy chọn. Dùng chung quy tắc kiểm tra thông tin giữa checklist và bước gửi. Nhập bổ sung ngay trong checklist, không hỏi lại trường có dữ liệu. Đóng bảng hoặc chuyển xem thử không mất chữ đang gõ.
 - [ ] **1.4** Từ trang chủ nối hai tên, ngày và ảnh vào cùng một bản nháp. Từ demo chuyển liền mạch. Khôi phục vị trí khi quay lại, không tự bật bàn phím hay phát nhạc.
 

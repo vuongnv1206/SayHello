@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const origin = process.env.WEB_URL || "http://localhost:3000";
+const registry = readFileSync("apps/web/src/lib/themes.generated.ts", "utf8");
+const ids = [...registry.matchAll(/^  "([a-z0-9-]+)": \{$/gm)].map(match => match[1]);
+assert.ok(ids.length > 0);
+const failures = [];
+for (const theme of ids) {
+  const demo = await fetch(origin + "/demo/" + theme + "/");
+  const preview = draftRoles => fetch(origin + "/api/xem-thu/", {
+    method: "POST", headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ theme, studio: true, groom: "Minh Tân", events: [{}], draftRoles }),
+  });
+  const [editor, personal] = await Promise.all([preview(""), preview("h")]);
+  assert.ok(demo.ok && editor.ok && personal.ok, theme);
+  const inspect = html => ({
+    scenes: [...html.matchAll(/\bdata-scene="([^"]+)"/g)].map(m => m[1]),
+    // The couple order can swap portraits. QR notes include personalized names.
+    images: [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)]
+      .map(m => m[1].replace(/&amp;addInfo=[^&]*/g, "")).sort(),
+  });
+  const expected = inspect(await demo.text());
+  const actual = inspect(await editor.text());
+  const uploaded = inspect(await personal.text());
+  assert.ok(uploaded.images.some(src => src.includes("/anh/draft-0/")), theme + " missing uploaded photo");
+  assert.deepEqual(uploaded.images.filter(src => !src.startsWith("https://img.vietqr.io/") &&
+    expected.images.includes(src)), [], theme + " still shows demo photos");
+  if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+    failures.push({ theme, missing: expected.scenes.filter(id => !actual.scenes.includes(id)),
+      images: [expected.images.length, actual.images.length] });
+  }
+}
+assert.deepEqual(failures, []);
+console.log("PASS full demo sections, images and replacement on first upload", ids.length);

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Badge Next.js che nút Thiết kế ở góc trái dưới trên điện thoại.
+  devIndicators: false,
   // Old demo URLs may still be embedded in saved invitations.
   async redirects() {
     const photos = ["hero", "groom", "bride", "tea", "table", "thanks", "gate"];

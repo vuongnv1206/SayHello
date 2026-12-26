@@ -52,8 +52,8 @@ function extractOptions(children: ReactNode): SelectOption[] {
 }
 
 const SELECT_SIZES = {
-  md: "min-h-[48px] px-4 text-[15px] sm:text-[16px]",
-  sm: "min-h-[40px] px-3 text-[13.5px]",
+  md: "min-h-[48px] px-4 text-[16px] sm:text-[15.5px]",
+  sm: "min-h-[40px] px-3 text-[14px]",
   xs: "min-h-[36px] px-2.5 text-[13px]",
 } as const;
 
@@ -123,13 +123,13 @@ export function Select({
         <RadixSelect.Trigger
           ref={triggerRef}
           aria-label={ariaLabel}
-          className={`group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[6px] border border-line-strong bg-[var(--surface-input)] text-left text-ink outline-none transition-colors duration-150 hover:border-accent/60 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=open]:border-accent data-[state=open]:bg-[var(--surface-input-focus)] data-[state=open]:ring-2 data-[state=open]:ring-[var(--accent-ring)] disabled:pointer-events-none disabled:opacity-55 ${SELECT_SIZES[size]}`}
+          className={`group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-[8px] border border-line bg-[var(--surface-input)] text-left text-ink outline-none transition-colors duration-150 hover:border-line-strong focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=open]:border-line-strong data-[state=open]:bg-[var(--surface-input-focus)] data-[state=open]:ring-2 data-[state=open]:ring-[var(--accent-ring)] disabled:pointer-events-none disabled:opacity-55 ${SELECT_SIZES[size]}`}
         >
           <span className="min-w-0 flex-1 truncate">
             <RadixSelect.Value placeholder={placeholder} />
           </span>
           {selected?.hint && (
-            <span className="shrink-0 rounded-[4px] bg-subtle px-1.5 py-0.5 text-[12px] font-medium text-ink-muted tabular-nums">
+            <span className="shrink-0 rounded-[4px] bg-subtle px-1.5 py-0.5 text-[13px] font-medium text-ink-muted tabular-nums">
               {selected.hint}
             </span>
           )}
@@ -138,7 +138,7 @@ export function Select({
               aria-hidden="true"
               viewBox="0 0 16 16"
               fill="none"
-              className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-data-[state=open]:rotate-180"
+              className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:text-ink group-data-[state=open]:rotate-180 group-data-[state=open]:text-ink"
             >
               <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -150,7 +150,7 @@ export function Select({
             position="popper"
             sideOffset={6}
             collisionPadding={12}
-            className="z-[70] min-w-[var(--radix-select-trigger-width)] max-w-[min(92vw,380px)] overflow-hidden rounded-[8px] border border-line-strong bg-elevated text-ink shadow-[var(--shadow-card)]"
+            className="z-[70] min-w-[var(--radix-select-trigger-width)] max-w-[min(92vw,380px)] overflow-hidden rounded-[10px] border border-line bg-elevated text-ink shadow-[var(--shadow-card)] outline-none"
           >
             <RadixSelect.ScrollUpButton className="flex h-7 cursor-pointer items-center justify-center border-b border-line bg-elevated text-ink-muted">
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
@@ -164,12 +164,12 @@ export function Select({
                   key={opt.value}
                   value={toRadixValue(opt.value)}
                   disabled={opt.disabled}
-                  className="relative flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-[5px] px-3 py-1.5 text-[14px] text-ink outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[highlighted]:bg-subtle data-[state=checked]:bg-accent-soft data-[state=checked]:font-medium data-[state=checked]:text-accent"
+                  className="relative flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-[6px] px-3 py-1.5 text-[14px] text-ink outline-none select-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[highlighted]:bg-subtle data-[state=checked]:bg-accent-soft data-[state=checked]:font-medium data-[state=checked]:text-accent"
                 >
                   <RadixSelect.ItemText>{opt.label}</RadixSelect.ItemText>
                   <span className="flex shrink-0 items-center gap-2">
                     {opt.hint && (
-                      <span className="text-[12.5px] text-ink-soft tabular-nums">{opt.hint}</span>
+                      <span className="text-[13px] text-ink-soft tabular-nums">{opt.hint}</span>
                     )}
                     <RadixSelect.ItemIndicator>
                       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 text-accent">
@@ -225,12 +225,12 @@ export function RangeSlider({
       }}
       className={`relative flex h-7 w-full touch-none items-center select-none ${className}`}
     >
-      <RadixSlider.Track className="relative h-2 grow overflow-hidden rounded-full border border-line-strong bg-subtle">
+      <RadixSlider.Track className="relative h-1.5 grow overflow-hidden rounded-full border border-line bg-subtle">
         <RadixSlider.Range className="absolute h-full rounded-full bg-accent" />
       </RadixSlider.Track>
       <RadixSlider.Thumb
         aria-label={ariaLabel}
-        className="block h-[18px] w-[18px] cursor-pointer rounded-full border-2 border-accent bg-elevated shadow-sm transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)] active:scale-110 active:bg-accent"
+        className="block h-[18px] w-[18px] cursor-pointer rounded-full border-[1.5px] border-accent bg-elevated shadow-sm outline-none transition-transform duration-150 hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)] active:scale-105"
       />
     </RadixSlider.Root>
   );
@@ -255,7 +255,7 @@ export function Checkbox({
         checked={checked}
         aria-label={ariaLabel}
         onCheckedChange={(state) => onChange(state === true)}
-        className="flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-line-strong bg-[var(--surface-input)] text-accent-ink outline-none transition-colors hover:border-accent/60 focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=checked]:border-accent data-[state=checked]:bg-accent"
+        className="flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-line bg-[var(--surface-input)] text-accent-ink outline-none transition-colors duration-150 hover:border-line-strong focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=checked]:border-accent data-[state=checked]:bg-accent"
       >
         <RadixCheckbox.Indicator>
           <svg viewBox="0 0 14 14" fill="none" className="h-3 w-3">
@@ -282,17 +282,23 @@ export function Toggle({
   className?: string;
 }) {
   return (
-    <label className={`flex cursor-pointer items-center justify-between gap-4 rounded-[6px] border p-4 transition-colors select-none ${checked ? "border-accent/60 bg-accent-soft" : "border-line bg-subtle/50 hover:border-line-strong"} ${className}`}>
-      <div>
-        <p className="text-[15px] font-medium text-ink">{title}</p>
-        <p className="text-[13.5px] text-ink-muted">{note}</p>
+    <label
+      className={`flex cursor-pointer items-center justify-between gap-4 rounded-[10px] border px-3.5 py-3 transition-colors duration-150 select-none ${
+        checked
+          ? "border-line-strong bg-accent-soft"
+          : "border-line bg-subtle/45 hover:border-line-strong hover:bg-subtle/70"
+      } ${className}`}
+    >
+      <div className="min-w-0">
+        <p className="text-[14.5px] font-medium leading-snug text-ink">{title}</p>
+        <p className="mt-0.5 text-[13px] leading-snug text-ink-muted">{note}</p>
       </div>
       <RadixSwitch.Root
         checked={checked}
         onCheckedChange={onChange}
-        className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-line-strong bg-elevated p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=checked]:border-accent data-[state=checked]:bg-accent"
+        className="relative inline-flex h-[24px] w-[42px] shrink-0 cursor-pointer items-center rounded-full border border-line bg-subtle px-[2px] outline-none transition-colors duration-150 hover:border-line-strong focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] data-[state=checked]:border-accent data-[state=checked]:bg-accent"
       >
-        <RadixSwitch.Thumb className="block h-4 w-4 rounded-full bg-ink-soft transition-transform duration-150 data-[state=checked]:translate-x-5 data-[state=checked]:bg-accent-ink" />
+        <RadixSwitch.Thumb className="block h-[18px] w-[18px] rounded-full bg-ink-muted shadow-xs transition-transform duration-150 data-[state=checked]:translate-x-[18px] data-[state=checked]:bg-accent-ink" />
       </RadixSwitch.Root>
     </label>
   );

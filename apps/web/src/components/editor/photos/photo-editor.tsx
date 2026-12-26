@@ -1,8 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { subCard } from "@/components/ui/couple-styles";
+import { Select } from "@/components/ui/form-controls";
 import { AlbumManager } from "./album-manager";
+import {
+  deleteDraftPhoto,
+  listDraftPhotos,
+  patchDraftPhoto,
+  putDraftPhoto,
+  type DraftPhotoItem,
+} from "./draft-photos";
+import { compressImage } from "./image-tools";
 import { PhotoSlotCard } from "./photo-slot-card";
 import { usePhotoUpload, type Chapters, type CropMode } from "./use-photo-upload";
 
@@ -12,6 +21,163 @@ const slots = [
   ["bride", "Ảnh cô dâu"],
   ...Array.from({ length: 8 }, (_, i) => [`album-${i + 1}`, `Ảnh album ${i + 1}`]),
 ];
+
+const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 80: "Dưới" };
+
+function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
+  const [items, setItems] = useState<DraftPhotoItem[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const urls: string[] = [];
+    listDraftPhotos().then((records) => {
+      if (!active) return;
+      const mapped = records.map((r) => {
+        const url = URL.createObjectURL(r.blob);
+        urls.push(url);
+        return { id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
+      });
+      setItems(mapped);
+    });
+    return () => {
+      active = false;
+      urls.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
+
+  async function addFiles(files: File[]) {
+    setError("");
+    const added: DraftPhotoItem[] = [];
+    try {
+      for (const [i, raw] of files.entries()) {
+        if (!raw.type.startsWith("image/")) continue;
+        setStatus(`Đang nén & thêm ảnh ${i + 1}/${files.length}...`);
+        const compressed = await compressImage(raw);
+        if (compressed.size > 4 * 1024 * 1024) {
+          setError("Một số ảnh vẫn quá lớn (> 4 MB), vui lòng chọn ảnh nhẹ hơn.");
+          continue;
+        }
+        const id = `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const createdAt = Date.now();
+        const order = items.length + added.length;
+        const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
+        const rec = { id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
+        await putDraftPhoto(rec);
+        added.push({ id, name: rec.name, role, focus: 50, order, createdAt, url: URL.createObjectURL(compressed), size: compressed.size });
+      }
+      if (added.length) {
+        setItems((prev) => [...prev, ...added]);
+        onChange();
+      }
+    } catch {
+      setError("Chưa lưu tạm được ảnh trên trình duyệt này.");
+    } finally {
+      setStatus("");
+    }
+  }
+
+  async function setRole(id: string, role: DraftPhotoItem["role"]) {
+    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, role } : role && it.role === role ? { ...it, role: "" } : it)));
+    if (role) {
+      for (const it of items) {
+        if (it.id !== id && it.role === role) await patchDraftPhoto(it.id, { role: "" }).catch(() => {});
+      }
+    }
+    await patchDraftPhoto(id, { role }).catch(() => {});
+    onChange();
+  }
+
+  async function setFocus(id: string, focus: 20 | 50 | 80) {
+    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, focus } : it)));
+    await patchDraftPhoto(id, { focus }).catch(() => {});
+    onChange();
+  }
+
+  async function remove(item: DraftPhotoItem) {
+    URL.revokeObjectURL(item.url);
+    setItems((prev) => prev.filter((it) => it.id !== item.id));
+    await deleteDraftPhoto(item.id).catch(() => {});
+    onChange();
+  }
+
+  return (
+    <div>
+      <label
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          const files = Array.from(e.dataTransfer.files || []);
+          if (files.length) void addFiles(files);
+        }}
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-[6px] border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-accent bg-accent-soft/40" : "border-line-strong bg-subtle/60 hover:border-accent/70 hover:bg-subtle"}`}
+      >
+        <input
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          aria-label="Tải ảnh cưới nháp"
+          onChange={(e) => {
+            const files = Array.from(e.target.files || []);
+            e.target.value = "";
+            if (files.length) void addFiles(files);
+          }}
+        />
+        <span className="text-[15px] font-semibold text-ink">{status || "+ Kéo thả hoặc chọn ảnh cưới"}</span>
+        <span className="mt-1 text-[13px] text-ink-muted">Tự động nén ảnh điện thoại · lưu sẵn trên trình duyệt, tự tải lên khi lưu thiệp.</span>
+      </label>
+
+      {error && <p role="alert" className="mt-2.5 text-[13px] text-danger">{error}</p>}
+
+      {items.length > 0 && (
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {items.map((item, idx) => (
+            <div key={item.id} className="overflow-hidden rounded-[6px] border border-line bg-subtle/40">
+              <div
+                title="Chạm lên phần trên / giữa / dưới ảnh để chọn vùng hiển thị"
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
+                  const nextFocus: 20 | 50 | 80 = relY < 0.34 ? 20 : relY > 0.66 ? 80 : 50;
+                  void setFocus(item.id, nextFocus);
+                }}
+                className="relative aspect-[4/5] cursor-crosshair overflow-hidden bg-subtle"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- blob preview cục bộ */}
+                <img src={item.url} alt={`Ảnh nháp ${idx + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />
+                <span className="absolute left-2 top-2 rounded-[4px] bg-black/65 px-2 py-0.5 text-[11.5px] font-medium text-white">
+                  #{idx + 1} · {FOCUS_LABELS[item.focus]}
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Xoá ảnh nháp ${idx + 1}`}
+                  onClick={(e) => { e.stopPropagation(); void remove(item); }}
+                  className="absolute right-2 top-2 cursor-pointer rounded-[4px] bg-black/65 px-2 py-0.5 text-[11.5px] font-medium text-white hover:bg-danger"
+                >
+                  Xoá
+                </button>
+              </div>
+              <div className="p-2">
+                <Select size="xs" ariaLabel={`Vai trò ảnh ${idx + 1}`} value={item.role} onChange={(next) => void setRole(item.id, next as DraftPhotoItem["role"])}>
+                  <option value="">Trong album</option>
+                  <option value="hero">Ảnh đôi chính</option>
+                  <option value="bride">Cô dâu</option>
+                  <option value="groom">Chú rể</option>
+                  <option value="thanks">Ảnh kết</option>
+                </Select>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function PhotoEditor({
   flush,
@@ -36,7 +202,7 @@ export function PhotoEditor({
   const uploadState = usePhotoUpload({ flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
 
   if (!slug) {
-    return <p className="text-[14px] text-ink-muted">Tạo thiệp trước, sau đó chọn Sửa thiệp để tải ảnh cưới của hai bạn.</p>;
+    return <DraftPhotoUploader onChange={onChange} />;
   }
 
   const renderSlots = (list: string[][]) =>
@@ -60,7 +226,7 @@ export function PhotoEditor({
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[14px] text-ink-muted">JPEG, PNG hoặc WebP, tối đa 4 MB mỗi ảnh. Ảnh được lưu ngay sau khi tải lên.</p>
+        <p className="text-[13.5px] text-ink-muted">Tự động nén ảnh điện thoại trước khi tải lên. Ảnh lưu ngay sau khi chọn.</p>
         <div className="inline-flex items-center gap-1 rounded-[6px] border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Xem trước khung cắt ảnh">
           {([["full", "Toàn ảnh"], ["portrait", "Khung 3:4"], ["landscape", "Khung 4:3"]] as const).map(([mode, text]) => (
             <button
@@ -90,15 +256,14 @@ export function PhotoEditor({
           onMove={uploadState.move}
           onRemove={(p) => void uploadState.remove(p)}
         />
-        {renderSlots(slots.slice(0, 3))}
         <details className={`group ${subCard}`}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[15px] font-medium text-ink [&::-webkit-details-marker]:hidden">
-            <span>Các vị trí album cũ (8 ảnh)</span>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[14px] font-medium text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+            <span>Vị trí ảnh cố định (nâng cao / dữ liệu cũ)</span>
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
               <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </summary>
-          <div className="mt-4 flex flex-col gap-4">{renderSlots(slots.slice(3, 11))}</div>
+          <div className="mt-4 flex flex-col gap-4">{renderSlots(slots)}</div>
         </details>
       </div>
       {uploadState.error && <p role="alert" className="mt-3 text-danger">{uploadState.error}</p>}

@@ -199,6 +199,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
           announce={announceMode}
           names={names}
           activeGuest={activeGuest}
+          selectedVariants={selectedVariants}
           onClose={() => setComparing(false)}
         />
       )}

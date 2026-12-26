@@ -1,6 +1,6 @@
 "use client";
 
-import { demoHrefFor, type TryNamesState } from "./names-context";
+import { demoHrefFor, previewUrl, type TryNamesState } from "./names-context";
 import { Phone } from "./phone-preview";
 import { buildCreateHref, COLLECTION_LABELS, saveHandoff, type GalleryItem } from "./gallery-types";
 
@@ -23,7 +23,7 @@ export function ThemeCard({
   onTogglePick: () => void;
   onSelectVariant: (variantId: string) => void;
 }) {
-  const demoHref = demoHrefFor(entry.id, activeGuest, activeVariant, announceMode && entry.hasAnnounce);
+  const demoHref = previewUrl(entry.id, names, announceMode && entry.hasAnnounce, activeVariant, activeGuest);
   const liteHref = `/demo/${entry.id}/?tier=lite&k=${encodeURIComponent(activeGuest)}`;
 
   return (
@@ -99,8 +99,8 @@ export function ThemeCard({
 
         <div className="mt-1.5 flex flex-wrap items-center gap-3">
           <a
-            href={buildCreateHref(entry.id, names, activeVariant)}
-            onClick={() => saveHandoff(entry.id, names, activeVariant)}
+            href={buildCreateHref(entry.id, names, activeVariant, activeGuest)}
+            onClick={() => saveHandoff(entry.id, names, activeVariant, activeGuest)}
             className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
           >
             Dùng mẫu này

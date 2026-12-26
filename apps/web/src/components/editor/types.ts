@@ -1,4 +1,5 @@
 import type { ThemeCategory } from "@/lib/theme-types";
+import type { WeddingStyle } from "@/lib/theme-styles";
 import type { VowsCopy } from "./sections/vows-fields";
 
 export type ThemeChoice = {
@@ -9,6 +10,7 @@ export type ThemeChoice = {
   poster: string;
   hasAnnounce?: boolean;
   category?: ThemeCategory;
+  styles?: WeddingStyle[];
   topics: { id: string; name: string; swatch: string[] }[];
 };
 
@@ -55,15 +57,21 @@ export function choiceForDraft(catalog: ThemeChoice[], id: string) {
 }
 
 export const TITLES = ["Lễ thành hôn", "Lễ vu quy", "Lễ đính hôn", "Tiệc cưới", "Tiệc mừng nhà trai", "Tiệc mừng nhà gái"];
-export const RSVP_PRESETS = [
-  "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi.",
-  "Rất mong bạn bớt chút thời gian tới chung vui cùng chúng mình.",
-  "Vui lòng xác nhận trước ngày cưới để gia đình chu đáo đón tiếp.",
+export type TonePreset = { tone: string; text: string };
+export const RSVP_PRESETS: TonePreset[] = [
+  { tone: "Trang trọng", text: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." },
+  { tone: "Thân mật", text: "Rất mong bạn bớt chút thời gian tới chung vui cùng chúng mình." },
+  { tone: "Ngắn gọn", text: "Vui lòng xác nhận trước ngày cưới để gia đình chu đáo đón tiếp." },
 ];
-export const THANKS_PRESETS = [
-  "Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.",
-  "Cảm ơn bạn thật nhiều vì đã luôn bên cạnh và chúc phúc cho chúng mình.",
-  "Trân trọng cảm ơn tình cảm và sự hiện diện quý báu của quý khách.",
+export const THANKS_PRESETS: TonePreset[] = [
+  { tone: "Trang trọng", text: "Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi." },
+  { tone: "Thân mật", text: "Cảm ơn bạn thật nhiều vì đã luôn bên cạnh và chúc phúc cho chúng mình." },
+  { tone: "Ngắn gọn", text: "Trân trọng cảm ơn tình cảm và sự hiện diện quý báu của quý khách." },
+];
+export const LETTER_PRESETS: TonePreset[] = [
+  { tone: "Trang trọng", text: "Sau quãng thời gian tìm hiểu và đồng hành, chúng tôi trân trọng báo tin vui và kính mời quý khách đến chung vui trong ngày trọng đại của hai gia đình." },
+  { tone: "Thân mật", text: "Cuối cùng thì ngày chúng mình mong chờ cũng tới. Rất vui được mời bạn đến ăn tiệc, trò chuyện và giữ lại thật nhiều kỷ niệm đẹp cùng tụi mình." },
+  { tone: "Ngắn gọn", text: "Chúng mình chính thức về chung một nhà. Mong được đón bạn đến chung vui và chúc phúc!" },
 ];
 export const DRAFT_KEY = "sayhello:nhap-thiep";
 export const blankEvent = (): EventForm => ({ title: "", date: "", venue: "", address: "", lunar: "" });

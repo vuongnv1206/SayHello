@@ -1,9 +1,8 @@
 // Dựng HTML xem trước tức thì cho trình soạn thiệp (/tao-thiep/). Không ghi database; chỉ nhận yêu cầu cùng nguồn.
 import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
-import { readJson, reply } from "@/lib/api";
+import { readJson, reply, isSecure } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import { currentUser } from "@/lib/auth";
-import { isSecure } from "@/lib/api";
 import { photoData } from "@/lib/photos";
 
 type PreviewPayload = Record<string, unknown> & {
@@ -27,21 +26,43 @@ export async function POST(request: Request) {
   const variants = getThemeVariants(entry);
   const palette = typeof raw.palette === "string" && variants.some((v) => v.id === raw.palette) ? raw.palette : "";
 
-  // Điền giá trị mẫu tạm khi người dùng đang gõ dở để xem trước không bị báo lỗi thiếu trường
+  // Điền giá trị mẫu theo từng trường còn trống để giữ nguyên ngày giờ / chữ người dùng vừa chọn
   const demo = entry.demo as {
     groom?: { short?: string };
     bride?: { short?: string };
     events?: Array<{ title: string; date: string; venue: string; address?: string; lunar?: string }>;
   };
-  const rawEvents = Array.isArray(raw.events) ? raw.events : [];
-  const validEvents = rawEvents.filter((e) => e && e.title?.trim() && e.date && e.venue?.trim());
-  const fallbackEvents = (demo.events || []).slice(0, 2).map((e) => ({
+  const fallbackEvents = (demo.events || []).map((e) => ({
     title: e.title,
     date: String(e.date).slice(0, 16),
     venue: e.venue,
     address: e.address || "",
     lunar: e.lunar || "",
   }));
+
+  const rawEvents = Array.isArray(raw.events) ? raw.events : [];
+  const mergedEvents =
+    themeId === "tin-hy"
+      ? rawEvents
+      : rawEvents.length > 0
+        ? rawEvents.map((ev, i) => {
+            const fb = fallbackEvents[i] || fallbackEvents[0] || {
+              title: "Lễ thành hôn",
+              date: "2027-04-18T09:00",
+              venue: "Tư gia",
+              address: "",
+              lunar: "",
+            };
+            const title = typeof ev?.title === "string" && ev.title.trim() ? ev.title.trim() : fb.title;
+            const date = typeof ev?.date === "string" && ev.date.trim() ? ev.date.slice(0, 16) : fb.date;
+            const venue = typeof ev?.venue === "string" && ev.venue.trim() ? ev.venue.trim() : fb.venue;
+            const address = typeof ev?.address === "string" && ev.address.trim() ? ev.address.trim() : fb.address;
+            const lunar = typeof ev?.lunar === "string" && ev.lunar.trim() ? ev.lunar.trim() : "";
+            return { title, date, venue, address, lunar };
+          })
+        : fallbackEvents;
+
+  const hasCustomDate = rawEvents.some((e) => typeof e?.date === "string" && e.date.trim());
 
   const normalized = parseInvitationInput({
     ...raw,
@@ -52,8 +73,8 @@ export async function POST(request: Request) {
     accepting: true,
     groom: typeof raw.groom === "string" && raw.groom.trim() ? raw.groom : demo.groom?.short || "Nhật Minh",
     bride: typeof raw.bride === "string" && raw.bride.trim() ? raw.bride : demo.bride?.short || "Thanh Trúc",
-    events: themeId === "tin-hy" ? rawEvents : validEvents.length > 0 ? validEvents : fallbackEvents,
-    main: validEvents.length > 0 ? raw.main : 0,
+    events: mergedEvents,
+    main: hasCustomDate || mergedEvents.length > 0 ? raw.main : 0,
   });
 
   let photoDemo = entry.demo;
@@ -61,15 +82,72 @@ export async function POST(request: Request) {
     const user = await currentUser(isSecure(request));
     if (user) photoDemo = await photoData(entry.demo, raw.photoSlug, user.id, themeId);
   }
-  const data = normalized.ok
+  // Local files stay on the device. Render the correct number of photo slots
+  // before the theme lays out its album, then Studio substitutes object URLs.
+  const roles = !raw.photoSlug && typeof raw.draftRoles === "string" ? raw.draftRoles : "";
+  if (roles && /^[ahgbt]+$/.test(roles)) {
+    const album = Array.from(roles, (_, i) => `/api/thiep/xem-thu/anh/draft-${i}/`);
+    const role = (key: string) => album[roles.indexOf(key)] || "";
+    const hero = role("h") || album[0];
+    const focus = typeof raw.draftFocus === "string" ? raw.draftFocus : "";
+    const images = {
+      personal: true, album, hero, couple: hero, preview: hero,
+      focus: Object.fromEntries(album.map((url, i) => [url, focus[i] === "t" ? 20 : focus[i] === "b" ? 80 : 50])),
+      bride: role("b"), groom: role("g"), thanks: role("t") || album.at(-1),
+    };
+    photoDemo = { ...entry.demo, images };
+  }
+  const data: Record<string, unknown> = normalized.ok
     ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu"), apiUrl: "" }
-    : { ...entry.demo, apiUrl: "" };
+    : { ...photoDemo, apiUrl: "" };
+
+  // Only Studio uses illustrative content. Publishing keeps the engine's
+  // strict empty-field and photo rules. Never copy examples into the draft.
+  if (!raw.photoSlug && raw.studio === true && normalized.ok) {
+    const sample = entry.demo as Record<string, unknown>;
+    if (!roles) {
+      data.images = sample.images;
+      data.slug = sample.slug;
+    }
+    for (const key of ["story", "program", "tips", "deadline", "contacts", "travel", "stays",
+      "privateNote", "dressCode", "dressColors", "paperInvite", "city", "accounts", "families"]) {
+      const value = data[key];
+      if ((!value || (Array.isArray(value) && !value.length)) && sample[key]) data[key] = sample[key];
+    }
+    for (const key of ["groom", "bride"]) {
+      if (typeof raw[key] !== "string" || !raw[key].trim()) data[key] = sample[key];
+    }
+    if (!rawEvents.some(e => e?.title || e?.date || e?.venue || e?.address)) {
+      for (const key of ["events", "date", "places"]) data[key] = sample[key];
+    }
+  }
 
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);
-  const html = renderDocument(entry.theme, isAnnounce ? { ...data, kind: "bao-hy" } : data, {
+  const renderedData = isAnnounce ? { ...data, kind: "bao-hy" } : data;
+  const html = renderDocument(entry.theme, renderedData, {
     assetBase: entry.assetBase,
     topic: palette,
   });
+
+  // Trả kèm gợi ý đúng theo dữ liệu thực tế đã render (kể cả fallback demo) để sửa & Undo hoạt động ngay từ bản nháp trống
+  const renderedAny = renderedData as {
+    groom?: { short?: string };
+    bride?: { short?: string };
+    events?: Array<{ title?: string; venue?: string; address?: string }>;
+    texts?: { rsvpLead?: string; thanks?: string; letter?: string };
+  };
+  const hintsHeader = encodeURIComponent(
+    JSON.stringify({
+      groom: (renderedAny.groom?.short || "").trim(),
+      bride: (renderedAny.bride?.short || "").trim(),
+      eventTitles: (renderedAny.events || []).map((e) => (e.title || "").trim()).filter(Boolean),
+      venues: (renderedAny.events || []).map((e) => (e.venue || "").trim()).filter(Boolean),
+      addresses: (renderedAny.events || []).map((e) => (e.address || "").trim()).filter(Boolean),
+      rsvpLead: (renderedAny.texts?.rsvpLead || "").trim(),
+      thanks: (renderedAny.texts?.thanks || "").trim(),
+      letter: (renderedAny.texts?.letter || "").trim(),
+    })
+  );
 
   return new Response(html, {
     status: 200,
@@ -77,6 +155,7 @@ export async function POST(request: Request) {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Robots-Tag": "noindex, nofollow",
+      "X-SH-Preview-Hints": hintsHeader.length <= 4096 ? hintsHeader : "",
     },
   });
 }

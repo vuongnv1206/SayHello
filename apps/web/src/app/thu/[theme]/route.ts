@@ -1,6 +1,7 @@
 // Xem thử một mẫu với tên và ngày cưới khách gõ ở trang chủ. Dựng lúc có yêu cầu, không lưu gì.
 import type { NextRequest } from "next/server";
 import { renderDocument } from "@sayhello/engine";
+import { withStudioLink } from "@/lib/demo-studio";
 import { THEMES } from "@/lib/themes";
 
 type Person = { short?: string; full?: string };
@@ -29,7 +30,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const body = renderDocument(entry.theme, data, { assetBase: entry.assetBase, topic: clean(query.get("topic")) });
-  return new Response(body, {
+  return new Response(withStudioLink(body), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
   });
 }

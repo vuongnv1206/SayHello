@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { demoHrefFor, type TryNamesState } from "./names-context";
+import { demoHrefFor, previewUrl, type TryNamesState } from "./names-context";
 import { Phone } from "./phone-preview";
 import { buildCreateHref, COLLECTION_LABELS, saveHandoff, type GalleryItem } from "./gallery-types";
 
@@ -10,12 +10,14 @@ export function CompareDialog({
   announce,
   names,
   activeGuest,
+  selectedVariants = {},
   onClose,
 }: {
   pair: [GalleryItem, GalleryItem];
   announce: boolean;
   names: TryNamesState;
   activeGuest: string;
+  selectedVariants?: Record<string, string>;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -47,9 +49,11 @@ export function CompareDialog({
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {pair.map((item) => (
+        {pair.map((item) => {
+          const activeVariant = selectedVariants[item.id] || "";
+          return (
           <div key={item.id} className="flex flex-col items-center rounded-[12px] border border-line bg-subtle/45 p-5">
-            <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} />
+            <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} variant={activeVariant} />
             <div className="mt-5 flex items-center gap-2">
               <h3 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-ink">{item.name}</h3>
               <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 text-[13px] font-medium text-accent">
@@ -75,21 +79,22 @@ export function CompareDialog({
             )}
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <a
-                href={buildCreateHref(item.id, names)}
-                onClick={() => saveHandoff(item.id, names)}
+                href={buildCreateHref(item.id, names, activeVariant, activeGuest)}
+                onClick={() => saveHandoff(item.id, names, activeVariant, activeGuest)}
                 className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
               >
                 Dùng mẫu này
               </a>
               <a
-                href={demoHrefFor(item.id, activeGuest, "", announce && item.hasAnnounce)}
+                href={previewUrl(item.id, names, announce && item.hasAnnounce, activeVariant, activeGuest)}
                 className="inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Mở toàn màn hình
               </a>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </dialog>
   );

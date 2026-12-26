@@ -3,7 +3,56 @@
 import { useRef, useState } from "react";
 import { card, field, ghost, label } from "@/components/ui/couple-styles";
 import { RangeSlider, SectionHeader, Select } from "@/components/ui/form-controls";
-import { RSVP_PRESETS, THANKS_PRESETS } from "../types";
+import { LETTER_PRESETS, RSVP_PRESETS, THANKS_PRESETS, type TonePreset } from "../types";
+
+function TonePresetRow({
+  presets,
+  value,
+  onChange,
+}: {
+  presets: readonly TonePreset[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const [prev, setPrev] = useState<string | null>(null);
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {presets.map((preset) => {
+        const active = value === preset.text;
+        return (
+          <button
+            key={preset.tone}
+            type="button"
+            title={preset.text}
+            onClick={() => {
+              if (value.trim() && value !== preset.text) setPrev(value);
+              onChange(preset.text);
+            }}
+            className={`cursor-pointer rounded-[6px] border px-3 py-1 text-[13px] transition-colors ${
+              active
+                ? "border-accent/60 bg-accent-soft font-medium text-accent"
+                : "border-line bg-elevated/60 text-ink-muted hover:border-accent/50 hover:text-ink"
+            }`}
+          >
+            {preset.tone}
+          </button>
+        );
+      })}
+      {prev !== null && (
+        <button
+          type="button"
+          onClick={() => {
+            onChange(prev);
+            setPrev(null);
+          }}
+          className="cursor-pointer px-2 py-1 text-[13px] font-medium text-accent underline underline-offset-4 hover:opacity-80"
+        >
+          Hoàn tác
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function TextsMusicSection({
   theme, news, voice, music, musicStart, letter, rsvpLead, thanks, tracks, hasCustomCopyOrAudio,
@@ -31,11 +80,14 @@ export function TextsMusicSection({
 
   return (
     <section className={card} aria-labelledby="h-loi">
-      <details open className="group">
+      <details className="group">
         <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
           <SectionHeader step="05" id="h-loi" title="Lời văn và âm nhạc" note="Không bắt buộc. Bỏ trống thì thiệp dùng lời và nhạc của mẫu." />
           <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border border-line bg-subtle px-2.5 py-1 text-[13px] font-medium text-ink-muted">
             {hasCustomCopyOrAudio ? "Đã tuỳ chỉnh" : "Mặc định"}
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
         </summary>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -78,35 +130,33 @@ export function TextsMusicSection({
           <div className="sm:col-span-2">
             {(theme === "thu-tay" || news) && (
               <div className="mb-5">
-                <label htmlFor="letter" className={label}>{news ? "Lời báo tin trước tên hai bạn" : "Nội dung Thư Tay"}</label>
-                <textarea id="letter" rows={5} maxLength={800} value={letter} onChange={(e) => onLetter(e.target.value)} placeholder="Viết điều hai bạn muốn nhắn gửi…" className={`${field} py-3`} />
-                <p className="text-sm">Lời chào và chữ ký sẽ tự điền. Mọi khách nhận thiệp đều đọc được nội dung này.</p>
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <label htmlFor="letter" className={`${label} !mb-0`}>{news ? "Lời báo tin trước tên hai bạn" : "Nội dung Thư Tay"}</label>
+                  <span className="text-[12.5px] text-ink-soft tabular-nums">{letter.length}/800</span>
+                </div>
+                <textarea id="letter" rows={4} maxLength={800} value={letter} onChange={(e) => onLetter(e.target.value)} placeholder="Chọn giọng gợi ý bên dưới hoặc viết điều hai bạn muốn nhắn gửi…" className={`${field} py-3`} />
+                <TonePresetRow presets={LETTER_PRESETS} value={letter} onChange={onLetter} />
+                <p className="mt-1.5 text-[13px] text-ink-muted">Lời chào và chữ ký sẽ tự điền. Mọi khách nhận thiệp đều đọc được nội dung này.</p>
               </div>
             )}
             {!news && (
               <>
-                <label htmlFor="rsvp-lead" className={label}>Lời mời xác nhận tham dự</label>
-                <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => onRsvpLead(e.target.value)} placeholder="Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi." className={`${field} py-3`} />
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {RSVP_PRESETS.map((preset, idx) => (
-                    <button key={idx} type="button" onClick={() => onRsvpLead(preset)} className="cursor-pointer rounded-[6px] border border-line bg-elevated/60 px-2.5 py-1 text-left text-[13px] text-ink-muted transition-colors hover:border-accent/50 hover:text-ink">
-                      Gợi ý {idx + 1}
-                    </button>
-                  ))}
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <label htmlFor="rsvp-lead" className={`${label} !mb-0`}>Lời mời xác nhận tham dự</label>
+                  <span className="text-[12.5px] text-ink-soft tabular-nums">{rsvpLead.length}/200</span>
                 </div>
+                <textarea id="rsvp-lead" rows={2} maxLength={200} value={rsvpLead} onChange={(e) => onRsvpLead(e.target.value)} placeholder="Chọn giọng gợi ý bên dưới hoặc tự viết..." className={`${field} py-3`} />
+                <TonePresetRow presets={RSVP_PRESETS} value={rsvpLead} onChange={onRsvpLead} />
               </>
             )}
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="thanks" className={label}>Lời cảm ơn cuối thiệp (viết trọn câu)</label>
-            <textarea id="thanks" rows={2} maxLength={200} value={thanks} onChange={(e) => onThanks(e.target.value)} placeholder="Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi." className={`${field} py-3`} />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {THANKS_PRESETS.map((preset, idx) => (
-                <button key={idx} type="button" onClick={() => onThanks(preset)} className="cursor-pointer rounded-[6px] border border-line bg-elevated/60 px-2.5 py-1 text-left text-[13px] text-ink-muted transition-colors hover:border-accent/50 hover:text-ink">
-                  Gợi ý {idx + 1}
-                </button>
-              ))}
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label htmlFor="thanks" className={`${label} !mb-0`}>Lời cảm ơn cuối thiệp (viết trọn câu)</label>
+              <span className="text-[12.5px] text-ink-soft tabular-nums">{thanks.length}/200</span>
             </div>
+            <textarea id="thanks" rows={2} maxLength={200} value={thanks} onChange={(e) => onThanks(e.target.value)} placeholder="Chọn giọng gợi ý bên dưới hoặc tự viết..." className={`${field} py-3`} />
+            <TonePresetRow presets={THANKS_PRESETS} value={thanks} onChange={onThanks} />
           </div>
         </div>
       </details>

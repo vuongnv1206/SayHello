@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { arrange, roles, type PhotoLayout } from "@/lib/photo-layout";
+import { arrange, roles, type LayoutRecord, type PhotoLayout } from "@/lib/photo-layout";
+import { compressImage } from "./image-tools";
 
 export type Photo = { slot: string; id: string; url: string };
 export type CropMode = "full" | "portrait" | "landscape";
@@ -132,9 +133,10 @@ export function usePhotoUpload({
     const added: Photo[] = [];
     const wide: Photo[] = [];
     try {
-      for (const [index, file] of files.entries()) {
-        setProgress(`Đang tải ảnh ${index + 1} / ${files.length}`);
+      for (const [index, rawFile] of files.entries()) {
+        setProgress(`Đang xử lý & tải ảnh ${index + 1} / ${files.length}`);
         try {
+          const file = await compressImage(rawFile);
           if (file.size > 4 * 1024 * 1024) throw new Error("Ảnh quá 4 MB");
           const image = await createImageBitmap(file);
           const landscape = image.width > image.height;
@@ -143,7 +145,7 @@ export function usePhotoUpload({
           added.push(item);
           if (landscape) wide.push(item);
         } catch {
-          retry.push(file);
+          retry.push(rawFile);
         }
       }
       if (added.length) {
@@ -168,11 +170,12 @@ export function usePhotoUpload({
     void save({ ...presentation, order });
   }
 
-  async function upload(slot: string, file: File) {
-    if (file.size > 4 * 1024 * 1024) return setError("Ảnh tối đa 4 MB. Vui lòng giảm kích thước rồi thử lại.");
+  async function upload(slot: string, rawFile: File) {
     setBusy(slot);
     setError("");
     try {
+      const file = await compressImage(rawFile);
+      if (file.size > 4 * 1024 * 1024) return setError("Ảnh tối đa 4 MB. Vui lòng chọn ảnh nhỏ hơn.");
       const photo = await uploadBlob(slot, file);
       if (layout) {
         const previous = photos.find((p) => p.slot === slot);
@@ -262,4 +265,123 @@ export function usePhotoUpload({
   }
 
   return { photos, presentation, busy, error, loaded, progress, failed, save, addFiles, move, upload, remove, moveAlbum };
+}
+
+export type ServerPhotoUploadResult =
+  | { ok: true; photo: Photo; layout: PhotoLayout; revision: number }
+  | { ok: false; needsAuth?: boolean; conflict?: boolean; error: string };
+
+/** Tải một ảnh lên thiệp đã lưu (GET layout -> POST ?slot=library -> PATCH layout), tự thử lại 1 lần khi 409. */
+export async function uploadInvitePhotoForRole(params: {
+  slug: string;
+  theme: string;
+  palette?: string;
+  blob: Blob;
+  role?: "" | "hero" | "bride" | "groom" | "thanks";
+  replacePhotoId?: string;
+}): Promise<ServerPhotoUploadResult> {
+  const { slug, theme, palette = "", blob, role = "", replacePhotoId } = params;
+  const encodedSlug = encodeURIComponent(slug);
+  const getUrl = `/api/cua-toi/thiep/${encodedSlug}/anh/?theme=${encodeURIComponent(theme)}`;
+
+  const fetchState = async (): Promise<
+    | { ok: true; photos: Photo[]; layout: LayoutRecord | null }
+    | { ok: false; needsAuth?: boolean; error: string }
+  > => {
+    const res = await fetch(getUrl, { cache: "no-store" });
+    if (res.status === 401) return { ok: false, needsAuth: true, error: "Vui lòng đăng nhập để lưu ảnh." };
+    const body = (await res.json().catch(() => null)) as {
+      error?: string;
+      photos?: Photo[];
+      layout?: LayoutRecord | null;
+    } | null;
+    if (!res.ok || !body?.photos) {
+      return { ok: false, error: body?.error || "Chưa đọc được ảnh thiệp." };
+    }
+    return { ok: true, photos: body.photos, layout: body.layout ?? null };
+  };
+
+  const initial = await fetchState();
+  if (!initial.ok) {
+    return { ok: false, needsAuth: initial.needsAuth, error: initial.error };
+  }
+
+  const uploadRes = await fetch(`/api/cua-toi/thiep/${encodedSlug}/anh/?slot=library`, {
+    method: "POST",
+    headers: { "Content-Type": blob.type || "image/webp" },
+    body: blob,
+  });
+  if (uploadRes.status === 401) {
+    return { ok: false, needsAuth: true, error: "Vui lòng đăng nhập để lưu ảnh." };
+  }
+  const uploadData = (await uploadRes.json().catch(() => null)) as { photo?: Photo; error?: string } | null;
+  if (!uploadRes.ok || !uploadData?.photo) {
+    return { ok: false, error: uploadData?.error || "Chưa tải được ảnh lên." };
+  }
+  const uploaded = uploadData.photo;
+
+  const buildNextLayout = (photos: Photo[], saved: PhotoLayout | null): PhotoLayout => {
+    const base = arrange(photos, saved);
+    const nextRoles = { ...base.roles };
+    let nextOrder = [...base.order];
+
+    if (replacePhotoId && nextOrder.includes(replacePhotoId)) {
+      nextOrder = nextOrder
+        .filter((id) => id !== uploaded.id)
+        .map((id) => (id === replacePhotoId ? uploaded.id : id));
+    } else if (!role || nextOrder.length === 0) {
+      if (!nextOrder.includes(uploaded.id)) nextOrder.push(uploaded.id);
+    }
+
+    if (role && Object.hasOwn(roles, role)) {
+      nextRoles[role] = uploaded.id;
+    }
+
+    return {
+      roles: nextRoles,
+      order: nextOrder,
+      palette: base.palette || palette,
+      focus: base.focus,
+    };
+  };
+
+  const patchLayout = async (revision: number, data: PhotoLayout) => {
+    const res = await fetch(`/api/cua-toi/thiep/${encodedSlug}/anh/`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ theme, revision, data }),
+    });
+    const body = (await res.json().catch(() => null)) as (LayoutRecord & { error?: string }) | null;
+    return { status: res.status, ok: res.ok, body };
+  };
+
+  let nextLayout = buildNextLayout(initial.photos, initial.layout?.data ?? null);
+  let patchRes = await patchLayout(initial.layout?.revision ?? 0, nextLayout);
+
+  if (patchRes.status === 409) {
+    const refreshed = await fetchState();
+    if (!refreshed.ok) {
+      return { ok: false, conflict: true, needsAuth: refreshed.needsAuth, error: refreshed.error };
+    }
+    nextLayout = buildNextLayout(refreshed.photos, refreshed.layout?.data ?? null);
+    patchRes = await patchLayout(refreshed.layout?.revision ?? 0, nextLayout);
+  }
+
+  if (patchRes.status === 401) {
+    return { ok: false, needsAuth: true, error: "Vui lòng đăng nhập để lưu ảnh." };
+  }
+  if (!patchRes.ok || !patchRes.body) {
+    return {
+      ok: false,
+      conflict: patchRes.status === 409,
+      error: patchRes.body?.error || "Chưa lưu được bố cục ảnh.",
+    };
+  }
+
+  return {
+    ok: true,
+    photo: uploaded,
+    layout: patchRes.body.data || nextLayout,
+    revision: patchRes.body.revision,
+  };
 }

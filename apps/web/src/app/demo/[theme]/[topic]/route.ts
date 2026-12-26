@@ -1,5 +1,6 @@
 // Thiệp mẫu theo từng chủ đề (?topic= hoặc /demo/<theme>/<topic>/) và theo loại thiệp (/demo/<theme>/bao-hy|an-hoi|cam-on/).
 import { renderDocument } from "@sayhello/engine";
+import { withStudioLink } from "@/lib/demo-studio";
 import { CARD_KIND_PAGES, isCardKind, type CardKind } from "@/lib/card-kinds";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import type { ThemeRegistryEntry } from "@/lib/theme-types";
@@ -48,7 +49,7 @@ export async function GET(
     assetBase: entry.assetBase,
     topic: kind ? "" : topic,
   });
-  return new Response(body, {
+  return new Response(kind ? body : withStudioLink(body), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",

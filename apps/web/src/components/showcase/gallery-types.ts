@@ -26,16 +26,17 @@ export const COLLECTION_LABELS: Record<GalleryItem["collection"], string> = {
 
 export const HANDOFF_STORAGE_KEY = "sayhello:chon-mau";
 
-export function buildCreateHref(themeId: string, names: TryNamesState, palette = "") {
+export function buildCreateHref(themeId: string, names: TryNamesState, palette = "", guest = "") {
   const query = new URLSearchParams({ mau: themeId });
   if (palette) query.set("mau-sac", palette);
   if (names.chu.trim()) query.set("chu", names.chu.trim());
   if (names.dau.trim()) query.set("dau", names.dau.trim());
   if (names.ngay) query.set("ngay", names.ngay);
+  if (guest.trim()) query.set("guest", guest.trim());
   return `/tao-thiep/?${query}`;
 }
 
-export function saveHandoff(themeId: string, names: TryNamesState, palette = "") {
+export function saveHandoff(themeId: string, names: TryNamesState, palette = "", guest = "") {
   try {
     window.sessionStorage.setItem(
       HANDOFF_STORAGE_KEY,
@@ -45,6 +46,7 @@ export function saveHandoff(themeId: string, names: TryNamesState, palette = "")
         chu: names.chu.trim(),
         dau: names.dau.trim(),
         ngay: names.ngay,
+        guest: guest.trim(),
       })
     );
   } catch {

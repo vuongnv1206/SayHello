@@ -2,7 +2,6 @@
 
 import { useId, useRef, useState } from "react";
 import { Popover as RadixPopover } from "radix-ui";
-import { fieldGroup } from "@/components/ui/couple-styles";
 
 const MONTHS = [
   "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6",
@@ -81,7 +80,7 @@ function CalendarGrid({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-1.5">
-        <button type="button" aria-label="Tháng trước" onClick={() => onShiftMonth(-1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-accent">‹</button>
+        <button type="button" aria-label="Tháng trước" onClick={() => onShiftMonth(-1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-line-strong hover:bg-elevated">‹</button>
         <div className="flex items-center gap-1.5 whitespace-nowrap">
           <span className="font-[family-name:var(--font-serif)] text-[19px] font-medium whitespace-nowrap text-ink">{MONTHS[view.m - 1]}</span>
           <div className="flex items-center rounded-[6px] border border-line bg-subtle px-1 py-0.5 text-[13px] font-medium text-accent tabular-nums">
@@ -90,10 +89,10 @@ function CalendarGrid({
             <button type="button" aria-label="Năm sau" onClick={() => onShiftMonth(12)} className="cursor-pointer px-1 text-ink-muted hover:text-ink">›</button>
           </div>
         </div>
-        <button type="button" aria-label="Tháng sau" onClick={() => onShiftMonth(1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-accent">›</button>
+        <button type="button" aria-label="Tháng sau" onClick={() => onShiftMonth(1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-line-strong hover:bg-elevated">›</button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-[12px] font-medium text-ink-muted">
+      <div className="grid grid-cols-7 gap-1 text-center text-[13px] font-medium text-ink-muted">
         {WEEKDAYS.map((day) => <span key={day} className="py-1">{day}</span>)}
       </div>
 
@@ -110,8 +109,12 @@ function CalendarGrid({
               type="button"
               aria-pressed={isSelected}
               onClick={() => onPickDate(view.y, view.m, day)}
-              className={`flex h-9 w-full cursor-pointer items-center justify-center rounded-[6px] text-[13px] transition-colors ${
-                isSelected ? "bg-accent font-semibold text-accent-ink" : isToday ? "border border-accent/60 bg-accent-soft font-medium text-ink hover:bg-accent/20" : "text-ink hover:bg-subtle"
+              className={`flex h-9 w-full cursor-pointer items-center justify-center rounded-[6px] text-[13.5px] transition-colors ${
+                isSelected
+                  ? "bg-accent font-semibold text-accent-ink"
+                  : isToday
+                    ? "border border-line-strong bg-accent-soft font-medium text-ink hover:bg-accent/15"
+                    : "text-ink hover:bg-subtle"
               }`}
             >
               {day}
@@ -151,11 +154,11 @@ export function WeddingDatePicker({ value, onChange, label = "Ngày cưới" }: 
       <div className="relative flex min-w-0 flex-1 flex-col gap-1.5">
         <span id={labelId} className="text-[13px] font-medium text-ink-muted">{label}</span>
         <RadixPopover.Anchor asChild>
-          <div className="flex min-h-[48px] items-center rounded-[6px] border border-line-strong transition-all duration-150 hover:border-accent/60 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-ring)]" style={{ background: "var(--surface-input)" }}>
+          <div className="flex min-h-[48px] items-center rounded-[8px] border border-line bg-[var(--surface-input)] transition-colors duration-150 hover:border-line-strong focus-within:border-accent focus-within:bg-[var(--surface-input-focus)] focus-within:ring-2 focus-within:ring-[var(--accent-ring)]">
             <RadixPopover.Trigger asChild>
-              <button type="button" aria-labelledby={labelId} className="flex min-h-[46px] flex-1 cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-[15px] focus:outline-none">
+              <button type="button" aria-labelledby={labelId} className="group flex min-h-[46px] flex-1 cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-[16px] sm:text-[15px] focus:outline-none">
                 <span className={display ? "text-ink" : "text-ink-soft"}>{display || "Chọn ngày cưới"}</span>
-                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px] shrink-0 text-accent">
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px] shrink-0 text-ink-muted transition-colors group-hover:text-ink">
                   <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
                   <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
@@ -175,7 +178,7 @@ export function WeddingDatePicker({ value, onChange, label = "Ngày cưới" }: 
           collisionPadding={12}
           align="end"
           aria-label="Chọn ngày cưới"
-          className="z-[60] w-[300px] max-w-[calc(100vw-24px)] rounded-[8px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl outline-none"
+          className="z-[60] w-[300px] max-w-[calc(100vw-24px)] rounded-[10px] border border-line bg-elevated p-4 text-ink shadow-[var(--shadow-card)] outline-none"
         >
           <CalendarGrid view={view} todayIso={todayIso} selectedY={parsed?.y ?? view.y} selectedM={parsed?.m ?? view.m} selectedD={parsed?.d ?? 1} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={(y, m, d) => { onChange(toIsoDate(y, m, d)); setOpen(false); }} />
           <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5 text-[13px]">
@@ -228,7 +231,11 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
   return (
     <RadixPopover.Root open={open} onOpenChange={handleOpenChange}>
       <RadixPopover.Anchor asChild>
-        <div className={`${fieldGroup} ${open ? "border-accent ring-2 ring-[var(--accent-ring)]" : ""}`}>
+        <div
+          className={`flex min-h-[44px] w-full items-center rounded-[8px] border bg-[var(--surface-input)] transition-colors duration-150 focus-within:border-accent focus-within:bg-[var(--surface-input-focus)] focus-within:ring-2 focus-within:ring-[var(--accent-ring)] ${
+            open ? "border-accent ring-2 ring-[var(--accent-ring)]" : "border-line hover:border-line-strong"
+          }`}
+        >
           <input
             ref={inputRef} id={id} type="text" required={required} value={draft ?? formatDateTimeDisplay(value)} placeholder="dd/mm/yyyy · 17:30" autoComplete="off"
             onClick={() => { if (!open) openPopover(); }}
@@ -239,10 +246,10 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
               if (nextIso) { setDraft(null); onChange(nextIso); } else { setDraft(raw); }
             }}
             onBlur={() => setDraft(null)}
-            className="min-h-[46px] min-w-0 flex-1 bg-transparent px-4 text-[15px] text-ink placeholder:text-ink-soft tabular-nums focus:outline-none sm:text-[16px]"
+            className="min-h-[42px] min-w-0 flex-1 bg-transparent px-3.5 text-[16px] sm:text-[15px] text-ink placeholder:text-ink-soft tabular-nums focus:outline-none"
           />
           <RadixPopover.Trigger asChild>
-            <button type="button" aria-label="Mở lịch chọn ngày và giờ" className="mr-1.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-accent transition-colors hover:bg-subtle">
+            <button type="button" aria-label="Mở lịch chọn ngày và giờ" className="mr-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink">
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px]">
                 <rect x="2.5" y="4" width="15" height="13.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M6.5 2.25V5.25M13.5 2.25V5.25M2.5 8H17.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -260,7 +267,7 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
           onOpenAutoFocus={(e) => {
             if (document.activeElement === inputRef.current) e.preventDefault();
           }}
-          className="z-[60] w-[min(520px,calc(100vw-24px))] rounded-[8px] border border-line-strong bg-elevated p-4 text-ink shadow-2xl outline-none"
+          className="z-[60] w-[min(520px,calc(100vw-24px))] rounded-[10px] border border-line bg-elevated p-4 text-ink shadow-[var(--shadow-card)] outline-none"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
             <CalendarGrid view={view} todayIso={todayIso} selectedY={activeY} selectedM={activeM} selectedD={activeD} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={pickDate} />
@@ -268,14 +275,14 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
               <div>
                 <div className="mb-2.5 flex items-center justify-between">
                   <span className="text-[13px] font-medium text-ink-muted">Giờ buổi lễ</span>
-                  <span className="rounded-[6px] border border-line bg-subtle px-2 py-0.5 font-mono text-[13px] font-semibold text-accent tabular-nums">{timeStr}</span>
+                  <span className="rounded-[6px] border border-line bg-subtle px-2 py-0.5 font-mono text-[13px] font-semibold text-ink tabular-nums">{timeStr}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {TIME_PRESETS.map((preset) => {
                     const [ph, pm] = preset.split(":").map(Number);
                     const isActive = Boolean(parsed && activeHH === ph && activeMM === pm);
                     return (
-                      <button key={preset} type="button" aria-pressed={isActive} onClick={() => pickTime(ph, pm)} className={`min-h-[34px] cursor-pointer rounded-[6px] border font-mono text-[13px] tabular-nums transition-colors ${isActive ? "border-accent bg-accent text-accent-ink font-semibold" : "border-line bg-subtle/60 text-ink-muted hover:border-accent hover:text-ink"}`}>{preset}</button>
+                      <button key={preset} type="button" aria-pressed={isActive} onClick={() => pickTime(ph, pm)} className={`min-h-[34px] cursor-pointer rounded-[6px] border font-mono text-[13px] tabular-nums transition-colors ${isActive ? "border-accent bg-accent text-accent-ink font-semibold" : "border-line bg-subtle/60 text-ink-muted hover:border-line-strong hover:text-ink"}`}>{preset}</button>
                     );
                   })}
                 </div>

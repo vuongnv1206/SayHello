@@ -17,11 +17,14 @@ export function BankSection({
 }) {
   return (
     <section className={card} aria-labelledby="h-mung">
-      <details open className="group">
+      <details className="group">
         <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
           <SectionHeader step="04" id="h-mung" title="Mừng cưới" note="Không bắt buộc. Điền tài khoản nào thì thiệp hiện mã QR chuyển khoản của tài khoản đó." />
           <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border border-line bg-subtle px-2.5 py-1 text-[13px] font-medium text-ink-muted">
             {filledAccounts > 0 ? `Đã điền ${filledAccounts} TK` : "Tuỳ chọn"}
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 shrink-0 text-accent transition-transform duration-150 group-open:rotate-180">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
         </summary>
         <div className="flex flex-col gap-4">

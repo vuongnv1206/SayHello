@@ -1,0 +1,652 @@
+"use client";
+
+// Các ngăn kéo tối giản mở từ thanh dưới cùng hoặc nút "Lưu & gửi" của Canvas-First Studio.
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
+import { WeddingDateTimePicker } from "@/components/ui/date-picker";
+import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
+import {
+  getThemeStyles,
+  WEDDING_STYLE_FILTERS,
+  type WeddingStyleFilter,
+} from "@/lib/theme-styles";
+import { PhotoEditor } from "./photos/photo-editor";
+import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
+import type { StudioSheetKey } from "./studio-types";
+
+const studioInput =
+  "h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] sm:text-[14px] text-[var(--studio-ink)] placeholder:text-[var(--studio-muted)] outline-none transition-colors hover:border-[var(--studio-line-strong)] focus:border-[var(--studio-ink)]";
+const studioLabel = "mb-1.5 block text-[13px] font-medium text-[var(--studio-muted)]";
+
+export function TemplatePickerPopover({
+  themes,
+  currentTheme,
+  palette,
+  onSelectTheme,
+  onSelectPalette,
+}: {
+  themes: ThemeChoice[];
+  currentTheme?: ThemeChoice;
+  palette: string;
+  onSelectTheme: (id: string) => void;
+  onSelectPalette: (id: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [styleFilter, setStyleFilter] = useState<WeddingStyleFilter>("all");
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return themes.filter((t) => {
+      if (styleFilter !== "all") {
+        const styles = t.styles?.length ? t.styles : getThemeStyles(t.id);
+        if (!styles.includes(styleFilter)) return false;
+      }
+      if (!s) return true;
+      return t.name.toLowerCase().includes(s) || t.id.includes(s);
+    });
+  }, [themes, q, styleFilter]);
+
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <RadixPopover.Root open={open} onOpenChange={setOpen}>
+        <RadixPopover.Trigger asChild>
+          <button
+            type="button"
+            title={currentTheme?.name}
+            className="h-11 w-full cursor-pointer rounded-xl px-1 text-[13px] font-medium hover:bg-[var(--studio-hover)]"
+          >
+            Thiết kế
+          </button>
+        </RadixPopover.Trigger>
+        <RadixPopover.Portal>
+          <RadixPopover.Content
+            sideOffset={8}
+            align="center"
+            className="z-50 max-h-[var(--radix-popover-content-available-height)] w-[min(92vw,392px)] overflow-y-auto rounded-[14px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-3 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none"
+          >
+            {currentTheme && (
+              <div className="mb-3 flex items-center justify-between gap-2 text-[13px]">
+                <span className="truncate font-medium">{currentTheme.name}</span>
+                <a className="shrink-0 underline underline-offset-4" target="_blank" rel="noopener noreferrer"
+                  href={`/demo/${currentTheme.id}/${palette ? encodeURIComponent(palette) + "/" : ""}`}>
+                  Xem mẫu gốc
+                </a>
+              </div>
+            )}
+            <div className="relative mb-2">
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Tìm mẫu thiệp..."
+                className={`${studioInput} pr-8`}
+              />
+              {q.length > 0 && (
+                <button
+                  type="button"
+                  aria-label="Xoá từ khoá tìm kiếm"
+                  onClick={() => setQ("")}
+                  className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[16px] text-[var(--studio-muted)] outline-none transition-colors hover:bg-[var(--studio-hover)] hover:text-[var(--studio-ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+            <div
+              role="group"
+              aria-label="Lọc theo phong cách"
+              className="mb-2.5 flex flex-wrap gap-1.5"
+            >
+              {WEDDING_STYLE_FILTERS.map((f) => {
+                const active = styleFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setStyleFilter(f.id)}
+                    className={`cursor-pointer rounded-full border px-2.5 py-1 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
+                      active
+                        ? "border-[var(--studio-ink)] bg-[var(--studio-ink)] text-[var(--studio-bg)]"
+                        : "border-[var(--studio-line)] bg-[var(--studio-input)] text-[var(--studio-muted)] hover:border-[var(--studio-line-strong)] hover:text-[var(--studio-ink)]"
+                    }`}
+                  >
+                    {f.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+            {currentTheme && currentTheme.topics.length > 1 && (
+              <div className="mb-2.5 flex flex-wrap items-center gap-2 border-b border-[var(--studio-line)] pb-2.5" role="group" aria-label="Đổi bảng màu">
+                <span className="text-[13px] font-medium text-[var(--studio-muted)]">Màu</span>
+                <button
+                  type="button"
+                  title="Mặc định"
+                  aria-label="Bảng màu mặc định"
+                  aria-pressed={palette === ""}
+                  onClick={() => onSelectPalette("")}
+                  className={`h-6 w-6 cursor-pointer rounded-full border transition-transform ${
+                    palette === "" ? "scale-110 border-[var(--studio-ink)] ring-1 ring-[var(--studio-ink)] ring-offset-1 ring-offset-[var(--studio-chrome-solid)]" : "border-[var(--studio-line-strong)] opacity-85 hover:opacity-100"
+                  }`}
+                  style={{ background: "conic-gradient(#d8d4cc, #f5f4f0, #b8b3aa, #d8d4cc)" }}
+                />
+                {currentTheme.topics.slice(0, 6).map((p) => {
+                  const active = p.id === palette;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      title={p.name}
+                      aria-label={p.name}
+                      aria-pressed={active}
+                      onClick={() => onSelectPalette(p.id)}
+                      className={`h-6 w-6 cursor-pointer rounded-full border transition-transform ${
+                        active ? "scale-110 border-[var(--studio-ink)] ring-1 ring-[var(--studio-ink)] ring-offset-1 ring-offset-[var(--studio-chrome-solid)]" : "border-black/15 opacity-90 hover:opacity-100"
+                      }`}
+                      style={{ background: `linear-gradient(135deg, ${p.swatch[0] || "#ddd"} 50%, ${p.swatch[1] || p.swatch[0] || "#999"} 50%)` }}
+                    />
+                  );
+                })}
+              </div>
+            )}
+            {list.length > 0 ? (
+              <div className="grid max-h-[52vh] grid-cols-3 gap-2 overflow-y-auto pr-0.5">
+                {list.map((t) => {
+                  const active = t.id === currentTheme?.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => { onSelectTheme(t.id); setOpen(false); }}
+                      className={`group flex cursor-pointer flex-col overflow-hidden rounded-[8px] border p-1 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
+                        active ? "border-[var(--studio-ink)] bg-[var(--studio-hover)]" : "border-transparent hover:bg-[var(--studio-hover)]"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.poster} alt="" loading="lazy" className="aspect-[400/720] w-full rounded-[5px] object-cover object-top" />
+                      <span className="mt-1 truncate px-0.5 text-[13px] font-medium text-[var(--studio-ink)]">{t.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="py-6 text-center text-[13px] text-[var(--studio-muted)]">
+                <p>Không tìm thấy mẫu phù hợp.</p>
+                <button
+                  type="button"
+                  onClick={() => { setQ(""); setStyleFilter("all"); }}
+                  className="mt-2 inline-flex h-8 cursor-pointer items-center rounded-full border border-[var(--studio-line)] px-3 text-[13px] font-medium text-[var(--studio-ink)] hover:bg-[var(--studio-hover)]"
+                >
+                  Hiện tất cả mẫu
+                </button>
+              </div>
+            )}
+          </RadixPopover.Content>
+        </RadixPopover.Portal>
+      </RadixPopover.Root>
+
+    </div>
+  );
+}
+
+const SHEET_TITLES: Record<Exclude<StudioSheetKey, null>, string> = {
+  quick: "Hoàn thiện nhanh",
+  add: "Thêm vào thiệp",
+  events: "Nội dung",
+  photos: "Ảnh cưới",
+  bank: "Mừng cưới",
+  music: "Nhạc & cách xưng hô",
+  publish: "Lưu & gửi khách",
+};
+
+export function missingFields(groom: string, bride: string, theme: string, events: EventForm[]) {
+  const fields = missingEventFields(theme, events);
+  if (!groom.trim()) fields.add("groom");
+  if (!bride.trim()) fields.add("bride");
+  return fields;
+}
+
+function missingEventFields(theme: string, events: EventForm[]) {
+  const fields = new Set<string>();
+  if (theme !== "tin-hy") {
+    events.forEach((event, i) => {
+      for (const key of ["title", "date", "venue"] as const) {
+        if (!event[key].trim()) fields.add(`${i}.${key}`);
+      }
+    });
+  }
+  return fields;
+}
+
+export type StudioSheetsProps = {
+  quickFields: ReadonlySet<string>;
+  sheet: StudioSheetKey;
+  onClose: () => void;
+  onOpenSheet?: (next: StudioSheetKey) => void;
+  onGroom: (value: string) => void;
+  onBride: (value: string) => void;
+  onRequestCoupleEdit?: () => void;
+  theme: string;
+  palette: string;
+  restorePalette: (v: string) => void;
+  editing: string | null;
+  flushPhotos: { current: null | (() => Promise<void>) };
+  bumpPhotos: () => void;
+  chapters: Record<string, string>;
+  setChapters: (u: (c: Record<string, string>) => Record<string, string>) => void;
+  events: EventForm[];
+  main: number;
+  onSetEvents: (u: (l: EventForm[]) => EventForm[]) => void;
+  onSetMain: (u: (m: number) => number) => void;
+  onRemoveEvent?: (i: number) => void;
+  onPatchEvent: (i: number, p: Partial<EventForm>) => void;
+  onPatchDate: (i: number, d: string) => void;
+  accounts: AccountForm[];
+  banks: [string, string][];
+  onPatchAccount: (i: number, p: Partial<AccountForm>) => void;
+  groom?: string;
+  bride?: string;
+  groomFull?: string;
+  brideFull?: string;
+  onGroomFull?: (v: string) => void;
+  onBrideFull?: (v: string) => void;
+  guest?: string;
+  onGuest?: (v: string) => void;
+  families?: Family[];
+  onPatchFamily?: (i: number, p: Partial<Family>) => void;
+  voice: string;
+  music: string;
+  musicStart: number;
+  tracks: [string, string][];
+  onVoice: (v: string) => void;
+  onMusic: (v: string) => void;
+  onMusicStart: (v: number) => void;
+  address: string;
+  onSlug: (v: string) => void;
+  published: boolean;
+  onPublished: (v: boolean) => void;
+  accepting: boolean;
+  onAccepting: (v: boolean) => void;
+  effects: boolean;
+  onEffects: (v: boolean) => void;
+  saving: boolean;
+  error: string;
+  needsAuthToSave: boolean;
+  onSubmit: (e: React.FormEvent) => void;
+};
+
+export function StudioSheets({
+  quickFields,
+  sheet,
+  onClose,
+  onOpenSheet,
+  onGroom,
+  onBride,
+  onRequestCoupleEdit,
+  theme,
+  palette,
+  restorePalette,
+  editing,
+  flushPhotos,
+  bumpPhotos,
+  chapters,
+  setChapters,
+  events,
+  main,
+  onSetEvents,
+  onSetMain,
+  onRemoveEvent,
+  onPatchEvent,
+  onPatchDate,
+  accounts,
+  banks,
+  onPatchAccount,
+  groom = "",
+  bride = "",
+  groomFull = "",
+  brideFull = "",
+  onGroomFull,
+  onBrideFull,
+  guest = "",
+  onGuest,
+  families = [],
+  onPatchFamily,
+  voice,
+  music,
+  musicStart,
+  tracks,
+  onVoice,
+  onMusic,
+  onMusicStart,
+  address,
+  onSlug,
+  published,
+  onPublished,
+  accepting,
+  onAccepting,
+  effects,
+  onEffects,
+  saving,
+  error,
+  needsAuthToSave,
+  onSubmit,
+}: StudioSheetsProps) {
+  const quick = sheet === "quick";
+  // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
+  const show = (key: string) => !quick || quickFields.has(key);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  function toggleAudio() {
+    const a = audioRef.current;
+    if (!a || !music || music === "off") return;
+    if (playing) { a.pause(); setPlaying(false); return; }
+    a.currentTime = musicStart > 0 ? musicStart : 0;
+    a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  }
+
+  return (
+    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next) { audioRef.current?.pause(); setPlaying(false); onClose(); } }}>
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
+        <RadixDialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
+          <div aria-hidden="true" className="mx-auto mb-3 h-1 w-9 rounded-full bg-[var(--studio-line-strong)] sm:hidden" />
+          <div className="mb-4 flex items-center justify-between border-b border-[var(--studio-line)] pb-3">
+            <RadixDialog.Title className="text-[15.5px] font-semibold">
+              {sheet ? SHEET_TITLES[sheet] : ""}
+            </RadixDialog.Title>
+            <RadixDialog.Close asChild>
+              <button
+                type="button"
+                aria-label="Đóng"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[18px] text-[var(--studio-muted)] outline-none transition-colors hover:bg-[var(--studio-hover)] hover:text-[var(--studio-ink)] focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
+              >
+                ×
+              </button>
+            </RadixDialog.Close>
+          </div>
+
+          {sheet === "add" && (
+            <div className="grid gap-1">
+              {(["music", "bank"] as const).map((key) => (
+                <button key={key} type="button" onClick={() => onOpenSheet?.(key)}
+                  className="flex min-h-12 cursor-pointer items-center justify-between rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">
+                  {SHEET_TITLES[key]} <span aria-hidden="true">›</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {(sheet === "events" || quick) && (
+            <div className="flex flex-col gap-5">
+              {(show("groom") || show("bride")) && <div className="grid grid-flow-col auto-cols-fr gap-2">
+                {show("groom") && <label className={studioLabel}>Chú rể
+                  <input className={studioInput} maxLength={30} value={groom} onChange={(e) => onGroom(e.target.value)} />
+                </label>}
+                {show("bride") && <label className={studioLabel}>Cô dâu
+                  <input className={studioInput} maxLength={30} value={bride} onChange={(e) => onBride(e.target.value)} />
+                </label>}
+              </div>}
+              {!quick && <h3 className="text-base font-medium">Lịch lễ</h3>}
+              {events.map((ev, i) => (show(`${i}.title`) || show(`${i}.date`) || show(`${i}.venue`)) && (
+                <div key={i} className={i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
+                  {quick ? (
+                    <p className={studioLabel}>{ev.title || `Buổi lễ ${i + 1}`}</p>
+                  ) : <div className="mb-2.5 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => onSetMain(() => i)}
+                      className={`cursor-pointer text-[13px] font-medium ${main === i ? "text-[var(--studio-ink)]" : "text-[var(--studio-muted)] hover:text-[var(--studio-ink)]"}`}
+                    >
+                      {events.length > 1 ? (main === i ? "● Buổi chính" : "○ Đặt làm buổi chính") : "Buổi lễ"}
+                    </button>
+                    {events.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (onRemoveEvent) {
+                            onRemoveEvent(i);
+                          } else {
+                            onSetEvents((l) => l.filter((_, j) => j !== i));
+                            onSetMain((m) => (m === i ? 0 : m > i ? m - 1 : m));
+                          }
+                        }}
+                        className="cursor-pointer text-[13px] text-[var(--studio-muted)] hover:text-red-500"
+                      >
+                        Xoá
+                      </button>
+                    )}
+                  </div>}
+                  <div className="flex flex-col gap-2.5">
+                    {show(`${i}.title`) && <>
+                    <input value={ev.title} maxLength={40} onChange={(e) => onPatchEvent(i, { title: e.target.value })} placeholder="Tên buổi lễ" className={studioInput} />
+                    <div className="flex flex-wrap gap-1.5">
+                      {TITLES.slice(0, 4).map((t) => (
+                        <button key={t} type="button" onClick={() => onPatchEvent(i, { title: t })} className="cursor-pointer rounded-full border border-[var(--studio-line)] bg-[var(--studio-input)] px-2.5 py-0.5 text-[13px] text-[var(--studio-muted)] transition-colors hover:border-[var(--studio-line-strong)] hover:text-[var(--studio-ink)]">
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                    </>}
+                    {show(`${i}.date`) && <WeddingDateTimePicker id={`st-ev-date-${i}`} value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
+                    {show(`${i}.venue`) && <input value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
+                    {!quick && <input value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
+                  </div>
+                </div>
+              ))}
+              {quick ? (
+                <RadixDialog.Close className="h-11 cursor-pointer rounded-full bg-[var(--studio-ink)] text-sm font-medium text-[var(--studio-bg)]">Xong</RadixDialog.Close>
+              ) : <>
+              {events.length < 4 && (
+                <button
+                  type="button"
+                  onClick={() => onSetEvents((l) => [...l, blankEvent()])}
+                  className="h-9 cursor-pointer self-start rounded-full border border-[var(--studio-line)] px-4 text-[13px] font-medium hover:bg-[var(--studio-hover)]"
+                >
+                  + Thêm buổi lễ
+                </button>
+              )}
+
+              <details className="group border-t border-[var(--studio-line)] pt-3">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-medium text-[var(--studio-muted)] hover:text-[var(--studio-ink)] [&::-webkit-details-marker]:hidden">
+                  <span>Thông tin thêm (khách thử, họ tên, hai gia đình)</span>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0 transition-transform group-open:rotate-180">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </summary>
+                <div className="mt-3 flex flex-col gap-3">
+                  {onGuest && (
+                    <div>
+                      <span className={studioLabel}>Thử tên khách mời</span>
+                      <input value={guest} maxLength={40} onChange={(e) => onGuest(e.target.value)} placeholder="Cô Hoa" className={studioInput} />
+                    </div>
+                  )}
+                  {onGroomFull && onBrideFull && (
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <input value={groomFull} maxLength={60} onChange={(e) => onGroomFull(e.target.value)} placeholder="Họ tên đầy đủ chú rể" className={studioInput} />
+                      <input value={brideFull} maxLength={60} onChange={(e) => onBrideFull(e.target.value)} placeholder="Họ tên đầy đủ cô dâu" className={studioInput} />
+                    </div>
+                  )}
+                  {onPatchFamily && families.map((fam, idx) => (
+                    <div key={SIDES[idx]} className="flex flex-col gap-2 pt-1">
+                      <span className="text-[13px] font-medium text-[var(--studio-muted)]">{SIDES[idx]}</span>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input value={fam.father} maxLength={40} onChange={(e) => onPatchFamily(idx, { father: e.target.value })} placeholder="Tên ông" className={studioInput} />
+                        <input value={fam.mother} maxLength={40} onChange={(e) => onPatchFamily(idx, { mother: e.target.value })} placeholder="Tên bà" className={studioInput} />
+                      </div>
+                      <input value={fam.address} maxLength={80} onChange={(e) => onPatchFamily(idx, { address: e.target.value })} placeholder="Địa chỉ gia đình" className={studioInput} />
+                    </div>
+                  ))}
+                </div>
+              </details>
+              </>}
+            </div>
+          )}
+
+          {sheet === "photos" && (
+            <PhotoEditor
+              flush={flushPhotos}
+              key={JSON.stringify([editing, theme])}
+              theme={theme}
+              palette={palette}
+              restorePalette={restorePalette}
+              chapters={theme === "phong-su-cuoi" ? chapters : undefined}
+              setChapters={setChapters}
+              slug={editing || ""}
+              onChange={bumpPhotos}
+            />
+          )}
+
+          {sheet === "bank" && (
+            <div className="flex flex-col gap-5">
+              {WHO.map((who, i) => (
+                <div key={who} className={i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
+                  <p className="mb-2 text-[13px] font-medium text-[var(--studio-muted)]">{who}</p>
+                  <div className="flex flex-col gap-2.5">
+                    <Select size="sm" ariaLabel={`Ngân hàng ${who}`} value={accounts[i].bankCode} onChange={(next) => onPatchAccount(i, { bankCode: next })}>
+                      <option value="">Không dùng</option>
+                      {banks.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                    </Select>
+                    <input inputMode="numeric" maxLength={20} value={accounts[i].number} onChange={(e) => onPatchAccount(i, { number: e.target.value.replace(/\D/g, "") })} placeholder="Số tài khoản" className={studioInput} />
+                    <input maxLength={40} value={accounts[i].name} onChange={(e) => onPatchAccount(i, { name: e.target.value })} placeholder="Tên chủ tài khoản" className={studioInput} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {sheet === "music" && (
+            <div className="flex flex-col gap-4">
+              <div>
+                <span className={studioLabel}>Cách xưng hô</span>
+                <Select size="sm" value={voice} onChange={onVoice}>
+                  <option value="">Theo mẫu</option>
+                  <option value="trang-trong">Trang trọng (quý khách, chúng tôi)</option>
+                  <option value="than-mat">Thân mật (bạn, chúng mình)</option>
+                </Select>
+              </div>
+              <div>
+                <span className={studioLabel}>Nhạc nền</span>
+                <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <Select size="sm" value={music} onChange={(next) => { audioRef.current?.pause(); setPlaying(false); onMusic(next); }}>
+                      <option value="">Theo mẫu</option>
+                      {tracks.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                      <option value="off">Không dùng nhạc</option>
+                    </Select>
+                  </div>
+                  {music && music !== "off" && (
+                    <>
+                      <audio ref={audioRef} src={`/assets/music/${encodeURIComponent(music)}.mp3`} preload="none" onEnded={() => setPlaying(false)} />
+                      <button type="button" onClick={toggleAudio} className="h-10 shrink-0 cursor-pointer rounded-[8px] border border-[var(--studio-line)] px-3 text-[13px] hover:bg-[var(--studio-hover)]">
+                        {playing ? "Dừng" : "Nghe thử"}
+                      </button>
+                    </>
+                  )}
+                </div>
+                {music && music !== "off" && (
+                  <div className="mt-3 flex items-center gap-3 text-[13px] text-[var(--studio-muted)]">
+                    <span className="shrink-0">Bắt đầu ở giây</span>
+                    <RangeSlider min={0} max={120} step={5} value={musicStart} onChange={onMusicStart} />
+                    <span className="w-8 text-right tabular-nums text-[var(--studio-ink)]">{musicStart}s</span>
+                  </div>
+                )}
+              </div>
+              <Toggle title="Hiệu ứng rơi và chạm" note="Tắt nếu muốn thiệp tĩnh hoàn toàn." checked={effects} onChange={onEffects} />
+            </div>
+          )}
+
+          {sheet === "publish" && (
+            <form onSubmit={onSubmit} className="flex flex-col gap-4">
+              <div className="flex flex-wrap gap-2 text-[13px]">
+                {([
+                  {
+                    key: "couple",
+                    label: "Tên hai bạn",
+                    ok: Boolean(groom.trim() && bride.trim()),
+                    action: () => {
+                      onClose();
+                      onRequestCoupleEdit?.();
+                    },
+                  },
+                  {
+                    key: "events",
+                    label: "Ngày & địa điểm",
+                    ok: missingEventFields(theme, events).size === 0,
+                    action: () => {
+                      onOpenSheet?.("events");
+                    },
+                  },
+                  {
+                    key: "slug",
+                    label: "Đường dẫn",
+                    ok: address.trim().length >= 3,
+                    action: () => {
+                      const slugInput = document.getElementById("st-slug") as HTMLInputElement | null;
+                      slugInput?.focus();
+                      slugInput?.select?.();
+                    },
+                  },
+                ] as const).map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    data-checklist-item={item.key}
+                    onClick={item.action}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
+                      item.ok
+                        ? "border-[var(--studio-line-strong)] bg-[var(--studio-hover)] text-[var(--studio-ink)] hover:border-[var(--studio-ink)]"
+                        : "border-[var(--studio-line)] bg-[var(--studio-input)] text-[var(--studio-muted)] hover:border-[var(--studio-line-strong)] hover:text-[var(--studio-ink)]"
+                    }`}
+                  >
+                    <span aria-hidden="true">{item.ok ? "✓" : "○"}</span>
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+              <div>
+                <label htmlFor="st-slug" className={studioLabel}>Đường dẫn gửi khách</label>
+                <div className="flex items-center overflow-hidden rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] transition-colors focus-within:border-[var(--studio-ink)]">
+                  <span className="px-3 text-[13px] text-[var(--studio-muted)]">/t/</span>
+                  <input
+                    id="st-slug"
+                    required
+                    minLength={3}
+                    maxLength={64}
+                    readOnly={Boolean(editing)}
+                    value={address}
+                    onChange={(e) => onSlug(e.target.value.toLowerCase())}
+                    placeholder="minh-truc"
+                    className="h-10 min-w-0 flex-1 bg-transparent text-[16px] sm:text-[14px] text-[var(--studio-ink)] outline-none"
+                  />
+                  <span className="px-3 text-[13px] text-[var(--studio-muted)]">/</span>
+                </div>
+              </div>
+              <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
+              <Toggle title="Nhận hồi âm và lời chúc" note="Tắt khi đã chốt số bàn tiệc." checked={accepting} onChange={onAccepting} />
+
+              {needsAuthToSave && (
+                <div role="alert" className="rounded-[10px] border border-[var(--studio-line)] bg-[var(--studio-hover)] p-3 text-[13.5px] leading-relaxed">
+                  <p className="text-[var(--studio-ink)]">Bản nháp đã lưu trên trình duyệt này. Đăng nhập để lưu thiệp và tạo link gửi khách.</p>
+                  <Link href="/dang-nhap/" className="mt-2 inline-flex h-8 items-center rounded-full bg-[var(--studio-ink)] px-4 text-[13px] font-medium text-[var(--studio-bg)]">
+                    Đăng nhập để lưu
+                  </Link>
+                </div>
+              )}
+              {error && <p role="alert" className="text-[13.5px] text-red-500">{error}</p>}
+
+              <button
+                type="submit"
+                disabled={saving}
+                className="mt-1 h-11 w-full cursor-pointer rounded-full bg-[var(--studio-ink)] text-[14px] font-medium text-[var(--studio-bg)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              >
+                {saving ? "Đang lưu..." : editing ? "Lưu thay đổi" : "Lưu & tạo đường dẫn"}
+              </button>
+            </form>
+          )}
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
+  );
+}

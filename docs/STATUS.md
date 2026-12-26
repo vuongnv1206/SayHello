@@ -8,7 +8,11 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 [Quyết định 01–56 và kế hoạch triển khai](STUDIO.md) là đầu mối cho `/tao-thiep/`. Ưu tiên đợt 1 trên bản Agy hiện có. Các hạng mục trong kế hoạch chưa phải xác nhận đã triển khai hay nghiệm thu.
 
-Đợt 1 đang làm tại máy, chưa phát hành. Đã thử bốn công cụ, sửa tên từ bìa, hoàn thiện nhanh theo trường thiếu và xem thử trên điện thoại. Kiểm tra nhập tên rồi tải lại ngay đạt ở 320, 390 và 1440 px trên Chromium. Còn kiểm tra luồng đổi mẫu sau khi thêm ảnh, nối hai điểm vào ở mục 1.4 và thử bàn phím tiếng Việt trên thiết bị thật.
+Đợt 1 đang triển khai, chưa duyệt phát hành. Nháp mới từ trang chủ cho nhập hai tên ngay trên màn hình đầu, ưu tiên thiệp mời cưới. Mẫu đã chọn và nháp cũ vào thẳng Studio. Dùng mẫu này trên demo thiệp cưới chuyển tên, ngày, khách, biến thể, trạng thái mở và vị trí cuộn sang Studio. Đổi mẫu vẫn giữ các buổi lễ. Ngày truyền vào chỉ đổi ngày của buổi chính.
+
+Kiểm tra Chromium bằng `tests/studio-quick-edit.spec.mjs` ở 320, 390, 430 và 1440 px cho tên trên bìa, checklist, lưu nhanh và xem thử. `tests/studio-handoff.spec.mjs` kiểm tra hai buổi lễ, ngày trên Botanical và chuyển từ bản thử Stitch đang mở. `tests/studio-tao-thiep.spec.mjs` kiểm tra sáng tối, chọn ngày, ảnh và đổi mẫu. Còn kiểm tra Back, bàn phím tiếng Việt trên thiết bị thật, vị trí sau khi ảnh tải muộn và đường vào từ các case khác. Tiếp tục mục 1.3–1.4 và bảo toàn tùy chỉnh từng mẫu ở đợt 2.
+
+Đã tách dữ liệu minh họa trong Studio khỏi bộ dựng bản phát hành. `tests/studio-full-template.spec.mjs` đối chiếu danh sách phần và nguồn ảnh với 64 bản demo, sau đó thử một vị trí ảnh thật. Kiểm tra này so sánh HTML, chưa đánh giá độ giống về chuyển động hoặc bố cục trên từng thiết bị.
 
 ### Rà 28 mẫu
 

@@ -8,62 +8,13 @@ import { AfterSentStory } from "@/components/showcase/after-sent-story";
 import { PictureVsPage } from "@/components/showcase/picture-vs-page";
 import { EffectsShowcase } from "@/components/showcase/effects-showcase";
 import { PersonalClosing } from "@/components/showcase/personal-closing";
-import { Gallery, type GalleryItem, type WeddingStyle, type ColorTone } from "@/components/showcase/gallery";
+import { Gallery, type GalleryItem, type ColorTone } from "@/components/showcase/gallery";
 import { SiteHeader } from "@/components/layout/site-header";
 import { paymentConfig } from "@/lib/payment";
+import { getThemeStyles } from "@/lib/theme-styles";
 import { themeChoices, getThemeVariants } from "@/lib/themes";
 import type { ThemeCategory } from "@/lib/theme-types";
 import Link from "next/link";
-
-const THEME_STYLES: Record<string, WeddingStyle[]> = {
-  "le-duong-premium": ["toi-gian", "tiec-toi"],
-  "le-duong-vip": ["tiec-toi"],
-  "thiep-noi-anh-vip": ["tap-chi", "toi-gian"],
-  "thiep-noi-vip": ["tiec-toi"],
-  "hai-mien": ["truyen-thong"],
-  "phong-su-cuoi": ["tap-chi"],
-  "tin-hy": ["toi-gian", "truyen-thong"],
-  "lich-ban": ["toi-gian", "tap-chi"],
-  "hoa-ep": ["hoa-la", "toi-gian"],
-  "so-luu-niem": ["toi-gian", "tap-chi"],
-  "ban-do-hen-uoc": ["toi-gian"],
-  "buu-thiep-que-nha": ["truyen-thong"],
-  "den-trang-bac": ["tap-chi", "toi-gian"],
-  "den-trang": ["tap-chi", "toi-gian"],
-  "ao-dai": ["truyen-thong"],
-  "hong-trang": ["hoa-la", "toi-gian"],
-  "le-duong": ["toi-gian"],
-  "trang-nga": ["toi-gian"],
-  "cuon-phim-am-ban": ["tap-chi"],
-  "cuon-phim": ["tap-chi"],
-  "tan-cay-chang-vang": ["hoa-la", "tiec-toi"],
-  "tiec-duoi-tan-cay": ["hoa-la", "tiec-toi"],
-  "hong-thiep": ["truyen-thong"],
-  "linh-lan": ["hoa-la", "toi-gian"],
-  "tap-chi-cuoi": ["tap-chi"],
-  "heritage": ["truyen-thong"],
-  "hiyori-b": ["hoa-la", "truyen-thong"],
-  "vows": ["tap-chi"],
-  "tap-chi-an-pham": ["tap-chi"],
-  "thu-tay": ["toi-gian"],
-  "dao-xuan": ["hoa-la", "truyen-thong"],
-  "gio-lanh-standard": ["truyen-thong"],
-  "gio-lanh": ["truyen-thong"],
-  "gio-lanh-vip": ["truyen-thong", "tiec-toi"],
-  "gio-lanh-nhat-quang": ["truyen-thong", "tiec-toi"],
-  "bien-som": ["hoa-la", "tap-chi"],
-  "dam-sen-v2": ["truyen-thong", "hoa-la"],
-  "dam-sen": ["truyen-thong", "hoa-la"],
-  "mam-qua": ["truyen-thong"],
-  "phong-thu": ["toi-gian"],
-  "son-mai-vip": ["truyen-thong", "tiec-toi"],
-  "son-mai": ["truyen-thong", "tiec-toi"],
-  "da-yen": ["tiec-toi"],
-  "cua-dong-duong": ["truyen-thong"],
-  "trau-cau": ["truyen-thong", "hoa-la"],
-  "thap-ly": ["tiec-toi"],
-  "khan-voan": ["toi-gian"],
-};
 
 const THEME_TONES: Record<string, ColorTone[]> = {
   "le-duong-premium": ["trang-kem", "toi-anh-kim"],
@@ -142,7 +93,7 @@ export default function HomePage() {
     poster: posterOf(entry.id, entry.preview),
     hasAnnounce: Boolean(entry.theme.announce),
     category: (entry.theme.category || "doc-ban") as ThemeCategory,
-    styles: THEME_STYLES[entry.id] || ["toi-gian"],
+    styles: getThemeStyles(entry.id),
     tones: THEME_TONES[entry.id] || ["trang-kem"],
     variants: getThemeVariants(entry).map((v) => ({
       id: v.id,

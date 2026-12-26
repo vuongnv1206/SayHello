@@ -1,54 +1,202 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lunarText } from "@sayhello/engine/lunar";
 import { HANDOFF_STORAGE_KEY } from "@/components/showcase/gallery";
+import {
+  cloneSnapshot,
+  didStructuralChange,
+  popHistory,
+  pushHistory,
+  snapshotsEqual,
+  type InviteDraftSnapshot,
+} from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
+import { clearDraftPhotos, flushDraftPhotosToServer } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
+import type { InlineFieldKey } from "./studio-types";
 import {
   blankEvent, blankFamilies, choiceForDraft, DRAFT_KEY, SIDES, slugOf, WHO,
   type AccountForm, type EventForm, type Family, type Stored, type ThemeChoice,
 } from "./types";
 
+const MAX_UNDO_HISTORY = 40;
+const BURST_COALESCE_MS = 700;
+
+type HistoryMode =
+  | { kind: "none" }
+  | { kind: "discrete" }
+  | { kind: "burst"; key: string };
+
+const defaultThemeId = (themes: ThemeChoice[]) =>
+  themes.find((t) => !t.archived && t.id !== "tin-hy" && t.tier === "basic" && !hasEditorialFields(t.id))?.id ||
+  themes.find((t) => t.tier === "basic" && !hasEditorialFields(t.id))?.id ||
+  themes.find((t) => !hasEditorialFields(t.id))?.id ||
+  themes[0]?.id ||
+  "";
+
+function buildInitialSnapshot(themeId: string): InviteDraftSnapshot {
+  return {
+    theme: themeId,
+    palette: "",
+    groom: "",
+    bride: "",
+    groomFull: "",
+    brideFull: "",
+    order: "groom-first",
+    families: blankFamilies(),
+    voice: "",
+    music: "",
+    musicStart: 0,
+    effects: true,
+    fxPreset: "auto",
+    revealStyle: "auto",
+    vows: blankVows,
+    chapters: {},
+    letter: "",
+    rsvpLead: "",
+    thanks: "",
+    city: "",
+    events: [blankEvent()],
+    main: 0,
+    accounts: WHO.map(() => ({ bankCode: "", number: "", name: "" })),
+    slug: "",
+    slugTouched: false,
+  };
+}
+
 export function useInviteDraft(catalog: ThemeChoice[]) {
   const [editing, setEditing] = useState<string | null>(null);
   const [originalTheme, setOriginalTheme] = useState("");
   const themes = useMemo(() => catalog.filter((t) => !t.archived || t.id === originalTheme), [catalog, originalTheme]);
+  const initialThemeId = useMemo(() => defaultThemeId(catalog.filter((t) => !t.archived)), [catalog]);
   const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
-  const [theme, setTheme] = useState(themes[0]?.id || "");
+  const [theme, setThemeState] = useState(() => defaultThemeId(themes));
+  const [hasPresetTheme, setHasPresetTheme] = useState(false);
+  const [guest, setGuest] = useState("");
   const flushPhotos = useRef<null | (() => Promise<void>)>(null);
-  const [palette, setPalette] = useState("");
-  const [groom, setGroom] = useState("");
-  const [bride, setBride] = useState("");
-  const [groomFull, setGroomFull] = useState("");
-  const [brideFull, setBrideFull] = useState("");
-  const [order, setOrder] = useState("groom-first");
-  const [families, setFamilies] = useState(blankFamilies);
+  const [palette, setPaletteState] = useState("");
+  const [groom, setGroomState] = useState("");
+  const [bride, setBrideState] = useState("");
+  const [groomFull, setGroomFullState] = useState("");
+  const [brideFull, setBrideFullState] = useState("");
+  const [order, setOrderState] = useState("groom-first");
+  const [families, setFamiliesState] = useState(blankFamilies);
   const [hasFamilies, setHasFamilies] = useState(false);
-  const [voice, setVoice] = useState("");
-  const [music, setMusic] = useState("");
-  const [musicStart, setMusicStart] = useState(0);
-  const [effects, setEffects] = useState(true);
-  const [fxPreset, setFxPreset] = useState("auto");
-  const [revealStyle, setRevealStyle] = useState("auto");
-  const [vows, setVows] = useState<VowsCopy>(blankVows);
-  const [chapters, setChapters] = useState<Record<string, string>>({});
-  const [letter, setLetter] = useState("");
-  const [rsvpLead, setRsvpLead] = useState("");
-  const [thanks, setThanks] = useState("");
-  const [city, setCity] = useState("");
-  const [events, setEvents] = useState<EventForm[]>([blankEvent()]);
-  const [main, setMain] = useState(0);
-  const [accounts, setAccounts] = useState<AccountForm[]>(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
-  const [slug, setSlug] = useState("");
+  const [voice, setVoiceState] = useState("");
+  const [music, setMusicState] = useState("");
+  const [musicStart, setMusicStartState] = useState(0);
+  const [effects, setEffectsState] = useState(true);
+  const [fxPreset, setFxPresetState] = useState("auto");
+  const [revealStyle, setRevealStyleState] = useState("auto");
+  const [vows, setVowsState] = useState<VowsCopy>(blankVows);
+  const [chapters, setChaptersState] = useState<Record<string, string>>({});
+  const [letter, setLetterState] = useState("");
+  const [rsvpLead, setRsvpLeadState] = useState("");
+  const [thanks, setThanksState] = useState("");
+  const [city, setCityState] = useState("");
+  const [events, setEventsState] = useState<EventForm[]>([blankEvent()]);
+  const [main, setMainState] = useState(0);
+  const [accounts, setAccountsState] = useState<AccountForm[]>(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
+  const [slug, setSlugState] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [published, setPublished] = useState(true);
   const [accepting, setAccepting] = useState(true);
   const [error, setError] = useState("");
+  const [needsAuthToSave, setNeedsAuthToSave] = useState(false);
   const [saving, setSaving] = useState(false);
   const [clonedFrom, setClonedFrom] = useState("");
   const [draftRestored, setDraftRestored] = useState(false);
+  const [localSave, setLocalSave] = useState<"idle" | "saved" | "failed">("idle");
+  const stopLocalSave = useRef<() => void>(() => {});
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+
+  const snapshotRef = useRef<InviteDraftSnapshot>(buildInitialSnapshot(initialThemeId));
+  const historyRef = useRef<InviteDraftSnapshot[]>([]);
+  const futureRef = useRef<InviteDraftSnapshot[]>([]);
+  const burstTimerRef = useRef<number | null>(null);
+  const burstKeyRef = useRef<string | null>(null);
+
+  const clearBurst = useCallback(() => {
+    if (burstTimerRef.current !== null) {
+      window.clearTimeout(burstTimerRef.current);
+      burstTimerRef.current = null;
+    }
+    burstKeyRef.current = null;
+  }, []);
+
+  useEffect(() => () => clearBurst(), [clearBurst]);
+
+  const applySnapshotToState = useCallback((next: InviteDraftSnapshot) => {
+    setThemeState(next.theme);
+    setPaletteState(next.palette);
+    setGroomState(next.groom);
+    setBrideState(next.bride);
+    setGroomFullState(next.groomFull);
+    setBrideFullState(next.brideFull);
+    setOrderState(next.order);
+    setFamiliesState(next.families);
+    setVoiceState(next.voice);
+    setMusicState(next.music);
+    setMusicStartState(next.musicStart);
+    setEffectsState(next.effects);
+    setFxPresetState(next.fxPreset);
+    setRevealStyleState(next.revealStyle);
+    setVowsState(next.vows);
+    setChaptersState(next.chapters);
+    setLetterState(next.letter);
+    setRsvpLeadState(next.rsvpLead);
+    setThanksState(next.thanks);
+    setCityState(next.city);
+    setEventsState(next.events);
+    setMainState(next.main);
+    setAccountsState(next.accounts);
+    setSlugState(next.slug ?? "");
+    setSlugTouched(Boolean(next.slugTouched));
+  }, []);
+
+  const commitSnapshot = useCallback(
+    (
+      updater: (cur: InviteDraftSnapshot) => InviteDraftSnapshot,
+      mode: HistoryMode
+    ) => {
+      const prev = snapshotRef.current;
+      const next = cloneSnapshot(updater(prev));
+      if (snapshotsEqual(prev, next)) return;
+
+      if (mode.kind === "discrete") {
+        clearBurst();
+        historyRef.current = pushHistory(historyRef.current, prev, MAX_UNDO_HISTORY);
+        futureRef.current = [];
+        setCanUndo(historyRef.current.length > 0);
+        setCanRedo(false);
+      } else if (mode.kind === "burst") {
+        if (burstKeyRef.current !== mode.key) {
+          if (burstTimerRef.current !== null) {
+            window.clearTimeout(burstTimerRef.current);
+            burstTimerRef.current = null;
+          }
+          historyRef.current = pushHistory(historyRef.current, prev, MAX_UNDO_HISTORY);
+          futureRef.current = [];
+          setCanUndo(historyRef.current.length > 0);
+          setCanRedo(false);
+          burstKeyRef.current = mode.key;
+        } else if (burstTimerRef.current !== null) {
+          window.clearTimeout(burstTimerRef.current);
+        }
+        burstTimerRef.current = window.setTimeout(() => {
+          burstKeyRef.current = null;
+          burstTimerRef.current = null;
+        }, BURST_COALESCE_MS);
+      }
+
+      snapshotRef.current = next;
+      applySnapshotToState(next);
+    },
+    [applySnapshotToState, clearBurst]
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -62,73 +210,91 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const data = await response.json();
           if (!response.ok) throw new Error(data.error);
           const item = data.item as Stored;
-          if (editTarget) { setEditing(item.slug); setSlug(item.slug); setSlugTouched(true); }
-          else { setClonedFrom(item.slug); setSlug(`${item.slug}-2`.slice(0, 64)); setSlugTouched(true); }
+          const next = buildInitialSnapshot(item.theme);
+          if (editTarget) {
+            setEditing(item.slug);
+            next.slug = item.slug;
+            next.slugTouched = true;
+          } else {
+            setClonedFrom(item.slug);
+            next.slug = `${item.slug}-2`.slice(0, 64);
+            next.slugTouched = true;
+          }
           setOriginalTheme(item.theme);
-          setTheme(item.theme);
-          setPalette(item.palette);
+          setHasPresetTheme(true);
+          next.palette = item.palette;
           setPublished(item.published);
           setAccepting(item.accepting !== false);
-          setGroom(item.content.groom?.short || "");
-          setBride(item.content.bride?.short || "");
+          next.groom = item.content.groom?.short || "";
+          next.bride = item.content.bride?.short || "";
           const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
-          setGroomFull(fullOf(item.content.groom));
-          setBrideFull(fullOf(item.content.bride));
-          setOrder(item.content.order || "groom-first");
-          setFamilies(SIDES.map((side) => {
+          next.groomFull = fullOf(item.content.groom);
+          next.brideFull = fullOf(item.content.bride);
+          next.order = item.content.order || "groom-first";
+          next.families = SIDES.map((side) => {
             const f = item.content.families?.find((x) => x.side === side);
             return { father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
-          }));
+          });
           setHasFamilies(!!item.content.families?.length);
-          setVoice(item.content.voice || "");
-          setMusic(item.content.music || "");
-          setMusicStart(Number(item.content.musicStart || 0));
-          setEffects(item.content.effects !== false);
-          setFxPreset(item.content.fxPreset || "auto");
-          setRevealStyle(item.content.revealStyle || "auto");
-          setVows(item.content.vows || blankVows);
-          setChapters(item.content.chapters || {});
-          setLetter(item.content.texts?.letter || "");
-          setRsvpLead(item.content.texts?.rsvpLead || "");
-          setThanks(item.content.texts?.thanks || "");
-          setCity(item.content.city || "");
+          next.voice = item.content.voice || "";
+          next.music = item.content.music || "";
+          next.musicStart = Number(item.content.musicStart || 0);
+          next.effects = item.content.effects !== false;
+          next.fxPreset = item.content.fxPreset || "auto";
+          next.revealStyle = item.content.revealStyle || "auto";
+          next.vows = item.content.vows || blankVows;
+          next.chapters = item.content.chapters || {};
+          next.letter = item.content.texts?.letter || "";
+          next.rsvpLead = item.content.texts?.rsvpLead || "";
+          next.thanks = item.content.texts?.thanks || "";
+          next.city = item.content.city || "";
           const list = item.content.events || [];
-          setEvents(list.length ? list.map((e) => ({ region: e.region, familyRole: e.familyRole, title: e.title, date: e.date.slice(0, 16), venue: e.venue, arrival: e.arrival || "", address: e.address || "", lunar: e.lunar || "" })) : [blankEvent()]);
-          setMain(Math.max(0, list.findIndex((e) => e.main)));
-          setAccounts(WHO.map((who) => {
+          next.events = list.length
+            ? list.map((e) => ({
+                region: e.region,
+                familyRole: e.familyRole,
+                title: e.title,
+                date: e.date.slice(0, 16),
+                venue: e.venue,
+                arrival: e.arrival || "",
+                address: e.address || "",
+                lunar: e.lunar || "",
+              }))
+            : [blankEvent()];
+          next.main = Math.max(0, list.findIndex((e) => e.main));
+          next.accounts = WHO.map((who) => {
             const a = item.content.accounts?.find((x) => x.who === who);
             return { bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
-          }));
+          });
+
+          clearBurst();
+          historyRef.current = [];
+          setCanUndo(false);
+          snapshotRef.current = cloneSnapshot(next);
+          applySnapshotToState(snapshotRef.current);
           setReady(true);
         })
         .catch((e) => { setError(e instanceof Error && e.message ? e.message : "Chưa đọc được thiệp"); setReady(true); });
       return;
     }
 
-    let handoff: { mau?: string; palette?: string; chu?: string; dau?: string; ngay?: string } | null = null;
-    if (params.get("mau") || params.get("mau-sac") || params.get("chu") || params.get("dau") || params.get("ngay")) {
-      handoff = { mau: params.get("mau") || "", palette: params.get("mau-sac") || "", chu: params.get("chu") || "", dau: params.get("dau") || "", ngay: params.get("ngay") || "" };
+    let handoff: { mau?: string; palette?: string; chu?: string; dau?: string; ngay?: string; guest?: string } | null = null;
+    const queryGuest = params.get("guest") || params.get("k") || "";
+    const fromQuery = Boolean(params.get("mau") || params.get("mau-sac") || params.get("chu") || params.get("dau") || params.get("ngay") || queryGuest);
+    if (fromQuery) {
+      handoff = {
+        mau: params.get("mau") || "",
+        palette: params.get("mau-sac") || "",
+        chu: params.get("chu") || "",
+        dau: params.get("dau") || "",
+        ngay: params.get("ngay") || "",
+        guest: queryGuest,
+      };
     } else {
       try { const saved = window.sessionStorage.getItem(HANDOFF_STORAGE_KEY); if (saved) handoff = JSON.parse(saved); } catch { /* ignore */ }
     }
-    try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* ignore */ }
 
-    if (handoff) {
-      const matched = handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
-      if (matched) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- chỉ đọc query/sessionStorage ở trình duyệt
-        setTheme(matched.id);
-        if (handoff.palette && matched.topics.some((v) => v.id === handoff.palette)) setPalette(handoff.palette);
-      }
-      if (handoff.chu) setGroom(handoff.chu.slice(0, 30));
-      if (handoff.dau) setBride(handoff.dau.slice(0, 30));
-      if (handoff.ngay && /^\d{4}-\d{2}-\d{2}$/.test(handoff.ngay)) {
-        const dt = `${handoff.ngay}T11:00`;
-        setEvents([{ title: "Lễ thành hôn", date: dt, venue: "", address: "", lunar: lunarText(dt) }]);
-      }
-      setReady(true);
-      return;
-    }
+    const next = buildInitialSnapshot(initialThemeId);
 
     try {
       const rawDraft = window.localStorage.getItem(DRAFT_KEY);
@@ -136,66 +302,426 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         const d = JSON.parse(rawDraft);
         if (d && typeof d === "object") {
           const choice = choiceForDraft(catalog, d.theme);
-          if (choice) { setTheme(choice.id); if (choice.topics.some((v) => v.id === d.palette)) setPalette(d.palette); }
-          if (typeof d.groom === "string") setGroom(d.groom);
-          if (typeof d.bride === "string") setBride(d.bride);
-          if (typeof d.groomFull === "string") setGroomFull(d.groomFull);
-          if (typeof d.brideFull === "string") setBrideFull(d.brideFull);
-          if (typeof d.order === "string") setOrder(d.order);
-          if (Array.isArray(d.families) && d.families.length === 2) setFamilies(d.families);
-          if (typeof d.voice === "string") setVoice(d.voice);
-          if (typeof d.music === "string") setMusic(d.music);
-          if (typeof d.musicStart === "number") setMusicStart(d.musicStart);
-          if (typeof d.effects === "boolean") setEffects(d.effects);
-          if (Array.isArray(d.vows?.story) && Array.isArray(d.vows?.dressColors)) setVows(d.vows);
-          if (d.chapters && typeof d.chapters === "object") setChapters(d.chapters);
-          if (typeof d.letter === "string") setLetter(d.letter);
-          if (typeof d.rsvpLead === "string") setRsvpLead(d.rsvpLead);
-          if (typeof d.thanks === "string") setThanks(d.thanks);
-          if (typeof d.city === "string") setCity(d.city);
-          if (Array.isArray(d.events) && d.events.length >= 1) setEvents(d.events);
-          if (typeof d.main === "number") setMain(d.main);
-          if (Array.isArray(d.accounts) && d.accounts.length === 2) setAccounts(d.accounts);
+          if (choice) {
+            next.theme = choice.id;
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- restore browser draft after hydration
+            setHasPresetTheme(true);
+            if (choice.topics.some((v) => v.id === d.palette)) next.palette = d.palette;
+          }
+          if (typeof d.groom === "string") next.groom = d.groom;
+          if (typeof d.bride === "string") next.bride = d.bride;
+          if (typeof d.groomFull === "string") next.groomFull = d.groomFull;
+          if (typeof d.brideFull === "string") next.brideFull = d.brideFull;
+          if (typeof d.order === "string") next.order = d.order;
+          if (Array.isArray(d.families) && d.families.length === 2) next.families = d.families;
+          if (typeof d.voice === "string") next.voice = d.voice;
+          if (typeof d.music === "string") next.music = d.music;
+          if (typeof d.musicStart === "number") next.musicStart = d.musicStart;
+          if (typeof d.effects === "boolean") next.effects = d.effects;
+          if (typeof d.fxPreset === "string") next.fxPreset = d.fxPreset;
+          if (typeof d.revealStyle === "string") next.revealStyle = d.revealStyle;
+          if (Array.isArray(d.vows?.story) && Array.isArray(d.vows?.dressColors)) next.vows = d.vows;
+          if (d.chapters && typeof d.chapters === "object") next.chapters = d.chapters;
+          if (typeof d.letter === "string") next.letter = d.letter;
+          if (typeof d.rsvpLead === "string") next.rsvpLead = d.rsvpLead;
+          if (typeof d.thanks === "string") next.thanks = d.thanks;
+          if (typeof d.city === "string") next.city = d.city;
+          if (Array.isArray(d.events) && d.events.length >= 1) next.events = d.events;
+          if (typeof d.main === "number") next.main = d.main;
+          if (Array.isArray(d.accounts) && d.accounts.length === 2) next.accounts = d.accounts;
+          if (typeof d.guest === "string") setGuest(d.guest);
           setDraftRestored(true);
         }
       }
     } catch { /* ignore */ }
+
+    // A gallery selection changes the design, not the couple's existing events.
+    if (!Number.isInteger(next.main) || !next.events[next.main]) next.main = 0;
+    if (handoff) {
+      const matched = typeof handoff.mau === "string" && handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
+      if (matched) {
+        if (matched.id !== next.theme) next.palette = "";
+        next.theme = matched.id;
+        setHasPresetTheme(true);
+        if (handoff.palette && matched.topics.some((v) => v.id === handoff.palette)) next.palette = handoff.palette;
+      }
+      if (typeof handoff.chu === "string" && handoff.chu.trim()) next.groom = handoff.chu.trim().slice(0, 30);
+      if (typeof handoff.dau === "string" && handoff.dau.trim()) next.bride = handoff.dau.trim().slice(0, 30);
+      if (typeof handoff.guest === "string" && handoff.guest.trim()) setGuest(handoff.guest.trim().slice(0, 40));
+      const day = handoff.ngay;
+      if (typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)
+        && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day)) {
+        const event = next.events[next.main];
+        if (event.date?.slice(0, 10) !== day) {
+          const date = day + (event.date?.slice(10) || "T11:00");
+          next.events[next.main] = { ...event, title: event.title || "Lễ thành hôn", date, lunar: lunarText(date) };
+        }
+      }
+    }
+
+    clearBurst();
+    historyRef.current = [];
+    setCanUndo(false);
+    snapshotRef.current = cloneSnapshot(next);
+    applySnapshotToState(snapshotRef.current);
     setReady(true);
-  }, [catalog]);
+  }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
     const hasInput = Boolean((hasEditorialFields(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
     if (!hasInput) return;
-    const timer = window.setTimeout(() => {
+    let pending = true;
+    function save() {
+      if (!pending) return;
       try {
-        window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts }));
-      } catch { /* ignore */ }
-    }, 600);
-    return () => window.clearTimeout(timer);
-  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts]);
+        window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }));
+        pending = false;
+        setLocalSave("saved");
+      } catch {
+        setLocalSave("failed");
+        return;
+      }
+      // Consume once, only after the local draft is durable. Reload must keep later edits.
+      try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* storage disabled */ }
+      const url = new URL(window.location.href);
+      for (const key of ["mau", "mau-sac", "chu", "dau", "ngay", "guest", "k", "mo"]) url.searchParams.delete(key);
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+    }
+    function onHide() {
+      if (document.hidden) save();
+    }
+    const timer = window.setTimeout(save, 600);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", onHide);
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pagehide", save);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+    stopLocalSave.current = stop;
+    return stop;
+  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
-  function clearDraft() {
-    try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
-    setTheme(themes[0]?.id || ""); setPalette(""); setGroom(""); setBride(""); setGroomFull(""); setBrideFull("");
-    setOrder("groom-first"); setFamilies(blankFamilies()); setVoice(""); setMusic(""); setMusicStart(0); setEffects(true);
-    setChapters({}); setVows(blankVows); setLetter(""); setRsvpLead(""); setThanks(""); setCity("");
-    setEvents([blankEvent()]); setMain(0); setAccounts(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
-    setSlug(""); setSlugTouched(false); setDraftRestored(false);
-  }
+  const selectTheme = useCallback(
+    (id: string) => commitSnapshot((cur) => ({ ...cur, theme: id, palette: "" }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setTheme = useCallback(
+    (id: string) => commitSnapshot((cur) => ({ ...cur, theme: id }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setPalette = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, palette: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const restorePalette = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, palette: v }), { kind: "none" }),
+    [commitSnapshot]
+  );
+
+  const addEvent = useCallback(
+    () =>
+      commitSnapshot(
+        (cur) => (cur.events.length >= 4 ? cur : { ...cur, events: [...cur.events, blankEvent()] }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
+
+  const removeEvent = useCallback(
+    (index: number) =>
+      commitSnapshot((cur) => {
+        if (cur.events.length <= 1 || index < 0 || index >= cur.events.length) return cur;
+        const nextEvents = cur.events.filter((_, j) => j !== index);
+        const nextMain = cur.main === index ? 0 : cur.main > index ? cur.main - 1 : cur.main;
+        return { ...cur, events: nextEvents, main: nextMain };
+      }, { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setMainEvent = useCallback(
+    (index: number) =>
+      commitSnapshot(
+        (cur) => (index < 0 || index >= cur.events.length ? cur : { ...cur, main: index }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
+
+  const setEvents = useCallback(
+    (updater: EventForm[] | ((list: EventForm[]) => EventForm[])) =>
+      commitSnapshot(
+        (cur) => ({ ...cur, events: typeof updater === "function" ? updater(cur.events) : updater }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
+
+  const setMain = useCallback(
+    (updater: number | ((m: number) => number)) =>
+      commitSnapshot(
+        (cur) => ({ ...cur, main: typeof updater === "function" ? updater(cur.main) : updater }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
+
+  const commitInlineField = useCallback(
+    (field: InlineFieldKey, value: string, mainIndex: number) => {
+      commitSnapshot((cur) => {
+        const idx = cur.events[mainIndex] ? mainIndex : 0;
+        if (field === "groom") return { ...cur, groom: value.slice(0, 30) };
+        if (field === "bride") return { ...cur, bride: value.slice(0, 30) };
+        if (field === "eventTitle") {
+          return {
+            ...cur,
+            events: cur.events.map((e, j) => (j === idx ? { ...e, title: value.slice(0, 40) } : e)),
+          };
+        }
+        if (field === "venue") {
+          return {
+            ...cur,
+            events: cur.events.map((e, j) => (j === idx ? { ...e, venue: value.slice(0, 80) } : e)),
+          };
+        }
+        if (field === "address") {
+          return {
+            ...cur,
+            events: cur.events.map((e, j) => (j === idx ? { ...e, address: value.slice(0, 120) } : e)),
+          };
+        }
+        if (field === "rsvpLead") return { ...cur, rsvpLead: value.slice(0, 200) };
+        if (field === "thanks") return { ...cur, thanks: value.slice(0, 200) };
+        if (field === "letter") return { ...cur, letter: value.slice(0, 800) };
+        return cur;
+      }, { kind: "discrete" });
+    },
+    [commitSnapshot]
+  );
+
+  const setVoice = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, voice: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setMusic = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, music: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setMusicStart = useCallback(
+    (v: number) => commitSnapshot((cur) => ({ ...cur, musicStart: v }), { kind: "burst", key: "musicStart" }),
+    [commitSnapshot]
+  );
+
+  const setEffects = useCallback(
+    (v: boolean) => commitSnapshot((cur) => ({ ...cur, effects: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setFxPreset = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, fxPreset: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setRevealStyle = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, revealStyle: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setOrder = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, order: v }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setGroom = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, groom: v }), { kind: "burst", key: "groom" }),
+    [commitSnapshot]
+  );
+
+  const setBride = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, bride: v }), { kind: "burst", key: "bride" }),
+    [commitSnapshot]
+  );
+
+  const setGroomFull = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, groomFull: v }), { kind: "burst", key: "groomFull" }),
+    [commitSnapshot]
+  );
+
+  const setBrideFull = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, brideFull: v }), { kind: "burst", key: "brideFull" }),
+    [commitSnapshot]
+  );
+
+  const setCity = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, city: v }), { kind: "burst", key: "city" }),
+    [commitSnapshot]
+  );
+
+  const setLetter = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, letter: v }), { kind: "burst", key: "letter" }),
+    [commitSnapshot]
+  );
+
+  const setRsvpLead = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, rsvpLead: v }), { kind: "burst", key: "rsvpLead" }),
+    [commitSnapshot]
+  );
+
+  const setThanks = useCallback(
+    (v: string) => commitSnapshot((cur) => ({ ...cur, thanks: v }), { kind: "burst", key: "thanks" }),
+    [commitSnapshot]
+  );
+
+  const setVows = useCallback(
+    (v: VowsCopy) => commitSnapshot((cur) => ({ ...cur, vows: v }), { kind: "burst", key: "vows" }),
+    [commitSnapshot]
+  );
+
+  const setChapters = useCallback(
+    (updater: Record<string, string> | ((c: Record<string, string>) => Record<string, string>)) =>
+      commitSnapshot(
+        (cur) => ({ ...cur, chapters: typeof updater === "function" ? updater(cur.chapters) : updater }),
+        { kind: "burst", key: "chapters" }
+      ),
+    [commitSnapshot]
+  );
+
+  const patchEvent = useCallback(
+    (i: number, patch: Partial<EventForm>) => {
+      const key = `event:${i}:${Object.keys(patch).sort().join(",")}`;
+      commitSnapshot(
+        (cur) => ({ ...cur, events: cur.events.map((e, j) => (j === i ? { ...e, ...patch } : e)) }),
+        { kind: "burst", key }
+      );
+    },
+    [commitSnapshot]
+  );
+
+  const patchDate = useCallback(
+    (i: number, date: string) =>
+      commitSnapshot(
+        (cur) => ({
+          ...cur,
+          events: cur.events.map((e, j) =>
+            j === i
+              ? { ...e, date, lunar: !e.lunar || e.lunar === lunarText(e.date) ? lunarText(date) : e.lunar }
+              : e
+          ),
+        }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
+
+  const patchFamily = useCallback(
+    (i: number, patch: Partial<Family>) => {
+      const key = `family:${i}:${Object.keys(patch).sort().join(",")}`;
+      commitSnapshot(
+        (cur) => ({ ...cur, families: cur.families.map((f, j) => (j === i ? { ...f, ...patch } : f)) }),
+        { kind: "burst", key }
+      );
+    },
+    [commitSnapshot]
+  );
+
+  const patchAccount = useCallback(
+    (i: number, patch: Partial<AccountForm>) => {
+      const keys = Object.keys(patch).sort();
+      const isBankOnly = keys.length === 1 && keys[0] === "bankCode";
+      const mode: HistoryMode = isBankOnly
+        ? { kind: "discrete" }
+        : { kind: "burst", key: `account:${i}:${keys.join(",")}` };
+      commitSnapshot(
+        (cur) => ({ ...cur, accounts: cur.accounts.map((a, j) => (j === i ? { ...a, ...patch } : a)) }),
+        mode
+      );
+    },
+    [commitSnapshot]
+  );
+
+  const setSlug = useCallback(
+    (v: string) =>
+      commitSnapshot(
+        (cur) => ({ ...cur, slug: v, slugTouched: true }),
+        { kind: "burst", key: "slug" }
+      ),
+    [commitSnapshot]
+  );
+
+  const clearDraft = useCallback(() => {
+    stopLocalSave.current();
+    setLocalSave("idle");
+    void clearDraftPhotos();
+    try {
+      window.localStorage.removeItem(DRAFT_KEY);
+      window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
+    } catch { /* ignore */ }
+    const blank = buildInitialSnapshot(defaultThemeId(themes));
+    commitSnapshot(() => blank, { kind: "discrete" });
+    setHasPresetTheme(false);
+    setGuest("");
+    setDraftRestored(false);
+    setNeedsAuthToSave(false);
+    setError("");
+  }, [commitSnapshot, themes]);
+
+  const undo = useCallback((): { applied: boolean; structuralChanged: boolean } => {
+    clearBurst();
+    const { prev, rest } = popHistory(historyRef.current);
+    if (!prev) return { applied: false, structuralChanged: false };
+    const current = snapshotRef.current;
+    historyRef.current = rest;
+    futureRef.current = pushHistory(futureRef.current, current, MAX_UNDO_HISTORY);
+    setCanUndo(rest.length > 0);
+    setCanRedo(futureRef.current.length > 0);
+    snapshotRef.current = prev;
+    applySnapshotToState(prev);
+    return {
+      applied: true,
+      structuralChanged: didStructuralChange(current, prev),
+    };
+  }, [applySnapshotToState, clearBurst]);
+
+  const redo = useCallback((): { applied: boolean; structuralChanged: boolean } => {
+    clearBurst();
+    const { prev: next, rest } = popHistory(futureRef.current);
+    if (!next) return { applied: false, structuralChanged: false };
+    const current = snapshotRef.current;
+    futureRef.current = rest;
+    historyRef.current = pushHistory(historyRef.current, current, MAX_UNDO_HISTORY);
+    setCanUndo(historyRef.current.length > 0);
+    setCanRedo(rest.length > 0);
+    snapshotRef.current = next;
+    applySnapshotToState(next);
+    return {
+      applied: true,
+      structuralChanged: didStructuralChange(current, next),
+    };
+  }, [applySnapshotToState, clearBurst]);
+
+  const commitCouple = useCallback(
+    (nextGroom: string, nextBride: string) =>
+      commitSnapshot(
+        (cur) => ({ ...cur, groom: nextGroom.slice(0, 30), bride: nextBride.slice(0, 30) }),
+        { kind: "discrete" }
+      ),
+    [commitSnapshot]
+  );
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
-    photoSlug: editing || undefined, photoRevision,
+    photoSlug: editing || undefined, photoRevision, guest: guest || undefined,
     theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, photoRevision, guest, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = slugTouched ? slug : slugOf(groom, bride);
-  const patchEvent = (i: number, patch: Partial<EventForm>) => setEvents((list) => list.map((e, j) => (j === i ? { ...e, ...patch } : e)));
-  const patchDate = (i: number, date: string) => setEvents((list) => list.map((e, j) => (j === i ? { ...e, date, lunar: !e.lunar || e.lunar === lunarText(e.date) ? lunarText(date) : e.lunar } : e)));
-  const patchFamily = (i: number, patch: Partial<Family>) => setFamilies((list) => list.map((f, j) => (j === i ? { ...f, ...patch } : f)));
-  const patchAccount = (i: number, patch: Partial<AccountForm>) => setAccounts((list) => list.map((a, j) => (j === i ? { ...a, ...patch } : a)));
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -214,10 +740,25 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
         }),
       });
-      if (response.status === 401) return window.location.replace("/dang-nhap/");
+      if (response.status === 401) {
+        try {
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }));
+          window.sessionStorage.setItem(HANDOFF_STORAGE_KEY, JSON.stringify({ mau: theme, palette, chu: groom.trim(), dau: bride.trim(), ngay: events[main]?.date?.slice(0, 10) || "", guest: guest.trim() }));
+        } catch { /* ignore */ }
+        setNeedsAuthToSave(true);
+        setSaving(false);
+        return;
+      }
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Chưa lưu được, bạn thử lại");
-      try { window.localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+      if (!editing && typeof data.slug === "string" && data.slug) {
+        await flushDraftPhotosToServer(data.slug, theme, palette).catch(() => {});
+      }
+      stopLocalSave.current();
+      try {
+        window.localStorage.removeItem(DRAFT_KEY);
+        window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
+      } catch { /* ignore */ }
       window.location.replace("/quan-ly/");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chưa lưu được, bạn thử lại");
@@ -226,12 +767,16 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
-    editing, themes, ready, theme, setTheme, palette, setPalette, flushPhotos, bumpPhotos: () => setPhotoRevision((v) => v + 1),
-    groom, setGroom, bride, setBride, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
+    editing, themes, ready, theme, setTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    flushPhotos, bumpPhotos: () => setPhotoRevision((v) => v + 1),
+    groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
-    letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity, events, setEvents, main, setMain,
-    patchEvent, patchDate, accounts, patchAccount, address, setSlug: (v: string) => { setSlugTouched(true); setSlug(v); },
-    published, setPublished, accepting, setAccepting, error, saving, clonedFrom, draftRestored, clearDraft, previewPayload, submit,
+    letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
+    events, setEvents, addEvent, removeEvent, main, setMain, setMainEvent,
+    patchEvent, patchDate, accounts, patchAccount, commitInlineField,
+    address, setSlug, published, setPublished, accepting, setAccepting,
+    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave,
+    canUndo, undo, canRedo, redo, previewPayload, submit,
   };
 }
