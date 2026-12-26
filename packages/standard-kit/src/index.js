@@ -219,6 +219,7 @@ import gamSon from '../../themes/gam-son/basic/theme.js';
 import herbier from '../../themes/herbier/basic/theme.js';
 import papercloud from '../../themes/papercloud/basic/theme.js';
 import kappan from '../../themes/kappan/basic/theme.js';
+import omniweb from '../../themes/omniweb/basic/theme.js';
 import chiHong from '../../themes/chi-hong/basic/theme.js';
 import mocBan from '../../themes/moc-ban/basic/theme.js';
 import saoRoi from '../../themes/sao-roi/basic/theme.js';
@@ -228,6 +229,7 @@ for(const [theme,hero,thanks] of [
   [herbier,beach('hero'),beach('thanks')],
   [papercloud,still('thanks'),still('hero')],
   [kappan,sun(3),sun(1)],
+  [omniweb,still('hero'),still('thanks')],
   [chiHong,sun(3),sun(1)],
   [mocBan,still('hero'),still('thanks')],
   [saoRoi,sun(1),sun(3)],
@@ -242,6 +244,7 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
+  if(theme.id==='omniweb')sample.images={...sample.images,bride:still('bride'),groom:still('groom')};
   if(['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'].includes(theme.id)){
     const scroll=['but-nghien','sao-roi','chi-hong'].includes(theme.id);
     sample.images={...sample.images,bride:scroll?sun(5):still('bride'),groom:scroll?sun(4):still('groom'),

@@ -1,10 +1,20 @@
 import {html,br,calendar,countdown,parts,defineTheme,reveal} from '@sayhello/engine';
-import {CARD_VARIANTS,ngayDu,renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from './helpers.js';
+import {CARD_VARIANTS,ngayDu,renderCouplePortraits,renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from './helpers.js';
 import {photoStrip,mountPhotoStrip} from './photo-strip.js';
 
 import {photographs as pictures} from './paper-invitation.js';
 export {pictures};
 
+export function portraits(c,seam,cls){
+  const {hero,thanks}=pictures(c);
+  const seen=new Set([hero,thanks,...c.album]);
+  const people={};
+  for(const role of ['groom','bride']){
+    const src=c.data.images?.[role]?c.img(role):'';
+    if(src&&!seen.has(src)){people[role]=src;seen.add(src);}
+  }
+  return html`${seam()}<h2>Đôi uyên ương</h2>${renderCouplePortraits(c,people,cls)}`;
+}
 export function scenes(mark){
   return {
     invite:{id:'loi-moi',label:'Lời mời',render:c=>html`${mark()}<h2>Trân trọng kính mời<br>${c.guest()}</h2>

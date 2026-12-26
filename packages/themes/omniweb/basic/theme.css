@@ -1,0 +1,64 @@
+@import "../../../standard-kit/src/season-scenes.css";
+:root{
+  --sh-bg:#f7f2ea;--sh-surface:#fffefa;--sh-panel:#fffefa;--sh-muted:#65533e;--sh-ink:#3d2e1e;
+  --sh-soft:#b8860b59;--sh-accent:#795016;--sh-radius:2px;
+  --sh-font-display:"Shippori Mincho",Spectral,Season,serif;--sh-font-body:Spectral,Season,serif
+}
+body{background:#eae2d6}
+.theme-omniweb{overflow-x:clip;background:var(--sh-bg)}
+.sh-scene{position:relative;padding:clamp(54px,12vw,90px) max(6vw,calc((100vw - 750px)/2));line-height:1.85}
+#doi-uyen-uong{min-height:100vh;display:grid;place-items:center;padding:8vw;isolation:isolate;overflow:clip}
+.oj-bg,.oj-bg::after{position:absolute;inset:0}
+.oj-bg{z-index:-1}
+.oj-bg img{display:block;width:100%;height:100%;object-fit:cover}
+.oj-bg::after{content:"";pointer-events:none;background:linear-gradient(#f7f2ea4d,#f7f2ea26 40%,#f7f2ea8c)}
+.oj-title{position:relative;isolation:isolate;font-size:clamp(16px,4vw,22px);padding:20px 0;max-width:100%}
+.oj-title::before{content:"";position:absolute;inset:-12% max(-7vw,-22%);background:radial-gradient(ellipse,#f7f2eae8 10%,#f7f2eab3 48%,transparent 72%);z-index:-1;pointer-events:none}
+.oj-cord{display:block;margin:0 auto min(5vw,30px)}
+.oj-title h1{font-weight:500;font-size:min(9vw,52px);line-height:1.4;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 min(4vw,30px);text-shadow:0 1px 10px #ffffff80;margin:14px auto}
+.oj-title i{font:500 min(5.5vw,32px)/1 "Shippori Mincho",serif;color:#80550e}
+.oj-title span{max-width:100%}
+.oj-kicker{font-size:clamp(13px,4vw,18px);color:#674407;letter-spacing:.2em}
+.oj-flowers{color:#883933;letter-spacing:.32em;font-size:22px;margin-top:14px}
+#loi-moi,#su-kien{background-image:linear-gradient(45deg,transparent 49%,#c7a96a24 50%,transparent 51%),linear-gradient(-45deg,transparent 49%,#c7a96a24 50%,transparent 51%);background-size:40px 40px}
+#doi-minh,#album,#rsvp{background:#fffefa}
+.oj-couple-grid{display:flex;justify-content:center;align-items:center;gap:min(10vw,50px)}
+.oj-portrait{margin:0;max-width:300px}
+.oj-portrait-img{border:3px solid #b8860b;border-radius:50%;overflow:hidden;box-shadow:0 6px 25px #b8860b26;width:min(42vw,190px);aspect-ratio:1;margin:0 auto 18px}
+.oj-portrait-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.oj-portrait-name{margin:8px auto;font-size:25px}
+.oj-kicker,.ss-kicker{color:var(--sh-accent);letter-spacing:.14em}
+#ngay,#cam-on{background:linear-gradient(135deg,#3d2e1e,#5a4530,#2e1e0e);color:#f7f2ea;--sh-muted:#ffedc5}
+#ngay .sh-cal{color:#3d2e1e;background:#fffefa;padding:14px;--sh-muted:#65533e}
+#album{padding-inline:0}
+.oj-window{overflow-x:auto;overscroll-behavior-x:contain}
+.oj-track{width:max-content;display:flex;gap:3vw;padding-right:3vw;margin:auto}
+.oj-track img{width:280px;height:280px;object-fit:cover;border:2px solid #b8860b33}
+.oj-track [data-clone],.oj-toggle{display:none}
+.oj-toggle{background:transparent;color:var(--sh-accent);border:1px solid var(--sh-soft);min-height:44px;margin:16px auto 0;padding:8px 18px;cursor:pointer;font:inherit}
+@media(max-width:749px){
+  .oj-couple-grid{flex-direction:column}
+  .oj-track img{width:55vw;height:55vw}
+  .oj-title h1{font-size:clamp(23px,6.3vw,35px)}
+}
+@keyframes oj-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]){
+    .oj-window:has(.oj-track:not(.oj-paused)){overflow:clip}
+    .oj-track:not(.oj-paused):has([data-clone]){animation:oj-scroll 28s linear infinite}
+    .oj-track:not(.oj-paused) [data-clone],.oj-toggle{display:block}
+    &:has(dialog.sh-xem[open]) .oj-track{animation-play-state:paused!important}
+    @media(hover:hover){.oj-track:hover{animation-play-state:paused!important}}
+    .theme-omniweb .sh-scene:not(#doi-uyen-uong)>:not(.sh-form){transition:opacity 1s,transform 1s}
+    .oj-wait:not(:focus-within){opacity:0;transform:translateY(32px)}
+  }
+}
+
+.ss-ev-time{text-wrap:balance}
+@media(max-width:749px){
+  .oj-bg+.oj-title{margin-top:16svh}
+  .oj-title::before{inset:-12% -9%}
+  .oj-title h1{gap:0 2vw}
+}
+
+@media(max-width:365px){.oj-title h1{flex-direction:column;gap:2px}.oj-title{padding-block:8px}}

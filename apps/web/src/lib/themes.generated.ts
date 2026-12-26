@@ -465,6 +465,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/kappan/",
     preview: "/_e/themes/gio-lanh/images/sunrise/anh3.jpg",
   },
+  "omniweb": {
+    id: "omniweb",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("omniweb") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["omniweb"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/omniweb/",
+    preview: "/_e/standard-kit/assets/hero.webp",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",

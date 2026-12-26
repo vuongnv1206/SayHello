@@ -1,17 +1,7 @@
 import {html,br,reveal} from '@sayhello/engine';
-import {renderCouplePortraits,renderFamilies} from './helpers.js';
-import {pictures} from './season-scenes.js';
+import {renderFamilies} from './helpers.js';
+import {portraits} from './season-scenes.js';
 
-function portraits(c,seam){
-  const {hero,thanks}=pictures(c);
-  const seen=new Set([hero,thanks,...c.album]);
-  const people={};
-  for(const role of ['groom','bride']){
-    const src=c.data.images?.[role]?c.img(role):'';
-    if(src&&!seen.has(src)){people[role]=src;seen.add(src);}
-  }
-  return html`${seam()}<h2>Đôi uyên ương</h2>${renderCouplePortraits(c,people,'gs')}`;
-}
 function lines(value){
   return (value||'').split('\n').map(row=>row.split('|').map(s=>s.trim()).filter(Boolean)).filter(row=>row.length);
 }
@@ -23,7 +13,7 @@ export function redPaperSections(s,seam,closing){
     },render:c=>html`${seam()}<h2>Trân trọng kính mời</h2><p class="gs-script">${c.guest()}</p>
       <p>${br(c.texts.letter||'Đến chung vui cùng chúng mình và hai gia đình trong ngày thành hôn.')}</p>`},
     {id:'gia-dinh',label:'Hai gia đình',when:c=>!!c.families?.length,render:c=>html`${seam()}<h2>Hai gia đình</h2>${renderFamilies(c,'ss')}`},
-    {id:'doi-minh',label:'Đôi uyên ương',render:c=>portraits(c,seam)},
+    {id:'doi-minh',label:'Đôi uyên ương',render:c=>portraits(c,seam,'gs')},
     s.story,s.day,{...s.events,when:c=>c.events.length>0},
     {id:'lich-trinh',label:'Lịch trình',when:c=>!!lines(c.data.program).length,render:c=>html`${seam()}<h2>Lịch trình</h2>
       <ol>${lines(c.data.program).map(([key,...detail])=>html`<li><strong>${key}</strong>${detail.join(' · ')}</li>`)}</ol>`},
