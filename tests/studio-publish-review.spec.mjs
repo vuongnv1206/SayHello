@@ -17,6 +17,7 @@ try {
       Object.defineProperty(navigator, "deviceMemory", { value: 8 });
       if (window === top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({
         theme:"hiyori-b",groom:"Quang",bride:"Như",accepting:true,
+        thanks:"Cảm ơn bạn!\nHẹn gặp lại.",rsvpLead:"Mong nhận được hồi âm.",
         accounts:[{bankCode:"VCB",number:"0000000000",name:"TEST"},{bankCode:"",number:"",name:""}],
         main:1,
         events:[{title:"Lễ cưới",date:"2030-02-13T09:00",venue:"Tư gia",address:"Huế",lunar:""},
@@ -28,6 +29,8 @@ try {
       await route.fulfill({contentType:"text/html",body:`<!doctype html>
       <style>@media (width:${width}px){p{overflow:hidden;width:5px;white-space:nowrap}}</style>
       <body><p>Quang</p>
+      <section data-scene="cam-on"><div style="height:21px;line-height:20px;overflow-y:hidden">Cảm ơn bạn!<br>Hẹn gặp lại.</div></section>
+      <section data-scene="rsvp"><p>Mong nhận được hồi âm.</p></section>
       <div style="background:#fff"><span style="${width===320?"color:#ccc;background:#fff":width===390?"color:rgba(0,0,0,.35);background:rgba(255,255,255,.4)":"color:#222"}">Tư gia</span></div>
       <div style="height:22px;line-height:20px;overflow:hidden">Buổi lễ<br><span>Nhà riêng</span></div>
       <div style="background:linear-gradient(135deg,#111 0%,#222 100%)"><span style="color:${width===1440?"#333":"white"}">Huế</span></div>
@@ -44,6 +47,8 @@ try {
     await note.waitFor();
     assert.match(await note.innerText(),width===1440?/máy tính/:/điện thoại/);
     assert.match(await page.getByText(/Kiểm tra dòng “Nhà riêng”/).innerText(),/điện thoại và máy tính/);
+    assert.match(await page.getByText(/Kiểm tra dòng “Lời cảm ơn”/).innerText(),/điện thoại và máy tính/);
+    assert.match(await page.getByText(/Kiểm tra dòng “Lời mời xác nhận”/).innerText(),width===1440?/máy tính/:/điện thoại/);
     assert.equal(await page.getByText(/Chữ trên nền màu/).count(),1);
     assert.equal(await page.getByText(/cắt khuôn mặt/).count(),width===390?0:1);
     assert.equal(await page.getByText(/che khuôn mặt/).count(),width===1440?1:0);
@@ -95,6 +100,7 @@ try {
     await page.addInitScript(theme=>{
       if (window===top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({
         theme,groom:"Quang",bride:"Như",accepting:true,main:0,
+        thanks:"Cảm ơn bạn!\nHẹn gặp lại.",rsvpLead:"Mong nhận được hồi âm.",
         events:[{title:"Tiệc cưới",date:"2030-02-14T18:30",venue:"Nhà riêng",address:"Huế",lunar:""}],
       }));
     },theme);
