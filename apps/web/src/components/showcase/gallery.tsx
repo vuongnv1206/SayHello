@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { useNames } from "./names-context";
 import { GalleryFilters } from "./gallery-filters";
 import { ThemeCard } from "./theme-card";
-import { CompareDialog } from "./compare-dialog";
+import { CompareDialog, type Comparison, comparisonName } from "./compare-dialog";
 import type { ColorTone, GalleryItem, WeddingStyle } from "./gallery-types";
 
 export { HANDOFF_STORAGE_KEY, type ColorTone, type GalleryItem, type WeddingStyle } from "./gallery-types";
@@ -22,7 +22,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [showAll, setShowAll] = useState(false);
   const [announceMode, setAnnounceMode] = useState(false);
   const [search, setSearch] = useState("");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<Comparison[]>([]);
   const [comparing, setComparing] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
@@ -66,20 +66,14 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
     document.getElementById("mau")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const togglePick = (id: string) => {
+  const togglePick = (design: Comparison) => {
     setPicked((current) => {
-      if (current.includes(id)) return current.filter((x) => x !== id);
-      if (current.length >= 2) return [current[1], id];
-      return [...current, id];
+      if (current.some(x => x.key === design.key)) return current.filter(x => x.key !== design.key);
+      return [...current.slice(-1), design];
     });
   };
 
-  const comparePair = useMemo<[GalleryItem, GalleryItem] | null>(() => {
-    if (picked.length !== 2) return null;
-    const a = themes.find((t) => t.id === picked[0]);
-    const b = themes.find((t) => t.id === picked[1]);
-    return a && b ? [a, b] : null;
-  }, [picked, themes]);
+  const comparePair: [Comparison, Comparison] | null = picked.length === 2 ? [picked[0], picked[1]] : null;
 
   const hasActiveFilter = Boolean(search.trim() || collection !== "all" || style !== "all" || tone !== "all");
 
@@ -144,10 +138,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             names={names}
             activeGuest={activeGuest}
             announceMode={announceMode}
-            isPicked={picked.includes(entry.id)}
+            isPicked={picked.some(x => x.key === favoriteId(entry.id, activeVariants[entry.id] || ""))}
             savedOnly={savedOnly}
             activeVariant={activeVariants[entry.id] || ""}
-            onTogglePick={() => togglePick(entry.id)}
+            onTogglePick={() => {
+              const variant = activeVariants[entry.id] || "";
+              togglePick({ key: favoriteId(entry.id, variant), item: themes.find(t => t.id === entry.id) || entry, variant });
+            }}
             onSelectVariant={(variantId) =>
               setSelectedVariants((prev) => ({
                 ...prev,
@@ -199,9 +196,9 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       )}
 
       {picked.length > 0 && (
-        <div role="region" aria-label="Thanh so sánh mẫu" className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-full border border-accent/40 bg-elevated px-5 py-2.5 text-[14px] text-ink shadow-2xl">
+        <div role="region" aria-label="Thanh so sánh mẫu" className="fixed bottom-4 left-1/2 z-40 flex w-[min(94vw,560px)] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-elevated px-5 py-2.5 text-[14px] text-ink shadow-2xl">
           <span className="text-ink-muted">
-            So sánh: <strong className="font-semibold text-ink">{picked.map((id) => themes.find((t) => t.id === id)?.name || id).join(" & ")}</strong> ({picked.length}/2)
+            So sánh: <strong className="font-semibold text-ink">{picked.map(comparisonName).join(" & ")}</strong> ({picked.length}/2)
           </span>
           <div className="flex items-center gap-2">
             <button type="button" disabled={!comparePair} onClick={() => setComparing(true)} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full bg-accent px-4 text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45">
@@ -220,7 +217,6 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
           announce={announceMode}
           names={names}
           activeGuest={activeGuest}
-          selectedVariants={activeVariants}
           onClose={() => setComparing(false)}
         />
       )}

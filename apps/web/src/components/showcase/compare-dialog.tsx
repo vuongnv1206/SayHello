@@ -1,100 +1,147 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { demoHrefFor, previewUrl, type TryNamesState } from "./names-context";
-import { Phone } from "./phone-preview";
-import { buildCreateHref, COLLECTION_LABELS, saveHandoff, type GalleryItem } from "./gallery-types";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-export function CompareDialog({
-  pair,
-  announce,
-  names,
-  activeGuest,
-  selectedVariants = {},
-  onClose,
-}: {
-  pair: [GalleryItem, GalleryItem];
-  announce: boolean;
-  names: TryNamesState;
-  activeGuest: string;
-  selectedVariants?: Record<string, string>;
-  onClose: () => void;
+import { FavoriteHeart } from "../design-favorites";
+import { previewUrl, type TryNamesState } from "./names-context";
+import { buildCreateHref, saveHandoff, type GalleryItem } from "./gallery-types";
+
+export type Comparison = { key: string; item: GalleryItem; variant: string };
+export function comparisonName({ item, variant }: Comparison) {
+  const name = item.variants.find(v => v.id === variant)?.name;
+  return item.name + (name ? " · " + name : item.variants.length ? " · Mặc định" : "");
+}
+
+const mobileQuery = "(width < 48rem)";
+function listenWidth(notify: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+
+const parts = [
+  ["cover", "Bìa"], ["when", "Lịch lễ"], ["where", "Địa điểm"],
+  ["story", "Câu chuyện"], ["album", "Album"], ["rsvp", "Hồi âm"],
+] as const;
+type Part = typeof parts[number][0];
+type Runtime = {
+  open: () => void;
+  opened: boolean;
+  theme: { scenes: { id: string; provides: string[] }[] };
+};
+
+function runtime(frame: HTMLIFrameElement) {
+  return (frame.contentWindow as (Window & { __sayhello?: Runtime }) | null)?.__sayhello;
+}
+
+function locate(frame: HTMLIFrameElement, part: Part) {
+  const doc = frame.contentDocument;
+  const scenes = runtime(frame)?.theme.scenes || [];
+  const candidates = scenes.filter(s => s.provides.includes(part) && doc?.getElementById(s.id));
+  const match = (part === "where" && candidates.find(s => s.provides.includes("map"))) || candidates[0];
+  return match && doc?.getElementById(match.id);
+}
+
+const pill = "min-h-11 shrink-0 cursor-pointer rounded-full px-3 text-[14px] text-ink-muted hover:bg-subtle aria-pressed:bg-accent-soft aria-pressed:text-accent";
+
+function ComparisonPanel({ design, url, part, active, jump, names, guest }: {
+  design: Comparison; url: string; part: Part; active: boolean; jump: number; names: TryNamesState; guest: string;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState(0);
+  const [missing, setMissing] = useState(false);
+  const { item, variant } = design;
+  const label = comparisonName(design);
   useEffect(() => {
-    ref.current?.showModal();
-  }, []);
+    const frame = ref.current;
+    if (!frame || !loaded || part === "cover") return;
+    let attempts = 0;
+    let timer = 0;
+    function move(el: HTMLIFrameElement) {
+      const ctx = runtime(el);
+      if (!ctx && attempts++ < 80) {
+        timer = window.setTimeout(() => move(el), 80);
+        return;
+      }
+      const target = locate(el, part);
+      setMissing(!target);
+      if (!ctx || !target) return;
+      if (!ctx.opened) ctx.open();
+      const gate = el.contentDocument?.querySelector<HTMLElement>(".sh-gate");
+      if (gate) gate.hidden = true;
+      el.contentWindow?.scrollTo({ top: target.getBoundingClientRect().top + (el.contentWindow.scrollY || 0), behavior: "instant" });
+    }
+    timer = window.setTimeout(() => move(frame), 0);
+    return () => window.clearTimeout(timer);
+  }, [loaded, part, jump]);
 
   return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      aria-labelledby="h-so-sanh"
-      className="m-auto max-h-[92vh] w-[min(96vw,880px)] overflow-y-auto rounded-[16px] border border-line-strong bg-elevated p-5 text-ink shadow-2xl backdrop:bg-black/70 sm:p-8"
-    >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-        <div>
-          <p className="text-[13px] font-medium text-accent">So sánh trực tiếp · Khách «{activeGuest}»</p>
-          <h2 id="h-so-sanh" className="mt-0.5 font-[family-name:var(--font-serif)] text-[30px] leading-tight text-ink">
-            {pair[0].name} &amp; {pair[1].name}
-          </h2>
-        </div>
-        <button
-          type="button"
-          onClick={() => ref.current?.close()}
-          className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-line-strong px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-        >
-          Đóng
-        </button>
+    <section aria-label={label} style={{ visibility: active ? "visible" : "hidden" }} className="col-start-1 row-start-1 flex min-w-0 flex-col items-center md:col-auto md:row-auto">
+      <div className="hidden w-full items-center justify-between gap-2 md:flex">
+        <h3 className="truncate font-medium">{label}</h3>
+        <FavoriteHeart theme={item.id} variant={variant} name={label} />
       </div>
+      <div className="relative w-full max-w-[390px] overflow-hidden rounded-xl border border-line bg-subtle">
+        <iframe ref={ref} title={label} src={url} allow="autoplay 'none'"
+          className="block h-[min(59dvh,740px)] w-full border-0 md:h-[min(62dvh,740px)]"
+          onLoad={e => {
+            const doc = e.currentTarget.contentDocument;
+            doc?.querySelectorAll("audio,video").forEach(media => { (media as HTMLMediaElement).muted = true; });
+            doc?.querySelector("[data-sh=music]")?.remove();
+            setLoaded(n => n + 1);
+          }} />
+        {missing && part !== "cover" && <p role="status" className="absolute inset-0 grid place-items-center bg-subtle p-6 text-center text-base">
+          Mẫu này không có phần {parts.find(p => p[0] === part)?.[1]} riêng.
+        </p>}
+      </div>
+      <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2">
+        <a href={buildCreateHref(item.id, names, variant, guest) + (variant ? "" : "&mau-sac=")}
+          onClick={() => saveHandoff(item.id, names, variant, guest)}
+          className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-accent-ink">Dùng mẫu này</a>
+        <a href={url} className="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Xem đầy đủ</a>
+        <span className="md:hidden"><FavoriteHeart theme={item.id} variant={variant} name={label} /></span>
+      </div>
+    </section>
+  );
+}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {pair.map((item) => {
-          const activeVariant = selectedVariants[item.id] || "";
-          return (
-          <div key={item.id} className="flex flex-col items-center rounded-[12px] border border-line bg-subtle/45 p-5">
-            <Phone id={item.id} name={item.name} poster={item.poster} announce={announce && item.hasAnnounce} variant={activeVariant} />
-            <div className="mt-5 flex items-center gap-2">
-              <h3 className="font-[family-name:var(--font-serif)] text-[28px] font-medium leading-tight text-ink">{item.name}</h3>
-              <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 text-[13px] font-medium text-accent">
-                {COLLECTION_LABELS[item.collection]}
-              </span>
-            </div>
-            {item.verbLabel && <p className="mt-1 text-[13px] font-medium text-ink-muted">{item.verbLabel}</p>}
-            <p className="mt-2 text-center text-[14px] leading-relaxed text-ink-muted">{item.tagline}</p>
-            {item.variants.length > 0 && (
-              <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label={`Bảng màu của ${item.name}`}>
-                {item.variants.map((v) => (
-                  <li key={v.id}>
-                    <a
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3 text-[13px] text-ink transition-colors hover:border-accent"
-                      href={demoHrefFor(item.id, activeGuest, v.id)}
-                    >
-                      <span aria-hidden="true" className="h-3 w-3 rounded-full border border-line-strong" style={{ background: v.swatch[0] || "#f7f2e9" }} />
-                      {v.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-              <a
-                href={buildCreateHref(item.id, names, activeVariant, activeGuest)}
-                onClick={() => saveHandoff(item.id, names, activeVariant, activeGuest)}
-                className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
-              >
-                Dùng mẫu này
-              </a>
-              <a
-                href={previewUrl(item.id, names, announce && item.hasAnnounce, activeVariant, activeGuest)}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-elevated px-4 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                Mở toàn màn hình
-              </a>
-            </div>
-          </div>
-          );
-        })}
+export function CompareDialog({ pair, announce, names, activeGuest, onClose }: {
+  pair: [Comparison, Comparison]; announce: boolean; names: TryNamesState; activeGuest: string; onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [part, setPart] = useState<Part>("cover");
+  const mobile = useSyncExternalStore(listenWidth, () => window.matchMedia(mobileQuery).matches, () => false);
+  const [side, setSide] = useState(0);
+  const [jump, setJump] = useState(0);
+  const [replay, setReplay] = useState(0);
+  useEffect(() => { ref.current?.showModal(); }, []);
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="h-so-sanh"
+      className="m-auto max-h-[96dvh] w-[min(98vw,864px)] overflow-y-auto rounded-2xl border border-line bg-elevated p-2 text-ink shadow-2xl backdrop:bg-black/70 md:p-5">
+      <div className="flex items-center justify-between px-2">
+        <h2 id="h-so-sanh" className="text-lg font-semibold">So sánh trực tiếp</h2>
+        <button type="button" onClick={() => ref.current?.close()} className={pill}>Đóng</button>
+      </div>
+      <div role="group" aria-label="Phần thiệp" className="flex gap-1 overflow-x-auto pb-1">
+        {parts.map(([key, label]) => <button key={key} type="button" className={pill} aria-pressed={part === key}
+          onClick={() => {
+            if (key === "cover") setReplay(n => n + 1);
+            setJump(n => n + 1);
+            setPart(key);
+          }}>{label}</button>)}
+      </div>
+      <div className="mb-2 grid grid-cols-2 gap-1 md:hidden">
+        {pair.map((design, i) => <button key={design.key} type="button" aria-pressed={side === i}
+          className={pill + " rounded-lg px-1 text-[13px]"} onClick={() => setSide(i)}>
+          {i ? "B" : "A"} · {comparisonName(design)}
+        </button>)}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
+        {pair.map((design, i) => (
+          <ComparisonPanel key={design.key + replay} design={design} active={!mobile || side === i} part={part} jump={jump}
+            names={names} guest={activeGuest}
+            url={previewUrl(design.item.id, names, announce && design.item.hasAnnounce, design.variant, activeGuest)} />
+        ))}
       </div>
     </dialog>
   );

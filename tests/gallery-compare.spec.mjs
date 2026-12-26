@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const origin = process.env.WEB_URL || "http://localhost:3000";
+const browser = await chromium.launch();
+try {
+  for (const width of [320, 390, 1440]) {
+    const mobile = width < 768;
+    const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 900 }, isMobile: mobile, hasTouch: mobile });
+    page.setDefaultTimeout(18000);
+    await page.goto(origin + "/#mau", { waitUntil: "domcontentloaded" });
+    const search = page.getByLabel("Tìm mẫu thiệp", { exact: true });
+    const button = (root, name) => root.getByRole("button", { name, exact: true });
+    async function pick(name, variant) {
+      await search.fill(name);
+      const card = page.locator("article").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      if (variant) await button(card, variant).click();
+      await button(card, "+ So sánh").click();
+    }
+    await pick("Hiyori B", "Xanh xô thơm");
+    const same = width !== 390;
+    await pick(same ? "Hiyori B" : "Stitch", same ? "Lam khói" : "Chỉ son");
+    await button(page, "So sánh ngay").click();
+    const dialog = page.getByRole("dialog", { name: "So sánh trực tiếp" });
+    await dialog.waitFor();
+    const frames = dialog.locator("iframe");
+    assert.equal(await frames.count(), 2);
+    assert.match(await frames.first().getAttribute("src"), /hiyori-b\/sage/);
+    assert.match(await frames.last().getAttribute("src"), same ? /hiyori-b\/blue/ : /stitch\/linen/);
+    assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    const positions = async ids => page.waitForFunction(ids => [...document.querySelectorAll("dialog iframe")].every((frame, i) => {
+      const doc = frame.contentDocument;
+      const rect = doc?.getElementById(ids[i])?.getBoundingClientRect();
+      return doc?.documentElement?.classList.contains("sh-open") && rect && rect.top < 100 && rect.bottom > 0;
+    }), ids);
+    await button(dialog, "Album").click();
+    await positions(["album", "album"]);
+    if (mobile) {
+      assert.equal(await frames.first().isVisible(), true);
+      await dialog.getByRole("button", {name: /^B ·/}).click();
+      await frames.first().waitFor({state: "hidden"});
+      assert.equal(await frames.last().isVisible(), true);
+      await positions(["album", "album"]);
+    } else assert.ok(await frames.evaluateAll(fs => fs[0].getBoundingClientRect().right <= fs[1].getBoundingClientRect().left));
+    await button(dialog, "Địa điểm").click();
+    await positions(["dia-diem", same ? "dia-diem" : "lich"]);
+    for (const [label, id] of [["Lịch lễ", "lich"], ["Câu chuyện", "chuyen"], ["Hồi âm", "rsvp"]]) {
+      await button(dialog, label).click();
+      await positions([id, id]);
+    }
+    await button(dialog, "Bìa").click();
+    await page.waitForFunction(() => [...document.querySelectorAll("dialog iframe")].every(frame => frame.contentDocument?.documentElement?.classList.contains("sh-locked")));
+    const href = await dialog.getByRole("link", {name:"Dùng mẫu này"}).last().getAttribute("href");
+    assert.match(href, same ? /mau-sac=blue/ : /mau-sac=linen/);
+    await button(dialog, "Đóng").click();
+    await page.locator("dialog iframe").first().waitFor({state: "detached"});
+    if (!mobile) {
+      await pick("Phong Thư");
+      await button(page, "So sánh ngay").click();
+      await button(dialog, "Câu chuyện").click();
+      await dialog.getByRole("status").filter({hasText: "không có phần Câu chuyện"}).waitFor();
+      await button(dialog, "Album").click();
+      await positions(["album", "album"]);
+      await dialog.getByRole("status").waitFor({ state: "hidden" });
+    }
+    console.log("PASS", width, same ? "two cases" : "two themes", "six sections and handoff");
+    await page.close();
+  }
+} finally { await browser.close(); }

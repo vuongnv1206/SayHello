@@ -44,7 +44,7 @@ export const hasNames = (n: TryNamesState) => Boolean(n.chu.trim() || n.dau.trim
 export function demoHrefFor(id: string, guestName = DEFAULT_GUEST, variant = "", announce = false) {
   const k = guestName.trim() || DEFAULT_GUEST;
   const qs = `?k=${encodeURIComponent(k)}`;
-  if (announce) return `/demo/${id}/bao-hy/${qs}`;
+  if (announce) return `/demo/${id}/bao-hy/${qs}${variant ? "&topic=" + encodeURIComponent(variant) : ""}`;
   if (variant) return `/demo/${id}/${encodeURIComponent(variant)}/${qs}`;
   return `/demo/${id}/${qs}`;
 }
@@ -57,7 +57,7 @@ export function previewUrl(
   guestName = DEFAULT_GUEST
 ) {
   const k = guestName.trim() || DEFAULT_GUEST;
-  if (announce) return `/demo/${id}/bao-hy/?k=${encodeURIComponent(k)}`;
+  if (announce) return demoHrefFor(id, k, variant, true);
   if (!hasNames(names)) {
     return demoHrefFor(id, k, variant, false);
   }
