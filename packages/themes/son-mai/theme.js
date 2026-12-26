@@ -616,7 +616,7 @@ export default defineTheme({
           return html`
           <article class="khay sm-r"${vao(i % 2 ? 'xoay-phai' : 'xoay-trai', i)}>
             ${a.who ? html`<h3>${a.who}</h3>` : ''}
-            ${qr ? html`<span class="o-qr"><img class="qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" loading="lazy" width="168" height="168"></span>` : ''}
+            ${qr ? html`<details class="sh-gift-fold"><summary>Xem mã QR</summary><div data-qr-panel><span class="o-qr"><img class="qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name || a.who}" loading="lazy" width="168" height="168"></span><p role="status" hidden>Chưa tải được mã QR.</p></div></details>` : ''}
             ${a.bank ? html`<p>${a.bank}</p>` : ''}
             ${a.number ? html`<p class="stk">${a.number}</p>` : ''}
             ${a.name ? html`<p class="ten-tk">${a.name}</p>` : ''}

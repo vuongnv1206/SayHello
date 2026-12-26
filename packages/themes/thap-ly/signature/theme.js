@@ -210,7 +210,7 @@ export default defineTheme({
     scene('mung-cuoi',c=>html`<div class="gifts">${fan()}<h2>Mừng cưới</h2>
       ${c.accounts.map(a=>html`<details name="gift"><summary><b>${(a.who==='Cô dâu'?c.names.bride:a.who==='Chú rể'?c.names.groom:a.name||a.who||a.bank||'').trim().split(/\s+/).at(-1).slice(0,1)}</b>${a.who||a.name||a.bank}</summary>
         <div><strong>${a.name}</strong><p>${a.bank} · ${a.number}</p>
-        ${qrUrl(a)?html`<img loading="lazy" src="${qrUrl(a)}" alt="Mã QR mừng cưới" width="174" height="174">`:''}
+        ${qrUrl(a)?html`<img data-sh="qr" loading="lazy" src="${qrUrl(a)}" alt="Mã QR mừng cưới" width="174" height="174">`:''}
         ${a.number?html`<button data-sh="copy" data-copy="${a.number}">Chép số tài khoản</button>`:''}</div></details>`)}
       </div>`,['gift'],c=>c.has('gift')),
     scene('loi-chuc',c=>html`<div class="book"><small>Gửi ${c.names.pair}</small>${fan()}

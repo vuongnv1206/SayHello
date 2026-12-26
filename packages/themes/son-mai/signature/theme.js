@@ -56,7 +56,7 @@ const [reply, gift, wishes] = [
     <h2>Mừng cưới</h2>
     ${ctx.accounts.map(a => html`<details><summary>${a.who || a.name || a.bank}</summary>
       <p>${[a.bank, a.number].filter(Boolean).join(' · ')}</p><p>${a.name}</p>
-      ${photo(qrUrl(a), 'Mã QR mừng cưới')}
+      ${qrUrl(a) ? html`<img data-sh="qr" src="${qrUrl(a)}" alt="Mã QR mừng cưới" loading="lazy">` : ''}
       ${a.number ? html`<button type="button" data-sh="copy" data-copy="${a.number}">Chép số tài khoản</button>` : ''}</details>`)}`, ['gift'], ctx => ctx.has('gift')),
   scene('loi-chuc', ctx => html`<h2>Sổ lời chúc</h2>${wishForm(ctx)}${wishList(ctx)}`, ['guestbook']),
 ];

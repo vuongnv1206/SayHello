@@ -51,7 +51,7 @@ function giftsAtNight(c){
           <span>${who}</span><small>Thông tin mừng cưới</small></summary>
         <div class="bank"><strong>${a.name}</strong>
           <p>${a.bank}</p><b>${a.number}</b>
-          ${qr?html`<img src="${qr}" loading="lazy" width="180" height="180" alt="Mã QR của ${who}">`:''}
+          ${qr?html`<img data-sh="qr" src="${qr}" loading="lazy" width="180" height="180" alt="Mã QR của ${who}">`:''}
           ${a.number?html`<button type="button" data-sh="copy" data-copy="${a.number}">Chép số tài khoản</button>`:''}
         </div></details>`;
     })}</div></div>`;

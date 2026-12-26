@@ -545,7 +545,7 @@ export default defineTheme({
             return html`
             <article class="tk troi ${i % 2 ? 'x-phai' : 'x-trai'}">
               ${a.who ? html`<h3>${a.who}</h3>` : ''}
-              ${qr ? html`<img class="qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name}" loading="lazy" width="200" height="200">` : ''}
+              ${qr ? html`<details class="sh-gift-fold"><summary>Xem mã QR</summary><div data-qr-panel><img class="qr" data-sh="qr" src="${qr}" alt="Mã QR chuyển khoản tới ${a.name}" loading="lazy" width="200" height="200"><p role="status" hidden>Chưa tải được mã QR.</p></div></details>` : ''}
               ${a.bank ? html`<p>${a.bank}</p>` : ''}
               ${a.number ? html`<p class="so-tk">${a.number}</p>` : ''}
               ${a.name ? html`<p class="chu-tk">${a.name}</p>` : ''}

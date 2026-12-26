@@ -120,14 +120,54 @@ export function bindServices(root, ctx) {
   }
 
   // Keep bank details and copying usable even when an external QR image fails.
-  root.querySelectorAll('[data-qr-panel]').forEach(panel => {
-    const img = panel.querySelector('img[data-sh=qr]');
-    const note = panel.querySelector('[role=status]');
+  root.querySelectorAll('img[data-sh=qr]').forEach(img => {
+    const panel = img.closest('[data-qr-panel]');
+    const note = panel?.querySelector('[role=status]') || document.createElement('p');
+    const save = document.createElement('a');
+    save.className = 'sh-qr-save';
+    save.textContent = 'Tải mã QR';
+    save.href = img.src;
+    save.target = '_blank';
+    save.rel = 'noopener noreferrer';
+    const anchor = img.closest('.o-qr') || img;
+    anchor.after(save);
+    if (!note.parentNode) {
+      note.setAttribute('role','status');
+      note.textContent = 'Chưa tải được mã QR.';
+      save.after(note);
+    }
     const update = () => {
       const failed = img.complete && !img.naturalWidth;
       img.hidden = failed;
+      save.hidden = !img.complete || !img.naturalWidth;
       note.hidden = !failed;
     };
+    // Preserve the exact displayed payload, including the personalized transfer note.
+    save.addEventListener('click', async event => {
+      if (save.dataset.manual) return;
+      event.preventDefault();
+      if (save.hasAttribute('aria-busy')) return;
+      save.setAttribute('aria-busy','true');
+      const src = img.currentSrc || img.src;
+      try {
+        const response = await fetch(src,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+        const blob = await response.blob();
+        const ext = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[blob.type];
+        if (!response.ok || !ext) throw Error();
+        const link = document.createElement('a');
+        link.download = 'mung-cuoi.' + ext;
+        link.href = URL.createObjectURL(blob);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href),30000);
+      } catch {
+        save.dataset.manual = '1';
+        save.textContent = 'Mở ảnh QR để lưu';
+      } finally {
+        save.removeAttribute('aria-busy');
+      }
+    });
     img.addEventListener('error', update);
     img.addEventListener('load', update);
     update();
