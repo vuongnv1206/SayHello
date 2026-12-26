@@ -124,6 +124,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [pendingSlug, setPendingSlug] = useState("");
   const [saveProgress, setSaveProgress] = useState("");
   const [published, setPublished] = useState(true);
+  const [guestbook, setGuestbook] = useState(false);
   const [accepting, setAccepting] = useState(true);
   const [error, setError] = useState("");
   const [needsAuthToSave, setNeedsAuthToSave] = useState(false);
@@ -258,6 +259,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           setHasPresetTheme(true);
           next.palette = item.palette;
           setPublished(item.published);
+          setGuestbook(item.content.guestbook === true);
           setAccepting(item.accepting !== false);
           next.sectionLayout = item.content.sectionLayout;
           next.groom = item.content.groom?.short || "";
@@ -398,6 +400,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           if (typeof d.guest === "string") setGuest(d.guest);
           if (typeof d.pendingSlug === "string" && /^[a-z0-9-]{3,64}$/.test(d.pendingSlug)) setPendingSlug(d.pendingSlug);
           if (typeof d.published === "boolean") setPublished(d.published);
+          setGuestbook(d.guestbook === true);
           if (typeof d.accepting === "boolean") setAccepting(d.accepting);
           if (typeof d.slug === "string" && d.slugTouched) {
             next.slug = d.slug;
@@ -440,7 +443,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, guestbook, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, guestbook, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -787,6 +790,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     } catch { /* ignore */ }
     const blank = buildInitialSnapshot(defaultThemeId(themes));
     commitSnapshot(() => blank, { kind: "discrete" });
+    setGuestbook(false);
     setPendingSlug("");
     setHasPresetTheme(false);
     setGuest("");
@@ -846,11 +850,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   },[accounts]);
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
-    photoSlug: editing || undefined, photoRevision, defaultMusic, guest: guest || undefined, accepting,
+    photoSlug: editing || undefined, photoRevision, defaultMusic, guest: guest || undefined, guestbook, accepting,
     theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video: videoSource(video) ? video : "", videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: giftAccounts,
-  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, giftAccounts]);
+  }), [editing, defaultMusic, photoRevision, guest, guestbook, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, giftAccounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -868,7 +872,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (!editing && !clonedFrom) await finishImport(setSaveProgress);
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
-        slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
+        slug: address, theme, palette, published, guestbook, accepting, groom, bride, city, events, main,
         groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
@@ -960,7 +964,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
-    pendingSlug, saveProgress, address, setSlug, published, setPublished, accepting, setAccepting,
+    pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };

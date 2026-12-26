@@ -116,7 +116,8 @@ test('khách gửi lại thì cập nhật, không thêm dòng và không lặp 
   assert.equal(await rsvp({ p_wish: 'Trăm năm hạnh phúc' }), 'ok');
   assert.equal(await rsvp({ p_attending: false, p_guests: 0, p_wish: 'Trăm năm hạnh phúc' }), 'ok');
   assert.deepEqual(await rows('select name, attending, guests from public.rsvps'), [{ name: 'Chị Lan', attending: false, guests: 0 }]);
-  assert.deepEqual(await list('cua-toi'), [{ name: 'Chị Lan', message: 'Trăm năm hạnh phúc', keepsake: null }]);
+  assert.deepEqual(await list('cua-toi'), []);
+  assert.deepEqual(await rows('select name,message,hidden,consent from public.wishes'), [{name:'Chị Lan',message:'Trăm năm hạnh phúc',hidden:true,consent:false}]);
 });
 
 test('thiệp không tồn tại hoặc đã đóng', async () => {
@@ -204,7 +205,8 @@ test('thiệp chưa công khai không lộ cho khách; sửa và công khai thì
   assert.equal(await wish('minh-truc', 'A', 'Chưa mở'), 'closed');
   assert.equal(await call('update_invitation', { p_owner: A, p_slug: 'minh-truc', p_theme: 'thap-ly', p_palette: 'x', p_content: { groom: { short: 'Mới' } }, p_published: true }), 'ok');
   assert.deepEqual(await call('get_public_invitation', { p_slug: 'minh-truc' }), { slug: 'minh-truc', theme: 'thap-ly', palette: 'x', content: { groom: { short: 'Mới' } }, accepting: true });
-  assert.equal(await wish('minh-truc', 'A', 'Đã mở'), 'ok');
+  await db.exec(`update public.invitations set content=content||'{"guestbook":true}' where slug='minh-truc'`);
+  assert.equal(await call('send_wish',{p_slug:'minh-truc',p_name:'A',p_message:'Đã mở',p_consent:true}),'ok');
   assert.equal(await call('get_public_invitation', { p_slug: 'cua-toi' }), null); // thiệp cũ không có mẫu
   const mine = await call('list_my_invitations', { p_owner: A });
   assert.equal(mine.find(i => i.slug === 'minh-truc').wish_count, 1);
@@ -248,7 +250,7 @@ test('thiệp đầy mọi ô qua được kiểm tra thì database cũng nhận
 // ---- Chủ thiệp xem khách ----
 test('chủ thiệp xem hồi âm và lời chúc (kể cả lời ẩn) của đúng thiệp mình', async () => {
   const own = await call('list_guests', { p_owner: A, p_slug: 'minh-truc' });
-  assert.deepEqual(own.wishes.map(w => [w.name, w.message, w.hidden]), [['A', 'Đã mở', false]]);
+  assert.deepEqual(own.wishes.map(w => [w.name, w.message, w.hidden]), [['A', 'Đã mở', true]]);
   assert.deepEqual(own.rsvps, []);
   const rsvpSent = await callAsServer(db, 'submit_rsvp', { p_slug: 'minh-truc', p_guest_key: 'g1', p_name: 'Cô Hoa', p_attending: true, p_guests: 3, p_side: 'Nhà gái', p_events: 'Tiệc cưới', p_note: 'Ăn chay', p_wish: '' });
   assert.equal(rsvpSent, 'ok');
@@ -268,6 +270,8 @@ test('ẩn và hiện lời chúc: chỉ chủ thiệp, lời ẩn biến khỏi
   assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'thiep-b-1', p_wish_id: id, p_hidden: true }), 'not_found');
   assert.equal(await call('set_wish_hidden', { p_owner: null, p_slug: 'minh-truc', p_wish_id: id, p_hidden: true }), 'not_found');
   assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: 999999, p_hidden: true }), 'not_found');
+  assert.deepEqual(await list('minh-truc'), []);
+  assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: id, p_hidden: false }), 'ok');
   assert.equal((await list('minh-truc')).length, 1);
   assert.equal(await call('set_wish_hidden', { p_owner: A, p_slug: 'minh-truc', p_wish_id: id, p_hidden: true }), 'ok');
   assert.deepEqual(await list('minh-truc'), []);

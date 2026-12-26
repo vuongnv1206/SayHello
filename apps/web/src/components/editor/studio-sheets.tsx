@@ -392,6 +392,8 @@ export type StudioSheetsProps = {
   onSlug: (v: string) => void;
   published: boolean;
   onPublished: (v: boolean) => void;
+  guestbook: boolean;
+  onGuestbook: (v: boolean) => void;
   accepting: boolean;
   onAccepting: (v: boolean) => void;
   effects: boolean;
@@ -458,6 +460,7 @@ export function StudioSheets({
   published,
   onPublished,
   accepting,
+  onGuestbook, guestbook,
   onAccepting,
   effects,
   onEffects,
@@ -866,6 +869,8 @@ export function StudioSheets({
                 </div>
               </div>
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
+              <Toggle title="Sổ lưu bút công khai" note="Chỉ hiện lời chúc khách đồng ý chia sẻ và bạn đã duyệt trong Quản lý."
+                checked={guestbook} onChange={onGuestbook} />
               <Toggle title="Nhận hồi âm và lời chúc" note="Tắt khi đã chốt số bàn tiệc." checked={accepting} onChange={onAccepting} />
 
               </div>

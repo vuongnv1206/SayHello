@@ -63,12 +63,16 @@ export function bindServices(root, ctx) {
       form,
       fd => ({
         type: 'wish',
+        consent: ctx.data.guestbook === true && fd.get('consent') === 'yes',
         name: String(fd.get('name') || '').trim(),
         message: String(fd.get('message') || '').trim(),
       }),
       x => {
         form.elements.message.value = '';
         form.reset();
+        if (ctx.data.apiUrl || ctx.data.simulate) {
+          return x.consent ? 'Đã gửi lời chúc. Lời chúc sẽ hiện sau khi được duyệt.' : 'Đã gửi lời chúc riêng đến cặp đôi.';
+        }
         ctx.wishes.unshift({ name: x.name, message: x.message });
         ctx.emit('wishes', ctx.wishes);
         return say('thanksWish');
@@ -78,6 +82,9 @@ export function bindServices(root, ctx) {
 
   // Danh sách lời chúc: mỗi lời chúc là .sh-wish > b + p (mẫu trang trí bằng CSS, hoặc nghe ctx.on('wishes'))
   const lists = [...root.querySelectorAll('[data-sh=wishes]')];
+  if ((ctx.data.apiUrl || ctx.data.simulate) && !ctx.data.guestbook) {
+    lists.forEach(el => { el.hidden = true; });
+  }
   const renderWishes = list => lists.forEach(el => {
     el.textContent = '';
     if (!list.length) { const p = document.createElement('p'); p.className = 'sh-empty'; p.textContent = el.dataset.empty || ''; el.append(p); return; }

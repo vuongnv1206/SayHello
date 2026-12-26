@@ -50,7 +50,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/thie
   const v = input.value;
   try {
     const outcome = v.type === "wish"
-      ? await callGuestFunction<Outcome>("submit_wish", { p_slug: slug, p_name: v.name, p_message: v.message, p_keepsake: null })
+      ? await callGuestFunction<Outcome>("send_wish", { p_slug: slug, p_name: v.name, p_message: v.message, p_consent: v.consent === true })
       : await callGuestFunction<Outcome>("submit_rsvp", {
           p_slug: slug, p_guest_key: v.guestKey, p_name: v.name, p_attending: v.attending, p_guests: v.guests,
           p_side: v.side, p_events: v.events, p_note: v.note, p_wish: v.wish,

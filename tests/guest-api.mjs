@@ -47,11 +47,22 @@ try {
   const wish = { type: 'wish', name: 'Anh Nam', message: 'Chúc hai bạn trăm năm hạnh phúc' };
   const rsvp = { type: 'rsvp', name: 'Chị Lan', attend: 'Có', guests: '2', gid: 'ab12cd34' };
 
-  await step('gửi và đọc lời chúc', async () => {
+  await step('chỉ đọc lời chúc đồng ý công khai và đã được duyệt', async () => {
     assert.deepEqual(await post('thiep-thu', wish), { status: 200, body: { ok: true } });
     const r = await fetch(url('thiep-thu'));
     assert.equal(r.headers.get('cache-control'), 'no-store');
-    assert.deepEqual(await r.json(), { wishes: [{ name: wish.name, message: wish.message }] });
+    assert.deepEqual(await r.json(), { wishes: [] });
+    await db.exec(`update public.invitations set published=true, content='{"guestbook":true}' where slug='thiep-thu'`);
+    assert.equal((await post('thiep-thu',{...wish,consent:true})).status,200);
+    assert.deepEqual(await rows('select consent,hidden from public.wishes'),[{consent:false,hidden:true}]);
+    assert.equal((await post('thiep-thu',{...wish,message:'Gửi riêng',consent:'true'})).status,200);
+    assert.equal((await post('thiep-thu',{...wish,message:'Mừng ngày vui!',consent:true})).status,200);
+    assert.deepEqual(await (await fetch(url('thiep-thu'))).json(),{wishes:[]});
+    await db.exec('update public.wishes set hidden=false where consent');
+    assert.deepEqual(await (await fetch(url('thiep-thu'))).json(),{wishes:[{name:wish.name,message:'Mừng ngày vui!'}]});
+    await db.exec("update public.invitations set content='{}' where slug='thiep-thu'");
+    assert.deepEqual(await (await fetch(url('thiep-thu'))).json(),{wishes:[]});
+    await db.exec(`update public.invitations set content='{"guestbook":true}' where slug='thiep-thu'`);
   });
 
   await step('gửi hồi âm, gửi lại thì cập nhật', async () => {
@@ -83,12 +94,12 @@ try {
       const response = await route.fetch();
       const html = await response.text();
       assert.match(html, /"apiUrl":""/);
-      await route.fulfill({ response, body: html.replace('"apiUrl":""', '"apiUrl":"/api/thiep"').replace(/"slug":"[^"]*"/, '"slug":"thiep-thu"') });
+      await route.fulfill({ response, body: html.replace('"guestbook":false','"guestbook":true').replace('"apiUrl":""', '"apiUrl":"/api/thiep"').replace(/"slug":"[^"]*"/, '"slug":"thiep-thu"') });
     });
     await page.goto(`${web.base}/demo/gio-lanh/?k=${encodeURIComponent('Cô Hoa')}`);
     await page.waitForFunction(() => document.documentElement.classList.contains('sh-ready'));
     await page.evaluate(() => window.__sayhello.open());
-    await page.locator('.sh-wishes .sh-wish', { hasText: wish.message }).first().waitFor({ state: 'attached' });
+    await page.locator('.sh-wishes .sh-wish', { hasText: 'Mừng ngày vui!' }).first().waitFor({ state: 'attached' });
     const form = page.locator('.sh-scene form[data-sh="rsvp"]').first();
     await form.locator('[name="name"]').fill('Cô Hoa');
     await form.locator('[type="submit"]').click();

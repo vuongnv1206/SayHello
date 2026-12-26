@@ -30,7 +30,7 @@ export function WishModeration({
             Sổ lời chúc
           </h2>
           <p className="mt-2 max-w-xl text-[15px] text-ink-muted">
-            Lời chúc bị ẩn sẽ không hiện trên thiệp của bạn, và bạn có thể hiện lại bất cứ lúc nào. Xoá vĩnh viễn thì không khôi phục được.
+            Khi bật sổ công khai, chỉ lời chúc đã duyệt mới hiện trên thiệp. Lời gửi riêng chỉ bạn đọc được.
           </p>
         </div>
         {visibleCount > 0 && (
@@ -55,7 +55,7 @@ export function WishModeration({
                   <b className="text-[16px] font-medium text-ink [overflow-wrap:anywhere]">{w.name}</b>
                   {w.hidden && (
                     <span className="rounded-[6px] border border-line-strong bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-ink-muted">
-                      Đang ẩn
+                      {w.consent ? "Chưa công khai" : "Gửi riêng"}
                     </span>
                   )}
                   <span className="text-[13px] text-ink-muted">{formatTime(w.created_at)}</span>
@@ -74,15 +74,15 @@ export function WishModeration({
                   </>
                 ) : (
                   <>
-                    <button
+                    {w.consent && <button
                       type="button"
                       disabled={busy === w.id}
                       onClick={() => onToggle(w.id, !w.hidden)}
                       className={`${ghost} !min-h-[38px] !px-4 text-[13px] disabled:opacity-60`}
-                      aria-label={`${w.hidden ? "Hiện" : "Ẩn"} lời chúc của ${w.name}`}
+                      aria-label={`${w.hidden ? "Duyệt" : "Ẩn"} lời chúc của ${w.name}`}
                     >
-                      {w.hidden ? "Hiện" : "Ẩn"}
-                    </button>
+                      {w.hidden ? "Duyệt" : "Ẩn"}
+                    </button>}
                     <button type="button" onClick={() => setDoomed(w.id)} className={danger} aria-label={`Xoá vĩnh viễn lời chúc của ${w.name}`}>
                       Xoá vĩnh viễn
                     </button>

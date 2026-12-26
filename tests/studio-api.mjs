@@ -66,5 +66,55 @@ try {
     assert.equal((await save(false,'off')).status(),200);
     assert.equal((await owner.request.get(url)).status(),404);
   });
+  await step('sổ công khai cần đồng ý và duyệt, tắt là ngừng hiển thị', async () => {
+    const api = BASE+'/api/cua-toi/thiep/anh-rieng/';
+    const publicUrl = BASE+'/api/thiep/anh-rieng/';
+    const list = async () => (await (await guest.request.get(publicUrl)).json()).wishes;
+    const save = async guestbook => {
+      const r = await owner.request.put(api,{headers,data:{...form('phong-thu',true),guestbook}});
+      assert.equal(r.status(),200,await r.text());
+    };
+    await save(false);
+    const page = await guest.newPage();
+    page.setDefaultTimeout(8000);
+    await page.route(/^https:\/\//,route=>route.abort());
+    await page.goto(BASE+'/t/anh-rieng/?open=1&tier=lite');
+    assert.equal(await page.locator('[name=consent]').count(),0);
+    await save(true);
+    await page.reload();
+    await page.waitForFunction(()=>window.__sayhello?.opened);
+    const wish = page.locator('form[data-sh=wish]').first();
+    const consent = wish.locator('[name=consent]');
+    assert.equal(await consent.isChecked(),false);
+    const send = async (name,share) => {
+      await wish.locator('[name=name]').fill(name);
+      await wish.locator('[name=message]').fill('Gửi '+name);
+      if (share) await consent.check();
+      const sent = page.waitForResponse(r=>r.url()===publicUrl && r.request().method()==='POST');
+      await wish.locator('[type=submit]').click();
+      assert.equal((await sent).status(),200);
+      await wish.getByText(share ? /Đã gửi lời chúc\. Lời chúc/ : /lời chúc riêng/).waitFor();
+      assert.equal(await page.locator('.sh-wish').count(),0);
+    };
+    await send('Lan',false);
+    await page.reload();
+    await page.waitForFunction(()=>window.__sayhello?.opened);
+    await send('Mai',true);
+    assert.deepEqual(await list(),[]);
+    const admin = await owner.newPage();
+    admin.setDefaultTimeout(8000);
+    await admin.goto(BASE+'/quan-ly/anh-rieng/');
+    await admin.getByText('Gửi riêng',{exact:true}).waitFor();
+    assert.equal(await admin.getByRole('button',{name:'Duyệt lời chúc của Lan'}).count(),0);
+    const [privateWish] = (await db.query("select id from public.wishes where name='Lan'")).rows;
+    assert.equal((await owner.request.post(api+'loi-chuc/',{headers,data:{id:privateWish.id,hidden:false}})).status(),404);
+    await admin.getByRole('button',{name:'Duyệt lời chúc của Mai'}).click();
+    await admin.getByRole('button',{name:'Ẩn lời chúc của Mai'}).waitFor();
+    assert.deepEqual(await list(),[{name:'Mai',message:'Gửi Mai'}]);
+    await page.reload();
+    await page.locator('.sh-wish').getByText('Gửi Mai').waitFor();
+    await save(false);
+    assert.deepEqual(await list(),[]);
+  });
 } catch (e) { console.error(log); throw e; }
 finally { await browser?.close(); child.kill(); await new Promise(r => gateway.close(r)); await db.close(); }

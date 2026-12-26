@@ -15,7 +15,7 @@ const clean = (v, max, { lines = false } = {}) => {
 const fail = error => ({ ok: false, error });
 
 /**
- * @typedef {{ type: 'wish', name: string, message: string }} GuestWish
+ * @typedef {{ type: 'wish', name: string, message: string, consent?: boolean }} GuestWish
  * @typedef {{ type: 'rsvp', name: string, guestKey: string, attending: boolean, guests: number, side: string, events: string, note: string, wish: string }} GuestRsvp
  * @param {any} body
  * @returns {{ ok: true, value: GuestWish | GuestRsvp, error?: undefined } | { ok: false, error: string, value?: undefined }}
@@ -28,7 +28,7 @@ export function parseGuestInput(body) {
   if (body.type === 'wish') {
     const message = clean(body.message, 500, { lines: true });
     if (!message) return fail('Thiếu lời chúc');
-    return { ok: true, value: { type: 'wish', name, message } };
+    return { ok: true, value: { type: 'wish', name, message, ...(body.consent === true ? { consent: true } : {}) } };
   }
 
   if (body.type !== 'rsvp') return fail('Loại dữ liệu không hợp lệ');

@@ -297,7 +297,7 @@ try {
     assert.equal((await rows("select count(*)::int as n from public.rsvps r join public.invitations i on i.id = r.invitation_id where i.slug = 'nhat-minh-thanh-truc' and r.name = 'Cô Hoa'"))[0].n, 1);
     const wish = await guest.request.post(`${BASE}/api/thiep/nhat-minh-thanh-truc/`, { headers: json, data: { type: 'wish', name: 'Anh Nam', message: 'Chúc hai bạn hạnh phúc' } });
     assert.equal(wish.status(), 200);
-    assert.deepEqual((await (await guest.request.get(`${BASE}/api/thiep/nhat-minh-thanh-truc/`)).json()).wishes.map(w => w.name), ['Anh Nam']);
+    assert.deepEqual((await (await guest.request.get(`${BASE}/api/thiep/nhat-minh-thanh-truc/`)).json()).wishes.map(w => w.name), []);
     // thiệp này mới có buổi tiệc nên chưa có thiệp báo hỷ; giờ tiệc không lộ ra
     const chiTiec = await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/bao-hy/`);
     assert.equal(chiTiec.status(), 404);
@@ -319,7 +319,8 @@ try {
     const send = data => guest.request.post(pub, { headers: json, data });
     assert.equal((await send({ type: 'rsvp', gid: 'k-lan', name: '=HYPERLINK("http://x.vn")', attend: 'Có', guests: 3, side: 'Nhà gái', events: 'Tiệc cưới', note: '@nhóm, "ăn chay"\nbàn 2', wish: 'Mừng hai con' })).status(), 200);
     assert.equal((await send({ type: 'rsvp', gid: 'k-binh', name: 'Anh Bình', attend: 'Không', guests: 0, side: '', events: '', note: '', wish: '' })).status(), 200);
-    assert.equal((await send({ type: 'wish', name: '<i>Bạn cũ</i>', message: 'Trăm năm hạnh phúc' })).status(), 200);
+    await db.exec(`update public.invitations set content=content||'{"guestbook":true}' where slug='nhat-minh-thanh-truc'`);
+    assert.equal((await send({ type: 'wish', consent: true, name: '<i>Bạn cũ</i>', message: 'Trăm năm hạnh phúc' })).status(), 200);
 
     await ownerPage.goto(`${BASE}/quan-ly/`);
     await ownerPage.getByText('3 xác nhận · 3 lời chúc').waitFor();
@@ -379,16 +380,17 @@ try {
 
     // ẩn một lời chúc: khách không thấy nữa, chủ vẫn thấy và hiện lại được
     const publicNames = async () => (await (await guest.request.get(pub)).json()).wishes.map(w => w.name);
-    assert.equal((await publicNames()).length, 3);
+    assert.deepEqual(await publicNames(), []);
+    await ownerPage.getByRole('button', { name: 'Duyệt lời chúc của <i>Bạn cũ</i>' }).click();
     await ownerPage.getByRole('button', { name: 'Ẩn lời chúc của <i>Bạn cũ</i>' }).click();
-    await ownerPage.getByText('Đang ẩn').waitFor();
+    await ownerPage.getByText('Chưa công khai').waitFor();
     await shot(ownerPage, 'khach-an');
-    assert.deepEqual(await publicNames(), ['=HYPERLINK("http://x.vn")', 'Anh Nam']);
+    assert.deepEqual(await publicNames(), []);
     await ownerPage.reload();
-    await ownerPage.getByText('Đang ẩn').waitFor();
-    await ownerPage.getByRole('button', { name: 'Hiện lời chúc của <i>Bạn cũ</i>' }).click();
-    await ownerPage.getByText('Đang ẩn').waitFor({ state: 'detached' });
-    assert.equal((await publicNames()).length, 3);
+    await ownerPage.getByText('Chưa công khai').waitFor();
+    await ownerPage.getByRole('button', { name: 'Duyệt lời chúc của <i>Bạn cũ</i>' }).click();
+    await ownerPage.getByText('Chưa công khai').waitFor({ state: 'detached' });
+    assert.deepEqual(await publicNames(), ['<i>Bạn cũ</i>']);
 
     // CSV
     const csvResponse = await owner.request.get(`${BASE}/api/cua-toi/thiep/${slug}/hoi-am/`);
@@ -414,7 +416,7 @@ try {
     assert.equal((await other.request.post(`${api}/loi-chuc/`, { headers: json, data: { id, hidden: true } })).status(), 404);
     await otherPage.goto(`${BASE}/quan-ly/${slug}/`);
     await otherPage.getByRole('alert').getByText('Không có thiệp này').waitFor();
-    assert.equal((await rows(`select count(*)::int as n from public.wishes where hidden`))[0].n, 0);
+    assert.equal((await rows(`select count(*)::int as n from public.wishes where not hidden`))[0].n, 1);
     const anon = await browser.newContext();
     assert.equal((await anon.request.get(`${api}/khach/`)).status(), 401);
     assert.equal((await anon.request.get(`${api}/hoi-am/`)).status(), 401);

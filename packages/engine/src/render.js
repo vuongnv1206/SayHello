@@ -123,6 +123,7 @@ export function renderDocument(theme, invite, opts = {}) {
     theme: theme.id, tier: theme.tier || 'basic', version: theme.version, slug: d.slug || '', sheetUrl: d.sheetUrl || '',
     // Chỉ nhận đường dẫn cùng nguồn, để dữ liệu thiệp không chuyển được hồi âm sang máy chủ lạ
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',
+    guestbook: d.guestbook === true,
     accepting: d.accepting !== false,
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),

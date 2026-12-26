@@ -51,6 +51,7 @@ export function wishForm(ctx, { submit, placeholder, cls = '' } = {}) {
     ${closedNote(ctx)}
     <label class="sh-field"><span>${say('namePh')}</span><input name="name" required maxlength="60" autocomplete="name" data-guest-value></label>
     <label class="sh-field"><span>Lời chúc</span><textarea name="message" required maxlength="500" rows="3" placeholder="${placeholder || say('wishPh')}"></textarea></label>
+    ${ctx.data.guestbook === true ? html`<label class="sh-consent"><input type="checkbox" name="consent" value="yes"><span>Cho phép hiện tên và lời chúc của tôi sau khi được duyệt</span></label>` : ''}
     <button class="sh-btn" type="submit">${submit || say('submitWish')}</button>
     <p class="sh-msg" role="status" aria-live="polite"></p>
   </form>`;

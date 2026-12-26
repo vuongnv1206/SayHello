@@ -6,11 +6,13 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- Đợt 6.1 · `tests/gift-fold.spec.mjs` xác nhận 63 mẫu mời cưới có QR trong hộp đóng và có nút chép số. Tin Hỷ không chứa tài khoản. Chromium 320/390/1440 bấm mở và tải ảnh đúng từng byte trên Đầm Sen v2, Sơn Mài VIP, Dạ Yến, Phong Thư và Stitch. Thử thêm lỗi ảnh và lỗi tải trên Phong Thư 390 px. Dùng ảnh QR tổng hợp, chặn truy cập dịch vụ bên ngoài. Tiếp theo rà RSVP và lời chúc theo [6.2](STUDIO.md).
+- Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ. Bài cũ `tests/couple-flow.mjs` dừng trước bước kiểm duyệt khi chờ nút VIP trong bộ lọc Phân hạng chất lượng. Tiếp tục [6.2](STUDIO.md) với tương tác từng bước và hiệu ứng.
+
+- Đợt 6.1 · `tests/gift-fold.spec.mjs` xác nhận 63 mẫu mời cưới có QR trong hộp đóng và có nút chép số. Tin Hỷ không chứa tài khoản. Chromium 320/390/1440 bấm mở và tải ảnh đúng từng byte trên Đầm Sen v2, Sơn Mài VIP, Dạ Yến, Phong Thư và Stitch. Thử thêm lỗi ảnh và lỗi tải trên Phong Thư 390 px. Dùng ảnh QR tổng hợp, chặn truy cập dịch vụ bên ngoài.
 
 - Đợt 6.1 · `tests/studio-gift.spec.mjs` thử QR tổng hợp trên mẫu Phong Thư, Chromium 320/390/1440. Mã sai CRC bị từ chối, hủy giữ nguyên dữ liệu, số 0 đầu được giữ và chế độ chung chỉ gửi một tài khoản. Chưa xác minh với ứng dụng ngân hàng hay máy thật.
 
-- Đợt 5.3 · Tải MP3 riêng cần migration `20261226120000_invitation_music.sql` trước khi triển khai. Đã thử tệp im lặng ở Chromium 390 px, tải lỗi rồi tải lại trang và lưu tiếp với API giả lập. API local và Postgres thử quyền chủ, khách, tua theo byte và gỡ nhạc trong `tests/music-api.mjs`. Bài cũ `tests/media-contacts.mjs` hết thời gian chờ DELETE ảnh chú rể khi chưa mở công cụ Ảnh. Chưa áp dụng lên máy chủ thật.
+- Đợt 5.3 · Tải MP3 riêng cần migration `20261226120000_invitation_music.sql` trước khi triển khai. Đã thử tệp im lặng ở Chromium 390 px, tải lỗi rồi tải lại trang và lưu tiếp với API giả lập. API local và Postgres thử quyền chủ, khách, tua theo byte và gỡ nhạc trong `tests/studio-api.mjs`. Bài cũ `tests/media-contacts.mjs` hết thời gian chờ DELETE ảnh chú rể khi chưa mở công cụ Ảnh. Chưa áp dụng lên máy chủ thật.
 
 - Đợt 5.3 · `tests/studio-video.spec.mjs` kiểm tra thêm, gỡ, tải lại nháp, chọn ảnh kết và không tải video trước khi bấm trên Stitch ở Chromium 320/390/1440. Đã giả lập trình phát nhúng và trạng thái nhạc, thử lỗi tệp WebM tại 390 px. Chưa kiểm tra phát trên thiết bị thật hay nhà cung cấp trực tiếp.
 

@@ -13,7 +13,7 @@ type StoreFunction =
   | "get_contacts" | "save_contacts" | "photo_layout" | "read_music" | "stage_music" | "get_photos" | "set_photo"
   | "pending_photo_cleanup" | "complete_photo_cleanup"
   | "reserve_photo_upload"
-  | "submit_rsvp" | "submit_wish" | "list_wishes"
+  | "submit_rsvp" | "send_wish" | "list_wishes"
   | "create_invitation" | "update_invitation" | "list_my_invitations" | "get_my_invitation" | "get_public_invitation"
   | "list_guests" | "set_wish_hidden" | "delete_invitation" | "delete_wish"
   | "increment_invitation_view" | "create_order" | "activate_order" | "list_pending_orders";

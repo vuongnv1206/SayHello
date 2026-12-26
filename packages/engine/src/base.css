@@ -348,6 +348,8 @@ html:not([data-motion="lite"]) .sh-dolly { animation: sh-dolly 14s var(--sh-ease
 [data-qr-panel] { max-width:100%; margin:14px auto; }
 [data-qr-panel] img:not([hidden]) { display:block; box-sizing:border-box; background:white; padding:12px; width:min(224px,100%); height:auto; object-fit:contain; margin:auto; }
 [data-qr-panel] [hidden] { display:none !important; }
+.sh-form .sh-consent { display:flex; align-items:center; min-height:44px; gap:10px; cursor:pointer; text-align:left; font:400 15px/1.5 var(--sh-font-body); letter-spacing:normal; }
+.sh-form .sh-consent input[type=checkbox] { appearance:auto; flex:0 0 20px; width:20px; height:20px; min-height:0; margin:0; padding:0; accent-color:currentColor; }
 .sh-gift-fold { max-width:100%; text-align:center; }
 .sh-gift-fold > summary, details a.sh-qr-save {
   display:flex; justify-content:center; align-items:center; min-height:44px; margin:4px auto;

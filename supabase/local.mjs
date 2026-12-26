@@ -63,6 +63,7 @@ const FUNCTIONS = {
   read_music: { args: ['p_owner','p_slug','p_id'] },
   get_photos: { args: ['p_owner', 'p_slug'] },
   set_photo: { args: ['p_owner', 'p_slug', 'p_slot', 'p_id', 'p_expected'] },
+  send_wish: { args: ['p_slug','p_name','p_message','p_consent'] },
   submit_wish: { args: ['p_slug', 'p_name', 'p_message', 'p_keepsake'] },
   submit_rsvp: { args: ['p_slug', 'p_guest_key', 'p_name', 'p_attending', 'p_guests', 'p_side', 'p_events', 'p_note', 'p_wish'] },
   list_wishes: { args: ['p_slug'], rows: true },

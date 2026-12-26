@@ -260,7 +260,7 @@ export async function boot(theme) {
   if (film) bindFilm(film,ctx);
   bindEffects(data, ctx);
   bindServices(document, ctx);
-  ctx.backend.wishes().then(list => { ctx.wishes.splice(0, ctx.wishes.length, ...list); ctx.emit('wishes', ctx.wishes); });
+  if ((!ctx.data.apiUrl && !ctx.data.simulate) || ctx.data.guestbook) ctx.backend.wishes().then(list => { ctx.wishes.splice(0, ctx.wishes.length, ...list); ctx.emit('wishes', ctx.wishes); });
 
   // Gắn từng cảnh. Lỗi ở một cảnh không được làm hỏng cả thiệp.
   const scenes = theme.scenes.map(s => ({ def: s, el: document.getElementById(s.id) })).filter(x => x.el);
