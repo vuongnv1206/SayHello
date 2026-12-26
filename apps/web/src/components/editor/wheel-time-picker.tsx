@@ -212,12 +212,14 @@ function WheelColumn({
 
 export function WheelTimePicker({
   value,
+  embedded = false,
   onPreview,
   onCommit,
   onCancel,
 }: {
   value: string;
-  onPreview: (iso: string) => void;
+  embedded?: boolean;
+  onPreview?: (iso: string) => void;
   onCommit: (iso: string) => void;
   onCancel: () => void;
 }) {
@@ -308,6 +310,7 @@ export function WheelTimePicker({
   }, [initial.minute]);
 
   useEffect(() => {
+    if (embedded) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -316,7 +319,7 @@ export function WheelTimePicker({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onCancel]);
+  }, [embedded, onCancel]);
 
   function switchMode(nextMode: CalendarMode) {
     if (nextMode === calendarMode) return;
@@ -341,7 +344,7 @@ export function WheelTimePicker({
     if (next.day > safeMax) next.day = safeMax;
     draftRef.current = next;
     setDraft(next);
-    onPreview(toIsoLocal(next));
+    onPreview?.(toIsoLocal(next));
   }
 
   function updateLunar(patch: Partial<LunarDateState>) {
@@ -363,7 +366,7 @@ export function WheelTimePicker({
       };
       draftRef.current = nextSolar;
       setDraft(nextSolar);
-      onPreview(toIsoLocal(nextSolar));
+      onPreview?.(toIsoLocal(nextSolar));
     }
   }
 
@@ -378,7 +381,7 @@ export function WheelTimePicker({
 
   return (
     <div
-      role="dialog"
+      role={embedded ? "group" : "dialog"}
       aria-label="Chỉnh ngày và giờ cưới"
       onPointerDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
@@ -386,9 +389,9 @@ export function WheelTimePicker({
     >
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[14px] font-semibold leading-tight">Ngày &amp; giờ lễ chính</p>
+          <p className="text-[14px] font-semibold leading-tight">Ngày &amp; giờ {embedded ? "buổi lễ" : "lễ chính"}</p>
           <p className="mt-0.5 text-[13px] text-[var(--studio-muted)]">
-            Lướt chuột hoặc kéo lên xuống để chỉnh
+            {calendarMode === "lunar" && lunarLeapMonth ? "* là tháng nhuận" : "Lướt chuột hoặc kéo lên xuống để chỉnh"}
           </p>
         </div>
         <button

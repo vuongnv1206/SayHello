@@ -5,7 +5,8 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
-import { WeddingDateTimePicker } from "@/components/ui/date-picker";
+import { WheelTimePicker } from "./wheel-time-picker";
+import { lunarText } from "@sayhello/engine/lunar";
 import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
 import {
   getThemeStyles,
@@ -507,7 +508,7 @@ export function StudioSheets({
                       ))}
                     </div>
                     </>}
-                    {show(`${i}.date`) && <WeddingDateTimePicker id={`st-ev-date-${i}`} value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
+                    {show(`${i}.date`) && <EventDatePicker value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
                     {show(`${i}.venue`) && <input value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
                     {!quick && <input value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
                   </div>
@@ -751,6 +752,30 @@ export function StudioSheets({
               </button>
             </form>
           )}
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
+  );
+}
+
+function EventDatePicker({ value, onChange }: { value: string; onChange: (next: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const date = new Date(value);
+  const valid = Number.isFinite(date.getTime());
+  return (
+    <RadixDialog.Root open={open} onOpenChange={setOpen}>
+      <RadixDialog.Trigger className="min-h-11 w-full cursor-pointer rounded-xl border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 py-2 text-left text-base">
+        {valid ? <>
+          <span>{date.toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" })} · {value.slice(11, 16)}</span>
+          <span className="block text-[13px] text-[var(--studio-muted)]">{lunarText(value)}</span>
+        </> : "Chọn ngày và giờ"}
+      </RadixDialog.Trigger>
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="fixed inset-0 z-[60] bg-black/35" />
+        <RadixDialog.Content aria-describedby={undefined} className="fixed left-1/2 top-1/2 z-[61] max-h-[96dvh] w-[min(360px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl outline-none">
+          <RadixDialog.Title className="sr-only">Ngày và giờ buổi lễ</RadixDialog.Title>
+          <WheelTimePicker embedded value={value} onCancel={() => setOpen(false)}
+            onCommit={(next) => { onChange(next); setOpen(false); }} />
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>

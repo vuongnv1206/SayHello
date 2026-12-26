@@ -8,16 +8,32 @@ try {
     page.setDefaultTimeout(8000);
     const button = name => page.getByRole("button", { name, exact: true });
     const title = page.getByPlaceholder("Tên buổi lễ");
-    await page.goto(new URL("/tao-thiep/?mau=stitch&chu=Nam&dau=An", process.env.WEB_URL || "http://localhost:3000").href);
+    await page.goto(new URL("/tao-thiep/?mau=stitch&chu=Nam&dau=An&ngay=2028-06-23", process.env.WEB_URL || "http://localhost:3000").href);
     await button("Nội dung").click();
     await title.fill("Vu quy");
     await button("Nhân bản").click();
     assert.equal(await title.inputValue(), "Vu quy");
+    const originalDate = page.getByRole("button", { name: /23.*06.*2028.*tháng 5 nhuận/ });
+    await originalDate.click();
+    await button("Âm lịch").click();
+    await page.getByText("* là tháng nhuận", { exact: true }).waitFor();
+    const second = page.getByRole("listbox", { name: "Ngày" }).getByRole("option", { name: "02", exact: true });
+    await second.click();
+    await page.getByText("Dương lịch: 24/06/2028", { exact: true }).waitFor();
+    await page.keyboard.press("Escape");
+    await originalDate.click();
+    await button("Âm lịch").click();
+    await second.click();
+    await button("Dương lịch").click();
+    await button("Áp dụng").click();
+    const updatedDate = page.getByRole("button", { name: /24.*06.*2028.*ngày 2 tháng 5 nhuận/ });
+    await updatedDate.waitFor();
     await title.fill("Tân hôn");
     await button("Đặt làm buổi chính").click();
     await button("1. Vu quy").click();
     await button("Nhân bản").click();
     await button("3. Chính · Tân hôn").waitFor();
+    await originalDate.waitFor();
     await title.fill("Đón dâu");
     await button("+ Thêm buổi lễ").click();
     assert.equal(await title.inputValue(), "");
@@ -33,6 +49,7 @@ try {
     await button("Nội dung").click();
     await button("1. Đón dâu").waitFor();
     assert.equal(await title.inputValue(), "Tân hôn");
+    await updatedDate.waitFor();
     await page.close();
   }
 } finally { await browser.close(); }

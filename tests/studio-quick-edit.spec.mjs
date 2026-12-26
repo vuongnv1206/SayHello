@@ -27,6 +27,10 @@ try {
     assert.equal(await page.getByRole("group", { name: "Tên hai bạn" }).count(), 0);
     const dialog = page.getByRole("dialog", { name: "Hoàn thiện nhanh" });
     assert.equal(await dialog.getByLabel("Chú rể").count(), 0);
+    await button("Chọn ngày và giờ").click();
+    await button("Âm lịch").click();
+    await button("Huỷ").click();
+    await button("Chọn ngày và giờ").waitFor();
     const bride = dialog.getByLabel("Cô dâu");
     await bride.fill("Ngọc Anh");
     assert.equal(await bride.inputValue(), "Ngọc Anh");
