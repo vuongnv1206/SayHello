@@ -1,0 +1,49 @@
+@import "../../../standard-kit/src/season-scenes.css";
+:root{
+  --sh-bg:#f5f0e8;--sh-ink:#1a1814;--sh-accent:#5c4a2e;--sh-muted:#635846;--sh-soft:#1a18144d;
+  --sh-surface:#fffcf6;--sh-panel:#fffcf6;--sh-radius:0;
+  --sh-font-display:"Cormorant Garamond",Season,Georgia,serif;--sh-font-body:Spectral,Season,Georgia,serif
+}
+body{background:#dcd5c8}
+.theme-kappan{max-width:680px;margin:auto;container-type:inline-size;background:var(--sh-bg)}
+.sh-scene{padding:50px clamp(20px,7cqw,48px)}
+#doi-uyen-uong{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(54px,15cqw,90px) 10% 108px;text-align:left;overflow:clip;
+  background:radial-gradient(#1a18140c .5px,transparent .7px) 0 0/5px 6px}
+.kp-heading{display:flex;align-items:center;gap:18px;margin-bottom:clamp(52px,15cqw,82px);font:500 14px/1.6 var(--sh-font-display);letter-spacing:.15em;color:var(--sh-accent);text-transform:uppercase}
+.kp-heading::before,.kp-rule{content:"";display:block;height:1px;background:var(--sh-soft);transform-origin:left}
+.kp-heading::before{width:32px;background:var(--sh-accent)}
+#doi-uyen-uong h1{font:400 clamp(22px,var(--name-size),110px)/.98 var(--sh-font-display);letter-spacing:-.035em;text-shadow:0 1px #fdfcfa,0 -1px .5px #1a181429;margin:0}
+#doi-uyen-uong h1 span{display:block}
+#doi-uyen-uong h1 span:last-child{text-align:right}
+#doi-uyen-uong h1 i{display:block;margin:14px 0 20px 8%;font-size:.66em;font-weight:300;color:var(--sh-accent)}
+.kp-rule{margin-top:clamp(48px,13cqw,72px)}
+.kp-details{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-top:20px;color:var(--sh-accent);font:500 19px/1.5 var(--sh-font-display);letter-spacing:.08em}
+.kp-details small{display:block;margin-top:6px;font:400 13px/1.4 Arial,sans-serif;letter-spacing:.03em}
+.kp-details em{font:italic 17px/1.25 var(--sh-font-display);text-align:right;letter-spacing:0}
+.kp-venue{margin-top:26px;letter-spacing:.04em;max-width:85%;color:var(--sh-muted);font-size:16px}
+#doi-uyen-uong nav{display:flex;gap:24px;margin-top:16px}
+#doi-uyen-uong nav a{display:grid;align-items:center;color:var(--sh-accent);min-height:44px;text-underline-offset:4px}
+.kp-divider{display:block;border-block:1px solid var(--sh-soft);height:5px;margin:0 auto 24px;width:80%}
+.kp-photo{display:block;width:100%;max-height:75svh;object-fit:cover;margin:0 auto 38px}
+h2,h3{font-weight:400}
+#album,#rsvp,#loi-moi{background:var(--sh-surface)}
+@media(max-height:650px){
+  #doi-uyen-uong{padding-block:32px 80px}
+  .kp-heading{margin-bottom:28px}.kp-rule{margin-top:28px}.kp-venue{margin-top:15px}
+}
+@keyframes kp-ink{from{opacity:0;transform:translateY(5px)}}
+@keyframes kp-press{0%{opacity:0;transform:translateY(-8px) scale(1.025)}65%{opacity:1;transform:translateY(1px) scale(.997)}100%{opacity:1;transform:none}}
+@keyframes kp-rule{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]){
+    .kp-heading{animation:kp-ink .8s ease .15s backwards}
+    .kp-heading::before{animation:kp-rule 1s ease .2s backwards}
+    #doi-uyen-uong h1 span{animation:kp-press 1s cubic-bezier(.16,1,.3,1) .5s backwards}
+    #doi-uyen-uong h1 i{animation:kp-ink .8s ease .8s backwards}
+    #doi-uyen-uong h1 span:last-child{animation-delay:1s}
+    .kp-rule{animation:kp-rule 1s ease 1.25s backwards}
+    .kp-details{animation:kp-ink .8s ease 1.55s backwards}
+    .kp-venue{animation:kp-ink .8s ease 1.75s backwards}
+  }
+}
+@media(max-width:360px){.kp-heading{font-size:13px;letter-spacing:.08em;gap:12px}.kp-heading::before{width:24px}}

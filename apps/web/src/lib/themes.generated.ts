@@ -456,6 +456,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/papercloud/",
     preview: "/_e/standard-kit/assets/thanks.webp",
   },
+  "kappan": {
+    id: "kappan",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("kappan") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["kappan"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/kappan/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh3.jpg",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",
