@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi nén ảnh trả về tệp đầu vào, chưa thể kết luận ảnh đọc được. Nếu thiếu mẫu RGBA, thử giải mã bằng Image.decode trước khi lưu nháp. Tách lỗi giải mã và lỗi lưu từng tệp để thử lại mà không nhân đôi ảnh đã lưu.
+
 - Ảnh nháp Studio dùng SHA-256 của tệp đã xử lý để nhận ra bản trùng khi trình duyệt hỗ trợ. So sánh mẫu RGBA 8×8 với tối đa 12 ảnh lân cận để gợi ý ảnh gần giống. Màu và bố cục tương tự có thể gây nhầm nên luôn giữ ảnh. Chỉ lưu dữ liệu so sánh trong IndexedDB cùng tệp. Kiểm tra bằng `tests/studio-similar-photos.spec.mjs`.
 
 - **Lời mời theo chủ thể.** Nếu case có người mời riêng, khai báo `host` trên topic hoặc palette bằng `couple`, `families`, `groom` hoặc `bride`. Xem quy tắc kế thừa trong [Studio mục 4.1](../STUDIO.md). Dùng `ctx.invitationLine()` khi cần cả câu có tên khách. Nếu mẫu tách chữ và tên thành hai dòng, dùng `ctx.invitation?.greeting` cùng `ctx.guest()`, giữ câu gốc khi chưa tùy chỉnh. Kiểm tra riêng thân thiệp vì bìa và Thông tin nhanh có thể che lỗi thiếu lời mời trong kiểm thử toàn trang.

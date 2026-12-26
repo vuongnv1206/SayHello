@@ -6,6 +6,7 @@ const TARGET_MAX_BYTES = 3.5 * 1024 * 1024;
 type PhotoAnalysis = { sample?: Uint8ClampedArray; digest?: string };
 
 export async function prepareDraftImage(raw: File) {
+  if (!/^image\/(jpeg|png|webp)$/i.test(raw.type)) throw new Error("Chọn ảnh JPG, PNG hoặc WebP.");
   const analysis: PhotoAnalysis = {};
   const file = await compressImage(raw, analysis);
   try {
@@ -14,6 +15,20 @@ export async function prepareDraftImage(raw: File) {
       analysis.digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
     }
   } catch { /* A missing checksum must not block importing the photo. */ }
+  if (!analysis.sample) {
+    // Compression can fall back to the input even when bitmap decoding failed.
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    try {
+      image.src = url;
+      await image.decode();
+    } catch {
+      throw new Error("Không đọc được ảnh. Hãy chọn tệp khác.");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  if (file.size > 4 * 1024 * 1024) throw new Error("Ảnh sau nén vẫn vượt 4 MB.");
   return { file, analysis };
 }
 

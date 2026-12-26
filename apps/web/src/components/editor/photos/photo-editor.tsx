@@ -42,6 +42,8 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
     }
     return "";
   });
+  const [failed, setFailed] = useState<{ file: File; message: string }[]>([]);
+  const importing = useRef(false);
   const addedUrls = useRef(new Set<string>());
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState("");
@@ -71,20 +73,27 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
   }, []);
 
   async function addFiles(files: File[]) {
+    if (importing.current) return;
+    importing.current = true;
     setError("");
+    setFailed([]);
     const added: DraftPhotoItem[] = [];
-    try {
-      for (const [i, raw] of files.entries()) {
-        if (!raw.type.startsWith("image/")) continue;
-        setStatus(`Đang nén & thêm ảnh ${i + 1}/${files.length}...`);
-        const { file: compressed, analysis } = await prepareDraftImage(raw);
-        if (compressed.size > 4 * 1024 * 1024) {
-          setError("Một số ảnh vẫn quá lớn (> 4 MB), vui lòng chọn ảnh nhẹ hơn.");
-          continue;
-        }
+    const nextOrder = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1;
+    for (const [i, raw] of files.entries()) {
+      setStatus(`Đang thêm ảnh ${i + 1}/${files.length}…`);
+      let prepared;
+      try {
+        prepared = await prepareDraftImage(raw);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Không đọc được ảnh.";
+        setFailed(prev => [...prev, { file: raw, message }]);
+        continue;
+      }
+      try {
+        const { file: compressed, analysis } = prepared;
         const id = `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         const createdAt = Date.now();
-        const order = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1 + added.length;
+        const order = nextOrder + added.length;
         const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
         const rec = { ...analysis, id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
         await putDraftPhoto(rec);
@@ -96,16 +105,16 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
           setItems(prev => [...prev, item]);
           onChange();
         }
+      } catch {
+        setFailed(prev => [...prev, { file: raw, message: "Chưa lưu được ảnh. Kiểm tra bộ nhớ." }]);
       }
-    } catch {
-      setError("Chưa lưu tạm được ảnh trên trình duyệt này.");
-    } finally {
-      if (added.length > 1) {
-        setItems((prev) => [...prev, ...added.slice(1)]);
-        onChange();
-      }
-      setStatus("");
     }
+    if (added.length > 1) {
+      setItems((prev) => [...prev, ...added.slice(1)]);
+      onChange();
+    }
+    importing.current = false;
+    setStatus("");
   }
 
   function changePlacement(id: string, patch: Partial<PhotoPlacement>) {
@@ -138,6 +147,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         <input
           type="file"
           multiple
+          disabled={!!status}
           accept="image/jpeg,image/png,image/webp"
           className="sr-only"
           aria-label="Tải ảnh cưới nháp"
@@ -153,6 +163,19 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
 
       {error && <p role="alert" className="mt-2.5 text-[13px] text-danger">{error}</p>}
 
+      {failed.length > 0 && !status && (
+        <div role="alert" className="mt-3 text-[13px]">
+          <ul className="max-h-32 overflow-auto text-danger">
+            {failed.map(({ file, message }, index) => (
+              <li key={index} className="break-all">{file.name} · {message}</li>
+            ))}
+          </ul>
+          <button type="button" className="min-h-11 font-semibold text-ink underline" onClick={() => void addFiles(failed.map(entry => entry.file))}>
+            Thử lại ảnh lỗi
+          </button>
+          <button type="button" className="ml-4 min-h-11 text-ink-muted" onClick={() => setFailed([])}>Bỏ qua</button>
+        </div>
+      )}
       {items.filter(item => !item.pinned && !item.hidden).length > 1 && (
         <button type="button" className="mt-3 min-h-11 cursor-pointer text-[14px] underline underline-offset-4"
           onClick={() => setPlacements(rotateUnpinned(items))}>Thử cách sắp ảnh khác</button>
@@ -167,7 +190,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
                   const rect = e.currentTarget.getBoundingClientRect();
                   const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
                   const nextFocus: 20 | 50 | 80 = relY < 0.34 ? 20 : relY > 0.66 ? 80 : 50;
-                  changePlacement(item.id, { focus: nextFocus });
+                  changePlacement(item.id, { focus: nextFocus, pinned: true });
                 }}
                 className="relative aspect-[4/5] cursor-crosshair overflow-hidden bg-subtle"
               >
@@ -200,7 +223,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
                   onClick={() => changePlacement(item.id, { pinned: !item.pinned })}>
                   {item.pinned ? "Đã ghim" : "Ghim vị trí"}
                 </button>
-                <Select size="xs" ariaLabel={`Vai trò ảnh ${idx + 1}`} value={item.role} onChange={(next) => changePlacement(item.id, { role: next as DraftPhotoItem["role"] })}>
+                <Select size="xs" ariaLabel={`Vai trò ảnh ${idx + 1}`} value={item.role} onChange={(next) => changePlacement(item.id, { role: next as DraftPhotoItem["role"], pinned: true })}>
                   <option value="">Trong album</option>
                   <option value="hero">Ảnh đôi chính</option>
                   <option value="bride">Cô dâu</option>

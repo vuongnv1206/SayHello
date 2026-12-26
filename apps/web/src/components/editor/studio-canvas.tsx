@@ -1821,9 +1821,14 @@ export function StudioCanvas({
     if (!file || !file.type.startsWith("image/")) return;
     setPhotoBanner(null);
     const curPayload = payloadRef.current;
-    const { file: compressed, analysis } = curPayload.photoSlug
+    const prepared = curPayload.photoSlug
       ? { file: await compressImage(file), analysis: {} }
-      : await prepareDraftImage(file);
+      : await prepareDraftImage(file).catch((error: Error) => {
+          setPhotoBanner({ text: error.message });
+          return null;
+        });
+    if (!prepared) return;
+    const { file: compressed, analysis } = prepared;
     const pk = pending?.photoKey || "__fallback__";
     const role: PhotoRole = pending ? pending.role : "hero";
 

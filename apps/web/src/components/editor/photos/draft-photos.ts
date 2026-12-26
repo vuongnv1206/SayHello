@@ -63,10 +63,13 @@ export async function listDraftPhotos(requireAccess = false): Promise<DraftPhoto
 
 export async function putDraftPhoto(record: DraftPhotoRecord): Promise<void> {
   const db = await openDb();
-  const tx = db.transaction(STORE_NAME, "readwrite");
-  tx.objectStore(STORE_NAME).put(record);
-  await txDone(tx);
-  db.close();
+  try {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(record);
+    await txDone(tx);
+  } finally {
+    db.close();
+  }
 }
 
 export async function deleteDraftPhoto(id: string): Promise<void> {
