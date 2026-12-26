@@ -74,6 +74,7 @@ const FUNCTIONS = {
   update_invitation: { args: ['p_owner', 'p_slug', 'p_theme', 'p_palette', 'p_content', 'p_published', 'p_accepting'] },
   delete_invitation: { args: ['p_owner', 'p_slug'] },
   list_my_invitations: { args: ['p_owner'] },
+  restore_studio_photos: { args: ['p_owner','p_slug','p_revision','p_release'] },
   studio_history_for_owner: { args: ['p_owner','p_slug'] },
   get_my_invitation: { args: ['p_owner', 'p_slug'] },
   get_public_invitation: { args: ['p_slug'] },

@@ -13,7 +13,10 @@ const representatives = new Map([
 
 export const demoThemeId = (id: string) => representatives.get(id) ?? id;
 
-// Only public demos consume these profiles. Studio and saved invitations keep their own input.
+// Use the same illustration for the public demo and the empty editor only.
+export function illustration(theme:string, fallback:ThemeDemoData) {
+  return theme === "gio-lanh" ? caseData(demoCases[0]) : fallback;
+}
 export const demoCases = [
   {
     id: "1", title: "Sớm bên biển", groom: "Minh Hải", bride: "An Nhiên",

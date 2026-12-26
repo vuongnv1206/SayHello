@@ -1,3 +1,4 @@
+import { demoThemeId } from "../apps/web/src/lib/demo-cases.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -6,8 +7,11 @@ const registry = readFileSync("apps/web/src/lib/themes.generated.ts", "utf8");
 const ids = [...registry.matchAll(/^  "([a-z0-9-]+)": \{$/gm)].map(match => match[1]);
 assert.ok(ids.length > 0);
 const failures = [];
-for (const theme of ids) {
-  const demo = await fetch(origin + "/demo/" + theme + "/");
+for (const id of ids) {
+  const demo = await fetch(origin + "/demo/" + id + "/");
+  const html = await demo.text();
+  const theme = demoThemeId(id);
+  if (html.includes("/demo-studio.js")) assert.ok(html.includes('data-studio-theme="' + theme + '"'), id);
   const preview = (draftRoles, hasDraftPhotos = false) => fetch(origin + "/api/xem-thu/", {
     method: "POST", headers: { Origin: origin, "Content-Type": "application/json" },
     body: JSON.stringify({ theme, studio: true, groom: "Minh Tân", events: [{}], draftRoles, hasDraftPhotos }),
@@ -20,7 +24,7 @@ for (const theme of ids) {
     images: [...html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/g)]
       .map(m => m[1].replace(/&amp;addInfo=[^&]*/g, "")).sort(),
   });
-  const expected = inspect(await demo.text());
+  const expected = inspect(html);
   const actual = inspect(await editor.text());
   const uploaded = inspect(await personal.text());
   const empty = inspect(await hidden.text());
@@ -66,3 +70,24 @@ for (const theme of ["phong-thu", "stitch", "hiyori-b"]) {
   assert.match(manual, /data-hidden-scene="album" data-auto-hidden="0"/, theme);
 }
 console.log("PASS automatic restoration and manual overrides");
+
+const {chromium} = await import("playwright");
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
+try {
+  for (const [id,width] of [["vows",320],["hiyori-b",390],["stitch",1440]]) {
+    const page = await browser.newPage({viewport:{width,height:844}});
+    page.setDefaultTimeout(12000);
+    await page.goto(origin+"/demo/"+id+"/",{waitUntil:"domcontentloaded"});
+    const scenes = nodes=>nodes.map(node=>node.dataset.scene);
+    const expected = await page.locator("[data-scene]").evaluateAll(scenes);
+    assert.ok(expected.length>1,id);
+    await page.getByRole("link",{name:"Dùng mẫu này"}).click();
+    await page.waitForURL("**/tao-thiep/**",{waitUntil:"domcontentloaded"});
+    assert.equal(new URL(page.url()).searchParams.get("mau"),demoThemeId(id));
+    const content = page.frameLocator("iframe.pointer-events-auto").locator("[data-scene]");
+    await content.first().waitFor({state:"attached"});
+    assert.deepEqual(await content.evaluateAll(scenes),expected,id);
+    await page.close();
+    console.log("PASS demo to Studio",id,width);
+  }
+} finally { await browser.close(); }

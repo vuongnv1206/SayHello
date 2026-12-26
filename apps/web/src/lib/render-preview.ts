@@ -3,6 +3,7 @@ import { readMilestones } from "@sayhello/engine/milestones";
 import { googleMapsLink } from "@sayhello/engine/maps";
 import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
 import { reply, isSecure } from "@/lib/api";
+import { illustration } from "@/lib/demo-cases";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import { currentUser } from "@/lib/auth";
 import { editorialTargets, personalSceneFields } from "@/lib/studio-sections";
@@ -117,7 +118,7 @@ export async function renderPreview(request: Request, input: unknown) {
   if (!guestPreview && !raw.photoSlug && raw.studio === true && normalized.ok) {
     // Test the theme's own section conditions before inserting sample content.
     data.studioContent = { ...data, images: roles || raw.hasDraftPhotos ? data.images : { personal: true, album: [] } };
-    const sample = entry.demo as Record<string, unknown>;
+    const sample = illustration(themeId, entry.demo) as Record<string, unknown>;
     if (!roles && !raw.hasDraftPhotos) {
       data.images = sample.images;
       data.slug = sample.slug;

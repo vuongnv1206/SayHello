@@ -17,6 +17,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.4 · Hiện đủ mẫu](STUDIO.md) đã đối chiếu thứ tự phần và ảnh của 64 đường dẫn demo với Studio, tính theo mẫu đại diện của sáu đường dẫn cũ đã ẩn. Giờ Lành dùng cùng bộ ảnh minh họa để giữ ba phần xen kẽ. Chromium đã bấm Dùng mẫu này và đối chiếu các phần trong iframe trên Vows 320, Hiyori B 390, Stitch 1440 px. Chưa đối chiếu từng hiệu ứng trên máy thật.
+- [7.3 · Ảnh trong lịch sử](STUDIO.md) đã thử PGlite và Chromium 390 px với bản chỉ thay ảnh, từ chối khác chủ, tab cũ và ảnh nháp đang sửa. PNG công khai giữ nguyên trước khi lưu và khớp bản cũ sau khi lưu. Chưa chạy migration trên máy chủ.
+
 - [7.3 · Ảnh nháp](STUDIO.md) đã kiểm tra bằng PGlite và Chromium 390 px. Tải, đổi ảnh chính, xóa, đổi bố cục, lỗi phiên bản, quyền đọc ảnh, tải lại và phát hành PNG đều đã thử trong `tests/studio-api.mjs`. Chưa chạy migration trên máy chủ.
 
 - [7.3 · Nháp khi sửa thiệp đã lưu](STUDIO.md) đã thử trên Chromium 390 px với hai tab, tải lại sau khi mở lịch sử, lỗi 502 rồi lưu lại thành công. Bản công khai giữ nguyên trong khi sửa nội dung.

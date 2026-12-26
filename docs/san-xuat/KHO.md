@@ -18,6 +18,9 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi gộp demo, so sánh đúng mẫu đại diện mà trang đang dựng. Kiểm tra cả thứ tự các phần và danh sách ảnh trước khi nhập, sau khi tải ảnh đầu và khi ẩn hết ảnh. Dùng `node tests/studio-full-template.spec.mjs` với WEB_URL trỏ tới bản build. Ảnh minh họa chi phối cả số phần xen kẽ của Giờ Lành.
+- Lưu tham chiếu ảnh công khai trước khi cập nhật thiệp. Cả hàng đợi dọn tệp lẫn hạn mức tải phải loại trừ ảnh còn được bản đang xem hoặc lịch sử giữ lại. Khi đưa ảnh cũ về thư viện, gỡ khóa tệp khỏi hàng đợi trong cùng giao dịch.
+
 - Khi thay ảnh đã phát hành, khóa dòng thiệp trước khi lấy danh sách ảnh khách được đọc và bố cục hiện tại. Loại tệp còn được bản công khai tham chiếu khỏi hàng đợi dọn và hạn mức tệp chờ. Chỉ gỡ tham chiếu sau khi lưu nội dung trong cùng giao dịch. Kiểm tra cả URL ảnh cũ, trang khách và PNG đường dẫn khi ghi thất bại.
 
 - Nháp sửa thiệp đã lưu dùng mã phiên bản do máy chủ trả sau khi xác thực. So sánh với dữ liệu ban đầu để chỉ ghi phần thay đổi, tách khỏi nháp tạo mới. So giá trị đã đọc trước khi ghi hoặc xóa để tránh xóa nháp khác. Nếu tab khác đã ghi, chuyển sang bộ nhớ phiên và báo cho người dùng trước khi đóng tab.

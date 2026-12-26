@@ -3,7 +3,7 @@
   const [, route, theme, variant] = location.pathname.split("/");
   if (!theme || !["demo", "thu"].includes(route)) return;
   const source = new URLSearchParams(location.search);
-  const query = new URLSearchParams({ mau: decodeURIComponent(theme) });
+  const query = new URLSearchParams({ mau: decodeURIComponent(document.currentScript?.dataset.studioTheme || theme) });
   const palette = variant ? decodeURIComponent(variant) : source.get("topic");
   if (palette) query.set("mau-sac", palette);
   for (const key of ["chu", "dau", "ngay", "k"]) {
