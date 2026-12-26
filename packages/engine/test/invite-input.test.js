@@ -321,3 +321,20 @@ test('một bên có người đại diện và thứ bậc, không tự thêm d
   }
   assert.deepEqual(missing, []);
 });
+
+test('người mời, giọng văn và lời tự viết độc lập', () => {
+  const theme = { id: 'stitch', voice: 'than-mat', scenes: [], defaults: {} };
+  function make(patch) {
+    const { value } = parseInvitationInput({ ...body, wording: {host:'bride',region:'south'}, ...patch });
+    return buildContext(theme, buildInviteData({}, value.content, 'abc'));
+  }
+  const formal = make({voice:'trang-trong'});
+  assert.equal(formal.invitation.greeting, 'Gia đình nhà gái trân trọng kính mời');
+  assert.match(formal.invitation.ending, /nâng ly/);
+  assert.match(formal.texts.rsvpLead, /gia đình nhà gái/);
+  assert.equal(make({}).invitation.greeting, 'Gia đình nhà gái thân mời');
+  const custom = make({rsvpLead:'Xác nhận nhé',thanks:'Cảm ơn nhiều'});
+  assert.equal(custom.texts.rsvpLead,'Xác nhận nhé');
+  assert.equal(custom.texts.thanksCustom,'Cảm ơn nhiều');
+  assert.equal(make({wording:{host:'__proto__',region:'invalid'}}).invitation,null);
+});

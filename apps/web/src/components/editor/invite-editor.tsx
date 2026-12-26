@@ -394,6 +394,13 @@ export function InviteEditor({
         onGuest={s.setGuest}
         families={s.families}
         onPatchFamily={s.patchFamily}
+        defaultVoice={currentTheme?.defaultVoice}
+        wording={s.wording}
+        onWording={s.setWording}
+        rsvpLead={s.rsvpLead}
+        onRsvpLead={s.setRsvpLead}
+        thanks={s.thanks}
+        onThanks={s.setThanks}
         voice={s.voice}
         music={s.music}
         musicStart={s.musicStart}

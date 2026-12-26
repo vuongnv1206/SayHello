@@ -87,7 +87,7 @@ function invite(c){
   const e=c.main||c.events[0];
   const tag=html`<span class="st-tag">${monogram(c)}</span>`;
   return html`<div class="st-intro">
-    <small><em>sewn with love</em>Trân trọng kính mời ${c.guest('bạn')}</small>
+    <small><em>sewn with love</em>${c.invitation?.greeting||'Trân trọng kính mời'} ${c.guest('bạn')}</small>
     ${c.data.images?.hero?html`<figure><img src="${c.img('hero')}" alt="${c.names.pair}"></figure>`:''}
     ${tag}
     <div class="st-names">

@@ -152,7 +152,7 @@ export default defineTheme({
  {id:'loi-moi',label:'Lời mời',render:c=>html`<div class="hy-top">
  <em>Wedding Invitation</em><p>${date(c)?[date(c).y,two(date(c).mo),two(date(c).d)].join(' . '):''}</p>
  ${portrait(c)}<h1>${c.names.first}${stamp(c)}${c.names.second}</h1></div>
- <div class="hy-note">${c.data.privateNote||c.texts?.letter||'Trân trọng kính mời bạn đến chung vui cùng hai gia đình trong ngày thành hôn của chúng mình.'}</div>
+ <div class="hy-note">${c.data.privateNote||c.texts?.letter||(c.invitation?html`${c.invitation.greeting} ${c.guest()} ${c.invitation.ending}`:null)||'Trân trọng kính mời bạn đến chung vui cùng hai gia đình trong ngày thành hôn của chúng mình.'}</div>
  ${renderFamilies(c,'hy')}
  <div class="hy-margins" aria-hidden="true"><svg viewBox="0 0 280 620">${vine(133,586,-13,23)}${vine(136,584,39,8)}</svg><svg viewBox="0 0 280 620">${vine(168,598,14,24)}${vine(168,587,-29,9)}</svg></div>
  <canvas class="hy-fall" aria-hidden="true"></canvas>

@@ -1,6 +1,7 @@
 // Biến dữ liệu thiệp (invite.json hoặc bản ghi Supabase) thành ctx mà các cảnh dùng để dựng HTML.
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
 import { readLayout } from './section-layout.js';
+import { invitationCopy } from './invitation-copy.js';
 import { monogram } from './monogram.js';
 import { html, br, splitText } from './html.js';
 import { fmt, gcalUrl, icsUrl } from './date.js';
@@ -113,6 +114,11 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const [first, second] = d.order === 'bride-first' ? [d.bride, d.groom] : [d.groom, d.bride];
   // Thiệp được chọn giọng riêng (invite.voice); giá trị lạ thì theo mẫu
   const voice = Object.hasOwn(VOICES, d.voice) ? d.voice : theme.voice;
+  const invitation = kind ? null : invitationCopy(d.wording, voice);
+  if (invitation) {
+    d.texts = { ...d.texts, rsvpLead: d.texts?.rsvpLeadCustom || invitation.rsvpLead,
+      thanksCustom: d.texts?.thanksCustom || invitation.thanksCustom };
+  }
   const say = createVoice(voice, theme.voiceText);
   const images = d.images || {};
   const album = (images.album || []).map(s => absolutize(s, assetBase)).filter(Boolean);
@@ -124,7 +130,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {
-    theme, data: d, voice, say, html, br, fmt, splitText, announce, kind,
+    theme, data: d, invitation, voice, say, html, br, fmt, splitText, announce, kind,
     texts: d.texts || {},
     monogram: monogram(theme.id, d.groom.short, d.bride.short, d.order, d.groomInitial, d.brideInitial),
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
@@ -147,7 +153,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
       return { bg, fg };
     },
     // Chỗ điền tên khách: máy chủ để chữ mặc định, trình duyệt thay bằng ?k= nếu có
-    guest(fallback = say('guest')) { return html`<span data-guest data-fallback="${fallback}">${fallback}</span>`; },
+    guest(fallback = say('guest')) { return html`<span data-guest data-fallback="${invitation?.guest || fallback}">${invitation?.guest || fallback}</span>`; },
     has(feature) {
       if (layout.includes('omit:' + feature)) return false;
       if (theme.features?.[feature] === 'off') return false;

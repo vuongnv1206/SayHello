@@ -1352,7 +1352,7 @@ export function StudioCanvas({
   }, [destination, readOnly, activeSlot, buffers, payload, loadIntoInactive]);
 
   // History clones nested fields even on unrelated edits. Refresh only on content changes.
-  const editorialContent = JSON.stringify([payload.vows, payload.families, payload.groomFull, payload.brideFull]);
+  const editorialContent = JSON.stringify([payload.wording, payload.voice, payload.rsvpLead, payload.thanks, payload.vows, payload.families, payload.groomFull, payload.brideFull]);
   useEffect(() => {
     const controller = new AbortController();
     const t = window.setTimeout(() => {

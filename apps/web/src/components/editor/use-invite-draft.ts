@@ -94,6 +94,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [order, setOrderState] = useState("groom-first");
   const [families, setFamiliesState] = useState(blankFamilies);
   const [hasFamilies, setHasFamilies] = useState(false);
+  const [wording, applyWording] = useState<InviteDraftSnapshot["wording"]>();
   const [voice, setVoiceState] = useState("");
   const [music, setMusicState] = useState("");
   const [musicStart, setMusicStartState] = useState(0);
@@ -158,6 +159,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setBrideInitial(next.brideInitial || "");
     setOrderState(next.order);
     setFamiliesState(next.families);
+    applyWording(next.wording);
     setVoiceState(next.voice);
     setMusicState(next.music);
     setMusicStartState(next.musicStart);
@@ -259,6 +261,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             return { representative: f?.representative || "", rank: f?.rank || "", father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
           });
           setHasFamilies(!!item.content.families?.length);
+          next.wording = item.content.wording;
           next.voice = item.content.voice || "";
           next.music = item.content.music || "";
           next.musicStart = Number(item.content.musicStart || 0);
@@ -358,6 +361,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           next.brideInitial = initialLetter(d.brideInitial);
           if (typeof d.order === "string") next.order = d.order;
           if (Array.isArray(d.families) && d.families.length === 2) next.families = d.families;
+          if (typeof d.wording?.host === "string" && typeof d.wording.region === "string") next.wording = d.wording;
           if (typeof d.voice === "string") next.voice = d.voice;
           if (typeof d.music === "string") next.music = d.music;
           if (typeof d.musicStart === "number") next.musicStart = d.musicStart;
@@ -418,7 +422,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -797,10 +801,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
     photoSlug: editing || undefined, photoRevision, guest: guest || undefined, accepting,
-    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
+    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -817,7 +821,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
         slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-        groomFull, brideFull, groomInitial, brideInitial, order, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
+        groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
         accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
@@ -889,6 +893,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       ...cur, groomInitial: initialLetter(g) || undefined, brideInitial: initialLetter(b) || undefined,
     }), { kind: "discrete" }),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
+    wording, setWording: (value: InviteDraftSnapshot["wording"]) => commitSnapshot(cur => ({ ...cur, wording: value }), { kind: "discrete" }),
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,

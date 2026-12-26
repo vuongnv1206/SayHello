@@ -25,6 +25,7 @@ export type LivePreviewPayload = {
   brideInitial?: string;
   order: string;
   city: string;
+  wording?: import("./types").Wording;
   voice: string;
   music: string;
   musicStart?: number;

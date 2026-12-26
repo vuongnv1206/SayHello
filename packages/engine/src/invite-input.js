@@ -6,6 +6,7 @@ const paperThemes=['botanical-pressed-wildflower','wild-stems'];
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
 // Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
 import { isInviteSlug } from './guest-input.js';
+import { readWording } from './invitation-copy.js';
 import { VOICES } from './voice.js';
 
 // Mã ngân hàng theo VietQR (img.vietqr.io)
@@ -144,6 +145,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     accounts.push({ who: a.who === 'Cô dâu' ? 'Cô dâu' : 'Chú rể', bank: bank[1], bankCode: bank[0], number, name });
   }
 
+  const wording = readWording(body.wording);
   const voice = clean(body.voice, 20);
   if (voice && !Object.hasOwn(VOICES, voice)) return fail('Giọng lời mời không hợp lệ');
   const music = clean(body.music, 20);
@@ -193,6 +195,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(groomInitial ? { groomInitial } : {}),
     ...(brideInitial ? { brideInitial } : {}),
     ...(brideFirst ? { order: 'bride-first' } : {}),
+    ...(wording ? { wording } : {}),
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
     ...(music ? { music } : {}),
@@ -241,6 +244,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     events,
     places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue, ...(e.mapLink ? { mapLink: e.mapLink } : {}) })),
     accounts: Array.isArray(content.accounts) ? content.accounts : [],
+    ...(content.wording ? { wording: content.wording } : {}),
     families: Array.isArray(content.families) ? content.families : [], guestGroups: [],
     ...(voice ? { voice } : {}),
     effects: content.effects !== false,
@@ -250,6 +254,6 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
-    ...(texts ? { texts: { ...demo.texts, ...(texts.letter ? { letter: texts.letter } : {}), ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
+    ...(texts ? { texts: { ...demo.texts, ...(texts.letter ? { letter: texts.letter } : {}), ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead, ...(content.wording ? { rsvpLeadCustom: texts.rsvpLead } : {}) } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),
   };
 }

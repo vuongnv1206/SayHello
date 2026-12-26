@@ -19,6 +19,7 @@ export default function CreatePage() {
       ? `/posters/${entry.id}.jpg`
       : entry.preview,
     calendarParts: calendarOptions(entry.id),
+    defaultVoice: entry.theme.voice,
     hasCountdown: ["optional", "required"].includes(entry.theme.features?.countdown || ""),
     hasAnnounce: Boolean(entry.theme.announce),
     category: (entry.theme.category || "doc-ban") as ThemeCategory,

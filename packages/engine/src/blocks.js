@@ -118,6 +118,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
   <dialog class="sh-quick" id="sh-quick" aria-labelledby="sh-quick-t">
     <div class="sh-quick-in">
       <header><h2 id="sh-quick-t">${say(ctx.has('rsvp') ? 'quickTitle' : 'quickInfo')}</h2><button type="button" class="sh-x" data-sh="quick-close" aria-label="${say('close')}">×</button></header>
+      ${ctx.invitation ? html`<p class="sh-invitation">${ctx.invitation.greeting} ${ctx.guest()} ${ctx.invitation.ending}</p>` : ''}
       <p class="sh-quick-names">${names.pair}</p>
       <ul class="sh-quick-events">
         ${events.map((e, i) => html`<li data-ev="${i}">

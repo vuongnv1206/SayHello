@@ -7,6 +7,7 @@ import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
 import { EventMilestones } from "./event-milestones";
 import { EventDirections } from "./event-directions";
+import { invitationCopy } from "@sayhello/engine/invitation-copy";
 import { WheelTimePicker } from "./wheel-time-picker";
 import { lunarText } from "@sayhello/engine/lunar";
 import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
@@ -18,7 +19,7 @@ import {
 import { FavoriteHeart, favoriteId, useDesignFavorites } from "../design-favorites";
 import { PhotoEditor } from "./photos/photo-editor";
 import { MAX_DRAFT_EVENTS } from "./draft-history";
-import { SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
+import { SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type Wording, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
 import type { PhotoPlacement } from "./draft-history";
 import { isEditorialKey } from "@/lib/studio-sections";
@@ -322,6 +323,13 @@ export type StudioSheetsProps = {
   onGuest?: (v: string) => void;
   families?: Family[];
   onPatchFamily?: (i: number, p: Partial<Family>) => void;
+  defaultVoice?: string;
+  wording?: Wording;
+  onWording: (value: Wording) => void;
+  rsvpLead: string;
+  onRsvpLead: (value: string) => void;
+  thanks: string;
+  onThanks: (value: string) => void;
   voice: string;
   music: string;
   musicStart: number;
@@ -388,6 +396,7 @@ export function StudioSheets({
   onGuest,
   families = [],
   onPatchFamily,
+  defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
   voice,
   music,
   musicStart,
@@ -413,6 +422,7 @@ export function StudioSheets({
   const auto = monogram(theme, groom, bride, order);
   const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
   const [selectedEvent, selectEvent] = useState<number | null>(null);
+  const copy = invitationCopy(wording, voice || defaultVoice);
   const countdownIndex = events.findIndex(event => event.countdown);
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const quick = sheet === "quick";
@@ -617,6 +627,43 @@ export function StudioSheets({
                   )}
                 </div>
               </details>
+              <details className="group border-t border-[var(--studio-line)]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm [&::-webkit-details-marker]:hidden">
+                  Lời mời và xưng hô<span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+                </summary>
+                <div className="grid min-w-0 gap-2">
+                  <span className={studioLabel}>Người đứng tên mời</span>
+                  <Select ariaLabel="Người đứng tên mời" size="sm" value={wording.host} onChange={host => onWording({ ...wording, host })}>
+                    <option value="">Theo mẫu</option>
+                    <option value="couple">Cô dâu và chú rể</option>
+                    <option value="families">Hai gia đình</option>
+                    <option value="groom">Gia đình nhà trai</option>
+                    <option value="bride">Gia đình nhà gái</option>
+                  </Select>
+                  <span className={studioLabel}>Giọng văn</span>
+                  <Select ariaLabel="Giọng văn" size="sm" value={voice} onChange={onVoice}>
+                    <option value="">Theo mẫu</option>
+                    <option value="trang-trong">Trang trọng</option>
+                    <option value="than-mat">Thân mật</option>
+                  </Select>
+                  <span className={studioLabel}>Câu mời trong Thông tin nhanh</span>
+                  <Select ariaLabel="Câu mời" size="sm" value={wording.region} onChange={region => onWording({ ...wording, region })}>
+                    <option value="">Theo mẫu</option>
+                    <option value="north">Miền Bắc · Dự lễ thành hôn</option>
+                    <option value="central">Miền Trung · Kết tình thông gia</option>
+                    <option value="south">Miền Nam · Nâng ly mừng tiệc</option>
+                  </Select>
+                  {copy && <p aria-live="polite" className="break-words rounded-xl bg-[var(--studio-hover)] p-3 text-base">
+                    {copy.greeting} {guest?.trim() || copy.guest} {copy.ending}
+                  </p>}
+                  <label className={studioLabel}>Lời mời xác nhận
+                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.rsvpLead || "Theo mẫu"} maxLength={200} value={rsvpLead} onChange={e => onRsvpLead(e.target.value)} />
+                  </label>
+                  <label className={studioLabel}>Lời cảm ơn
+                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.thanksCustom || "Theo mẫu"} maxLength={200} value={thanks} onChange={e => onThanks(e.target.value)} />
+                  </label>
+                </div>
+              </details>
               {onPatchFamily && (order === "bride-first" ? [1, 0] : [0, 1]).map(idx => {
                 const fam = families[idx];
                 if (!fam) return null;
@@ -688,7 +735,7 @@ export function StudioSheets({
             <div className="flex flex-col gap-4">
               <div>
                 <span className={studioLabel}>Cách xưng hô</span>
-                <Select size="sm" value={voice} onChange={onVoice}>
+                <Select ariaLabel="Giọng văn" size="sm" value={voice} onChange={onVoice}>
                   <option value="">Theo mẫu</option>
                   <option value="trang-trong">Trang trọng (quý khách, chúng tôi)</option>
                   <option value="than-mat">Thân mật (bạn, chúng mình)</option>

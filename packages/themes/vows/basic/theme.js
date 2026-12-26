@@ -291,7 +291,7 @@ export default defineTheme({
     ${front(c)?html`<img class="portrait" src="${front(c)}" fetchpriority="high" alt="${c.names.pair}">`:''}
     ${mast()}<span class="barcode" aria-hidden="true">FOREVER EDITION</span>
     <div class="covertext">
-      <p>Trân trọng kính mời ${c.guest('bạn')}</p>
+      <p>${c.invitation?.greeting||'Trân trọng kính mời'} ${c.guest('bạn')}</p>
       <h1>${c.names.first} <i>&amp;</i> ${c.names.second}</h1>
       <em>${c.texts.ceremony||'Lễ thành hôn'}</em>
       <p class="when">${ngayDu(date(c))}</p>

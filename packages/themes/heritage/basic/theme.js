@@ -12,7 +12,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
   <button class="hr-gate" aria-label="Mở thiệp">
     <i aria-hidden="true"></i><i aria-hidden="true"></i>
     <span class="hr-cover">
-      <small>Trân trọng kính mời</small>
+      <small>${c.invitation?.greeting||'Trân trọng kính mời'}</small>
       <b>${c.monogram.first} <em>&amp;</em> ${c.monogram.second}</b>
       <span>${coverDate(c)}</span>
       ${drawing(1)}
@@ -64,7 +64,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
  }},render:c=>html`
    ${c.data.images?.hero?html`<img class="hr-photo" src="${c.img('hero')}" alt="${c.names.pair}" fetchpriority="high">`:''}
    <div class="hr-invite">
-     <small>Trân trọng kính mời</small>
+     <small>${c.invitation?.greeting||'Trân trọng kính mời'}</small>
      <p>${c.guest('bạn')} đến dự lễ cưới của</p>
      <h1><span>${c.names.first}</span><em>&amp;</em><span>${c.names.second}</span></h1>
      <p>${coverDate(c)}</p>
