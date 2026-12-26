@@ -3,6 +3,7 @@ import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello
 import { readJson, reply, isSecure } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import { currentUser } from "@/lib/auth";
+import { personalSceneFields } from "@/lib/studio-sections";
 import { photoData } from "@/lib/photos";
 
 type PreviewPayload = Record<string, unknown> & {
@@ -116,12 +117,10 @@ export async function POST(request: Request) {
       data.images = sample.images;
       data.slug = sample.slug;
     }
-    const personalDetails = themeId === "stitch" && Boolean(data.tips || data.program ||
-      data.dressCode || (Array.isArray(data.dressColors) && data.dressColors.length));
+    const personalFields = personalSceneFields(themeId, data);
     for (const key of ["story", "program", "tips", "deadline", "contacts", "travel", "stays",
       "privateNote", "dressCode", "dressColors", "paperInvite", "city", "accounts", "families"]) {
-      // Stitch combines these fields in one scene. Stop illustrating it as soon as the couple fills any part.
-      if (personalDetails && ["tips", "program", "dressColors", "dressCode"].includes(key)) continue;
+      if (personalFields.has(key)) continue;
       const value = data[key];
       if ((!value || (Array.isArray(value) && !value.length)) && sample[key]) data[key] = sample[key];
     }

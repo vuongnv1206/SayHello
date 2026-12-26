@@ -34,6 +34,15 @@ try {
     await button("Lưu ý cho khách").click();
     await field("Lưu ý 1").fill("Gửi xe ở cổng sau");
     await scene(stitch ? "mau" : "luu-y", "Gửi xe ở cổng sau");
+    await button("Lịch trình buổi tiệc").click();
+    await field("Giờ 1").fill("17:43");
+    await field("Hoạt động 1").fill("Tiệc trà");
+    await field("Ghi chú 1").fill("Bên giàn hoa");
+    await scene(stitch ? "mau" : "lich", "Bên giàn hoa");
+    await button("Thêm hoạt động").click();
+    await field("Hoạt động 2").fill("Tặng quà");
+    await scene(stitch ? "mau" : "lich", "Tặng quà");
+    await button("Xóa hoạt động 2").click();
     const note = stitch ? "Lời nhắn" : "Lời mời";
     await button(note).click();
     await field(note).fill("Hẹn gặp bên hồ");
@@ -42,9 +51,22 @@ try {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.vows?.privateNote === "Hẹn gặp bên hồ");
     await page.reload({ waitUntil: "domcontentloaded" });
     await scene("chuyen", "Một ngày tháng tám");
+    await scene(stitch ? "mau" : "lich", "Tiệc trà");
+    assert.doesNotMatch(await frame.locator(stitch ? "#mau" : "#lich").textContent(), /Tặng quà/);
     assert.doesNotMatch(await frame.locator("#chuyen").textContent(), /Lễ đính hôn/);
     await scene(stitch ? "loi-nhan" : "loi-moi", "Hẹn gặp bên hồ");
     console.log("PASS", theme, width, "add, restore, remove and reload");
+    await page.close();
+  }
+  for (const [theme, dressCode] of [["exhibit", false], ["korean", true], ["phong-thu", false]]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto((process.env.WEB_URL || "http://localhost:3000") + "/tao-thiep/?mau=" + theme, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Thêm", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor();
+    assert.equal(await dialog.getByRole("button", { name: "Gợi ý trang phục" }).count(), Number(dressCode));
+    assert.equal(await dialog.getByRole("button", { name: "Lịch trình buổi tiệc" }).count(), Number(theme !== "phong-thu"));
+    console.log("PASS", theme, "supported fields");
     await page.close();
   }
 } finally {
