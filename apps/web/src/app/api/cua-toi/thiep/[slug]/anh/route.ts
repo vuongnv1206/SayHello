@@ -29,7 +29,11 @@ export async function POST(request: Request, { params }: Context) {
   if (!sameOrigin(request)) return reply({ error: "Yêu cầu không hợp lệ" }, 403);
   const { slug } = await params;
   const requested = new URL(request.url).searchParams.get("slot") || "";
-  const slot = requested === "library" ? "library-" + randomUUID() : requested;
+  const retryId = request.headers.get("X-Studio-Upload");
+  if (retryId !== null && (requested !== "library" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(retryId))) {
+    return reply({ error: "Mã tải ảnh không hợp lệ" }, 400);
+  }
+  const slot = requested === "library" ? "library-" + (retryId || randomUUID()) : requested;
   if (requested.startsWith("library-")) return reply({error:"Hãy tải ảnh mới vào thư viện"},400);
   if (!isInviteSlug(slug) || !validPhotoSlot(slot)) return reply({ error: "Vị trí ảnh không hợp lệ" }, 400);
   const auth = await requireUser(request);
@@ -42,6 +46,9 @@ export async function POST(request: Request, { params }: Context) {
   try {
     const photos = await listPhotos(slug, auth.user.id);
     if (!photos) return reply({ error: "Không có thiệp này" }, 404);
+    // An earlier upload may have committed before the browser lost its response.
+    const existing = retryId && photos.find(photo => photo.slot === slot);
+    if (existing) return reply({ photo: { slot, id: existing.id, url: photoUrl(slug, existing.id) } });
     const chunks: Uint8Array[] = [];
     let size = 0;
     const reader = request.body?.getReader();

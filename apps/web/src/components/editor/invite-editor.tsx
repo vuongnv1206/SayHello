@@ -387,6 +387,8 @@ export function InviteEditor({
         effects={s.effects}
         onEffects={s.setEffects}
         saving={s.saving}
+        resuming={Boolean(s.pendingSlug)}
+        saveProgress={s.saveProgress}
         error={s.error}
         needsAuthToSave={s.needsAuthToSave}
         onSubmit={s.submit}

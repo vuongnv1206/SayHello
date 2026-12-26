@@ -284,6 +284,8 @@ export type StudioSheetsProps = {
   effects: boolean;
   onEffects: (v: boolean) => void;
   saving: boolean;
+  resuming: boolean;
+  saveProgress: string;
   error: string;
   needsAuthToSave: boolean;
   onSubmit: (e: React.FormEvent) => void;
@@ -342,6 +344,8 @@ export function StudioSheets({
   effects,
   onEffects,
   saving,
+  resuming,
+  saveProgress,
   error,
   needsAuthToSave,
   onSubmit,
@@ -361,7 +365,7 @@ export function StudioSheets({
   }
 
   return (
-    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next) { audioRef.current?.pause(); setPlaying(false); onClose(); } }}>
+    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { audioRef.current?.pause(); setPlaying(false); onClose(); } }}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
         <RadixDialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
@@ -575,6 +579,10 @@ export function StudioSheets({
 
           {sheet === "publish" && (
             <form onSubmit={onSubmit} className="flex flex-col gap-4">
+              {resuming && !saving && (
+                <p className="text-[14px]">Thiệp đã có đường dẫn. Khi lưu tiếp, Studio sẽ kiểm tra những ảnh đã tải lên.</p>
+              )}
+              <div inert={saving} className="flex flex-col gap-4">
               <div className="flex flex-wrap gap-2 text-[13px]">
                 {([
                   {
@@ -630,7 +638,7 @@ export function StudioSheets({
                     required
                     minLength={3}
                     maxLength={64}
-                    readOnly={Boolean(editing)}
+                    readOnly={Boolean(editing) || resuming}
                     value={address}
                     onChange={(e) => onSlug(e.target.value.toLowerCase())}
                     placeholder="minh-truc"
@@ -642,9 +650,10 @@ export function StudioSheets({
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
               <Toggle title="Nhận hồi âm và lời chúc" note="Tắt khi đã chốt số bàn tiệc." checked={accepting} onChange={onAccepting} />
 
+              </div>
               {needsAuthToSave && (
                 <div role="alert" className="rounded-[10px] border border-[var(--studio-line)] bg-[var(--studio-hover)] p-3 text-[13.5px] leading-relaxed">
-                  <p className="text-[var(--studio-ink)]">Bản nháp đã lưu trên trình duyệt này. Đăng nhập để lưu thiệp và tạo link gửi khách.</p>
+                  <p className="text-[var(--studio-ink)]">Đăng nhập để lưu thiệp và tạo đường dẫn gửi khách.</p>
                   <Link href="/dang-nhap/" className="mt-2 inline-flex h-8 items-center rounded-full bg-[var(--studio-ink)] px-4 text-[13px] font-medium text-[var(--studio-bg)]">
                     Đăng nhập để lưu
                   </Link>
@@ -657,7 +666,7 @@ export function StudioSheets({
                 disabled={saving}
                 className="mt-1 h-11 w-full cursor-pointer rounded-full bg-[var(--studio-ink)] text-[14px] font-medium text-[var(--studio-bg)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
-                {saving ? "Đang lưu..." : editing ? "Lưu thay đổi" : "Lưu & tạo đường dẫn"}
+                {saving ? saveProgress : resuming ? "Lưu tiếp" : editing ? "Lưu thay đổi" : "Lưu & tạo đường dẫn"}
               </button>
             </form>
           )}

@@ -14,7 +14,7 @@ import {
   type InviteDraftSnapshot,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
-import { clearDraftPhotos, flushDraftPhotosToServer } from "./photos/draft-photos";
+import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
 import type { InlineFieldKey } from "./studio-types";
 import {
@@ -105,6 +105,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [accounts, setAccountsState] = useState<AccountForm[]>(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
   const [slug, setSlugState] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
+  const [pendingSlug, setPendingSlug] = useState("");
+  const [saveProgress, setSaveProgress] = useState("");
   const [published, setPublished] = useState(true);
   const [accepting, setAccepting] = useState(true);
   const [error, setError] = useState("");
@@ -352,6 +354,13 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           if (typeof d.main === "number") next.main = d.main;
           if (Array.isArray(d.accounts) && d.accounts.length === 2) next.accounts = d.accounts;
           if (typeof d.guest === "string") setGuest(d.guest);
+          if (typeof d.pendingSlug === "string" && /^[a-z0-9-]{3,64}$/.test(d.pendingSlug)) setPendingSlug(d.pendingSlug);
+          if (typeof d.published === "boolean") setPublished(d.published);
+          if (typeof d.accepting === "boolean") setAccepting(d.accepting);
+          if (typeof d.slug === "string" && d.slugTouched) {
+            next.slug = d.slug;
+            next.slugTouched = true;
+          }
           setDraftRestored(true);
         }
       }
@@ -388,7 +397,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -698,6 +707,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     } catch { /* ignore */ }
     const blank = buildInitialSnapshot(defaultThemeId(themes));
     commitSnapshot(() => blank, { kind: "discrete" });
+    setPendingSlug("");
     setHasPresetTheme(false);
     setGuest("");
     setDraftRestored(false);
@@ -755,47 +765,75 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
   }), [editing, photoRevision, guest, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
-  const address = slugTouched ? slug : slugOf(groom, bride);
+  const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (saving) return;
     setSaving(true);
     setError("");
+    setNeedsAuthToSave(false);
+    setSaveProgress("Đang kiểm tra thiệp…");
     try {
+      if (!navigator.onLine) throw new Error("Đang mất kết nối. Kết nối lại rồi thử lưu tiếp.");
       if (editing) await flushPhotos.current?.();
-      const response = await fetch(editing ? `/api/cua-toi/thiep/${encodeURIComponent(editing)}/` : "/api/cua-toi/thiep/", {
-        method: editing ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-          groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters,
-          vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
-          families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
-          accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-        }),
-      });
-      if (response.status === 401) {
-        try {
+      const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
+      const payload = {
+        slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
+        groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters,
+        vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
+        families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
+        accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
+      };
+      const base = "/api/cua-toi/thiep/";
+      const endpoint = base + encodeURIComponent(editing || address) + "/";
+      const save = async (update: boolean, visible: boolean) => {
+        const response = await fetch(update ? endpoint : base, {
+          method: update ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, published: visible }),
+        });
+        if (response.status === 401) {
+          flushPending.current();
+          setNeedsAuthToSave(true);
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok || data.slug !== (editing || address)) {
+          throw new Error(data.error || "Chưa xác nhận được thiệp. Hãy thử lại.");
+        }
+      };
+      if (pendingSlug || records.some(record => !record.hidden)) {
+        if (!pendingSlug) {
+          // Check durable storage before creating a private invitation.
           window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
-          window.sessionStorage.setItem(HANDOFF_STORAGE_KEY, JSON.stringify({ mau: theme, palette, chu: groom.trim(), dau: bride.trim(), ngay: events[main]?.date?.slice(0, 10) || "", guest: guest.trim() }));
-        } catch { /* ignore */ }
-        setNeedsAuthToSave(true);
-        setSaving(false);
-        return;
+          await save(false, false);
+          stopLocalSave.current();
+          setPendingSlug(address);
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, pendingSlug: address }));
+        } else {
+          const check = await fetch(endpoint, { cache: "no-store" });
+          if (check.status === 401) setNeedsAuthToSave(true);
+          const { item } = await check.json().catch(() => ({}));
+          if (!check.ok || item?.slug !== pendingSlug || item.published !== false) {
+            throw new Error("Chưa xác nhận được bản riêng tư. Hãy kiểm tra thiệp trong Quản lý.");
+          }
+        }
+        await flushDraftPhotosToServer(address, theme, palette, records, setSaveProgress);
+        setSaveProgress("Đang hoàn tất thiệp…");
+        await save(true, published);
+      } else {
+        await save(Boolean(editing), published);
       }
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "Chưa lưu được, bạn thử lại");
-      if (!editing && typeof data.slug === "string" && data.slug) {
-        await flushDraftPhotosToServer(data.slug, theme, palette, placements);
-      }
-      stopLocalSave.current();
-      try {
+      if (!editing && !clonedFrom) {
+        stopLocalSave.current();
+        for (const record of records) await deleteDraftPhoto(record.id);
         window.localStorage.removeItem(DRAFT_KEY);
-        window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
-      } catch { /* ignore */ }
+        try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* optional */ }
+      }
       window.location.replace("/quan-ly/");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Chưa lưu được, bạn thử lại");
+      setError(e instanceof TypeError ? "Kết nối bị gián đoạn. Ảnh nháp vẫn còn trên thiết bị. Hãy thử lưu tiếp."
+        : e instanceof Error ? e.message : "Chưa lưu được, bạn thử lại");
       setSaving(false);
     }
   }
@@ -810,7 +848,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, removeEvent, main, setMain, setMainEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
-    address, setSlug, published, setPublished, accepting, setAccepting,
+    pendingSlug, saveProgress, address, setSlug, published, setPublished, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };

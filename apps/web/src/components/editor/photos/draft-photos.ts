@@ -11,7 +11,7 @@ export type DraftPhotoMeta = {
   createdAt: number;
 };
 
-export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob };
+export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob; uploadId?: string };
 
 export type DraftPhotoItem = DraftPhotoMeta & { url: string; size: number };
 
@@ -88,35 +88,79 @@ export async function clearDraftPhotos(): Promise<void> {
 }
 
 /** Đẩy toàn bộ ảnh nháp trong IndexedDB lên máy chủ sau khi tạo thiệp thành công. */
-export async function flushDraftPhotosToServer(slug: string, theme: string, palette: string, placements?: PhotoPlacement[]): Promise<void> {
-  const records = arrangeDraftPhotos(await listDraftPhotos(true), placements).filter(record => !record.hidden);
-  if (!records.length) return;
+export async function flushDraftPhotosToServer(slug: string, theme: string, palette: string, records: (DraftPhotoRecord & PhotoPlacement)[], progress: (label: string) => void) {
+  const url = `/api/cua-toi/thiep/${encodeURIComponent(slug)}/anh/`;
+  const status = await fetch(url + "?theme=" + encodeURIComponent(theme), { cache: "no-store" });
+  if (!status.ok) throw new Error("Chưa kiểm tra được ảnh đã lưu. Vui lòng thử lại.");
+  const { photos, layout: saved } = await status.json() as {
+    photos: { slot: string; id: string }[];
+    layout?: { revision: number; data: { order: string[]; palette: string; roles: Record<string,string>; focus: Record<string,number> } };
+  };
+  const known = new Map(photos.map(photo => [photo.slot, photo.id]));
+  const owned = new Set(records.map(photo => "library-" + photo.uploadId));
+  if (photos.some(photo => !owned.has(photo.slot))) {
+    throw new Error("Thư viện trên máy chủ đã thay đổi. Mở Quản lý để kiểm tra trước khi lưu tiếp.");
+  }
+  // A photo may have been hidden locally between attempts. Detach its private
+  // upload before publishing. Keep the original in the local library.
+  for (const rec of records) {
+    if (!rec.hidden) continue;
+    const slot = "library-" + rec.uploadId;
+    const id = known.get(slot);
+    if (!id) continue;
+    const removed = await fetch(url, {
+      method: "DELETE", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slot, id }),
+    });
+    if (!removed.ok) throw new Error("Chưa gỡ được ảnh đã ẩn khỏi bản riêng tư. Hãy thử lại.");
+  }
   const order: string[] = [];
   const roles: Record<string, string> = {};
   const focus: Record<string, number> = {};
 
   for (const rec of records) {
-    const res = await fetch(`/api/cua-toi/thiep/${encodeURIComponent(slug)}/anh/?slot=library`, {
-      method: "POST",
-      headers: { "Content-Type": rec.blob.type || "image/webp" },
-      body: rec.blob,
-    });
-    if (!res.ok) throw new Error("Thiệp đã được tạo nhưng chưa tải đủ ảnh. Ảnh nháp vẫn còn trên thiết bị.");
-    const data = await res.json().catch(() => null);
-    const serverId = data?.photo?.id as string | undefined;
+    if (rec.hidden) continue;
+    progress(`Đang lưu ảnh ${order.length + 1}…`);
+    if (!rec.uploadId) throw new Error("Chưa chuẩn bị được ảnh nháp.");
+    let serverId = known.get("library-" + rec.uploadId);
+    if (!serverId) {
+      const res = await fetch(url + "?slot=library", {
+        method: "POST",
+        headers: { "Content-Type": rec.blob.type || "image/webp", "X-Studio-Upload": rec.uploadId },
+        body: rec.blob,
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error || "Chưa tải đủ ảnh. Ảnh nháp vẫn còn trên thiết bị.");
+      serverId = data?.photo?.id;
+    }
     if (!serverId) throw new Error("Chưa xác nhận được ảnh đã tải lên. Ảnh nháp vẫn còn trên thiết bị.");
     order.push(serverId);
     focus[serverId] = rec.focus;
     if (rec.role) roles[rec.role] = serverId;
   }
 
-  if (order.length) {
-    const layout = await fetch(`/api/cua-toi/thiep/${encodeURIComponent(slug)}/anh/`, {
+  if (order.length || photos.length) {
+    progress("Đang lưu bố cục…");
+    const previous = saved?.data;
+    if (previous && previous.palette === palette && JSON.stringify(previous.order) === JSON.stringify(order) &&
+        Object.keys(roles).length === Object.keys(previous.roles).length &&
+        Object.entries(roles).every(([key, id]) => previous.roles[key] === id) &&
+        order.every(id => previous.focus[id] === focus[id])) return;
+    const layout = await fetch(url, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ theme, revision: 0, data: { roles, order, palette, focus } }),
+      body: JSON.stringify({ theme, revision: saved?.revision ?? 0, data: { roles, order, palette, focus } }),
     });
     if (!layout.ok) throw new Error("Chưa lưu được bố cục. Ảnh nháp vẫn còn trên thiết bị.");
   }
-  for (const record of records) await deleteDraftPhoto(record.id);
+}
+
+export async function prepareDraftPhotos(placements?: PhotoPlacement[]) {
+  const records = await listDraftPhotos(true);
+  for (const record of records) {
+    if (record.uploadId) continue;
+    record.uploadId = crypto.randomUUID();
+    await putDraftPhoto(record);
+  }
+  return arrangeDraftPhotos(records, placements);
 }
