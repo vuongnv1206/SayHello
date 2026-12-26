@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.3](STUDIO.md) · Khách có nháp có thể hoàn tác và làm lại việc áp dụng mẫu từ thư viện ngay trong Studio. Dùng hai nút hiện có, không thêm màn xác nhận.
+
 - [2.1](STUDIO.md) · Đổi mẫu sau khi tải lại nháp giữ đúng các phần mặc định của mẫu đích. Khôi phục bản phát hành khác mẫu dùng vị trí ảnh của mẫu đích. Xem `tests/draft-history.test.mjs` và `tests/studio-design-memory.spec.mjs`.
 
 - [1.4 · Từ trang chủ và demo sang Studio](STUDIO.md) · `tests/gallery-photos.spec.mjs` đã thử tên, ngày và ảnh cùng một nháp tại 320, 390, 430 và 1440 px. `tests/studio-handoff.spec.mjs` kiểm tra giữ vị trí khi trở lại demo Stitch đã mở, ảnh tải muộn làm đổi chiều cao phía trên, dừng căn khi khách cuộn, không tự phát nhạc và giữ màu Hiyori B khi quay lại bìa đóng. `tests/gallery-history.spec.mjs` kiểm tra lịch sử thư viện ở 320 và 1440 px. Chưa thử trên điện thoại thật.

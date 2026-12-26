@@ -72,6 +72,28 @@ try {
   await button("Thử lưu lại").click();
   assert.equal((await draft()).groom, "Huy");
   console.log("PASS quota failure preserves previous draft and retries user edits");
+
+  const prior = await draft();
+  await page.goto(origin + "/tao-thiep/?mau=stitch&chu=Long&ngay=2031-05-10", { waitUntil: "domcontentloaded" });
+  const waitTheme = id => page.waitForFunction(id =>
+    JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.theme === id, id);
+  await waitTheme("stitch");
+  const selection = await draft();
+  assert.equal(selection.groom, "Long");
+  assert.equal(selection.events[selection.main].date.slice(0,10), "2031-05-10");
+  await button("Quay lại bước trước").click();
+  await waitTheme(prior.theme);
+  const reverted = await draft();
+  for (const key of ["palette", "placements", "savedDesigns", "groom", "events"]) {
+    assert.deepEqual(reverted[key], prior[key], key);
+  }
+  await button("Làm lại bước vừa hoàn tác").click();
+  await waitTheme("stitch");
+  assert.deepEqual((await draft()).events, selection.events);
+  await page.goto(origin + "/tao-thiep/?mau=stitch&chu=Long&ngay=2031-05-10", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => !location.search);
+  assert.equal(await button("Quay lại bước trước").isDisabled(), true);
+  console.log("PASS gallery selection undo, redo and unchanged selection");
 } finally {
   await browser.close();
 }

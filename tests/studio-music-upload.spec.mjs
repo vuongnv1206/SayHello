@@ -46,6 +46,7 @@ try {
     f.contentDocument?.querySelector("#sh-audio")?.src.startsWith("blob:")));
   await button("Đóng").click();
   await button("Gửi").click();
+  await page.getByPlaceholder("Địa điểm", { exact: true }).fill("Nhà hàng thử");
   await button("Lưu & tạo đường dẫn").click();
   await page.getByText(/Kết nối bị gián đoạn/).waitFor();
   assert.equal(updates,0);

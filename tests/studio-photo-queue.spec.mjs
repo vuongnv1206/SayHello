@@ -46,6 +46,7 @@ try {
     await page.getByText("Đang thêm ảnh 1/2…").waitFor();
     await click("Đóng");
     await click(width >= 640 ? "Lưu & gửi" : "Gửi");
+    await page.getByPlaceholder("Địa điểm", { exact: true }).fill("Nhà hàng thử");
     await click("Lưu & tạo đường dẫn");
     await page.getByText("Đang chờ thêm ảnh vào bản nháp…").first().waitFor();
     assert.equal(writes.length, 0);

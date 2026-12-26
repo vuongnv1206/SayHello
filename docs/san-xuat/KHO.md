@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Hoàn tác khi vào Studio.** Chụp trạng thái sau khi đọc và chuẩn hóa nháp, trước khi áp dụng dữ liệu từ thư viện. So sánh hai trạng thái bằng `snapshotsEqual` để bỏ qua lượt mở trùng. Giữ tham chiếu đến ảnh, tránh đưa tệp vào lịch sử.
+
 - **Đổi mẫu trong Studio.** JSON bỏ thuộc tính có giá trị `undefined`. Khi trả lại thiết kế đã lưu, khởi tạo từ `originalDesign()` rồi áp dụng tùy chỉnh. Kiểm thử qua một vòng ghi và đọc JSON với A mặc định, B đã ẩn phần, quay lại A.
 
 - Từ demo sang Studio, lưu cả vị trí cuộn tuyệt đối và phần thiệp đang đọc. Thử Back khi trình duyệt phải dựng lại trang và khi dùng bộ nhớ đệm. Để phát hiện lỗi ảnh tải trễ, tắt cơ chế giữ vị trí tự động của trình duyệt trong bài thử, thêm ảnh chưa biết chiều cao trước phần đang xem rồi mới gán nguồn. Thử lại sau khi người dùng chủ động cuộn để tránh kéo họ về vị trí cũ.

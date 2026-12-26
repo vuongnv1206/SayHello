@@ -373,6 +373,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     }
 
     const next = buildInitialSnapshot(initialThemeId);
+    let restored = false;
 
     try {
       const rawDraft = window.localStorage.getItem(DRAFT_KEY);
@@ -439,6 +440,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             next.slug = d.slug;
             next.slugTouched = true;
           }
+          restored = true;
           setDraftRestored(true);
         }
       }
@@ -446,6 +448,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
     // A gallery selection changes the design, not the couple's existing events.
     if (!Number.isInteger(next.main) || !next.events[next.main]) next.main = 0;
+    // Treat applying a gallery selection to an existing draft as one undoable edit.
+    const beforeSelection = restored && handoff ? cloneSnapshot(next) : null;
     const matched = typeof handoff?.mau === "string" && handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
     if (matched?.archived) {
       setUnavailableTheme(matched.name);
@@ -471,9 +475,12 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     }
 
     clearBurst();
-    historyRef.current = [];
-    setCanUndo(false);
     snapshotRef.current = cloneSnapshot(next);
+    historyRef.current = beforeSelection && !snapshotsEqual(beforeSelection, snapshotRef.current)
+      ? [beforeSelection] : [];
+    futureRef.current = [];
+    setCanUndo(historyRef.current.length > 0);
+    setCanRedo(false);
     applySnapshotToState(snapshotRef.current);
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
