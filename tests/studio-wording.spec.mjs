@@ -22,8 +22,12 @@ try {
         [...doc.querySelectorAll("section")].some(el => el.textContent.includes("Gia đình nhà gái trân trọng kính mời"));
     });
     await panel.getByLabel("Lời cảm ơn").fill("Cảm ơn riêng");
-    await choose(0,"Gia đình nhà gái");
     await choose(1,"Trang trọng");
+    if (theme === "stitch") {
+      await page.waitForFunction(() => document.querySelector("iframe.pointer-events-auto")?.contentDocument
+        ?.querySelector("#loi-moi")?.textContent.includes("Chúng tôi trân trọng kính mời"));
+    }
+    await choose(0,"Gia đình nhà gái");
     await choose(2,"Miền Nam · Nâng ly mừng tiệc");
     await check();
     assert.match(await panel.locator('[aria-live="polite"]').innerText(), /Gia đình nhà gái trân trọng kính mời quý khách.*nâng ly/);

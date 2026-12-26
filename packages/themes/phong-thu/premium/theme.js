@@ -454,7 +454,7 @@ export default defineTheme({
               <p>${t.inviteLine}</p>
               <h2 class="ho-ten"><span>${ho[0]}</span><i>cùng</i><span>${ho[1]}</span></h2>
               ${p ? html`<div class="khoi-ngay" data-so-le><span>${p.weekday}</span><b>${p.d}</b><span>Tháng ${p.mo}<br>${p.y}</span></div>` : ''}
-              <p>${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
+              <p>${ctx.invitation ? `Sự hiện diện của ${ctx.invitation.guest} là niềm vui trong ngày cưới.` : ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
             </article>
           </div>
           ${!ctx.has('countdown') ? '' : html`<div class="dem pt-r"${vao('dem')}>${countdown(ctx, { done: ctx.texts.cdDone || 'Chúng tôi đã về chung một nhà' })}</div>`}
@@ -471,7 +471,7 @@ export default defineTheme({
         const a = chiaAnh(ctx);
         return html`
         <div class="pt-phan p-nha">
-          ${tieu('Hai chúng mình', thuTu(ctx)[0] === 'groom' ? 'Chú rể và cô dâu' : 'Cô dâu và chú rể')}
+          ${tieu(ctx.invitation?'Đôi uyên ương':'Hai chúng mình', thuTu(ctx)[0] === 'groom' ? 'Chú rể và cô dâu' : 'Cô dâu và chú rể')}
           <div class="nha-luoi">${thuTu(ctx).map((v, i) => nguoi(ctx, v, a[v], i))}</div>
         </div>`;
       },

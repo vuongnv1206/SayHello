@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { defaultHost } from "@sayhello/engine/invitation-copy";
 import { calendarOptions, BANKS, FX_PRESETS, MUSIC_TRACKS, REVEAL_STYLES } from "@sayhello/engine";
 import { InviteEditor, type ThemeChoice } from "@/components/editor/invite-editor";
 import { getThemeStyles } from "@/lib/theme-styles";
@@ -25,6 +26,7 @@ export default function CreatePage() {
     category: (entry.theme.category || "doc-ban") as ThemeCategory,
     styles: getThemeStyles(entry.id),
     topics: getThemeVariants(entry).map((v) => ({
+      host: defaultHost(entry.theme, v),
       id: v.id,
       name: v.name || v.id,
       swatch: [...(v.swatch || [])],

@@ -323,6 +323,7 @@ export type StudioSheetsProps = {
   onGuest?: (v: string) => void;
   families?: Family[];
   onPatchFamily?: (i: number, p: Partial<Family>) => void;
+  defaultHost?: string;
   defaultVoice?: string;
   wording?: Wording;
   onWording: (value: Wording) => void;
@@ -396,7 +397,7 @@ export function StudioSheets({
   onGuest,
   families = [],
   onPatchFamily,
-  defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
+  defaultHost, defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
   voice,
   music,
   musicStart,
@@ -422,7 +423,8 @@ export function StudioSheets({
   const auto = monogram(theme, groom, bride, order);
   const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
   const [selectedEvent, selectEvent] = useState<number | null>(null);
-  const copy = invitationCopy(wording, voice || defaultVoice);
+  const host = defaultHost || (defaultVoice === "trang-trong" ? "families" : "couple");
+  const copy = invitationCopy(voice && !wording.host ? { ...wording, host } : wording, voice || defaultVoice, host);
   const countdownIndex = events.findIndex(event => event.countdown);
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const quick = sheet === "quick";

@@ -354,7 +354,7 @@ export default defineTheme({
           <p class="bs-cap bs-r r-theu"><span>${n.firstFull}</span> <i>&amp;</i> <span>${n.secondFull}</span></p>
           ${p ? html`<p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-ngay-lon bs-r r-len">${ngayDu(p)}</p>` : ''}
           ${am ? html`<p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-am bs-r r-len">${am}</p>` : ''}
-          <p class="bs-loi bs-r r-len">${ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
+          <p class="bs-loi bs-r r-len">${ctx.invitation ? `Sự hiện diện của ${ctx.invitation.guest} là niềm vui trong ngày cưới.` : ctx.announce ? 'Xin được chia sẻ niềm vui cùng quý khách.' : ctx.kind === 'cam-on' ? 'Tình cảm của quý khách là niềm hạnh phúc của chúng tôi.' : `Sự hiện diện của quý khách là niềm vinh hạnh của ${families.length ? 'hai gia đình' : 'chúng tôi'}.`}</p>
           ${families.length ? html`<div class="bs-hai-ho">${families.slice(0, 2).map(bangNha)}</div>` : ''}
         </div>`;
       },

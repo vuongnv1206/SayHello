@@ -276,14 +276,14 @@ export default defineTheme({
  {id:'loi-nhan',motion:threadMotion,label:'Lời nhắn',when:c=>!!c.data.privateNote,render:c=>html`<h2>Đôi lời gửi ${c.guest('bạn')}</h2>
    <div class="st-patch"><p>${c.data.privateNote}</p><canvas width="720" height="270" hidden aria-hidden="true"></canvas></div>
    <button type="button" hidden>Mở ngay</button>`,mount:patch},
- {id:'rsvp',motion:threadMotion,label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Bạn sẽ đến chứ?</h2>${c.data.deadline?html`<p>${c.data.deadline}</p>`:""}${paperChoice(c,'st')}${renderRsvpBlock(c,'st')}`,mount:mountPaperChoice},
+ {id:'rsvp',motion:threadMotion,label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>${c.invitation && c.voice==='trang-trong'?'Xác nhận tham dự':'Bạn sẽ đến chứ?'}</h2>${c.data.deadline?html`<p>${c.data.deadline}</p>`:""}${paperChoice(c,'st')}${renderRsvpBlock(c,'st')}`,mount:mountPaperChoice},
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>renderGiftBlock(c,'st')},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<details><summary>Gửi lời chúc</summary>${renderGuestbookBlock(c,'st')}</details>`},
  {id:'cam-on',motion:threadMotion,kind:'finale',label:'Cảm ơn',render:c=>html`
     <em class="st-farewell">Hẹn gặp nhau</em>
     <p>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p>
     <h2>${c.names.pair}</h2>
-    <p class="st-invite-sew" hidden>Thêu tên bạn vào tấm vải kỷ niệm</p>
+    <p class="st-invite-sew" hidden>Thêu tên ${c.invitation?.guest||'bạn'} vào tấm vải kỷ niệm</p>
     <button type="button" class="hoop" disabled aria-label="Thêu tên trên vải">
       ${c.guest('Hỷ')}<svg class="st-crosses" aria-hidden="true"><path/></svg>
       <svg class="st-snip" viewBox="0 0 40 24" aria-hidden="true">
@@ -298,7 +298,7 @@ export default defineTheme({
       </svg>
     </button>
     <span class="st-sign" hidden>${c.guest('Hỷ')} · ${parts(c.main?.date||c.date)?.dd}.${parts(c.main?.date||c.date)?.mm}</span>
-    <p class="st-hint" aria-live="polite" hidden>Nhấn giữ để thêu tên bạn</p>
+    <p class="st-hint" aria-live="polite" hidden>Nhấn giữ để thêu tên ${c.invitation?.guest||'bạn'}</p>
     ${contacts(c,'st')}
     <details><summary><i aria-hidden="true"></i>Mở hộp kim chỉ</summary><div class="st-thimble" aria-hidden="true"></div><p>${c.guest('Bạn')} ơi, hẹn gặp nhau trong tấm ảnh chung ngày cưới nhé!</p></details>`,mount:embroider}
  ]});

@@ -103,7 +103,7 @@ function constellation(){
 }
 function closing(c){
   const {thanks}=pictures(c);
-  return html`${seam()}<h2>Cảm ơn bạn</h2>
+  return html`${seam()}<h2>Cảm ơn ${c.invitation?.guest||'bạn'}</h2>
     ${thanks?html`<img class="ss-end" src="${thanks}" alt="${c.names.pair}" loading="lazy">`:''}
     <p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã đến chung vui và cùng chúng mình ghi dấu ngày này.')}</p>${constellation()}${names(c)}`;
 }

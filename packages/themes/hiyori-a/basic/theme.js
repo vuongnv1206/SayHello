@@ -29,7 +29,7 @@ function dateLine(c){
 function cover(c){
   const {first,second,pair}=c.names;
   return html`<button data-open data-ritual type="button">
-    <em>To. ${c.guest()}</em><span>Bạn có một tấm thiệp cưới</span>
+    <em>To. ${c.guest()}</em><span>${c.invitation&&c.voice==='trang-trong'?'Kính gửi thiệp mời':'Bạn có một tấm thiệp cưới'}</span>
     <span class="ha-mail"><svg class="ha-twigs" viewBox="0 0 320 240" stroke="currentColor" stroke-width="2.1" fill="none" aria-hidden="true">
       <path d="M-8 200Q-26 137 30 92M330 72Q349 37 312 4M300 238Q340 239 354 188"/>
       <g transform="translate(-8 199) rotate(-76) scale(.96)">${vine(11)}</g>

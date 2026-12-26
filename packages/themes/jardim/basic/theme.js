@@ -140,7 +140,7 @@ function hero(c){
   const deadline=c.data.deadline||'';
   const compact=c.names.pair.length>22;
   return html`${effects()}<div class="jd-deco" aria-hidden="true">${sprig()}${sprig()}</div>
-    <div class="jd-heading"><span>${initials(c)}</span>Thiệp mời dành cho bạn</div>
+    <div class="jd-heading"><span>${initials(c)}</span>Thiệp mời dành cho ${c.invitation?.guest||'bạn'}</div>
     <div class="jd-card${compact?' jd-long':''}">
       ${sprig()}${sprig()}
       ${src?html`<img src="${src}" fetchpriority="high" alt="${c.names.pair}">`:''}
@@ -151,7 +151,7 @@ function hero(c){
       ${event?.venue?html`<small>${event.venue}</small>`:''}
     </div>
     <div class="jd-note">
-      <p class="jd-kicker">Thiệp mời dành cho bạn</p>
+      <p class="jd-kicker">Thiệp mời dành cho ${c.invitation?.guest||'bạn'}</p>
       <h1>${c.names.pair}</h1>
       <em>Trân trọng mời ${c.guest()} đến chung vui.</em>
       <div class="jd-details">

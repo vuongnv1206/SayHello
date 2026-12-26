@@ -82,7 +82,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
    <h2>Chuyện đôi mình</h2>
    ${c.story.map(s=>html`<article><time>${s.date}</time><div><h3>${s.title}</h3><p>${s.text}</p></div></article>`)}`},
  {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="hr-album" data-album-layout="editorial">${[...new Set(c.album)].map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" loading="lazy" decoding="async">${c.captions[c.album.indexOf(src)]?html`<figcaption>${c.captions[c.album.indexOf(src)]}</figcaption>`:''}</figure>`)}</div>`},
- {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Bạn sẽ đến chứ?</h2><p>${c.texts.rsvpLead||'Mong bạn hồi âm để hai gia đình chuẩn bị đón tiếp.'}</p>
+ {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>${c.invitation && c.voice==='trang-trong'?'Xác nhận tham dự':'Bạn sẽ đến chứ?'}</h2><p>${c.texts.rsvpLead||'Mong bạn hồi âm để hai gia đình chuẩn bị đón tiếp.'}</p>
  ${c.data.deadline?html`<p class="hr-deadline">${c.data.deadline}</p>`:''}
  <div class="hr-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div>
  ${c.main&&(c.main.address||c.main.venue)?html`<a class="hr-main-map" data-ev="${c.events.indexOf(c.main)}" href="${mapUrl({...c.main,label:c.main.venue})}" target="_blank" rel="noopener noreferrer">Chỉ đường đến tiệc ↗</a>`:""}

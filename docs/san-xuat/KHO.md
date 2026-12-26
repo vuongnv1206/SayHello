@@ -18,7 +18,7 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
-- **Lời mời theo chủ thể.** Dùng `ctx.invitationLine()` khi cần cả câu có tên khách. Nếu mẫu tách chữ và tên thành hai dòng, dùng `ctx.invitation?.greeting` cùng `ctx.guest()`, giữ câu gốc khi chưa tùy chỉnh. Kiểm tra riêng thân thiệp vì bìa và Thông tin nhanh có thể che lỗi thiếu lời mời trong kiểm thử toàn trang.
+- **Lời mời theo chủ thể.** Nếu case có người mời riêng, khai báo `host` trên topic hoặc palette bằng `couple`, `families`, `groom` hoặc `bride`. Xem quy tắc kế thừa trong [Studio mục 4.1](../STUDIO.md). Dùng `ctx.invitationLine()` khi cần cả câu có tên khách. Nếu mẫu tách chữ và tên thành hai dòng, dùng `ctx.invitation?.greeting` cùng `ctx.guest()`, giữ câu gốc khi chưa tùy chỉnh. Kiểm tra riêng thân thiệp vì bìa và Thông tin nhanh có thể che lỗi thiếu lời mời trong kiểm thử toàn trang.
 
 - **Gia đình chỉ có một bên.** Ghép theo trường `side` khi đổi thứ tự tên. Trong phần gia đình tự thiết kế, dùng `familyDetails(f)` từ engine cho thứ bậc và đại diện. Thử với một người đại diện không phải bố mẹ để phát hiện mẫu tự thêm danh xưng hoặc gán nhầm bên. Xem [Studio mục 4.1](../STUDIO.md).
 

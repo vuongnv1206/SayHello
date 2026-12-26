@@ -30,7 +30,7 @@ function bind(button,c,start){
 }
 function hero(c){
   const {hero}=pictures(c);
-  return html`<p class="gs-label">Tin vui đêm rằm</p><p class="gs-script">Ngày trăng tròn của chúng mình</p>
+  return html`<p class="gs-label">Tin vui đêm rằm</p><p class="gs-script">${c.invitation?'Ngày trăng tròn':'Ngày trăng tròn của chúng mình'}</p>
     <h1 class="tn-pair">${c.names.first}
     ${hero?html`<span class="tn-frame"><img src="${hero}" alt="${c.names.pair}" fetchpriority="high"></span>`:''}
     <i class="gs-script">và</i> ${c.names.second}</h1>

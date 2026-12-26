@@ -34,7 +34,7 @@ function thanks(c){
       </button>
       <p id="cn-letter" aria-live="polite" hidden>
         Gửi ${c.guest('bạn')},<br>
-        Mai này khi giở lại album cưới, mong chúng mình sẽ thấy cả nụ cười của bạn trong đó.
+        ${c.invitation?html`Mong album cưới sẽ lưu lại cả nụ cười của ${c.guest()}.`:'Mai này khi giở lại album cưới, mong chúng mình sẽ thấy cả nụ cười của bạn trong đó.'}
       </p>
     </div>`;
 }

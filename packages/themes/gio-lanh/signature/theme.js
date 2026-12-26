@@ -145,7 +145,7 @@ function opening(ctx) {
   return html`<div class="dedication rise">
     <p class="label">${ctx.texts.kinhMoi}</p>
     <h2>${ctx.guest('Quý khách')}</h2>
-    <p>${ctx.announce || ctx.kind==='cam-on' ? 'Cùng chia sẻ niềm vui của' : 'Đến chung vui cùng hai gia đình và'}</p>
+    <p>${ctx.announce || ctx.kind==='cam-on' ? 'Cùng chia sẻ niềm vui của' : ctx.invitation?'Đến chung vui cùng':'Đến chung vui cùng hai gia đình và'}</p>
     <h3>${pair(ctx)}</h3>
     ${ctx.announce ? html`<p>${day(ctx.date)}</p>` : ''}
   </div>`;

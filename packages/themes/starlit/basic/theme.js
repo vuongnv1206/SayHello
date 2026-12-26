@@ -476,7 +476,7 @@ function finale(c) {
   const { thanks } = photosOf(c);
   return html`<div class="sl-wrap sl-finale">
     <p class="sl-eyebrow">Thắp sao lưu niệm</p>
-    <h2>Thắp sáng chòm sao của bạn</h2>
+    <h2>Thắp sáng chòm sao của ${c.invitation?.guest||'bạn'}</h2>
     <div class="sl-blessing" data-sl-blessing>
       <canvas class="sl-bs-haze" width="640" height="420" aria-hidden="true"></canvas>
       <svg class="sl-bs-lines" viewBox="0 0 320 210" aria-hidden="true">
@@ -491,8 +491,8 @@ function finale(c) {
         <span class="sl-bs-dot" aria-hidden="true">✦</span>
       </button>
       <p class="sl-bs-name">${c.guest('✦')}</p>
-      <p class="sl-bs-hint">Nhấn giữ để nối sao thành tên bạn</p>
-      <p class="sl-bs-done" hidden>Chòm sao của bạn đã sáng trên bầu trời đêm của chúng mình.</p>
+      <p class="sl-bs-hint">Nhấn giữ để nối sao thành tên ${c.invitation?.guest||'bạn'}</p>
+      <p class="sl-bs-done" data-formal="${c.invitation && c.voice==='trang-trong'?1:0}" hidden>${c.invitation?'Chòm sao đã sáng trên bầu trời đêm.':'Chòm sao của bạn đã sáng trên bầu trời đêm của chúng mình.'}</p>
       <button type="button" class="sl-bs-instant">Thắp sáng ngay</button>
     </div>
     ${thanks ? html`<figure class="sl-thanks-photo" data-no-zoom>
@@ -529,7 +529,9 @@ function mountFinale(el, c) {
     }
     const who = bless.querySelector('.sl-bs-name')?.textContent?.trim();
     if (doneEl) {
-      doneEl.textContent = who && who !== '✦'
+      doneEl.textContent = doneEl.dataset.formal === '1'
+        ? 'Chòm sao đã sáng trên bầu trời đêm. Xin trân trọng cảm ơn!'
+        : who && who !== '✦'
         ? `${who}, chòm sao của bạn đã sáng trên bầu trời đêm của chúng mình.`
         : 'Trên bầu trời đêm này, luôn có một ngôi sao dành cho bạn.';
       doneEl.hidden = false;

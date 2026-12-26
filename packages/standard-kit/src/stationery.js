@@ -53,7 +53,7 @@ function invitation(c,art,liner) {
     <button type="button" class="bf-replay" aria-label="Xem lại mở thiệp" title="Xem lại mở thiệp" hidden>↻</button>
   </div>
   <div class="bf-intro">
-    <h2>${c.texts.ceremony||'Ngày chúng mình thành đôi'}</h2>
+    <h2>${c.texts.ceremony||(c.invitation?'Ngày thành đôi':'Ngày chúng mình thành đôi')}</h2>
     <p>Kính gửi ${c.guest()}</p>
     ${c.has('rsvp')?html`<div class="bf-answers">
       <button type="button" data-answer="Có">Sẽ tham dự</button>

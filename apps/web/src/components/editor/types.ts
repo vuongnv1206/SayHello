@@ -14,7 +14,7 @@ export type ThemeChoice = {
   calendarParts?: string[];
   category?: ThemeCategory;
   styles?: WeddingStyle[];
-  topics: { id: string; name: string; swatch: string[] }[];
+  topics: { host?: string; id: string; name: string; swatch: string[] }[];
 };
 
 export type Milestone = { time: string; label: string };

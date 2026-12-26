@@ -1,7 +1,7 @@
 // Biến dữ liệu thiệp (invite.json hoặc bản ghi Supabase) thành ctx mà các cảnh dùng để dựng HTML.
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
 import { readLayout } from './section-layout.js';
-import { invitationCopy } from './invitation-copy.js';
+import { defaultHost, invitationCopy } from './invitation-copy.js';
 import { monogram } from './monogram.js';
 import { html, br, splitText } from './html.js';
 import { fmt, gcalUrl, icsUrl } from './date.js';
@@ -72,7 +72,7 @@ export function kindReady(kind, events) {
 
 const placesAt = (places, events) => (places || []).filter(p => events.some(e => (p.address && p.address === e.address) || (p.label && p.label === e.title)));
 
-export function buildContext(theme, invite, { assetBase = '' } = {}) {
+export function buildContext(theme, invite, { assetBase = '', topic = '' } = {}) {
   const d = merge(theme.defaults || {}, invite || {});
   // Thiệp theo loại (kind): báo hỷ, ăn hỏi, cảm ơn. Cùng mẫu, đổi lời, bỏ phần không dùng.
   // Mẫu chưa khai hoặc dữ liệu chưa đủ thì dựng như thiệp mời (báo hỷ chỉ có buổi tiệc thì không dựng, để giờ tiệc không lộ ra)
@@ -114,9 +114,13 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const [first, second] = d.order === 'bride-first' ? [d.bride, d.groom] : [d.groom, d.bride];
   // Thiệp được chọn giọng riêng (invite.voice); giá trị lạ thì theo mẫu
   const voice = Object.hasOwn(VOICES, d.voice) ? d.voice : theme.voice;
-  const invitation = kind ? null : invitationCopy(d.wording, voice);
+  const selected = topic || d.topic || d.palette;
+  const variant = theme.topics?.find(t => t.id === selected) || theme.palettes?.find(t => t.id === selected);
+  const host = defaultHost(theme, variant || theme.topics?.[0] || theme.palettes?.[0]);
+  const wording = d.wording || (d.useVoiceDefaults ? { host } : null);
+  const invitation = kind || theme.id === 'tin-hy' ? null : invitationCopy(wording, voice, host);
   if (invitation) {
-    d.texts = { ...d.texts, inviteKicker: invitation.greeting, kinhMoi: invitation.greeting, rsvpLead: d.texts?.rsvpLeadCustom || invitation.rsvpLead,
+    d.texts = { ...d.texts, inviteKicker: invitation.greeting, kinhMoi: invitation.greeting, inviteLine: invitation.ending, giftLead: invitation.giftLead, rsvpLead: d.customLead || d.texts?.rsvpLeadCustom || invitation.rsvpLead,
       thanksCustom: d.texts?.thanksCustom || invitation.thanksCustom };
   }
   const say = createVoice(voice, theme.voiceText);

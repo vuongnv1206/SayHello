@@ -355,3 +355,16 @@ test('người mời xuất hiện trong thân thiệp, độc lập với bìa 
     assert.ok(scenes.includes('Hẹn riêng'), id + ' thiếu lời xác nhận');
   }
 });
+
+test('đổi giọng giữ chủ thể theo mẫu hoặc case, ưu tiên lựa chọn và câu tự viết', () => {
+  const theme = { id:'sample', voice:'than-mat', defaults:{}, topics:[{id:'classic',host:'families'},{id:'blue'}] };
+  const make = (topic, patch = {}) => {
+    const {content} = parseInvitationInput({...body, voice:'trang-trong', rsvpLead:'Hẹn gặp cả nhà', ...patch}).value;
+    return buildContext(theme, buildInviteData({}, content, 'abc'), {topic});
+  };
+  assert.equal(make('classic').invitation.greeting,'Hai gia đình trân trọng kính mời');
+  assert.equal(make('blue').invitation.greeting,'Chúng tôi trân trọng kính mời');
+  assert.equal(make('classic',{wording:{host:'bride'}}).invitation.greeting,'Gia đình nhà gái trân trọng kính mời');
+  assert.equal(make('blue').texts.rsvpLead,'Hẹn gặp cả nhà');
+  assert.equal(make('classic',{voice:''}).invitation,null);
+});

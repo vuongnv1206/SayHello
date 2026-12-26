@@ -44,7 +44,7 @@ const photoList = (d, assetBase) => {
 export function renderDocument(theme, invite, opts = {}) {
   const { engineUrl = '/_e/engine/', themeUrl = `/_e/themes/${theme.id}/`, assetBase = '', topic: optTopic = '', url = '', ogImage = '' } = opts;
   const decoration = decorationsFor(theme);
-  const ctx = buildContext(theme, invite, { assetBase });
+  const ctx = buildContext(theme, invite, { assetBase, topic: optTopic });
   const { names, data: d } = ctx;
   const { announce, kind } = ctx;
   const head = KIND_HEAD[kind];

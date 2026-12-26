@@ -44,6 +44,7 @@ export function InviteEditor({
     !startDismissed && !opened && !previewMode && !sheet;
 
   const currentTheme = s.themes.find((t) => t.id === s.theme);
+  const defaultHost = (currentTheme?.topics.find(t => t.id === s.palette) || currentTheme?.topics[0])?.host;
   const mainIndex = s.events[s.main] ? s.main : 0;
 
   const bumpStructure = useCallback(() => {
@@ -268,6 +269,7 @@ export function InviteEditor({
         <StudioCanvas
           onSections={setSections}
           destination={destination}
+          defaultHost={defaultHost}
           payload={s.previewPayload}
           placements={s.placements}
           setPlacements={s.setPlacements}
@@ -394,6 +396,7 @@ export function InviteEditor({
         onGuest={s.setGuest}
         families={s.families}
         onPatchFamily={s.patchFamily}
+        defaultHost={defaultHost}
         defaultVoice={currentTheme?.defaultVoice}
         wording={s.wording}
         onWording={s.setWording}

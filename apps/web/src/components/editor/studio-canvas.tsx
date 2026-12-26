@@ -56,6 +56,7 @@ type StudioCanvasProps = {
   setPlacements: (items: PhotoPlacement[]) => void;
   starting: boolean;
   payload: LivePreviewPayload;
+  defaultHost?: string;
   themeName: string;
   missingCount: number;
   onQuickEdit: () => void;
@@ -992,6 +993,7 @@ export function StudioCanvas({
   setPlacements,
   starting,
   payload,
+  defaultHost,
   themeName,
   structuralVersion,
   missingCount,
@@ -1352,7 +1354,7 @@ export function StudioCanvas({
   }, [destination, readOnly, activeSlot, buffers, payload, loadIntoInactive]);
 
   // History clones nested fields even on unrelated edits. Refresh only on content changes.
-  const editorialContent = JSON.stringify([payload.wording, payload.voice, payload.rsvpLead, payload.thanks, payload.vows, payload.families, payload.groomFull, payload.brideFull]);
+  const editorialContent = JSON.stringify([defaultHost, payload.wording, payload.voice, payload.rsvpLead, payload.thanks, payload.vows, payload.families, payload.groomFull, payload.brideFull]);
   useEffect(() => {
     const controller = new AbortController();
     const t = window.setTimeout(() => {

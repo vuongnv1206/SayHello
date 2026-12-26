@@ -147,7 +147,7 @@ function sections(s){
       <p class="ln-label">The Venue</p><h2>${c.main?.venue||'Địa điểm'}</h2>${renderEvents(c,'ss')}</div>`},
     {...s.details,when:c=>!!(c.data.dressCode||c.data.dressColors?.length||c.data.tips),render:details},
     {...s.album,render:gallery,mount:undefined},s.note,
-    {...s.reply,render:c=>html`<div class="ln-wrap ln-reply">${heading('R.S.V.P.','Bạn sẽ đến chứ?',c.data.deadline)}
+    {...s.reply,render:c=>html`<div class="ln-wrap ln-reply">${heading('R.S.V.P.',c.invitation&&c.voice==='trang-trong'?'Xác nhận tham dự':'Bạn sẽ đến chứ?',c.data.deadline)}
       <div class="ln-rise">${renderRsvpBlock(c,'ss')}</div></div>`},
     {...s.book,render:c=>html`<div class="ln-wrap">${heading('Digital Guestbook','Sổ lưu bút')}${renderGuestbookBlock(c,'ss')}</div>`},
     {...s.gift,render:c=>html`<div class="ln-wrap">${heading('Gift Registry','Mừng cưới')}${renderGiftBlock(c,'ss')}</div>`},

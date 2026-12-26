@@ -245,6 +245,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue, ...(e.mapLink ? { mapLink: e.mapLink } : {}) })),
     accounts: Array.isArray(content.accounts) ? content.accounts : [],
     ...(content.wording ? { wording: content.wording } : {}),
+    ...(content.voice && !content.wording ? { useVoiceDefaults: true, customLead: texts?.rsvpLead || "" } : {}),
     families: Array.isArray(content.families) ? content.families : [], guestGroups: [],
     ...(voice ? { voice } : {}),
     effects: content.effects !== false,

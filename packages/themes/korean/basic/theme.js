@@ -443,13 +443,13 @@ function finish(c){
     <h2>${c.names.pair}</h2><p>Thân mến</p><em>yours, always</em>
     ${contacts(c,'kr')}</div>
     <div class="kr-bless">
-    <p>Để lại dấu của bạn trên lá thư này nhé</p>
+    <p>${c.invitation&&c.voice==='trang-trong'?'Xin để lại dấu ấn trên lá thư này':'Để lại dấu của bạn trên lá thư này nhé'}</p>
     <button type="button" class="kr-stamp" aria-label="Giữ để đóng dấu kỷ niệm">
       <span>${seal(c)}</span>Giữ để đóng dấu kỷ niệm
     </button>
     <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output></div>
     <button type="button" class="kr-ps" aria-expanded="false">P.S.</button>
-    <div hidden><p>${c.guest('Bạn')} ơi, nhớ chụp cùng chúng mình một tấm ảnh nhé!</p>
+    <div hidden><p>${c.invitation?html`Mong được chụp một tấm ảnh cùng ${c.guest()}!`:html`${c.guest('Bạn')} ơi, nhớ chụp cùng chúng mình một tấm ảnh nhé!`}</p>
     ${src?html`<img class="ss-end" src="${src}" loading="lazy" alt="${c.names.pair}">`:''}</div>`;
 }
 function burst(c,left,top,count){
