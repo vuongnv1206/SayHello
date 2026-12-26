@@ -21,3 +21,5 @@ Standard tạm thời. Mã công khai `jardim`. [Nguồn](https://amorei.com.br/
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M06](https://amorei.com.br/exemplo-de-convite/jardim). So hai góc hoa, nếp cong của ảnh và nút phản hồi. Desktop giữ thiệp ngắn trong một màn, bản hẹp cuộn được tới cuối. Chưa đo từng quỹ đạo cành. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Giảm chiều cao ảnh cắt cong, tăng độ phủ cành ở góc và giữ nhịp lá trong album vuốt. Phần mở rộng vẫn nằm sau nút xem thêm để thẻ chính gọn.

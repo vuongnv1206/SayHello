@@ -16,7 +16,7 @@ function albumSplit(c) {
   if (album.length>=4) return {interlude:album.slice(0,2),gallery:album.slice(2)};
   return {interlude:[],gallery:album};
 }
-function editorialGrid(items,cls='bf-gallery',depth=false) {
+export function editorialGrid(items,cls='bf-gallery',depth=false) {
   const wideFirst=items.length%2===1 && items.length>1;
   return html`<div class="${cls}${wideFirst?' has-lead':''}" data-album-layout="editorial">${items.map(({src,caption},i)=>html`<figure class="bf-tile${wideFirst&&i===0?' is-lead':''}"${depth?' data-sh-depth="auto"':''}><img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy" width="900" height="1125">${caption?html`<figcaption>${caption}</figcaption>`:''}</figure>`)}</div>`;
 }

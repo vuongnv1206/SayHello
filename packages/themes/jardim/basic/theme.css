@@ -180,3 +180,12 @@ body{font:16px/1.45 var(--sh-font-body);background:radial-gradient(100% 70% at 5
 @keyframes jd-flap{to{transform:scaleX(.25)}}
 @keyframes jd-fly1{0%{opacity:0;transform:translate(-40px,78vh) rotate(20deg)}10%,90%{opacity:1}35%{transform:translate(30vw,55vh) rotate(-10deg)}65%{transform:translate(62vw,40vh) rotate(15deg)}to{opacity:0;transform:translate(calc(100vw + 40px),10vh) rotate(-5deg)}}
 @keyframes jd-fly2{0%{opacity:0;transform:translate(calc(100vw + 30px),86vh) rotate(-20deg) scale(.8)}10%,90%{opacity:1}40%{transform:translate(66vw,66vh) rotate(10deg) scale(.8)}70%{transform:translate(34vw,50vh) rotate(-12deg) scale(.8)}to{opacity:0;transform:translate(-50px,28vh) scale(.8)}}
+.jd-leaves figure{position:relative;margin:0;background:var(--sh-surface)}
+.jd-leaves img{display:block;width:100%;object-fit:cover;object-position:center 30%}
+.jd-leaves{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px}
+.jd-leaves figure{flex:0 0 84%;scroll-snap-align:center}
+.jd-leaves img{height:auto;aspect-ratio:5/4;border-radius:0 38%}
+.jd-leaves figure:nth-child(even) img{border-radius:38% 0}
+.jd-card .jd-sprig{width:34%}
+#doi-uyen-uong .jd-card img{aspect-ratio:82/57;object-position:50% 33%}
+.jd-card .jd-names{font-style:italic}

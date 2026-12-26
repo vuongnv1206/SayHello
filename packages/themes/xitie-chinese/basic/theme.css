@@ -75,3 +75,27 @@ h2{font-size:clamp(34px,7vw,46px);font-weight:400}
 #rsvp .sh-form{border-radius:0;outline:1px solid var(--sh-soft);outline-offset:5px;border-block:3px double var(--sh-accent)}
 #chuyen article{background:transparent;border:0;border-bottom:1px solid var(--sh-soft);border-radius:0}
 #chuyen time{display:inline-block;padding:4px 12px;background:var(--sh-accent);color:var(--sh-surface)}
+.theme-xitie-chinese #sanh:has(.cn-scroll){padding:0;max-width:none;width:100%;background:radial-gradient(ellipse at 68% 45%,#af3727,#73191a)}
+.cn-hall:has(.cn-scroll){position:relative;isolation:isolate;min-height:100svh;align-content:end;padding:15svh 7vw 10svh}
+.cn-hall:has(.cn-scroll)::before{content:"";position:absolute;inset:14px;outline:1px solid #e7bd7659;outline-offset:5px;border:1px solid #e7bd7670;pointer-events:none}
+.cn-hall .cn-scroll{position:absolute;inset:0;width:100%;height:100%;padding:0;z-index:-1}
+.cn-scroll img{height:100%;object-fit:cover;object-position:50% 30%}
+.cn-scroll::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,#3a0806dc 80%)}
+@media(min-width:1000px){
+ .cn-hall:has(.cn-scroll){grid-template-columns:1fr 1fr;align-content:center;padding:10svh 11vw}
+ .cn-hall .cn-scroll{position:relative;width:min(32vw,54svh);height:68svh;padding:10px;box-shadow:0 8px 26px #410c1266}
+ .cn-scroll::after{inset:-18px;border-inline:1px solid #f1cd8a66;background:none}
+}
+.cn-diptych figure{position:relative;margin:0;background:var(--sh-surface)}
+.cn-diptych img{display:block;width:100%;object-fit:cover;object-position:center 30%}
+.cn-diptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#781e21;padding:16px;color:#fff4da}
+.cn-diptych figure{border:1px solid #e7bd76;padding:5px;background:transparent}
+.cn-diptych img{height:auto;aspect-ratio:2/3}
+.cn-diptych figure:nth-child(3n+1){grid-column:1/-1}
+.cn-diptych figure:nth-child(3n+1) img{aspect-ratio:5/4}
+@media(min-width:1000px){
+ .cn-hall:has(.cn-scroll){grid-template-rows:1fr auto 1fr}
+ .cn-hall .cn-scroll{grid-row:1/4}
+ .cn-hall p:first-of-type{align-self:end}
+ .cn-hall p:last-of-type{align-self:start}
+}

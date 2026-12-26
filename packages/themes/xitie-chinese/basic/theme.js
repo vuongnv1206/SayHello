@@ -1,6 +1,6 @@
 import {defineTheme,html,parts,reveal,strokeDraw} from '@sayhello/engine';
 import {CARD_VARIANTS,ngayDu} from '../../../standard-kit/src/helpers.js';
-import {pictures,scenes,openScene} from '../../../standard-kit/src/season-scenes.js';
+import {printAlbum,pictures,scenes,openScene} from '../../../standard-kit/src/season-scenes.js';
 
 function mark(){
   return html`<svg class="cn-mark" viewBox="0 0 160 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -72,7 +72,7 @@ export default defineTheme({
     {id:'bia',kind:'gate',render:cover,mount},
     {id:'sanh',label:'Sảnh cưới',render:hall,
       motion:{standard(el,c){strokeDraw(c,".cn-mark",{duration:1400});reveal(c, "section:not(.sh-gate) > h2, #loi-moi > p, #chuyen article, #su-kien article, #cam-on > p, .ss-end", {step:90})}}},
-    sections.invite,sections.story,sections.album,sections.day,sections.details,sections.events,
+    sections.invite,sections.story,printAlbum(sections.album,'Ảnh song hỷ','cn-diptych'),sections.day,sections.details,sections.events,
     sections.note,sections.reply,sections.gift,sections.book,
     {...sections.end,render:thanks,mount:bloom},
   ],

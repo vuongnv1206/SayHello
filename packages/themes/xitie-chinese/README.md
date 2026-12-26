@@ -35,7 +35,7 @@ Chưa thử Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát 
 
 ## Desktop và đối chiếu ⑤
 
-[nguồn và bản Việt] Từ 1000 px, bản Việt chia sảnh thành chữ bên trái và ảnh 3:4 bên phải, cao tối đa 66svh. Album ngang có khung sáng trên nền son. Vẫn khác nguồn ở họa tiết mái, vật liệu cánh cửa, phản chiếu, số lượng đèn, timeline và nền hồi âm.
+[nguồn và bản Việt] Từ 1000 px, bản Việt chia sảnh thành chữ bên trái và ảnh 3:4 bên phải, cao 68svh. Vẫn khác nguồn ở họa tiết mái, vật liệu cánh cửa, phản chiếu, số lượng đèn, timeline và nền hồi âm.
 
 [đo] Chrome 1440 × 900, 40 cặp ảnh khi chạm, mở bìa, cuộn tới các mục tương ứng và kết. Độ lệch tối đa giữa hai lệnh chụp là 13 ms. Đây là các mẫu lấy theo thời gian và cảnh, không đảm bảo cùng khung raster. Mục không có dữ liệu ở một phía không dùng để kết luận khớp. Lần đối chiếu tĩnh này chưa bao gồm luồng lưu ảnh và ghi video liên tục.
 
@@ -62,3 +62,5 @@ Ghi được cả hai sân WebGL2 ở ba cỡ, dùng mô-đun Three.js 0.170.0 �
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M09](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). Giữ giấy gấp, chữ và sen theo quyết định riêng. Lịch chuyển sang hai mặt giấy son khi đủ rộng, xếp dọc ở màn hẹp. Hồi âm dùng viền kép, mốc chuyện đóng màu son. Không phục dựng cổng đinh đồng. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Bìa giấy sen giữ theo góp ý. Khi mở trên điện thoại, tên và ngày nằm trên vùng chuyển sắc dưới ảnh. Album xen một ảnh ngang và đôi ảnh dọc trong khung son.

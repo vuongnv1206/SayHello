@@ -62,3 +62,10 @@ body{background:#eae2d6}
 }
 
 @media(max-width:365px){.oj-title h1{flex-direction:column;gap:2px}.oj-title{padding-block:8px}}
+.oj-bg{background-size:cover;background-position:50% 30%}
+@media(min-aspect-ratio:4/5){
+ .oj-bg::before{content:"";position:absolute;inset:0;backdrop-filter:blur(26px);background:#f8f5efb8}
+ .oj-bg img:last-child{position:relative;width:min(100%,77svh);margin:auto;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
+ .oj-bg+.oj-title{margin-top:12svh;max-width:min(88vw,62svh)}
+ .oj-title h1{font-size:clamp(26px,4.4svh,46px);gap:0 .42em}
+}

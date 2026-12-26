@@ -69,3 +69,9 @@ h2{font-size:clamp(32px,7vw,44px);font-weight:500}
 #rsvp .sh-form{border:0;border-block:1px solid #93aeb8;border-radius:0;background:linear-gradient(#ebf2f5,transparent);padding:24px 14px}
 #chuyen article{border:0;border-top:1px solid var(--sh-soft);border-radius:0;background:none;text-align:left}
 #chuyen time{font-style:italic;color:var(--sh-muted)}
+.theme-hiyori-winter #mua-dong{display:flex;flex-direction:column;align-items:center;padding-top:6svh}
+#mua-dong h1{order:2;margin:0 0 18px}
+#mua-dong time{order:3}
+.hw-land{width:min(94%,58svh,466px);margin:24px auto 34px}
+.hw-land img{height:clamp(300px,59svh,620px);max-height:none;object-fit:cover;object-position:center 34%;outline:0;mask-image:linear-gradient(transparent,#000 10% 84%,transparent)}
+.hw-land .hw-pine{bottom:-3%;left:-3%;width:37%}

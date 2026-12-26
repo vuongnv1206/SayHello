@@ -60,6 +60,8 @@ function mountAlbum(el,c){
   });
 }
 function revealSections(){
+  const portrait=document.querySelector('.oj-bg img');
+  if(portrait)portrait.parentElement.style.backgroundImage='url("'+portrait.src+'")';
   if(!globalThis.IntersectionObserver)return;
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.intersectionRatio>=.15){

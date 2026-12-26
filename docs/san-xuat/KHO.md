@@ -142,3 +142,9 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 ### I01 · [Duo](tuong-tac/duo.html)
 
 Thử riêng theo [nguồn](https://xitie.co/demo/duo/?to=An). Chạm trong 8 px hoặc kéo ngang quá 10,5% chiều rộng để mở. Kéo ngắn thả về, làm mượt với hằng số 45 ms. Hai mỏ thiên nga chỉ cần đi 9,5% bề rộng mỗi hình để gặp nhau, đi đủ 48,5% như hình gốc sẽ xuyên qua nhau. Sau 620 ms, thu màn mở trong 880 ms để lộ ảnh đôi. Thử lời nhắn bằng chữ khi chạm ảnh. Lite và giảm chuyển động vào thẳng ảnh. Đã thử Chromium 320/390/1440 px.
+
+## Khi nguồn chỉ có một tờ thiệp
+
+Nếu cần thêm ảnh, xem cách người nhận cầm và đọc tờ giấy. [Herbier](../../packages/themes/herbier/README.md) dành bìa cho tiêu bản, chuyển chân dung sang lời mời và xếp ảnh dọc. [Kappan](../../packages/themes/kappan/README.md) hợp xem cả loạt như bản in thử. [Wild Stems](../../packages/themes/wild-stems/README.md) dùng động tác vuốt từng tấm rời. Cả ba cách đều cần xem lại phần cắt ảnh khi ảnh khách có nhiều người sát mép. Với ảnh cần giữ trọn bố cục, ưu tiên khung tự cao theo ảnh như Herbier.
+
+[Hai phong bì](../../packages/standard-kit/src/stationery.js) giữ chuyển động ở khung đầu cho đến khi chạm. Cách này hữu ích khi chính phong bì đã là bìa. Kiểm tra vị trí dòng mời ở màn thấp vì nội dung kế tiếp có thể hiện dưới lớp bìa trong suốt.

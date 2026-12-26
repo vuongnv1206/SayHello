@@ -6,7 +6,7 @@
 
 ## Hướng mỹ thuật hiện tại
 
-**Bản Việt, chờ duyệt** — Chủ dự án nhận xét bản trước trông trẻ con. Bỏ dây đèn nhiều màu, núi khối, cây thông hình học và biểu tượng hoạt hình. Giữ sương và dấu tuyết. Cormorant Garamond từ [VOWS](../vows/README.md) cho tiêu đề, EB Garamond cho thân. Ảnh thật đủ khung có đường viền bạc, cành thông vẽ nét mực ở góc. Không gắn tranh vào ảnh. Giữ album ngang.
+**Bản Việt, chờ duyệt** — Chủ dự án nhận xét bản trước trông trẻ con. Bỏ dây đèn nhiều màu, núi khối, cây thông hình học và biểu tượng hoạt hình. Giữ sương và dấu tuyết. Cormorant Garamond từ [VOWS](../vows/README.md) cho tiêu đề, EB Garamond cho thân. Ảnh thật có mép sương, cành thông vẽ nét mực ở góc. Không gắn tranh vào ảnh. Giữ album ngang.
 
 - [nguồn] Đọc lại [HTML, CSS và JS](https://wedding.knittinghiyori.com/c/). Bông tuyết 92 px, chu kỳ 40 giây. Sương phủ 62%, blur 16 px về 0 trong 1,6 giây. Tranh từ 0,6 lên 1 trong 1,8 giây. Tiêu đề, ngày và tên trễ 0, 120 và 600 ms. Chữ đi 14 px và tan mờ 4 px.
 - [thiết kế] Bìa, chạm, sương tan, tên và ảnh hiện, nhành thông mở từ gốc, strokeDraw vẽ lại cành ở lời cảm ơn trong 1,6 giây. Tách trạng thái tranh khỏi thời điểm ẩn bìa. Bỏ qua và bản nhẹ cho đọc ngay. ✦ dừng xoay và hiện ngay nét mực. Bản Việt khác nguồn ở ảnh đôi thay minh họa nhân vật, chữ ngang tiếng Việt, chi tiết tranh và tuyết.
@@ -58,3 +58,5 @@ Chưa thử Safari iOS hay Zalo thật. Chưa xác nhận ⑤, ⑥ hoặc phát 
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M10](https://wedding.knittinghiyori.com/c/). Giữ dấu tuyết 40 giây, lời nhắc 2,4 giây và sương tan 1,6 giây. Dùng dải sương và nét bạc cho lịch, câu chuyện và hồi âm, tiếp tục hướng cành thông nét mực đã chọn. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Ảnh cưới thay tranh nhân vật ở giữa, mép tan vào sương, tên và ngày ở dưới. Giữ nhánh thông mực và bỏ trang trí hoạt hình theo góp ý.

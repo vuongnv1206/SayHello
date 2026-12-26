@@ -11,3 +11,5 @@ Bản Việt dựng nếp giấy bằng CSS vì chưa có quyền phân phối �
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu J03](https://harebiyori.jp/invitation/edit?template=papercloud). So nếp gấp 1,6 giây và nhịp ảnh sau 350 ms. Chỉnh dòng cuối 850 ms, thân mờ hiện 800 ms, nâng điểm neo ảnh. Lịch và lời nhắn dùng góc giấy gấp, giờ cạnh tên lễ. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Thu bề ngang ảnh và tăng chiều cao theo khổ giấy để chừa lề cho chữ dọc. Xem ảnh sau lịch, trước chuyện đôi mình và hồi âm.

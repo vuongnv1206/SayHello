@@ -4,14 +4,13 @@ import {ngayDu,gioCua,bindReplyDialog} from './helpers.js';
 
 const duration=2450;
 export function stationery(art,liner=art){
-  return {cover:c=>cover(c,art),invitation:c=>invitation(c,art,liner),stays:c=>stays(c,art)};
+  return {cover,invitation:c=>invitation(c,art,liner),stays:c=>stays(c,art)};
 }
-function cover(c,art) {
+function cover(c) {
   const when=c.main&&parts(c.main.date)?ngayDu(parts(c.main.date)):'';
   return html`<div class="bf-cover">
     <div class="bf-face">
-      ${art()}
-      <p class="bf-face-kicker">Trân trọng kính mời</p>
+
       <h1 class="bf-face-names"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
       ${when?html`<p class="bf-face-date">${when}</p>`:''}
       <p class="bf-face-hint">Chạm để mở thiệp</p>
@@ -72,28 +71,31 @@ export function mountCover(el,c) {
   const scene=c.scene('loi-moi');
   const stage=scene.querySelector('.bf-stage');
   const replay=stage.querySelector('.bf-replay');
+  if(!c.opened&&!c.reduced)stage.classList.add('bf-ready');
   let timer;
   const finish=()=>{
     clearTimeout(timer);
-    stage.classList.remove('bf-playing');
+    stage.classList.remove('bf-ready','bf-playing');
     el.hidden=true;
     if(!c.opened) c.open();
   };
   const play=()=>{
-    if(c.reduced) return finish();
+    if(c.reduced||c.effectsOff) return finish();
     if(stage.classList.contains('bf-playing')) return finish();
+    stage.classList.remove('bf-ready');
     stage.classList.add('bf-playing');
     el.querySelector('.bf-cover').classList.add('bf-opening');
     timer=setTimeout(finish,duration);
   };
   const update=()=>{
-    replay.hidden=c.reduced;
+    replay.hidden=c.reduced||c.effectsOff;
     if(replay.hidden) finish();
   };
   el.querySelector('[data-skip]').onclick=finish;
   el.querySelector('[data-open]').onclick=play;
   replay.onclick=play;
   c.on('motion',update);
+  c.on('effects',update);
   c.on('open',({instant})=>{if(instant)finish();});
   const choices=scene.querySelector('.bf-answers');
   if(choices) bindReplyDialog(scene,c,choices);

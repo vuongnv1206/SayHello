@@ -67,3 +67,5 @@ Chrome ở 320 × 568, 390 × 844 và 1440 × 900. Đã thử phát lại, mở 
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M21](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839). Đối chiếu thẻ hoa ép trong iframe composition của Preview 48839 với thiệp mở. Giữ phần mở rộng bằng giấy can và lịch riêng. Khung Preview thấp hơn trang thật, chưa đo lại từng nếp gấp. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Mở ngay từ phong bì than trên nền giấy. Giữ tấm ép cành một bên và lưới ảnh phẳng sau lời mời. Cơ chế dừng ở khung đầu dùng chung với Wild Stems.

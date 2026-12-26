@@ -38,3 +38,5 @@ Mã công khai `wild-stems`. Hạng kỹ thuật tạm `basic`; dùng chung nề
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M22](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411). Đối chiếu Preview 76411 trong iframe composition. Giữ hoa bao viền, dùng cành lá nối các mốc chuyện và nền lanh cho phiếu hồi âm. Ở 320 px có khung xem trước nhưng lần lấy mẫu chưa ghi được animation trong iframe. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Mở từ phong bì xanh nhạt. Sau phần viền hoa và trục cành, người xem vuốt từng ảnh rời có mép giấy, ảnh chẵn đặt nghiêng. Đây là phần mở rộng ngoài thẻ gốc.

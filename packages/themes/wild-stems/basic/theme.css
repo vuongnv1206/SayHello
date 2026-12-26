@@ -41,3 +41,8 @@
 .theme-wild-stems .bf-memory:nth-child(even)::before{scale:-1 1;background:#89749b}
 .theme-wild-stems #rsvp{background:var(--grain),#eeebdf}
 .theme-wild-stems #rsvp .sh-form{background:var(--bf-paper);padding:clamp(16px,4vw,32px);outline:1px solid #59475f45;outline-offset:-7px}
+.theme-wild-stems .bf-cover .bf-face{background:none}
+.theme-wild-stems #album .bf-gallery{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:24px 8%}
+.theme-wild-stems #album .bf-tile{flex:0 0 min(84%,330px);scroll-snap-align:center;padding:10px 10px 22px;box-shadow:0 6px 15px #51374425}
+.theme-wild-stems #album .bf-tile img{aspect-ratio:4/5}
+.theme-wild-stems #album .bf-tile:nth-child(even){rotate:2deg}

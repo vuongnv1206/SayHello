@@ -1,6 +1,6 @@
 import {html} from '@sayhello/engine';
 import {revealSectionsOnce} from '../../../standard-kit/src/scroll-entry.js';
-import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
+import {printAlbum,seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
 
 function specimen(){
   const leaves=[[105,270,-62,64],[100,244,51,78],[98,222,-49,72],[116,178,79,77],
@@ -30,7 +30,7 @@ function specimen(){
 }
 const mark=()=>html`<div class="hb-divider" aria-hidden="true">✳</div>`;
 function hero(c){
-  const {hero}=pictures(c);
+
   const longest=Math.max(c.names.first.length,c.names.second.length+2,1);
   const size=Math.max(5.5,Math.min(10.7,138/longest));
   return html`<div class="hb-page">
@@ -38,9 +38,9 @@ function hero(c){
     <div class="hb-rule"></div><p class="hb-title" lang="en">A day in bloom.</p>
     <figure class="hb-plate">
       <div class="hb-slip"></div>
-      ${hero?specimen():''}
+
       <div class="hb-mount"><div class="hb-portrait">
-        ${hero?html`<img src="${hero}" alt="${c.names.pair}" fetchpriority="high">`:html`${specimen()}<i lang="en">Love,<br>in bloom.</i>`}
+        ${specimen()}<i lang="en">Love,<br>in bloom.</i>
       </div></div>
       <span class="hb-note">With love</span><figcaption>Ngày mình chung đôi</figcaption>
     </figure>
@@ -59,5 +59,8 @@ export default seasonTheme({
   id:'herbier',name:'Herbier',tagline:'Nhành lá ép trên giấy ngà, hai tên xếp như lời đề tặng.',
   fonts:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Spectral:wght@400;500&display=swap',
   colors:['#f7f4e9','#4c6045','#263c2c'],hero,mark,autoReveal:false,hourInTitle:true,
-  sections:s=>[{...s.invite,mount:revealSectionsOnce},s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end]
+  sections:s=>[{...s.invite,mount:revealSectionsOnce,render(c){
+    const {hero}=pictures(c);
+    return html`${hero?html`<img class="hb-couple" src="${hero}" alt="${c.names.pair}">`:''}${s.invite.render(c)}`;
+  }},s.story,printAlbum(s.album,'Những mùa hoa','hb-prints'),s.events,s.day,s.details,s.note,s.reply,s.gift,s.book,s.end]
 });

@@ -61,3 +61,5 @@ Mã công khai `starlit`. Hạng kỹ thuật tạm `basic`. [Mã](basic/theme.j
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M08](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). Giữ case 10. Nhịp sao thở 3,2 giây, khung ảnh nổi 7 giây, sao lấp lánh 9 giây. Đã đối chiếu từ màn sao tới lời nhắn trên nền tối. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Bổ sung lớp nếp dọc trên màn sao, căn giữa lời mời trong cột trái và kết ở ba lớp núi SVG. Đường núi dựng lại, không dùng ảnh phong cảnh gốc.

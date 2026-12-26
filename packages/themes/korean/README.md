@@ -25,3 +25,5 @@ Standard tạm thời. Mã công khai `korean` · [Case 7](https://xitie.co/demo
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M16](https://xitie.co/demo/korean/?to=An&case=7). So case 7, hạt nhiễu 840 ms, rút thiệp 2,2 giây và dấu cuối trang. Bổ sung vòng quanh dấu khi chờ giữ, phóng tới 1,09 trong chu kỳ 2,6 giây, dừng khi giữ hoặc đóng xong. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Cửa sổ hiện trong 2,4 giây, bóng lá dao động theo chu kỳ đi và về 7 giây mỗi chiều. Bóng tờ giấy đạt đỉnh ở 58–66% của nhịp 1,9 giây. Mờ cả lớp mở trong 600 ms cuối để lộ trang thật. Bóng cửa và lá dựng lại bằng CSS, chưa khớp chất liệu ảnh nguồn.

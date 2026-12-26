@@ -76,3 +76,14 @@ h2,h3{font-weight:400}
 #chuyen article{border:0;border-top:1px solid var(--sh-ink);background:none;text-align:left;margin:0;padding:24px 0}
 #chuyen time{display:block;text-align:right;font-variant-numeric:tabular-nums}
 #chuyen h3{margin:12px 0}
+.theme-kappan{counter-reset:folio}
+.theme-kappan .sh-scene:not(#doi-uyen-uong){counter-increment:folio}
+.theme-kappan .sh-scene:not(#doi-uyen-uong)>h2:first-of-type::before{content:"Nº " counter(folio,decimal-leading-zero);display:block;text-align:left;font:14px/2 var(--sh-font-body);letter-spacing:.1em;border-bottom:1px solid;margin-bottom:16px}
+.theme-kappan #doi-uyen-uong{background-image:linear-gradient(90deg,#846d4810 1px,transparent 1px),linear-gradient(#846d4810 1px,transparent 1px);background-size:21px 21px}
+.kp-proofs figure{position:relative;margin:0;background:var(--sh-surface)}
+.kp-proofs img{display:block;width:100%;object-fit:cover;object-position:center 30%}
+.kp-proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px;counter-reset:print}
+.kp-proofs figure{counter-increment:print;border-top:1px solid;padding-top:6px}
+.kp-proofs figure::after{content:"Fig. " counter(print,decimal-leading-zero);display:block;font:italic 16px/2 var(--sh-font-display);text-align:right}
+.kp-proofs img{aspect-ratio:3/4;height:auto}
+.kp-proofs figure:last-child:nth-child(odd){grid-column:1/-1}

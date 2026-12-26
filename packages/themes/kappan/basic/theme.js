@@ -1,6 +1,6 @@
 import {html,parts} from '@sayhello/engine';
 import {revealSectionsOnce} from '../../../standard-kit/src/scroll-entry.js';
-import {seasonTheme,pictures} from '../../../standard-kit/src/season-scenes.js';
+import {printAlbum,seasonTheme,pictures} from '../../../standard-kit/src/season-scenes.js';
 
 const mark=()=>html`<span class="kp-divider" aria-hidden="true"></span>`;
 function hero(c){
@@ -28,6 +28,6 @@ export default seasonTheme({
       const {hero}=pictures(c);
       return html`${hero?html`<img class="kp-photo" alt="${c.names.pair}" src="${hero}">`:''}${s.invite.render(c)}`;
     }},
-    s.events,s.day,s.details,s.note,s.reply,s.story,s.album,s.gift,s.book,s.end
+    s.events,s.day,s.details,s.story,printAlbum(s.album,'Bản in kỷ niệm','kp-proofs'),s.note,s.reply,s.gift,s.book,s.end
   ]
 });

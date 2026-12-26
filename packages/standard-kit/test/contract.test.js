@@ -439,3 +439,17 @@ test('Giờ cạnh tên lễ chỉ hiện một lần và giữ quy tắc thiệ
   }
   assert.match(toStr(renderEvents({events:[event]},'ss')),/ · 11 giờ 30/);
 });
+
+test('Khung ảnh theo từng mẫu không lặp ảnh bìa và không mất ảnh lẻ', () => {
+  for (const [id,layout] of Object.entries({
+    herbier:'hb-prints',kappan:'kp-proofs',jardim:'jd-leaves','xitie-chinese':'cn-diptych',
+  })) {
+    const album=Array.from({length:6},(_,i)=>`/uploads/print-${i}.webp`);
+    const images={personal:true,album,hero:album[0]};
+    const doc=renderDocument(STANDARD_THEMES[id],{...STANDARD_DEMOS[id],images},{assetBase:`/_e/themes/${id}/`});
+    const gallery=doc.match(/<section[^>]*id="album"[^>]*>([\s\S]*?)<\/section>/)?.[1]||'';
+    assert.ok(gallery.includes(`class="${layout}`),id);
+    assert.ok(!gallery.includes(album[0]),id);
+    for(const src of album.slice(1))assert.equal(gallery.split(`src="${src}"`).length-1,1,id);
+  }
+});

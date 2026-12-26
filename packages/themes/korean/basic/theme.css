@@ -52,7 +52,7 @@ body:before{opacity:.24}
 .ss-opening :is(.kr-clip,.kr-copy){animation:kr-flat .96s cubic-bezier(.5,0,.3,1) .6s forwards}
 .ss-opening .kr-photo{animation:kr-in .95s cubic-bezier(.3,0,.3,1) .72s both}
 .ss-opening .kr-copy{box-shadow:0 8px 28px #4230234d}
-.ss-opening .kr-light{animation:kr-fade 1.4s .7s forwards}
+.ss-opening .kr-light{animation:kr-fade .9s 1.35s forwards}
 .ss-opening .kr-guide{animation:kr-fade .3s forwards}
 @keyframes kr-open{to{transform:rotateX(180deg)}}
 @keyframes kr-under{to{z-index:2}}
@@ -229,3 +229,33 @@ html:has(.sh-form :is(input,textarea):focus) .kr-quick{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-motion=lite],[data-fx=off]) .kr-stamp:not(.is-holding,.is-done) .kr-wax::after{animation:kr-ring 2.6s ease-in-out infinite}
 }
+/* One window across the wall and the moving paper. */
+.sh-gate [data-open]::before{inset:0;background:linear-gradient(155deg,#fbf5ec,#f0e8dc)}
+.kr-light{inset:-6%;opacity:1;background:
+ linear-gradient(90deg,#54483e40 23%,transparent 23% 80%,#57483a38 80% 84%,transparent 84%),
+ repeating-linear-gradient(-24deg,transparent 0 37svh,#59493e2c 37svh 39.5svh);
+ background-position:0 0,0 -7svh}
+.kr-light i{position:absolute;top:0;right:0;width:min(60vw,56vh);aspect-ratio:1;transform-origin:right top;
+ background:radial-gradient(ellipse 5% 13% at 86% 20%,#79675444,transparent),
+ radial-gradient(ellipse 12% 5% at 68% 15%,#79675444,transparent),
+ radial-gradient(ellipse 6% 15% at 98% 37%,#79675455,transparent)}
+.kr-pocket svg{filter:drop-shadow(0 -3px 6px #47342345)}
+.kr-slide::before{content:"";position:absolute;inset:0;border-radius:6px;opacity:0;box-shadow:-6px 10px 16px #281c1047,-30px 60px 90px -20px #281c106b}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=lite],[data-fx=off]){
+  & .sh-gate:not(.ss-opening) [data-open]::before,
+  & .sh-gate:not(.ss-opening) .kr-light{animation:kr-dawn 2.4s cubic-bezier(.2,.7,.2,1) both}
+  & .kr-light i{animation:kr-sway 7s ease-in-out infinite alternate}
+  & .ss-opening .kr-slide::before{animation:kr-shadow 1.9s linear .7s both}
+  & .ss-opening.sh-gate{animation:kr-fade .6s ease-in-out 2.2s forwards}
+ }
+}
+@keyframes kr-dawn{from{opacity:0;translate:22vw -4vh}}
+@keyframes kr-sway{from{transform:rotate(-2.2deg) translateY(-1%)}to{transform:rotate(2.4deg) translateY(1.5%)}}
+@keyframes kr-shadow{0%,40%,92%,100%{opacity:0}58%,66%{opacity:1}}
+@media(min-width:1024px){
+ .kr-light{background:linear-gradient(90deg,#50433547 21%,transparent 21% 33%,#4a3b3038 33% 34%,transparent 34% 55%,#51443345 55%),linear-gradient(-24deg,transparent 53%,#59493e35 53% 55%,transparent 55%)}
+}
+.kr-flap::before{background:#d6cbbd}
+.kr-flap::after{content:"";position:absolute;inset:3% 5% 7%;clip-path:polygon(0 0,100% 0,50% calc(var(--tip)*100%));background:linear-gradient(#514337,#66584b);transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+.kr-gl .kr-flap::after{visibility:hidden}

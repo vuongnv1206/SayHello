@@ -124,3 +124,5 @@ Chủ dự án đã chốt thiết kế M14 với lịch cũ và liên kết b�
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu M14](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8). So trạng thái trước và sau mở vải, vé và lịch. Giữ mô phỏng hiện có và phản hồi tại chỗ. Nhánh CSS 1,15 giây của nguồn là dự phòng, chưa đối chiếu lại từng đỉnh WebGL trong lượt này. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Ở khung rộng và đủ cao, tên chạy dọc cạnh tranh. Giữ kéo vải, xé vé và trả lời ngay tại vé. Chữ Việt xoay theo dòng để giữ nguyên dấu.

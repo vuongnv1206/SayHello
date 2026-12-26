@@ -86,3 +86,7 @@ html:not([data-motion=lite],[data-fx=off]) .sh-scene.entry-live{transition-timin
 #chuyen article{position:relative;border:0;background:var(--sh-surface);box-shadow:0 12px 25px -18px #233e4659}
 #chuyen article::before{content:"";position:absolute;left:0;top:0;border:10px solid #c5dade;border-top-color:var(--sh-bg);border-left-color:var(--sh-bg)}
 #chuyen h3{margin:12px 0}
+.pc-stage{margin-left:10cqw;padding-right:15cqw}
+.pc-photo{height:84cqw;max-height:58svh}
+.pc-sheet .pc-fold{height:75%}
+.pc-sheet h1{margin-left:11cqw}

@@ -12,6 +12,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Rà 28 mẫu
 
+**Chờ xem lại về mỹ thuật** · Chủ dự án nêu M14, M21, M22, M08, M09, M10, M06, J02, J03, J04, J07 và đặc biệt M16. Đã chỉnh vòng tiếp theo theo README từng mẫu. Kiểm tra kỹ thuật không thay cho duyệt hình ảnh và chuyển động. Các phần bổ sung sau thẻ Paperless Post và album Việt hóa cần đánh giá riêng.
+
 Đã kiểm tra các URL theo [bảng sản xuất](#mốc-sản-xuất) bằng Source Inspector và Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Đối chiếu ảnh và hành vi trên bản thường. Với Paperless Post vào Preview, với Harebiyori xem phần thiệp trong trình biên tập. Các lần cuộn và ảnh chụp ở vị trí tương đối dùng để tìm sai khác, không phải so khớp từng khung. Bản Việt dùng tài nguyên cục bộ, chặn tải ngoài trong lượt tự động. Xem ghi chú từng README về phần giữ và phần sửa.
 
 - Chỉnh chuyển động hoặc bố cục M09, M10, M11, M12, M16, M18, M19, M20, M22, J02, J03, J04, J07, T01, T11, T12. Kiểm lại bản Việt với tên dài và thiếu dữ liệu. Các quyết định riêng về M03, M09, M10 vẫn được giữ.

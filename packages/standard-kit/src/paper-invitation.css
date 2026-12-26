@@ -19,7 +19,7 @@
 .bf-face-kicker{font:13px/1.6 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .bf-face-names{font:400 clamp(30px,8vw,56px)/1.15 var(--sh-font-display);text-transform:uppercase;letter-spacing:.1em}
 .bf-face-names span,.bf-face-names i{display:block}
-.bf-face-names i{font-size:.6em;font-style:normal;margin:6px 0}
+.bf-face-names i{font-size:.6em;font-style:normal;margin:0 6px}
 .bf-face-date{font:19px/1.4 var(--sh-font-display);letter-spacing:.04em}
 .bf-face-hint{margin-top:18px;padding:10px 22px;border:1px solid currentColor;font-size:16px}
 .bf-opening .bf-face{opacity:0;pointer-events:none}
@@ -88,11 +88,11 @@
   box-shadow:inset 0 -1px 2px #0002;
 }
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-motion=lite]) .bf-playing .bf-set{animation:var(--bf-approach,bf-approach) 2.4s linear both}
-  .bf-playing .bf-mail,.bf-playing .bf-pocket{animation:bf-lower 2.4s linear both}
-  .bf-playing .bf-lid{animation:bf-lift 2.4s linear both}
-  .bf-playing .bf-flap{animation:bf-unfold 2.4s linear both}
-  .bf-playing .bf-invitation{animation:bf-draw 2.4s linear both}
+  html:not([data-motion=lite]) :is(.bf-playing,.bf-ready) .bf-set{animation:var(--bf-approach,bf-approach) 2.4s linear both}
+  :is(.bf-playing,.bf-ready) .bf-mail,:is(.bf-playing,.bf-ready) .bf-pocket{animation:bf-lower 2.4s linear both}
+  :is(.bf-playing,.bf-ready) .bf-lid{animation:bf-lift 2.4s linear both}
+  :is(.bf-playing,.bf-ready) .bf-flap{animation:bf-unfold 2.4s linear both}
+  :is(.bf-playing,.bf-ready) .bf-invitation{animation:bf-draw 2.4s linear both}
 }
 @keyframes bf-approach{
   0%,12.5%{transform:scale(.68)}
@@ -237,7 +237,7 @@
  html:not([data-motion=lite],[data-fx=off]) .bf-tabs a:after{transition:scale .24s ease-out}
  html:not([data-motion=lite],[data-fx=off]) .bf-dots button:before{transition:background-color .24s,scale .24s}
  html:not([data-motion=lite],[data-fx=off]) .bf-dots button[aria-current=true]:before{scale:1.2}
- html:not([data-motion=lite],[data-fx=off]) .bf-playing .bf-ribbon{animation:bf-silk 2.4s ease-out both}
+ html:not([data-motion=lite],[data-fx=off]) :is(.bf-playing,.bf-ready) .bf-ribbon{animation:bf-silk 2.4s ease-out both}
  html:not([data-motion=lite],[data-fx=off]) .bf-intro .sh-cho:not(.sh-hien){translate:0 10px}
 }
 @keyframes bf-silk{0%{opacity:0;translate:0 -12px}30%{opacity:1}100%{translate:none}}
@@ -363,3 +363,14 @@
 @media(prefers-reduced-motion:reduce){
   .bf-hold-prog,.bf-hold-icon,.bf-scratch-cv{transition:none!important}
 }
+
+/* Hold the envelope at the first frame until the guest opens it. */
+.bf-ready :is(.bf-set,.bf-mail,.bf-pocket,.bf-lid,.bf-flap,.bf-invitation,.bf-ribbon){animation-play-state:paused!important}
+.bf-stage:is(.bf-ready,.bf-playing){min-height:100svh}
+.bf-stage{transition:min-height .45s ease}
+@media(prefers-reduced-motion:reduce){.bf-stage{transition:none}}
+.bf-cover .bf-face{background:none;justify-content:flex-end;padding-bottom:4svh;gap:5px}
+.bf-cover .bf-face-names,.bf-face-names span,.bf-face-names i{display:inline;font-size:clamp(16px,4.5vw,22px);letter-spacing:.04em;text-transform:none}
+.bf-cover .bf-face-date{font-size:15px}
+.bf-cover .bf-face-hint{margin:4px 0 0;padding:6px 16px;background:#fffdf7eb}
+@media(max-height:760px){.bf-cover .bf-face-names,.bf-cover .bf-face-date{display:none}}

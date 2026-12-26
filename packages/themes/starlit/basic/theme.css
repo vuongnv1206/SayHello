@@ -362,3 +362,13 @@ html[data-motion=lite] .sl-bs-lines :is(circle,path) { transition: none; }
   .sl-hero:has(.sl-hero-frame) .sl-cd-wrap {grid-row:7}
   .sl-hero:has(.sl-hero-frame) .sl-hero-nav {grid-row:8}
 }
+.sl-ridges{display:block;width:100vw;height:clamp(90px,16vw,260px);margin:4rem calc(50% - 50vw) 0;pointer-events:none}
+.sl-finale,.sh-scene:has(.sl-ridges){padding-bottom:0}
+@media(min-width:1100px){
+ .sl-hero .sl-hero-names{font-size:clamp(32px,3.2vw,50px);letter-spacing:.025em}
+}
+.sl-intro-veil::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,transparent 0,#01061b26 2.5%,#91acde09 4%,transparent 6%)}
+@media(min-width:1100px){
+ .sl-hero:has(.sl-hero-frame)>:is(p,h1,nav,.sl-cd-wrap){text-align:center;justify-content:center;margin-inline:auto}
+ .sl-hero:has(.sl-hero-frame) .sl-hero-frame{width:min(100%,50svh,30rem)}
+}

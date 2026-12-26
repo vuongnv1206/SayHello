@@ -12,8 +12,8 @@ function cover(c){
     <span class="kr-pocket">
       <svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="kr-fold" x2=".88" y2="1">
-            <stop stop-color="#c2b5a6"/><stop offset=".56" stop-color="#f0e8dc"/><stop offset="1" stop-color="#d9cfc2"/>
+          <linearGradient id="kr-fold" x2="1" y2="0">
+            <stop stop-color="#c6bbad"/><stop offset=".56" stop-color="#f0e8dc"/><stop offset="1" stop-color="#c2b5a6"/>
           </linearGradient>
           <linearGradient id="kr-lip" x1=".2" x2=".7" y2="1">
             <stop stop-color="#e5d9c9"/><stop offset=".7" stop-color="#faf4e9"/><stop offset="1" stop-color="#ddd2c2"/>
@@ -25,7 +25,7 @@ function cover(c){
       </svg>
     </span>
     <span class="kr-flap"><i></i>${seal(c)}</span>
-    <span class="kr-light"></span>
+    <span class="kr-light"><i></i></span>
     <span class="kr-guide">Chạm hoặc vuốt lên để mở thư</span>
   </button><button type="button" data-skip>Bỏ qua</button>`;
 }
@@ -203,12 +203,12 @@ function venue(c){
 // A subdivided flap follows the CSS hinge. Keep the pocket and live letter in the DOM.
 async function paper(button,c,busy){
   if(!window.WebGL2RenderingContext||navigator.connection?.saveData||navigator.deviceMemory<3)return;
-  let renderer,mesh,frame,texture;
+  let renderer,mesh,frame,texture,lining;
   const stop=()=>{
     cancelAnimationFrame(frame);
     button.classList.remove('kr-gl');
     if(!renderer)return;
-    mesh?.geometry.dispose();mesh?.material.dispose();texture?.dispose();
+    mesh?.geometry.dispose();mesh?.material.dispose();texture?.dispose();lining?.dispose();
     renderer.domElement.remove();renderer.dispose();renderer.forceContextLoss();
     renderer=null;
   };
@@ -230,6 +230,19 @@ async function paper(button,c,busy){
     g.fillStyle='#f9f3e9';g.fillRect(0,0,256,256);
     for(let i=0;i<24000;i++){g.fillStyle=i%2?'#927b6012':'#ffffff39';g.fillRect(Math.random()*256,Math.random()*256,1,1)}
     texture=new T.CanvasTexture(image);texture.colorSpace=T.SRGBColorSpace;
+    // Compensate for the narrowing mesh so the paper rim stays even.
+    const liner=document.createElement('canvas');
+    liner.width=liner.height=1024;
+    const ink=liner.getContext('2d');
+    ink.fillStyle='#dacfc1';
+    ink.fillRect(0,0,1024,1024);
+    ink.fillStyle='#695b4e';
+    for(let row=36;row<982;row++){
+      const inset=26/(1-.975*row/1024);
+      ink.fillRect(inset,row,1024-2*inset,1);
+    }
+    lining=new T.CanvasTexture(liner);
+    lining.colorSpace=T.SRGBColorSpace;
     mesh=new T.Mesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,map:texture,roughness:.94}));
     mesh.frustumCulled=false;
     const light=new T.DirectionalLight(0xfff6e9,1.95);
@@ -269,7 +282,7 @@ async function paper(button,c,busy){
         }
         geo.computeVertexNormals();
         pos.needsUpdate=true;
-        mesh.material.color.set(a>1.57?0x695b4e:0xfffdfa);
+        mesh.material.map=a>Math.PI/2?lining:texture;
         canvas.style.zIndex=a>1.57?'2':'6';
         renderer.render(scene,camera);
         button.classList.add('kr-gl');

@@ -1,5 +1,5 @@
 import {html,mapUrl} from '@sayhello/engine';
-import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
+import {printAlbum,seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
 
 import {gioCua} from '../../../standard-kit/src/helpers.js';
 
@@ -271,5 +271,5 @@ export default seasonTheme({
   fonts:'https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap',
   colors:['#f5f3ea','#5b7354','#2c3a2a'],hero,mark:sprig,autoReveal:false,
   gate:{id:'garden-medal',duration:3100,render:cover,bind},
-  sections:s=>[s.events,s.invite,s.details,s.note,s.album,s.story,s.reply,s.gift,s.book,s.end],
+  sections:s=>[s.events,s.invite,s.details,s.note,printAlbum(s.album,'Fotos · Ảnh cưới','jd-leaves'),s.story,s.reply,s.gift,s.book,s.end],
 });

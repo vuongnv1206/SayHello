@@ -11,3 +11,5 @@ Mã công khai `omniweb`. Standard tạm thời. [Nguồn](https://app.wedding.o
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu J07](https://app.wedding.omniweb.jp/designs/japanese). So dây kết, tiêu đề, dải ảnh và chu kỳ 28 giây. Nâng điểm neo ảnh bìa theo chiều dọc để giữ khuôn mặt trên màn rộng. Mức cắt vẫn phụ thuộc tỷ lệ ảnh khách. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Khung ngang giữ chân dung giữa trang, hai mép dùng nền mờ lấy từ chính ảnh đó. Chỉ có một thẻ ảnh bìa trong tài liệu.

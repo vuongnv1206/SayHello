@@ -2,8 +2,12 @@ import {html,br,calendar,countdown,parts,defineTheme,reveal} from '@sayhello/eng
 import {CARD_VARIANTS,ngayDu,renderCouplePortraits,renderFamilies,renderEvents,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from './helpers.js';
 import {photoStrip,mountPhotoStrip} from './photo-strip.js';
 
-import {photographs as pictures} from './paper-invitation.js';
+import {editorialGrid,photographs as pictures} from './paper-invitation.js';
 export {pictures};
+
+export function printAlbum(scene,title,layout){
+  return {...scene,mount:undefined,render:c=>html`<h2>${title}</h2>${editorialGrid(pictures(c).album,layout)}`};
+}
 
 // Optional photos are independent of the album. Never use img()'s cyclic fallback.
 export function storyPhotos(c){

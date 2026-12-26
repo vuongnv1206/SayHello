@@ -11,3 +11,5 @@ Bản Việt giữ bìa chữ và thêm ảnh khách ở lời mời, ẩn ảnh
 ## Đối chiếu chuyển động và phần mở rộng
 
 [Tham chiếu J04](https://harebiyori.jp/invitation/edit?template=kappan). So chữ so le và đường kẻ. Thân đi từ 28 px trong 700 ms, kẻ nét 700 ms, tiêu đề ép mực 600 ms sau 280 ms. Giờ đặt bên tên buổi, chỉ đường cùng khối với địa chỉ. Số thứ tự đánh theo buổi của khách. Xem [phạm vi kiểm tra chung](../../../docs/STATUS.md#rà-28-mẫu).
+
+**Bản Việt đang rà theo phản hồi** · Phần đầu có lưới kẻ mảnh. Số mục theo những phần thực sự hiển thị, ảnh đánh số riêng theo cặp như bản in thử. Ảnh lẻ cuối hàng chiếm hai cột.

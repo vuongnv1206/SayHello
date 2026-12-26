@@ -86,3 +86,15 @@ html:not([data-motion=lite],[data-fx=off]) .sh-scene.entry-live{transition-timin
 #chuyen article{padding:22px 0;border:0;border-top:1px solid var(--sh-soft);background:transparent;text-align:left;margin:0}
 #chuyen time{font-style:italic;color:var(--sh-accent)}
 #chuyen h3{margin:8px 0 12px}
+.hb-portrait .hb-sprig{width:70%;right:0}
+.hb-couple{display:block;width:80%;margin:0 auto 48px;padding:7px 7px 28px;background:#fffef6;box-shadow:4px 9px 18px #32351d20;rotate:-3deg}
+#chuyen article{position:relative;text-align:left;padding:24px 0 24px 28px;border-left:1px solid var(--sh-accent)}
+#chuyen article::before{content:"";position:absolute;left:-1px;top:32px;width:15px;height:9px;background:var(--sh-accent);border-radius:100% 0;rotate:-20deg}
+.hb-prints figure{position:relative;margin:0;background:var(--sh-surface)}
+.hb-prints img{display:block;width:100%;object-fit:cover;object-position:center 30%}
+.hb-prints{padding:0 4%}
+.hb-prints figure{width:81%;padding:8px 8px 24px;box-shadow:2px 6px 12px #263c2c22;rotate:-2deg}
+.hb-prints figure+figure{margin-top:42px}
+.hb-prints figure:nth-child(even){margin-left:auto;rotate:3deg}
+.hb-prints figure::before{content:"";position:absolute;left:36%;top:-8px;width:28%;height:18px;background:#bbbf9b9c;rotate:-6deg}
+.hb-prints img{height:auto}

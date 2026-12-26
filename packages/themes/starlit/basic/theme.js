@@ -500,6 +500,11 @@ function finale(c) {
     <p class="sl-thanks-text">${br(c.texts.thanksCustom || 'Cảm ơn bạn đã đến chung vui và làm bầu trời đêm thêm rực rỡ.')}</p>
     <p class="sl-sign">${c.names.pair}</p>
     ${contacts(c, 'sl')}
+    <svg class="sl-ridges" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#263450" d="M0 54 104 16 193 79 280 48 401 98 536 55 659 98 834 34 970 87 1075 22 1200 65V180H0Z"/>
+      <path fill="#142037" d="M0 28 163 83 240 69 450 137 644 93 771 125 944 66 1010 84 1200 23V180H0Z"/>
+      <path fill="#090f20" d="M0 84 156 113 296 97 497 151 715 126 815 142 940 104 1053 116 1200 63V180H0Z"/>
+    </svg>
   </div><div class="sl-horizon" aria-hidden="true"></div>`;
 }
 
