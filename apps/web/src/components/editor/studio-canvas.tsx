@@ -355,15 +355,22 @@ function buildBridgeScript(
     var h = cfg.hints;
     if(h.groom && low === h.groom.toLowerCase()) return { field: "groom", label: "Tên chú rể", multiline: false };
     if(h.bride && low === h.bride.toLowerCase()) return { field: "bride", label: "Tên cô dâu", multiline: false };
-    if(h.rsvpLead && low.indexOf(h.rsvpLead.toLowerCase().slice(0, 24)) >= 0) return { field: "rsvpLead", label: "Lời mời xác nhận", multiline: true };
-    if(h.thanks && low.indexOf(h.thanks.toLowerCase().slice(0, 24)) >= 0) return { field: "thanks", label: "Lời cảm ơn", multiline: true };
-    if(h.letter && low.indexOf(h.letter.toLowerCase().slice(0, 24)) >= 0) return { field: "letter", label: "Lời nhắn", multiline: true };
+    var scene = el.closest("[data-scene],section[id]");
+    var sKey = scene ? ((scene.getAttribute("data-scene") || "") + " " + (scene.id || "")).toLowerCase() : "";
+    var copyFields = [
+      { field: "rsvpLead", label: "Lời mời xác nhận", local: /rsvp|xac-nhan/.test(sKey) },
+      { field: "thanks", label: "Lời cảm ơn", local: /thank|closing|cam-on/.test(sKey) },
+      { field: "letter", label: "Lời nhắn", local: /letter|thu-ngo/.test(sKey) }
+    ];
+    var matches = copyFields.filter(function(item){
+      return h[item.field] && h[item.field].replace(/\\s+/g, " ").trim().toLowerCase() === low;
+    });
+    var copy = matches.find(function(item){ return item.local; }) || matches[0];
+    if(copy) return { field: copy.field, label: copy.label, multiline: true };
     if(h.eventTitles.some(function(t){ return t && low === t.toLowerCase(); })) return { field: "eventTitle", label: "Tên buổi lễ", multiline: false };
     if(h.venues.some(function(v){ return v && low === v.toLowerCase(); })) return { field: "venue", label: "Địa điểm", multiline: false };
     if(h.addresses.some(function(a){ return a && low === a.toLowerCase(); })) return { field: "address", label: "Địa chỉ", multiline: false };
 
-    var scene = el.closest("[data-scene],section[id]");
-    var sKey = scene ? ((scene.getAttribute("data-scene") || "") + " " + (scene.id || "")).toLowerCase() : "";
     if(/rsvp/.test(sKey) && el.tagName === "P") return { field: "rsvpLead", label: "Lời mời xác nhận", multiline: true };
     if(/thank|closing/.test(sKey) && (el.tagName === "P" || el.tagName === "BLOCKQUOTE")) return { field: "thanks", label: "Lời cảm ơn", multiline: true };
     if(/letter/.test(sKey) && el.tagName === "P") return { field: "letter", label: "Lời nhắn", multiline: true };
@@ -772,6 +779,8 @@ function buildBridgeScript(
     clearHover();
     var nid = assignNodeId(el);
     var text = (el.textContent || "").replace(/\\s+/g, " ").trim();
+    var source = info.multiline && cfg.hints[info.field];
+    if(source && source.replace(/\\s+/g, " ").trim() === text) text = source;
     if(!originalValues[nid]) originalValues[nid] = text;
     if(hiddenNode && hiddenNode !== el) hiddenNode.style.visibility = "";
     hiddenNode = el;
@@ -1761,7 +1770,7 @@ export function StudioCanvas({
 
   const commitInline = useCallback(
     (session: InlineEditSession, finalVal: string) => {
-      const cleaned = finalVal.replace(/\s+/g, " ").trim();
+      const cleaned = session.multiline ? finalVal.trim() : finalVal.replace(/\s+/g, " ").trim();
       const textToApply = cleaned || session.originalText;
       const commitVal = cleaned && cleaned !== session.originalText ? cleaned : undefined;
       startEndInline(session, textToApply, commitVal);
@@ -2329,7 +2338,7 @@ export function StudioCanvas({
                       }}
                       onKeyDown={(e) => {
                         if (e.key === "Escape") { e.preventDefault(); cancelInline(inline); }
-                        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commitInline(inline, inline.value); }
+                        if (e.key === "Enter" && !e.shiftKey && (!inline.multiline || e.ctrlKey || e.metaKey)) { e.preventDefault(); commitInline(inline, inline.value); }
                       }}
                       style={sharedFieldStyle}
                       className="m-0 resize-none overflow-hidden border-0 bg-transparent p-0 outline-none"

@@ -6,11 +6,13 @@ try {
   for (const width of [320,390,1440]) {
     const page=await browser.newPage({viewport:{width,height:800},isMobile:width<768,hasTouch:width<768});
     page.setDefaultTimeout(10000);
-    await page.addInitScript(()=>{
+    const confirmation=width===390 ? "Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!" : "Chúng mình rất mong được gặp bạn tại buổi lễ.";
+    await page.addInitScript(confirmation=>{
       if(window===window.top && !localStorage.getItem("sayhello:nhap-thiep"))
         localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({theme:"stitch",groom:"An",bride:"Mai",main:0,
+          rsvpLead:confirmation,thanks:"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!",
           events:[{title:"Vu quy",date:"2030-12-10T11:00",venue:"Nhà hàng",address:"Hà Nội",lunar:""}]}));
-    });
+    },confirmation);
     await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=stitch&mo=1");
     const frame=page.frameLocator("iframe.pointer-events-auto");
     const tap=el=>width<768?el.tap():el.click();
@@ -35,10 +37,22 @@ try {
     }
     assert.equal(await heading.innerText().then(s=>s.toLowerCase()),"lịch lễ");
     assert.deepEqual(await page.evaluate(()=>window.edits),["eventTitle","eventTitle"]);
+    const thanks=frame.locator("#cam-on p").first();
+    await tap(thanks);
+    const note=page.getByRole("textbox",{name:"Lời cảm ơn",exact:true});
+    await note.waitFor({timeout:3000});
+    assert.equal(await note.inputValue(),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!");
+    await note.fill("Chúng mình rất mong được gặp lại bạn.");
+    await note.press("Enter");
+    await note.pressSequentially("Cảm ơn thật nhiều!");
+    await tap(page.getByRole("button",{name:"Xong",exact:true}));
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).thanks.endsWith("thật nhiều!"));
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).rsvpLead),confirmation);
     await page.reload();
     const restored=frame.locator("#lich [data-ev='0'] h3");
     await restored.waitFor({state:"attached"});
     assert.equal(await restored.textContent(),"Tiệc tân hôn");
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).thanks),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn thật nhiều!");
     console.log("PASS inline persistence",width);
     await page.close();
   }

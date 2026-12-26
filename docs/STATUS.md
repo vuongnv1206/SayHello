@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 4.1 · `tests/studio-inline-save.spec.mjs` đã kiểm tra trên Stitch ở 320/390/1440 px khi lời cảm ơn và RSVP cùng mở đầu hoặc giống hệt nhau, sửa độc lập và giữ dòng trong nháp. Kiểm tra chọn đúng buổi lễ trên Stitch và Hiyori B vẫn đạt.
+
 - Đợt 5.3 · Đã kiểm tra nghe thử thư viện, đổi bài đang nghe, tim, quay lại giữ nguyên đoạn và chọn bài khi thiệp đang tắt nhạc. `tests/studio-music.spec.mjs` dùng WAV im lặng trên Chromium 320/390/1440 px.
 
 - Đợt 2.2 · Đã kiểm tra chọn và kéo thả nối tiếp, chờ lượt cuối trước khi gửi, giữ lỗi qua lượt nhập mới và thử lại trên Chromium 320/390/1440 px bằng `tests/studio-photo-queue.spec.mjs` và `tests/studio-photo-recovery.spec.mjs`. Kéo thả dùng sự kiện mô phỏng.
