@@ -1,3 +1,4 @@
+import { mapUrl } from "@sayhello/engine/maps";
 import { useEffect, useState } from "react";
 import type { LivePreviewPayload } from "./live-preview";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
@@ -41,6 +42,54 @@ function inspect(doc: Document, issues: Set<string>, width: number, fields: stri
   }
 }
 
+type GuestDetails = {
+  date?: string;
+  accounts?: LivePreviewPayload["accounts"];
+};
+
+function inspectDetails(root: Document, data: GuestDetails, p: LivePreviewPayload, issues: Set<string>) {
+  const news = p.theme === "tin-hy";
+  if (!news) {
+    const main = p.events[p.main];
+    if (!main || data.date?.slice(0, 16) !== main.date) {
+      issues.add("Ngày giờ trên thiệp chưa khớp với buổi lễ chính. Hãy kiểm tra mục Nội dung.");
+    }
+    // Inspect the same per-event links guests use, even if two events share an address.
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("a[data-evs][href]")];
+    p.events.forEach((event, index) => {
+      const address = (event.address.trim() || event.venue.trim()).normalize("NFC").replace(/\s+/g, " ");
+      const arrival = p.theme === "bien-som" && "arrival" in event && String(event.arrival || "").trim() && event.address.trim();
+      const expected = mapUrl({ mapLink: event.mapLink,
+        address: arrival ? event.venue.trim().normalize("NFC").replace(/\s+/g, " ") + ", " + address : address });
+      const found = links.some(link => link.dataset.evs?.split(" ").includes(String(index)) &&
+        link.getAttribute("href") === expected);
+      if (!found) issues.add("Kiểm tra chỉ đường của buổi " + (index + 1) + " trong mục Nội dung.");
+    });
+  }
+
+  // Compare locally. Never request a QR image or put bank details in a warning.
+  const expected = news ? [] : p.accounts.filter(a => a.number.trim() || a.name.trim());
+  const actual = data.accounts || [];
+  const codes = [...root.querySelectorAll<HTMLImageElement>('img[src*="vietqr.io"],img[data-sh="qr"]')];
+  const valid = expected.length === actual.length && expected.every((account, i) => {
+    const a = actual[i];
+    return a?.who === account.who && a.bankCode === account.bankCode && a.number === account.number.trim();
+  });
+  const matches = (img: HTMLImageElement, a: LivePreviewPayload["accounts"][number]) => {
+    const src = img.getAttribute("src");
+    if (!src) return false;
+    let url: URL;
+    try { url = new URL(src); } catch { return false; }
+    return url.origin === "https://img.vietqr.io" && !url.username && !url.password &&
+      url.pathname === "/image/" + a.bankCode + "-" + a.number + "-qr_only.png" &&
+      url.searchParams.get("accountName") === a.name;
+  };
+  if (!valid || actual.some(a => !codes.some(img => matches(img, a))) ||
+      codes.some(img => !actual.some(a => matches(img, a)))) {
+    issues.add("Mã QR chưa khớp với tài khoản. Hãy kiểm tra mục Mừng cưới trước khi gửi.");
+  }
+}
+
 async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | undefined, signal: AbortSignal) {
   const photos = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(true), placements).filter(photo => !photo.hidden);
   signal.throwIfAborted();
@@ -59,6 +108,7 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
   root.documentElement.classList.add("sh-open");
   const data = JSON.parse(root.querySelector("#sh-data")?.textContent || "{}");
   const issues = new Set<string>();
+  inspectDetails(root, data, p, issues);
   if (data.slug?.startsWith("demo-") || !data.simulate) issues.add("Hãy kiểm tra lại dữ liệu mẫu trước khi gửi.");
   if (data.accepting && !root.querySelector('form[data-sh="rsvp"]')) issues.add("Đang nhận xác nhận tham dự nhưng chưa thấy biểu mẫu trên thiệp.");
   root.querySelectorAll("script,iframe,video,audio,source,object,embed,link:not([rel=stylesheet])").forEach(el => el.remove());

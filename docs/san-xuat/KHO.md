@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi rà chỉ đường, đối chiếu cả chỉ số buổi trong `data-evs` và URL. Một liên kết xuất hiện đúng trên thiệp vẫn có thể gắn nhầm buổi. Với QR, so sánh cục bộ mã ngân hàng, số tài khoản và tên đã chuẩn hóa trong URL với dữ liệu thiệp. Tránh ghi thông tin tài khoản vào cảnh báo.
+
 - Khi đo tràn chữ trước khi gửi, lấy bản khách và đo vùng chữ bằng Range theo từng khổ trong iframe riêng. Bỏ qua vùng cuộn và biến đổi hình học để giảm báo nhầm. Tắt script và nhúng media trong bản đo, dọn iframe và thu hồi URL blob khi đóng. Kiểm tra tĩnh không thay thế việc xem chuyển động thật.
 
 - Khi chia sẻ bản nháp sang thiết bị khác, URL blob trên máy tạo không dùng được. Dựng bản xem trên máy chủ, bỏ dữ liệu tài khoản mừng cưới trước khi render, tải từng tệp theo phiên bản rồi mới chuyển link sang bản đủ tệp. Kiểm tra cả URL ảnh sau thu hồi và trường hợp cập nhật dở trong `tests/studio-api.mjs`.

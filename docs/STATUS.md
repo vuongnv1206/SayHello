@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.2 · Ngày giờ, chỉ đường và QR](STUDIO.md) đã thử bản render 64 mẫu với hai buổi, hai tài khoản giả và lễ chính thứ hai. Playwright kiểm tra sai lệch từng trường và bảo đảm bước kiểm tra không tải QR sai. Chưa kiểm tra đích thực tế của link rút gọn hay ảnh từ nhà cung cấp.
+
 - [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã có cảnh báo bố cục, ảnh và RSVP. Playwright kiểm tra lỗi riêng từng khổ và mẫu Hiyori B với dữ liệu hợp lệ trong `tests/studio-publish-review.spec.mjs`.
 
 - [7.1 · Chia sẻ bản xem](STUDIO.md) đã kiểm tra cục bộ với PGlite và hai phiên trình duyệt độc lập trong Playwright. Kiểm tra lại 64 mẫu trong Studio và chế độ xem khách. Chưa triển khai migration từ xa hay thử camera điện thoại thật.
