@@ -914,11 +914,15 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   function restoreRelease(item:Pick<Stored,"theme"|"palette"|"content">) {
     if (!editing || saving) return;
     const previous = storedSnapshot(item);
-    commitSnapshot(current=>({
-      ...previous,slug:current.slug,slugTouched:current.slugTouched,
-      shareTextOnly:current.shareTextOnly,accounts:current.accounts,music:current.music,musicStart:current.musicStart,musicOptions:current.musicOptions,
-      savedDesigns:current.savedDesigns,placements:current.placements,
-    }),{kind:"discrete"});
+    commitSnapshot(current => {
+      const design = switchDesign(current, previous.theme);
+      return {
+        ...previous, slug: current.slug, slugTouched: current.slugTouched,
+        shareTextOnly: current.shareTextOnly, accounts: current.accounts,
+        music: current.music, musicStart: current.musicStart, musicOptions: current.musicOptions,
+        savedDesigns: design.savedDesigns, placements: design.placements,
+      };
+    }, { kind: "discrete" });
     setHasFamilies(!!item.content.families?.length);
   }
 

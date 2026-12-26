@@ -40,6 +40,7 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 ### Đợt 2 · Bảo vệ dữ liệu trước khi mở rộng mẫu
 
 - [ ] **2.1 (16, 19, 37).** Một bản nháp chính trên thiết bị. Tách dữ liệu cặp đôi, tài nguyên và tùy chỉnh từng theme/case. Bảo toàn ID, URL, schema và dữ liệu đang dùng. Kiểm thử đọc nháp cũ trước khi đổi định dạng. Khi có tài khoản sau này mới cho quản lý nhiều nháp.
+  - Đã kiểm tra nháp cũ qua JSON và đổi A → B → A. Giữ tên, ngày mới nhất và trả lại đúng bố cục, màu, ghim ảnh từng mẫu. Khi lấy lại bản phát hành khác mẫu, lưu thiết kế đang sửa trước khi chuyển. Còn thiếu khóa riêng cho case khi một theme có nhiều thiết kế dùng chung ID. Đổi màu vẫn giữ bố cục và ảnh.
 - [ ] **2.2.** Theo dõi kết quả ghi thật, trạng thái đang lưu, lỗi dung lượng, chờ mạng và tải lại tệp lỗi. Bảo vệ nháp cũ khi bắt đầu lại. Phân biệt ẩn, gỡ khỏi vị trí và xóa khỏi kho. Không nhân bản file nặng trong lịch sử.
 - [ ] **2.3.** Undo/Redo theo lượt sửa, thử trước khi áp dụng thay đổi lớn, giữ để so sánh, tạo điểm khôi phục tự động. Khôi phục từng phần hoặc thiết kế gốc vẫn giữ thông tin và ảnh. Đổi mẫu rồi quay lại phục hồi căn ảnh, ghim, màu, bố cục riêng.
 - [ ] **2.4 (05, 10, 25).** Phân biệt dữ liệu thật, minh họa cá nhân, lời văn dùng được và mục tùy chọn. Ảnh thật đầu tiên thay toàn bộ ảnh người mẫu, giữ họa tiết. Xem mẫu gốc riêng. Chế độ xem như khách và bản phát hành tuyệt đối không dùng thông tin, ảnh người hoặc lời chúc demo.

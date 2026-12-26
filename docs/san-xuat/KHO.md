@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Đổi mẫu trong Studio.** JSON bỏ thuộc tính có giá trị `undefined`. Khi trả lại thiết kế đã lưu, khởi tạo từ `originalDesign()` rồi áp dụng tùy chỉnh. Kiểm thử qua một vòng ghi và đọc JSON với A mặc định, B đã ẩn phần, quay lại A.
+
 - Từ demo sang Studio, lưu cả vị trí cuộn tuyệt đối và phần thiệp đang đọc. Thử Back khi trình duyệt phải dựng lại trang và khi dùng bộ nhớ đệm. Để phát hiện lỗi ảnh tải trễ, tắt cơ chế giữ vị trí tự động của trình duyệt trong bài thử, thêm ảnh chưa biết chiều cao trước phần đang xem rồi mới gán nguồn. Thử lại sau khi người dùng chủ động cuộn để tránh kéo họ về vị trí cũ.
 
 - Khi điền nhanh trong Gửi, chụp danh sách ô thiếu lúc mở bảng, tính lại số mục còn thiếu từ dữ liệu hiện tại. Nếu ẩn ô ngay sau ký tự đầu tiên, khách mất con trỏ khi gõ tên và địa điểm. Kiểm tra cả nháp nhiều buổi, xóa trắng, đóng bảng và xem như khách.

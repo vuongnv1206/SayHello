@@ -26,6 +26,16 @@ test('switching A → B → A keeps the latest wedding details and each design s
   assert.equal(switchDesign(back, back.theme), back);
 });
 
+test('a legacy draft keeps default sections after switching back across a JSON reload', () => {
+  const legacy = JSON.parse(JSON.stringify(makeSnapshot({ savedDesigns: undefined, sectionLayout: undefined })));
+  const b = switchDesign(legacy, 'stitch');
+  const edited = JSON.parse(JSON.stringify({ ...b, sectionLayout: ['hero', 'thanks'], groom: 'Quang' }));
+  const a = switchDesign(edited, legacy.theme);
+  assert.equal(a.sectionLayout, undefined);
+  assert.equal(a.groom, 'Quang');
+  assert.deepEqual(switchDesign(a, 'stitch').sectionLayout, edited.sectionLayout);
+});
+
 test('photo order keeps pins and skips missing files without adding image bytes to history', () => {
   const photos = ['x','y','z'].map(id => ({ id, focus: 50, role: '', blob: new Blob(['abc']) }));
   const saved = readPlacements(photos.map(p => ({ ...p, pinned: p.id === 'y' })));

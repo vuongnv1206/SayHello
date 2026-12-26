@@ -31,7 +31,8 @@ export function switchDesign(current: InviteDraftSnapshot, theme: string): Invit
   if (theme === current.theme) return current;
   const { palette, effects, fxPreset, revealStyle, sectionLayout, placements } = current;
   const saved = { ...current.savedDesigns };
-  const target = saved[theme] ?? originalDesign();
+  // JSON omits an undefined layout. Always clear the outgoing theme's overrides.
+  const target = { ...originalDesign(), ...saved[theme] };
   delete saved[theme];
   saved[current.theme] = { palette, effects, fxPreset, revealStyle, sectionLayout, placements: placements ?? [] };
   return { ...current, ...target, theme, savedDesigns: saved };
