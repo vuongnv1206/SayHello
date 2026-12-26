@@ -18,7 +18,9 @@ import {
 } from "@/lib/theme-styles";
 import { FavoriteHeart, favoriteId, useDesignFavorites } from "../design-favorites";
 import { PhotoEditor } from "./photos/photo-editor";
-import { MAX_DRAFT_EVENTS } from "./draft-history";
+import { listDraftPhotos } from "./photos/draft-photos";
+import { photoTone, suggestPalette } from "./photos/photo-palette";
+import { arrangeDraftPhotos, type SavedDesigns, MAX_DRAFT_EVENTS } from "./draft-history";
 import { SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type Wording, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
 import type { PhotoPlacement } from "./draft-history";
@@ -41,7 +43,7 @@ function InitialInput({ value, placeholder, change }: { value: string; placehold
 }
 
 export function TemplatePickerPopover({
-  onResetDesign, canReset,
+  onResetDesign, canReset, placements, savedDesigns, useDraftPhotos,
   themes,
   currentTheme,
   palette,
@@ -50,6 +52,9 @@ export function TemplatePickerPopover({
 }: {
   themes: ThemeChoice[];
   currentTheme?: ThemeChoice;
+  placements?: PhotoPlacement[];
+  savedDesigns?: SavedDesigns;
+  useDraftPhotos: boolean;
   palette: string;
   onSelectTheme: (id: string, variant?: string) => void;
   onResetDesign: () => void;
@@ -57,6 +62,20 @@ export function TemplatePickerPopover({
   onSelectPalette: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [tone, setTone] = useState<ReturnType<typeof photoTone>>();
+  const request = useRef(0);
+  function togglePicker(next: boolean) {
+    setOpen(next);
+    setTone(undefined);
+    const version = ++request.current;
+    if (!next || !useDraftPhotos) return;
+    void listDraftPhotos().then(records => {
+      if (version !== request.current) return;
+      const visible = arrangeDraftPhotos(records, placements).filter(photo => !photo.hidden);
+      const hero = visible.find(photo => photo.role === "hero") ?? visible[0];
+      if (hero) setTone(photoTone(hero.sample, hero.frame));
+    });
+  }
   const [q, setQ] = useState("");
   const [styleFilter, setStyleFilter] = useState<WeddingStyleFilter>("all");
   const favorites = useDesignFavorites();
@@ -73,6 +92,9 @@ export function TemplatePickerPopover({
       return t.name.toLowerCase().includes(s) || t.id.includes(s);
     });
   }, [themes, q, styleFilter]);
+  const suggestion = open && currentTheme && !savedOnly && !q.trim() && styleFilter === "all"
+    ? suggestPalette(tone, currentTheme, list.filter(t => t.id !== currentTheme.id && !savedDesigns?.[t.id]))
+    : undefined;
   const choices = list.flatMap(t => {
     const variants: { id: string; name: string }[] = [{ id: "", name: "Mặc định" }, ...t.topics];
     const options: { id?: string; name?: string }[] = savedOnly
@@ -82,7 +104,7 @@ export function TemplatePickerPopover({
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <RadixPopover.Root open={open} onOpenChange={setOpen}>
+      <RadixPopover.Root open={open} onOpenChange={togglePicker}>
         <RadixPopover.Trigger asChild>
           <button
             type="button"
@@ -197,6 +219,20 @@ export function TemplatePickerPopover({
                   );
                 })}
               </div>
+            )}
+            {suggestion && (suggestion.theme.id !== currentTheme?.id || suggestion.topic.id !== palette) && (
+              <button type="button" className="mb-2 flex min-h-11 w-full items-center gap-2 rounded-xl bg-[var(--studio-hover)] px-3 text-left text-[13px]"
+                onClick={() => {
+                  if (suggestion.theme.id === currentTheme?.id) onSelectPalette(suggestion.topic.id);
+                  else {
+                    onSelectTheme(suggestion.theme.id, suggestion.topic.id);
+                    togglePicker(false);
+                  }
+                }}>
+                <span aria-hidden className="size-5 shrink-0 rounded-full border border-[var(--studio-line)]"
+                  style={{ background: suggestion.topic.swatch[1] ?? suggestion.topic.swatch[0] }} />
+                <span>{suggestion.theme.id === currentTheme?.id ? "Hợp màu ảnh · " : "Thử mẫu hợp màu ảnh · " + suggestion.theme.name + " · "}{suggestion.topic.name}</span>
+              </button>
             )}
             {choices.length > 0 ? (
               <div className="grid max-h-[52vh] grid-cols-3 gap-2 overflow-y-auto pr-0.5">

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Dùng lại mẫu RGBA 8×8 trong nháp cho gợi ý bảng màu. Chỉ xét tâm ô nằm trong vùng cắt. Bỏ ô trong suốt, gần xám và trường hợp các hướng màu triệt tiêu nhau. So màu với swatch có sẵn, ưu tiên mẫu hiện tại. Phép so màu này không đánh giá độ tương phản chữ trên ảnh.
+
 - Thử nghiệm căn mặt Studio dùng @mediapipe/face_detection 0.4.1646425229 (Apache-2.0). Chạy npm install và node apps/web/scripts/sync-engine.mjs để tạo tài nguyên riêng trong public/studio-face, ngoài bộ thiệp. Bản cố định cần sửa hai chỗ khi sinh JS cho worker, bỏ tệp nhị phân khỏi importScripts và gán WebGL context hiện hành. Khi nâng phiên bản, kiểm lại bằng mô hình thật.
 - Chỉ chuyển ảnh thu nhỏ tối đa 384 px cho worker cục bộ. Trả về mốc dọc, bỏ tọa độ khuôn mặt. WASM khoảng 5,8 MB trước nén, cần đo lần đầu trên mạng di động. Dừng chờ sau 4 giây lần đầu hoặc 400 ms các lần tiếp theo, tắt khi lỗi và giải phóng worker sau 15 giây nhàn rỗi. Mốc giữa cũng có thể do không phát hiện mặt. Không dùng số ảnh có kết quả để suy ra độ chính xác.
 

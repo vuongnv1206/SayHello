@@ -883,7 +883,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   return {
     editing, themes, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
-    placements, setPlacements, resetDesign, sectionLayout,
+    placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];
       if (Array.isArray(token)) return { ...cur, sectionLayout: [...new Set([...items, ...token])] };

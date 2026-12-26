@@ -321,6 +321,9 @@ export function InviteEditor({
           className="grid shrink-0 grid-cols-4 items-center border-t border-[var(--studio-line)] bg-[var(--studio-chrome)] px-1 py-1 pb-[max(4px,env(safe-area-inset-bottom))] md:absolute md:left-4 md:top-1/2 md:z-30 md:w-24 md:-translate-y-1/2 md:grid-cols-1 md:rounded-2xl md:border md:shadow-md md:backdrop-blur-md"
         >
           <TemplatePickerPopover
+            useDraftPhotos={!s.editing && !s.clonedFrom}
+            placements={s.placements}
+            savedDesigns={s.savedDesigns}
             themes={s.themes}
             currentTheme={currentTheme}
             palette={s.palette}

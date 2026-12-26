@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.2 · Đã kiểm tra gợi ý màu theo vùng cắt, bỏ qua ảnh ít màu và trường hợp màu đối lập bằng `tests/studio-palette.test.mjs`. Trên Hiyori B, Chromium 320/390/1440 giữ Trà sữa tới khi khách chọn Xanh xô thơm, đổi gợi ý thành Lam khói sau khi ẩn ảnh đầu. Xem `tests/studio-palette.spec.mjs`.
+
 - [Đợt 5.2](STUDIO.md) · `tests/studio-face-focus.spec.mjs` chạy mô hình thật trong Chromium với GPU phần mềm. Ảnh chân dung Biển Sớm căn trên, ảnh trống giữ giữa, căn tay giữ sau tải lại. Mặc định và giả lập máy yếu không tải mô hình. Chặn worker vẫn thêm được ảnh. Chưa đánh giá độ chính xác trên tập ảnh cưới hay thiết bị thật.
 
 - Đợt 5.1 · `tests/studio-photo-queue.spec.mjs` chạy trên Chromium với 40 tệp PNG thử. Bảng Ảnh ban đầu gán nguồn cho 4/4/6 ảnh thu nhỏ ở 320/390/1440 px. Đã kiểm tra cuộn đến cuối, đóng và mở bảng giữa lượt thêm, chờ khi lưu và giữ lỗi để xử lý. Chưa đo RAM hoặc thời gian trên máy thật.
