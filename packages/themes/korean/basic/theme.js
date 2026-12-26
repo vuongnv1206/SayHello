@@ -233,7 +233,7 @@ function book(el){
 }
 function schedule(c){
   return html`<h2>Thông tin lễ cưới</h2><p>${weddingDate(c)}</p>
-    ${c.main?.date?calendar(c,{date:c.main.date}):''}
+    ${c.has('calendar')&&c.main?.date?calendar(c,{date:c.main.date}):''}
     <div class="kr-times">${c.events.map((e,i)=>{
       const d=parts(e.date);
       return html`<article data-ev="${i}">

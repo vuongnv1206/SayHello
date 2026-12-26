@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { BANKS, FX_PRESETS, MUSIC_TRACKS, REVEAL_STYLES } from "@sayhello/engine";
+import { calendarOptions, BANKS, FX_PRESETS, MUSIC_TRACKS, REVEAL_STYLES } from "@sayhello/engine";
 import { InviteEditor, type ThemeChoice } from "@/components/editor/invite-editor";
 import { getThemeStyles } from "@/lib/theme-styles";
 import { themeChoices, getThemeVariants } from "@/lib/themes";
@@ -18,6 +18,7 @@ export default function CreatePage() {
     poster: existsSync(join(process.cwd(), "public", "posters", `${entry.id}.jpg`))
       ? `/posters/${entry.id}.jpg`
       : entry.preview,
+    calendarParts: calendarOptions(entry.id),
     hasCountdown: ["optional", "required"].includes(entry.theme.features?.countdown || ""),
     hasAnnounce: Boolean(entry.theme.announce),
     category: (entry.theme.category || "doc-ban") as ThemeCategory,

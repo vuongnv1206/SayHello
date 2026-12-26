@@ -348,6 +348,8 @@ export function InviteEditor({
           if (entry.gate) setCoverSignal(n => n + 1);
         }}
         toggleSection={s.toggleSection}
+        calendarParts={currentTheme?.calendarParts}
+        sectionLayout={s.sectionLayout}
         placements={s.placements}
         setPlacements={s.setPlacements}
         sheet={sheet}

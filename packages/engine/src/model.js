@@ -1,5 +1,6 @@
 // Biến dữ liệu thiệp (invite.json hoặc bản ghi Supabase) thành ctx mà các cảnh dùng để dựng HTML.
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
+import { readLayout } from './section-layout.js';
 import { monogram } from './monogram.js';
 import { html, br, splitText } from './html.js';
 import { fmt, gcalUrl, icsUrl } from './date.js';
@@ -115,9 +116,10 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const say = createVoice(voice, theme.voiceText);
   const images = d.images || {};
   const album = (images.album || []).map(s => absolutize(s, assetBase)).filter(Boolean);
+  const layout = readLayout(theme.id, d.sectionLayout);
   const events = (d.events || []).map(e => {
     const cal = { title: `${e.title} · ${first.short} & ${second.short}`, date: e.date, place: [e.venue, e.address].filter(Boolean).join(', ') };
-    return { ...e, gcal: gcalUrl(cal), ics: icsUrl(cal) };
+    return { ...e, ...(layout.includes('omit:lunar') ? { lunar: '' } : {}), gcal: gcalUrl(cal), ics: icsUrl(cal) };
   });
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
@@ -147,6 +149,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
     // Chỗ điền tên khách: máy chủ để chữ mặc định, trình duyệt thay bằng ?k= nếu có
     guest(fallback = say('guest')) { return html`<span data-guest data-fallback="${fallback}">${fallback}</span>`; },
     has(feature) {
+      if (layout.includes('omit:' + feature)) return false;
       if (theme.features?.[feature] === 'off') return false;
       if (kind && spec.off.includes(feature)) return false;
       if (feature === 'gift') return !!(d.accounts || []).length;

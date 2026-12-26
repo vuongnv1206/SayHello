@@ -2,7 +2,7 @@ import { publishedSources, listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toStr, countdown, parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
+import { calendarOptions, toStr, countdown, parseInvitationInput, buildInviteData, buildContext, renderDocument, MUSIC_TRACKS, MAX_CONTENT_BYTES } from '../src/index.js';
 import { fitsContent } from '../src/invite-input.js';
 
 const body = {
@@ -280,4 +280,29 @@ test('mốc giờ riêng từng buổi, kiểm tra giờ, sắp xếp và escape
     if (page.split('id="sh-quick"')[0].includes('class="sh-milestones"')) inline.push(id);
   }
   for (const id of ['stitch','heritage','korean']) assert.ok(inline.includes(id), id);
+});
+
+test('tùy chỉnh lịch chỉ ẩn thành phần mẫu hỗ trợ, giữ ngày và địa điểm', async () => {
+  const markers = { countdown: 'data-sh="countdown"', calendar: 'class="sh-cal ', lunar: 'Nhằm ngày thử' };
+  const events = body.events.map(e => ({ ...e, lunar: markers.lunar }));
+  const all = Object.keys(markers).map(part => 'omit:' + part);
+  const checked = [];
+  for (const {id, theme, demo} of await publishedInvites()) {
+    const parts = calendarOptions(id);
+    const parse = sectionLayout => parseInvitationInput({ ...body, events, theme: id, sectionLayout }).value.content;
+    const hidden = parse(all);
+    assert.deepEqual(hidden.sectionLayout || [], parts.map(part => 'omit:' + part), id);
+    if (!parts.length) continue;
+    checked.push(id);
+    const render = content => renderDocument(theme, buildInviteData(demo, content, 'abc')).split('<script type="application/json"')[0];
+    const initial = render(parse([]));
+    const minimal = render(hidden);
+    for (const part of parts) {
+      assert.ok(initial.includes(markers[part]), id + ' missing ' + part);
+      assert.ok(!minimal.includes(markers[part]), id + ' still has ' + part);
+    }
+    assert.ok(minimal.includes('Nhà hàng') && minimal.includes('17:30'), id);
+    assert.equal(hidden.events[1].lunar, markers.lunar);
+  }
+  assert.ok(checked.includes('stitch'));
 });

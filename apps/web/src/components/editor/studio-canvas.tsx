@@ -278,13 +278,12 @@ function buildBridgeScript(
       var first = btn.querySelector("span");
       if(first) first.textContent = ngayDuStr;
       var nextP = btn.nextElementSibling;
-      if(nextP && nextP.tagName === "P" && lunar){
-        nextP.textContent = lunar;
-        var nextStrong = nextP.nextElementSibling;
-        if(nextStrong && nextStrong.tagName === "STRONG"){
-          var partsArr = (nextStrong.textContent || "").split(" · ");
-          nextStrong.textContent = partsArr.length > 1 ? (gioStr + " · " + partsArr.slice(1).join(" · ")) : gioStr;
-        }
+      var hasLunar = nextP && nextP.tagName === "P";
+      if(hasLunar && lunar) nextP.textContent = lunar;
+      var nextStrong = hasLunar ? nextP.nextElementSibling : nextP;
+      if(nextStrong && nextStrong.tagName === "STRONG"){
+        var partsArr = (nextStrong.textContent || "").split(" · ");
+        nextStrong.textContent = partsArr.length > 1 ? (gioStr + " · " + partsArr.slice(1).join(" · ")) : gioStr;
       }
     });
     var stEv = document.querySelector('#lich article[data-ev="' + mainIdx + '"]') || document.querySelector('#lich article[data-ev="0"]');

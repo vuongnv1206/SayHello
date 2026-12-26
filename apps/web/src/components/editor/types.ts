@@ -10,6 +10,7 @@ export type ThemeChoice = {
   poster: string;
   hasAnnounce?: boolean;
   hasCountdown?: boolean;
+  calendarParts?: string[];
   category?: ThemeCategory;
   styles?: WeddingStyle[];
   topics: { id: string; name: string; swatch: string[] }[];

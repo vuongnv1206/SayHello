@@ -396,7 +396,7 @@ function schedule(c) {
     <p class="sl-eyebrow">Thời gian &amp; chương trình</p>
     <h2>Ngày chung đôi</h2>
     ${familiesMarkup(c)}
-    ${c.main ? html`<div class="sl-cal">${calendar(c, { date: c.main.date })}</div>` : ''}
+    ${c.has('calendar') && c.main ? html`<div class="sl-cal">${calendar(c, { date: c.main.date })}</div>` : ''}
     ${evs.length ? html`<div class="sl-events">
       ${evs.map((ev, i) => html`<article class="sl-event" data-ev="${i}">
         <h3>${ev.title || 'Lễ cưới'}</h3>

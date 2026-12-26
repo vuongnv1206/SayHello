@@ -94,7 +94,7 @@ function invite(c){
       <h1><span>${c.names.first}</span><em>×</em><span>${c.names.second}</span></h1>
       ${e?html`<button type="button" class="st-date" aria-pressed="false" title="Nhấn giữ để lật nhãn ngày cưới">
           <span>${ngayDu(parts(e.date))}</span><span>Gửi ${c.guest('bạn')}</span>
-        </button><p>${e.lunar||lunarText(e.date)}</p>
+        </button>${c.has('lunar')?html`<p>${e.lunar||lunarText(e.date)}</p>`:''}
         <strong>${gioCua(e.date)} · ${e.venue}</strong>`:''}
       ${c.has('countdown')?countdown(c):''}
       ${c.has('rsvp')?html`<a href="#rsvp">Xác nhận tham dự</a>`:''}
@@ -271,7 +271,7 @@ export default defineTheme({
  {id:'loi-moi',motion:threadMotion,label:'Lời mời',provides:['countdown'],render:invite,mount:dateTag},
  {id:'chuyen',motion:threadMotion,label:'Chuyện đôi mình',provides:['story'],when:c=>!!c.story.length,render:c=>html`<h2>Chuyện đôi mình</h2>${c.story.map(s=>html`<article><time>${s.date}</time><h3>${s.title}</h3>${s.text}</article>`)}`},
  {id:'album',motion:threadMotion,label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="st-grid" data-album-layout="editorial">${c.album.map((src,i)=>html`<figure><img loading="lazy" src="${src}" alt="${c.captions[i]||"Ảnh cưới "+(i+1)}">${c.captions[i]?html`<figcaption>${c.captions[i]}</figcaption>`:""}</figure>`)}</div>`},
- {id:'lich',motion:threadMotion,label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${calendar(c,{date:c.main?.date||c.date})}${c.events.map((e,i)=>html`<article data-ev="${i}"><time>${gioCua(e.date)} · ${ngayDu(parts(e.date))}</time><h3>${e.title}</h3>${e.lunar||lunarText(e.date)}${eventTimes(c,e)}<p>${e.venue}<br>${e.address}</p>${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`},
+ {id:'lich',motion:threadMotion,label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${c.has('calendar')?calendar(c,{date:c.main?.date||c.date}):''}${c.events.map((e,i)=>html`<article data-ev="${i}"><time>${gioCua(e.date)} · ${ngayDu(parts(e.date))}</time><h3>${e.title}</h3>${c.has('lunar')?e.lunar||lunarText(e.date):''}${eventTimes(c,e)}<p>${e.venue}<br>${e.address}</p>${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`},
  {id:'mau',motion:threadMotion,label:'Đón khách',when:hasGuestDetails,render:guestDetails},
  {id:'loi-nhan',motion:threadMotion,label:'Lời nhắn',when:c=>!!c.data.privateNote,render:c=>html`<h2>Đôi lời gửi ${c.guest('bạn')}</h2>
    <div class="st-patch"><p>${c.data.privateNote}</p><canvas width="720" height="270" hidden aria-hidden="true"></canvas></div>

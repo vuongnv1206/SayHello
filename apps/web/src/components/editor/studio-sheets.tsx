@@ -275,6 +275,8 @@ function missingEventFields(theme: string, events: EventForm[]) {
 export type StudioSheetsProps = {
   sections: SceneEntry[];
   onSelectSection: (entry: SceneEntry) => void;
+  calendarParts?: string[];
+  sectionLayout?: string[];
   toggleSection: (token: string | string[]) => void;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
@@ -348,7 +350,7 @@ export type StudioSheetsProps = {
 export function StudioSheets({
   quickFields,
   sections, onSelectSection,
-  toggleSection, placements, setPlacements,
+  calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements,
   sheet,
   onClose,
   onOpenSheet,
@@ -487,7 +489,26 @@ export function StudioSheets({
                   ))}
                 </div>
               )}
-              {!quick && onCountdown && events.length > 1 && (
+              {!quick && calendarParts.length > 0 && (
+                <details className="group text-sm">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                    Hiển thị trên thiệp
+                    <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+                  </summary>
+                  <div className="flex flex-wrap gap-2">
+                    {calendarParts.map(part => {
+                      const token = "omit:" + part;
+                      const visible = !sectionLayout.includes(token);
+                      const label = part === "calendar" ? "Lịch tháng" : part === "lunar" ? "Ngày âm" : "Đếm ngược";
+                      return <button key={part} type="button" aria-pressed={visible} onClick={() => toggleSection(token)}
+                        className="min-h-11 cursor-pointer rounded-full border border-[var(--studio-line)] px-3 text-[13px] aria-pressed:bg-[var(--studio-ink)] aria-pressed:text-[var(--studio-bg)]">
+                        {visible && <span aria-hidden="true">✓ </span>}{label}
+                      </button>;
+                    })}
+                  </div>
+                </details>
+              )}
+              {!quick && onCountdown && !sectionLayout.includes("omit:countdown") && events.length > 1 && (
                 <details className="group">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm text-[var(--studio-muted)] [&::-webkit-details-marker]:hidden">
                     <span className="truncate">Đếm ngược · {countdownIndex < 0 ? "Buổi chính" : events[countdownIndex].title || "Buổi " + (countdownIndex + 1)}</span>

@@ -364,8 +364,8 @@ export default defineTheme({
    },mount:mountGallery},
   {id:'lich',label:'Ngày cưới',provides:['when'],when:c=>c.events.length>0,mount:mountDates,
    render:c=>html`<div class="v-side">${heading('The day','Ngày cưới')}</div><div class="v-column">
-    ${dates(c)}
-    ${c.events.map((e,i)=>html`<article class="slot" data-ev="${i}"><em>${gioCua(e.date)}</em><div><h3>${e.title}</h3>${ngayDu(parts(e.date))}<p>${e.lunar||''}</p>${e.gcal?html`<a target="_blank" rel="noopener noreferrer" href="${e.gcal}">Google Calendar ↗</a>`:''}${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Tải lịch .ics ↓</a>`:''}</div></article>`)}
+    ${c.has('calendar')?dates(c):''}
+    ${c.events.map((e,i)=>html`<article class="slot" data-ev="${i}"><em>${gioCua(e.date)}</em><div><h3>${e.title}</h3>${ngayDu(parts(e.date))}${e.lunar?html`<p>${e.lunar}</p>`:''}${e.gcal?html`<a target="_blank" rel="noopener noreferrer" href="${e.gcal}">Google Calendar ↗</a>`:''}${e.ics?html`<a href="${e.ics}" download="lich-cuoi.ics">Tải lịch .ics ↓</a>`:''}</div></article>`)}
     ${rows(c.data.program)}${renderFamilies(c,'v')}
     ${(c.data.dressCode||c.data.dressColors?.length)?html`<aside class="fabric">
      <header class="supplement">${floret('#c76383')}<small>Phụ lục · Dress code</small></header>

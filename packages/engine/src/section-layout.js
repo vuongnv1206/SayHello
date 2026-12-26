@@ -5,11 +5,26 @@ const layouts = new Map([
   ['hiyori-b', { optional: ['chuyen', 'album', 'trang-phuc', 'luu-y'], pair: ['trang-phuc', 'luu-y'] }],
 ]);
 
+// Only offer switches where the surrounding scene still makes sense without the block.
+const dateParts = new Map([
+  ['stitch', ['calendar', 'lunar', 'countdown']],
+  ['vows', ['calendar', 'lunar', 'countdown']],
+  ['korean', ['calendar', 'countdown']],
+  ['starlit', ['calendar', 'countdown']],
+  ...['heritage', 'exhibit', 'everafter', 'hiyori-a', 'hiyori-b', 'botanical-pressed-wildflower', 'wild-stems']
+    .map(id => [id, ['countdown']]),
+]);
+
+export function calendarOptions(theme) {
+  return [...(dateParts.get(theme) || [])];
+}
+
 export function readLayout(theme, input) {
   const rule = layouts.get(theme);
-  if (!rule || !Array.isArray(input)) return [];
-  const allowed = rule.optional.map(id => 'hide:' + id);
-  if (rule.pair) allowed.push('swap:' + rule.pair[0]);
+  if (!Array.isArray(input)) return [];
+  const allowed = (rule?.optional || []).map(id => 'hide:' + id);
+  if (rule?.pair) allowed.push('swap:' + rule.pair[0]);
+  allowed.push(...calendarOptions(theme).map(part => "omit:" + part));
   return allowed.filter(token => input.includes(token));
 }
 
