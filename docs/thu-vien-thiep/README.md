@@ -1,25 +1,49 @@
-# Thư viện thiệp thật
+# Thư viện thiệp SayHello
 
-Mở demo để chọn mẫu. Khi đã chọn, giữ đúng URL và biến thể, làm sát bản gốc theo [quy trình](../THEMES.md), rồi lưu bản SayHello cạnh nguồn trong [bảng tiến độ](../STATUS.md).
+28 mẫu đã triển khai. Tên mẫu mở bản gốc, mã mở hồ sơ SayHello. Xem [tiến độ và duyệt mẫu](../STATUS.md#mốc-sản-xuất).
 
-## Indonesia · Chờ chọn
+## Chọn mẫu theo gu nào?
 
-Đã mở demo ở 390 px và xem bìa. Chưa kiểm tra toàn bộ tương tác. Ba mẫu đầu đáng xem trước vì khác nhau cả cách dùng ảnh lẫn cách mở thiệp.
+Lấy **VOWS** và **Exhibit** làm mốc. Cả hai đã được chủ dự án duyệt. VOWS biến khách thành độc giả từ lúc lật bìa đến trang cuối. Exhibit dùng tên đôi như nhãn triển lãm, đánh số ảnh rồi kết bằng sổ khách. Cùng lấy ảnh cưới làm trọng tâm nhưng cách xem khác hẳn nhau.
 
-| Demo gốc | Điểm đáng xem |
-|---|---|
-| [Gerbang Wisteria · Pinkep](https://pinkep.com/template/gerbang-wisteria-01/demo) | Cổng sắt giữa hai trụ hoa, tên đôi nằm trong khoảng trời tím phía trên. Bìa không cần ảnh cưới. |
-| [Modern Editorial · ZeaVid](https://zeavid.com/wedding/demo/modern-editorial) | Ảnh đôi tràn ngang, tên lớn trên nền trắng ngay dưới ảnh. Phần mời khách tách hẳn khỏi chân dung. |
-| [Parisian Atelier · ZeaVid](https://zeavid.com/wedding/demo/parisian-atelier) | Ảnh dọc mờ dần ở mép dưới, viền giấy mảnh, dấu sáp xanh đậm làm nút mở. |
-| [The Daily Wedding · Pinkep](https://pinkep.com/template/the-daily-wedding-01/demo) | Bàn cà phê, báo in và tờ giấy xé mép. Mới thấy cảnh đầu. |
-| [Retro Film 35mm · ZeaVid](https://zeavid.com/wedding/demo/retro-film-35mm) | Ảnh nhỏ trên giấy kem, ngày in màu cam như dấu thời gian. |
-| [Jawa Keraton · ZeaVid](https://zeavid.com/wedding/demo/adat-jawa-keraton) | Hai cánh nâu sẫm, đường ráp giữa bìa và nét vàng mảnh quanh tên. |
-| [Analog Y2K · ZeaVid](https://zeavid.com/wedding/demo/analog-y2k) | Ảnh lấy liền dán băng keo trên nền chuyển sắc hồng xanh. |
+Khi tìm nguồn mới, mở thử từ bìa đến lời cảm ơn. Nếu bỏ màu và hoa trang trí, còn nhận ra mẫu qua cách mở, nhịp xem ảnh và cách mời khách hồi âm không? Ưu tiên mẫu làm được điều đó. Hiyori B và Botanical Pressed Wildflower là hai mốc đã duyệt cho hướng nhẹ nhàng hơn.
 
-[Keraton Gunungan · Pinkep](https://pinkep.com/template/keraton-gunungan-01/demo) mới tải đến 98% lúc kiểm tra. Cần xem lại trước khi chọn.
+## Xitie
 
-## Tra cứu
+- [M01](../../packages/themes/vows/README.md) · [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8)
+- [M08](../../packages/themes/starlit/README.md) · [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8)
+- [M09](../../packages/themes/xitie-chinese/README.md) · [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8)
+- [M13](../../packages/themes/stitch/README.md) · [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8)
+- [M14](../../packages/themes/exhibit/README.md) · [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8)
+- [M16](../../packages/themes/korean/README.md) · [Korean](https://xitie.co/demo/korean/?to=An&case=7)
 
-- [Mẫu đã ưng](MAU-DA-UNG.md) · [Nguồn Nhật và Thái còn lại](KIEM-KE.md) · [Thiệp Paperless Post](paperless.md)
-- [12 mẫu đầu](bay-mau.md) · [35 mẫu khảo sát](mo-rong-05.md) · [Saffron và các studio](chu-de-06.md) · [Xitie và thiệp hoa](nghien-cuu-07.md)
-- [So sánh bố cục](doi-chieu.md) · [Thao tác trên điện thoại](trai-nghiem.md) · [Kỹ thuật đã dùng](../san-xuat/KHO.md)
+## Các nguồn khác
+
+- [M02](../../packages/themes/hiyori-b/README.md) · [Hiyori B](https://wedding.knittinghiyori.com/b/)
+- [M03](../../packages/themes/heritage/README.md) · [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/)
+- [M04](../../packages/themes/hiyori-a/README.md) · [Hiyori A](https://wedding.knittinghiyori.com/a/?photo)
+- [M05](../../packages/themes/lanna/README.md) · [Lanna](https://ecard.in.th/lanna)
+- [M06](../../packages/themes/jardim/README.md) · [Jardim](https://amorei.com.br/exemplo-de-convite/jardim)
+- [M10](../../packages/themes/hiyori-winter/README.md) · [Hiyori Winter](https://wedding.knittinghiyori.com/c/)
+- [M11](../../packages/themes/gam-son/README.md) · [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy)
+- [M12](../../packages/themes/but-nghien/README.md) · [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc)
+- [M17](../../packages/themes/trang-non/README.md) · [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram)
+- [M18](../../packages/themes/sao-roi/README.md) · [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen)
+- [M19](../../packages/themes/moc-ban/README.md) · [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen)
+- [M20](../../packages/themes/chi-hong/README.md) · [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen)
+- [M21](../../packages/themes/botanical-pressed-wildflower/README.md) · [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839)
+- [M22](../../packages/themes/wild-stems/README.md) · [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411)
+
+## Nhật Bản · nhóm J
+
+- [J02](../../packages/themes/herbier/README.md) · [Herbier](https://harebiyori.jp/invitation/edit?template=herbier)
+- [J03](../../packages/themes/papercloud/README.md) · [Papercloud](https://harebiyori.jp/invitation/edit?template=papercloud)
+- [J04](../../packages/themes/kappan/README.md) · [Kappan](https://harebiyori.jp/invitation/edit?template=kappan)
+- [J07](../../packages/themes/omniweb/README.md) · [OMNIWEB Japanese](https://app.wedding.omniweb.jp/designs/japanese)
+
+## Thái Lan · nhóm T
+
+- [T01](../../packages/themes/a-good-day/README.md) · [A Good Day](https://saranghada.com/th/templates/a-good-day/sample/)
+- [T03](../../packages/themes/alwaysus/README.md) · [Always Us](https://saranghada.com/th/templates/always-us/sample/)
+- [T11](../../packages/themes/ecardgarden/README.md) · [eCard Botanical](https://ecard.in.th/botanical)
+- [T12](../../packages/themes/everafter/README.md) · [eCard Demo](https://ecard.in.th/demo)

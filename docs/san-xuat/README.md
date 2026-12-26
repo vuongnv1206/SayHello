@@ -1,6 +1,6 @@
 # Sản xuất mẫu tham khảo
 
-[Tiến độ](../STATUS.md) · [Sổ nguồn](../thu-vien-thiep/MAU-DA-UNG.md) · [Quy trình kỹ thuật & 5 lớp chuẩn](../THEMES.md) · [Phiếu đối chiếu](PHIEU.md)
+[Tiến độ](../STATUS.md) · [Sổ nguồn](../thu-vien-thiep/README.md) · [Quy trình kỹ thuật & 5 lớp chuẩn](../THEMES.md) · [Phiếu đối chiếu](PHIEU.md)
 
 ## Sản phẩm và phạm vi
 

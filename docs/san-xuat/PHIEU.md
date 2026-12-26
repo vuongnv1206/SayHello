@@ -2,7 +2,7 @@
 
 Với phần tự thiết kế, ghi ý đồ, điều học hoặc tự phát triển và lý do phù hợp. Nếu có phát hiện dùng lại được, dẫn tới [kho](KHO.md). Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con. Xem [định nghĩa 5 lớp & quy trình Source-First](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
 
-- Mã, tên, [nguồn](../thu-vien-thiep/MAU-DA-UNG.md), ngày xem, thiết bị, đường dẫn bản Việt và mốc mã nguồn.
+- Mã, tên, [nguồn](../thu-vien-thiep/README.md), ngày xem, thiết bị, đường dẫn bản Việt và mốc mã nguồn.
 - Điều chủ dự án thực sự thích, điều chưa rõ, giới hạn và phần gác.
 - Đôi nào chọn, ảnh nào tôn họ, điều khiến họ tự hào khi gửi và việc khách cần làm ngay.
 - Cơ chế và thư viện thực tế của nguồn (`[nguồn]`), phần phải đo runtime (`[đo]`), phần chỉ suy đoán (`[ước lượng]`) và phần tự bổ sung để dùng ở Việt Nam.

@@ -221,7 +221,7 @@ Máy khác tiếp tục bằng Node 24, chạy `npm ci`, `node apps/web/scripts/
 |---|---|---|---|
 | 1 | Kiểm thử thực tế bộ mẫu đang mở bán trên thiết bị thật (Safari iOS, Zalo WebView) với ảnh cưới thật, tên dài và địa chỉ dài | Mở | Không tràn ngang, mở bìa mượt, không che mặt người, lịch/bản đồ/RSVP rõ ràng |
 | 2 | Xác nhận triển khai toàn bộ migration (`supabase/migrations/`) lên Supabase production | Mở | Chạy thử upload/xoá ảnh, lưu danh sách đa thiết bị và `npm run photos:gc` trên môi trường thật |
-| 3 | Tiếp tục sản xuất bộ mẫu tham khảo theo [docs/san-xuat/README.md](san-xuat/README.md) và [docs/thu-vien-thiep/MAU-DA-UNG.md](thu-vien-thiep/MAU-DA-UNG.md) | Mở | Mỗi mẫu đạt đủ quality gates trong [DESIGN.md](DESIGN.md) và pass `npm test` |
+| 3 | Tiếp tục sản xuất bộ mẫu tham khảo theo [docs/san-xuat/README.md](san-xuat/README.md) và [docs/thu-vien-thiep/README.md](thu-vien-thiep/README.md) | Mở | Mỗi mẫu đạt đủ quality gates trong [DESIGN.md](DESIGN.md) và pass `npm test` |
 
 ---
 
@@ -265,7 +265,7 @@ git rev-list --left-right --count HEAD...origin/main
 
 ## Mốc sản xuất
 
-[Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/MAU-DA-UNG.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. Giữ nguyên ID và biến thể nguồn. M07 và M15 chỉ tham khảo phần bên trong. M23 lưu lịch sử, không nằm trong 28 mẫu đang theo dõi.
+[Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/README.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. Giữ nguyên ID và biến thể nguồn. M07 và M15 chỉ tham khảo phần bên trong. M23 lưu lịch sử, không nằm trong 28 mẫu đang theo dõi.
 
 ① Có nguồn · ② Khảo sát · ③ Dựng · ④ Đối chiếu · ⑤ Nghiệm thu và tích lũy · ⑥ Chủ dự án duyệt. ✓ đạt, ~ cần kiểm lại, — chưa ghi nhận. Chuyển mẫu sau ⑤.
 
