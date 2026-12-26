@@ -1,7 +1,7 @@
 // Dựng HTML xem trước tức thì cho trình soạn thiệp (/tao-thiep/). Không ghi database; chỉ nhận yêu cầu cùng nguồn.
 import { readMilestones } from "@sayhello/engine/milestones";
 import { googleMapsLink } from "@sayhello/engine/maps";
-import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
+import { BANKS, buildInviteData, parseInvitationInput, renderDocument } from "@sayhello/engine";
 import { reply, isSecure } from "@/lib/api";
 import { illustration } from "@/lib/demo-cases";
 import { THEMES, getThemeVariants } from "@/lib/themes";
@@ -72,6 +72,10 @@ export async function renderPreview(request: Request, input: unknown) {
   const hasCustomDate = rawEvents.some((e) => typeof e?.date === "string" && e.date.trim());
 
   const guestPreview = raw.guestPreview === true;
+  const accountRows: { bankCode?: string; number?: string; name?: string }[] =
+    Array.isArray(raw.accounts) ? raw.accounts.slice(0, 2) : [];
+  const editingAccounts = accountRows.some(a =>
+    [a?.bankCode, a?.number, a?.name].some(value => typeof value === "string" && value.trim()));
   const normalized = parseInvitationInput(guestPreview ? {
     ...raw, slug: "xem-thu", theme: themeId, palette,
   } : {
@@ -84,8 +88,8 @@ export async function renderPreview(request: Request, input: unknown) {
     groom: typeof raw.groom === "string" && raw.groom.trim() ? raw.groom : demo.groom?.short || "Nhật Minh",
     bride: typeof raw.bride === "string" && raw.bride.trim() ? raw.bride : demo.bride?.short || "Thanh Trúc",
     // Incomplete rows should not reset the rest of a live Studio preview.
-    accounts: Array.isArray(raw.accounts) ? raw.accounts.filter((a: {bankCode?:string; number?:string; name?:string}) =>
-      a?.bankCode && typeof a.number === "string" && /^\d{6,20}$/.test(a.number) && typeof a.name === "string" && a.name.trim()) : [],
+    accounts: accountRows.filter(a => a?.bankCode && BANKS.some(([code]) => code === a.bankCode) &&
+      typeof a.number === "string" && /^\d{6,20}$/.test(a.number) && typeof a.name === "string" && a.name.trim()),
     events: mergedEvents,
     main: hasCustomDate || mergedEvents.length > 0 ? raw.main : 0,
   });
@@ -131,6 +135,7 @@ export async function renderPreview(request: Request, input: unknown) {
     const personalFields = personalSceneFields(themeId, data);
     const hasLocation = rawEvents.some(e => [e?.venue, e?.address].some(v => typeof v === "string" && v.trim()) || googleMapsLink(e?.mapLink));
     if (hasLocation) personalFields.add("city");
+    if (editingAccounts) personalFields.add("accounts");
     for (const key of ["story", "program", "tips", "deadline", "contacts", "travel", "stays",
       "privateNote", "dressCode", "dressColors", "paperInvite", "city", "accounts", "families"]) {
       if (personalFields.has(key)) continue;
@@ -145,6 +150,8 @@ export async function renderPreview(request: Request, input: unknown) {
     }
   }
 
+  // A validation error elsewhere must not bring back illustrative recipients.
+  if (editingAccounts && !normalized.ok) data.accounts = [];
   data.sheetUrl = "";
   data.simulate = true;
   data.studioEditor = !guestPreview && raw.studio === true;

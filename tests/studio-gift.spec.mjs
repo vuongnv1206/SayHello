@@ -20,7 +20,7 @@ try {
     page.setDefaultTimeout(10000);
     const button = name => page.getByRole("button",{name,exact:true});
     await page.route("https://img.vietqr.io/**",r=>r.abort());
-    await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=phong-thu&chu=An&dau=Mai&ngay=2030-01-01");
+    await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=stitch&chu=An&dau=Mai&ngay=2030-01-01");
     await button("Thêm").click();
     await button("Mừng cưới").click();
     const numbers = page.getByPlaceholder("Số tài khoản");
@@ -45,11 +45,22 @@ try {
     assert.deepEqual(response.request().postDataJSON().accounts,[{bankCode:"VCB",number:"0012345678",name:"AN MAI",who:"Tài khoản chung"}]);
     const html = await response.text();
     assert.ok(!html.includes("77777777"));
+    assert.equal(response.request().postDataJSON().theme, "stitch");
     assert.ok(html.includes("0012345678"));
     assert.ok(html.includes("Tài khoản chung"));
     await toggle.click();
     assert.equal(await numbers.nth(1).inputValue(),"77777777");
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=tin-hy");
+    await button("Thêm").click();
+    await button("Nhạc & cách xưng hô").waitFor();
+    assert.equal(await button("Mừng cưới").count(), 0);
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.theme === "tin-hy");
+    await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=stitch");
+    await button("Thêm").click();
+    await button("Mừng cưới").click();
+    assert.equal(await numbers.first().inputValue(), "0012345678");
+    assert.equal(await numbers.nth(1).inputValue(), "77777777");
     await page.close();
     console.log("PASS",width);
   }

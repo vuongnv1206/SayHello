@@ -50,6 +50,8 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 
   - Khi chưa có dữ liệu địa điểm, Studio hiển thị mẫu đầy đủ. Khi khách nhập tên nơi tổ chức, địa chỉ hoặc link Google Maps hợp lệ, bỏ địa điểm minh họa của buổi đó và thành phố mẫu. Nếu thiếu tên, dùng “Tên địa điểm” trong bản xem soạn thảo. Thiệp báo hỷ Tin Hỷ vẫn chỉ lấy ngày. Xem `tests/studio-location-preview.spec.mjs`.
 
+  - Hộp mừng cưới giữ minh họa khi cả hai dòng trống. Khi khách bắt đầu chọn ngân hàng hoặc nhập số, tên, chỉ xem trước tài khoản đã đủ dữ liệu. Tin Hỷ ẩn mục này, giữ dữ liệu trong nháp để có thể đổi mẫu. Xem `tests/studio-gift-preview.spec.mjs` và `tests/studio-gift.spec.mjs`.
+
 **Nghiệm thu.** Đổi A → B → A, thay ngày trên B, kiểm tra ngày mới và bố cục cũ của A. Mô phỏng hết dung lượng, gián đoạn tải ảnh và tải lại. So sánh dữ liệu nháp, ảnh và HTML xuất ra với bộ dữ liệu thật tối thiểu. Không báo đã lưu khi ghi lỗi.
 
 ### Đợt 3 · Thiết kế theo case và quản lý nội dung

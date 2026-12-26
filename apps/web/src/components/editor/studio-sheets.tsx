@@ -559,7 +559,7 @@ export function StudioSheets({
             <div className="grid gap-1">
               <StudioExtras theme={theme} value={vows} onChange={onVows} sections={sections} toggleSection={toggleSection} />
               <VideoFields url={video} poster={videoPoster} change={onVideo} />
-              {(["music", "bank"] as const).map((key) => (
+              {(["music", "bank"] as const).filter(key => key !== "bank" || theme !== "tin-hy").map((key) => (
                 <button key={key} type="button" onClick={() => onOpenSheet?.(key)}
                   className="flex min-h-12 cursor-pointer items-center justify-between rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">
                   {SHEET_TITLES[key]} <span aria-hidden="true">›</span>
