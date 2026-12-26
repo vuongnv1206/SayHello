@@ -30,6 +30,7 @@ try {
     await button("Thử ảnh", card).waitFor();
     assert.equal(requests.filter(r => r.url().includes("xem-thu")).length, 0);
     await button("Xanh xô thơm", card).click();
+    await page.route("**/api/xem-thu/", route => route.fulfill({ status: 503 }), { times: 1 });
     await button("Thử ảnh", card).click();
     const dialog = page.getByRole("dialog");
     const ready = async n => page.waitForFunction(n => {
@@ -40,7 +41,9 @@ try {
           [...doc.images].some(img => img.src.startsWith("blob:") && img.naturalWidth > 0);
       });
     }, n);
+    await button("Thử lại", dialog).click();
     await ready(1);
+    assert.equal(await button("Thử lại", dialog).count(), 0);
     assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     const link = dialog.getByRole("link", { name: "Dùng mẫu này" });
     assert.match(await link.getAttribute("href"), /mau-sac=sage/);
@@ -48,8 +51,15 @@ try {
     await button("+ So sánh", card).click();
     await button("Lam khói", card).click();
     await button("+ So sánh", card).click();
+    if (width === 1440) await page.route("**/api/xem-thu/", route => route.fulfill({ status: 503 }), { times: 1 });
     await button("So sánh ngay").click();
-    await ready(2);
+    if (width === 1440) {
+      await ready(1);
+      const other = await dialog.locator("iframe").elementHandle();
+      await button("Thử lại", dialog).click();
+      await ready(2);
+      assert.ok(await other.evaluate(node => node.isConnected));
+    } else await ready(2);
     await button("Album", dialog).click();
     await page.waitForFunction(() => [...document.querySelectorAll("dialog[open] iframe")].every(f =>
       f.contentDocument.querySelector('#album img[src^="blob:"]')));

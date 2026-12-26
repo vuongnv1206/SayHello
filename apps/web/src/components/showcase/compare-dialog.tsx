@@ -120,7 +120,7 @@ function ComparisonPanel({ switchSide, photos, announce, design, url, part, acti
     const root = ref.current?.contentDocument?.documentElement;
     if (loaded && root && active && switchSide) return listenSwipe(root, switchSide, true);
   }, [loaded, active, switchSide]);
-  const { html, error } = usePhotoTrial(photos, item.id, variant, names, announce);
+  const { html, error, retry } = usePhotoTrial(photos, item.id, variant, names, announce);
   useEffect(() => {
     const frame = ref.current;
     if (!frame || !loaded || part === "cover") return;
@@ -151,9 +151,10 @@ function ComparisonPanel({ switchSide, photos, announce, design, url, part, acti
         <FavoriteHeart theme={item.id} variant={variant} name={label} />
       </div>
       <div className="relative w-full max-w-[390px] overflow-hidden rounded-xl border border-line bg-subtle">
-        {photos?.length && !html ? <p role="status" className="grid h-[59dvh] place-items-center p-4 text-center">
-          {error || "Đang thử ảnh của bạn…"}
-        </p> : <iframe ref={ref} title={label} srcDoc={html || undefined} src={html ? undefined : url} allow="autoplay 'none'"
+        {photos?.length && !html ? <div className="flex h-[59dvh] flex-col items-center justify-center gap-3 p-4 text-center">
+          <p role="status">{error || "Đang thử ảnh của bạn…"}</p>
+          {error && <button type="button" className="min-h-11 cursor-pointer rounded-full bg-accent px-5 text-accent-ink" onClick={retry}>Thử lại</button>}
+        </div> : <iframe ref={ref} title={label} srcDoc={html || undefined} src={html ? undefined : url} allow="autoplay 'none'"
           className="block h-[min(59dvh,740px)] w-full border-0 md:h-[min(62dvh,740px)]"
           onLoad={e => {
             const doc = e.currentTarget.contentDocument;

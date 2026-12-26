@@ -71,6 +71,7 @@ function visiblePhotos(photos: PhotoTrial, theme: string) {
 
 // Only role and focus codes leave the browser. Blob URLs belong to one preview.
 export function usePhotoTrial(photos: PhotoTrial | null, theme: string, palette: string, names: TryNamesState, announce: boolean) {
+  const [attempt, setAttempt] = useState(0);
   const [html, setHtml] = useState("");
   const [error, setError] = useState("");
   useEffect(() => {
@@ -99,12 +100,16 @@ export function usePhotoTrial(photos: PhotoTrial | null, theme: string, palette:
       setHtml(result.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g, (_, index) => urls[Number(index)] || ""));
     }
     render(photos).catch(() => {
-      if (!controller.signal.aborted) setError("Chưa xem được ảnh. Đóng và mở lại mẫu để thử lại.");
+      if (!controller.signal.aborted) setError("Chưa tải được bản thử ảnh.");
     });
     return () => {
       controller.abort();
       urls.forEach(url => URL.revokeObjectURL(url));
     };
-  }, [photos, theme, palette, names, announce]);
-  return { html, error };
+  }, [photos, theme, palette, names, announce, attempt]);
+  function retry() {
+    setError("");
+    setAttempt(n => n + 1);
+  }
+  return { html, error, retry };
 }

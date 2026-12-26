@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi thử ảnh A/B, mỗi khung quản lý riêng lượt tải và URL blob. Tải lại cả cặp khi một bên lỗi sẽ làm mất vị trí đọc ở bên kia.
+
 - Khi tạo dữ liệu nháp bằng Playwright `addInitScript`, chỉ ghi ở cửa sổ chính. Iframe xem thử có thể tải lại sau khi sửa bố cục và ghi đè nháp vừa lưu nếu script chạy trong mọi khung.
 
 - Chỉ mở bộ chọn hình hạt cho mẫu dùng `touch` ở chế độ `dust`. Mẫu vẽ vòng tròn không dùng đường SVG của hạt. Kiểm tra hình thực tế sau `pointerdown` trong iframe đang hiển thị và kiểm tra riêng khi bật giảm chuyển động vì máy chậm có thể tự chuyển sang `lite`.
