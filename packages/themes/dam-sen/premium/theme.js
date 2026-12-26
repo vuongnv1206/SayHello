@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import base from '../theme.js';
 import {defineTheme,wishForm,wishList,html,parts,mapUrl,rsvpForm,ambient,qrUrl,countdown} from '@sayhello/engine';
 
@@ -217,7 +218,7 @@ function mountAlbum(el,ctx){
 
 function family(c){
   return html`<div class="hai-nha"><h2>Hai gia đình</h2><div class="houses">
-    ${c.families.map(f=>html`<article><h3>${f.side}</h3><p>${f.father}</p><p>${f.mother}</p><small>${f.address}</small></article>`)}
+    ${c.families.map(f=>html`<article><h3>${f.side}</h3><p>${f.father}</p><p>${f.mother}</p>${familyDetails(f)}<small>${f.address}</small></article>`)}
   </div></div>`;
 }
 

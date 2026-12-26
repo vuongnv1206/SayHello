@@ -576,7 +576,7 @@ export function StudioSheets({
 
               <details className="group border-t border-[var(--studio-line)] pt-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-medium text-[var(--studio-muted)] hover:text-[var(--studio-ink)] [&::-webkit-details-marker]:hidden">
-                  <span>Thông tin thêm (khách thử, họ tên, hai gia đình)</span>
+                  <span>Thông tin thêm (khách thử, họ tên)</span>
                   <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0 transition-transform group-open:rotate-180">
                     <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -615,18 +615,37 @@ export function StudioSheets({
                       <input value={brideFull} maxLength={60} onChange={(e) => onBrideFull(e.target.value)} placeholder="Họ tên đầy đủ cô dâu" className={studioInput} />
                     </div>
                   )}
-                  {onPatchFamily && families.map((fam, idx) => (
-                    <div key={SIDES[idx]} className="flex flex-col gap-2 pt-1">
-                      <span className="text-[13px] font-medium text-[var(--studio-muted)]">{SIDES[idx]}</span>
-                      <div className="grid grid-cols-2 gap-2">
-                        <input value={fam.father} maxLength={40} onChange={(e) => onPatchFamily(idx, { father: e.target.value })} placeholder="Tên ông" className={studioInput} />
-                        <input value={fam.mother} maxLength={40} onChange={(e) => onPatchFamily(idx, { mother: e.target.value })} placeholder="Tên bà" className={studioInput} />
-                      </div>
-                      <input value={fam.address} maxLength={80} onChange={(e) => onPatchFamily(idx, { address: e.target.value })} placeholder="Địa chỉ gia đình" className={studioInput} />
-                    </div>
-                  ))}
                 </div>
               </details>
+              {onPatchFamily && (order === "bride-first" ? [1, 0] : [0, 1]).map(idx => {
+                const fam = families[idx];
+                if (!fam) return null;
+                const side = SIDES[idx];
+                return (
+                  <details key={side} className="group border-t border-[var(--studio-line)]">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm [&::-webkit-details-marker]:hidden">
+                      {side}
+                      <span className="ml-auto truncate text-[13px] text-[var(--studio-muted)]">
+                        {fam.representative || [fam.father, fam.mother].filter(Boolean).join(" · ") || fam.rank || fam.address}
+                      </span>
+                      <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+                    </summary>
+                    <div className="grid min-w-0 gap-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <input aria-label={"Tên ông · " + side} value={fam.father} maxLength={40} onChange={e => onPatchFamily(idx, { father: e.target.value })} placeholder="Tên ông" className={studioInput} />
+                        <input aria-label={"Tên bà · " + side} value={fam.mother} maxLength={40} onChange={e => onPatchFamily(idx, { mother: e.target.value })} placeholder="Tên bà" className={studioInput} />
+                      </div>
+                      <label className={studioLabel}>Người đại diện khác
+                        <input aria-label={"Người đại diện · " + side} value={fam.representative || ""} maxLength={60}
+                          onChange={e => onPatchFamily(idx, { representative: e.target.value })} placeholder="Ví dụ, Dì Nguyễn Thị Mai" className={studioInput} />
+                      </label>
+                      <input aria-label={"Thứ bậc · " + side} value={fam.rank || ""} maxLength={24} onChange={e => onPatchFamily(idx, { rank: e.target.value })}
+                        placeholder={idx ? "Thứ bậc, ví dụ Trưởng nữ" : "Thứ bậc, ví dụ Trưởng nam"} className={studioInput} />
+                      <input aria-label={"Địa chỉ · " + side} value={fam.address} maxLength={80} onChange={e => onPatchFamily(idx, { address: e.target.value })} placeholder="Địa chỉ gia đình" className={studioInput} />
+                    </div>
+                  </details>
+                );
+              })}
               </>}
             </div>
           )}

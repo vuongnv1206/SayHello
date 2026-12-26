@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import { html, br, parts, ambient, reveal } from '@sayhello/engine';
 import {
   chiaAnh, giaDinh, ngayDu, gioCua, renderEvents, renderCountdownAndCal,
@@ -23,7 +24,7 @@ function families(ctx) {
     return html`<div><p class="pp-label">${f.side || (role === 'bride' ? 'Nhà gái' : 'Nhà trai')}</p>
       ${f.father ? html`<p>Ông ${f.father}</p>` : ''}
       ${f.mother ? html`<p>Bà ${f.mother}</p>` : ''}
-      ${f.address ? html`<small>${br(f.address)}</small>` : ''}</div>`;
+      ${familyDetails(f)}${f.address ? html`<small>${br(f.address)}</small>` : ''}</div>`;
   })}</div>`;
 }
 

@@ -73,7 +73,11 @@ const parseFamilies = list => {
     const father = clean(f.father, 40).replace(/^ông\s+/i, '');
     const mother = clean(f.mother, 40).replace(/^bà\s+/i, '');
     const address = clean(f.address, 80);
-    if (father || mother || address) out.push({ side, father, mother, address });
+    const representative = clean(f.representative, 60).replace(/^đại diện\s*[:·–-]\s*/iu, '');
+    const rank = clean(f.rank, 24);
+    if (father || mother || address || representative || rank) {
+      out.push({ side, father, mother, address, ...(representative ? { representative } : {}), ...(rank ? { rank } : {}) });
+    }
   }
   return out;
 };

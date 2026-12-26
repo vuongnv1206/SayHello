@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 // Mẫu "Giờ Lành": giờ lành ngày cưới, nắng vàng sum vầy, Á Đông đương đại.
 //   Bìa: đĩa mặt trời thếp vàng khép kín trong cửa trăng, chạm đôi hạc, hoa và mây; ấn song hỷ ở giữa.
 //   Mở thiệp (khoảng 1,8 giây): vành đồng hồ quay đưa giờ lễ lên đỉnh, ấn xoay rời ra, tám cánh vàng xoáy mở
@@ -304,12 +305,12 @@ function nguoi(ctx, ben, anh) {
       <h2 class="gl-nhan gl-x">${tieuDe}</h2>
       <p class="gl-ten-rieng gl-x ${chuRe ? 'x-trai' : 'x-phai'}" style="--n:${Math.max(7, d.short.length)}">${d.short}</p>
       ${d.full && d.full !== d.short ? html`<p class="gl-ho-ten gl-x">${d.full}</p>` : ''}
-      ${nha && (cha || me || nha.address) ? html`
+      ${nha && (cha || me || nha.address || nha.rank || nha.representative) ? html`
       <div class="gl-nha gl-x x-phong">
         <h3>${nha.side || benNha}</h3>
         ${cha ? html`<p>Ông <b>${cha}</b></p>` : ''}
         ${me ? html`<p>Bà <b>${me}</b></p>` : ''}
-        ${nha.address ? html`<p class="gl-dia-chi">${br(nha.address)}</p>` : ''}
+        ${familyDetails(nha)}${nha.address ? html`<p class="gl-dia-chi">${br(nha.address)}</p>` : ''}
       </div>` : ''}
     </div>
   </div>`;
@@ -546,7 +547,7 @@ export default defineTheme({
           <p class="gl-nhan gl-x">${ctx.kind === 'cam-on' ? 'Trân trọng cảm ơn' : 'Trân trọng báo tin'}</p>
           <h2 class="gl-x x-phong">${ctx.texts.inviteTitle}</h2>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
-          <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length ? 'hai gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+          <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length > 1 ? 'hai gia đình chúng tôi' : ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           ${p ? html`
           <div class="gl-to-ngay gl-x x-phong" data-ev="${ctx.events.indexOf(ctx.main)}">
             <span>${p.weekday}</span>

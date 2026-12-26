@@ -38,7 +38,7 @@ export type LivePreviewPayload = {
   thanks: string;
   main: number;
   events: { milestones?: import("./types").Milestone[]; mapLink?: string; countdown?: boolean; title: string; date: string; venue: string; address: string; lunar: string }[];
-  families: { side: string; father: string; mother: string; address: string }[];
+  families: (import("./types").Family & { side: string })[];
   accounts: { who: string; bankCode: string; number: string; name: string }[];
 };
 

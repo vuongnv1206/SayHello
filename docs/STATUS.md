@@ -6,7 +6,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-[Quyết định 01–56 và kế hoạch triển khai](STUDIO.md) là đầu mối cho `/tao-thiep/`. Ưu tiên đợt 1 trên bản Agy hiện có. Các hạng mục trong kế hoạch chưa phải xác nhận đã triển khai hay nghiệm thu.
+[Quyết định 01–56 và kế hoạch triển khai](STUDIO.md) là đầu mối cho `/tao-thiep/`. Đang triển khai mục 4.1 về hai gia đình và lời mời, các đợt trước vẫn còn hạng mục mở. Các hạng mục trong kế hoạch chưa phải xác nhận đã triển khai hay nghiệm thu.
 
 Đợt 1 đang triển khai, chưa duyệt phát hành. Nháp mới từ trang chủ cho nhập hai tên ngay trên màn hình đầu, ưu tiên thiệp mời cưới. Mẫu đã chọn và nháp cũ vào thẳng Studio. Dùng mẫu này trên demo thiệp cưới chuyển tên, ngày, khách, biến thể, trạng thái mở và vị trí cuộn sang Studio. Đổi mẫu vẫn giữ các buổi lễ. Ngày truyền vào chỉ đổi ngày của buổi chính.
 

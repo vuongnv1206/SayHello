@@ -59,6 +59,12 @@ export function wishForm(ctx, { submit, placeholder, cls = '' } = {}) {
 // Danh sách lời chúc: trình duyệt đổ dữ liệu vào; mẫu tự trang trí .sh-wish
 export const wishList = (ctx, { cls = '' } = {}) => html`<div class="sh-wishes ${cls}" data-sh="wishes" data-empty="${ctx.say('firstWish')}"></div>`;
 
+export function familyDetails(f) {
+  if (!f?.representative && !f?.rank) return '';
+  return html`${f.rank ? html`<p class="sh-family-rank">${f.rank}</p>` : ''}
+    ${f.representative ? html`<p class="sh-family-rep">Đại diện · ${f.representative}</p>` : ''}`;
+}
+
 export function eventTimes(ctx, event) {
   if (ctx.announce || ctx.kind === 'cam-on' || !event.milestones?.length) return '';
   return html`<div class="sh-milestones">${event.milestones.map(row =>

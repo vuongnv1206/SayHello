@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import {eventTimes,
   html,
   br,
@@ -89,7 +90,7 @@ export function renderFamilies(ctx, cls) {
           <p class="${cls}-kicker">${f.side || (i ? 'Nhà gái' : 'Nhà trai')}</p>
           ${f.father ? html`<p class="${cls}-parent">Ông <strong>${f.father}</strong></p>` : ''}
           ${f.mother ? html`<p class="${cls}-parent">Bà <strong>${f.mother}</strong></p>` : ''}
-          ${f.address ? html`<p class="${cls}-addr">${br(f.address)}</p>` : ''}
+          ${familyDetails(f)}${f.address ? html`<p class="${cls}-addr">${br(f.address)}</p>` : ''}
         </article>
       `)}
     </div>
@@ -115,7 +116,7 @@ export function renderCouplePortraits(ctx, anh, cls) {
               ${fam?.father || fam?.mother ? html`
                 <p class="${cls}-addr"> ${[fam.father && 'Ông ' + fam.father, fam.mother && 'Bà ' + fam.mother].filter(Boolean).join(' & ')}</p>
               ` : ''}
-            ${fam?.address ? html`<p class="${cls}-addr">${br(fam.address)}</p>` : ''}
+            ${familyDetails(fam)}${fam?.address ? html`<p class="${cls}-addr">${br(fam.address)}</p>` : ''}
             </figcaption>
           </figure>
         `;

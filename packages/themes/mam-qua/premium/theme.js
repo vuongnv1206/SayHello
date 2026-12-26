@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 // Mâm Quả: bìa diềm khăn điều ôm ảnh đôi, sớ kết thân đối xứng hai họ & album filmstrip.
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, reveal, mapUrl, qrUrl, parts } from '@sayhello/engine';
 import { taoHat } from '../hat.js';
@@ -278,7 +279,7 @@ function nguoi(ctx, vai, src, i) {
       ${f ? html`<div class="mq-cha-me">
         ${f.father ? html`<p>Ông <strong>${f.father}</strong></p>` : ''}
         ${f.mother ? html`<p>Bà <strong>${f.mother}</strong></p>` : ''}
-        ${f.address ? html`<p class="mq-que">${br(f.address)}</p>` : ''}
+        ${familyDetails(f)}${f.address ? html`<p class="mq-que">${br(f.address)}</p>` : ''}
       </div>` : ''}
       ${!ctx.announce && ctx.events.length > 1 ? ctx.events.map((e, j) => benNha(e) === vai ? loiTat(e, j) : '') : ''}
     </div>

@@ -306,3 +306,18 @@ test('tùy chỉnh lịch chỉ ẩn thành phần mẫu hỗ trợ, giữ ngày
   }
   assert.ok(checked.includes('stitch'));
 });
+
+test('một bên có người đại diện và thứ bậc, không tự thêm danh xưng cha mẹ', async () => {
+  const families = [{ side: 'Nhà gái', representative: 'Đại diện: Dì Mai <An>', rank: 'Trưởng nữ' }];
+  const {content} = parseInvitationInput({ ...body, families, order: 'bride-first' }).value;
+  assert.equal(content.families.length, 1);
+  assert.equal(content.families[0].representative, 'Dì Mai <An>');
+  const missing = [];
+  for (const {id, theme, demo} of await publishedInvites()) {
+    const page = renderDocument(theme, buildInviteData(demo, content, 'abc'));
+    const text = page.slice(page.indexOf('<body'), page.indexOf('<script type="application/json"'));
+    if (!text.includes('Đại diện · Dì Mai &lt;An&gt;') || !text.includes('Trưởng nữ')) missing.push(id);
+    assert.doesNotMatch(text, /Ông Dì Mai|Bà Dì Mai|Dì Mai <An>/, id);
+  }
+  assert.deepEqual(missing, []);
+});

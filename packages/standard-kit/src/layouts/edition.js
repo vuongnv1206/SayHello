@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import { html, parts, br, reveal, ambient, qrUrl, rsvpForm, wishForm, wishList } from '@sayhello/engine';
 import { giaDinh, ngayDu, gioCua, renderEvents, renderCountdownAndCal } from '../helpers.js';
 
@@ -104,7 +105,7 @@ export function people(ctx) {
       ${f?.side ? html`<em>${f.side}</em>` : ''}
       ${f?.father ? html`<p>Ông ${f.father}</p>` : ''}
       ${f?.mother ? html`<p>Bà ${f.mother}</p>` : ''}
-      ${f?.address ? html`<p>${br(f.address)}</p>` : ''}</div>
+      ${familyDetails(f)}${f?.address ? html`<p>${br(f.address)}</p>` : ''}</div>
     </article>`;
   })}</div>`;
 }

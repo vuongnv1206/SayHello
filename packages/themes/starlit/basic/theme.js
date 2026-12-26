@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import {
   defineTheme, html, br, parts, countdown, calendar, gcalUrl, icsUrl, mapUrl, reveal, bindScratch,
 } from '@sayhello/engine';
@@ -383,7 +384,7 @@ function familiesMarkup(c) {
       <p class="sl-fam-label">${f.side || (i ? 'Nhà gái' : 'Nhà trai')}</p>
       ${f.father ? html`<p>Ông <strong>${f.father}</strong></p>` : ''}
       ${f.mother ? html`<p>Bà <strong>${f.mother}</strong></p>` : ''}
-      ${f.address ? html`<p class="sl-fam-addr">${br(f.address)}</p>` : ''}
+      ${familyDetails(f)}${f.address ? html`<p class="sl-fam-addr">${br(f.address)}</p>` : ''}
     </div>`)}
   </div>`;
 }

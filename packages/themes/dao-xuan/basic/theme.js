@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 // Mẫu "Đào Xuân" (Kiến trúc Sách Mở Hai Mặt — layout: 'split'):
 //   Bìa: Hai cánh cửa chớp gỗ Hà Nội khép trước sân đào phai, cài triện đồng Song Hỷ;
 //        bấm "Mở thiệp" thì hai cánh cửa xoay bản lề 3D mở ra hai bên trong 800ms.
@@ -566,7 +567,7 @@ export default defineTheme({
                     <div class="dx-family">
                       ${fam.father ? html`<p><span>Ông:</span> ${fam.father}</p>` : ''}
                       ${fam.mother ? html`<p><span>Bà:</span> ${fam.mother}</p>` : ''}
-                      ${fam.address ? html`<p class="dx-fam-addr">${br(fam.address)}</p>` : ''}
+                      ${familyDetails(fam)}${fam.address ? html`<p class="dx-fam-addr">${br(fam.address)}</p>` : ''}
                     </div>` : ''}
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 import base from '../theme.js';
 import { defineTheme, html, parts, mapUrl, ambient, rsvpForm, wishForm, wishList, qrUrl, countdown } from '@sayhello/engine';
 
@@ -26,7 +27,7 @@ const family = scene('hai-nha', ctx => html`
   <div class="section-in">
     <small class="kicker">Song thân hai họ</small>
     <h2>Hai gia đình</h2>
-    <div class="houses">${ctx.families.map(f => html`<article><h3>${f.side}</h3><p>${f.father}</p><p>${f.mother}</p><small>${f.address}</small></article>`)}</div>
+    <div class="houses">${ctx.families.map(f => html`<article><h3>${f.side}</h3><p>${f.father}</p><p>${f.mother}</p>${familyDetails(f)}<small>${f.address}</small></article>`)}</div>
   </div>`, [], ctx => ctx.families.length);
 
 const album = scene('album', ctx => {

@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 // Mẫu "Phong Thư": phong bì ngà buộc lụa, đóng dấu sáp, trên nền lam khói.
 //   Bìa: phong bì đáp xuống giữa hoa, lụa quấn, nơ thắt, dấu sáp đóng.
 //   Bấm "Mở thiệp": dấu sáp tách đôi, lụa tuột, nắp lật, tờ thiệp rút lên rồi lớn dần thành trang thiệp.
@@ -233,7 +234,7 @@ function nguoi(ctx, vai, src, i) {
       <h3>${p.short}</h3>
       <p class="day-du">${p.full || p.short}</p>
       ${con ? html`<p>Con ${con}</p>` : ''}
-      ${f?.address ? html`<p class="que">${br(f.address)}</p>` : ''}
+      ${familyDetails(f)}${f?.address ? html`<p class="que">${br(f.address)}</p>` : ''}
     </div>
   </article>`;
 }

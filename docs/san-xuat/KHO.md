@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Gia đình chỉ có một bên.** Ghép theo trường `side` khi đổi thứ tự tên. Trong phần gia đình tự thiết kế, dùng `familyDetails(f)` từ engine cho thứ bậc và đại diện. Thử với một người đại diện không phải bố mẹ để phát hiện mẫu tự thêm danh xưng hoặc gán nhầm bên. Xem [Studio mục 4.1](../STUDIO.md).
+
 **Khuy gấm và khung thêu.** [Gấm Son](../../packages/themes/gam-son/README.md) dựng đường chỉ bằng SVG nét đứt, hai lớp vân sợi mảnh và vòng gỗ CSS. Giữ chiều cao khung theo không gian dọc, bỏ dòng phụ trước khi thu tên. Chỉ thay kích thước và độ nghiêng của vòng khi mở để chữ mời dễ đọc.
 
 **Vải và giấy.** [Exhibit](../../packages/themes/exhibit/README.md) cần thống nhất đơn vị thời gian và thứ tự bước vật lý trước khi so đỉnh lưới. Giữ điểm kéo qua nhiều khung kể cả khi con trỏ đứng yên. Với [Botanical](../../packages/themes/botanical-pressed-wildflower/README.md) và [Wild Stems](../../packages/themes/wild-stems/README.md), lấy mốc đầu khi mặt giấy quay ngang, so vị trí tương đối với thẻ lúc dừng để tách phần lệch do chiều cao iframe. Kiểm tra cả đường gấp và phần lót còn lộ sau khi túi hạ xuống.

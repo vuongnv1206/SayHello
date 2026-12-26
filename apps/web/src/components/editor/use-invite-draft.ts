@@ -256,7 +256,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           next.order = item.content.order || "groom-first";
           next.families = SIDES.map((side) => {
             const f = item.content.families?.find((x) => x.side === side);
-            return { father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
+            return { representative: f?.representative || "", rank: f?.rank || "", father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
           });
           setHasFamilies(!!item.content.families?.length);
           next.voice = item.content.voice || "";

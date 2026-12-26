@@ -225,6 +225,8 @@ function familiesEqual(a: Family[], b: Family[]): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) {
     if (
+      (a[i].representative || "") !== (b[i].representative || "") ||
+      (a[i].rank || "") !== (b[i].rank || "") ||
       a[i].father !== b[i].father ||
       a[i].mother !== b[i].mother ||
       a[i].address !== b[i].address

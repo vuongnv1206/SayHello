@@ -1,3 +1,4 @@
+import { familyDetails } from '@sayhello/engine';
 // Biển Sớm · sóng rút từ tranh buồm sang ảnh đôi, lịch trình theo từng điểm hẹn.
 import { defineTheme, html, br, rsvpForm, wishForm, wishList, calendar, countdown, ambient, reveal, mapUrl, qrUrl, parts, plain } from '@sayhello/engine';
 import { loiDi, thaChai, ganDauChan } from '../bai-cat.js';
@@ -157,7 +158,7 @@ const bangNha = (f, i) => html`
     <h3>${f.side || (i ? 'Nhà gái' : 'Nhà trai')}</h3>
     ${f.father ? html`<p>Ông <b>${f.father}</b></p>` : ''}
     ${f.mother ? html`<p>Bà <b>${f.mother}</b></p>` : ''}
-    ${f.address ? html`<p class="bs-que">${br(f.address)}</p>` : ''}
+    ${familyDetails(f)}${f.address ? html`<p class="bs-que">${br(f.address)}</p>` : ''}
   </article>`;
 
 function nguoi(ctx, vai, src, i) {
