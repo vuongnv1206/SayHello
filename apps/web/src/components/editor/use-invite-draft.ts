@@ -13,7 +13,7 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
-  switchDesign, originalDesign, readPlacements,
+  switchDesign, resetDesignPart, type DesignPart, readPlacements,
   type PhotoPlacement, type SavedDesigns,
   type InviteDraftSnapshot,
   duplicateDraftEvent, MAX_DRAFT_EVENTS,
@@ -556,7 +556,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const resetDesign = useCallback(
-    () => commitSnapshot((cur) => ({ ...cur, ...originalDesign() }), { kind: "discrete" }),
+    (part?: DesignPart) => commitSnapshot((cur) => resetDesignPart(cur, part), { kind: "discrete" }),
     [commitSnapshot]
   );
   const setPlacements = useCallback(

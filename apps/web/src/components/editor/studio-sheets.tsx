@@ -3,7 +3,7 @@
 // Các ngăn kéo tối giản mở từ thanh dưới cùng hoặc nút "Lưu & gửi" của Canvas-First Studio.
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
+import { Dialog as RadixDialog, DropdownMenu, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
 import { EventMilestones } from "./event-milestones";
 import { wishStyles } from "@sayhello/engine/wish-motion";
@@ -29,7 +29,7 @@ import { photoTone, suggestPalette } from "./photos/photo-palette";
 import { arrangeDraftPhotos, type SavedDesigns, MAX_DRAFT_EVENTS } from "./draft-history";
 import { SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type Wording, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
-import type { PhotoPlacement } from "./draft-history";
+import { designPartNames, type DesignPart, type PhotoPlacement } from "./draft-history";
 import { isEditorialKey } from "@/lib/studio-sections";
 import { StudioExtras } from "./studio-extras";
 import type { VowsCopy } from "./sections/vows-fields";
@@ -49,7 +49,7 @@ function InitialInput({ value, placeholder, change }: { value: string; placehold
 }
 
 export function TemplatePickerPopover({
-  onResetDesign, canReset, placements, savedDesigns, useDraftPhotos,
+  onResetDesign, changedParts, placements, savedDesigns, useDraftPhotos,
   themes,
   currentTheme,
   palette,
@@ -63,11 +63,12 @@ export function TemplatePickerPopover({
   useDraftPhotos: boolean;
   palette: string;
   onSelectTheme: (id: string, variant?: string) => void;
-  onResetDesign: () => void;
-  canReset: boolean;
+  onResetDesign: (part?: DesignPart) => void;
+  changedParts: Record<DesignPart, boolean>;
   onSelectPalette: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const parts = (Object.keys(designPartNames) as DesignPart[]).filter(key => changedParts[key]);
   const [tone, setTone] = useState<ReturnType<typeof photoTone>>();
   const request = useRef(0);
   function togglePicker(next: boolean) {
@@ -137,12 +138,31 @@ export function TemplatePickerPopover({
                 </a>
               </div>
             )}
-            {canReset && (
-              <button type="button" onClick={() => { onResetDesign(); setOpen(false); }}
-                className="mb-3 w-full cursor-pointer rounded-xl bg-[var(--studio-hover)] p-2 text-left text-[13px]">
-                Khôi phục thiết kế gốc
-                <span className="block text-[var(--studio-muted)]">Giữ thông tin và ảnh của bạn</span>
-              </button>
+            {(parts.length > 0 || !!placements?.length) && (
+              <div className="mb-3 flex items-center rounded-xl bg-[var(--studio-hover)] text-[13px]">
+                <button type="button" onClick={() => { onResetDesign(); setOpen(false); }}
+                  className="min-w-0 flex-1 cursor-pointer p-2 text-left">
+                  Khôi phục thiết kế gốc
+                  <span className="block text-[var(--studio-muted)]">Giữ thông tin và ảnh của bạn</span>
+                </button>
+                {(parts.length > 1 || (parts.length > 0 && !!placements?.length)) && (
+                  <DropdownMenu.Root modal={false}>
+                    <DropdownMenu.Trigger aria-label="Khôi phục từng phần" className="size-11 cursor-pointer rounded-xl hover:bg-[var(--studio-hover)]">•••</DropdownMenu.Trigger>
+                    <DropdownMenu.Portal>
+                      <DropdownMenu.Content align="end" collisionPadding={12}
+                        className="z-[60] rounded-xl border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-1 text-[14px] text-[var(--studio-ink)] shadow-[var(--shadow-card)]">
+                        <DropdownMenu.Label className="px-3 py-2 text-[13px] text-[var(--studio-muted)]">Chỉ khôi phục</DropdownMenu.Label>
+                        {parts.map(part => (
+                          <DropdownMenu.Item key={part} onSelect={() => { onResetDesign(part); setOpen(false); }}
+                            className="flex min-h-11 cursor-pointer items-center rounded-lg px-3 outline-none data-[highlighted]:bg-[var(--studio-hover)]">
+                            {designPartNames[part]}
+                          </DropdownMenu.Item>
+                        ))}
+                      </DropdownMenu.Content>
+                    </DropdownMenu.Portal>
+                  </DropdownMenu.Root>
+                )}
+              </div>
             )}
             <div className="relative mb-2">
               <input

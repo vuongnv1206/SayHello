@@ -26,6 +26,31 @@ export function originalDesign(): DraftDesign {
   return { palette: "", effects: true, fxPreset: "auto", revealStyle: "auto", sectionLayout: undefined, placements: [] };
 }
 
+export const designPartNames = {
+  palette: "Màu sắc",
+  layout: "Bố cục các phần",
+  motion: "Hiệu ứng",
+  cover: "Cách mở thiệp",
+  framing: "Căn và cắt ảnh",
+};
+export type DesignPart = keyof typeof designPartNames;
+
+export function resetDesignPart(current: InviteDraftSnapshot, part?: DesignPart): InviteDraftSnapshot {
+  const defaults = originalDesign();
+  switch (part) {
+    case "palette": return { ...current, palette: defaults.palette };
+    case "layout": return { ...current, sectionLayout: defaults.sectionLayout };
+    case "motion": return { ...current, effects: defaults.effects, fxPreset: defaults.fxPreset };
+    case "cover": return { ...current, revealStyle: defaults.revealStyle };
+    case "framing": return { ...current, placements: current.placements?.map(photo => {
+      const next: PhotoPlacement = { ...photo, focus: 50 };
+      delete next.frame;
+      return next;
+    }) };
+    default: return { ...current, ...defaults };
+  }
+}
+
 // The active design stays at the top level for compatibility with existing drafts.
 export function switchDesign(current: InviteDraftSnapshot, theme: string): InviteDraftSnapshot {
   if (theme === current.theme) return current;

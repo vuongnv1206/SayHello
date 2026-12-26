@@ -44,6 +44,14 @@ try {
   assert.equal(restored.palette, "sage");
   assert.deepEqual(restored.placements, [{ ...initial[2], hidden: true }, initial[1], initial[0]]);
   await button("Thiết kế").click();
+  await button("Khôi phục từng phần").click();
+  assert.equal(await page.getByRole("menuitem").count(), 1);
+  await page.getByRole("menuitem", { name: "Màu sắc" }).click();
+  await page.waitForFunction(() => !JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette);
+  assert.deepEqual((await draft()).placements, restored.placements);
+  await button("Quay lại bước trước").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette === "sage");
+  await button("Thiết kế").click();
   await page.getByText("Khôi phục thiết kế gốc", { exact: false }).click();
   await page.waitForFunction(() => !JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette);
   assert.equal((await draft()).groom, "Quang");

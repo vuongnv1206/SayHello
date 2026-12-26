@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Khôi phục từng phần.** Dùng một bước lịch sử cho mỗi nhóm thiết kế. Khi đặt lại khung ảnh, chỉ bỏ khung cắt và đưa tiêu điểm về giữa trên từng ảnh để giữ ghim, ghi chú và ảnh ẩn.
+
 - **Lịch sử sau khi tải lại.** Ghi nháp chính trước, sau đó mới lưu chênh lệch của hai bước liền kề vào bộ nhớ phiên. Chỉ ghép khi mã lần ghi trùng khớp. Lỗi bộ nhớ phiên không được làm sai trạng thái lưu nháp chính.
 
 - **Hoàn tác khi vào Studio.** Chụp trạng thái sau khi đọc và chuẩn hóa nháp, trước khi áp dụng dữ liệu từ thư viện. So sánh hai trạng thái bằng `snapshotsEqual` để bỏ qua lượt mở trùng. Giữ tham chiếu đến ảnh, tránh đưa tệp vào lịch sử.

@@ -355,7 +355,13 @@ export function InviteEditor({
             }}
             onSelectPalette={s.setPalette}
             onResetDesign={s.resetDesign}
-            canReset={Boolean(s.palette || s.sectionLayout?.length || s.placements?.length || !s.effects || s.fxPreset !== "auto" || s.revealStyle !== "auto")}
+            changedParts={{
+              palette: !!s.palette,
+              layout: !!s.sectionLayout?.length,
+              motion: !s.effects || s.fxPreset !== "auto",
+              cover: s.revealStyle !== "auto",
+              framing: !!s.placements?.some(photo => photo.frame || photo.focus !== 50),
+            }}
           />
           {([["events", "Nội dung"], ["photos", "Ảnh"], ["add", "Thêm"]] as const).map(([key, label]) => (
             <button key={key} type="button" onClick={() => setSheet(key)}

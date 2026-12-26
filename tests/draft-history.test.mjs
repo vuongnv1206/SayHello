@@ -6,7 +6,7 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
-  swapDraftPhotos, photoMatch, arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
+  swapDraftPhotos, photoMatch, arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign, resetDesignPart,
 } from '../apps/web/src/components/editor/draft-history.ts';
 
 test('switching A → B → A keeps the latest wedding details and each design separately', () => {
@@ -34,6 +34,20 @@ test('a legacy draft keeps default sections after switching back across a JSON r
   assert.equal(a.sectionLayout, undefined);
   assert.equal(a.groom, 'Quang');
   assert.deepEqual(switchDesign(a, 'stitch').sectionLayout, edited.sectionLayout);
+});
+
+test('partial reset changes only the requested design fields', () => {
+  const photo = { id: 'x', pinned: true, role: 'hero', hidden: true, note: 'Kỷ niệm', focus: 20 };
+  const current = makeSnapshot({ placements: [{ ...photo, frame: { zoom: 120, x: 30, y: 50 } }],
+    effects: false, fxPreset: 'soft', revealStyle: 'slide', sectionLayout: ['omit:countdown'] });
+  for (const [key, change] of Object.entries({
+    palette: { palette: '' }, layout: { sectionLayout: undefined },
+    motion: { effects: true, fxPreset: 'auto' }, cover: { revealStyle: 'auto' },
+    framing: { placements: [{ ...photo, focus: 50 }] },
+  })) {
+    assert.deepEqual(resetDesignPart(current, key), { ...current, ...change });
+  }
+  assert.equal(current.placements[0].frame.zoom, 120);
 });
 
 test('photo order keeps pins and skips missing files without adding image bytes to history', () => {
