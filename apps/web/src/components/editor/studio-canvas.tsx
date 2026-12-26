@@ -36,6 +36,7 @@ type BridgeHints = {
   bride: string;
   groomFull: string;
   brideFull: string;
+  brideFirst: boolean;
   mainIndex: number;
   mainEventIso: string;
   separateCountdown: boolean;
@@ -748,7 +749,9 @@ function buildBridgeScript(
     }
     // Chạm cụm tên ghép (vd. Minh & Truc trong <h2> có <br> / <em>, .doi, .ky, .bf-names, #sanh h1, .st-names h1) → mở hộp 2 ô để giữ nguyên cấu trúc & font
     var coupleHead = el.closest("h1,h2,h3,.doi,.ky,.bf-names");
-    if(el.closest(".doi, .ky, .bf-names, #sanh h1, .st-names h1") || (coupleHead && isCoupleHeading(coupleHead))){
+    var sameName = cfg.hints.groom && cfg.hints.groom === cfg.hints.bride &&
+      (el.textContent || "").trim() === cfg.hints.groom;
+    if(sameName || el.closest(".doi, .ky, .bf-names, #sanh h1, .st-names h1") || (coupleHead && isCoupleHeading(coupleHead))){
       ev.preventDefault(); ev.stopPropagation();
       clearHover();
       post({ type: "sh-studio:couple-edit", groom: cfg.hints.groom, bride: cfg.hints.bride });
@@ -807,6 +810,7 @@ function buildBridgeScript(
   function previewNames(message){
     if(!nameNodes){
       nameNodes = [];
+      var pairs = new Map();
       var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       var node;
       while((node = walker.nextNode())){
@@ -814,7 +818,22 @@ function buildBridgeScript(
         var value = node.nodeValue.trim();
         if(!value) continue;
         var role = value === cfg.hints.groom ? "groom" : value === cfg.hints.bride ? "bride" : "";
-        if(role) nameNodes.push({node:node, role:role, initial:node.nodeValue});
+        if(!role) continue;
+        var item = {node:node, role:role, initial:node.nodeValue};
+        if(cfg.hints.groom !== cfg.hints.bride) nameNodes.push(item);
+        else {
+          // A lone identical name has no reliable role. Wait for the final render.
+          var heading = node.parentElement.closest("h1,h2,.doi,.ky,.bf-names,.seam");
+          if(!heading) continue;
+          if(!pairs.has(heading)) pairs.set(heading, []);
+          pairs.get(heading).push(item);
+        }
+      }
+      for(var group of pairs.values()){
+        if(group.length !== 2) continue;
+        group[0].role = cfg.hints.brideFirst ? "bride" : "groom";
+        group[1].role = cfg.hints.brideFirst ? "groom" : "bride";
+        nameNodes.push(group[0], group[1]);
       }
     }
     nameNodes.forEach(function(item){
@@ -1343,6 +1362,7 @@ export function StudioCanvas({
           bride: p.bride.trim() || serverHints?.bride || "",
           groomFull: (p.groomFull || "").trim(),
           brideFull: (p.brideFull || "").trim(),
+          brideFirst: p.order === "bride-first",
           mainIndex: mainIdx,
           mainEventIso: mainIso,
           separateCountdown: p.events.some((event, index) => index !== mainIdx && event.countdown && event.date),
@@ -1445,11 +1465,19 @@ export function StudioCanvas({
   }, [payload.palette, loadIntoInactive]);
 
   useEffect(() => {
-    if (!starting) return;
-    iframeRefs.current[activeSlot]?.contentWindow?.postMessage(
-      { type: "sh-studio:preview-names", groom: payload.groom, bride: payload.bride }, "*"
+    if (!starting && !couplePop) return;
+    const frame = iframeRefs.current[activeSlot]?.contentWindow;
+    const names = { groom: payload.groom, bride: payload.bride };
+    frame?.postMessage({ type: "sh-studio:preview-names", ...(couplePop ?? names) }, "*");
+  }, [activeSlot, starting, couplePop, payload.groom, payload.bride]);
+
+  const cancelCouple = () => {
+    const { groom, bride } = payloadRef.current;
+    iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
+      { type: "sh-studio:preview-names", groom, bride }, "*"
     );
-  }, [activeSlot, starting, payload.groom, payload.bride]);
+    setCouplePop(null);
+  };
 
   // Đổi tên khách thử 0ms
   useEffect(() => {
@@ -2159,10 +2187,11 @@ export function StudioCanvas({
         {couplePop && (
           <div
             className="absolute inset-0 z-40 flex items-center justify-center bg-black/25 p-3 backdrop-blur-[1px]"
-            onPointerDown={() => setCouplePop(null)}
+            onPointerDown={cancelCouple}
           >
             <form
               onPointerDown={(e) => e.stopPropagation()}
+              onKeyDown={e => { if (e.key === "Escape") { e.preventDefault(); cancelCouple(); } }}
               onSubmit={(e) => {
                 e.preventDefault();
                 onCoupleCommit?.(couplePop.groom.trim(), couplePop.bride.trim());
@@ -2172,6 +2201,7 @@ export function StudioCanvas({
             >
               <p className="mb-3 text-[14px] font-semibold">Tên hai bạn</p>
               <div className="flex flex-col gap-2.5">
+                <label className="grid gap-1 text-[13px]">Chú rể
                 <input
                   autoFocus
                   maxLength={30}
@@ -2180,6 +2210,8 @@ export function StudioCanvas({
                   placeholder="Chú rể"
                   className="h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] text-[var(--studio-ink)] outline-none focus:border-[var(--studio-ink)] sm:text-[14px]"
                 />
+                </label>
+                <label className="grid gap-1 text-[13px]">Cô dâu
                 <input
                   maxLength={30}
                   value={couplePop.bride}
@@ -2187,11 +2219,12 @@ export function StudioCanvas({
                   placeholder="Cô dâu"
                   className="h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] text-[var(--studio-ink)] outline-none focus:border-[var(--studio-ink)] sm:text-[14px]"
                 />
+                </label>
               </div>
               <div className="mt-3.5 flex justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setCouplePop(null)}
+                  onClick={cancelCouple}
                   className="inline-flex h-8 cursor-pointer items-center rounded-full px-3 text-[13px] text-[var(--studio-muted)] hover:bg-[var(--studio-hover)]"
                 >
                   Huỷ

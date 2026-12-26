@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Với hai tên ngắn trùng nhau, chỉ dùng thứ tự hiển thị để gán vai trò khi tiêu đề có đúng hai nút chữ trùng khớp. Không thay đồng loạt theo chuỗi tên.
+
 - Chỉ mở ô sửa trực tiếp khi có trường lưu. Không dò tên ngắn theo chuỗi con vì tên An cũng nằm trong nhiều từ khác. Giữ ánh xạ theo phần tử trong suốt vòng đời của bản xem để lần sửa tiếp theo vẫn ghi đúng trường.
 
 - Địa điểm và địa chỉ có thể chung một đoạn, cách nhau bằng `<br>`. Không ghi toàn bộ `textContent` vào một trường. Dùng chỉ số buổi và cho sửa hai giá trị riêng.
