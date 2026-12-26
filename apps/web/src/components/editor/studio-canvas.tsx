@@ -44,6 +44,7 @@ type BridgeHints = {
   rsvpLead: string;
   thanks: string;
   letter: string;
+  ceremonies: { eventTitle: string; venue: string; address: string }[];
   eventTitles: string[];
   venues: string[];
   addresses: string[];
@@ -73,7 +74,7 @@ type StudioCanvasProps = {
   structuralVersion: number;
   readOnly?: boolean;
   comparing?: boolean;
-  onInlineCommit: (field: InlineFieldKey, value: string, previousText: string) => void;
+  onInlineCommit: (field: InlineFieldKey, value: string, eventIndex?: number) => void;
   onCoupleCommit?: (groom: string, bride: string) => void;
   onDateCommit?: (iso: string) => void;
   studioRevision?: string;
@@ -361,6 +362,18 @@ function buildBridgeScript(
     if(!text || text.length > 800) return null;
     var low = text.toLowerCase();
     var h = cfg.hints;
+    var eventCard = el.closest("[data-ev]");
+    if(eventCard && !h.sampleSchedule && !el.closest("form")){
+      var index = Number(eventCard.dataset.ev);
+      var ceremony = h.ceremonies[index];
+      if(!ceremony) return null;
+      var labels = { eventTitle: "Tên buổi lễ", venue: "Địa điểm", address: "Địa chỉ" };
+      var matches = Object.keys(labels).filter(function(key){
+        return (ceremony[key] || "").normalize("NFC").trim().replace(/\\s+/g, " ").toLowerCase() === low.normalize("NFC");
+      });
+      if(matches.length !== 1) return null;
+      return { field: matches[0], label: labels[matches[0]], multiline: false, eventIndex: index };
+    }
     if(h.groom && low === h.groom.toLowerCase()) return { field: "groom", label: "Tên chú rể", multiline: false };
     if(h.bride && low === h.bride.toLowerCase()) return { field: "bride", label: "Tên cô dâu", multiline: false };
     var scene = el.closest("[data-scene],section[id]");
@@ -679,11 +692,11 @@ function buildBridgeScript(
           post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: 0 });
           return;
         }
-        var target = mainCard && editableTarget(rawEl);
+        var target = editableTarget(rawEl);
         var fieldInfo = target && classifyText(target);
-        var directField = fieldInfo && ["venue", "address", "eventTitle"].includes(fieldInfo.field);
+        var directField = fieldInfo && fieldInfo.eventIndex === index && !isDateClickNode(rawEl);
         if(Number.isInteger(index) && index >= 0 &&
-           !(mainCard && (isDateClickNode(rawEl) || directField || target && target.tagName === "IMG"))){
+           !directField && !(mainCard && (isDateClickNode(rawEl) || target && target.tagName === "IMG"))){
           ev.preventDefault(); ev.stopPropagation();
           clearHover();
           post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: index });
@@ -801,6 +814,7 @@ function buildBridgeScript(
       type: "sh-studio:inline-edit",
       nodeId: nid,
       field: info.field,
+      eventIndex: info.eventIndex,
       label: info.label,
       multiline: info.multiline,
       isWrapped: geom.isWrapped,
@@ -1406,6 +1420,7 @@ export function StudioCanvas({
           rsvpLead: p.rsvpLead.trim() || serverHints?.rsvpLead || "",
           thanks: p.thanks.trim() || serverHints?.thanks || "",
           letter: (p.letter || "").trim() || serverHints?.letter || "",
+          ceremonies: p.events.map(({ title, venue, address }) => ({ eventTitle: title, venue, address })),
           eventTitles: p.events.map((e) => e.title.trim()).filter(Boolean).length
             ? p.events.map((e) => e.title.trim()).filter(Boolean)
             : serverHints?.eventTitles || [],
@@ -1722,6 +1737,7 @@ export function StudioCanvas({
         };
         fileInputRef.current?.click();
       } else if (m.type === "sh-studio:inline-edit") {
+        if (m.eventIndex !== undefined && (!Number.isInteger(m.eventIndex) || !payloadRef.current.events[m.eventIndex])) return;
         if (commitTimerRef.current !== null) {
           window.clearTimeout(commitTimerRef.current);
           commitTimerRef.current = null;
@@ -1741,6 +1757,7 @@ export function StudioCanvas({
         setInline({
           nodeId: m.nodeId,
           field: m.field,
+          eventIndex: m.eventIndex,
           label: m.label,
           originalText: m.text,
           value: m.text,
@@ -1783,7 +1800,7 @@ export function StudioCanvas({
         "*"
       );
       if (commitValue && commitValue !== session.originalText) {
-        onInlineCommit(session.field, commitValue, session.originalText);
+        onInlineCommit(session.field, commitValue, session.eventIndex);
       }
     },
     [onInlineCommit, clearInlineSession]

@@ -60,9 +60,9 @@ export function InviteEditor({
   }, []);
 
   const handleInlineCommit = useCallback(
-    (field: InlineFieldKey, value: string) => {
-      commitInlineField(field, value, mainIndex);
-      if (field === "groom" || field === "bride") bumpStructure();
+    (field: InlineFieldKey, value: string, eventIndex?: number) => {
+      commitInlineField(field, value, eventIndex ?? mainIndex);
+      if (field === "groom" || field === "bride" || eventIndex !== undefined) bumpStructure();
     },
     [commitInlineField, mainIndex, bumpStructure]
   );

@@ -46,6 +46,7 @@ export type InlineComputedStyle = {
 };
 
 export type InlineEditSession = {
+  eventIndex?: number;
   nodeId: string;
   field: InlineFieldKey;
   label: string;

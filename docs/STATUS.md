@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 4.2 · `tests/studio-event-target.spec.mjs` sửa trực tiếp tên buổi phụ trên Stitch 320/390/1440 px, địa chỉ trùng và địa điểm trên Hiyori B 390 px. Kiểm tra dữ liệu buổi chính không đổi. `tests/studio-inline-save.spec.mjs` kiểm tra sửa nhiều lần và tải lại.
+
 - Đợt 7.2 · `tests/studio-publish-review.spec.mjs` kiểm tra hai buổi trùng địa chỉ, chọn đúng ô địa chỉ, tên buổi và trường hợp thiếu mã buổi. Dùng HTML mô phỏng ở 320/390/1440 px và kiểm tra riêng bản khách của bảy mẫu đang mở.
 
 - Đợt 7.2 · `tests/studio-publish-review.spec.mjs` thử từ cảnh báo đến ô tên, lời cảm ơn, chỉ đường buổi thứ hai và Mừng cưới. Đã kiểm tra nút quay lại khi cuộn và bỏ cảnh báo sau khi sửa trên Chromium với dữ liệu mô phỏng. Kiểm tra riêng bảy mẫu với bản khách thực do engine dựng.

@@ -5,7 +5,7 @@ const browser = await chromium.launch();
 try {
   for (const [width,theme,selector] of [
     [320,"stitch","#lich [data-ev='0'] time"],
-    [390,"hiyori-b",".hy-place[data-ev='0'] h3"],
+    [390,"hiyori-b",".hy-place[data-ev='0'] em"],
     [390,"stitch",".sh-cd"],
     [1440,"stitch","#lich [data-ev='0'] time"],
   ]) {
@@ -66,6 +66,26 @@ try {
     assert.equal(draft.groom,"Nam");
     assert.equal(draft.bride,"Mai");
     assert.deepEqual(draft.events.map(e=>e.date),events.map(e=>e.date));
+    const direct=async(selector,label,value,key)=>{
+      const target=frame.locator("html.sh-open "+selector).first();
+      if(width<768) await target.tap(); else await target.click();
+      const field=page.getByRole("textbox",{name:label,exact:true});
+      await field.waitFor();
+      assert.equal(await field.inputValue(),draft.events[0][key]);
+      await field.fill(value);
+      await button("Xong").click();
+      await page.waitForFunction(({key,value})=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events[0][key]===value,{key,value});
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+      assert.equal(saved.main,1);
+      assert.deepEqual(saved.events[1],draft.events[1]);
+      await page.waitForFunction(({selector,value})=>document.querySelector("iframe.pointer-events-auto")?.contentDocument?.querySelector(selector)?.textContent===value,{selector,value});
+    };
+    if(theme==="stitch") {
+      await direct("#lich [data-ev='0'] h3","Tên buổi lễ","Tân hôn","title");
+    } else {
+      await direct(".hy-place[data-ev='0'] p","Địa chỉ","Huế","address");
+      await direct(".hy-place[data-ev='0'] h3","Địa điểm","Sảnh Sen","venue");
+    }
     console.log("PASS event targeting",theme,width);
     await page.close();
   }
