@@ -59,6 +59,12 @@ export function wishForm(ctx, { submit, placeholder, cls = '' } = {}) {
 // Danh sách lời chúc: trình duyệt đổ dữ liệu vào; mẫu tự trang trí .sh-wish
 export const wishList = (ctx, { cls = '' } = {}) => html`<div class="sh-wishes ${cls}" data-sh="wishes" data-empty="${ctx.say('firstWish')}"></div>`;
 
+export function eventTimes(ctx, event) {
+  if (ctx.announce || ctx.kind === 'cam-on' || !event.milestones?.length) return '';
+  return html`<div class="sh-milestones">${event.milestones.map(row =>
+    html`<div><span>${row.time}</span> · ${row.label}</div>`)}</div>`;
+}
+
 // Đếm ngược: trình duyệt cập nhật các ô [data-u]
 export const countdown = (ctx, { labels = ['Ngày', 'Giờ', 'Phút', 'Giây'], done } = {}) => html`
   <div class="sh-cd" data-sh="countdown" data-target="${ctx.events?.find(e => e.countdown)?.date || ctx.date}" data-done="${done || ctx.say('countdownDone')}" role="timer">
@@ -112,6 +118,7 @@ export function quickInfo(ctx, { rsvpScene } = {}) {
           <b>${e.title}</b>
           <span>${fmt.full(e.date)}</span>
           ${e.lunar ? html`<span class="sh-dim">${e.lunar}</span>` : ''}
+          ${eventTimes(ctx, e)}
           ${e.venue ? html`<span>${e.venue}</span>` : ''}
           ${e.address ? html`<span class="sh-dim">${br(e.address)}</span>` : ''}
           ${e.arrival && !ctx.kind ? html`<span>${e.arrival}</span>` : ''}

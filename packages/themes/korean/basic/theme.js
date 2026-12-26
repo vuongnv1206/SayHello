@@ -1,4 +1,4 @@
-import {html,br,parts,calendar,countdown,mapUrl,bindHoldAction,bindScratch} from '@sayhello/engine';
+import {eventTimes,html,br,parts,calendar,countdown,mapUrl,bindHoldAction,bindScratch} from '@sayhello/engine';
 import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
 import {bindCoverPull,renderFamilies,guestDetails,renderRsvpBlock,contacts} from '../../../standard-kit/src/helpers.js';
 
@@ -241,7 +241,7 @@ function schedule(c){
           <div><h3>${e.title}</h3>${e.date?.slice(0,10)!==c.main?.date?.slice(0,10)&&d?html`<small>${d.dd}/${d.mm}/${d.y}</small>`:''}
           ${e.venue||e.address||e.coords?html`<a href="#kr-place-${i}">${e.venue||e.address||'Địa điểm'}</a>`: ''}
           ${e.note?html`<p>${br(e.note)}</p>`: ''}</div></div>
-        ${!c.announce&&c.kind!=='cam-on'&&e.gcal?html`<a target="_blank" rel="noopener" href="${e.gcal}">Thêm vào Google Calendar ↗</a>`:''}
+        ${eventTimes(c,e)}${!c.announce&&c.kind!=='cam-on'&&e.gcal?html`<a target="_blank" rel="noopener" href="${e.gcal}">Thêm vào Google Calendar ↗</a>`:''}
         ${!c.announce&&c.kind!=='cam-on'&&e.ics?html`<a href="${e.ics}" download="lich-${i+1}.ics" data-sh="ics">Thêm vào Outlook / Apple Calendar ↓</a>`:''}
       </article>`;
     })}</div>${renderFamilies(c,'kr')}`;

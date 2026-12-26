@@ -15,7 +15,8 @@ export type ThemeChoice = {
   topics: { id: string; name: string; swatch: string[] }[];
 };
 
-export type EventForm = { mapLink?: string; mapFor?: string; countdown?: boolean; region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
+export type Milestone = { time: string; label: string };
+export type EventForm = { milestones?: Milestone[]; mapLink?: string; mapFor?: string; countdown?: boolean; region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 export type Family = { father: string; mother: string; address: string };
 export type AccountForm = { bankCode: string; number: string; name: string };
 export type Stored = {

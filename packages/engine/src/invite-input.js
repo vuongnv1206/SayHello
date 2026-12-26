@@ -1,3 +1,4 @@
+import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
 import { initialLetter } from './monogram.js';
 import { readLayout } from './section-layout.js';
@@ -115,12 +116,15 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     if (!date) return fail(`Buổi ${i + 1} có ngày giờ không hợp lệ`);
     if (!news && !venue) return fail(`Buổi ${i + 1} thiếu địa điểm`);
     const lunar = clean(e.lunar, 40);
+    const milestones = readMilestones(e.milestones);
+    if (e.milestones != null && (!Array.isArray(e.milestones) || milestones.length !== e.milestones.length))
+      return fail(`Kiểm tra giờ và tên hoạt động của buổi ${i + 1}`);
     const mapLink = googleMapsLink(e.mapLink);
     if (e.mapLink && !mapLink) return fail(`Buổi ${i + 1} cần liên kết Google Maps hợp lệ`);
     const arrival = body.theme === 'bien-som' ? clean(e.arrival, 240) : '';
     const region = body.theme === 'hai-mien' && clean(e.region, 36);
     const familyRole = body.theme === 'hai-mien' && ['bride','groom'].includes(e.familyRole) && e.familyRole;
-    events.push({ title, date, venue, ...(mapLink ? { mapLink } : {}), ...(i === countdownIndex ? { countdown: true } : {}), ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
+    events.push({ title, date, venue, ...(milestones.length ? { milestones } : {}), ...(mapLink ? { mapLink } : {}), ...(i === countdownIndex ? { countdown: true } : {}), ...(region ? {region} : {}), ...(familyRole ? {familyRole} : {}), ...(arrival ? { arrival } : {}), address: clean(e.address, 120), ...(lunar ? { lunar } : {}), ...(i === main ? { main: true } : {}) });
   }
 
   const accounts = [];

@@ -1,4 +1,4 @@
-import {
+import {eventTimes,
   html,
   br,
   rsvpForm,
@@ -140,7 +140,7 @@ export function renderEvents(ctx, cls, marker, {hourInTitle=false}={}) {
             <p class="${cls}-kicker">${e.title || 'Lễ cưới'}${inlineHour ? html` <strong class="${cls}-hour">${inlineHour}</strong>` : ''}</p>
             ${p ? html`<p class="${cls}-ev-time">${p.weekday}, ${p.d} tháng ${p.mo} năm ${p.y}${inlineHour ? '' : gio && cls === 'ed' ? html`<strong class="ed-hour">${gio}</strong>` : gio ? ` · ${gio}` : ''}</p>` : ''}
             ${e.lunar ? html`<p class="${cls}-ev-lunar">${e.lunar}</p>` : ''}
-            ${e.venue ? html`<p class="${cls}-ev-venue">${e.venue}</p>` : ''}
+            ${eventTimes(ctx,e)}${e.venue ? html`<p class="${cls}-ev-venue">${e.venue}</p>` : ''}
             ${addr ? html`<p class="${cls}-addr">${addr}</p>` : ''}
             ${href ? html`<a class="${cls}-link" href="${href}" target="_blank" rel="noopener">Xem bản đồ →</a>` : ''}
             ${e.ics && !ctx.announce ? html`<a class="${cls}-link" href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>` : ''}

@@ -1,4 +1,4 @@
-import {defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
+import {eventTimes,defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
 import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from '../../../standard-kit/src/helpers.js';
 
 import {drawing,skyline} from './art.js';
@@ -75,7 +75,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
    <p>${c.data.privateNote}</p><em>${c.names.pair}</em>`},
  {id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>c.has('countdown')||c.families.length>0,
   render:c=>html`${renderFamilies(c,'hr')}${c.has('countdown')?html`<small>Ngày chung đôi</small>${countdown(c)}`:''}`},
- {id:'lich',label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${c.events.map((e,i)=>html`<article data-ev="${i}"><small>${ngayDu(parts(e.date))} <span>· ${gioCua(e.date)}</span></small><h3>${e.title}</h3><em>${e.venue}</em><p>${e.address}</p>${e.arrival?html`<p class="hr-arrival">${e.arrival}</p>`:''}${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`
+ {id:'lich',label:'Lịch lễ',provides:['when','where','map'],render:c=>html`<h2>Lịch lễ</h2>${c.events.map((e,i)=>html`<article data-ev="${i}"><small>${ngayDu(parts(e.date))} <span>· ${gioCua(e.date)}</span></small><h3>${e.title}</h3>${eventTimes(c,e)}<em>${e.venue}</em><p>${e.address}</p>${e.arrival?html`<p class="hr-arrival">${e.arrival}</p>`:''}${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}${e.ics?html` <a href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}</article>`)}`
  },
  {id:'luu-y',label:'Đón khách',when:hasGuestDetails,render:guestDetails},
  {id:'chuyen',label:'Chuyện đôi mình',provides:['story'],when:c=>c.has('story'),render:c=>html`

@@ -1,4 +1,4 @@
-import {html, parts, mapUrl} from '@sayhello/engine';
+import {eventTimes,html, parts, mapUrl} from '@sayhello/engine';
 import {ngayDu, gioCua, renderCountdownAndCal} from '../helpers.js';
 import {pictures} from './edition.js';
 import {buildCorrespondence} from './correspondence.js';
@@ -59,7 +59,7 @@ function stops(ctx){
      <h3>${e.venue}</h3><p>${e.address}</p>
      ${!ctx.announce && ctx.kind!=='cam-on'?html`<strong>${gioCua(e.date)}</strong>`:''}
      <p>${ngayDu(parts(e.date))}</p><p>${e.lunar || ''}</p>
-     ${href?html`<a href="${href}" class="ed-link" target="_blank" rel="noopener">Chỉ đường</a>`:''}
+     ${eventTimes(ctx,e)}${href?html`<a href="${href}" class="ed-link" target="_blank" rel="noopener">Chỉ đường</a>`:''}
      ${e.ics && !ctx.announce?html`<a class="ed-link" href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}
    </article>`;
  })}</div>`;

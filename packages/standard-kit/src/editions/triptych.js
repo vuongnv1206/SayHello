@@ -1,4 +1,4 @@
-import {defineTheme,html,br,parts,calendar,countdown,mapUrl} from '@sayhello/engine';
+import {eventTimes,defineTheme,html,br,parts,calendar,countdown,mapUrl} from '@sayhello/engine';
 import {STANDARD_THEMES} from '../catalog.js';
 import {buildEdition,pictures} from '../layouts/edition.js';
 import {gioCua,ngayDu} from '../helpers.js';
@@ -56,7 +56,7 @@ function places(c){
         <h3>${gioCua(e.date)}</h3><p>${day(e.date)}</p>
         ${e.lunar?html`<p>${e.lunar}</p>`:''}
         ${['bride','groom'].includes(e.familyRole)?photo(pictures(c)[e.familyRole],c.data[e.familyRole]?.full||e.venue,'host'):''}
-        <address><strong>${e.venue}</strong><br>${br(e.address||'')}</address>
+        ${eventTimes(c,e)}<address><strong>${e.venue}</strong><br>${br(e.address||'')}</address>
         ${href?html`<a class="ed-link" target="_blank" rel="noopener" href="${href}">Chỉ đường ↗</a>`:''}
         ${e.ics?html`<a class="ed-link" href="${e.ics}" download="lich-cuoi.ics">Lưu lịch</a>`:''}
         <div class="ed-cal-grid">${calendar(c,{date:e.date})}${c.has('countdown')?countdown({...c,date:e.date}):''}</div>

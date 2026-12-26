@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialLetter } from "@sayhello/engine/monogram";
+import { readMilestones } from "@sayhello/engine/milestones";
 import { lunarText } from "@sayhello/engine/lunar";
 import { HANDOFF_STORAGE_KEY } from "@/components/showcase/gallery";
 import {
@@ -273,6 +274,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const list = item.content.events || [];
           next.events = list.length
             ? list.map((e) => ({
+                milestones: readMilestones("milestones" in e ? e.milestones : []),
                 mapLink: "mapLink" in e && typeof e.mapLink === "string" ? e.mapLink : "",
                 mapFor: [e.venue, e.address].join("\n"),
                 countdown: "countdown" in e && e.countdown === true,

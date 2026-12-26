@@ -1,4 +1,4 @@
-import {html,br,toStr,calendar,parts,mapUrl} from '@sayhello/engine';
+import {eventTimes,html,br,toStr,calendar,parts,mapUrl} from '@sayhello/engine';
 import {pictures,weddingDate} from './season-scenes.js';
 import {renderFamilies} from './helpers.js';
 
@@ -61,7 +61,7 @@ export function places(c){
     return html`<article data-ev="${i}">
       <h3>${e.title}</h3>
       ${d&&!c.announce&&c.kind!=='cam-on'?html`<time>${d.dd}/${d.mm}/${d.y} · ${d.h}:${d.mi}</time>`:''}
-      <p>${e.venue}<br>${e.address}</p>
+      ${eventTimes(c,e)}<p>${e.venue}<br>${e.address}</p>
       ${e.note?html`<p>${br(e.note)}</p>`:''}
       ${q?html`<a class="ag-link" href="${mapUrl({...e,label:e.venue})}" target="_blank" rel="noopener">Chỉ đường ↗</a>`:''}
     </article>`;

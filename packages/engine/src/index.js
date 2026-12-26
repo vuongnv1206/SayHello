@@ -7,7 +7,7 @@ export { solarToLunar, lunarText } from './lunar.js';
 export { buildContext, merge, mapUrl, qrUrl, announceEvent, engagementEvents, kindReady, CARD_KINDS } from './model.js';
 export { createVoice, VOICES } from './voice.js';
 export { pickMotion, MOTION, measureFps, bindContextLoss } from './tier.js';
-export { rsvpForm, wishForm, wishList, countdown, calendar, quickInfo } from './blocks.js';
+export { rsvpForm, wishForm, wishList, eventTimes, countdown, calendar, quickInfo } from './blocks.js';
 export { ambient, AMBIENT_SHAPES } from './ambient.js';
 export { reveal, strokeDraw } from './reveal.js';
 export { perform } from './perform.js';

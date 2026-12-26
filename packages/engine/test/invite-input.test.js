@@ -1,4 +1,4 @@
-import { listThemeSources } from '../../theme-catalog.mjs';
+import { publishedSources, listThemeSources } from '../../theme-catalog.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -231,17 +231,26 @@ test('section layout is constrained to the selected theme and survives publicati
   assert.deepEqual(order([]), ['chuyen', 'album']);
 });
 
+async function publishedInvites() {
+  const { STANDARD_THEMES, STANDARD_DEMOS } = await import('../../standard-kit/src/index.js');
+  const entries = Object.entries(STANDARD_THEMES).map(([id, theme]) => ({ id, theme, demo: STANDARD_DEMOS[id] }));
+  for (const {id, family, entry, demoFile} of publishedSources()) {
+    const root = new URL('../../themes/' + family + '/', import.meta.url);
+    const theme = (await import(new URL(entry, root))).default;
+    const demo = JSON.parse(readFileSync(new URL(demoFile, root), 'utf8'));
+    entries.push({id,theme,demo});
+  }
+  return entries;
+}
+
 test('chỉ nhận đường dẫn Maps và không nhúng bản đồ trên các mẫu', async () => {
   const events = body.events.map((e, i) => ({ ...e, mapLink: 'https://maps.app.goo.gl/Place' + i }));
   for (const mapLink of ['javascript:alert(1)', 'https://google.com.evil/maps', 'https://maps.app.goo.gl@evil.com/a','https://www.google.com/url?q=x', 'https://www.google.com/maps/embed']) {
     assert.equal(parseInvitationInput({ ...body, events: [{ ...events[0], mapLink }], main: 0 }).ok, false);
   }
   const { content } = parseInvitationInput({ ...body, events }).value;
-  const root = new URL('../../themes/', import.meta.url);
   const problems = [];
-  for (const {id, entry} of listThemeSources()) {
-    const theme = (await import(new URL(id + '/' + entry, root))).default;
-    const demo = JSON.parse(readFileSync(new URL(id + '/demo.json', root), 'utf8'));
+  for (const {id, theme, demo} of await publishedInvites()) {
     const page = renderDocument(theme, buildInviteData(demo, content, 'abc'));
     assert.doesNotMatch(page, /output=embed|<iframe[^>]+google[^>]+maps/i, id);
     if (!theme.features.map || theme.features.map === 'off') continue;
@@ -249,4 +258,26 @@ test('chỉ nhận đường dẫn Maps và không nhúng bản đồ trên các
     if (!events.every(e => links.includes(e.mapLink)) || links.some(link => !events.some(e => e.mapLink === link))) problems.push([id,links]);
   }
   assert.deepEqual(problems, []);
+});
+
+test('mốc giờ riêng từng buổi, kiểm tra giờ, sắp xếp và escape trên thiệp', async () => {
+  const parse = milestones => parseInvitationInput({ ...body, events: [{ ...body.events[0], milestones }, body.events[1]] });
+  for (const time of ['25:30','12:60','-1:00','9:30']) assert.equal(parse([{ time, label: 'Đón khách' }]).ok, false);
+  assert.equal(parse([{ time: '09:30', label: '  ' }]).ok, false);
+  const { content } = parse([{ time: '10:15', label: 'Nghi lễ <img>' }, { time: '08:30', label: 'Đón khách sớm' }]).value;
+  assert.equal(content.date, '2027-10-24T17:30:00+07:00');
+  assert.equal(content.events[1].milestones, undefined);
+  const inline = [];
+  for (const {id, theme, demo} of await publishedInvites()) {
+    const page = renderDocument(theme, buildInviteData(demo, content, 'abc'));
+    if (id === 'tin-hy') {
+      assert.doesNotMatch(page, /class="sh-milestones"/);
+      continue;
+    }
+    const quick = page.split('class="sh-quick-events"')[1]?.split('</ul>')[0] || '';
+    assert.match(quick, /08:30.*Đón khách sớm.*10:15.*Nghi lễ &lt;img&gt;/s, id);
+    assert.equal(quick.split('class="sh-milestones"').length, 2, id);
+    if (page.split('id="sh-quick"')[0].includes('class="sh-milestones"')) inline.push(id);
+  }
+  for (const id of ['stitch','heritage','korean']) assert.ok(inline.includes(id), id);
 });

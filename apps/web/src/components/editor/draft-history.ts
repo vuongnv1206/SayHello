@@ -101,11 +101,15 @@ export type InviteDraftSnapshot = {
 
 export const MAX_DRAFT_EVENTS = 4;
 
+function cloneEvent(event: EventForm): EventForm {
+  return event.milestones ? { ...event, milestones: event.milestones.map(row => ({ ...row })) } : { ...event };
+}
+
 export function duplicateDraftEvent(current: InviteDraftSnapshot, index: number) {
   const source = current.events[index];
   if (!Number.isInteger(index) || !source || current.events.length >= MAX_DRAFT_EVENTS) return current;
   const events = current.events.slice();
-  const copy = { ...source };
+  const copy = cloneEvent(source);
   delete copy.countdown;
   events.splice(index + 1, 0, copy);
   return { ...current, events, main: current.main > index ? current.main + 1 : current.main };
@@ -143,7 +147,7 @@ export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
     rsvpLead: s.rsvpLead,
     thanks: s.thanks,
     city: s.city,
-    events: s.events.map((e) => ({ ...e })),
+    events: s.events.map(cloneEvent),
     main: s.main,
     accounts: s.accounts.map((a) => ({ ...a })),
     ...(s.slug !== undefined ? { slug: s.slug } : {}),
@@ -199,6 +203,8 @@ function eventsEqual(a: EventForm[], b: EventForm[]): boolean {
     if (
       (ea.region ?? "") !== (eb.region ?? "") ||
       (ea.familyRole ?? "") !== (eb.familyRole ?? "") ||
+      (ea.milestones?.length ?? 0) !== (eb.milestones?.length ?? 0) ||
+      ea.milestones?.some((row, k) => row.time !== eb.milestones?.[k]?.time || row.label !== eb.milestones?.[k]?.label) ||
       (ea.mapLink || "") !== (eb.mapLink || "") ||
       (ea.mapFor || "") !== (eb.mapFor || "") ||
       Boolean(ea.countdown) !== Boolean(eb.countdown) ||

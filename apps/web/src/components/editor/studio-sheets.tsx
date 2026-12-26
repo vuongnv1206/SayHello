@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
+import { EventMilestones } from "./event-milestones";
 import { EventDirections } from "./event-directions";
 import { WheelTimePicker } from "./wheel-time-picker";
 import { lunarText } from "@sayhello/engine/lunar";
@@ -531,6 +532,8 @@ export function StudioSheets({
                     </div>
                     </>}
                     {show(`${i}.date`) && <EventDatePicker value={ev.date} onChange={(next) => onPatchDate(i, next)} />}
+                    {!quick && theme !== "tin-hy" && <EventMilestones rows={ev.milestones || []} inputClass={studioInput}
+                      onChange={milestones => onPatchEvent(i, { milestones })} />}
                     {show(`${i}.venue`) && <input value={ev.venue} maxLength={80} onChange={(e) => onPatchEvent(i, { venue: e.target.value })} placeholder="Địa điểm" className={studioInput} />}
                     {!quick && <input value={ev.address} maxLength={120} onChange={(e) => onPatchEvent(i, { address: e.target.value })} placeholder="Địa chỉ chi tiết (tuỳ chọn)" className={studioInput} />}
                     {!quick && <EventDirections key={events.length} event={ev} inputClass={studioInput} onChange={patch => onPatchEvent(i, patch)} />}
