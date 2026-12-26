@@ -277,7 +277,7 @@ try {
     assert.match(html, /"slug":"nhat-minh-thanh-truc"/);
     assert.doesNotMatch(html, /<b>x/); // HTML người dùng nhập được escape
     // ảnh xem trước khi gửi link: PNG dựng riêng cho thiệp, thiệp không có thì 404
-    assert.match(html, /<meta property="og:image" content="[^"]+\/t\/nhat-minh-thanh-truc\/anh\/">/);
+    assert.match(html, /<meta property="og:image" content="[^"]+\/t\/nhat-minh-thanh-truc\/anh\/\?v=[a-f0-9]{16}">/);
     const anh = await guest.request.get(`${BASE}/t/nhat-minh-thanh-truc/anh/`);
     assert.equal(anh.status(), 200);
     assert.equal(anh.headers()['content-type'], 'image/png');

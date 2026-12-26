@@ -1,6 +1,7 @@
 // Thiệp của cặp đôi: mặc định của mẫu gộp với nội dung đã lưu, hồi âm gửi về chính thiệp này.
 // /t/<slug>/ là thiệp mời; /bao-hy/, /an-hoi/, /cam-on/ là thiệp báo hỷ, ăn hỏi, cảm ơn. Thiệp chưa công khai chỉ chủ xem được (kèm dải báo "bản xem thử"); khách thấy 404.
 import { buildInviteData, isInviteSlug, kindReady, renderDocument } from "@sayhello/engine";
+import { createHash } from "node:crypto";
 import { after } from "next/server";
 import { isSecure } from "@/lib/api";
 import { currentUser } from "@/lib/auth";
@@ -10,6 +11,22 @@ import { THEMES } from "@/lib/themes";
 import { photoData } from "@/lib/photos";
 
 type Stored = { slug: string; theme: string; palette: string; content: Record<string, unknown>; accepting?: boolean };
+
+// Use only public image inputs. Do not expose the edit revision, storage keys or guest data.
+function imageUrl(origin:string, slug:string, stored:Stored, kind:CardKind|undefined, images:unknown) {
+  const {groom,bride,order,city,date,events,shareTextOnly} = stored.content;
+  const photo = images as {hero?:string;focus?:Record<string,number>};
+  const hero = shareTextOnly===true ? "" : photo?.hero || "";
+  const version = createHash("sha256").update(JSON.stringify([
+    "share-png-v1", stored.theme, stored.palette, kind, (groom as {short?:string})?.short, (bride as {short?:string})?.short, order, city, date,
+    Array.isArray(events) ? events.map(e=>[e.title,e.date,e.main,e.venue]) : [],
+    hero, hero ? photo.focus?.[hero] ?? 50 : null,
+  ])).digest("hex").slice(0,16);
+  const query = new URLSearchParams();
+  if (kind) query.set("loai",kind);
+  query.set("v",version);
+  return `${origin}/t/${slug}/anh/?${query}`;
+}
 
 const page = (status: number, title: string, text: string) =>
   new Response(
@@ -54,7 +71,8 @@ export async function cardPage(request: Request, slug: string, { kind }: { kind?
     const body = renderDocument(entry.theme, kind ? { ...view, kind } : view, {
       assetBase: entry.assetBase, topic: stored.palette,
       url: preview ? "" : `${origin}/t/${slug}/${kind ? `${kind}/` : ""}`,
-      ogImage: preview ? "" : `${origin}/t/${slug}/anh/${kind ? `?loai=${kind}` : ""}`,
+      ogImage: preview ? "" : imageUrl(origin,slug,stored,kind,decorated.images),
+      ogPng: !preview,
     });
     // đếm lượt mở ẩn danh sau khi trả trang; lỗi (kể cả database chưa có hàm đếm) không được ảnh hưởng thiệp
     if (!preview && !kind) after(() => callGuestFunction("increment_invitation_view", { p_slug: slug }).catch(() => {}));

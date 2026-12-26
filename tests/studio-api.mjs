@@ -223,6 +223,7 @@ try {
     const privateResponse = await privateTab.goto(cardUrl,{waitUntil:'domcontentloaded'});
     assert.match(privateResponse.headers()['cache-control'],/private, no-store/);
     await privateTab.waitForFunction(()=>window.__sayhello?.backend);
+    assert.equal(await privateTab.locator('meta[property="og:image"],meta[name="twitter:image"]').count(),0);
     const requests=[];
     privateTab.on('request',r=>{if(r.method()==='POST') requests.push(r.url())});
     assert.equal((await save(true)).status(),200);
@@ -241,6 +242,17 @@ try {
     const liveData = JSON.parse((await publicCard.text()).match(/id="sh-data">([^<]+)<\/script>/)[1]);
     assert.equal(liveData.apiUrl,'/api/thiep');
     assert.ok(!liveData.simulate);
+    const notice = await guest.request.get(cardUrl+'bao-hy/');
+    assert.equal(notice.status(),200);
+    const noticeHtml=await notice.text();
+    const imagePath=noticeHtml.match(/<meta property="og:image" content="([^"]+)"/)[1].replaceAll('&amp;','&');
+    const imageQuery = new URL(imagePath).search;
+    assert.match(imageQuery,/^\?loai=bao-hy&v=[a-f0-9]{16}$/);
+    const noticePng=await guest.request.get(imageUrl+imageQuery);
+    assert.equal(noticePng.status(),200);
+    const dimensions=await sharp(await noticePng.body()).metadata();
+    assert.deepEqual([dimensions.width,dimensions.height],[1200,630]);
+    assert.ok((await noticePng.body()).equals(await (await guest.request.get(imageUrl+'?loai=bao-hy')).body()));
     assert.equal((await save(false)).status(),200);
     assert.equal((await guest.request.get(cardUrl)).status(),404);
     assert.equal((await save(true)).status(),200);
@@ -651,6 +663,21 @@ try {
     };
     const red=await upload('#ff0000','hero');
     const png=async()=> (await guest.request.get(page+'anh/')).body();
+    const metadata = async()=>{
+      const html=await (await guest.request.get(page+'?k=GuestExample')).text();
+      const value = key=>html.match(new RegExp('<meta (?:name|property)="'+key+'" content="([^"]*)"'))?.[1];
+      assert.equal(new URL(value('og:url')).pathname,'/t/anh-rieng/');
+      assert.equal(value('twitter:image'),value('og:image'));
+      assert.equal(value('og:image:type'),'image/png');
+      assert.equal(value('og:image:width'),'1200');
+      assert.equal(value('og:image:height'),'630');
+      assert.ok(value('og:image:alt')?.includes('Ảnh'));
+      const url=new URL(value('og:image'));
+      assert.equal(url.pathname,'/t/anh-rieng/anh/');
+      assert.match(url.search,/^\?v=[a-f0-9]{16}$/);
+      return url.search;
+    };
+    const redVersion=await metadata();
     const before=await png();
     const green=await upload('#00ff00','hero',draft);
     const blue=await upload('#0000ff','library',draft);
@@ -665,6 +692,7 @@ try {
       assert.equal((await guest.request.get(BASE+blue.url)).status(),404);
       const html=await (await guest.request.get(page)).text();
       assert.ok(html.includes(red.id) && !html.includes(blue.id));
+      assert.equal(await metadata(),redVersion);
       assert.ok(before.equals(await png()));
     };
     await verifyOld();
@@ -677,7 +705,10 @@ try {
     assert.equal((await guest.request.get(BASE+blue.url)).status(),200);
     assert.ok((await (await guest.request.get(page)).text()).includes(blue.id));
     assert.ok(!before.equals(await png()));
+    const blueVersion=await metadata();
+    assert.notEqual(blueVersion,redVersion);
     const blueCover=await png();
+    assert.ok(blueCover.equals(await (await guest.request.get(page+'anh/'+blueVersion)).body()));
     const remove=async rev=>owner.request.delete(photos,{headers:{...headers,'X-Studio-Revision':rev},data:{id:blue.id,slot:blue.slot}});
     assert.equal((await remove(revision)).status(),409);
     assert.equal((await remove(after.studioRevision)).status(),200);
@@ -758,6 +789,8 @@ try {
     assert.ok(blueCover.equals(await png()));
     await publishShare();
     assert.equal((await read()).content.shareTextOnly,true);
+    assert.notEqual(await metadata(),blueVersion);
+    assert.equal((await guest.request.get(page+'anh/'+blueVersion)).headers()['x-share-photo'],'0');
     assert.equal((await guest.request.get(page+'anh/')).headers()['x-share-photo'],'0');
     assert.equal((await guest.request.get(page+'anh/?kho=doc')).headers()['x-share-photo'],'1');
     assert.ok((await (await guest.request.get(page)).text()).includes(blue.id));
@@ -767,6 +800,7 @@ try {
     await studio.getByRole('button',{name:'Chỉ tải bản chữ',exact:true}).waitFor();
     await publishShare();
     assert.ok(blueCover.equals(await png()));
+    assert.equal(await metadata(),blueVersion);
     console.log('PASS persistent link image choice, separate guest photos and portrait export');
     await studio.close();
   });

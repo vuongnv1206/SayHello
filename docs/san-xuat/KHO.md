@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Đổi mã phiên bản trên URL ảnh chia sẻ khi đổi dữ liệu công khai, giữ URL thiệp và QR. Không dùng mã sửa thiệp, khóa lưu trữ, tài khoản hoặc tên người nhận trong mã phiên bản. Truy cập ảnh theo quyền hiện tại kể cả URL có mã cũ. Khi đổi cách dựng ảnh toàn hệ thống, cập nhật mốc định dạng trong `card-page.ts`.
+
 - Với ảnh chia sẻ, phân biệt lựa chọn tải xuống tạm thời với lựa chọn đã lưu cho đường dẫn. Áp dụng lựa chọn đã lưu lúc dựng PNG ngang, trước bước đọc ảnh từ kho. Kiểm thử cả hai chiều trên cùng URL và xác nhận bản dọc, ảnh thiệp không đổi.
 
 - Ảnh bão hòa màu có thể cần lớp sáng mạnh hơn ảnh xám cùng độ chói. Khi đổi lớp nền A Good Day, chạy `node --test packages/engine/test/photo-contrast.test.js` và `tests/studio-photo-contrast.spec.mjs` trên bản build. Kiểm tra theo vùng của khung ảnh thực. Với nền chuyển màu tuyến tính RGB đục, dùng biên trên và dưới của từng kênh để loại trường hợp chưa đủ chắc chắn trước khi cảnh báo.

@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.3 · Phiên bản ảnh chia sẻ](STUDIO.md) kiểm tra qua `tests/studio-api.mjs` trên PGlite và Chromium. Ảnh báo hỷ có đúng loại và kích thước, bản riêng tư không phát thẻ ảnh. Mã ảnh ổn định khi lưu lỗi, đổi khi thay ảnh hoặc chuyển bản chữ, phục hồi khi dùng lại ảnh cũ. Chưa xác minh thời gian làm mới trên ứng dụng thật. Bộ cũ `tests/couple-flow.mjs` dừng ở bước đối chiếu trang chủ với cả mẫu ẩn trước khi tới kiểm tra ảnh.
+
 - [7.3 · Ảnh đường dẫn](STUDIO.md) đã kiểm tra Chromium 390 px và PGlite với lựa chọn dùng bản chữ, lưu nháp, tải lại, xác nhận cập nhật và bật lại ảnh. Ảnh ngang công khai chỉ đổi sau khi lưu. Thiệp ảnh dọc và ảnh trong thiệp giữ nguyên. Chưa kiểm tra bộ nhớ đệm Zalo và Messenger thật.
 
 - [7.2 · Nền chuyển màu và ảnh bìa](STUDIO.md) đã thử cảnh báo chữ tối trên nền chuyển màu tối. Kiểm tra 140.608 màu RGB với lớp sáng dưới tên của A Good Day, đo điểm nền qua ảnh chụp Chromium trên A Good Day và Everafter ở 320, 390, 1440 px. Chưa xác minh thiết bị thật hoặc mọi vị trí chữ trên ảnh.

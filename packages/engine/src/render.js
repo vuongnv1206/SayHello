@@ -166,7 +166,9 @@ export function renderDocument(theme, invite, opts = {}) {
 <meta property="og:title" content="${(head ? head.og : 'Thiệp cưới ') + names.pair}">
 <meta property="og:description" content="${desc}">
 ${url ? html`<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">` : ''}
-${ogImage ? html`<meta property="og:image" content="${ogImage}"><meta name="twitter:card" content="summary_large_image">` : ''}
+${ogImage ? html`<meta property="og:image" content="${ogImage}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="${title}"><meta name="twitter:image" content="${ogImage}"><meta name="twitter:image:alt" content="${title}">` : ''}
+${ogImage && opts.ogPng ? html`<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}
 <meta name="theme-color" content="${themeColor}">
 ${themeFont || extraFont ? html`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>` : ''}
 ${themeFont ? html`<link rel="preload" as="style" href="${themeFont}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${themeFont}"></noscript>` : ''}
