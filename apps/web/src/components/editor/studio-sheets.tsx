@@ -315,7 +315,10 @@ function missingEventFields(theme: string, events: EventForm[]) {
   return fields;
 }
 
+import { PublishReview } from "./publish-review";
+
 export type StudioSheetsProps = {
+  reviewPayload: import("./live-preview").LivePreviewPayload;
   sections: SceneEntry[];
   onSelectSection: (entry: SceneEntry) => void;
   calendarParts?: string[];
@@ -412,7 +415,7 @@ export type StudioSheetsProps = {
 export function StudioSheets({
   quickFields,
   sections, onSelectSection,
-  calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
+  reviewPayload, calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
   sheet,
   onClose,
   onOpenSheet,
@@ -853,6 +856,7 @@ export function StudioSheets({
                   </button>
                 ))}
               </div>
+              {!missingFields(groom, bride, theme, events).size && <PublishReview payload={reviewPayload} placements={placements} />}
               <div>
                 <label htmlFor="st-slug" className={studioLabel}>Đường dẫn gửi khách</label>
                 <div className="flex items-center overflow-hidden rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] transition-colors focus-within:border-[var(--studio-ink)]">

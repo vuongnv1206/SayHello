@@ -1,0 +1,136 @@
+import { useEffect, useState } from "react";
+import type { LivePreviewPayload } from "./live-preview";
+import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
+import { listDraftPhotos } from "./photos/draft-photos";
+import { framedBlob } from "./photos/frame-blob";
+
+const widths = [320, 390, 1440];
+const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trước khi gửi.";
+
+function inspect(doc: Document, issues: Set<string>, width: number, fields: string[]) {
+  const win = doc.defaultView!;
+  const seen = new Set<string>();
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  const range = doc.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const value = node.textContent?.trim();
+    const el = node.parentElement;
+    if (!value || !el || el.closest("script,style,svg,template,noscript,[hidden],[aria-hidden=true]")) continue;
+    const field = fields.find(text => text.length >= 2 && value.includes(text));
+    if (!field || seen.has(field)) continue;
+    range.selectNodeContents(node);
+    const bounds = range.getBoundingClientRect();
+    if (!bounds.width || !bounds.height || win.getComputedStyle(el).visibility === "hidden") continue;
+    // Only flag definite clipping, not intentional carousels, scroll areas or entrance transforms.
+    let clipped = bounds.width > width + 2;
+    for (let parent: HTMLElement | null = el; parent && parent !== doc.body; parent = parent.parentElement) {
+      const css = win.getComputedStyle(parent);
+      if (css.transform !== "none" || /auto|scroll/.test(css.overflowX)) {
+        clipped = false;
+        break;
+      }
+      if (!/hidden|clip/.test(css.overflowX) || parent.clientWidth === 0) continue;
+      const box = parent.getBoundingClientRect();
+      if (bounds.left < box.left - 2 || bounds.right > box.right + 2) clipped = true;
+    }
+    if (clipped) {
+      seen.add(field);
+      const label = field.length > 28 ? field.slice(0, 28) + "…" : field;
+      issues.add("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + (width < 500 ? "điện thoại." : "máy tính."));
+    }
+  }
+}
+
+async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | undefined, signal: AbortSignal) {
+  const photos = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(true), placements).filter(photo => !photo.hidden);
+  signal.throwIfAborted();
+  const response = await fetch("/api/xem-thu/", {
+    method: "POST", signal, headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...p, guestPreview: true, draftRoles: photos.map(photo => photo.role?.[0] || "a").join(""),
+      draftNotes: photos.map(photo => photo.note || ""),
+      draftFocus: photos.map(photo => photo.focus === 20 ? "t" : photo.focus === 80 ? "b" : "c").join("") }),
+  });
+  if (!response.ok) return [(await response.json()).error || unavailable];
+  const source = await response.text();
+  signal.throwIfAborted();
+  // Parse inertly so neither a second soundtrack nor external embeds can start.
+  const root = document.implementation.createHTMLDocument("");
+  root.documentElement.innerHTML = source;
+  root.documentElement.classList.add("sh-open");
+  const data = JSON.parse(root.querySelector("#sh-data")?.textContent || "{}");
+  const issues = new Set<string>();
+  if (data.slug?.startsWith("demo-") || !data.simulate) issues.add("Hãy kiểm tra lại dữ liệu mẫu trước khi gửi.");
+  if (data.accepting && !root.querySelector('form[data-sh="rsvp"]')) issues.add("Đang nhận xác nhận tham dự nhưng chưa thấy biểu mẫu trên thiệp.");
+  root.querySelectorAll("script,iframe,video,audio,source,object,embed,link:not([rel=stylesheet])").forEach(el => el.remove());
+  const frame = document.createElement("iframe");
+  frame.setAttribute("sandbox", "allow-same-origin");
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.style.cssText = "position:fixed;top:0;left:-5000px;height:844px;border:0;visibility:hidden;pointer-events:none";
+  const urls = new Map<number, string>();
+  try {
+    for (const img of root.querySelectorAll("img")) {
+      const path = img.getAttribute("src") || "";
+      const match = /^\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\/$/.exec(path);
+      img.removeAttribute("srcset");
+      if (match) {
+        const i = Number(match[1]);
+        if (!urls.has(i)) {
+          const blob = await framedBlob(photos[i]);
+          signal.throwIfAborted();
+          urls.set(i, URL.createObjectURL(blob));
+        }
+        img.src = urls.get(i)!;
+      } else if (!path.startsWith("/api/thiep/")) {
+        img.removeAttribute("src");
+        continue;
+      }
+      img.loading = "eager";
+    }
+    const loaded = new Promise<void>(resolve => { frame.onload = () => resolve(); });
+    frame.width = String(widths[0]);
+    frame.srcdoc = "<!doctype html>" + root.documentElement.outerHTML;
+    document.body.append(frame);
+    await Promise.race([loaded, new Promise<void>(resolve => signal.addEventListener("abort", () => resolve(), {once:true}))]);
+    signal.throwIfAborted();
+    const doc = frame.contentDocument!;
+    if (!doc.body || !doc.body.children.length) return [unavailable];
+    if ([...doc.images].some(img => img.hasAttribute("src") && img.complete && !img.naturalWidth)) {
+      issues.add("Có ảnh chưa tải được. Hãy kiểm tra lại trong mục Ảnh.");
+    }
+    const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])].filter(Boolean);
+    for (const width of widths) {
+      frame.width = String(width);
+      void frame.offsetWidth;
+      await doc.fonts.ready;
+      signal.throwIfAborted();
+      inspect(doc, issues, width, fields);
+    }
+    return [...issues];
+  } finally {
+    frame.remove();
+    urls.forEach(url => URL.revokeObjectURL(url));
+  }
+}
+
+export function PublishReview({ payload, placements }: { payload: LivePreviewPayload; placements?: PhotoPlacement[] }) {
+  const [notes, setNotes] = useState<string[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      const deadline = setTimeout(() => {
+        controller.abort();
+        setNotes([unavailable]);
+      }, 12000);
+      review(payload, placements, controller.signal)
+        .then(result => { if (!controller.signal.aborted) setNotes(result); })
+        .catch(() => { if (!controller.signal.aborted) setNotes([unavailable]); })
+        .finally(() => clearTimeout(deadline));
+      controller.signal.addEventListener("abort", () => clearTimeout(deadline), {once:true});
+    }, 300);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [payload, placements]);
+  return notes.length ? <ul role="status" className="space-y-1 text-sm text-[var(--studio-ink)]">
+    {notes.map(note => <li key={note}>{note}</li>)}
+  </ul> : null;
+}

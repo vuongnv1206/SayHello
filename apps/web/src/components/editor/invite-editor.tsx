@@ -350,6 +350,7 @@ export function InviteEditor({
       )}
 
       <StudioSheets
+        reviewPayload={s.previewPayload}
         coverFrame={coverFrame}
         sections={sections}
         onSelectSection={(entry) => {

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi đo tràn chữ trước khi gửi, lấy bản khách và đo vùng chữ bằng Range theo từng khổ trong iframe riêng. Bỏ qua vùng cuộn và biến đổi hình học để giảm báo nhầm. Tắt script và nhúng media trong bản đo, dọn iframe và thu hồi URL blob khi đóng. Kiểm tra tĩnh không thay thế việc xem chuyển động thật.
+
 - Khi chia sẻ bản nháp sang thiết bị khác, URL blob trên máy tạo không dùng được. Dựng bản xem trên máy chủ, bỏ dữ liệu tài khoản mừng cưới trước khi render, tải từng tệp theo phiên bản rồi mới chuyển link sang bản đủ tệp. Kiểm tra cả URL ảnh sau thu hồi và trường hợp cập nhật dở trong `tests/studio-api.mjs`.
 
 - **Mời đích danh** · Chuẩn hóa chữ Unicode trước khi tạo link và đọc tên từ link, bỏ ký tự điều khiển hướng văn bản. Không cắt đôi emoji. Dùng `textContent` cho tên trên thiệp. Ưu tiên vị trí đầu trên bìa và đầu thân thiệp, giữ lời gọi mặc định về sau. Kiểm tra tên có dấu, dấu & và #, sửa ô RSVP và chuyển về link chung. Không dùng tên trong link làm mã xác thực.
