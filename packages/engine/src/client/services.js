@@ -27,13 +27,18 @@ export function bindServices(root, ctx) {
     const msg = form.querySelector('.sh-msg'), btn = form.querySelector('[type=submit]');
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (form.classList.contains('is-closed') || !form.reportValidity()) return;
+      if (btn?.disabled || form.classList.contains('is-closed') || !form.reportValidity()) return;
       const payload = build(new FormData(form));
       btn && (btn.disabled = true);
       if (msg) msg.textContent = say('sending');
       try {
         await backend.send(payload);
-        if (msg) msg.textContent = done(payload);
+        const feedback = done(payload);
+        if (msg) msg.textContent = feedback;
+        // Reuse the confirmed name without overwriting a guest's correction.
+        root.querySelectorAll('form[data-sh] input[data-guest-value]').forEach(input => {
+          if (!input.value.trim()) input.value = payload.name;
+        });
         form.classList.add('is-sent');
         ctx.emit(payload.type === 'rsvp' ? 'rsvp' : 'wish', payload);
       } catch (error) {
@@ -46,19 +51,35 @@ export function bindServices(root, ctx) {
   }
 
   root.querySelectorAll('form[data-sh=rsvp]').forEach(form => {
-    const attend = () => (form.elements.attend?.value || 'Có') === 'Có';
-    const sync = () => form.querySelectorAll('[data-when-attend]').forEach(el => { el.hidden = !attend(); });
+    const attend = () => form.elements.attend?.value === 'Có';
+    const events = [...form.querySelectorAll('input[name=ev]')];
+    const sync = () => {
+      form.querySelectorAll('[data-when-attend]').forEach(el => { el.hidden = !attend(); });
+      const choices = events.filter(input => !input.closest('label[hidden]'));
+      events.forEach(input => input.setCustomValidity(''));
+      if (attend() && choices.length && !choices.some(input => input.checked)) {
+        choices[0].setCustomValidity('Vui lòng chọn ít nhất một buổi lễ.');
+      }
+    };
     form.addEventListener('change', sync); sync();
     bindForm(form, fd => {
       const evs = attend() ? fd.getAll('ev').map(i => ctx.data.events[+i]).filter(Boolean) : [];
-      const out = { type: 'rsvp', name: String(fd.get('name') || '').trim(), attend: fd.get('attend') || 'Có', guests: fd.get('guests') || '1', side: fd.get('side') || '', gid: guestId(), events: evs.join('; '), note: String(fd.get('note') || '').trim() };
-      const wish = String(fd.get('wish') || '').trim();
-      if (wish) out.wish = wish;
+      const out = { type: 'rsvp', name: String(fd.get('name') || '').trim(), attend: fd.get('attend'), guests: attend() ? fd.get('guests') || '1' : '0', side: attend() ? fd.get('side') || '' : '', gid: guestId(), events: evs.join('; '), note: String(fd.get('note') || '').trim() };
       return out;
     }, x => say(x.attend === 'Có' ? 'thanksYes' : 'thanksNo', { name: x.name }));
   });
 
   root.querySelectorAll('form[data-sh=wish]').forEach(form => {
+    const consent = form.querySelector('.sh-consent');
+    const message = form.elements.message;
+    if (consent && message) {
+      const sync = () => {
+        consent.hidden = !message.value.trim();
+        if (consent.hidden) form.elements.consent.checked = false;
+      };
+      message.addEventListener('input', sync);
+      sync();
+    }
     bindForm(
       form,
       fd => ({
@@ -70,6 +91,7 @@ export function bindServices(root, ctx) {
       x => {
         form.elements.message.value = '';
         form.reset();
+        if (consent) consent.hidden = true;
         if (ctx.data.apiUrl || ctx.data.simulate) {
           return x.consent ? 'Đã gửi lời chúc. Lời chúc sẽ hiện sau khi được duyệt.' : 'Đã gửi lời chúc riêng đến cặp đôi.';
         }

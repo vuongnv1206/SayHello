@@ -137,6 +137,7 @@ export async function runTier4Journeys({ browser, webUrl, shotsDir, record }) {
             assert.equal(await rsvp.evaluate(f => f.checkValidity()), false, `Journey ${theme.id}: empty RSVP must fail validity`);
 
             await rsvp.locator('input[name="name"]').fill('Khách Quý');
+            await rsvp.locator('label:has([name=attend][value="Có"])').click();
             await rsvp.locator('[type="submit"]').click();
             await page.waitForFunction(
               () => /Cảm ơn/.test(document.querySelector('form[data-sh="rsvp"] .sh-msg')?.textContent || ''),

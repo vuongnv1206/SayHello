@@ -6,7 +6,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ. Bài cũ `tests/couple-flow.mjs` dừng trước bước kiểm duyệt khi chờ nút VIP trong bộ lọc Phân hạng chất lượng. Tiếp tục [6.2](STUDIO.md) với tương tác từng bước và hiệu ứng.
+- Đợt 6.2 · Đã tách lời chúc khỏi RSVP trên 63 mẫu mời cưới, kiểm tra HTML trong `tests/studio-guestbook.spec.mjs`. Kiểm tra chọn hai buổi, bỏ chọn hết, chọn lại, đổi sang cáo lỗi, tên điền sang lời chúc và xóa đồng ý bằng `tests/studio-api.mjs` trên Phong Thư. `tests/guest-api.mjs` kiểm tra nhánh tham dự trên Giờ Lành. Tiếp tục hiệu ứng theo case.
+
+- Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ. Bài cũ `tests/couple-flow.mjs` dừng trước bước kiểm duyệt khi chờ nút VIP trong bộ lọc Phân hạng chất lượng.
 
 - Đợt 6.1 · `tests/gift-fold.spec.mjs` xác nhận 63 mẫu mời cưới có QR trong hộp đóng và có nút chép số. Tin Hỷ không chứa tài khoản. Chromium 320/390/1440 bấm mở và tải ảnh đúng từng byte trên Đầm Sen v2, Sơn Mài VIP, Dạ Yến, Phong Thư và Stitch. Thử thêm lỗi ảnh và lỗi tải trên Phong Thư 390 px. Dùng ảnh QR tổng hợp, chặn truy cập dịch vụ bên ngoài.
 

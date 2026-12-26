@@ -292,6 +292,7 @@ try {
     await page.evaluate(() => window.__sayhello.open());
     const rsvp = page.locator('.sh-scene form[data-sh="rsvp"]').first();
     await rsvp.locator('[name="name"]').fill('Cô Hoa');
+    await rsvp.locator('label:has([name=attend][value="Có"])').click();
     await rsvp.locator('[type="submit"]').click();
     await rsvp.and(page.locator('.is-sent')).waitFor();
     assert.equal((await rows("select count(*)::int as n from public.rsvps r join public.invitations i on i.id = r.invitation_id where i.slug = 'nhat-minh-thanh-truc' and r.name = 'Cô Hoa'"))[0].n, 1);
@@ -484,6 +485,7 @@ try {
 
     const early = stale.locator('.sh-scene form[data-sh="rsvp"]').first();
     await early.locator('[name="name"]').fill('Khách muộn');
+    await early.locator('label:has([name=attend][value="Có"])').click();
     await early.locator('[type="submit"]').click();
     await early.locator('.sh-closed').waitFor();
     assert.equal(await early.locator('[type="submit"]').isVisible(), false);

@@ -16,8 +16,8 @@ function noteField(label, placeholder) {
 const isClosed = ctx => ctx.data?.accepting === false;
 const closedNote = ctx => (isClosed(ctx) ? html`<p class="sh-closed" role="status">${ctx.say('closed')}</p>` : '');
 
-// note/wish: false để bỏ ô ghi chú, ô lời chúc (mẫu có chỗ viết lời chúc riêng, form gọn còn ≤ 3 ô chính)
-export function rsvpForm(ctx, { yes, no, submit, eventLabel, cls = '', maxGuests, sides, note = true, wish = true, noteLabel, notePlaceholder } = {}) {
+// RSVP and wishes are submitted independently. Older themes may still pass wish:false.
+export function rsvpForm(ctx, { yes, no, submit, eventLabel, cls = '', maxGuests, sides, note = true, noteLabel, notePlaceholder } = {}) {
   const { say, data: d, events } = ctx, r = d.rsvp || {};
   const max = maxGuests || r.maxGuests || 5;
   const sideList = sides || r.sides || ['Khách nhà trai', 'Khách nhà gái'];
@@ -26,19 +26,18 @@ export function rsvpForm(ctx, { yes, no, submit, eventLabel, cls = '', maxGuests
     ${closedNote(ctx)}
     <label class="sh-field"><span>${say('namePh')}</span><input name="name" required maxlength="60" autocomplete="name" data-guest-value></label>
     <fieldset class="sh-choice"><legend class="sh-sr">${say('submitRsvp')}</legend>
-      <label><input type="radio" name="attend" value="Có" checked><span>${yes || say('attendYes')}</span></label>
-      <label><input type="radio" name="attend" value="Không"><span>${no || say('attendNo')}</span></label>
+      <label><input type="radio" name="attend" value="Có" required><span>${yes || say('attendYes')}</span></label>
+      <label><input type="radio" name="attend" value="Không" required><span>${no || say('attendNo')}</span></label>
     </fieldset>
     <div class="sh-row" data-when-attend>
       <label class="sh-field"><span>Số người</span><select name="guests">${Array.from({ length: max }, (_, i) => html`<option value="${i + 1}">${i + 1} người${i + 1 === max ? ' trở lên' : ''}</option>`)}</select></label>
-      <label class="sh-field"><span>${say('sideLabel')}</span><select name="side">${sideList.map(s => html`<option>${s}</option>`)}</select></label>
+      <label class="sh-field"><span>${say('sideLabel')}</span><select name="side"><option value="">Không chọn</option>${sideList.map(s => html`<option>${s}</option>`)}</select></label>
     </div>
     ${events.length > 1 && r.pickEvents !== false ? html`
     <fieldset class="sh-pick" data-when-attend><legend>${say('pickEvents')}</legend>
       ${events.map((e, i) => html`<label data-ev="${i}"><input type="checkbox" name="ev" value="${i}" checked><span>${eventLabel ? eventLabel(e) : e.title}</span></label>`)}
     </fieldset>` : ''}
     ${r.note !== false && note ? noteField(noteLabel, notePlaceholder) : ''}
-    ${wish ? html`<label class="sh-field"><span>Lời chúc (không bắt buộc)</span><textarea name="wish" maxlength="500" rows="2" placeholder="${say('wishPh')}"></textarea></label>` : ''}
     <button class="sh-btn" type="submit">${submit || say('submitRsvp')}</button>
     <p class="sh-msg" role="status" aria-live="polite"></p>
   </form>`;

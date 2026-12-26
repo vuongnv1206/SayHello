@@ -102,6 +102,7 @@ try {
     await page.locator('.sh-wishes .sh-wish', { hasText: 'Mừng ngày vui!' }).first().waitFor({ state: 'attached' });
     const form = page.locator('.sh-scene form[data-sh="rsvp"]').first();
     await form.locator('[name="name"]').fill('Cô Hoa');
+    await form.locator('label:has([name=attend][value="Có"])').click();
     await form.locator('[type="submit"]').click();
     await form.and(page.locator('.is-sent')).waitFor();
     assert.equal((await rows("select count(*)::int as n from public.rsvps where name = 'Cô Hoa'"))[0].n, 1);

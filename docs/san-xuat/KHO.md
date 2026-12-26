@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **RSVP** · Bấm nhãn bao trọn câu trả lời trong kiểm thử trình duyệt. Mỗi mẫu có thể đặt chữ hoặc ô chọn trong suốt ở lớp trên. Khi đổi sang cáo lỗi, ẩn các trường tham dự và loại giá trị khỏi dữ liệu gửi. Không xóa lựa chọn trước đó trên màn hình để khách có thể đổi lại.
+
 - **Kiểm duyệt lời chúc** · Tách quyền đồng ý của người gửi khỏi quyết định duyệt của chủ thiệp. Kiểm tra tại DB cả khi ghi, duyệt và đọc. Khi trùng tên và nội dung, không dùng lần gửi lại để công khai tin từng gửi riêng. Trang khách chờ dữ liệu công khai từ máy chủ. Chỉ demo cục bộ mới tự chèn lời vừa gửi.
 
 - **Hộp mừng cưới** · Dùng `details` đóng mặc định, đặt `img[data-sh=qr]` ngoài summary. Runtime thêm nút tải sau ảnh, lấy đúng URL đang hiển thị để giữ lời nhắn cá nhân hóa. Khi máy chủ ảnh không cho tải chéo nguồn, giữ liên kết mở ảnh. Đặt nút chép số ngoài vùng có thể bị ẩn do ảnh lỗi. Mẫu báo hỷ phải loại dữ liệu ngay từ khi tạo ngữ cảnh.

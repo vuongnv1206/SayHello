@@ -301,6 +301,7 @@ try {
             await instantScrollTo(rsvpForm);
             const rsvpName = await rsvpForm.locator('input[name="name"]').inputValue();
             if (rsvpName !== GUEST) errors.push(`ô tên RSVP là "${rsvpName}" != "${GUEST}"`);
+            await rsvpForm.locator('label:has([name=attend][value="Có"])').click();
             await rsvpForm.locator('[type="submit"]').click({ timeout: 5000 });
             await page.waitForFunction(
               sel => /Cảm ơn/.test(document.querySelector(sel)?.textContent || ''),

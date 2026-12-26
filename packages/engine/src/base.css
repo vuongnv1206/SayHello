@@ -371,6 +371,9 @@ details a.sh-qr-save[hidden], img[data-sh=qr][hidden] { display:none !important;
 @media(max-width:365px) {
  :is(.theme-gio-lanh,.theme-phong-thu,.theme-mam-qua) .sh-row { grid-template-columns:minmax(0,1fr); }
 }
+.sh-form .sh-consent[hidden],
+.sh-form[data-sh=rsvp]:not(:has([name=attend]:checked)) > .sh-more,
+.sh-form[data-sh=rsvp]:not(:has([name=attend]:checked)) > .sh-field:has([name=note]),
 .sh-form [data-when-attend][hidden] { display:none !important; }
 .sk-transfer {margin:16px auto 0;max-width:100%;text-align:center}
 .sk-transfer summary {cursor:pointer;padding:12px 0;text-decoration:underline;text-underline-offset:4px}

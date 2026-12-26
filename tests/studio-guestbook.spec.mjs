@@ -19,6 +19,10 @@ const failures = [];
 for (const theme of ids) {
   const enabled = await (await preview({theme,guestbook:true})).text();
   const disabled = await (await preview({theme})).text();
+  if (theme !== "tin-hy") {
+    assert.match(enabled,/name="attend" value="Có" required/,theme);
+    assert.doesNotMatch(enabled,/name="attend"[^>]*checked|name="wish"/,theme);
+  }
   if (!enabled.includes('name="consent"') || disabled.includes('name="consent"')) failures.push(theme);
 }
 assert.deepEqual(failures,[]);
