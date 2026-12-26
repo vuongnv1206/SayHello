@@ -178,7 +178,7 @@ git rev-list --left-right --count HEAD...origin/main
 | 5 | T01 | [A Good Day](https://saranghada.com/th/templates/a-good-day/sample/) | ✓ | ✓ | ✓ | ✓ | ~ | — | Ảnh sáng, nét chữ viết tay, cuối có lưới hai cột | [A Good Day](../packages/themes/a-good-day/README.md) · chờ thử máy thật |
 | 5 | T03 | [Always Us](https://saranghada.com/th/templates/always-us/sample/) | ✓ | ✓ | ✓ | ✓ | ~ | — | Mở hai ảnh 3,1 giây, Judson và Inter, lịch trình riêng, kết mờ sáng | [Always Us](../packages/themes/alwaysus/README.md) · chờ thử máy thật |
 | 5 | T11 | [eCard Botanical](https://ecard.in.th/botanical) | ✓ | ✓ | ✓ | ✓ | ~ | — | Vòm lá, Great Vibes và Anuphan, ba thẻ điều hướng, lịch trình và lưới ảnh vuông | [eCard Botanical](../packages/themes/ecardgarden/README.md) · chờ thử máy thật |
-| 5 | T12 | [eCard Demo](https://ecard.in.th/demo) | ✓ | ✓ | ✓ | ✓ | ~ | — | Ảnh nền phủ đầu, chữ trắng, thanh điều hướng dưới | [eCard Demo](../packages/themes/everafter/README.md) · chờ thử máy thật |
+| 5 | T12 | [eCard Demo](https://ecard.in.th/demo) | ✓ | ✓ | ✓ | ✓ | ~ | — | Kính mờ, chữ Great Vibes, lịch trình, ảnh ghép, thanh dưới trên điện thoại | [eCard Demo](../packages/themes/everafter/README.md) · chờ thử máy thật |
 
 ### Tương tác được chọn riêng
 

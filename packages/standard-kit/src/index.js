@@ -252,12 +252,22 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
+  if(theme.id==='everafter'){
+    sample.images={...sample.images,bride:beach('bride'),groom:beach('groom'),venue:still('table'),
+      album:[still('garden-couple'),still('gate'),still('street'),still('tea'),sun(2),sun(6),sun(7),sun(8)]};
+    sample.program='09:00 | Lễ gia tiên\n10:00 | Gặp mặt hai gia đình\n11:00 | Đón khách\n11:30 | Khai tiệc';
+    sample.dressColors=['#f2c5c6','#f7e7ca','#ebc7be','#fadade'];
+    sample.dressCode='Mời bạn chọn những gam màu dịu nhẹ cho ngày chung vui.';
+  }
   if(theme.id==='ecardgarden'){
     sample.images={...sample.images,bride:beach('bride'),groom:beach('groom'),
       album:[still('hero'),still('gate'),still('tea'),still('street'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
     sample.program='09:00 | Lễ gia tiên\n10:00 | Gặp mặt hai gia đình\n11:00 | Đón khách\n11:30 | Khai tiệc\n12:00 | Nâng ly\n13:00 | Chụp ảnh lưu niệm';
     sample.dressColors=['#788697','#acc9da','#96bc93','#338557','#305251'];
     sample.dressCode='Nếu thích, bạn có thể chọn một trong những màu dưới đây.';
+  }
+  if(['ecardgarden','everafter'].includes(theme.id)){
+    Object.assign(sample.images,{storyPhoto:beach('dinner'),storyPhoto2:beach('sail'),storyPhoto3:beach('hero'),storyPhoto4:beach('walk')});
   }
   if(theme.id==='omniweb')sample.images={...sample.images,bride:still('bride'),groom:still('groom')};
   if(['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'].includes(theme.id)){

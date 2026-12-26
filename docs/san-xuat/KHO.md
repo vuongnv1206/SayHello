@@ -74,7 +74,7 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 
 ## Mở thiệp và tương tác
 
-- [eCard Botanical](../../packages/themes/ecardgarden/README.md) · Với thiệp dài có các thẻ dẫn nhanh, tạo mục lục từ những phần thực sự xuất hiện. Khi cuộn hai chiều, cho nội dung hiện dần lúc vào khung, bỏ chuyển tiếp khi đặt lại trạng thái chờ ngoài khung. Giữ nội dung đang có tiêu điểm đọc được.
+- [eCard Botanical](../../packages/themes/ecardgarden/README.md) · Với thiệp dài có các thẻ dẫn nhanh, tạo mục lục từ những phần thực sự xuất hiện. Đo vị trí trước biến đổi để thẻ đang phóng hoặc trượt không tự đổi ngưỡng kích hoạt. Botanical chạy lại khi cuộn ngược, [Ever After](../../packages/themes/everafter/README.md) chỉ chạy một lần. Giữ nội dung đang có tiêu điểm đọc được.
 
 - [Always Us](../../packages/themes/alwaysus/README.md) · Khi hai ảnh chuyển tiếp theo cùng một nhịp, đợi cả hai tải hoặc lỗi rồi mới chạy đồng hồ chung. Giới hạn chờ 4 giây, loại khung lỗi, giữ Bỏ qua từ đầu và hủy bộ hẹn giờ khi mở. Chỉ dùng khi có ảnh phù hợp cho chuyển động cận cảnh.
 

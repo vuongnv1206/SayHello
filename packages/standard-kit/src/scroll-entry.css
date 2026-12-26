@@ -1,0 +1,12 @@
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .entry-start:not(.entry-in):not(:focus-within){
+    opacity:0;transform:var(--entry-from,translate3d(0,100px,0));pointer-events:none;
+  }
+  html:not([data-motion=lite],[data-fx=off]) .entry-live{
+    transition-property:transform,opacity;
+    transition-duration:var(--entry-time,.9s);
+    transition-timing-function:cubic-bezier(.215,.61,.355,1);
+    transition-delay:0s;
+  }
+  html:not([data-motion=lite],[data-fx=off]) .entry-live.entry-in{transition-delay:var(--entry-delay,0s)}
+}

@@ -5,6 +5,20 @@ import {photoStrip,mountPhotoStrip} from './photo-strip.js';
 import {photographs as pictures} from './paper-invitation.js';
 export {pictures};
 
+// Optional photos are independent of the album. Never use img()'s cyclic fallback.
+export function storyPhotos(c){
+  const {hero,thanks}=pictures(c);
+  const used=new Set([hero,thanks,...c.album]);
+  for(const key of ['bride','groom','venue'])if(c.data.images?.[key])used.add(c.img(key));
+  return c.story.map((_,i)=>{
+    const slot=i?'storyPhoto'+(i+1):'storyPhoto';
+    const src=c.data.images?.[slot]&&c.img(slot);
+    if(!src||used.has(src))return '';
+    used.add(src);
+    return html`<img loading="lazy" src="${src}" alt="">`;
+  });
+}
+
 export function portraits(c,seam,cls){
   const {hero,thanks}=pictures(c);
   const seen=new Set([hero,thanks,...c.album]);

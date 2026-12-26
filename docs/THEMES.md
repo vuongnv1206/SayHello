@@ -74,6 +74,8 @@ Lập danh sách bìa, lời mời, hai gia đình, đôi cưới, câu chuyện
 
 ## 3. Kiểm chứng và bàn giao
 
+Với từng phần có chuyển động trên nguồn, đối chiếu riêng ở 320, 390 và 1440 px. Đọc cả CSS ghi đè theo breakpoint và giá trị thực thi trong trình duyệt. Ghi trạng thái trước khi vào khung, giữa chuyển động, sau khi ổn định và khi cuộn ngược. So điểm kích hoạt, hướng, quãng đường, tỷ lệ, thời lượng, độ trễ giữa các thẻ và việc chạy lại. Trên web thử cả hover của thẻ, biểu tượng và lớp trang trí. Trên di động thử chạm và cuộn. Ghi rõ phần chưa đo trong README. Ảnh tĩnh cuối cảnh và kết quả kiểm tra bố cục chưa đủ để xác nhận chuyển động.
+
 Làm theo [AGENTS](../AGENTS.md) và [kiểm bản Việt](san-xuat/NGHIEM-THU.md). Đồng bộ trước khi thử. Dùng `node scripts/tools/theme-review.mjs --capture test-results/review <id>` để soi nhanh ảnh bố cục; kiểm cơ chế/chuyển động theo bước 4 ở trên. Thử bỏ màu, bìa và `fx`, thay ảnh thường. Khác biệt do dấu, tên dài hoặc nhiều lễ cần lý do. Thiếu đặc điểm bắt buộc hoặc bằng chứng thì chưa đạt.
 
 Thử từ trình tạo tới trang khách, A → B → A, lưu rồi mở lại. Kiểm tra ảnh, thứ tự, màu, tên, giờ, vị trí, phân quyền và dữ liệu riêng. Dùng môi trường thử cô lập cho các luồng ghi. Tách kết quả kỹ thuật, mỹ thuật và thiết bị thật. Cập nhật README tại chỗ và dẫn liên kết từ [STATUS](STATUS.md). Xin duyệt riêng các đề xuất nâng cấp thiết kế.

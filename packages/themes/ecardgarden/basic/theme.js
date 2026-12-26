@@ -1,5 +1,6 @@
+import {scrollEntry} from '../../../standard-kit/src/scroll-entry.js';
 import {html,countdown,br,parts} from '@sayhello/engine';
-import {seasonTheme,pictures,portraits,weddingDate} from '../../../standard-kit/src/season-scenes.js';
+import {seasonTheme,pictures,storyPhotos,portraits,weddingDate} from '../../../standard-kit/src/season-scenes.js';
 
 function branch(){
   return html`<svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true">
@@ -80,24 +81,14 @@ function mount(el,c){
   document.addEventListener('click',e=>{if(!menu.contains(e.target))close()});
   nav.onkeydown=e=>{if(e.key==='Escape'){close();menu.focus()}};
   nav.onfocusout=e=>{if(!nav.contains(e.relatedTarget))close()};
-  const nodes=document.querySelectorAll('.eg-trio a,.sh-scene h2,.eg-portrait,#chuyen article,#lich-trinh li,.eg-gallery figure,.ss-events,.sh-form,.ss-end');
-  let observer;
-  function sync(){
-    observer?.disconnect();
-    nodes.forEach(n=>n.classList.remove('eg-wait'));
-    if(c.reduced||c.effectsOff||!window.IntersectionObserver)return;
-    observer=new IntersectionObserver(entries=>{
-      for(const entry of entries)entry.target.classList.toggle('eg-wait',!entry.isIntersecting);
-    },{rootMargin:'-60px 0px'});
-    nodes.forEach(n=>observer.observe(n));
-  }
-  c.on('motion',sync);c.on('effects',sync);sync();
+  scrollEntry(c,'.eg-trio a,.sh-scene h2,.eg-portrait,#chuyen article,#lich-trinh li,.eg-gallery figure,.ss-events article,#luu-y>div,#luu-y i,.sh-form,.ss-end');
+
 }
 function agenda(c){
   return html`${sprig()}<h2>Schedule</h2><p>${weddingDate(c)} · ${c.main?.venue}</p>
     <ol>${c.data.program.split('\n').filter(line=>line.trim()).map(line=>{
       const [time,title,...rest]=line.split('|').map(v=>v.trim());
-      return html`<li><time>${time}</time><strong>${title||''}</strong>${rest.join(' · ')}</li>`;
+      return html`<li><span class="eg-clock" aria-hidden="true"></span><time>${time}</time><strong>${title||''}</strong>${rest.join(' · ')}</li>`;
     })}</ol>`;
 }
 function gallery(c){
@@ -111,7 +102,10 @@ export default seasonTheme({
   colors:['#f6f2e8','#537053','#304331'],mark:sprig,hero,autoReveal:false,
   sections:s=>[
     {...s.invite,mount},{id:'doi-minh',label:'Đôi uyên ương',render:c=>portraits(c,sprig,'eg')},
-    {...s.story,render:c=>html`${sprig()}<h2>Our Love Story</h2>${c.story.map(item=>html`<article><time>${item.date}</time><h3>${item.title}</h3><p>${br(item.text)}</p></article>`)}`},
+    {...s.story,render:c=>{
+      const photos=storyPhotos(c);
+      return html`${sprig()}<h2>Our Love Story</h2>${c.story.map((item,i)=>html`<article><time>${item.date}</time><h3>${item.title}</h3>${photos[i]}<p>${br(item.text)}</p></article>`)}`;
+    }},
     {...s.day,render:c=>s.day.render({...c,has:key=>key!=='countdown'&&c.has(key)})},
     {id:'lich-trinh',label:'Lịch trình',when:c=>!!c.data.program,render:agenda},
     {...s.album,render:gallery,mount:undefined},s.events,{...s.details,when:c=>s.details.when({...c,data:{...c.data,program:''}}),
