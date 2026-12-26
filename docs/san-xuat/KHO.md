@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Trang /thu giữ slug minh họa vì một số mẫu như Hiyori B dùng slug để chọn tranh. Dùng simulate và bỏ địa chỉ nhận phản hồi khi dựng bản thử. Khi đổi ngày, giữ giờ từng lễ và tính lại lịch âm. Kiểm tra ngày trong nháp và bảo đảm địa điểm mẫu không bị điền theo.
+
 - Khi gộp demo, so sánh đúng mẫu đại diện mà trang đang dựng. Kiểm tra cả thứ tự các phần và danh sách ảnh trước khi nhập, sau khi tải ảnh đầu và khi ẩn hết ảnh. Dùng `node tests/studio-full-template.spec.mjs` với WEB_URL trỏ tới bản build. Ảnh minh họa chi phối cả số phần xen kẽ của Giờ Lành.
 - Lưu tham chiếu ảnh công khai trước khi cập nhật thiệp. Cả hàng đợi dọn tệp lẫn hạn mức tải phải loại trừ ảnh còn được bản đang xem hoặc lịch sử giữ lại. Khi đưa ảnh cũ về thư viện, gỡ khóa tệp khỏi hàng đợi trong cùng giao dịch.
 
