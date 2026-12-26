@@ -1,5 +1,5 @@
 import { videoSource } from "./video.js";
-import { MUSIC_TRACKS, musicOptions } from './music.js';
+import { MUSIC_TRACKS, uploadId, musicOptions } from './music.js';
 import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
 import { initialLetter } from './monogram.js';
@@ -150,8 +150,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (voice && !Object.hasOwn(VOICES, voice)) return fail('Giọng lời mời không hợp lệ');
   const video = typeof body.video === 'string' ? body.video.trim() : '';
   if (video && !videoSource(video)) return fail('Liên kết video chưa được hỗ trợ. Dùng YouTube, Vimeo hoặc tệp MP4, WebM qua HTTPS.');
-  const music = clean(body.music, 20);
-  if (music && music !== 'off' && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
+  const music = clean(body.music, 64);
+  if (music && music !== 'off' && !uploadId(music) && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
   const fxPreset = clean(body.fxPreset, 20);
   if (fxPreset && !FX_PRESETS.some(([id]) => id === fxPreset)) return fail('Kiểu hiệu ứng không hợp lệ');
   const revealStyle = clean(body.revealStyle, 20);
@@ -257,7 +257,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.sectionLayout ? { sectionLayout: content.sectionLayout } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
     ...(content.video ? {video:content.video,videoPoster:content.videoPoster} : {}),
-    ...(music ? { musicSelected: true, music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
+    ...(music ? { musicSelected: true, music: uploadId(music) ? "/api/thiep/" + encodeURIComponent(slug) + "/nhac/" + uploadId(music) + "/" : MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(content.musicOptions && music !== 'off' ? { musicOptions: musicOptions(content.musicOptions,content.musicStart) } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng

@@ -783,7 +783,7 @@ export function StudioSheets({
               </div>
               <div>
                 <span className={studioLabel}>Nhạc nền</span>
-                <MusicControls defaultMusic={defaultMusic} tracks={tracks} music={music} start={musicStart} options={musicOptions}
+                <MusicControls slug={editing} defaultMusic={defaultMusic} tracks={tracks} music={music} start={musicStart} options={musicOptions}
                   select={onMusic} setStart={onMusicStart} update={onMusicOptions} />
               </div>
               <Toggle title="Hiệu ứng rơi và chạm" note="Tắt nếu muốn thiệp tĩnh hoàn toàn." checked={effects} onChange={onEffects} />

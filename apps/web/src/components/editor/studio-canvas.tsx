@@ -1,5 +1,8 @@
 "use client";
 
+import { draftMusic } from "./draft-music";
+import { uploadId } from "@sayhello/engine/music";
+
 import { isEditorialKey, type EditorialKey } from "@/lib/studio-sections";
 
 // Canvas-First Studio: double-buffered iframe (0% nháy) + sửa chữ/ảnh trực tiếp tại chỗ.
@@ -1273,7 +1276,9 @@ export function StudioCanvas({
           }
           return;
         }
-        const html = await res.text();
+        let html = await res.text();
+        const audioId = uploadId(p.music);
+        const audio = await draftMusic(audioId);
         const blobs: Blob[] = [];
         for (const photo of photos) {
           if (options?.signal?.aborted || version !== requestVersion.current) return;
@@ -1283,6 +1288,12 @@ export function StudioCanvas({
         // A previous preview may have become active while the fetch was pending.
         const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
         const urls = blobs.map(blob => URL.createObjectURL(blob));
+        if (audioId) {
+          const path = "/nhac/"+audioId+"/";
+          const url = audio ? URL.createObjectURL(audio) : p.photoSlug ? "/api/thiep/"+encodeURIComponent(p.photoSlug)+path : "";
+          if (audio) urls.push(url);
+          html = html.replaceAll("/api/thiep/xem-thu"+path,url);
+        }
         for (const old of draftBatchUrlsRef.current[targetSlot]) {
           URL.revokeObjectURL(old);
           allObjectUrlsRef.current.delete(old);

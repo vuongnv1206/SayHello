@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Nhạc tải lên** · Tách mã tệp khỏi đường dẫn. Studio dùng URL blob riêng cho từng khung xem trước và thu hồi cùng khung. Postgres giữ tối đa một bản đang dùng và một bản chờ mỗi thiệp. Chỉ trả tệp khớp nội dung đã lưu. Hỗ trợ HTTP Range để tua, hiện mỗi lần đọc vẫn lấy cả tệp từ DB. Đo chi phí trước khi mở rộng quy mô hoặc tăng giới hạn. Kiểm thử bằng khung MP3 im lặng.
+
 - Video cưới lưu liên kết và vai trò ảnh, không lưu HTML nhúng. `videoSource` dựng URL trình phát từ mã YouTube hoặc Vimeo, tệp MP4/WebM dùng phần tử video. Chỉ tạo iframe hoặc video khi bấm. Ảnh đại diện lấy từ thư viện cá nhân, không gọi thumbnail bên ngoài. Ghi nhớ trạng thái nhạc ngay trước khi mở và dọn trình phát khi đóng.
 
 - Nhạc mặc định dùng `themeMusic` trong engine. Trường `musicTrack` của topic hoặc palette nhận mã thư viện, `off` để im lặng, bỏ trường để kế thừa. Chỉ gán nhạc đã xác minh quyền. Dữ liệu khách đã chọn hoặc tắt nhạc luôn ưu tiên. Đừng dùng chuỗi URL của khách làm mã nhạc.

@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.3 · Tải MP3 riêng cần migration `20261226120000_invitation_music.sql` trước khi triển khai. Đã thử tệp im lặng ở Chromium 390 px, tải lỗi rồi tải lại trang và lưu tiếp với API giả lập. API local và Postgres thử quyền chủ, khách, tua theo byte và gỡ nhạc trong `tests/music-api.mjs`. Bài cũ `tests/media-contacts.mjs` hết thời gian chờ DELETE ảnh chú rể khi chưa mở công cụ Ảnh. Chưa áp dụng lên máy chủ thật. Bước tiếp theo là hộp mừng cưới theo [6.1](STUDIO.md).
+
 - Đợt 5.3 · `tests/studio-video.spec.mjs` kiểm tra thêm, gỡ, tải lại nháp, chọn ảnh kết và không tải video trước khi bấm trên Stitch ở Chromium 320/390/1440. Đã giả lập trình phát nhúng và trạng thái nhạc, thử lỗi tệp WebM tại 390 px. Chưa kiểm tra phát trên thiết bị thật hay nhà cung cấp trực tiếp.
 
 - Đợt 5.3 · `tests/studio-theme-music.spec.mjs` kiểm tra Phong Thư → Stitch → Mâm Quả ở 320/390/1440 trên Chromium, giữ bài đã chỉnh và tôn trọng tắt nhạc. Test engine dùng case giả lập có bài riêng, không nhạc, không khai báo và mã không hợp lệ. Git và metadata MP3 chưa cung cấp bằng chứng về quyền sử dụng ba tệp hiện có.

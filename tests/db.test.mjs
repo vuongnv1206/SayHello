@@ -422,3 +422,24 @@ test('Photo library is private until assigned, with independent theme revisions'
   assert.deepEqual(await photos(),[]);
   assert.deepEqual((await layout(OWNER,'thu-tay')).data,data);
 });
+
+test('nhạc riêng chỉ phát sau khi lưu đúng thiệp', async () => {
+  const slug = 'test-audio';
+  await callAsServer(db,'create_invitation',{p_owner:OWNER,p_slug:slug,p_theme:'hop-nhan',p_palette:'',p_content:{},p_published:false});
+  const args = { p_owner:OWNER, p_slug:slug, p_id:OTHER };
+  const stage = (opts={}) => callAsServer(db,'stage_music',{...args,p_audio:'AQI=',...opts});
+  const read = p_owner => callAsServer(db,'read_music',{...args,p_owner});
+  assert.equal(await stage({p_owner:OTHER}),false);
+  assert.equal(await stage(),true);
+  assert.equal(await read(OWNER),null);
+  await db.exec(`update public.invitations set content='{"music":"upload-${OTHER}"}' where slug='test-audio'`);
+  assert.equal(await read(OWNER),'AQI=');
+  assert.equal(await read(OTHER),null);
+  assert.equal(await read(null),null);
+  await db.exec("update public.invitations set published=true where slug='test-audio'");
+  assert.equal(await stage({p_audio:'AwQ='}),false);
+  assert.equal(await stage({p_id:OWNER}),true);
+  assert.equal(await read(null),'AQI=');
+  await db.exec("update public.invitations set content='{}' where slug='test-audio'");
+  assert.equal(await read(null),null);
+});

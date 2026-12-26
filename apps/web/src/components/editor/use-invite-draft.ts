@@ -17,7 +17,8 @@ import {
   duplicateDraftEvent, MAX_DRAFT_EVENTS,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
-import { musicOptions as readMusicOptions } from "@sayhello/engine/music";
+import { draftMusic, removeMusic } from "./draft-music";
+import { uploadId, musicOptions as readMusicOptions } from "@sayhello/engine/music";
 import type { MusicOptions } from "./types";
 import { videoSource } from "@sayhello/engine/video";
 import { cancelImport, finishImport } from "./photos/draft-import";
@@ -276,7 +277,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           next.voice = item.content.voice || "";
           next.video = item.content.video || "";
           next.videoPoster = item.content.videoPoster || "hero";
-          next.music = item.content.music || "";
+          next.music = !editTarget && uploadId(item.content.music) ? "off" : item.content.music || "";
           next.musicStart = Number(item.content.musicStart || 0);
           if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
           next.effects = item.content.effects !== false;
@@ -614,6 +615,16 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const setVideo = useCallback((url: string, poster: string) => {
     commitSnapshot(cur => ({ ...cur, video: url, videoPoster: poster }), { kind: "burst", key: "video" });
   }, [commitSnapshot]);
+  // Keep previous files for undo until this editing session is saved or cleared.
+  const localAudioIds = useRef(new Set<string>());
+  useEffect(() => {
+    const id = uploadId(music);
+    if (id) localAudioIds.current.add(id);
+  }, [music]);
+  const releaseAudio = useCallback(() => {
+    localAudioIds.current.forEach(removeMusic);
+    localAudioIds.current.clear();
+  }, []);
   const setMusic = useCallback(
     (v: string) => commitSnapshot((cur) => ({ ...cur, music: v, musicStart: 0, musicOptions: undefined }), { kind: "discrete" }),
     [commitSnapshot]
@@ -768,6 +779,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const clearDraft = useCallback(() => {
     stopLocalSave.current();
     setLocalSave("idle");
+    releaseAudio();
     void cancelImport().then(clearDraftPhotos);
     try {
       window.localStorage.removeItem(DRAFT_KEY);
@@ -781,7 +793,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setDraftRestored(false);
     setNeedsAuthToSave(false);
     setError("");
-  }, [commitSnapshot, themes]);
+  }, [commitSnapshot, themes, releaseAudio]);
 
   const undo = useCallback((): { applied: boolean; structuralChanged: boolean } => {
     clearBurst();
@@ -857,11 +869,23 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       };
       const base = "/api/cua-toi/thiep/";
       const endpoint = base + encodeURIComponent(editing || address) + "/";
+      const audioId = uploadId(music);
+      const audio = await draftMusic(audioId);
+      if (audioId && !audio && !editing) throw new Error("Hãy chọn lại tệp trong Thêm → Nhạc & cách xưng hô.");
       const save = async (update: boolean, visible: boolean) => {
+        if (audio && update) {
+          setSaveProgress("Đang tải nhạc…");
+          const uploaded = await fetch(endpoint+"nhac/"+audioId+"/", {
+            method:"POST", headers:{"Content-Type":"audio/mpeg"}, body:audio,
+          });
+          if (uploaded.status === 401) setNeedsAuthToSave(true);
+          if (!uploaded.ok || !(await uploaded.json()).ok) throw new Error("Chưa tải được nhạc. Tệp vẫn còn trên thiết bị, hãy thử lưu tiếp.");
+          setSaveProgress("Đang hoàn tất thiệp…");
+        }
         const response = await fetch(update ? endpoint : base, {
           method: update ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, published: visible }),
+          body: JSON.stringify({ ...payload, music: !update && audio ? "off" : music, published: visible }),
         });
         if (response.status === 401) {
           flushPending.current();
@@ -872,14 +896,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           throw new Error(data.error || "Chưa xác nhận được thiệp. Hãy thử lại.");
         }
       };
-      if (pendingSlug || records.some(record => !record.hidden)) {
+      if (pendingSlug || (!editing && audio) || records.some(record => !record.hidden)) {
         if (!pendingSlug) {
           // Check durable storage before creating a private invitation.
-          window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
+          if (!clonedFrom) window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
           await save(false, false);
           stopLocalSave.current();
           setPendingSlug(address);
-          window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, pendingSlug: address }));
+          if (!clonedFrom) window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, pendingSlug: address }));
         } else {
           const check = await fetch(endpoint, { cache: "no-store" });
           if (check.status === 401) setNeedsAuthToSave(true);
@@ -888,7 +912,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             throw new Error("Chưa xác nhận được bản riêng tư. Hãy kiểm tra thiệp trong Quản lý.");
           }
         }
-        await flushDraftPhotosToServer(address, theme, palette, records, setSaveProgress);
+        if (records.length) await flushDraftPhotosToServer(address, theme, palette, records, setSaveProgress);
         setSaveProgress("Đang hoàn tất thiệp…");
         await save(true, published);
       } else {
@@ -900,9 +924,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         window.localStorage.removeItem(DRAFT_KEY);
         try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* optional */ }
       }
+      releaseAudio();
       window.location.replace("/quan-ly/");
     } catch (e) {
-      setError(e instanceof TypeError ? "Kết nối bị gián đoạn. Ảnh nháp vẫn còn trên thiết bị. Hãy thử lưu tiếp."
+      setError(e instanceof TypeError ? "Kết nối bị gián đoạn. Hãy thử lưu tiếp khi có mạng."
         : e instanceof Error ? e.message : "Chưa lưu được, bạn thử lại");
       setSaving(false);
     }

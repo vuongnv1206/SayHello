@@ -89,3 +89,30 @@ export function bindPlayback(audio, start, options) {
     audio.removeEventListener('ended',ended);
   };
 }
+
+/** @param {unknown} value */
+export function uploadId(value) {
+  return typeof value === 'string' && /^upload-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value) ? value.slice(7) : '';
+}
+
+export const maxAudioBytes = 4194304;
+
+// Require two consecutive MPEG Layer III frames after optional ID3v2 metadata.
+/** @param {Uint8Array} bytes */
+export function validMp3(bytes) {
+  let pos = 0;
+  if (bytes[0] === 73 && bytes[1] === 68 && bytes[2] === 51) {
+    pos = 10 + bytes[6]*2097152 + bytes[7]*16384 + bytes[8]*128 + bytes[9];
+  }
+  for (let i=0; i<2; i++) {
+    const version = (bytes[pos+1]>>3)&3;
+    if (bytes[pos] !== 255 || (bytes[pos+1]&230) !== 226 || version === 1) return false;
+    const rate = [44100,48000,32000][(bytes[pos+2]>>2)&3] / [4,0,2,1][version];
+    const rates = version === 3 ? [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]
+      : [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160];
+    const kb = rates[bytes[pos+2]>>4];
+    if (!rate || !kb) return false;
+    pos += Math.floor((version === 3 ? 144000 : 72000)*kb/rate) + ((bytes[pos+2]>>1)&1);
+  }
+  return pos <= bytes.length;
+}

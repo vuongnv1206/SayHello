@@ -59,6 +59,8 @@ const FUNCTIONS = {
   get_contacts: { args: ['p_owner', 'p_slug'] },
   save_contacts: { args: ['p_owner', 'p_slug', 'p_text', 'p_revision'] },
   photo_layout: { args: ['p_owner','p_slug','p_theme','p_data','p_revision'] },
+  stage_music: { args: ['p_owner','p_slug','p_id','p_audio'] },
+  read_music: { args: ['p_owner','p_slug','p_id'] },
   get_photos: { args: ['p_owner', 'p_slug'] },
   set_photo: { args: ['p_owner', 'p_slug', 'p_slot', 'p_id', 'p_expected'] },
   submit_wish: { args: ['p_slug', 'p_name', 'p_message', 'p_keepsake'] },

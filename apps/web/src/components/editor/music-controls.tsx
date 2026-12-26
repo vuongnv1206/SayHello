@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { bindPlayback, musicOptions } from "@sayhello/engine/music";
+import { chooseMusic, draftMusic } from "./draft-music";
+import { bindPlayback, musicOptions, uploadId } from "@sayhello/engine/music";
 import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
 import type { MusicOptions } from "./types";
 
 type Props = {
+  slug?: string | null;
   tracks: [string, string][];
   music: string;
   defaultMusic: string;
@@ -30,6 +32,21 @@ const time = (seconds: number) => Math.floor(seconds/60) + ":" + String(seconds%
 export function MusicControls(props: Props) {
   const { tracks, defaultMusic, select } = props;
   const music = props.music || defaultMusic;
+  const id = uploadId(music);
+  const [error, report] = useState("");
+  const [busy, loading] = useState(false);
+  const [source, setSource] = useState({ id:"", url:"" });
+  useEffect(() => {
+    if (!id) return;
+    let stopped = false;
+    let url = "";
+    void draftMusic(id).then(file => {
+      if (stopped) return;
+      if (file) url = URL.createObjectURL(file);
+      setSource({id,url:url || (props.slug ? "/api/thiep/"+encodeURIComponent(props.slug)+"/nhac/"+id+"/" : "")});
+    });
+    return () => { stopped = true; if (url) URL.revokeObjectURL(url); };
+  },[id,props.slug]);
   const inherited = tracks.find(([id]) => id === defaultMusic)?.[1];
   const [favorites, setFavorites] = useState(readFavorites);
   const [savedOnly, filter] = useState(false);
@@ -58,6 +75,7 @@ export function MusicControls(props: Props) {
         {savedOnly && props.music && chosen && !saved && <option value={music} disabled>{tracks.find(([id]) => id === music)?.[1]}</option>}
         <option value="">{inherited ? "Theo mẫu · " + inherited : "Theo mẫu · Không nhạc"}</option>
         {(savedOnly ? available : tracks).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        {id && <option value={music}>Nhạc của tôi</option>}
         <option value="off">Không dùng nhạc</option>
       </Select>
       </div>
@@ -65,12 +83,29 @@ export function MusicControls(props: Props) {
         className="size-11 shrink-0 rounded-full text-2xl hover:bg-[var(--studio-hover)]">{saved ? "♥" : "♡"}</button>}
       </div>
       {volatile && <p role="status" className="text-[13px]">Chưa lưu được yêu thích trên thiết bị này.</p>}
-      {chosen && <Track key={music} {...props} music={music} inherited={!props.music} />}
+      <label className="block cursor-pointer py-2 text-[13px] underline underline-offset-4 focus-within:outline">
+        {busy ? "Đang lưu…" : id ? "Đổi tệp MP3" : "Tải nhạc lên"} · tối đa 4 MB
+        <input type="file" className="sr-only" accept="audio/mpeg,.mp3" disabled={busy}
+          onChange={async event => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            loading(true);
+            report("");
+            try { select(await chooseMusic(file)); }
+            catch (e) { report(e instanceof Error ? e.message : "Chưa lưu được nhạc."); }
+            finally { loading(false); }
+          }} />
+      </label>
+      <p className="text-[13px]">Chỉ chọn nhạc bạn có quyền chia sẻ.</p>
+      {error && <p role="alert">{error}</p>}
+      {id && source.id === id && !source.url && <p role="alert">Hãy chọn lại tệp nhạc trên thiết bị này.</p>}
+      {(chosen || (id && source.id === id && source.url)) && <Track src={id ? source.url : "/assets/music/"+music+".mp3"} key={music} {...props} music={music} inherited={!props.music} />}
     </div>
   );
 }
 
-function Track({ music, start, options = defaults, setStart, update, inherited }: Props & { inherited: boolean }) {
+function Track({ src, start, options = defaults, setStart, update, inherited }: Props & { src: string; inherited: boolean }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [advanced, show] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -97,7 +132,7 @@ function Track({ music, start, options = defaults, setStart, update, inherited }
   const end = options.end && options.end < duration ? options.end : duration;
   return (
     <>
-      <audio ref={ref} src={`/assets/music/${encodeURIComponent(music)}.mp3`} preload={advanced ? "metadata" : "none"}
+      <audio ref={ref} src={src} preload={advanced ? "metadata" : "none"}
         onLoadedMetadata={e => setDuration(Math.min(300,Math.floor(e.currentTarget.duration)))}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => setError(true)} />
