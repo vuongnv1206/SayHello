@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Lịch sử sau khi tải lại.** Ghi nháp chính trước, sau đó mới lưu chênh lệch của hai bước liền kề vào bộ nhớ phiên. Chỉ ghép khi mã lần ghi trùng khớp. Lỗi bộ nhớ phiên không được làm sai trạng thái lưu nháp chính.
+
 - **Hoàn tác khi vào Studio.** Chụp trạng thái sau khi đọc và chuẩn hóa nháp, trước khi áp dụng dữ liệu từ thư viện. So sánh hai trạng thái bằng `snapshotsEqual` để bỏ qua lượt mở trùng. Giữ tham chiếu đến ảnh, tránh đưa tệp vào lịch sử.
 
 - **Đổi mẫu trong Studio.** JSON bỏ thuộc tính có giá trị `undefined`. Khi trả lại thiết kế đã lưu, khởi tạo từ `originalDesign()` rồi áp dụng tùy chỉnh. Kiểm thử qua một vòng ghi và đọc JSON với A mặc định, B đã ẩn phần, quay lại A.

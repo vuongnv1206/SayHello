@@ -81,19 +81,52 @@ try {
   const selection = await draft();
   assert.equal(selection.groom, "Long");
   assert.equal(selection.events[selection.main].date.slice(0,10), "2031-05-10");
+  await page.reload({ waitUntil: "domcontentloaded" });
   await button("Quay lại bước trước").click();
   await waitTheme(prior.theme);
   const reverted = await draft();
   for (const key of ["palette", "placements", "savedDesigns", "groom", "events"]) {
     assert.deepEqual(reverted[key], prior[key], key);
   }
+  await page.reload({ waitUntil: "domcontentloaded" });
   await button("Làm lại bước vừa hoàn tác").click();
   await waitTheme("stitch");
   assert.deepEqual((await draft()).events, selection.events);
   await page.goto(origin + "/tao-thiep/?mau=stitch&chu=Long&ngay=2031-05-10", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => !location.search);
   assert.equal(await button("Quay lại bước trước").isDisabled(), true);
-  console.log("PASS gallery selection undo, redo and unchanged selection");
+  console.log("PASS gallery selection undo and redo across reloads and unchanged selection");
+
+  const editName = async name => {
+    await button("Nội dung").click();
+    await page.getByLabel("Chú rể", { exact: true }).fill(name);
+    await button("Đóng").click();
+    await page.waitForFunction(name => JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.groom === name, name);
+  };
+  await editName("Dũng");
+  await page.evaluate(() => {
+    const key = "sayhello:nhap-thiep";
+    const draft = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({ ...draft, groom: "Tuấn", historyId: "another-tab" }));
+  });
+  await page.reload();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).historyId !== "another-tab");
+  assert.equal((await draft()).groom, "Tuấn");
+  assert.ok(await button("Quay lại bước trước").isDisabled());
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (this === sessionStorage) throw new DOMException("Storage full", "QuotaExceededError");
+      write.call(this, key, value);
+    };
+  });
+  await editName("Việt");
+  await page.reload();
+  await button("Nội dung").click();
+  assert.equal(await page.getByLabel("Chú rể", { exact: true }).inputValue(), "Việt");
+  await button("Đóng").click();
+  assert.ok(await button("Quay lại bước trước").isDisabled());
+  console.log("PASS unrelated history ignored and draft survives unavailable session storage");
 } finally {
   await browser.close();
 }

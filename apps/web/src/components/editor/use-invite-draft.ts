@@ -1,6 +1,6 @@
 "use client";
 
-import { openEditDraft } from "./edit-draft";
+import { openEditDraft, clearLocalHistory, readLocalHistory, saveLocalHistory } from "./edit-draft";
 import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialLetter } from "@sayhello/engine/monogram";
@@ -374,6 +374,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
     const next = buildInitialSnapshot(initialThemeId);
     let restored = false;
+    let historyId: unknown;
 
     try {
       const rawDraft = window.localStorage.getItem(DRAFT_KEY);
@@ -441,6 +442,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             next.slugTouched = true;
           }
           restored = true;
+          historyId = d.historyId;
           setDraftRestored(true);
         }
       }
@@ -476,11 +478,13 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
     clearBurst();
     snapshotRef.current = cloneSnapshot(next);
+    const steps = readLocalHistory(handoff ? undefined : historyId, snapshotRef.current,
+      id => catalog.some(theme => theme.id === id));
     historyRef.current = beforeSelection && !snapshotsEqual(beforeSelection, snapshotRef.current)
-      ? [beforeSelection] : [];
-    futureRef.current = [];
+      ? [beforeSelection] : steps.back;
+    futureRef.current = steps.forward;
     setCanUndo(historyRef.current.length > 0);
-    setCanRedo(false);
+    setCanRedo(futureRef.current.length > 0);
     applySnapshotToState(snapshotRef.current);
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
@@ -506,7 +510,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           setLocalSave(result);
           return;
         }
-        window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
+        const historyId = crypto.getRandomValues(new Uint32Array(4)).join("-");
+        window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, historyId }));
+        saveLocalHistory(historyId, snapshotRef.current, historyRef.current.at(-1), futureRef.current.at(-1));
         hasWrittenDraft.current = true;
         pending = false;
         setLocalSave("saved");
@@ -844,6 +850,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     void cancelImport().then(clearDraftPhotos);
     try {
       window.localStorage.removeItem(DRAFT_KEY);
+      clearLocalHistory();
       window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
     } catch { /* ignore */ }
     const blank = buildInitialSnapshot(initialThemeId);
@@ -1017,6 +1024,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         stopLocalSave.current();
         for (const record of records) await deleteDraftPhoto(record.id);
         window.localStorage.removeItem(DRAFT_KEY);
+        clearLocalHistory();
         try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* optional */ }
       }
       releaseAudio();

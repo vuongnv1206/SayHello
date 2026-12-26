@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.3](STUDIO.md) · Nháp tạo mới đã tự lưu giữ một bước hoàn tác và một bước làm lại khi tải lại cùng tab. Đối chiếu mã lần ghi để bỏ lịch sử cũ nếu nháp trên thiết bị đã đổi. Kiểm thử tại `tests/studio-design-memory.spec.mjs`.
+
 - [2.3](STUDIO.md) · Khách có nháp có thể hoàn tác và làm lại việc áp dụng mẫu từ thư viện ngay trong Studio. Dùng hai nút hiện có, không thêm màn xác nhận.
 
 - [2.1](STUDIO.md) · Đổi mẫu sau khi tải lại nháp giữ đúng các phần mặc định của mẫu đích. Khôi phục bản phát hành khác mẫu dùng vị trí ảnh của mẫu đích. Xem `tests/draft-history.test.mjs` và `tests/studio-design-memory.spec.mjs`.

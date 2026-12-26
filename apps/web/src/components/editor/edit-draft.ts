@@ -26,6 +26,42 @@ function apply<T extends object>(base:T, patch:Record<string,unknown>):T {
   return result;
 }
 
+const historyKey = "sayhello:studio-history:v1";
+
+export function clearLocalHistory() {
+  try { sessionStorage.removeItem(historyKey); } catch { /* Optional tab storage. */ }
+}
+
+// Keep one step in each direction. Never block the primary draft write on tab storage.
+export function saveLocalHistory(id: string, current: InviteDraftSnapshot,
+  undo?: InviteDraftSnapshot, redo?: InviteDraftSnapshot) {
+  const patch = (step?: InviteDraftSnapshot) => {
+    if (!step || step.slug !== current.slug || step.slugTouched !== current.slugTouched) return;
+    const fields = difference(current, step);
+    if (Object.keys(fields).length) return fields;
+  };
+  try {
+    const back = patch(undo), forward = patch(redo);
+    if (!back && !forward) return clearLocalHistory();
+    sessionStorage.setItem(historyKey, JSON.stringify({id, back, forward}));
+  } catch { clearLocalHistory(); }
+}
+
+export function readLocalHistory(id: unknown, current: InviteDraftSnapshot, allowed: (theme:string) => boolean) {
+  const empty = {back: [], forward: []};
+  if (!id || typeof id !== "string") return empty;
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(historyKey) || "null");
+    if (stored?.id !== id) return empty;
+    const read = (patch?: Record<string, unknown>) => {
+      if (!patch) return [];
+      const step = cloneSnapshot(apply(current, patch));
+      return allowed(step.theme) && step.events[step.main] ? [step] : [];
+    };
+    return {back: read(stored.back), forward: read(stored.forward)};
+  } catch { return empty; }
+}
+
 export function openEditDraft(revision:string, base:State, allowed:(id:string)=>boolean) {
   const key = prefix+revision;
   let last:string|null = null;
