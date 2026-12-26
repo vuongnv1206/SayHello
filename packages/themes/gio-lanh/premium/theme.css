@@ -694,6 +694,35 @@ html:not([data-motion="lite"]) .theme-gio-lanh .thx-xen img { animation: gio-lan
 .theme-gio-lanh :is(#xac-nhan, #mung-cuoi) .gl-tua h2 { color: var(--gl-son) !important; -webkit-text-fill-color: currentColor !important; }
 .theme-gio-lanh :is(#xac-nhan, #mung-cuoi) .gl-loi.gl-x, .theme-gio-lanh :is(#xac-nhan, #mung-cuoi) .gl-loi.gl-x * { color: var(--gl-nau) !important; -webkit-text-fill-color: currentColor !important; }
 
+/* Chấm mặt trời trên vòm theo giờ của buổi khách được mời, cùng cung với lịch bên trong. */
+html:not([data-gl-edition]) .theme-gio-lanh #bia .gl-bia[data-photo-mode] .gl-cua::after {
+  content: ""; position: absolute; pointer-events: none; top: 50%; left: 50%;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gl-mat-sang);
+  box-shadow: 0 0 0 3px var(--gl-nau), 0 0 0 4px var(--gl-mat), 0 0 16px var(--gl-mat);
+  transform: translate(-50%, -50%) rotate(var(--gl-sun-angle, 0deg)) translateY(calc(-.49 * var(--d) - 5px));
+}
+
+/* Ánh sáng của ảnh bìa chỉ nhuộm phần giấy quanh vòm. Giữ nguyên tâm ảnh và màu chữ. */
+.theme-gio-lanh #bia .gl-bia[data-photo-mode="soft"] {
+  background: radial-gradient(ellipse at 50% 34%, rgb(var(--photo-tint) / .27), transparent 58%), var(--gl-nau);
+}
+.theme-gio-lanh #bia .gl-bia[data-photo-mode="soft"] .gl-long {
+  box-shadow: 0 0 48px rgb(var(--photo-tint) / .24);
+}
+.theme-gio-lanh #bia .gl-bia[data-photo-mode="edge"] .gl-long {
+  box-shadow: 0 0 0 4px var(--gl-kem), 0 14px 28px #210b0966;
+}
+.theme-gio-lanh #bia .gl-bia[data-photo-mode="night"] {
+  background: radial-gradient(ellipse at 50% 26%, rgb(var(--photo-tint) / .35), transparent 68%),
+    linear-gradient(var(--gl-nau-sau), #120f18);
+}
+.theme-gio-lanh #bia .gl-bia[data-photo-mode="night"] .gl-long {
+  box-shadow: 0 0 0 2px var(--gl-nau-sau), 0 0 34px color-mix(in srgb, var(--gl-mat) 21%, transparent);
+}
+@media (max-height:620px) and (max-width:600px) {
+  .theme-gio-lanh #bia .gl-bia { --d: clamp(128px, calc(100svh - 388px), 205px); gap: 4px; }
+}
+
 /* Bản gốc: chân dung trong cung mặt trời, một nhịp mở. */
 html:not([data-gl-edition]) .theme-gio-lanh:not(.theme-gio-lanh-vip) #bia { background: var(--gl-nau); }
 html:not([data-gl-edition]) .theme-gio-lanh:not(.theme-gio-lanh-vip) #bia :is(.gl-cua > :not(.gl-long),.gl-long > :not(.gl-trong),.gl-lo,.gl-hat,.gl-vong-sang) { display:none; }

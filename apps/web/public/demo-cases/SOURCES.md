@@ -1,0 +1,25 @@
+# Ảnh minh họa cho bộ dữ liệu thử thiệp
+
+Ảnh từ [Unsplash](https://unsplash.com/license), dùng bản WebP rộng 1080 px. Các tên, thông tin lễ cưới và câu chuyện là hư cấu. Ảnh mô tả bối cảnh, không xác nhận danh tính người trong ảnh.
+
+- [lanterns.webp](https://images.unsplash.com/photo-1519741497674-611481863552)
+- [ceremony.webp](https://images.unsplash.com/photo-1511285560929-80b456fea0bc)
+- [linen.webp](https://images.unsplash.com/photo-1519225421980-715cb0215aed)
+- [banquet.webp](https://images.unsplash.com/photo-1511795409834-ef04bbd61622)
+- [roses.webp](https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8)
+- [chandelier.webp](https://images.unsplash.com/photo-1510076857177-7470076d4098)
+- [hall.webp](https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21e)
+- [hands.webp](https://images.unsplash.com/photo-1520854221256-17451cc331bf)
+- [garden.webp](https://images.unsplash.com/photo-1523438885200-e635ba2c371e)
+- [bouquet.webp](https://images.unsplash.com/photo-1529636798458-92182e662485)
+- [chairs.webp](https://images.unsplash.com/photo-1522673607200-164d1b6ce486)
+- [vows.webp](https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6)
+- [aisle.webp](https://images.unsplash.com/photo-1469371670807-013ccf25f16a)
+- [flowers.webp](https://images.unsplash.com/photo-1478146059778-26028b07395a)
+- [sign.webp](https://images.unsplash.com/photo-1507504031003-b417219a0fde)
+- [hill.webp](https://images.unsplash.com/photo-1532712938310-34cb3982ef74)
+- [shore.webp](https://images.unsplash.com/photo-1537633552985-df8429e8048b)
+- [rings.webp](https://images.unsplash.com/photo-1606800052052-a08af7148866)
+- [table.webp](https://images.unsplash.com/photo-1525772764200-be829a350797)
+- [terrace.webp](https://images.unsplash.com/photo-1530023367847-a683933f4172)
+- [shoes.webp](https://images.unsplash.com/photo-1509927083803-4bd519298ac4)

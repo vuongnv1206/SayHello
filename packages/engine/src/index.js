@@ -1,5 +1,6 @@
 // Bộ máy thiệp (phần dùng được trên máy chủ). Xem docs/ARCHITECTURE.md và docs/TAO-MAU-MOI.md.
 // Phần trình duyệt nằm ở client/ (runtime.js) và được nạp qua import map trong trang thiệp.
+export { bindPhotoProfile } from './photo-profile.js';
 export { calendarOptions } from './section-layout.js';
 export { defineTheme, composeInvitation, composeTheme, LAYOUTS, TIERS, CATEGORIES, SCENE_KINDS, FEATURES } from './define-theme.js';
 export { html, raw, esc, br, toStr, graphemes, splitText, plain } from './html.js';

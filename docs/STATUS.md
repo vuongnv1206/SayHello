@@ -4,6 +4,11 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
+### Kho Case và Giờ Lành
+
+- Đã gộp demo chính của Giờ Lành, Lễ Đường, Hồng Thiệp và Áo Dài thành một đại diện mỗi nhóm. Chỉ áp dụng cho /demo/<mã>/, giữ ID đăng ký, liên kết biến thể cụ thể, giá và dữ liệu khách. Danh mục vẫn có 29 mẫu.
+- [Giờ Lành](../packages/themes/gio-lanh/README.md) thí điểm một bìa tự thích ứng. [Kho Case](../apps/web/src/lib/demo-cases.ts) tách khỏi dữ liệu khách, có ba hồ sơ dùng chung. Không trưng bày nhiều Case cho mẫu cũ. Chờ xem mỹ thuật và thử thiết bị thật trước khi mở lại.
+
 ### Thanh lọc danh mục đợt 1
 
 - Trang chủ và Studio tạo mới có 29 mẫu gồm 28 mẫu có nguồn và Tin Hỷ. Danh sách 35 mã ngừng nhận thiệp mới nằm ở [themes.ts](../apps/web/src/lib/themes.ts). Giữ registry, demo cũ, giá và thiệp đang dùng. Khi duyệt mở lại từng mẫu, gỡ đúng mã khỏi danh sách này.

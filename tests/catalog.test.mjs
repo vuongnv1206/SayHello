@@ -108,3 +108,34 @@ test('Mọi phiên bản có ít nhất 8 ảnh album khác nhau và đủ tệp
   }
   for (const url of sharedPhotos.keys()) assert.ok(photos.has(url), 'URL không dùng: ' + url);
 });
+
+test('Gộp bản giới thiệu cũ, giữ dữ liệu Case độc lập với thiệp khách', async () => {
+  const { caseData, demoCases, demoThemeId } = await import('../apps/web/src/lib/demo-cases.ts');
+  const { buildContext, renderDocument } = await import('@sayhello/engine');
+  const { default: theme, chiaAnh } = await import('../packages/themes/gio-lanh/premium/theme.js');
+  for (const group of [
+    ['gio-lanh','gio-lanh-standard','gio-lanh-nhat-quang'],
+    ['hong-thiep','hong-thiep-premium'], ['ao-dai','ao-dai-premium'],
+    ['le-duong-premium','le-duong','le-duong-vip'],
+  ]) {
+    for (const id of group) assert.equal(demoThemeId(id), group[0]);
+  }
+  assert.equal(demoThemeId('tin-hy'), 'tin-hy');
+  const heroes = new Set();
+  for (const sample of demoCases) {
+    const data = caseData(sample);
+    const ctx = buildContext(theme, data);
+    const { album, hero, thanks, xen } = chiaAnh(ctx);
+    heroes.add(hero);
+    assert.ok(album.length >= 8);
+    const urls = [hero, thanks, ...xen, ...album, data.images.venue];
+    const hashes = urls.map(url => createHash('sha256').update(readFileSync(join('apps/web/public',url))).digest('hex'));
+    assert.equal(new Set(hashes).size, urls.length);
+    assert.ok(renderDocument(theme, data).includes(sample.letter));
+    assert.equal(data.simulate, true);
+  }
+  assert.equal(heroes.size, demoCases.length);
+  const customer = { ...caseData(demoCases[0]), images: { personal:true, album:[] } };
+  const empty = renderDocument(theme, customer);
+  assert.ok(!empty.includes('/demo-cases/') && !empty.includes('id="album-cuoi"'));
+});

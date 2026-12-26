@@ -209,3 +209,9 @@ Thử riêng theo [nguồn](https://xitie.co/demo/duo/?to=An). Chạm trong 8 px
 Nếu cần thêm ảnh, xem cách người nhận cầm và đọc tờ giấy. [Herbier](../../packages/themes/herbier/README.md) dành bìa cho tiêu bản, chuyển chân dung sang lời mời và xếp ảnh dọc. [Kappan](../../packages/themes/kappan/README.md) hợp xem cả loạt như bản in thử. [Wild Stems](../../packages/themes/wild-stems/README.md) dùng động tác vuốt từng tấm rời. Cả ba cách đều cần xem lại phần cắt ảnh khi ảnh khách có nhiều người sát mép. Với ảnh cần giữ trọn bố cục, ưu tiên khung tự cao theo ảnh như Herbier.
 
 [Hai phong bì](../../packages/standard-kit/src/stationery.js) giữ chuyển động ở khung đầu cho đến khi chạm. Cách này hữu ích khi chính phong bì đã là bìa. Kiểm tra vị trí dòng mời ở màn thấp vì nội dung kế tiếp có thể hiện dưới lớp bìa trong suốt.
+
+## Dùng chung dữ liệu demo và thử ảnh bìa
+
+- [Kho Case](../../apps/web/src/lib/demo-cases.ts) tạo hồ sơ hư cấu độc lập, ghép ảnh theo bối cảnh từ [danh sách nguồn](../../apps/web/public/demo-cases/SOURCES.md). Chỉ chọn hồ sơ ở đường demo, không ghép vào registry hay lời mời thật. Khi gộp mẫu, chỉ định đại diện ở demoThemeId. Mỗi nhóm cũ chỉ giới thiệu một thiết kế.
+- Tham khảo [dữ liệu Xitie](https://xitie.co/demo-data/demo-cases.js) và [Korean](https://xitie.co/templates/wedding-korean/render.js). Cùng một mẫu có thể thử nhiều bộ dữ liệu. Cách xử lý nền phụ thuộc ảnh thật. [Bộ đo](../../packages/engine/src/photo-profile.js) lấy mẫu 24 × 24, ưu tiên ảnh tối dưới 92, sau đó xét độ lệch chuẩn viền trên và hai bên. Ngưỡng 42 được chọn cho vòm Giờ Lành để giữ ảnh biển ở chế độ dịu. Dùng lớp viền khi nền nhiều chi tiết. Khi không đọc được canvas, trả về màu mặc định.
+- Đổi lần lượt ảnh biển, ngoài trời và buổi tối trong cùng thiết kế. Thử không ảnh, ảnh đơn, tên dài và lite. Kiểm tra cảm giác toàn bìa và số ảnh còn lại trong album sau khi trừ các ảnh xen.

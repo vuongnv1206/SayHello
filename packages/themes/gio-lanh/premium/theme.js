@@ -1,4 +1,4 @@
-import { familyDetails } from '@sayhello/engine';
+import { bindPhotoProfile, familyDetails } from '@sayhello/engine';
 // Mẫu "Giờ Lành": giờ lành ngày cưới, nắng vàng sum vầy, Á Đông đương đại.
 //   Bìa: đĩa mặt trời thếp vàng khép kín trong cửa trăng, chạm đôi hạc, hoa và mây; ấn song hỷ ở giữa.
 //   Mở thiệp (khoảng 1,8 giây): vành đồng hồ quay đưa giờ lễ lên đỉnh, ấn xoay rời ra, tám cánh vàng xoáy mở
@@ -51,7 +51,9 @@ export function chiaAnh(ctx) {
   const bride = lay(ctx.img('bride', 2));
   const thanks = lay(ctx.img('thanks', ctx.album.length - 1));
   const tamAnh = [...([...new Set(ctx.album)].filter(s => !daDung.has(s)).slice(0, 12))];
-  const xen = tamAnh.splice(0, Math.min(3, Math.floor(tamAnh.length / 2))); // ảnh xen giữa các mục, mỗi ảnh một chỗ
+  // Giữ cách chia ảnh của thiệp khách. Demo dành tối thiểu 8 ảnh cho album.
+  const soXen = ctx.data?.images?.personal ? Math.floor(tamAnh.length / 2) : Math.max(0, tamAnh.length - 8);
+  const xen = tamAnh.splice(0, Math.min(3, soXen)); // ảnh xen giữa các mục, mỗi ảnh một chỗ
   return { hero, groom, bride, thanks, xen, album: tamAnh };
 }
 
@@ -446,7 +448,7 @@ export default defineTheme({
           <div class="gl-bia-chan">
             <p class="gl-bia-ngay">${ngayCham(chinh.e.date)}</p>
             <ul class="gl-gio" aria-label="Giờ làm lễ">
-              ${ds.map(m => m.gio ? html`<li data-ev="${m.i}"${m.chinh ? html` data-chinh class="la-chinh"` : ''} data-ngay="${ngayCham(m.e.date)}" data-goc="${gocVanh(m.e.date)}"><b>${m.gio}</b> <span>${tenMoc(m.le)}</span></li>` : '')}
+              ${ds.map(m => m.gio ? html`<li data-ev="${m.i}"${m.chinh ? html` data-chinh class="la-chinh"` : ''} data-ngay="${ngayCham(m.e.date)}" data-cung="${90 - gocCung(m.e.date)}" data-goc="${gocVanh(m.e.date)}"><b>${m.gio}</b> <span>${tenMoc(m.le)}</span></li>` : '')}
             </ul>
             <p class="gl-khach"><span>${t.kinhMoi}</span> <b>${ctx.guest('Quý khách')}</b></p>
             <div class="gl-bia-nut">
@@ -460,10 +462,14 @@ export default defineTheme({
         <div class="gl-hat" aria-hidden="true"></div>`;
       },
       mount(el, ctx) {
+        if (document.body.classList.contains('theme-gio-lanh') && !document.documentElement.dataset.glEdition) {
+          bindPhotoProfile(el.querySelector('img.gl-trong'), el.querySelector('.gl-bia'));
+        }
         const chip = [...el.querySelectorAll('.gl-gio li')];
         if (chip.length) {
           const duoc = buoiMoi(ctx, chip);
           chip.forEach(x => x.classList.toggle('la-chinh', x === duoc));
+          el.querySelector('.gl-cua').style.setProperty('--gl-sun-angle', duoc.dataset.cung + 'deg');
           el.querySelector('.gl-bia-ngay').textContent = duoc.dataset.ngay;
           el.querySelector('.gl-dau-gio')?.style.setProperty('--goc', `${duoc.dataset.goc}deg`);
           el.querySelector('.gl-vanh-xoay').style.setProperty('--ve-dinh', `${360 - duoc.dataset.goc}deg`);
@@ -547,6 +553,7 @@ export default defineTheme({
           <p class="gl-nhan gl-x">${ctx.kind === 'cam-on' ? 'Trân trọng cảm ơn' : 'Trân trọng báo tin'}</p>
           <h2 class="gl-x x-phong">${ctx.texts.inviteTitle}</h2>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
+          ${ctx.texts.letter ? html`<p class="gl-loi gl-x">${br(ctx.texts.letter)}</p>` : ''}
           <p class="gl-loi gl-x">${ctx.invitationLine() || (ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length > 1 ? 'hai gia đình chúng tôi' : ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`)}</p>
           ${p ? html`
           <div class="gl-to-ngay gl-x x-phong" data-ev="${ctx.events.indexOf(ctx.main)}">
