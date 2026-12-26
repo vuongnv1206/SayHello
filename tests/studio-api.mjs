@@ -500,5 +500,57 @@ try {
     assert.equal((await guest.request.get(BASE+'/t/anh-rieng/')).status(),200);
     await admin.close();
   });
+  await step('lịch sử riêng, hoàn tác, khôi phục giữ URL và phản hồi', async () => {
+    const api=BASE+'/api/cua-toi/thiep/anh-rieng/';
+    const history=api+'lich-su/';
+    const read=async()=> (await (await owner.request.get(api)).json()).item;
+    const versions=async()=> (await (await owner.request.get(history)).json()).items;
+    assert.equal((await guest.request.get(history)).status(),401);
+    assert.equal((await other.request.get(history)).status(),404);
+    const rows=async table=>(await db.query('select * from public.'+table+' order by id')).rows;
+    const replies=await rows('rsvps'), wishes=await rows('wishes');
+    assert.ok(replies.length && wishes.length);
+    for(let i=0;i<12;i++){
+      const fields={...form('phong-thu',true),groom:'An '+i,accepting:false,
+        accounts:[{who:'Chú rể',bankCode:'VCB',number:'000000000'+i,name:'AN'}]};
+      const r=await owner.request.put(api,{headers,data:fields});
+      assert.equal(r.status(),200,await r.text());
+    }
+    const list=await versions();
+    assert.equal(list.length,10);
+    assert.equal(list[0].content.groom.short,'An 10');
+    assert.ok(list.every(item=>!('accounts' in item.content) && !('music' in item.content)));
+    const before=await read();
+    const page=await owner.newPage();
+    page.setDefaultTimeout(15000);
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(BASE+'/tao-thiep/?sua=anh-rieng',{waitUntil:'domcontentloaded'});
+    const click=name=>page.getByRole('button',{name,exact:true}).click();
+    const open=async()=>{
+      await click('Gửi');
+      await click('Lịch sử phát hành');
+      await page.getByRole('button',{name:/Gần nhất.*An 10/}).click();
+    };
+    await open();
+    await click('Quay lại bước trước');
+    await open();
+    assert.equal((await read()).studioRevision,before.studioRevision);
+    await click('Gửi');
+    await click('Lưu thay đổi');
+    const alert=page.getByRole('alertdialog');
+    await alert.getByText('Tên hai bạn').waitFor();
+    const put=page.waitForResponse(r=>r.url()===api && r.request().method()==='PUT');
+    await alert.getByText('Cập nhật thiệp',{exact:true}).click();
+    assert.equal((await put).status(),200);
+    const after=await read();
+    assert.equal(after.content.groom.short,'An 10');
+    assert.deepEqual(after.content.accounts,before.content.accounts);
+    assert.equal(after.accepting,false);
+    assert.equal((await versions())[0].content.groom.short,'An 11');
+    assert.equal((await guest.request.get(BASE+'/t/anh-rieng/')).status(),200);
+    assert.deepEqual(await rows('rsvps'),replies);
+    assert.deepEqual(await rows('wishes'),wishes);
+    await page.close();
+  });
 } catch (e) { console.error(log); throw e; }
 finally { await browser?.close(); child.kill(); await new Promise(r => gateway.close(r)); await db.close(); }

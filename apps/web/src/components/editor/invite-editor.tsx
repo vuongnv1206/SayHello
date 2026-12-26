@@ -362,6 +362,7 @@ export function InviteEditor({
       )}
 
       <StudioSheets
+        restoreRelease={item=>{s.restoreRelease(item);setPreviewMode(false);}}
         reviewPayload={s.previewPayload}
         coverFrame={coverFrame}
         sections={sections}

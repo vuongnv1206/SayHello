@@ -316,9 +316,11 @@ function missingEventFields(theme: string, events: EventForm[]) {
 }
 
 import { ShareImages } from "../share-images";
+import { ReleaseHistory, type Release } from "./release-history";
 import { PublishReview } from "./publish-review";
 
 export type StudioSheetsProps = {
+  restoreRelease: (item:Release)=>void;
   reviewPayload: import("./live-preview").LivePreviewPayload;
   sections: SceneEntry[];
   onSelectSection: (entry: SceneEntry) => void;
@@ -416,7 +418,7 @@ export type StudioSheetsProps = {
 export function StudioSheets({
   quickFields,
   sections, onSelectSection,
-  reviewPayload, calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
+  restoreRelease, reviewPayload, calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
   sheet,
   onClose,
   onOpenSheet,
@@ -877,6 +879,7 @@ export function StudioSheets({
                 </div>
               </div>
               {!missingFields(groom, bride, theme, events).size && <ShareImages draft={reviewPayload} placements={placements} />}
+              {editing && <ReleaseHistory slug={editing} restore={item=>{restoreRelease(item); onClose();}}/>}
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
               <Toggle title="Sổ lưu bút công khai" note="Chỉ hiện lời chúc khách đồng ý chia sẻ và bạn đã duyệt trong Quản lý."
                 checked={guestbook} onChange={onGuestbook} />

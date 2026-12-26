@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Lịch sử chỉ lưu bản công khai trước khi bị thay thế trong cùng giao dịch. Đọc theo chủ và ID thiệp, không khôi phục bằng cách tạo lại thiệp vì RSVP và lời chúc gắn với ID cũ. Đưa bản đã chọn qua cùng hàm chuyển dữ liệu như khi mở Studio và thêm vào hàng đợi hoàn tác.
+
 - So phiên bản Studio và cập nhật trong cùng giao dịch sau khi khóa dòng thiệp theo chủ. Chỉ xoay mã khi nội dung, thiết kế hoặc trạng thái thay đổi. Lượt mở thiệp và phản hồi của khách không làm mất quyền cập nhật từ tab đang sửa. Không ghi số tài khoản vào hộp xác nhận.
 
 - Với PNG chia sẻ, dùng EB Garamond tĩnh của standard-kit (OFL) cho tên và Be Vietnam Pro cho thông tin. Hai tệp biến thiên Playfair Display và Cormorant trong kho gây lỗi kết xuất dù build qua. Đường chỉ, lá, sao và dấu hình học là SVG tự vẽ trong `share-art.tsx`. Canvas đọc `X-Share-Side` từ phản hồi để ghép ảnh cùng phía với Sharp. Đo vùng ảnh bằng `tests/studio-share-art.spec.mjs` sau khi đổi cấu trúc.

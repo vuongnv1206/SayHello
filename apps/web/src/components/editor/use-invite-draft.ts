@@ -78,6 +78,64 @@ function buildInitialSnapshot(themeId: string): InviteDraftSnapshot {
   };
 }
 
+function storedSnapshot(item:Pick<Stored, 'theme'|'palette'|'content'>, clone=false) {
+  const next = buildInitialSnapshot(item.theme);
+  next.palette = item.palette;
+  next.sectionLayout = item.content.sectionLayout;
+  next.groom = item.content.groom?.short || "";
+  next.bride = item.content.bride?.short || "";
+  const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
+  next.groomFull = fullOf(item.content.groom);
+  next.brideFull = fullOf(item.content.bride);
+  next.groomInitial = initialLetter(item.content.groomInitial);
+  next.brideInitial = initialLetter(item.content.brideInitial);
+  next.order = item.content.order || "groom-first";
+  next.families = SIDES.map((side) => {
+    const f = item.content.families?.find((x) => x.side === side);
+    return { representative: f?.representative || "", rank: f?.rank || "", father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
+  });
+  next.wording = item.content.wording;
+  next.voice = item.content.voice || "";
+  next.video = item.content.video || "";
+  next.videoPoster = item.content.videoPoster || "hero";
+  next.music = clone && uploadId(item.content.music) ? "off" : item.content.music || "";
+  next.musicStart = Number(item.content.musicStart || 0);
+  if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
+  next.effects = item.content.effects !== false;
+  next.fxPreset = item.content.fxPreset || "auto";
+  next.revealStyle = item.content.revealStyle || "auto";
+  next.vows = item.content.vows || blankVows;
+  next.chapters = item.content.chapters || {};
+  next.letter = item.content.texts?.letter || "";
+  next.rsvpLead = item.content.texts?.rsvpLead || "";
+  next.thanks = item.content.texts?.thanks || "";
+  next.city = item.content.city || "";
+  const list = item.content.events || [];
+  next.events = list.length
+    ? list.map((e) => ({
+        milestones: readMilestones("milestones" in e ? e.milestones : []),
+        mapLink: "mapLink" in e && typeof e.mapLink === "string" ? e.mapLink : "",
+        mapFor: [e.venue, e.address].join("\n"),
+        countdown: "countdown" in e && e.countdown === true,
+        region: e.region,
+        familyRole: e.familyRole,
+        title: e.title,
+        date: e.date.slice(0, 16),
+        venue: e.venue,
+        arrival: e.arrival || "",
+        address: e.address || "",
+        lunar: e.lunar || "",
+      }))
+    : [blankEvent()];
+  next.main = Math.max(0, list.findIndex((e) => e.main));
+  next.accounts = WHO.map((who, index) => {
+    const a = item.content.accounts?.find((x) => x.who === who || (index === 0 && x.who === "Tài khoản chung"));
+    return { shared: a?.who === "Tài khoản chung", bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
+  });
+
+  return next;
+}
+
 export function useInviteDraft(catalog: ThemeChoice[]) {
   const [baseline,setBaseline] = useState<(ReleaseFields & {revision?:string}) | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -253,7 +311,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const data = await response.json();
           if (!response.ok) throw new Error(data.error);
           const item = data.item as Stored;
-          const next = buildInitialSnapshot(item.theme);
+          const next = storedSnapshot(item,!editTarget);
           if (editTarget) {
             setEditing(item.slug);
             next.slug = item.slug;
@@ -264,64 +322,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             next.slugTouched = true;
           }
           setHasPresetTheme(true);
-          next.palette = item.palette;
           setPublished(item.published);
           setGuestbook(item.content.guestbook === true);
           setWishChoices({[item.theme+"/"+(item.palette || "")]:wishStyle(item.theme,item.palette,item.content.wishMotion)});
           setAccepting(item.accepting !== false);
-          next.sectionLayout = item.content.sectionLayout;
-          next.groom = item.content.groom?.short || "";
-          next.bride = item.content.bride?.short || "";
-          const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
-          next.groomFull = fullOf(item.content.groom);
-          next.brideFull = fullOf(item.content.bride);
-          next.groomInitial = initialLetter(item.content.groomInitial);
-          next.brideInitial = initialLetter(item.content.brideInitial);
-          next.order = item.content.order || "groom-first";
-          next.families = SIDES.map((side) => {
-            const f = item.content.families?.find((x) => x.side === side);
-            return { representative: f?.representative || "", rank: f?.rank || "", father: f?.father || "", mother: f?.mother || "", address: f?.address || "" };
-          });
           setHasFamilies(!!item.content.families?.length);
-          next.wording = item.content.wording;
-          next.voice = item.content.voice || "";
-          next.video = item.content.video || "";
-          next.videoPoster = item.content.videoPoster || "hero";
-          next.music = !editTarget && uploadId(item.content.music) ? "off" : item.content.music || "";
-          next.musicStart = Number(item.content.musicStart || 0);
-          if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
-          next.effects = item.content.effects !== false;
-          next.fxPreset = item.content.fxPreset || "auto";
-          next.revealStyle = item.content.revealStyle || "auto";
-          next.vows = item.content.vows || blankVows;
-          next.chapters = item.content.chapters || {};
-          next.letter = item.content.texts?.letter || "";
-          next.rsvpLead = item.content.texts?.rsvpLead || "";
-          next.thanks = item.content.texts?.thanks || "";
-          next.city = item.content.city || "";
-          const list = item.content.events || [];
-          next.events = list.length
-            ? list.map((e) => ({
-                milestones: readMilestones("milestones" in e ? e.milestones : []),
-                mapLink: "mapLink" in e && typeof e.mapLink === "string" ? e.mapLink : "",
-                mapFor: [e.venue, e.address].join("\n"),
-                countdown: "countdown" in e && e.countdown === true,
-                region: e.region,
-                familyRole: e.familyRole,
-                title: e.title,
-                date: e.date.slice(0, 16),
-                venue: e.venue,
-                arrival: e.arrival || "",
-                address: e.address || "",
-                lunar: e.lunar || "",
-              }))
-            : [blankEvent()];
-          next.main = Math.max(0, list.findIndex((e) => e.main));
-          next.accounts = WHO.map((who, index) => {
-            const a = item.content.accounts?.find((x) => x.who === who || (index === 0 && x.who === "Tài khoản chung"));
-            return { shared: a?.who === "Tài khoản chung", bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
-          });
-
           if (editTarget) setBaseline({...cloneSnapshot(next),published:item.published,accepting:item.accepting!==false,
             guestbook:item.content.guestbook===true,revision:item.studioRevision});
           clearBurst();
@@ -876,6 +881,17 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
+  function restoreRelease(item:Pick<Stored,"theme"|"palette"|"content">) {
+    if (!editing || saving) return;
+    const previous = storedSnapshot(item);
+    commitSnapshot(current=>({
+      ...previous,slug:current.slug,slugTouched:current.slugTouched,
+      accounts:current.accounts,music:current.music,musicStart:current.musicStart,musicOptions:current.musicOptions,
+      savedDesigns:current.savedDesigns,placements:current.placements,
+    }),{kind:"discrete"});
+    setHasFamilies(!!item.content.families?.length);
+  }
+
   const changes = importantChanges(baseline,{groom,bride,groomFull,brideFull,theme,main,events,accounts,published,accepting,guestbook});
 
   async function submit() {
@@ -967,7 +983,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
-    changes, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    changes, restoreRelease, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];
