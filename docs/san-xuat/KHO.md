@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Ảnh VietQR** · Nạp jsQR khi chọn ảnh, giới hạn cạnh dài lúc đọc còn 1400 px. Không gửi tệp ảnh QR lên máy chủ. Đối chiếu BIN với [VietQR](https://api.vietqr.io/v2/banks) khi mở rộng danh sách ngân hàng. CRC chỉ giúp phát hiện dữ liệu lỗi. Người dùng vẫn phải kiểm tra thông tin người nhận trong ứng dụng ngân hàng. Bỏ qua số tiền và lời nhắn của mã nguồn.
+
 - **Nhạc tải lên** · Tách mã tệp khỏi đường dẫn. Studio dùng URL blob riêng cho từng khung xem trước và thu hồi cùng khung. Postgres giữ tối đa một bản đang dùng và một bản chờ mỗi thiệp. Chỉ trả tệp khớp nội dung đã lưu. Hỗ trợ HTTP Range để tua, hiện mỗi lần đọc vẫn lấy cả tệp từ DB. Đo chi phí trước khi mở rộng quy mô hoặc tăng giới hạn. Kiểm thử bằng khung MP3 im lặng.
 
 - Video cưới lưu liên kết và vai trò ảnh, không lưu HTML nhúng. `videoSource` dựng URL trình phát từ mã YouTube hoặc Vimeo, tệp MP4/WebM dùng phần tử video. Chỉ tạo iframe hoặc video khi bấm. Ảnh đại diện lấy từ thư viện cá nhân, không gọi thumbnail bên ngoài. Ghi nhớ trạng thái nhạc ngay trước khi mở và dọn trình phát khi đóng.

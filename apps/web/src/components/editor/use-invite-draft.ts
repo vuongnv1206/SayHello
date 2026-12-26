@@ -307,9 +307,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
               }))
             : [blankEvent()];
           next.main = Math.max(0, list.findIndex((e) => e.main));
-          next.accounts = WHO.map((who) => {
-            const a = item.content.accounts?.find((x) => x.who === who);
-            return { bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
+          next.accounts = WHO.map((who, index) => {
+            const a = item.content.accounts?.find((x) => x.who === who || (index === 0 && x.who === "Tài khoản chung"));
+            return { shared: a?.who === "Tài khoản chung", bankCode: a?.bankCode || "", number: a?.number || "", name: a?.name || "" };
           });
 
           clearBurst();
@@ -755,7 +755,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const patchAccount = useCallback(
     (i: number, patch: Partial<AccountForm>) => {
       const keys = Object.keys(patch).sort();
-      const isBankOnly = keys.length === 1 && keys[0] === "bankCode";
+      const isBankOnly = keys.includes("bankCode") || keys.includes("shared");
       const mode: HistoryMode = isBankOnly
         ? { kind: "discrete" }
         : { kind: "burst", key: `account:${i}:${keys.join(",")}` };
@@ -838,12 +838,19 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     [commitSnapshot]
   );
 
+  const giftAccounts = useMemo(() => {
+    const shared = accounts[0]?.shared === true;
+    return accounts.slice(0,shared ? 1 : 2).map(({bankCode,number,name},i) => ({
+      bankCode,number,name,who:shared ? "Tài khoản chung" : WHO[i],
+    }));
+  },[accounts]);
+
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
     photoSlug: editing || undefined, photoRevision, defaultMusic, guest: guest || undefined, accepting,
     theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video: videoSource(video) ? video : "", videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
-    accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+    accounts: giftAccounts,
+  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, giftAccounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -865,7 +872,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
-        accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
+        accounts: giftAccounts,
       };
       const base = "/api/cua-toi/thiep/";
       const endpoint = base + encodeURIComponent(editing || address) + "/";

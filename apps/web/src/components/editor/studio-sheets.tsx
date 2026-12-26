@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
 import { EventMilestones } from "./event-milestones";
+import { QrImport } from "./qr-import";
 import { EventDirections } from "./event-directions";
 import { invitationCopy } from "@sayhello/engine/invitation-copy";
 import { WheelTimePicker } from "./wheel-time-picker";
@@ -755,11 +756,15 @@ export function StudioSheets({
 
           {sheet === "bank" && (
             <div className="flex flex-col gap-5">
-              {WHO.map((who, i) => (
+              <Toggle title="Dùng một tài khoản chung" checked={!!accounts[0].shared}
+                note="Chỉ tài khoản đầu tiên hiện trong hộp mừng cưới."
+                onChange={shared => onPatchAccount(0,{shared})} />
+              {(accounts[0].shared ? ["Tài khoản chung"] : WHO).map((who, i) => (
                 <div key={who} className={i > 0 ? "border-t border-[var(--studio-line)] pt-4" : ""}>
                   <p className="mb-2 text-[13px] font-medium text-[var(--studio-muted)]">{who}</p>
                   <div className="flex flex-col gap-2.5">
-                    <Select size="sm" ariaLabel={`Ngân hàng ${who}`} value={accounts[i].bankCode} onChange={(next) => onPatchAccount(i, { bankCode: next })}>
+                    <QrImport who={who} banks={banks} apply={value => onPatchAccount(i,value)} />
+                    <Select size="sm" ariaLabel={`Ngân hàng ${who}`} value={accounts[i].bankCode} onChange={(next) => onPatchAccount(i, next ? { bankCode: next } : {bankCode:"",number:"",name:""})}>
                       <option value="">Không dùng</option>
                       {banks.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
                     </Select>

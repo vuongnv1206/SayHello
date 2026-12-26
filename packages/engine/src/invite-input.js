@@ -142,7 +142,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     if (!/^\d{6,20}$/.test(number)) return fail('Số tài khoản gồm 6 đến 20 chữ số');
     const name = accountName(a.name);
     if (!name) return fail('Thiếu tên chủ tài khoản');
-    accounts.push({ who: a.who === 'Cô dâu' ? 'Cô dâu' : 'Chú rể', bank: bank[1], bankCode: bank[0], number, name });
+    accounts.push({ who: a.who === 'Tài khoản chung' ? a.who : a.who === 'Cô dâu' ? 'Cô dâu' : 'Chú rể', bank: bank[1], bankCode: bank[0], number, name });
   }
 
   const wording = news ? undefined : readWording(body.wording);

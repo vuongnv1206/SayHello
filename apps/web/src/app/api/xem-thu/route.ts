@@ -79,6 +79,9 @@ export async function POST(request: Request) {
     accepting: true,
     groom: typeof raw.groom === "string" && raw.groom.trim() ? raw.groom : demo.groom?.short || "Nhật Minh",
     bride: typeof raw.bride === "string" && raw.bride.trim() ? raw.bride : demo.bride?.short || "Thanh Trúc",
+    // Incomplete rows should not reset the rest of a live Studio preview.
+    accounts: Array.isArray(raw.accounts) ? raw.accounts.filter((a: {bankCode?:string; number?:string; name?:string}) =>
+      a?.bankCode && typeof a.number === "string" && /^\d{6,20}$/.test(a.number) && typeof a.name === "string" && a.name.trim()) : [],
     events: mergedEvents,
     main: hasCustomDate || mergedEvents.length > 0 ? raw.main : 0,
   });

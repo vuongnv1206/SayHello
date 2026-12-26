@@ -304,6 +304,7 @@ function accountsEqual(a: AccountForm[], b: AccountForm[]): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) {
     if (
+      !!a[i].shared !== !!b[i].shared ||
       a[i].bankCode !== b[i].bankCode ||
       a[i].number !== b[i].number ||
       a[i].name !== b[i].name

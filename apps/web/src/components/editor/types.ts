@@ -24,7 +24,7 @@ export type Milestone = { time: string; label: string };
 export type EventForm = { milestones?: Milestone[]; mapLink?: string; mapFor?: string; countdown?: boolean; region?: string; familyRole?: string; arrival?: string; title: string; date: string; venue: string; address: string; lunar: string };
 export type Wording = { host: string; region: string };
 export type Family = { representative?: string; rank?: string; father: string; mother: string; address: string };
-export type AccountForm = { bankCode: string; number: string; name: string };
+export type AccountForm = { shared?: boolean; bankCode: string; number: string; name: string };
 export type Stored = {
   slug: string;
   theme: string;
