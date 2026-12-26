@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { arrangeDraftPhotos, rotateUnpinned, type PhotoPlacement } from "../draft-history";
+import { arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
 import { PhotoNote } from "./photo-note";
@@ -12,7 +12,7 @@ import {
   putDraftPhoto,
   type DraftPhotoItem,
 } from "./draft-photos";
-import { compressImage } from "./image-tools";
+import { prepareDraftImage } from "./image-tools";
 import { PhotoSlotCard } from "./photo-slot-card";
 import { usePhotoUpload, type Chapters, type CropMode } from "./use-photo-upload";
 
@@ -30,6 +30,18 @@ type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: Ph
 function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
   const [library, setItems] = useState<(DraftPhotoItem & PhotoPlacement)[]>([]);
   const items = arrangeDraftPhotos(library, placements);
+  const originals = new Map<string, number>();
+  const matches = items.map((item, i) => {
+    if (item.digest) {
+      const first = originals.get(item.digest);
+      if (first !== undefined) return "Trùng ảnh " + (first + 1);
+      originals.set(item.digest, i);
+    }
+    for (let j = i - 1; j >= Math.max(0, i - 12); j--) {
+      if (photoMatch(item, items[j]) === "similar") return "Gần giống ảnh " + (j + 1);
+    }
+    return "";
+  });
   const addedUrls = useRef(new Set<string>());
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState("");
@@ -44,7 +56,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
       const mapped = records.map((r) => {
         const url = URL.createObjectURL(r.blob);
         urls.push(url);
-        return { id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
+        return { sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
       });
       setItems(mapped);
     }).catch(() => {
@@ -65,7 +77,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
       for (const [i, raw] of files.entries()) {
         if (!raw.type.startsWith("image/")) continue;
         setStatus(`Đang nén & thêm ảnh ${i + 1}/${files.length}...`);
-        const compressed = await compressImage(raw);
+        const { file: compressed, analysis } = await prepareDraftImage(raw);
         if (compressed.size > 4 * 1024 * 1024) {
           setError("Một số ảnh vẫn quá lớn (> 4 MB), vui lòng chọn ảnh nhẹ hơn.");
           continue;
@@ -74,17 +86,22 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         const createdAt = Date.now();
         const order = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1 + added.length;
         const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
-        const rec = { id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
+        const rec = { ...analysis, id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
         await putDraftPhoto(rec);
         const url = URL.createObjectURL(compressed);
         addedUrls.current.add(url);
-        added.push({ id, name: rec.name, role, focus: 50, order, createdAt, url, size: compressed.size });
+        const item = { ...analysis, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
+        added.push(item);
+        if (added.length === 1) {
+          setItems(prev => [...prev, item]);
+          onChange();
+        }
       }
     } catch {
       setError("Chưa lưu tạm được ảnh trên trình duyệt này.");
     } finally {
-      if (added.length) {
-        setItems((prev) => [...prev, ...added]);
+      if (added.length > 1) {
+        setItems((prev) => [...prev, ...added.slice(1)]);
         onChange();
       }
       setStatus("");
@@ -159,6 +176,9 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
                 <span className="absolute left-2 top-2 rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white">
                   #{idx + 1} · {FOCUS_LABELS[item.focus]}
                 </span>
+                {matches[idx] && <span className="pointer-events-none absolute inset-x-1 bottom-1 rounded bg-black/75 px-1 text-center text-[13px] text-white">
+                  {matches[idx]}
+                </span>}
                 <button
                   type="button"
                   aria-label={`Xoá ảnh nháp ${idx + 1}`}

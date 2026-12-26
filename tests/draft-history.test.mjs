@@ -6,7 +6,7 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
-  arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
+  photoMatch, arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
 } from '../apps/web/src/components/editor/draft-history.ts';
 
 test('switching A → B → A keeps the latest wedding details and each design separately', () => {
@@ -231,4 +231,22 @@ test('duplicate preserves event metadata, primary identity and four-event limit'
   assert.equal(full.main, 2);
   assert.equal(duplicateDraftEvent(full, 1), full);
   assert.equal(duplicateDraftEvent(original, -1), original);
+});
+
+test('new photos diversify without moving manual, pinned or hidden shots', () => {
+  const shot = (id, value) => ({ id, digest: id, sample: new Uint8ClampedArray(256).fill(value) });
+  const a = shot('a', 10), near = shot('near', 12), b = shot('b', 180);
+  const copy = { ...a, id: 'copy' };
+  assert.equal(photoMatch(a, copy), 'exact');
+  assert.equal(photoMatch(a, near), 'similar');
+  assert.equal(photoMatch(a, b), null);
+  assert.equal(photoMatch(a, {}), null);
+  const photos = [a, near, b, copy];
+  const ids = list => list.map(item => item.id);
+  assert.deepEqual(ids(arrangeDraftPhotos(photos)), ['a','b','near','copy']);
+  assert.deepEqual(ids(arrangeDraftPhotos(photos, [a, near])), ['a','near','b','copy']);
+  for (const flag of ['hidden','pinned']) {
+    assert.deepEqual(ids(arrangeDraftPhotos([a, near, { ...b, [flag]: true }, copy])), ids(photos));
+  }
+  assert.deepEqual(ids(photos), ['a','near','b','copy']);
 });

@@ -3,12 +3,38 @@ const MAX_DIMENSION = 2048;
 const SKIP_BELOW_BYTES = 1.5 * 1024 * 1024;
 const TARGET_MAX_BYTES = 3.5 * 1024 * 1024;
 
-export async function compressImage(file: File): Promise<File> {
+type PhotoAnalysis = { sample?: Uint8ClampedArray; digest?: string };
+
+export async function prepareDraftImage(raw: File) {
+  const analysis: PhotoAnalysis = {};
+  const file = await compressImage(raw, analysis);
+  try {
+    if (file.size <= 4 * 1024 * 1024 && globalThis.crypto?.subtle) {
+      const bytes = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      analysis.digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+    }
+  } catch { /* A missing checksum must not block importing the photo. */ }
+  return { file, analysis };
+}
+
+export async function compressImage(file: File, analysis?: PhotoAnalysis): Promise<File> {
   if (!file.type.startsWith("image/")) return file;
   let bitmap: ImageBitmap | null = null;
   try {
     bitmap = await createImageBitmap(file);
     const { width, height } = bitmap;
+    if (analysis) {
+      try {
+        const thumb = document.createElement("canvas");
+        thumb.width = thumb.height = 8;
+        const context = thumb.getContext("2d");
+        if (context) {
+          context.imageSmoothingQuality = "high";
+          context.drawImage(bitmap, 0, 0, 8, 8);
+          analysis.sample = context.getImageData(0, 0, 8, 8).data;
+        }
+      } catch { /* Keep the original compression path on restricted browsers. */ }
+    }
     const needsResize = width > MAX_DIMENSION || height > MAX_DIMENSION;
     if (!needsResize && file.size <= SKIP_BELOW_BYTES) {
       return file;

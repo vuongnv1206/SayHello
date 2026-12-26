@@ -10,7 +10,7 @@ import type { LivePreviewPayload } from "./live-preview";
 import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
-import { compressImage } from "./photos/image-tools";
+import { compressImage, prepareDraftImage } from "./photos/image-tools";
 import { uploadInvitePhotoForRole } from "./photos/use-photo-upload";
 import {
   suggestionsForField,
@@ -1821,7 +1821,9 @@ export function StudioCanvas({
     if (!file || !file.type.startsWith("image/")) return;
     setPhotoBanner(null);
     const curPayload = payloadRef.current;
-    const compressed = await compressImage(file);
+    const { file: compressed, analysis } = curPayload.photoSlug
+      ? { file: await compressImage(file), analysis: {} }
+      : await prepareDraftImage(file);
     const pk = pending?.photoKey || "__fallback__";
     const role: PhotoRole = pending ? pending.role : "hero";
 
@@ -1833,7 +1835,7 @@ export function StudioCanvas({
         const id = crypto.randomUUID();
         // DOM keys restart at p1 on every render. Never use them to overwrite a stored file.
         await putDraftPhoto({
-          id, name: compressed.name, role: "", focus: 50,
+          ...analysis, id, name: compressed.name, role: "", focus: 50,
           order: (records.at(-1)?.order ?? -1) + 1, createdAt: Date.now(), blob: compressed,
         });
         if (payloadRef.current.theme === curPayload.theme) {
@@ -1842,7 +1844,7 @@ export function StudioCanvas({
           }));
           const previous = photos[index];
           const replacement: PhotoPlacement = {
-            id, role: role || previous?.role || "", focus: 50, pinned: previous?.pinned,
+            id, role: role || previous?.role || "", focus: 50, pinned: true,
           };
           if (previous) {
             next[index] = replacement;

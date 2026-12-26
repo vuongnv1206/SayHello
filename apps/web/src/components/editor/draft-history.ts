@@ -43,13 +43,48 @@ export function readPlacements(raw: unknown): PhotoPlacement[] {
   return result;
 }
 
-export function rotateUnpinned(items: PhotoPlacement[]): PhotoPlacement[] {
-  const movable = items.filter(item => !item.pinned && !item.hidden);
-  let index = 0;
-  return items.map(item => item.pinned || item.hidden ? item : movable[++index % movable.length]);
+type Sample = Pick<DraftPhotoMeta, "digest" | "sample">;
+
+export function photoMatch(a: Sample, b: Sample) {
+  if (a.digest && a.digest === b.digest) return "exact";
+  if (a.sample?.length !== 256 || b.sample?.length !== 256) return null;
+  // Compare small RGBA previews. Count transparency so cut-outs are not mistaken for black photos.
+  const limit = 256 * 11 * 11;
+  let distance = 0;
+  for (let i = 0; i < 256; i++) {
+    distance += (a.sample[i] - b.sample[i]) ** 2;
+    if (distance > limit) return null;
+  }
+  return "similar";
 }
 
-export function arrangeDraftPhotos<T extends PhotoPlacement>(photos: T[], placements: PhotoPlacement[] = []): (T & PhotoPlacement)[] {
+function separateSimilar<T extends PhotoPlacement & Sample>(items: T[], start: number): T[] {
+  let previous: T | undefined;
+  for (let i = 0; i < items.length; i++) {
+    const current = items[i];
+    if (current.hidden) continue;
+    if (i >= start && previous && !current.pinned && photoMatch(previous, current)) {
+      // Bound lookahead so long bursts of similar photos stay cheap on phones.
+      for (let j = i + 1; j < Math.min(i + 13, items.length); j++) {
+        const candidate = items[j];
+        if (candidate.hidden || candidate.pinned || photoMatch(previous, candidate)) continue;
+        [items[i], items[j]] = [candidate, current];
+        break;
+      }
+    }
+    previous = items[i];
+  }
+  return items;
+}
+
+export function rotateUnpinned<T extends PhotoPlacement & Sample>(items: T[]): T[] {
+  const movable = items.filter(item => !item.pinned && !item.hidden);
+  let index = 0;
+  const rotated = items.map(item => item.pinned || item.hidden ? item : movable[++index % movable.length]);
+  return separateSimilar(rotated, 0);
+}
+
+export function arrangeDraftPhotos<T extends PhotoPlacement & Sample>(photos: T[], placements: PhotoPlacement[] = []): (T & PhotoPlacement)[] {
   const remaining = new Map(photos.map(photo => [photo.id, photo]));
   const result: T[] = [];
   const roles = new Set<string>();
@@ -60,10 +95,11 @@ export function arrangeDraftPhotos<T extends PhotoPlacement>(photos: T[], placem
     roles.add(placement.role);
     remaining.delete(photo.id);
   }
+  const fixed = result.length;
   for (const photo of remaining.values()) {
     result.push(photo.role && roles.has(photo.role) ? { ...photo, role: "" } : photo);
   }
-  return result;
+  return separateSimilar(result, fixed);
 }
 
 export type InviteDraftSnapshot = {

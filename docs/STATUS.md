@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [Đợt 5.1](STUDIO.md) đã kiểm tra nhận diện ảnh nháp trùng, gần giống, xếp xen kẽ và giữ ghim sau tải lại trên Chromium 320/390/1440. Kiểm tra lại đủ nội dung mẫu và thay ảnh minh họa trên 64 mẫu. Chưa đo máy thật.
+
 [Quyết định 01–56 và kế hoạch triển khai](STUDIO.md) là đầu mối cho `/tao-thiep/`. Mục 4.1 đã nối người mời và lời tự viết vào thân thiệp. Xem phạm vi kiểm thử và các phần còn mở trong kế hoạch. Các hạng mục trong kế hoạch chưa phải xác nhận đã triển khai hay nghiệm thu.
 
 Đợt 1 đang triển khai, chưa duyệt phát hành. Nháp mới từ trang chủ cho nhập hai tên ngay trên màn hình đầu, ưu tiên thiệp mời cưới. Mẫu đã chọn và nháp cũ vào thẳng Studio. Dùng mẫu này trên demo thiệp cưới chuyển tên, ngày, khách, biến thể, trạng thái mở và vị trí cuộn sang Studio. Đổi mẫu vẫn giữ các buổi lễ. Ngày truyền vào chỉ đổi ngày của buổi chính.
