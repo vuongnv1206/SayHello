@@ -14,7 +14,7 @@
 - **Mẫu có nguồn (Source-First):** Trong ngữ cảnh sản xuất, chỉ cần link mẫu thiệp là đủ để triển khai trọn mẫu theo [quy trình](docs/THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn). Giữ biến thể, tự tìm ID đã có để tránh trùng, chạy `npm run inspect:source -- "<URL>"` và đọc mã công khai trước. Áp dụng cả khi rà mẫu cũ.
 - **Reuse → Port → Rebuild.** Dùng lại mã, tài nguyên và thư viện có quyền phù hợp. Khi chuyển sang engine, giữ cơ chế, hình học, nhịp và responsive của nguồn. Chỉ dựng lại phần có trở ngại cụ thể. Ưu tiên độ sát nguồn hơn sự tiện lợi của helper nội bộ. Không đoán bằng ảnh khi đọc được mã. Tự kiểm tra, sửa và kiểm lại đến bước ⑤.
 
-- Khi chủ dự án nêu phong cách hoặc ý tưởng riêng, tự tra [Kho sáng tạo](docs/san-xuat/KHO.md), đánh giá độ phù hợp rồi chỉ phối những gì giúp ý tưởng rõ hơn theo [quy trình](docs/THEMES.md). Áp dụng tiêu chí chọn lọc tại kho. Có thể bỏ qua toàn bộ kỹ thuật cũ hoặc không thêm mục mới.
+- [Chọn cách làm theo từng phần](docs/THEMES.md#chọn-cách-làm-theo-từng-phần). Giữ phần có nguồn, tự phát triển phần thiếu theo bản sắc mẫu. Khi được giao phong cách, tự chọn hướng. Tra [kho](docs/san-xuat/KHO.md) theo nhu cầu trước khi thiết kế thêm. Dùng chung nghiệp vụ, chỉ dùng lại giao diện khi phù hợp.
 
 - Theo [quyết định sản xuất](docs/san-xuat/README.md) và [tiến độ](docs/STATUS.md). Làm trọn từng mẫu từ khảo sát đến nghiệm thu và tích lũy, chủ động chuyển tiếp sau bước ⑤. Chỉ chủ dự án xác nhận bước ⑥. Duyệt phát hành riêng.
 - Mẫu mới tạm Standard (basic). Theme quyết định bố cục và hiệu ứng. Mở theo nhịp nguồn, phản hồi ngay, nghi thức dài có data-skip dễ tìm. Tôn trọng ✦, ?tier=lite và prefers-reduced-motion.

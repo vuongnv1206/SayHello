@@ -21,9 +21,9 @@ test('captures the selected variant, motion and lazy module across three viewpor
     }
     res.setHeader('Content-Type', 'text/html');
     res.end(`<meta name="viewport" content="width=device-width">
-      <style>@media (max-width: 600px) { button { color: red } }</style>
-      <button onclick="this.animate([{opacity:0},{opacity:1}], 450); import('/late.js')">Open</button>
-      <svg></svg><p>${req.url}</p>`);
+      <style>@media (max-width: 600px) { button:hover { color: red } }</style>
+      <button data-aos="fade-up" onclick="this.animate([{opacity:0},{opacity:1}], 450); import('/late.js')">Open</button>
+      <svg></svg><div style="height:1600px"></div><p>${req.url}</p>`);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
@@ -38,6 +38,12 @@ test('captures the selected variant, motion and lazy module across three viewpor
     assert.match(await read('scrolled.dom.txt'), /data-loaded="yes"/);
     const info = JSON.parse(await read('opened.json'));
     assert.equal(info.svg.length, 1);
+    assert.equal(info.motionRules[0].hover, true);
+    assert.match(info.motionRules[0].conditions[0], /600px/);
+    assert.equal(info.aos[0]['data-aos'], 'fade-up');
+    assert.ok(info.animations[0].origin);
+    assert.ok(JSON.parse(await read('scrolled.json')).scrollY > 0);
+    assert.equal(JSON.parse(await read('returned.json')).scrollY, 0);
     assert.match(info.media[0], /600px/);
     assert.ok(info.animations.some(a => a.timing.duration === 450));
     const script = JSON.parse(await read('network.json')).find(item => item.url.endsWith('/late.js'));

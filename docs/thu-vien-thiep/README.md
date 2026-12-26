@@ -4,7 +4,7 @@
 
 **[Đợt 0 · Kiểm kê và đối chiếu 44 nguồn](KIEM-KE.md)** · Đã rà 36 mã cho chọn mới, 12 mã lưu trữ và ghi riêng 20 thư mục thử nghiệm. Kế hoạch phân nhóm cũ đã gác.
 
-**Đọc trước khi tiếp tục bộ mẫu** · [Mẫu đã ưng và kế hoạch triển khai](MAU-DA-UNG.md). Đã gom 23 mẫu, 2 tương tác và 2 nhóm Nhật, Thái. Dừng mở rộng kho 240, ưu tiên làm sát mẫu đã chọn. Đang xem M01.
+**Đọc trước khi tiếp tục bộ mẫu** · [Mẫu đã ưng và kế hoạch triển khai](MAU-DA-UNG.md). Đã gom 23 mẫu, 2 tương tác và 2 nhóm Nhật, Thái. Dừng mở rộng kho 240, ưu tiên làm sát mẫu đã chọn. Xem [trạng thái hiện tại](../STATUS.md) để chọn việc tiếp theo.
 
 **[Đợt 07 · Đối chiếu ảnh và mẫu thực tế](nghien-cuu-07.md)** · 240 mã đã có liên kết ảnh, bài chứa ảnh và mẫu Paperless Post bên cạnh nguồn ý tưởng cũ. Tìm theo mã, chủ điểm tiếng Anh hoặc tên mẫu. Sửa dữ liệu [đối chiếu](doi-chieu-anh.txt) rồi chạy lại trình tạo bên dưới. Mở nguồn cần mạng. 215 tên tệp ảnh riêng, 135 trang tệp xác nhận có khung ảnh, 80 trang bị giới hạn HTTP 429 khi kiểm. Cả 38 URL mẫu trả HTTP 200. Chưa duyệt thủ công từng cặp. Ba hướng X01–03 trong hồ sơ chờ so sánh, chưa cộng vào 240.
 
@@ -31,7 +31,7 @@ Mở HTML trong trình duyệt. Tìm không dấu, lọc theo nhóm, chọn th�
 
 **Ba cặp cần so trước khi đếm.** A19 và V23 cùng là Tờ Gấp Ba, một bên chia theo buổi và một bên chia theo nội dung. A21 và H13 cùng tên Herbarium, một bên theo hoa và một bên theo nơi chụp. A24 và K37 cùng là Paper Relief, một bên nối hai họ và một bên hé ảnh. Giữ riêng để phản biện, chưa tính hai chủ đề cho mỗi cặp.
 
-**Sàng lọc tiếp.** Dùng cùng ảnh, thử ít ảnh và tắt hiệu ứng. Nếu chỉ còn kiểu album, hiệu ứng hoặc bố cục phụ, đưa vào kho thành phần. Nếu hai đề tài chỉ khác chất liệu, giữ như biến thể. Đối chiếu tám trục trong [kho ý tưởng](kho-y-tuong.md) trước khi đề xuất mã mới. Không có quyết định duyệt, đổi hạng hay sửa sản phẩm trong đợt này.
+**Sàng lọc tiếp.** Dùng cùng ảnh, thử ít ảnh và tắt hiệu ứng. Nếu chỉ còn kiểu album, hiệu ứng hoặc bố cục phụ, đưa vào kho thành phần. Nếu hai đề tài chỉ khác chất liệu, giữ như biến thể. Có thể tham khảo [bảng so lịch sử](kho-y-tuong.md) khi cần phân biệt hai ý tưởng. Không có quyết định duyệt, đổi hạng hay sửa sản phẩm trong đợt này.
 
 **[Kho ý tưởng thiết kế](kho-y-tuong.md)** · Tách chủ đề gốc, cách triển khai và chi tiết dùng lại. [Đợt 6](chu-de-06.md) gồm 14 bản xem ở các mức độ khác nhau và 10 tham khảo từ danh mục, thiệp in. Không cộng các nguồn này vào số mẫu SayHello.
 

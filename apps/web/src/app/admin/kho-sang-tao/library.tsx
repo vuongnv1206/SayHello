@@ -1,5 +1,6 @@
 "use client";
 
+import { findIdeas } from "./ideas.mjs";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Select } from "@/components/ui/form-controls";
@@ -276,6 +277,8 @@ function Browser({ data }: { data: Catalog }) {
       return matchesSearch(item);
     }).length;
 
+  const [showIdeas, setShowIdeas] = useState(false);
+  const ideas = useMemo(() => findIdeas(data.ideas, search), [data.ideas, search]);
   const techniqueCount = Object.keys(applications).length;
   const sourceCount = Object.keys(sources).length;
 
@@ -321,7 +324,7 @@ function Browser({ data }: { data: Catalog }) {
           <input
             type="search"
             aria-label="Tìm trong kho sáng tạo"
-            placeholder="Tìm kỹ thuật, cử chỉ, mẫu gốc…"
+            placeholder="Tìm theo nhu cầu, kỹ thuật, mẫu…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="min-h-[44px] w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-ink-soft focus:outline-none"
@@ -340,6 +343,32 @@ function Browser({ data }: { data: Catalog }) {
           )}
         </div>
       </header>
+
+      <section className="mt-5 border-b border-line pb-5">
+        <button type="button" aria-expanded={showIdeas} aria-controls="design-ideas"
+          onClick={() => setShowIdeas(!showIdeas)}
+          className="flex min-h-11 w-full items-center justify-between gap-3 text-left font-medium hover:text-accent">
+          <span>Gợi ý thiết kế theo nhu cầu ({ideas.length})</span>
+          <span className="text-sm text-accent">{showIdeas ? "Thu gọn" : "Xem gợi ý"}</span>
+        </button>
+        <div id="design-ideas" hidden={!showIdeas}>
+          <p className="mb-4 text-base text-ink-muted">
+            Tìm ở ô trên, thử “ít ảnh”, “nhiều lễ” hoặc “hồi âm”. Gợi ý để phát triển thêm từ demo.
+            Bộ lọc bên dưới chỉ áp dụng cho cảnh trong phòng thử.
+          </p>
+          {!ideas.length && <p>Chưa có gợi ý phù hợp. Thử bớt từ khóa.</p>}
+          <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {ideas.map(({ id, name, tags, idea }) => (
+              <li key={id} className="border-t border-line pt-3">
+                <a href={`/demo/${id}/`} target="_blank" rel="noopener noreferrer"
+                  className="font-medium text-accent hover:underline">{name} ↗</a>
+                <p className="my-1 text-sm text-ink-muted">{tags}</p>
+                <p className="text-base leading-relaxed">{idea}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section
         aria-label="Chế độ xem và bộ lọc kho"

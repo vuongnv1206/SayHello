@@ -1,15 +1,13 @@
 ---
 name: wedding-quality-review
-description: Phản biện thiết kế thiệp cưới SayHello từ mã nguồn, bản chạy, video và ảnh
+description: Phản biện bản chạy, độ sát nguồn và sự liền mạch của phần tự thiết kế trong thiệp SayHello
 ---
-# Phản biện thiết kế thiệp cưới SayHello
-Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [định nghĩa 5 lớp cùng quy trình Source-First](../../../docs/THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
+# Phản biện bản chạy, độ sát nguồn và sự liền mạch của phần tự thiết kế trong thiệp SayHello
 
-Dùng mục Kiểm chứng và bàn giao của `docs/THEMES.md`. Với mẫu có nguồn, đối chiếu xem cơ chế & thông số đã trích từ mã nguồn công khai (`[nguồn]`) hay chỉ đang đoán bằng mắt. Đặt ảnh trước/sau cạnh nhau, thử bỏ bìa, bỏ màu và tắt riêng lớp 5 (`fx`). Ghi mẫu, thiết bị, trạng thái, lỗi, ảnh hưởng, cách sửa và phép thử lại. Mục chưa quan sát để trống.
+Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [cách làm theo từng phần](../../../docs/THEMES.md#chọn-cách-làm-theo-từng-phần).
 
-- Ví dụ phù hợp — Tháp Ly thiếu tháp ở bản tĩnh. Thử khung cuối có tầng ly và so khi tắt hiệu ứng.
-- Loại hoặc sửa — Chấm VIP vì dùng WebGL, hoặc coi `data-fx="off"` phải xoá cả nghi thức mở/tương tác.
+Dùng [mức kiểm chứng](../../../docs/THEMES.md#3-kiểm-chứng-và-bàn-giao) và [nghiệm thu](../../../docs/san-xuat/NGHIEM-THU.md). Xem nguồn và bản chạy cùng biến thể, thao tác và khổ. Phân biệt lỗi chuyển mã, khác biệt Việt hóa có chủ đích và phần chưa quan sát. Ảnh lite chỉ cho biết bố cục tĩnh.
 
-Lưu bằng chứng kèm đề xuất trong hồ sơ mẫu. Phân biệt rõ `[nguồn]`, `[đo]`, giả thuyết và phản hồi người thật.
+Thử đọc từ giữa thiệp. Có nhận ra cùng tác giả với bìa qua tỷ lệ chữ, nhịp ảnh và cách thao tác? So với mẫu gần nhất trong [kho](../../../docs/san-xuat/KHO.md). Nếu đoạn giữa giống nhau, xem có lý do từ nguồn hay dữ liệu, hay do dùng nguyên giao diện mặc định. Đừng ép khác khi giải pháp đang phù hợp.
 
-Ghi quyết định, bằng chứng và giới hạn vào README chủ đề theo hạng.
+Thử tìm giờ, đường đi và hồi âm khi ảnh ít, tên dài hoặc bỏ qua bìa. Khi được giao triển khai, tự sửa và thử lại phần bị ảnh hưởng. Ghi ngắn bằng chứng, giới hạn và điều đáng tích lũy trong README chung. Tách kiểm kỹ thuật, nhận xét thẩm mỹ và duyệt của chủ dự án.

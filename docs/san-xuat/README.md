@@ -11,10 +11,12 @@
 
 ## Vòng làm một mẫu
 
-1. **Đọc mã nguồn công khai & khảo sát (`[nguồn]`).** Đọc trực tiếp HTML/DOM, CSS, `@keyframes`, JS, SVG, shader và thư viện công khai trước để lấy đúng cơ chế và thông số. Xem case chính từ đầu tới cuối (mở thường và bỏ qua), khảo sát thêm case công khai nếu có kỹ thuật khác. Ghi kích thước, ngày, URL, cử chỉ, bằng chứng và quyền dùng trong README theme. Nếu nguồn bị chặn, tìm demo hoặc video công khai liên quan; phân biệt rõ `[nguồn]`, `[đo]`, `[ước lượng]` và phần chưa xác minh.
+1. **Khảo sát.** [Chọn cách làm theo từng phần](../THEMES.md#chọn-cách-làm-theo-từng-phần). Nếu có nguồn, đọc mã và chạy đúng biến thể. Nếu bị chặn, tìm demo hoặc video công khai liên quan và ghi giới hạn. Với phần tự thiết kế, tra kho theo nhu cầu.
+
 2. **Dựng đúng cơ chế.** Triển khai theo phạm vi đã duyệt: chứng minh cơ chế đặc trưng trước, sau đó hoàn thiện mở bìa, chuyển cảnh, album, thân và tiện ích. Thay đổi lớn về sáng tạo trình riêng.
-3. **Kiểm chứng & đối chiếu (`[đo]`).** Chạy bản Việt cạnh nguồn cùng kích thước và thao tác, thử dữ liệu dài và thiếu theo [nghiệm thu ba lớp](NGHIEM-THU.md). Sửa sai khác đã xác minh, giữ bằng chứng cần thiết, ghi rõ đặc điểm bắt buộc và phần còn khác.
-4. **Tích lũy có chọn lọc.** Ngay khi một trải nghiệm đạt, tách kỹ thuật có ích, giữ tạo hình riêng trong theme. Hợp nhất code trùng, kiểm hồi quy. Chỉ bổ sung kỹ thuật đạt [tiêu chí chọn lọc](KHO.md). Không chờ mẫu thứ hai, không tạo tùy chọn giả định, chỉ tái cấu trúc phần liên quan.
+3. **Kiểm chứng & đối chiếu (`[đo]`).** So với nguồn nếu có, tự phản biện phần thiết kế thêm, thử dữ liệu dài và thiếu theo [nghiệm thu ba lớp](NGHIEM-THU.md). Sửa sai khác đã xác minh, giữ bằng chứng cần thiết, ghi rõ đặc điểm bắt buộc và phần còn khác.
+4. **Tích lũy có chọn lọc.** Xem điều đáng dùng lại theo [hướng dẫn tại kho](KHO.md). Có thể chỉ cần ghi cách thiết kế hoặc bổ sung giới hạn vào mục cũ. Khi tách mã chung, giữ tạo hình riêng và kiểm hồi quy.
+
 5. **Bàn giao.** Ghi chi tiết tại README theme và mốc tổng quan tại [STATUS.md](../STATUS.md) theo [quy tắc bàn giao](../../AGENTS.md). Ưu tiên an toàn dữ liệu và lỗi chặn thiệp, sản phẩm hiện tại, tích lũy, cải tiến mẫu cũ rồi biến thể. Bảo toàn mẫu cũ khi đồng bộ docs, code và test.
 
 ## Sau bộ mẫu tham khảo

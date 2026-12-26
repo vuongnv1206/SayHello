@@ -1,15 +1,13 @@
 ---
 name: wedding-art-direction
-description: Chọn hướng mỹ thuật và moodboard cho thiệp cưới SayHello
+description: Thiết kế phần thiếu hoặc phát triển phong cách riêng cho thiệp cưới SayHello
 ---
-# Chọn hướng mỹ thuật và moodboard cho thiệp cưới SayHello
-Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [quy trình thiết kế](../../../docs/THEMES.md).
+# Thiết kế phần thiếu hoặc phát triển phong cách riêng cho thiệp cưới SayHello
 
-Tìm 3 cách thể hiện khác nhau về vật liệu, nguồn sáng và cấu trúc trang. Gắn link, quyền sử dụng, điều học và điều bỏ cho từng ảnh. Dàn ba bìa cùng tên, ảnh và ngày. So tiếp thân ở 390px và 320px.
+Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [cách làm theo từng phần](../../../docs/THEMES.md#chọn-cách-làm-theo-từng-phần).
 
-- Ví dụ phù hợp — Trắng Ngà dùng chữ in nổi dẫn mắt đến ngày, phần lịch giữ trục chữ ấy.
-- Loại hoặc sửa — Ba nền kem chỉ đổi hoa. Bỏ trang trí và dựng lại tỷ lệ chữ, khoảng trống, trục đọc.
+Đọc từ bìa tới kết. Xem đường căn chữ, tỷ lệ khoảng trống, biên ảnh, ánh sáng, nhịp dừng và cách người dùng chuyển cảnh. Với nguồn ngắn, thử kéo dài một nguyên tắc sang phần cần bổ sung. Ví dụ nếp gấp có thể chia hai lịch lễ, còn chữ in nổi có thể dẫn từ tên đến ngày.
 
-Lưu bằng chứng kèm đề xuất trong hồ sơ mẫu. Phân biệt giả thuyết với kết quả người thật.
+Tra [kho](../../../docs/san-xuat/KHO.md) theo nội dung cần giải quyết. Xem bản chạy trước khi chọn giao diện có sẵn. Giữ nghiệp vụ của engine, thay bố cục khi helper áp đặt nhịp khác. Với ý tưởng mới, thử các hướng khác cấu trúc trên cùng ảnh và tên khi việc so sánh giúp quyết định. Ghi nguồn và quyền dùng tài sản được chọn.
 
-Ghi quyết định, bằng chứng và giới hạn vào README chủ đề theo hạng.
+Xem phần thân riêng trên màn hẹp và rộng, thử tên dài và ít ảnh. Nếu chỉ bìa có bản sắc, sửa trục đọc, tỷ lệ và khoảng nghỉ trước khi thêm họa tiết. Ghi quyết định đáng giữ ở README chủ đề.

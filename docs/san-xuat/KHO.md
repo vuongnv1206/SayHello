@@ -1,5 +1,23 @@
 # Kho kỹ thuật và kiến thức thiết kế
 
+## Tra theo nhu cầu
+
+Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. Từ gốc repo chạy `npm run ideas -- "nhiều lễ"`, `npm run ideas -- "ít ảnh"` hoặc `npm run ideas -- "hồi âm tối giản"`. Tìm đủ các từ, có thể bỏ dấu và đổi thứ tự. Nếu ít kết quả, bớt từ rồi tra tiếp theo vật liệu hoặc cử chỉ. Mở demo đúng ID, đối chiếu README và mã. Tra ID trong [ánh xạ](../../packages/theme-files.json) khi tên biến thể khác tên thư mục.
+
+- [Gợi ý](../../apps/web/src/app/admin/kho-sang-tao/ideas.json) là hướng vận dụng từ từng demo, gồm cả cách thích ứng khi dữ liệu đổi. Đây không phải cam kết demo đã xử lý hết các trường hợp. Khi có bài học hữu ích, cập nhật thẻ gần nhất hoặc thêm theo ID kèm từ khóa, cách làm và giới hạn. Không ép mẫu mới đóng góp thẻ.
+- Với lỗi hoặc kinh nghiệm kỹ thuật, bổ sung ngắn tại mục liên quan bên dưới, trỏ tới mã hoặc README. Với cảnh đã kiểm chứng cần xem và thử riêng, dùng [quy trình Admin](#kho-sáng-tạo-trong-admin). Chỉ tách helper khi hành vi chung có đầu vào và vòng đời rõ.
+- Nếu đang tìm cách trình bày RSVP, thử so phiếu tại chỗ của Exhibit với trục chữ của Trắng Ngà và lựa chọn buổi của Hai Miền. Cùng nghiệp vụ vẫn có thể khác vị trí, hình thức và thao tác. Khi không hợp, bỏ cả ba.
+
+## Khi phần thân dễ lặp
+
+- [seasonTheme](../../packages/standard-kit/src/season-scenes.js) nhận `sections(scenes(mark))` và mặc định `autoReveal=true` cho bài chuyện, ảnh kết và tiêu đề cảm ơn. Xem cả DOM do `scenes` tạo. Nếu nguồn có nhịp riêng, dùng `autoReveal:false` và chọn phần cần dựng riêng. So [T11](../../packages/themes/ecardgarden/basic/theme.js) chạy lại với [T12](../../packages/themes/everafter/basic/theme.js) chỉ chạy một lần qua [scrollEntry](../../packages/standard-kit/src/scroll-entry.js).
+- Herbier, Kappan và Papercloud cùng gọi `s.events`, hiển thị các buổi trong thẻ xếp dọc. A Good Day và Always Us cùng dùng `day` và `changeMonth` của [photo-invitation](../../packages/standard-kit/src/photo-invitation.js). Khi cần lịch khác, kiểm tra cả hàm dựng lịch và kiểu dáng bao ngoài. So với Lịch Bàn chọn buổi bằng tờ lịch hoặc Mâm Quả dùng các hàng giờ gọn. Giữ cách trình bày chung nếu đúng nguồn.
+- `s.reply` trong cùng tệp dựng cả khung hồi âm. Trong Bút Nghiên, Gấm Son và Mộc Bản, các trường và hàng nút có cùng nhịp dù bìa rất khác. Trước khi dùng, xem khách có cần thấy cả phiếu ngay không. [Heritage](../../packages/themes/heritage/README.md) ưu tiên câu trả lời rồi mở hộp thoại, [Exhibit](../../packages/themes/exhibit/README.md) đổi lựa chọn tại chỗ, [VOWS](../../packages/themes/vows/README.md) nối phiếu với lưới chữ của ấn phẩm. Giữ xử lý dữ liệu và kiểm tra khả năng đổi lựa chọn ở mọi cách trình bày.
+- Đối chiếu thứ tự cảnh ở bản demo nhẹ cho thấy Bút Nghiên, Chỉ Hồng, Gấm Son, Mộc Bản, Sao Rơi và Trăng Non có cùng khung thân. Thử xem riêng đoạn gia đình → chuyện → lịch và cách đi từ album sang hồi âm. Đừng lấy khác biệt bìa làm bằng chứng cho phần thân.
+- Hai Miền và Áo Dài cùng đặt sự kiện trước album. Bản Đồ Hẹn Ước đưa cả hồi âm lên trước album. Chọn thứ tự theo việc khách cần làm. Cùng thứ tự chưa đủ kết luận hai thiết kế trùng nhau.
+
+## Kinh nghiệm triển khai
+
 **Khuy gấm và khung thêu.** [Gấm Son](../../packages/themes/gam-son/README.md) dựng đường chỉ bằng SVG nét đứt, hai lớp vân sợi mảnh và vòng gỗ CSS. Giữ chiều cao khung theo không gian dọc, bỏ dòng phụ trước khi thu tên. Chỉ thay kích thước và độ nghiêng của vòng khi mở để chữ mời dễ đọc.
 
 **Vải và giấy.** [Exhibit](../../packages/themes/exhibit/README.md) cần thống nhất đơn vị thời gian và thứ tự bước vật lý trước khi so đỉnh lưới. Giữ điểm kéo qua nhiều khung kể cả khi con trỏ đứng yên. Với [Botanical](../../packages/themes/botanical-pressed-wildflower/README.md) và [Wild Stems](../../packages/themes/wild-stems/README.md), lấy mốc đầu khi mặt giấy quay ngang, so vị trí tương đối với thẻ lúc dừng để tách phần lệch do chiều cao iframe. Kiểm tra cả đường gấp và phần lót còn lộ sau khi túi hạ xuống.
@@ -18,11 +36,11 @@ Mở Quản trị → Kho sáng tạo (`/admin/kho-sang-tao/`). Khám phá lọc
 
 **Tiêu chí đưa vào kho.** Chỉ chọn kỹ thuật có giá trị rõ ràng, có thể tái sử dụng và chỉ ra được tình huống cụ thể áp dụng cho mẫu khác. Ghi khi nào nên dùng và giới hạn trong applications. Nếu chỉ đổi hoa văn, màu hoặc nội dung, liên kết về kỹ thuật cũ khi cần. Chỉ tách biến thể có khác biệt đáng học về cách dùng hoặc hành vi. Một mẫu có thể không đóng góp mục nào. Ý tưởng chưa đủ sức thành sản phẩm có thể dừng ở ghi chú nghiên cứu. Không ép phối cho đủ thành phần hoặc đủ nhóm.
 
-Khi có kỹ thuật đạt tiêu chí, cập nhật [danh mục trong Git](../../apps/web/src/app/admin/kho-sang-tao/catalog.ts) cùng mã. Khai báo nguồn, phong cách, nguyên tắc phối, ID cảnh, nhóm, kỹ thuật, tên biến thể, thao tác, cách làm và tệp triển khai. Kiểm tra cảnh trong demo. Ảnh thẻ là ảnh chụp demo SayHello ở 390 × 680 lưu WebP tại `apps/web/public/creative/<theme>-<scene>.webp`, dùng hậu tố riêng nếu cần cận cảnh. Chỉ dùng tài sản demo được phép công khai. Dùng chung tên kỹ thuật cho các biến thể. Cảnh độc lập dùng chính demo với những phần khác ẩn đi. Giữ toàn trình cho trải nghiệm phụ thuộc nhiều cảnh.
+Khi chọn thêm cảnh xem thử, cập nhật [danh mục trong Git](../../apps/web/src/app/admin/kho-sang-tao/catalog.ts) cùng mã. Khai báo nguồn, phong cách, nguyên tắc phối, ID cảnh, nhóm, kỹ thuật, tên biến thể, thao tác, cách làm và tệp triển khai. Kiểm tra cảnh trong demo. Ảnh thẻ là ảnh chụp demo SayHello ở 390 × 680 lưu WebP tại `apps/web/public/creative/<theme>-<scene>.webp`, dùng hậu tố riêng nếu cần cận cảnh. Chỉ dùng tài sản demo được phép công khai. Dùng chung tên kỹ thuật cho các biến thể. Cảnh độc lập dùng chính demo với những phần khác ẩn đi. Giữ toàn trình cho trải nghiệm phụ thuộc nhiều cảnh.
 
 Khảo sát theo quy trình Source-First ([THEMES.md](../THEMES.md#quy-tắc-bắt-buộc-khi-làm-hoặc-rà-mẫu-có-nguồn)): **đọc HTML, CSS, JS, SVG và shader công khai trước** để trích đúng cơ chế và thông số (`[nguồn]`), sau đó mới kiểm chứng runtime (`[đo]`). Kỹ thuật chưa dùng chỉ ghi trong README nghiên cứu, nêu rõ nguồn, suy luận và phần chưa kiểm chứng. Khi sản phẩm cần mới dựng và đánh giá lại theo tiêu chí trên. Kho lớn theo sản phẩm, không cần nhập liệu thủ công trong Admin hay tải website gốc về.
 
-Tra theo 5 lớp chuẩn tại [THEMES.md](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng) và nhóm hiển thị trong Admin (`Cơ chế mở`, `Tương tác`, `Bố cục`, `Thành phần`, `Mỹ thuật`, `Kiểu chữ`). Mỗi mục ghi nguồn, mẫu đầu tiên, nơi dùng, cách thử, phần điều chỉnh được, bản tĩnh, giới hạn và mức kiểm chứng. Liên kết mã dùng chung hoặc bài học trong README, tránh chép lại triển khai.
+Tra theo 5 lớp chuẩn tại [THEMES.md](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng) và nhóm hiển thị trong Admin (`Cơ chế mở`, `Tương tác`, `Bố cục`, `Thành phần`, `Mỹ thuật`, `Kiểu chữ`). Với cảnh xem thử, ghi nguồn, mẫu đầu tiên, nơi dùng, cách thử, phần điều chỉnh được, bản tĩnh, giới hạn và mức kiểm chứng. Liên kết mã dùng chung hoặc bài học trong README, tránh chép lại triển khai.
 
 ## Bản đồ 11 phần của thiệp và biến thể hiệu ứng
 
@@ -51,11 +69,6 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 | **Mở bìa (`kind: 'gate'`)** | Kéo/vuốt: `page-curl-3seg` (`vows`), `curtain-cloth-3d` (`exhibit` Three.js `34×44` + Canvas 2D), `stitch-unravel` (`stitch`), `ribbon-pull-down` (`thap-ly`), `sheet-slide-up`. Chạm mở: `doors-hinge-3d` (`heritage`), `doors-slide-apart` (`hiyori-b`), `envelope-unfold` (`stationery.js`/`botanical`), `popup-shutter-handoff` (`relief`), `paper-fold-unveil` (`paper.js`) | Phân nhóm `Cử chỉ × Ẩn dụ vật lý`, thêm `tap-wax-break` (chạm bẻ dấu sáp); luôn giữ chung `[data-skip]` + `lite` |
 | **Album ảnh & Chuyển động ảnh** (`photos.js`, `filmstrip.js`, `canh-cuon.js`) | Ngang: `bindFilmstrip` loop 3× (`basic`/`premium`/`signature`), `pinGallery` + `canhCuon` (`exhibit`), `mountStays` (`stationery.js`). Dọc/Editorial: `vows` nhịp 4 ảnh + ScrollTrigger `clip-path`/`yPercent`, `hiyori-b`/`lookbook.js` 2 cột lệch, `heritage`, `relief` `trang-doi`. Chuyển động ảnh: `.sh-dolly`/`v-photo` `14s`, `depth25d`, `canhCuon` | Ma trận **`albumMode` (ngang / dọc)** × **`photoMotion`** (`none`, `reveal-slide`, `curtain-clip-expand`, `inner-frame-parallax`, `dolly-ken-burns`, `depth-25d`, `pin-layer-drift`); thêm `card-fan-deck` (Mộc Bản) và `editorial-masonry` |
 | **Khối nội dung & Kiểu chữ** (`reveal.js`, `perform.js`) | `reveal()` (`mo-dan`, `truot-len`, `phong-nhe`, `vien-sang`), vẽ nét SVG `pathLength="1"` (`hiyori-b`, `heritage`, `stitch`), tách chữ Việt `Intl.Segmenter` (`vows`), lật số đếm ngược (`heritage`) | Gom thành `svg-stroke-draw`, `vi-grapheme-rise`, `flip-digit` |
-
-### Hướng tổ chức gọn trên 3 tầng hiện có (khi triển khai sau)
-- **`@sayhello/engine`:** mở rộng tham số biến thể cho `ambient`, `touchFx`, `reveal` + gom `bindHoldAction()`.
-- **`@sayhello/standard-kit`:** giữ hành vi/bố cục tái dùng theo cảnh (`bindCoverPull`, `bindReplyDialog`, `mountPaperChoice`, `photoStrip`, `stationery`).
-- **`apps/web/src/app/admin/kho-sang-tao/catalog.ts`:** gắn thêm 3 thẻ tra cứu cho mỗi entry (`layer: 1..5`, `variantId`, `deps & fallback`).
 
 ---
 

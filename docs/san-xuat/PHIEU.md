@@ -1,6 +1,6 @@
 # Phiếu đối chiếu một sản phẩm
 
-Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con. Xem [định nghĩa 5 lớp & quy trình Source-First](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
+Với phần tự thiết kế, ghi ý đồ, điều học hoặc tự phát triển và lý do phù hợp. Nếu có phát hiện dùng lại được, dẫn tới [kho](KHO.md). Dùng các mục cần thiết trong README của chủ đề. Điều chỉnh liên kết theo thư mục đích. Với nhiều hạng, ghi khác biệt trong từng mục con. Xem [định nghĩa 5 lớp & quy trình Source-First](../THEMES.md#định-nghĩa-chuẩn-5-lớp-tránh-hiểu-nhầm-từ-hiệu-ứng).
 
 - Mã, tên, [nguồn](../thu-vien-thiep/MAU-DA-UNG.md), ngày xem, thiết bị, đường dẫn bản Việt và mốc mã nguồn.
 - Điều chủ dự án thực sự thích, điều chưa rõ, giới hạn và phần gác.
@@ -36,4 +36,4 @@ Ghi riêng tranh, font, hoa văn, ảnh demo và âm thanh. Không nhập mã ho
 |---|---|---|---|---|---|
 | | | | | | |
 
-Ghi đường dẫn ảnh toàn trang, video, [kết quả kiểm](NGHIEM-THU.md), mốc gần nhất, bước tiếp. Tách rõ kỹ thuật, quan sát và ý kiến chủ dự án.
+Dẫn bằng chứng phù hợp nếu có, [kết quả kiểm](NGHIEM-THU.md), mốc gần nhất, bước tiếp. Tách rõ kỹ thuật, quan sát và ý kiến chủ dự án.

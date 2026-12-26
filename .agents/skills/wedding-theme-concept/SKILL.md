@@ -1,15 +1,13 @@
 ---
 name: wedding-theme-concept
-description: Sàng lọc concept thiệp cưới và kiểm tra trùng lặp trong kho SayHello
+description: Chọn ý tưởng thiệp SayHello và phân biệt phần tái hiện, mở rộng hoặc tự sáng tạo
 ---
-# Sàng lọc concept thiệp cưới và kiểm tra trùng lặp trong kho SayHello
-Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [quy trình thiết kế](../../../docs/THEMES.md).
+# Chọn ý tưởng thiệp SayHello và phân biệt phần tái hiện, mở rộng hoặc tự sáng tạo
 
-Xem hồ sơ đối chiếu (mốc lịch sử). Viết một câu chọn mẫu từ góc nhìn đôi cưới và một nhiệm vụ của khách. Đối chiếu tám trục trong mục Chọn chủ đề với mẫu gần nhất. Ghi đề xuất thử, gộp hoặc gác và bằng chứng còn thiếu. Không phân bổ theo quota.
+Đọc [quy tắc dự án](../../../AGENTS.md), [tiến độ](../../../docs/STATUS.md) và [cách làm theo từng phần](../../../docs/THEMES.md#chọn-cách-làm-theo-từng-phần).
 
-- Ví dụ phù hợp — Thư của hai gia đình có hai nơi đón khách và lời hồi âm chung.
-- Loại hoặc sửa — Gạch bông đổi màu. Hạ thành chi tiết trang trí nếu không có câu chuyện thật của đôi cưới.
+Đọc yêu cầu như lời của đôi cưới. Họ muốn khách nhớ gì, khách cần làm gì trước? Nếu đã có mẫu cụ thể, giữ biến thể và chỉ giải quyết khoảng trống. Nếu chỉ mượn tinh thần, tách điều đáng học khỏi chi tiết có thể bỏ.
 
-Lưu bằng chứng kèm đề xuất trong hồ sơ mẫu. Phân biệt giả thuyết với kết quả người thật.
+Tìm theo nhu cầu trong [kho](../../../docs/san-xuat/KHO.md), chẳng hạn `npm run ideas -- "nhiều lễ"`. Xem phương án gần nhất và cân nhắc cách giải khác. Hai Miền tổ chức theo nơi đón khách, Lịch Bàn theo buổi. Nếu khác biệt chỉ là đổi màu, cân nhắc biến thể hoặc ghi lại một chi tiết. Khi kho thiếu, nghiên cứu thêm hoặc tự phát triển.
 
-Ghi quyết định, bằng chứng và giới hạn vào README chủ đề theo hạng.
+Chuyển ý tưởng đã chọn thành mạch bìa, thân, kết. Giữ lại lý do quan trọng trong README chung của chủ đề. Không cần hồ sơ đề xuất riêng cho phần bổ sung đã nằm trong phạm vi.

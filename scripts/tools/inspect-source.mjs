@@ -27,7 +27,9 @@ function observeMotion() {
       const effect = animation.effect;
       const target = effect.target;
       records.push({
-        at: performance.now(), name: animation.animationName || animation.transitionProperty || animation.id,
+        at: performance.now(), scrollY,
+        origin: target ? getComputedStyle(target).transformOrigin : null,
+        name: animation.animationName || animation.transitionProperty || animation.id,
         target: target?.tagName, id: target?.id, classes: target?.getAttribute('class'),
         timing: effect.getTiming(), frames: effect.getKeyframes()
       });
@@ -41,10 +43,21 @@ function snapshot() {
   const media = new Set();
   const styles = [];
   const unreadable = [];
-  function visit(rules) {
+  const motionRules = [];
+  let omitted = 0;
+  function visit(rules, conditions = []) {
     for (const rule of rules) {
       if (rule.media) media.add(rule.media.mediaText);
-      if (rule.cssRules) visit(rule.cssRules);
+      const selector = rule.selectorText;
+      if (selector && (selector.includes(':hover') || rule.style.animationName ||
+          rule.style.transitionProperty || rule.style.transitionDuration || rule.style.transformOrigin)) {
+        if (motionRules.length < 500) {
+          motionRules.push({ selector, conditions, hover: selector.includes(':hover'),
+            declarations: rule.style.cssText });
+        } else omitted++;
+      }
+      if (rule.cssRules) visit(rule.cssRules, rule.conditionText
+        ? [...conditions, rule.conditionText] : conditions);
     }
   }
   for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets]) {
@@ -54,12 +67,15 @@ function snapshot() {
     } catch { unreadable.push(sheet.href); }
   }
   const globals = {};
-  for (const name of ['gsap', 'ScrollTrigger', 'THREE', 'Lenis', 'lottie', 'Swiper', 'anime']) {
+  for (const name of ['gsap', 'ScrollTrigger', 'THREE', 'Lenis', 'lottie', 'Swiper', 'anime', 'AOS']) {
     const lib = window[name];
     if (lib) globals[name] = String(lib.version ?? lib.REVISION ?? 'present');
   }
   return {
     styles, unreadable, media: [...media], globals,
+    scrollY, motionRules, omitted,
+    aos: [...document.querySelectorAll('[data-aos]')].slice(0, 500).map(el =>
+      Object.fromEntries([...el.attributes].filter(a => a.name.startsWith('data-aos')).map(a => [a.name, a.value]))),
     animations: window.__sayhelloMotion,
     svg: [...document.querySelectorAll('svg')].map(node => node.outerHTML),
     canvas: [...document.querySelectorAll('canvas')].map(node => [node.width, node.height]),
@@ -126,6 +142,13 @@ async function inspect(browser, root, width, height) {
       }
       await page.waitForTimeout(750);
       await capture('scrolled');
+      // Re-enter the same viewport range without clicking or submitting anything.
+      for (let i = 0; i < 30 && await page.evaluate(() => scrollY > 0); i++) {
+        await page.mouse.wheel(0, -Math.round(height * 0.8));
+        await page.waitForTimeout(200);
+      }
+      await page.waitForTimeout(400);
+      await capture('returned');
     }
   } catch (error) { issues.push(error.message); }
   finally {

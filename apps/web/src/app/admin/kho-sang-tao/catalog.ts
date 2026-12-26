@@ -1,4 +1,5 @@
 import "server-only";
+import ideas from "./ideas.json";
 
 const sources = {
   stitch: {
@@ -80,6 +81,6 @@ const entries = [
   exhibit("rsvp", "Thành phần", "Hồi âm", "Phiếu phòng tranh", "Chạm", "Mở phiếu và đổi lựa chọn tham dự để xem trạng thái biểu mẫu."),
 ];
 
-export const catalog = { sources, entries, applications };
+export const catalog = { sources, entries, applications, ideas };
 export type Catalog = typeof catalog;
 export type Entry = typeof entries[number];
