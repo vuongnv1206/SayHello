@@ -68,6 +68,7 @@ type StudioCanvasProps = {
   onQuickEdit: () => void;
   structuralVersion: number;
   readOnly?: boolean;
+  comparing?: boolean;
   onInlineCommit: (field: InlineFieldKey, value: string, previousText: string) => void;
   onCoupleCommit?: (groom: string, bride: string) => void;
   onDateCommit?: (iso: string) => void;
@@ -1006,6 +1007,7 @@ export function StudioCanvas({
   missingCount,
   onQuickEdit,
   readOnly = false,
+  comparing = false,
   onInlineCommit,
   onCoupleCommit,
   onDateCommit,
@@ -1051,7 +1053,7 @@ export function StudioCanvas({
   const initialPaletteRef = useRef(payload.palette);
   const lastPaletteRef = useRef(payload.palette);
   const payloadRef = useRef(payload);
-  const guestPreview = readOnly && missingCount === 0;
+  const guestPreview = readOnly && !comparing && missingCount === 0;
   const requestVersion = useRef(0);
   const pendingSection = useRef<SceneEntry | null>(null);
   const editPosition = useRef<{ opened: boolean; scrollY: number } | null>(null);

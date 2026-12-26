@@ -53,7 +53,7 @@ export function TemplatePickerPopover({
   themes,
   currentTheme,
   palette,
-  onSelectTheme,
+  onSelectTheme, onTryTheme,
   onSelectPalette,
 }: {
   themes: ThemeChoice[];
@@ -62,6 +62,7 @@ export function TemplatePickerPopover({
   savedDesigns?: SavedDesigns;
   useDraftPhotos: boolean;
   palette: string;
+  onTryTheme: (theme: ThemeChoice, variant?: string) => void;
   onSelectTheme: (id: string, variant?: string) => void;
   onResetDesign: (part?: DesignPart) => void;
   changedParts: Record<DesignPart, boolean>;
@@ -265,11 +266,11 @@ export function TemplatePickerPopover({
                 {choices.map(({ theme: t, variant, label }) => {
                   const active = t.id === currentTheme?.id && (variant === undefined || palette === variant);
                   return (
+                    <div key={favoriteId(t.id, variant ?? "")} className="relative min-w-0">
                     <button
-                      key={favoriteId(t.id, variant ?? "")}
                       type="button"
                       onClick={() => { onSelectTheme(t.id, variant); setOpen(false); }}
-                      className={`group flex cursor-pointer flex-col overflow-hidden rounded-[8px] border p-1 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
+                      className={`group flex w-full cursor-pointer flex-col overflow-hidden rounded-[8px] border p-1 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
                         active ? "border-[var(--studio-ink)] bg-[var(--studio-hover)]" : "border-transparent hover:bg-[var(--studio-hover)]"
                       }`}
                     >
@@ -278,6 +279,19 @@ export function TemplatePickerPopover({
                       <span className="mt-1 truncate px-0.5 text-[13px] font-medium text-[var(--studio-ink)]">{t.name}</span>
                       {label && <span className="max-w-full truncate px-0.5 text-[13px] text-[var(--studio-muted)]">{label}</span>}
                     </button>
+                    {!active && (
+                      <button type="button" aria-label={`Thử mẫu ${t.name}${label ? " · " + label : ""}`}
+                        title="Thử với thiệp của bạn"
+                        className="absolute right-0 top-0 grid size-11 cursor-pointer place-items-center"
+                        onClick={() => { setOpen(false); onTryTheme(t, variant); }}>
+                        <span className="grid size-7 place-items-center rounded-full bg-black/65 text-white">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                          </svg>
+                        </span>
+                      </button>
+                    )}
+                    </div>
                   );
                 })}
               </div>

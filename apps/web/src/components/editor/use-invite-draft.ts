@@ -1067,7 +1067,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
-    pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, wishMotion, setWishMotion, accepting, setAccepting,
+    pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, wishChoices, wishMotion, setWishMotion, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };

@@ -17,7 +17,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- [2.3](STUDIO.md) · Khôi phục riêng từng nhóm thiết kế từ menu cạnh nút khôi phục toàn bộ. Đã thử đổi lại bố cục và hoàn tác trên Chromium 320, 390 và 1440 px. Còn phần thử trước và giữ để so sánh.
+- [2.3](STUDIO.md) · Khôi phục riêng từng nhóm thiết kế từ menu cạnh nút khôi phục toàn bộ. Đã thử đổi lại bố cục và hoàn tác trên Chromium 320, 390 và 1440 px. Đã thêm thử mẫu trước khi áp dụng và giữ để so sánh ở Thiết kế. Xem `tests/studio-theme-trial.spec.mjs`.
 
 - [2.3](STUDIO.md) · Nháp tạo mới đã tự lưu giữ một bước hoàn tác và một bước làm lại khi tải lại cùng tab. Đối chiếu mã lần ghi để bỏ lịch sử cũ nếu nháp trên thiết bị đã đổi. Kiểm thử tại `tests/studio-design-memory.spec.mjs`.
 

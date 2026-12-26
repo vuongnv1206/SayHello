@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ReleaseConfirm } from "./release-confirm";
 import { PreviewShare } from "./preview-share";
+import { ThemeTrial } from "./theme-trial";
 import { StudioCanvas } from "./studio-canvas";
 import type { SceneEntry } from "./scene-index";
 import type { CoverFrame } from "./photos/cover-fit";
@@ -37,6 +38,7 @@ export function InviteEditor({
   const [quickFields, setQuickFields] = useState<ReadonlySet<string>>(new Set());
   const missing = missingFields(s.groom, s.bride, s.theme, s.events);
   const [opened, setOpened] = useState(false);
+  const [trial, setTrial] = useState<{ theme: ThemeChoice; variant?: string }>();
   const [previewMode, setPreviewMode] = useState(false);
   const [coverSignal, setCoverSignal] = useState(0);
   const [openSignal, setOpenSignal] = useState(0);
@@ -95,7 +97,7 @@ export function InviteEditor({
   }, [canRedo, inlineActive, handleRedo]);
 
   const isUndoBlocked = useCallback(() => {
-    if (inlineActive || sheet !== null) return true;
+    if (trial || inlineActive || sheet !== null) return true;
     if (
       typeof document !== "undefined" &&
       document.querySelector('[role="dialog"], [data-radix-popper-content-wrapper]') !== null
@@ -103,7 +105,7 @@ export function InviteEditor({
       return true;
     }
     return false;
-  }, [inlineActive, sheet]);
+  }, [inlineActive, sheet, trial]);
 
   const handleUndoRequest = useCallback(() => {
     if (isUndoBlocked() || !canUndo) return;
@@ -164,7 +166,8 @@ export function InviteEditor({
   }
 
   return (
-    <div className="sh-studio flex h-[100svh] w-full flex-col overflow-hidden bg-[var(--studio-bg)] font-sans text-[var(--studio-ink)]">
+    <div className="sh-studio relative h-[100svh] w-full bg-[var(--studio-bg)] font-sans text-[var(--studio-ink)]">
+      <div inert={!!trial} className="flex h-full w-full flex-col overflow-hidden bg-[var(--studio-bg)] font-sans text-[var(--studio-ink)]">
       {s.unavailableTheme && !currentTheme?.archived && (
         <p role="status" className="shrink-0 px-4 py-2 text-center text-sm">
           {s.unavailableTheme} đã ngừng nhận thiệp mới. Hãy chọn mẫu khác trong mục Thiết kế.
@@ -320,6 +323,7 @@ export function InviteEditor({
         />
       )}
 
+
       {showStart && (
         <div role="group" aria-label="Tên hai bạn"
           className="flex shrink-0 items-center gap-2 border-t border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-2 md:absolute md:bottom-5 md:left-1/2 md:z-20 md:w-[420px] md:-translate-x-1/2 md:rounded-2xl md:border md:shadow-md"
@@ -348,6 +352,7 @@ export function InviteEditor({
             themes={s.themes}
             currentTheme={currentTheme}
             palette={s.palette}
+            onTryTheme={(theme, variant) => setTrial({ theme, variant })}
             onSelectTheme={(id, variant) => {
               setStartDismissed(true);
               s.selectTheme(id, variant);
@@ -478,6 +483,17 @@ export function InviteEditor({
       />
       {confirming && <ReleaseConfirm changes={s.changes} published={s.published}
         onCancel={()=>confirmRelease(false)} onSave={()=>void s.submit()}/>}
+      </div>
+      {trial && <ThemeTrial {...trial} payload={s.previewPayload}
+        saved={trial.theme.id === s.theme ? { ...s.previewPayload, placements: s.placements ?? [] } : s.savedDesigns?.[trial.theme.id]}
+        wishes={s.wishChoices}
+        cancel={() => setTrial(undefined)}
+        apply={() => {
+          setStartDismissed(true);
+          s.selectTheme(trial.theme.id, trial.variant);
+          bumpStructure();
+          setTrial(undefined);
+        }} />}
     </div>
   );
 }
