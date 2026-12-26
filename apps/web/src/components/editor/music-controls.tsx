@@ -49,14 +49,16 @@ export function MusicControls(props: Props) {
   },[id,props.slug]);
   const inherited = tracks.find(([id]) => id === defaultMusic)?.[1];
   const [favorites, setFavorites] = useState(readFavorites);
+  const [browse, setBrowse] = useState(false);
   const [savedOnly, filter] = useState(false);
   const [volatile, warn] = useState(false);
   const chosen = tracks.some(([id]) => id === music);
   const saved = favorites.includes(music);
   const available = tracks.filter(([id]) => favorites.includes(id));
-  function toggleFavorite() {
-    const next = saved ? favorites.filter(id => id !== music) : [...favorites, music];
-    if (saved && available.length <= 1) filter(false);
+  function toggleFavorite(track: string) {
+    const remove = favorites.includes(track);
+    const next = remove ? favorites.filter(id => id !== track) : [...favorites, track];
+    if (remove && available.length <= 1) filter(false);
     setFavorites(next);
     try {
       localStorage.setItem(favoriteKey, JSON.stringify(next));
@@ -69,6 +71,10 @@ export function MusicControls(props: Props) {
         className="min-h-10 text-[13px] underline underline-offset-4" onClick={() => filter(!savedOnly)}>
         {savedOnly ? "Hiện tất cả bản nhạc" : "Chỉ xem yêu thích (" + available.length + ")"}
       </button>}
+      {volatile && <p role="status" className="text-[13px]">Chưa lưu được yêu thích trên thiết bị này.</p>}
+      {browse ? <Audition tracks={savedOnly ? available : tracks} favorites={favorites}
+        toggle={toggleFavorite} current={music} volume={props.options?.volume}
+        close={() => setBrowse(false)} apply={track => { select(track); setBrowse(false); }} /> : <>
       <div className="flex items-center gap-2">
       <div className="min-w-0 flex-1">
       <Select ariaLabel="Nhạc nền" size="sm" value={props.music} onChange={select}>
@@ -79,10 +85,11 @@ export function MusicControls(props: Props) {
         <option value="off">Không dùng nhạc</option>
       </Select>
       </div>
-      {chosen && <button type="button" aria-pressed={saved} aria-label="Yêu thích bản nhạc" onClick={toggleFavorite}
+      {chosen && <button type="button" aria-pressed={saved} aria-label="Yêu thích bản nhạc" onClick={() => toggleFavorite(music)}
         className="size-11 shrink-0 rounded-full text-2xl hover:bg-[var(--studio-hover)]">{saved ? "♥" : "♡"}</button>}
       </div>
-      {volatile && <p role="status" className="text-[13px]">Chưa lưu được yêu thích trên thiết bị này.</p>}
+      {tracks.length > 0 && <button type="button" disabled={busy} onClick={() => setBrowse(true)}
+        className="min-h-11 text-[13px] underline underline-offset-4">Nghe thử thư viện</button>}
       <label className="block cursor-pointer py-2 text-[13px] underline underline-offset-4 focus-within:outline">
         {busy ? "Đang lưu…" : id ? "Đổi tệp MP3" : "Tải nhạc lên"} · tối đa 4 MB
         <input type="file" className="sr-only" accept="audio/mpeg,.mp3" disabled={busy}
@@ -101,8 +108,69 @@ export function MusicControls(props: Props) {
       {error && <p role="alert">{error}</p>}
       {id && source.id === id && !source.url && <p role="alert">Hãy chọn lại tệp nhạc trên thiết bị này.</p>}
       {(chosen || (id && source.id === id && source.url)) && <Track src={id ? source.url : "/assets/music/"+music+".mp3"} key={music} {...props} music={music} inherited={!props.music} />}
+      </>}
     </div>
   );
+}
+
+function Audition({ tracks, favorites, toggle, current, volume, apply, close }: {
+  tracks: Props["tracks"];
+  favorites: string[];
+  toggle: (track: string) => void;
+  current: string;
+  volume?: number;
+  apply: Props["select"];
+  close: () => void;
+}) {
+  const ref = useRef<HTMLAudioElement>(null);
+  const [selected, pick] = useState("");
+  const [playing, play] = useState(false);
+  const [error, report] = useState(false);
+  const name = tracks.find(([id]) => id === selected)?.[1];
+  useEffect(() => {
+    const audio = ref.current;
+    return () => audio?.pause();
+  }, []);
+
+  useEffect(() => {
+    if (!name) ref.current?.pause();
+  }, [name]);
+
+  function listen(track: string) {
+    const audio = ref.current;
+    if (!audio) return;
+    if (track === selected && !audio.paused) { audio.pause(); return; }
+    report(false);
+    if (track !== selected || audio.error) {
+      pick(track);
+      audio.src = "/assets/music/" + track + ".mp3";
+    }
+    audio.volume = musicOptions({ volume }).volume / 100;
+    audio.play().catch(e => { if (e.name !== "AbortError") report(true); });
+  }
+
+  return <div className="space-y-2">
+    <audio ref={ref} onPlaying={() => play(true)} onPause={() => play(false)} onEnded={() => play(false)} />
+    <div className="max-h-[36dvh] overflow-y-auto">
+      {tracks.map(([id, title]) => {
+        const active = selected === id && playing;
+        const saved = favorites.includes(id);
+        return <div key={id} className="flex items-center gap-1">
+          <button type="button" aria-label={(active ? "Dừng " : "Nghe ") + title}
+            onClick={() => listen(id)} className="flex min-h-11 flex-1 items-center gap-2 text-left">
+            <span aria-hidden="true" className="w-5 text-[13px]">{active ? "Ⅱ" : "▶"}</span>
+            {title}{current === id && <span className="text-[13px]">Đang dùng</span>}
+          </button>
+          <button type="button" aria-label={"Yêu thích " + title} aria-pressed={saved}
+            className="size-11 shrink-0 text-2xl" onClick={() => toggle(id)}>{saved ? "♥" : "♡"}</button>
+        </div>;
+      })}
+    </div>
+    {error && <p role="alert">Chưa nghe được bài này. Hãy thử lại.</p>}
+    {name && current !== selected && <button type="button" onClick={() => apply(selected)}
+      className="min-h-11 rounded-xl bg-[var(--studio-hover)] px-3 font-semibold">Dùng bài {name}</button>}
+    <button type="button" onClick={close} className="min-h-11 px-3 underline">Quay lại</button>
+  </div>;
 }
 
 function Track({ src, start, options = defaults, setStart, update, inherited }: Props & { src: string; inherited: boolean }) {

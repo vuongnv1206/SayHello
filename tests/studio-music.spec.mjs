@@ -85,6 +85,20 @@ try {
     assert.equal(await button("Yêu thích bản nhạc").getAttribute("aria-pressed"),"true");
     assert.equal(await slider("Kết thúc").getAttribute("aria-valuenow"),"2");
     const draft = await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+    await button("Nghe thử thư viện").click();
+    await button("Nghe Dạo bước").click();
+    await button("Dừng Dạo bước").waitFor();
+    await button("Yêu thích Dạo bước").click();
+    assert.equal(await button("Yêu thích Dạo bước").getAttribute("aria-pressed"),"true");
+    await page.evaluate(()=>{window.previewAudio=document.querySelector("audio");});
+    await page.waitForFunction(()=>window.previewAudio.volume===.61);
+    await button("Quay lại").click();
+    await page.waitForFunction(()=>window.previewAudio.paused);
+    await button("Nâng cao").click();
+    await slider("Kết thúc").waitFor();
+    assert.equal(await slider("Kết thúc").getAttribute("aria-valuenow"),"2");
+    const unchanged = await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+    for (const key of ["music","musicStart","musicOptions"]) assert.deepEqual(unchanged[key],draft[key]);
     const response = await fetch(origin+"/api/xem-thu/",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"},body:JSON.stringify({...draft,studio:true})});
     const html = await response.text();
     const data = JSON.parse(/id="sh-data">(.*?)<\/script>/s.exec(html)[1]);
@@ -94,6 +108,15 @@ try {
     await page.getByRole("combobox",{name:"Nhạc nền"}).click();
     await page.getByRole("option",{name:"Không dùng nhạc"}).click();
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.music==="off");
+    await button("Nghe thử thư viện").click();
+    await button("Nghe Bình minh").click();
+    await button("Dừng Bình minh").waitFor();
+    await button("Nghe Dạo bước").click();
+    await button("Dừng Dạo bước").waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).music),"off");
+    await button("Dùng bài Dạo bước").click();
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).music!=="off");
+    assert.match(await page.getByRole("combobox",{name:"Nhạc nền"}).innerText(),/Dạo bước/);
     const silent = await fetch(origin+"/api/xem-thu/",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"},
       body:JSON.stringify({...draft,studio:true,music:"off"})});
     assert.ok(silent.ok);
