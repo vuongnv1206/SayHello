@@ -42,13 +42,14 @@ export function resetDesignPart(current: InviteDraftSnapshot, part?: DesignPart)
     case "layout": return { ...current, sectionLayout: defaults.sectionLayout };
     case "motion": return { ...current, effects: defaults.effects, fxPreset: defaults.fxPreset };
     case "cover": return { ...current, revealStyle: defaults.revealStyle };
-    case "framing": return { ...current, placements: current.placements?.map(photo => {
-      const next: PhotoPlacement = { ...photo, focus: 50 };
-      delete next.frame;
-      return next;
-    }) };
-    default: return { ...current, ...defaults };
   }
+  // A full reset also centers crops, but never changes which photos guests see.
+  const placements = current.placements?.map(photo => {
+    const next: PhotoPlacement = { ...photo, focus: 50 };
+    delete next.frame;
+    return next;
+  });
+  return part === "framing" ? { ...current, placements } : { ...current, ...defaults, placements };
 }
 
 // The active design stays at the top level for compatibility with existing drafts.

@@ -55,6 +55,16 @@ try {
   await page.getByText("Khôi phục thiết kế gốc", { exact: false }).click();
   await page.waitForFunction(() => !JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette);
   assert.equal((await draft()).groom, "Quang");
+  const expectedPhotos = restored.placements.map(photo => {
+    const centered = { ...photo, focus: 50 };
+    delete centered.frame;
+    return centered;
+  });
+  assert.deepEqual((await draft()).placements, expectedPhotos);
+  await button("Ảnh").click();
+  await button("Hiện ảnh 1").waitFor();
+  assert.equal(await button("Ghim ảnh 2").getAttribute("aria-pressed"), "true");
+  await button("Đóng").click();
   await button("Quay lại bước trước").click();
   await button("Ảnh").click();
   await button("Ghim ảnh 3").waitFor();

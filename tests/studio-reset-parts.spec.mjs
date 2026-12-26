@@ -10,6 +10,8 @@ try {
     });
     page.setDefaultTimeout(10000);
     await page.addInitScript(() => {
+      // Studio refreshes its preview in child frames after a layout change.
+      if (window !== window.top) return;
       localStorage.setItem("sayhello:nhap-thiep", JSON.stringify({
         theme: "hiyori-b", groom: "An", bride: "Mai", palette: "sage",
         effects: false, sectionLayout: ["omit:countdown"],

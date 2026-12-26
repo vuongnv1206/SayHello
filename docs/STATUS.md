@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Khôi phục thiết kế gốc giữ nguyên thứ tự ảnh, ảnh ẩn, ghim, vai trò và chú thích. Kiểm tra ngay sau khôi phục và sau hoàn tác trong `tests/studio-design-memory.spec.mjs`.
+
 - Studio cập nhật ngay hiệu ứng chạm trên toàn thiệp. `tests/studio-touch.spec.mjs` kiểm tra hình hạt, tắt, hoàn tác, tải lại nháp và giảm chuyển động trên Chromium 320/390/1440 px.
 
 - [3.3](STUDIO.md) · Khôi phục phần thiệp và bên A/B khi quay lại so sánh mẫu từ Studio. Đã thử Quay lại, đóng hộp và tải lại trên Chromium 320, 390 và 1440 px.

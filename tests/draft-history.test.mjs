@@ -40,6 +40,9 @@ test('partial reset changes only the requested design fields', () => {
   const photo = { id: 'x', pinned: true, role: 'hero', hidden: true, note: 'Kỷ niệm', focus: 20 };
   const current = makeSnapshot({ placements: [{ ...photo, frame: { zoom: 120, x: 30, y: 50 } }],
     effects: false, fxPreset: 'soft', revealStyle: 'slide', sectionLayout: ['omit:countdown'] });
+  assert.deepEqual(resetDesignPart(current), {
+    ...current, ...originalDesign(), placements: [{ ...photo, focus: 50 }],
+  });
   for (const [key, change] of Object.entries({
     palette: { palette: '' }, layout: { sectionLayout: undefined },
     motion: { effects: true, fxPreset: 'auto' }, cover: { revealStyle: 'auto' },
