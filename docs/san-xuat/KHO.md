@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi ghép PNG, dùng chung hình học `share-frame.ts` cho Canvas và Sharp. Nháp cục bộ chỉ yêu cầu máy chủ dựng khoảng trống dành cho ảnh, ghép blob đã căn trên máy khách. Bản công khai lấy ảnh từ bố cục có quyền đọc, tuyệt đối tránh URL ảnh demo hoặc URL tùy ý từ request.
+
 - Ảnh đường dẫn và thiệp PNG dùng chung `apps/web/src/lib/share-image.tsx`. Đọc giờ Việt Nam qua `fmt`, dùng phông cục bộ. Kiểm tra quyền công khai trước khi dựng từ slug. Bản nháp dùng POST riêng, không lưu cache. Đối chiếu byte PNG cùng dữ liệu trong `tests/studio-api.mjs`.
 
 - Với ảnh `object-fit: cover`, quy đổi vị trí mặt từ ảnh gốc theo tỉ lệ phóng và `object-position` của từng khổ. Đo chữ bằng các dòng Range riêng. Dùng lại kết quả dò trong lần kiểm tra, không giữ tọa độ trong nháp. Bỏ qua ảnh biến đổi hình học khi chưa biết cách ánh xạ.

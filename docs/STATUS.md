@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.3 · Ảnh cá nhân trên PNG](STUDIO.md) đã có hai bố cục ngang và dọc, lựa chọn tải bản chữ, kiểm tra ảnh nháp cục bộ và đường dẫn công khai bằng `tests/studio-api.mjs`.
+
 - [7.3 · Xuất ảnh](STUDIO.md) đã kiểm tra tải PNG từ Studio 390 px và Quản lý, đối chiếu ảnh công khai và nháp, đổi palette Hiyori B, chặn tải bản riêng tư bằng URL công khai. Chưa kiểm tra bộ nhớ đệm Zalo và Messenger.
 
 - [7.2 · Độ tương phản và ảnh chính](STUDIO.md) đã kiểm tra trên Chromium. Khổ 320 dùng bộ dò thật với ảnh có sẵn của Biển Sớm trong khung cố ý cắt mặt. Khổ 1440 dùng vùng mặt mô phỏng để kiểm tra chữ đè mặt. Khổ 390 giữ mặc định tắt dò mặt. Đã chạy lại thử nghiệm căn ảnh và tương phản A Good Day, Everafter.

@@ -876,7 +876,7 @@ export function StudioSheets({
                   <span className="px-3 text-[13px] text-[var(--studio-muted)]">/</span>
                 </div>
               </div>
-              {!missingFields(groom, bride, theme, events).size && <ShareImages draft={reviewPayload} />}
+              {!missingFields(groom, bride, theme, events).size && <ShareImages draft={reviewPayload} placements={placements} />}
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
               <Toggle title="Sổ lưu bút công khai" note="Chỉ hiện lời chúc khách đồng ý chia sẻ và bạn đã duyệt trong Quản lý."
                 checked={guestbook} onChange={onGuestbook} />

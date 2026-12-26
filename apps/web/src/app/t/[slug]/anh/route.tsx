@@ -1,6 +1,7 @@
 // Ảnh xem trước khi gửi link thiệp (Zalo, Messenger): tên cặp đôi, ngày cưới và nơi tổ chức, cỡ 1200×630.
 // Chỉ thiệp đã công khai mới có ảnh. Phông nằm sẵn trong assets/fonts nên không gửi chữ nào ra dịch vụ ngoài.
 import { isInviteSlug } from "@sayhello/engine";
+import { shareCover } from "@/lib/photos";
 import { shareImage } from "@/lib/share-image";
 import { isCardKind } from "@/lib/card-kinds";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
@@ -19,7 +20,8 @@ export async function GET(request: Request, { params }: RouteContext<"/t/[slug]/
     const entry = stored && Object.hasOwn(THEMES, stored.theme) ? THEMES[stored.theme] : undefined;
     if (!stored || !entry) return missing();
 
-    return await shareImage({entry, slug, kind, palette:stored.palette, content:stored.content,
+    const cover = new URL(request.url).searchParams.get("anh")==="an" ? undefined : await shareCover(slug,null,stored.theme);
+    return await shareImage({entry, slug, kind, cover, palette:stored.palette, content:stored.content,
       portrait:new URL(request.url).searchParams.get("kho")==="doc"});
   } catch (error) {
     console.error(error);

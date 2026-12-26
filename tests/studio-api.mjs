@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -88,10 +89,24 @@ try {
     const button = name=>studio.getByRole('button',{name,exact:true});
     await studio.goto(BASE+'/tao-thiep/');
     await button('Ảnh').click();
-    const buffer=Buffer.from(await studio.evaluate(()=>document.createElement('canvas').toDataURL().split(',')[1]),'base64');
+    const buffer=await sharp({create:{width:500,height:500,channels:3,background:'#00ff00'}}).png().toBuffer();
     await studio.getByLabel('Tải ảnh cưới nháp').setInputFiles({name:'test.png',mimeType:'image/png',buffer});
     await button('Ghim ảnh 1').waitFor();
     await button('Đóng').click();
+    await button('Gửi').click();
+    await button('Xem và tải ảnh thiệp').click();
+    const pixel = async () => studio.getByAltText('Ảnh xem trước đường dẫn').evaluate(async img=>{
+      await img.decode();
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.drawImage(img,0,0);
+      return ctx.getImageData(100,100,1,1).data[0];
+    });
+    await button('Chỉ tải bản chữ').waitFor();
+    assert.ok(await pixel()<20);
+    await button('Chỉ tải bản chữ').click();
+    await button('Dùng ảnh chính').waitFor();
+    assert.ok(await pixel()>200);
+    await studio.keyboard.press('Escape');
     await button('Xem thử').click();
     await button('Chia sẻ bản xem thử').click();
     await button('Tạo link và QR').click();
@@ -161,6 +176,39 @@ try {
       assert.equal(bytes.readUInt32BE(20),portrait?1350:630);
       assert.ok(bytes.equals(await image({portrait})), 'preview and public PNG should match');
     }
+    const uploadPhoto=await owner.request.post(api+'anh/?slot=hero',{headers:{Origin:BASE,'Content-Type':'image/png'},
+      data:await sharp({create:{width:500,height:500,channels:3,background:'#00ff00'}}).png().toBuffer()});
+    assert.equal(uploadPhoto.status(),201,await uploadPhoto.text());
+    const {photo}=await uploadPhoto.json();
+    for(const query of ['','?kho=doc','?anh=an']){
+      const result=await guest.request.get(imageUrl+query);
+      assert.equal(result.status(),200);
+      const [red]=await sharp(await result.body()).extract({left:100,top:100,width:1,height:1}).raw().toBuffer();
+      assert.ok(query.includes('anh=an')?red>200:red<20);
+    }
+    const privateImage=await guest.request.post(BASE+'/api/xem-thu/anh/',{headers,data:{...form(),photoSlug:'anh-rieng'}});
+    assert.equal(privateImage.status(),403);
+    assert.equal((await owner.request.delete(api+'anh/',{headers,data:{slot:'hero',id:photo.id}})).status(),200);
+    assert.equal((await guest.request.get(imageUrl)).headers()['x-share-photo'],'0');
+    const bands = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="500" height="1600"><rect width="500" height="800" fill="red"/><rect y="800" width="500" height="800" fill="blue"/></svg>');
+    const uploadBand=await owner.request.post(api+'anh/?slot=library',{headers:{Origin:BASE,'Content-Type':'image/png'},data:await sharp(bands).png().toBuffer()});
+    assert.equal(uploadBand.status(),201);
+    const band=(await uploadBand.json()).photo;
+    let revision=0;
+    for (const focus of [20,80,null]) {
+      const patch=await owner.request.patch(api+'anh/',{headers,data:{theme:'da-yen',revision,
+        data:{roles:{},order:focus?[band.id]:[],palette:'',focus:focus?{[band.id]:focus}:{}}}});
+      assert.equal(patch.status(),200,await patch.text());
+      revision=(await patch.json()).revision;
+      const result=await guest.request.get(imageUrl+'?kho=doc');
+      assert.equal(result.headers()['x-share-photo'],focus?'1':'0');
+      if (focus) {
+        const [red,,blue]=await sharp(await result.body()).extract({left:500,top:300,width:1,height:1}).raw().toBuffer();
+        assert.equal(red>blue,focus===20);
+      }
+    }
+    assert.equal((await owner.request.delete(api+'anh/',{headers,data:{slot:band.slot,id:band.id}})).status(),200);
+    console.log('PASS personal cover, focus, hidden photo, text-only export, removal and owner gate');
     const palette = value=>image({theme:'hiyori-b',palette:value});
     assert.ok(!(await palette('rose')).equals(await palette('sage')));
     console.log('PASS public and draft PNG, case colors and private access');

@@ -51,6 +51,21 @@ export const readLayout = (slug:string, owner:string|null, theme:string) =>
 
 export async function photoData<T extends object>(demo:T,slug:string,owner:string|null,theme:string) {
   const [photos,record] = await Promise.all([listPhotos(slug,owner),readLayout(slug,owner,theme)]);
+  return layoutData(demo,slug,theme,photos,record);
+}
+
+export async function shareCover(slug:string, owner:string|null, theme:string) {
+  const [photos,record] = await Promise.all([listPhotos(slug,owner),readLayout(slug,owner,theme)]);
+  if (!photos?.length) return;
+  const {images} = layoutData({},slug,theme,photos,record);
+  const hero = "hero" in images ? images.hero : "";
+  const photo = photos.find(p => photoUrl(slug,p.id) === hero);
+  if (!photo) return;
+  const response = await storageRequest(`object/authenticated/wedding-photos/${photo.object_key}`);
+  return {bytes:Buffer.from(await response.arrayBuffer()),focus:record?.data?.focus?.[photo.id] ?? 50};
+}
+
+function layoutData<T extends object>(demo:T,slug:string,theme:string,photos:Photo[]|null,record:LayoutRecord|null) {
   if (!photos?.length) return {...demo,images:{personal:true,album:[]}};
   if (!record?.data && !photos.some(p=>p.slot.startsWith("library-"))) return withPhotos(demo,slug,photos);
   const layout:PhotoLayout = arrange(photos,record?.data);
