@@ -79,10 +79,14 @@ export function renderDocument(theme, invite, opts = {}) {
 
   const bo = s => kind && (theme[CARD_KINDS[kind].key].drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
   const editing = invite.studioEditor === true;
+  const personal = editing && invite.studioContent
+    ? buildContext(theme, invite.studioContent, { assetBase }) : null;
   const scenes = arrangeScenes(theme, invite.sectionLayout).map(({ scene: s, optional, hidden, swap }) => {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
-    if (hidden) return editing ? html`<template data-hidden-scene="${s.id}" aria-label="${s.label || s.id}"></template>` : '';
-    const controls = editing && optional ? html` data-edit-optional="true" data-swap="${swap}"` : '';
+    const unused = optional && personal && s.when && !s.when(personal);
+    const autoHidden = unused && Array.isArray(invite.studioLayout) && invite.studioLayout.includes('unused:' + s.id);
+    if (hidden || autoHidden) return editing ? html`<template data-hidden-scene="${s.id}" data-auto-hidden="${autoHidden && !hidden ? 1 : 0}" aria-label="${s.label || s.id}"></template>` : '';
+    const controls = editing && optional ? html` data-edit-optional="true" data-unused="${unused ? 1 : 0}" data-swap="${swap}"` : '';
     const body = s.render(ctx);
     if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp"${decoration.foil ? raw(' data-sh-foil') : ''}>${body}</div>`;
     return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${controls}${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;

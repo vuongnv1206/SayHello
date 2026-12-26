@@ -846,8 +846,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   return {
     editing, themes, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, setPlacements, resetDesign, sectionLayout,
-    toggleSection: (token: string) => commitSnapshot(cur => {
+    toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];
+      if (Array.isArray(token)) return { ...cur, sectionLayout: [...new Set([...items, ...token])] };
       return { ...cur, sectionLayout: items.includes(token) ? items.filter(t => t !== token) : [...items, token] };
     }, { kind: "discrete" }),
     flushPhotos, bumpPhotos: () => setPhotoRevision((v) => v + 1),

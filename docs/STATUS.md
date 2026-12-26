@@ -20,7 +20,7 @@ Tạo thiệp có ảnh qua bản riêng tư trước khi công khai. Sau khi m�
 
 Xem thử khi đủ trường bắt buộc dùng dữ liệu đã kiểm tra, không bù ảnh, tài khoản hoặc sự kiện minh họa. Khi chưa đủ, Studio ghi rõ đang xem mẫu và cho mở Hoàn thiện nhanh. Phản hồi mô phỏng chỉ tồn tại trong bộ nhớ của lần xem. `tests/studio-guest-preview.spec.mjs` kiểm tra HTML và dữ liệu trình duyệt trên 64 mẫu không có ảnh, vị trí quay lại trên Hiyori B và nhãn xem mẫu trên Stitch. Cần tiếp tục rà các lời văn riêng của từng theme và kiểm chứng bản công khai với tài khoản thật.
 
-Đợt 3 đã có mục lục và lưới tổng quan trong Nội dung. Chạm phần để mở đúng vị trí, chạm bìa để xem lại. `tests/studio-scene-index.spec.mjs` đối chiếu thứ tự, mục trùng tên và điều hướng album trên Phong Thư, Hiyori B và Stitch. Các phần dùng ảnh đại diện khi có, còn lại dùng số thứ tự hoặc tiêu đề. Đã mở ẩn, hiện lại và đổi chỗ có chọn lọc trên ba mẫu thử. Các mẫu khác giữ nguyên thứ tự. Còn thiếu ẩn hàng loạt các phần chưa dùng và thêm phần theo vị trí do case quy định. Xem phạm vi tùy chỉnh tại [đợt 3](STUDIO.md#đợt-3--thiết-kế-theo-case-và-quản-lý-nội-dung).
+Đợt 3 đã có mục lục và lưới tổng quan trong Nội dung. Chạm phần để mở đúng vị trí, chạm bìa để xem lại. `tests/studio-scene-index.spec.mjs` đối chiếu thứ tự, mục trùng tên và điều hướng album trên Phong Thư, Hiyori B và Stitch. Các phần dùng ảnh đại diện khi có, còn lại dùng số thứ tự hoặc tiêu đề. Đã mở ẩn, hiện lại và đổi chỗ có chọn lọc trên ba mẫu thử. Các mẫu khác giữ nguyên thứ tự. Nút ẩn các phần chưa dùng đã có trên ba mẫu thử, tự hiện lại khi đủ dữ liệu cá nhân. Còn thiếu luồng thêm nội dung theo vị trí do case quy định. Xem phạm vi tùy chỉnh tại [đợt 3](STUDIO.md#đợt-3--thiết-kế-theo-case-và-quản-lý-nội-dung).
 
 ### Rà 28 mẫu
 

@@ -234,7 +234,7 @@ function missingEventFields(theme: string, events: EventForm[]) {
 export type StudioSheetsProps = {
   sections: SceneEntry[];
   onSelectSection: (entry: SceneEntry) => void;
-  toggleSection: (token: string) => void;
+  toggleSection: (token: string | string[]) => void;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
   quickFields: ReadonlySet<string>;

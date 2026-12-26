@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type SceneEntry = { optional: boolean; hidden: boolean; swap: string; id: string; title: string; gate: boolean; image: string; excerpt: string };
+export type SceneEntry = { unused: boolean; autoHidden: boolean; optional: boolean; hidden: boolean; swap: string; id: string; title: string; gate: boolean; image: string; excerpt: string };
 
 const fallbackTitles: Record<string, string> = {
   "loi-moi": "Lời mời", "hai-nha": "Hai gia đình", "thoi-gian": "Thời gian và địa điểm",
@@ -25,6 +25,8 @@ export function readSceneIndex(doc: Document): SceneEntry[] {
       const heading = section.querySelector("h1,h2,h3,time");
       return {
         id, title: count > 1 ? `${label} ${count}` : label,
+        unused: section.dataset.unused === "1",
+        autoHidden: section.dataset.autoHidden === "1",
         hidden: !!section.dataset.hiddenScene,
         optional: !!section.dataset.editOptional || !!section.dataset.hiddenScene,
         swap: section.dataset.swap || "",
@@ -36,12 +38,13 @@ export function readSceneIndex(doc: Document): SceneEntry[] {
 }
 
 export function SceneIndex({ entries, onSelect, onToggle }: {
-  onToggle: (token: string) => void;
+  onToggle: (token: string | string[]) => void;
   entries: SceneEntry[];
   onSelect: (scene: SceneEntry) => void;
 }) {
   const [mode, setMode] = useState<"closed" | "list" | "grid">("closed");
   const [editing, setEditing] = useState(false);
+  const unused = entries.filter(e => e.unused).map(e => "unused:" + e.id);
   const grid = mode === "grid";
   if (!entries.length) return null;
   return (
@@ -70,6 +73,12 @@ export function SceneIndex({ entries, onSelect, onToggle }: {
           {editing ? "Xong" : "Sắp xếp và ẩn"}
         </button>
       )}
+      {mode !== "closed" && editing && unused.length > 0 && (
+        <button type="button" onClick={() => onToggle(unused)}
+          className="min-h-11 w-full cursor-pointer bg-[var(--studio-hover)] text-[13px] font-medium">
+          Ẩn các phần chưa dùng ({unused.length})
+        </button>
+      )}
       {mode !== "closed" && (
         <ol className={`grid gap-1 p-1 pt-0 ${grid ? "grid-cols-2 min-[390px]:grid-cols-3" : "grid-cols-1"}`}>
           {entries.map((entry, i) => (
@@ -93,7 +102,7 @@ export function SceneIndex({ entries, onSelect, onToggle }: {
                       aria-label={`Đưa ${entry.title} ${step < 0 ? "lên" : "xuống"}`}
                       className="min-h-11 min-w-11 cursor-pointer text-lg">{step < 0 ? "↑" : "↓"}</button>
                   ))}
-                  <button type="button" onClick={() => onToggle("hide:" + entry.id)}
+                  <button type="button" onClick={() => onToggle((entry.autoHidden ? "unused:" : "hide:") + entry.id)}
                     aria-label={`${entry.hidden ? "Hiện" : "Ẩn"} ${entry.title}`}
                     className="min-h-11 min-w-11 cursor-pointer">{entry.hidden ? "Hiện" : "Ẩn"}</button>
                 </div>

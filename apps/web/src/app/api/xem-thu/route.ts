@@ -109,6 +109,8 @@ export async function POST(request: Request) {
   // Only Studio uses illustrative content. Publishing keeps the engine's
   // strict empty-field and photo rules. Never copy examples into the draft.
   if (!guestPreview && !raw.photoSlug && raw.studio === true && normalized.ok) {
+    // Test the theme's own section conditions before inserting sample content.
+    data.studioContent = { ...data, images: roles || raw.hasDraftPhotos ? data.images : { personal: true, album: [] } };
     const sample = entry.demo as Record<string, unknown>;
     if (!roles && !raw.hasDraftPhotos) {
       data.images = sample.images;
@@ -130,6 +132,7 @@ export async function POST(request: Request) {
   data.sheetUrl = "";
   data.simulate = true;
   data.studioEditor = !guestPreview && raw.studio === true;
+  if (data.studioEditor) data.studioLayout = raw.sectionLayout;
   if (!normalized.ok) data.sectionLayout = raw.sectionLayout;
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);
   const renderedData = isAnnounce ? { ...data, kind: "bao-hy" } : data;

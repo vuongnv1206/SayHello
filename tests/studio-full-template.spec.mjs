@@ -36,3 +36,33 @@ for (const theme of ids) {
 }
 assert.deepEqual(failures, []);
 console.log("PASS full demo sections, images and replacement on first upload", ids.length);
+
+for (const theme of ["phong-thu", "stitch", "hiyori-b"]) {
+  const read = async (sectionLayout, extra = {}) => {
+    const response = await fetch(origin + "/api/xem-thu/", {
+      method: "POST", headers: { Origin: origin, "Content-Type": "application/json" },
+      body: JSON.stringify({ theme, studio: true, events: [{}], sectionLayout, ...extra }),
+    });
+    assert.ok(response.ok);
+    return response.text();
+  };
+  const unused = ["unused:album", "unused:chuyen", "unused:bia", "unused:rsvp"];
+  const hidden = await read(unused);
+  assert.match(hidden, /data-hidden-scene="album" data-auto-hidden="1"/, theme);
+  assert.match(hidden, /data-scene="bia"/);
+  const personal = {
+    draftRoles: "haaaaaaaaaaaaaaa", hasDraftPhotos: true,
+    vows: { story: [{ title: "Ngày mình gặp nhau", text: "Mùa xuân" }] },
+  };
+  const restored = await read(unused, personal);
+  assert.match(restored, /data-scene="album"/, theme);
+  if (theme !== "phong-thu") {
+    assert.match(hidden, /data-hidden-scene="chuyen"/, theme);
+    assert.match(restored, /data-scene="chuyen"/, theme);
+    assert.match(restored, /Ngày mình gặp nhau/, theme);
+  }
+  const manual = await read([...unused, "hide:album"], personal);
+  assert.doesNotMatch(manual, /data-scene="album"/, theme);
+  assert.match(manual, /data-hidden-scene="album" data-auto-hidden="0"/, theme);
+}
+console.log("PASS automatic restoration and manual overrides");

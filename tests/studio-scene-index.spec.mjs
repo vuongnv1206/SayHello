@@ -50,7 +50,12 @@ try {
     await button("Hiện " + album).click();
     await frame.locator("#album").waitFor({ state: "attached" });
     if (theme === "stitch") assert.equal(await frame.locator("#album + #chuyen").count(), 1);
-    console.log("PASS", theme, "section layout");
+    await toc.getByText(/Ẩn các phần chưa dùng/).click();
+    await frame.locator('template[data-hidden-scene="album"][data-auto-hidden="1"]').waitFor({ state: "attached" });
+    assert.equal(await toc.getByText(/Ẩn các phần chưa dùng/).count(), 0);
+    await button("Hiện " + album).click();
+    await frame.locator("#album").waitFor({ state: "attached" });
+    console.log("PASS", theme, "section layout and unused sections");
     await page.close();
   }
 } finally {
