@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DropdownMenu } from "radix-ui";
+import { AlertDialog, DropdownMenu } from "radix-ui";
 import { swapDraftPhotos, arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
@@ -74,6 +74,8 @@ function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacem
   const [swapping, setSwapping] = useState("");
   const [library, setItems] = useState<LibraryItem[]>([]);
   const items = arrangeDraftPhotos(library, placements);
+  const [removeId, confirmRemove] = useState("");
+  const removing = items.find(item => item.id === removeId);
   const suggestion = suggestCover(items, coverFrame);
   const editing = items.find(item => item.id === editingId);
   const originals = new Map<string, number>();
@@ -250,7 +252,7 @@ function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacem
                             <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft" onSelect={() => setSwapping(item.id)}>Đổi chỗ</DropdownMenu.Item>}
                           {item.preserved && <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft"
                             onSelect={() => void downloadDraftOriginal(item.id).catch(() => setError("Chưa tải được ảnh gốc trên thiết bị này."))}>Tải ảnh gốc</DropdownMenu.Item>}
-                          <DropdownMenu.Item aria-label={`Xoá ảnh nháp ${idx + 1}`} className="cursor-pointer rounded-lg px-4 py-3 text-danger focus:bg-accent-soft" onSelect={() => void remove(item)}>Xoá ảnh</DropdownMenu.Item>
+                          <DropdownMenu.Item aria-label={`Xoá ảnh nháp ${idx + 1}`} className="cursor-pointer rounded-lg px-4 py-3 text-danger focus:bg-accent-soft" onSelect={() => confirmRemove(item.id)}>Xoá khỏi kho…</DropdownMenu.Item>
                         </DropdownMenu.Content>
                       </DropdownMenu.Portal>
                     </DropdownMenu.Root>
@@ -286,6 +288,28 @@ function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacem
           ))}
         </div>
       )}
+      {removing && <AlertDialog.Root open onOpenChange={open => { if (!open) confirmRemove(""); }}>
+        <AlertDialog.Portal>
+          <AlertDialog.Overlay className="fixed inset-0 z-[160] bg-black/45" />
+          <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[161] max-h-[90dvh] w-[min(92vw,400px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-[var(--studio-chrome-solid,var(--background))] p-5 text-ink shadow-xl">
+            <AlertDialog.Title className="text-lg font-semibold">Xóa ảnh khỏi kho?</AlertDialog.Title>
+            <div className="my-3 flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Local draft thumbnail */}
+              <img src={removing.url} alt="Ảnh sắp xóa" className="size-16 shrink-0 rounded-lg object-cover" />
+              <span className="min-w-0 text-sm [overflow-wrap:anywhere]">{removing.name}</span>
+            </div>
+            <AlertDialog.Description className="text-base">
+              Ảnh sẽ bị xóa khỏi tất cả mẫu trong bản nháp trên thiết bị này. Bạn không thể hoàn tác việc xóa.
+            </AlertDialog.Description>
+            <div className="mt-4 grid gap-2">
+              {!removing.hidden && <AlertDialog.Action className="min-h-11 cursor-pointer rounded-xl bg-accent text-accent-ink"
+                onClick={() => changePlacement(removing.id, { hidden: true })}>Chỉ ẩn trên mẫu này</AlertDialog.Action>}
+              <AlertDialog.Action className="min-h-11 cursor-pointer text-danger" onClick={() => void remove(removing)}>Xóa khỏi kho</AlertDialog.Action>
+              <AlertDialog.Cancel className="min-h-11 cursor-pointer rounded-xl border border-line">Huỷ</AlertDialog.Cancel>
+            </div>
+          </AlertDialog.Content>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>}
     </div>
   );
 }
