@@ -32,7 +32,7 @@ test('Mộc Bản · quạt chỉ có dải chọn từ hai ảnh, không nhân 
   }
 });
 
-const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
+const sourcePaper = ['herbier', 'hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
 
 for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];

@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "herbier": {
+    id: "herbier",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("herbier") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["herbier"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/herbier/",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
+  },
   "chi-hong": {
     id: "chi-hong",
     collection: "standard",
@@ -526,7 +535,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("korean") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["korean"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/korean/",
-    preview: "/_e/themes/bien-som/images/coast/thanks.webp",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
 };
 

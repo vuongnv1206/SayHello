@@ -1,9 +1,11 @@
 {
+  "standard-kit/src/editions/herbier.js": "themes/herbier/basic/theme.js",
   "standard-kit/src/editions/chi-hong.js": "themes/chi-hong/basic/theme.js",
   "standard-kit/src/editions/moc-ban.js": "themes/moc-ban/basic/theme.js",
   "standard-kit/src/editions/sao-roi.js": "themes/sao-roi/basic/theme.js",
   "standard-kit/src/editions/trang-non.js": "themes/trang-non/basic/theme.js",
   "standard-kit/src/editions/but-nghien.js": "themes/but-nghien/basic/theme.js",
+  "themes/herbier/theme.css": "themes/herbier/basic/theme.css",
   "themes/chi-hong/theme.css": "themes/chi-hong/basic/theme.css",
   "themes/moc-ban/theme.css": "themes/moc-ban/basic/theme.css",
   "themes/sao-roi/theme.css": "themes/sao-roi/basic/theme.css",
