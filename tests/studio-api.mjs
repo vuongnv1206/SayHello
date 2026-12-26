@@ -171,6 +171,31 @@ try {
     assert.equal((await guest.request.get(new URL(src,BASE).href)).status(),404);
     await mobile.close();
     await studio.close();
+
+    const reverse = await browser.newPage({viewport:{width:390,height:844}});
+    reverse.setDefaultTimeout(10000);
+    await reverse.addInitScript(draft=>{
+      if (window===top) localStorage.setItem('sayhello:nhap-thiep',JSON.stringify(draft));
+    },{...form('hiyori-b'),palette:'blue'});
+    await reverse.goto(BASE+'/tao-thiep/');
+    const tap = name=>reverse.getByRole('button',{name,exact:true}).click();
+    await tap('Ảnh');
+    await reverse.getByLabel('Tải ảnh cưới nháp').setInputFiles({name:'cover.png',mimeType:'image/png',buffer});
+    await reverse.getByRole('button',{name:'Ghim ảnh 1'}).waitFor();
+    await tap('Đóng');
+    await tap('Gửi');
+    await tap('Xem và tải ảnh thiệp');
+    const reds=await reverse.getByAltText('Ảnh xem trước đường dẫn').evaluate(async img=>{
+      await img.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=1200;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0);
+      return [100,900].map(x=>ctx.getImageData(x,100,1,1).data[0]);
+    });
+    assert.ok(reds[0]>200 && reds[1]<20,JSON.stringify(reds));
+    await reverse.close();
+    console.log('PASS Hiyori blue draft photo on the right');
   });
   await step('nhạc MP3 riêng, công khai, tua và gỡ', async () => {
     const id = crypto.randomUUID();

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Với PNG chia sẻ, dùng EB Garamond tĩnh của standard-kit (OFL) cho tên và Be Vietnam Pro cho thông tin. Hai tệp biến thiên Playfair Display và Cormorant trong kho gây lỗi kết xuất dù build qua. Đường chỉ, lá, sao và dấu hình học là SVG tự vẽ trong `share-art.tsx`. Canvas đọc `X-Share-Side` từ phản hồi để ghép ảnh cùng phía với Sharp. Đo vùng ảnh bằng `tests/studio-share-art.spec.mjs` sau khi đổi cấu trúc.
+
 - Khi ghép PNG, dùng chung hình học `share-frame.ts` cho Canvas và Sharp. Nháp cục bộ chỉ yêu cầu máy chủ dựng khoảng trống dành cho ảnh, ghép blob đã căn trên máy khách. Bản công khai lấy ảnh từ bố cục có quyền đọc, tuyệt đối tránh URL ảnh demo hoặc URL tùy ý từ request.
 
 - Ảnh đường dẫn và thiệp PNG dùng chung `apps/web/src/lib/share-image.tsx`. Đọc giờ Việt Nam qua `fmt`, dùng phông cục bộ. Kiểm tra quyền công khai trước khi dựng từ slug. Bản nháp dùng POST riêng, không lưu cache. Đối chiếu byte PNG cùng dữ liệu trong `tests/studio-api.mjs`.

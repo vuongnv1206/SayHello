@@ -19,7 +19,7 @@ async function localCover(placements?: PhotoPlacement[]) {
   if (item) return {blob:await framedBlob(item),focus:item.focus};
 }
 
-async function composite(img:HTMLImageElement, cover: {blob:Blob;focus?:number}, portrait:boolean) {
+async function composite(img:HTMLImageElement, cover: {blob:Blob;focus?:number}, portrait:boolean, reverse:boolean) {
   const canvas = document.createElement("canvas");
   canvas.width = img.naturalWidth;
   canvas.height = img.naturalHeight;
@@ -29,7 +29,7 @@ async function composite(img:HTMLImageElement, cover: {blob:Blob;focus?:number},
   const photo = await createImageBitmap(cover.blob);
   try {
     const src = shareCrop(portrait,photo.width,photo.height,cover.focus);
-    const dst = shareFrame(portrait);
+    const dst = shareFrame(portrait, reverse);
     ctx.drawImage(photo,src.left,src.top,src.width,src.height,dst.left,dst.top,dst.width,dst.height);
   } finally { photo.close(); }
   return new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),"image/png"));
@@ -69,7 +69,7 @@ function ImagePanel({draft,slug,placements}:Source) {
         throw new Error("Kích thước ảnh chưa đúng.");
       }
       if (cover) {
-        const output = await composite(img,cover,portrait);
+        const output = await composite(img,cover,portrait,response.headers.get("X-Share-Side")==="right");
         if (controller.signal.aborted) return;
         URL.revokeObjectURL(objectUrl);
         objectUrl = URL.createObjectURL(output);

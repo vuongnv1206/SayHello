@@ -1,6 +1,6 @@
-export function shareFrame(portrait: boolean) {
+export function shareFrame(portrait: boolean, reverse = false) {
   return portrait ? { left:52, top:52, width:976, height:500 }
-    : { left:26, top:26, width:488, height:578 };
+    : { left:reverse ? 686 : 26, top:26, width:488, height:578 };
 }
 
 export function shareCrop(portrait:boolean, width:number, height:number, focus = 50) {

@@ -12,6 +12,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.3 · Bố cục ảnh chia sẻ](STUDIO.md) đã giải mã PNG cho 137 trường hợp thuộc 64 mẫu gồm cả mẫu ẩn (113 standard-kit và 24 độc lập), luân phiên ngang và dọc, mỗi trường hợp một khổ. Kiểm tra kích thước và vùng ảnh với tên dài. Studio 390 px đã thử ảnh bên phải trên Hiyori B xanh lam. Chưa duyệt mỹ thuật toàn bộ cặp khổ và case.
+
 - [7.3 · Ảnh cá nhân trên PNG](STUDIO.md) đã có hai bố cục ngang và dọc, lựa chọn tải bản chữ, kiểm tra ảnh nháp cục bộ và đường dẫn công khai bằng `tests/studio-api.mjs`.
 
 - [7.3 · Xuất ảnh](STUDIO.md) đã kiểm tra tải PNG từ Studio 390 px và Quản lý, đối chiếu ảnh công khai và nháp, đổi palette Hiyori B, chặn tải bản riêng tư bằng URL công khai. Chưa kiểm tra bộ nhớ đệm Zalo và Messenger.
