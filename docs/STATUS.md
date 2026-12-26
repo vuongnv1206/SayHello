@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Trang Quản lý hỗ trợ chia sẻ lời mời hoặc báo hỷ qua trình đơn hệ thống. Kiểm tra lời mời riêng, link chung, hủy và từ chối bằng Web Share mô phỏng trong `tests/studio-api.mjs`.
+
 - Chia sẻ PNG từ bản nháp hoặc Quản lý. `tests/studio-share-png.spec.mjs` kiểm tra khổ ngang và dọc, thử lại, tải xuống và Web Share mô phỏng trên Chromium. Chưa kiểm tra chuyển tệp sang ứng dụng thật.
 
 - Hộp QR báo bản cũ và thời hạn link. Kiểm tra đổi tên, tải lại, cập nhật chủ động và hết hạn ở 320/390/1440 px bằng API mô phỏng trong `tests/studio-share-status.spec.mjs`.

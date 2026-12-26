@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Chia sẻ lời mời bằng nội dung đang xem. Tin nhắn đã chứa link cá nhân hóa nên chỉ truyền trường `text` để ứng dụng nhận không chèn link lần hai.
+
 - Tạo tệp chia sẻ từ cùng blob PNG sau khi ghép ảnh. Kiểm tra hỗ trợ tệp trước khi hiện nút để có thể gọi trình chia sẻ ngay trong lượt chạm. Khi khách hủy, giữ ảnh hiện tại và nút tải.
 
 - Chỉ ghi dấu kiểm tra nội dung sau khi máy chủ xác nhận cập nhật link. Sắp xếp khóa trước khi so sánh, giữ thứ tự ảnh và sự kiện. Link cũ chưa có dấu kiểm tra chỉ hiện hạn dùng đến lần cập nhật kế tiếp.

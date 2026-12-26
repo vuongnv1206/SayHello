@@ -125,6 +125,20 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
   const message = personalMessage(person, url, sender, news);
   const linkKey = "direct-link:" + url;
   const noteKey = "direct-message:" + message;
+  const canShare = useSyncExternalStore(never, () => {
+    try {
+      return typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare({text:message}));
+    } catch { return false; }
+  }, () => false);
+  async function shareMessage() {
+    setCopied("");
+    try {
+      // The invitation already contains the personalized link.
+      await navigator.share({text:message});
+    } catch (err) {
+      if (!(err instanceof Error && err.name === "AbortError")) setCopied("share-error:" + message);
+    }
+  }
   const manual = copied === "loi:" + linkKey ? url : copied === "loi:" + noteKey ? message : "";
   const announce = announceLink(origin, slug, "");
   return (
@@ -150,13 +164,17 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
         </div>
         <p className="mt-4 whitespace-pre-line text-base text-ink [overflow-wrap:anywhere]" data-share-message>{message}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" className={primary} disabled={!origin} onClick={() => copy(noteKey, message)}>
+          {canShare && <button type="button" className={primary} disabled={!origin} onClick={shareMessage}>
+            {news ? "Chia sẻ lời báo hỷ" : "Chia sẻ lời mời"}
+          </button>}
+          <button type="button" className={canShare ? ghost : primary} disabled={!origin} onClick={() => copy(noteKey, message)}>
             {said(noteKey, news ? "Chép lời báo hỷ" : "Chép lời mời")}
           </button>
           <button type="button" className={ghost} disabled={!origin} onClick={() => copy(linkKey, url)}>{said(linkKey, person ? "Chép link riêng" : "Chép link chung")}</button>
           <a className={ghost} href={url} target="_blank" rel="noopener">Xem thiệp</a>
           <button type="button" className={ghost} aria-expanded={shown === ""} onClick={() => setShown(shown === "" ? null : "")}>Mã QR</button>
         </div>
+        {copied === "share-error:" + message && <p role="status" className="mt-2 text-sm">Chưa chia sẻ được. Bạn có thể chép tin nhắn để gửi.</p>}
         <ShareImages slug={slug}/>
         {manual && <label className="mt-3 block text-sm">Chọn và sao chép thủ công
           <textarea readOnly rows={3} value={manual} onFocus={e=>e.target.select()} className={field} />

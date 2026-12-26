@@ -405,6 +405,14 @@ try {
     await share.getByRole('link',{name:/1080 × 1350/}).click();
     assert.equal((await download).suggestedFilename(),'anh-rieng-doc.png');
     await share.getByText('Xem và tải ảnh thiệp').click();
+    await admin.evaluate(()=>{
+      window.sent=[];
+      Object.defineProperty(navigator,"share",{value:async data=>{
+        window.sent.push(data);
+        if(window.shareError) throw new DOMException("mock",window.shareError);
+      }});
+      Object.defineProperty(navigator,"canShare",{value:data=>!!data.text});
+    });
     const name = share.getByLabel('Tên khách trên thiệp');
     const preview = share.locator('[data-share-message]');
     const clipboard = () => admin.evaluate(()=>window.testClipboard);
@@ -418,6 +426,13 @@ try {
       await share.getByRole('combobox',{name:'Cách xưng hô'}).click();
       await admin.getByRole('option',{name:'Chúng con'}).click();
       assert.equal(await preview.textContent(),'Chúng con trân trọng kính mời '+recipient+' đến chung vui trong ngày cưới.\n'+url);
+      await admin.evaluate(width=>{window.shareError=width===320?"AbortError":width===390?"NotAllowedError":"";},width);
+      const send=share.getByRole('button',{name:'Chia sẻ lời mời',exact:true});
+      await send.click();
+      assert.deepEqual(await admin.evaluate(()=>window.sent.at(-1)),{text:await preview.textContent()});
+      const fallback=share.getByText(/Chưa chia sẻ được/);
+      if(width===390) await fallback.waitFor();
+      else assert.equal(await fallback.count(),0);
       await share.getByRole('button',{name:'Chép lời mời',exact:true}).click();
       await share.getByRole('button',{name:'Đã chép',exact:true}).waitFor();
       assert.equal(await clipboard(),await preview.textContent());
@@ -428,6 +443,8 @@ try {
       await share.getByRole('button',{name:'Xóa tên'}).click();
       assert.equal(await share.getByRole('link',{name:'Xem thiệp',exact:true}).getAttribute('href'),BASE+'/t/anh-rieng/');
       assert.ok(!(await preview.textContent()).includes(recipient));
+      await send.click();
+      assert.deepEqual(await admin.evaluate(()=>window.sent.at(-1)),{text:await preview.textContent()});
     }
     await admin.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied');};});
     await share.getByRole('button',{name:'Chép link chung'}).click();
