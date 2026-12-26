@@ -1,23 +1,50 @@
 import { detectRegions } from "./face-focus";
 
-function luminance(value: string) {
-  const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value);
-  if (!rgb) return null;
-  const [r,g,b] = rgb.slice(1).map(v => {
-    const s = Number(v)/255;
+function color(value: string) {
+  const rgb = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(value);
+  return rgb ? { channels: rgb.slice(1,4).map(Number), alpha: Number(rgb[4] ?? 1) } : null;
+}
+
+function luminance(channels: number[]) {
+  const [r,g,b] = channels.map(v => {
+    const s = v/255;
     return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
   });
   return .2126*r + .7152*g + .0722*b;
 }
 
 // Only make a claim for a known solid backing. A photograph or gradient needs sampling.
-export function lowContrast(style: CSSStyleDeclaration) {
-  if (style.backgroundImage !== "none" || style.textShadow !== "none" ||
-      style.opacity !== "1" || style.mixBlendMode !== "normal" || style.filter !== "none") return false;
-  const ink = luminance(style.color);
-  const paper = luminance(style.backgroundColor);
-  return ink !== null && paper !== null &&
-    (Math.max(ink,paper)+.05)/(Math.min(ink,paper)+.05) < 4.5;
+export function lowContrast(el: HTMLElement, bounds: DOMRect) {
+  const win = el.ownerDocument.defaultView!;
+  const style = win.getComputedStyle(el);
+  const ink = color(style.color);
+  if (!ink || !ink.alpha || style.textShadow !== "none" || parseFloat(style.webkitTextStrokeWidth)>0) return false;
+  const paper = [0,0,0];
+  let remaining = 1;
+  for (let node: HTMLElement|null = el; node; node = node.parentElement) {
+    const css = win.getComputedStyle(node);
+    if (css.backgroundImage !== "none" || css.opacity !== "1" || css.mixBlendMode !== "normal" ||
+        css.filter !== "none" || css.backdropFilter && css.backdropFilter !== "none") return false;
+    // A positioned photograph or a pseudo-element can paint over the parent's solid fill.
+    if (["::before","::after"].some(pseudo=>win.getComputedStyle(node!,pseudo).content !== "none")) return false;
+    if (node !== el && node.querySelector("img,picture,svg,video,canvas")) return false;
+    const layer = color(css.backgroundColor);
+    if (!layer) return false;
+    if (layer.alpha) {
+      const box = node.getBoundingClientRect();
+      if (bounds.left < box.left-2 || bounds.right > box.right+2 ||
+          bounds.top < box.top-2 || bounds.bottom > box.bottom+2) return false;
+      for (let i=0; i<3; i++) paper[i] += remaining*layer.alpha*layer.channels[i];
+      remaining *= 1-layer.alpha;
+      if (!remaining) {
+        const fg = luminance(ink.channels.map((v,i)=>v*ink.alpha+paper[i]*(1-ink.alpha)));
+        const bg = luminance(paper);
+        return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05) < 4.5;
+      }
+    }
+    if (node === el.ownerDocument.body) break;
+  }
+  return false;
 }
 
 export async function coverCheck(doc: Document, hero: string | undefined) {

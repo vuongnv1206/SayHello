@@ -27,7 +27,10 @@ try {
       if (!route.request().postDataJSON().guestPreview) return route.continue();
       await route.fulfill({contentType:"text/html",body:`<!doctype html>
       <style>@media (width:${width}px){p{overflow:hidden;width:5px;white-space:nowrap}}</style>
-      <body><p style="color:#ccc;background:#fff">Quang</p>
+      <body><p>Quang</p>
+      <div style="background:#fff"><span style="${width===320?"color:#ccc;background:#fff":width===390?"color:rgba(0,0,0,.35);background:rgba(255,255,255,.4)":"color:#222"}">Tư gia</span></div>
+      <div style="height:22px;line-height:20px;overflow:hidden">Buổi lễ<br><span>Nhà riêng</span></div>
+      <div style="background:linear-gradient(#111,#222)"><span style="color:white">Huế</span></div>
       <img data-contrast-photo="personal" src="/api/thiep/test/anh/cover/" style="position:absolute;left:0;top:100px;width:200px;height:${width===320?32:200}px;object-fit:cover">
       <span style="position:absolute;left:90px;top:190px">Như</span><img src="/api/thiep/not-found/anh/missing/">
       <a data-evs="0" href="https://maps.app.goo.gl/ABC123">Sai buổi</a>
@@ -37,10 +40,11 @@ try {
     });
     await page.goto(process.env.WEB_URL+"/tao-thiep/"+(width===390?"":"?thuCanAnh=1"),{waitUntil:"domcontentloaded"});
     await page.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/}).click();
-    const note=page.getByText(/Kiểm tra dòng/);
+    const note=page.getByText(/Kiểm tra dòng “Quang”/);
     await note.waitFor();
     assert.match(await note.innerText(),width===1440?/máy tính/:/điện thoại/);
-    await page.getByText(/Chữ trên nền màu/).waitFor();
+    assert.match(await page.getByText(/Kiểm tra dòng “Nhà riêng”/).innerText(),/điện thoại và máy tính/);
+    assert.equal(await page.getByText(/Chữ trên nền màu/).count(),width===1440?0:1);
     assert.equal(await page.getByText(/cắt khuôn mặt/).count(),width===390?0:1);
     assert.equal(await page.getByText(/che khuôn mặt/).count(),width===1440?1:0);
     await page.getByText(/Có ảnh chưa tải/).waitFor();
@@ -84,5 +88,39 @@ try {
     assert.equal(qrRequests,0,"The audit must not fetch the mismatched QR");
     await page.close();
     console.log("PASS publish review",width);
+  }
+  for (const theme of ["exhibit","botanical-pressed-wildflower","stitch","heritage","hiyori-b","vows","tin-hy"]) {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    page.setDefaultTimeout(15000);
+    await page.addInitScript(theme=>{
+      if (window===top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({
+        theme,groom:"Quang",bride:"Như",accepting:true,main:0,
+        events:[{title:"Tiệc cưới",date:"2030-02-14T18:30",venue:"Nhà riêng",address:"Huế",lunar:""}],
+      }));
+    },theme);
+    await page.goto(process.env.WEB_URL+"/tao-thiep/",{waitUntil:"domcontentloaded"});
+    await page.evaluate(()=>{
+      const observer = new MutationObserver(records=>{
+        if (records.some(record=>[...record.removedNodes].some(node=>node.matches?.('iframe[sandbox="allow-same-origin"]')))) {
+          window.reviewDone = true;
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.body,{childList:true});
+    });
+    const rendered=page.waitForResponse(res=>res.url().endsWith("/api/xem-thu/") && res.request().postDataJSON().guestPreview);
+    await page.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/}).click();
+    const result = await rendered;
+    assert.equal(result.request().postDataJSON().theme,theme);
+    assert.equal(result.status(),200);
+    if (theme==="tin-hy") {
+      assert.match(await result.text(),/form[^>]+data-sh="wish"/);
+      await page.getByText("Nhận lời chúc",{exact:true}).waitFor({state:"attached"});
+    }
+    await page.waitForFunction(()=>window.reviewDone);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    assert.deepEqual(await page.getByRole("dialog").locator("ul[role=status]").allTextContents(),[],theme);
+    await page.close();
+    console.log("PASS real publish review",theme);
   }
 } finally { await browser.close(); }

@@ -9,7 +9,7 @@ import { framedBlob } from "./photos/frame-blob";
 const widths = [320, 390, 1440];
 const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trước khi gửi.";
 
-function inspect(doc: Document, issues: Set<string>, width: number, fields: string[]) {
+function inspect(doc: Document, issues: Set<string>, width: number, fields: string[], cuts: Map<string, Set<string>>) {
   const win = doc.defaultView!;
   const lines: DOMRect[] = [];
   const seen = new Set<string>();
@@ -25,7 +25,7 @@ function inspect(doc: Document, issues: Set<string>, width: number, fields: stri
     const bounds = range.getBoundingClientRect();
     if (!bounds.width || !bounds.height || win.getComputedStyle(el).visibility === "hidden") continue;
     lines.push(...range.getClientRects());
-    if (lowContrast(win.getComputedStyle(el))) {
+    if (lowContrast(el, bounds)) {
       issues.add("Chữ trên nền màu có thể khó đọc. Hãy kiểm tra bảng màu trong mục Thiết kế.");
     }
     // Only flag definite clipping, not intentional carousels, scroll areas or entrance transforms.
@@ -36,14 +36,19 @@ function inspect(doc: Document, issues: Set<string>, width: number, fields: stri
         clipped = false;
         break;
       }
-      if (!/hidden|clip/.test(css.overflowX) || parent.clientWidth === 0) continue;
+      const horizontal = /hidden|clip/.test(css.overflowX) && parent.clientWidth > 0;
+      const vertical = /hidden|clip/.test(css.overflowY) && parent.clientHeight > 0 &&
+        parent.scrollHeight > parent.clientHeight+2;
+      if (!horizontal && !vertical) continue;
       const box = parent.getBoundingClientRect();
-      if (bounds.left < box.left - 2 || bounds.right > box.right + 2) clipped = true;
+      if (horizontal && (bounds.left < box.left - 2 || bounds.right > box.right + 2)) clipped = true;
+      if (vertical && (bounds.top < box.top - 2 || bounds.bottom > box.bottom + 2)) clipped = true;
     }
     if (clipped) {
       seen.add(field);
-      const label = field.length > 28 ? field.slice(0, 28) + "…" : field;
-      issues.add("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + (width < 500 ? "điện thoại." : "máy tính."));
+      const devices = cuts.get(field) ?? new Set<string>();
+      devices.add(width < 500 ? "điện thoại" : "máy tính");
+      cuts.set(field, devices);
     }
   }
   return lines;
@@ -117,7 +122,13 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
   const issues = new Set<string>();
   inspectDetails(root, data, p, issues);
   if (data.slug?.startsWith("demo-") || !data.simulate) issues.add("Hãy kiểm tra lại dữ liệu mẫu trước khi gửi.");
-  if (data.accepting && !root.querySelector('form[data-sh="rsvp"]')) issues.add("Đang nhận xác nhận tham dự nhưng chưa thấy biểu mẫu trên thiệp.");
+  if (data.accepting) {
+    if (p.theme === "tin-hy") {
+      if (!root.querySelector('form[data-sh="wish"]')) issues.add("Đang nhận lời chúc nhưng chưa thấy biểu mẫu trên thiệp.");
+    } else if (!root.querySelector('form[data-sh="rsvp"]')) {
+      issues.add("Đang nhận xác nhận tham dự nhưng chưa thấy biểu mẫu trên thiệp.");
+    }
+  }
   root.querySelectorAll("script,iframe,video,audio,source,object,embed,link:not([rel=stylesheet])").forEach(el => el.remove());
   const frame = document.createElement("iframe");
   frame.setAttribute("sandbox", "allow-same-origin");
@@ -158,13 +169,18 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
     const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])].filter(Boolean);
     const check = await coverCheck(doc, urls.get(Math.max(0, photos.findIndex(photo => photo.role === "hero"))));
     signal.throwIfAborted();
+    const cuts = new Map<string, Set<string>>();
     for (const width of widths) {
       frame.width = String(width);
       void frame.offsetWidth;
       await doc.fonts.ready;
       signal.throwIfAborted();
-      const lines = inspect(doc, issues, width, fields);
+      const lines = inspect(doc, issues, width, fields, cuts);
       check?.(issues, lines);
+    }
+    for (const [field, devices] of cuts) {
+      const label = field.length > 28 ? field.slice(0, 28) + "…" : field;
+      issues.add("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + [...devices].join(" và ") + ".");
     }
     return [...issues];
   } finally {

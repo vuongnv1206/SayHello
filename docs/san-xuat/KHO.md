@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi kiểm tra chữ trong Studio, dùng vùng chữ thực của Range và kiểm tra chiều cao cuộn khi khung cắt theo chiều dọc. Gộp các khổ cùng lỗi trước khi thông báo. Chỉ kết luận tương phản khi xác định được màu nền dưới chữ. Kiểm tra riêng thiệp báo hỷ bằng biểu mẫu lời chúc. Chạy `tests/studio-publish-review.spec.mjs` với WEB_URL trỏ tới bản build.
+
 - Với thiệp riêng tư, chốt chế độ mô phỏng ngay lúc dựng HTML và bỏ cả hai địa chỉ gửi. Kiểm thử bằng cách giữ tab mở, công khai ở tab khác rồi gửi thử từ tab cũ. Kiểm tra không phát sinh POST. Tránh phục vụ HTML cũ sau khi đổi quyền truy cập, kể cả khi làm mới bộ nhớ đệm ngầm.
 
 - Trang /thu giữ slug minh họa vì một số mẫu như Hiyori B dùng slug để chọn tranh. Dùng simulate và bỏ địa chỉ nhận phản hồi khi dựng bản thử. Khi đổi ngày, giữ giờ từng lễ và tính lại lịch âm. Kiểm tra ngày trong nháp và bảo đảm địa điểm mẫu không bị điền theo.

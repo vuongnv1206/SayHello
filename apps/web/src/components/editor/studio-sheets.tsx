@@ -896,7 +896,8 @@ export function StudioSheets({
                   </option>)}
                 </Select>
               </div>}
-              <Toggle title="Nhận hồi âm và lời chúc" note="Tắt khi đã chốt số bàn tiệc." checked={accepting} onChange={onAccepting} />
+              <Toggle title={theme === "tin-hy" ? "Nhận lời chúc" : "Nhận hồi âm và lời chúc"}
+                note={theme === "tin-hy" ? "Thiệp báo hỷ chỉ nhận lời chúc." : "Tắt khi đã chốt số bàn tiệc."} checked={accepting} onChange={onAccepting} />
 
               </div>
               {needsAuthToSave && (

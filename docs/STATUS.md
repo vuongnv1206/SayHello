@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã thử cắt dòng ngang, dọc và tương phản trong khung lồng nhau ở 320, 390, 1440 px. Chromium 390 px không báo sai với dữ liệu thử cơ bản trên Exhibit, Botanical Pressed Wildflower, Stitch, Heritage, Hiyori B, Vows và Tin Hỷ. Tin Hỷ chỉ kiểm tra lời chúc. Chưa đo nền ảnh, gradient và các lớp trang trí phức tạp.
+
 - [2.4 và 7.1 · Bản khách](STUDIO.md) đã thử 64 mẫu với 0 và 1 ảnh trong chế độ xem như khách. Chromium và PGlite đã kiểm tra tab chủ mở khi thiệp riêng tư vẫn chỉ mô phỏng RSVP và lời chúc sau khi phát hành ở tab khác. Lần mở mới nhận cấu hình thật, chuyển lại riêng tư thì khách nhận 404. HTML thiệp dùng no-store, chưa đo tải máy chủ và bộ nhớ đệm trên CDN thật.
 
 - [2.4 · Xem thử từ trang chủ](STUDIO.md) đã đối chiếu phần và ảnh minh họa của 64 mẫu trên /thu với bản gốc tương ứng, kể cả ID cũ. Đã kiểm tra ngày nhuận hợp lệ và sai, Hiyori B 390 px nền tối giữ ngày trong nháp và để trống địa điểm, Stitch giữ vị trí cuộn, trạng thái mở, tên đôi và tên khách. Chưa thử trên Safari hoặc Zalo thật.
