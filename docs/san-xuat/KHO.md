@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Ảnh nháp mới chỉ lưu thêm File gốc vào cùng bản ghi IndexedDB khi nén tạo tệp khác. Chỉ dùng blob đã xử lý cho thiệp và gửi máy chủ. Đừng gắn nhãn bản gốc cho dữ liệu cũ thiếu dấu preserved. Khi kiểm tra chuyển PNG sang WebP, đo alpha ở vùng trống và so từng byte bản tải về sau khi tải lại trang.
+
 - Khi nén ảnh trả về tệp đầu vào, chưa thể kết luận ảnh đọc được. Nếu thiếu mẫu RGBA, thử giải mã bằng Image.decode trước khi lưu nháp. Tách lỗi giải mã và lỗi lưu từng tệp để thử lại mà không nhân đôi ảnh đã lưu.
 
 - Ảnh nháp Studio dùng SHA-256 của tệp đã xử lý để nhận ra bản trùng khi trình duyệt hỗ trợ. So sánh mẫu RGBA 8×8 với tối đa 12 ảnh lân cận để gợi ý ảnh gần giống. Màu và bố cục tương tự có thể gây nhầm nên luôn giữ ảnh. Chỉ lưu dữ liệu so sánh trong IndexedDB cùng tệp. Kiểm tra bằng `tests/studio-similar-photos.spec.mjs`.

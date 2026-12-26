@@ -6,7 +6,7 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
-  photoMatch, arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
+  swapDraftPhotos, photoMatch, arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
 } from '../apps/web/src/components/editor/draft-history.ts';
 
 test('switching A → B → A keeps the latest wedding details and each design separately', () => {
@@ -249,4 +249,17 @@ test('new photos diversify without moving manual, pinned or hidden shots', () =>
     assert.deepEqual(ids(arrangeDraftPhotos([a, near, { ...b, [flag]: true }, copy])), ids(photos));
   }
   assert.deepEqual(ids(photos), ['a','near','b','copy']);
+});
+
+test('swap retains slots and moves captions and focus with each photo', () => {
+  const a = { id: 'a', focus: 80, role: 'hero', note: 'A' };
+  const b = { id: 'b', focus: 20, role: '', note: 'B' };
+  const hidden = { id: 'c', hidden: true };
+  const items = [a, hidden, b];
+  assert.deepEqual(swapDraftPhotos(items, 'a', 'b'), [
+    { ...b, role: 'hero', pinned: true }, hidden, { ...a, role: '', pinned: true },
+  ]);
+  assert.equal(swapDraftPhotos(items, 'a', 'c'), items);
+  assert.equal(swapDraftPhotos(items, 'a', 'deleted'), items);
+  assert.equal(items[0], a);
 });

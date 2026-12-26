@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.1 · Đã kiểm tra đổi chỗ và giữ ghim sau tải lại, tải đúng từng byte ảnh gốc đã qua nén và ảnh không cần nén, giữ độ trong suốt trên Chromium 320/390/1440 bằng `tests/studio-photo-original.spec.mjs`.
+
 - Đợt 5.1 · Kiểm tra tệp ảnh hỏng xen giữa ảnh tốt, lỗi ghi IndexedDB giả lập, thử lại riêng ảnh lỗi và tự ghim khi căn tay trên Chromium 320/390/1440 bằng `tests/studio-photo-recovery.spec.mjs`.
 
 - [Đợt 5.1](STUDIO.md) đã kiểm tra nhận diện ảnh nháp trùng, gần giống, xếp xen kẽ và giữ ghim sau tải lại trên Chromium 320/390/1440. Kiểm tra lại đủ nội dung mẫu và thay ảnh minh họa trên 64 mẫu. Chưa đo máy thật.

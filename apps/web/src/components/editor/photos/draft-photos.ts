@@ -13,9 +13,9 @@ export type DraftPhotoMeta = {
   createdAt: number;
 };
 
-export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob; uploadId?: string };
+export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob; original?: File; preserved?: true; uploadId?: string };
 
-export type DraftPhotoItem = DraftPhotoMeta & { url: string; size: number };
+export type DraftPhotoItem = DraftPhotoMeta & { url: string; size: number; preserved?: true };
 
 const DB_NAME = "sayhello-draft-photos";
 const STORE_NAME = "photos";
@@ -58,6 +58,26 @@ export async function listDraftPhotos(requireAccess = false): Promise<DraftPhoto
   } catch {
     if (requireAccess) throw new Error("Chưa đọc được ảnh nháp. Kiểm tra quyền lưu trên trình duyệt.");
     return [];
+  }
+}
+
+// Read one original only on demand. Older drafts may contain only the compressed file.
+export async function downloadDraftOriginal(id: string) {
+  const db = await openDb();
+  try {
+    const record = await new Promise<DraftPhotoRecord | undefined>((resolve, reject) => {
+      const request = db.transaction(STORE_NAME).objectStore(STORE_NAME).get(id);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    if (!record?.preserved) throw new Error("Missing original");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(record.original ?? record.blob);
+    link.download = record.original?.name ?? record.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  } finally {
+    db.close();
   }
 }
 

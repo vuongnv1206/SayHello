@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
+import { DropdownMenu } from "radix-ui";
+import { swapDraftPhotos, arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
 import { PhotoNote } from "./photo-note";
 import { AlbumManager } from "./album-manager";
 import {
-  deleteDraftPhoto,
+  deleteDraftPhoto, downloadDraftOriginal,
   listDraftPhotos,
   putDraftPhoto,
   type DraftPhotoItem,
@@ -28,6 +29,7 @@ const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 
 type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
 
 function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
+  const [swapping, setSwapping] = useState("");
   const [library, setItems] = useState<(DraftPhotoItem & PhotoPlacement)[]>([]);
   const items = arrangeDraftPhotos(library, placements);
   const originals = new Map<string, number>();
@@ -58,7 +60,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
       const mapped = records.map((r) => {
         const url = URL.createObjectURL(r.blob);
         urls.push(url);
-        return { sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
+        return { preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
       });
       setItems(mapped);
     }).catch(() => {
@@ -95,11 +97,11 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         const createdAt = Date.now();
         const order = nextOrder + added.length;
         const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
-        const rec = { ...analysis, id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
+        const rec = { ...analysis, preserved: true as const, original: raw === compressed ? undefined : raw, id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
         await putDraftPhoto(rec);
         const url = URL.createObjectURL(compressed);
         addedUrls.current.add(url);
-        const item = { ...analysis, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
+        const item = { ...analysis, preserved: true as const, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
         added.push(item);
         if (added.length === 1) {
           setItems(prev => [...prev, item]);
@@ -158,7 +160,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
           }}
         />
         <span className="text-[15px] font-semibold text-ink">{status || "+ Kéo thả hoặc chọn ảnh cưới"}</span>
-        <span className="mt-1 text-[13px] text-ink-muted">Tự động nén ảnh điện thoại · lưu sẵn trên trình duyệt, tự tải lên khi lưu thiệp.</span>
+        <span className="mt-1 text-[13px] text-ink-muted">Giữ ảnh gốc trên thiết bị đến khi lưu thiệp. Chỉ tải bản dùng cho thiệp lên máy chủ.</span>
       </label>
 
       {error && <p role="alert" className="mt-2.5 text-[13px] text-danger">{error}</p>}
@@ -176,7 +178,13 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
           <button type="button" className="ml-4 min-h-11 text-ink-muted" onClick={() => setFailed([])}>Bỏ qua</button>
         </div>
       )}
-      {items.filter(item => !item.pinned && !item.hidden).length > 1 && (
+      {swapping && (
+        <div className="sticky top-0 z-10 mt-2 flex items-center justify-between rounded-lg bg-subtle px-3 text-[13px] text-ink">
+          Chọn ảnh đổi với ảnh {items.findIndex(item => item.id === swapping) + 1}
+          <button type="button" className="min-h-11 px-2 underline" onClick={() => setSwapping("")}>Hủy</button>
+        </div>
+      )}
+      {!swapping && items.filter(item => !item.pinned && !item.hidden).length > 1 && (
         <button type="button" className="mt-3 min-h-11 cursor-pointer text-[14px] underline underline-offset-4"
           onClick={() => setPlacements(rotateUnpinned(items))}>Thử cách sắp ảnh khác</button>
       )}
@@ -196,22 +204,40 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- blob preview cục bộ */}
                 <img src={item.url} alt={`Ảnh nháp ${idx + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />
-                <span className="absolute left-2 top-2 rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white">
+                <span className="absolute bottom-7 left-1 rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white">
                   #{idx + 1} · {FOCUS_LABELS[item.focus]}
                 </span>
                 {matches[idx] && <span className="pointer-events-none absolute inset-x-1 bottom-1 rounded bg-black/75 px-1 text-center text-[13px] text-white">
                   {matches[idx]}
                 </span>}
-                <button
-                  type="button"
-                  aria-label={`Xoá ảnh nháp ${idx + 1}`}
-                  onClick={(e) => { e.stopPropagation(); void remove(item); }}
-                  className="absolute right-2 top-2 cursor-pointer rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white hover:bg-danger"
-                >
-                  Xoá
-                </button>
+                {swapping ? (
+                  <button type="button" disabled={!!item.hidden} aria-label={`Đổi với ảnh ${idx + 1}`}
+                    className="absolute inset-0 grid place-items-center bg-black/40 text-[13px] font-semibold text-white disabled:bg-black/70"
+                    onClick={e => {
+                      e.stopPropagation();
+                      if (swapping !== item.id) setPlacements(swapDraftPhotos(items, swapping, item.id));
+                      setSwapping("");
+                    }}>
+                    {item.hidden ? "Đã ẩn" : swapping === item.id ? "Hủy" : "Đổi chỗ"}
+                  </button>
+                ) : (
+                  <div className="absolute right-1 top-1" onClick={e => e.stopPropagation()}>
+                    <DropdownMenu.Root>
+                      <DropdownMenu.Trigger aria-label={`Tùy chọn ảnh ${idx + 1}`} className="grid size-10 place-items-center rounded-full bg-black/65 text-white">•••</DropdownMenu.Trigger>
+                      <DropdownMenu.Portal>
+                        <DropdownMenu.Content align="end" collisionPadding={8} className="z-[9999] rounded-xl border border-line bg-subtle p-1 text-sm text-ink shadow-lg">
+                          {!item.hidden && items.some(other => !other.hidden && other.id !== item.id) &&
+                            <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft" onSelect={() => setSwapping(item.id)}>Đổi chỗ</DropdownMenu.Item>}
+                          {item.preserved && <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft"
+                            onSelect={() => void downloadDraftOriginal(item.id).catch(() => setError("Chưa tải được ảnh gốc trên thiết bị này."))}>Tải ảnh gốc</DropdownMenu.Item>}
+                          <DropdownMenu.Item aria-label={`Xoá ảnh nháp ${idx + 1}`} className="cursor-pointer rounded-lg px-4 py-3 text-danger focus:bg-accent-soft" onSelect={() => void remove(item)}>Xoá ảnh</DropdownMenu.Item>
+                        </DropdownMenu.Content>
+                      </DropdownMenu.Portal>
+                    </DropdownMenu.Root>
+                  </div>
+                )}
               </div>
-              <div className="p-2">
+              <div hidden={!!swapping} className="p-2">
                 <button type="button" aria-label={`${item.hidden ? "Hiện" : "Ẩn"} ảnh ${idx + 1}`}
                   className="min-h-10 w-full cursor-pointer text-[13px] underline underline-offset-4"
                   onClick={() => changePlacement(item.id, { hidden: !item.hidden })}>

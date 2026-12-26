@@ -84,6 +84,17 @@ export function rotateUnpinned<T extends PhotoPlacement & Sample>(items: T[]): T
   return separateSimilar(rotated, 0);
 }
 
+export function swapDraftPhotos(items: PhotoPlacement[], from: string, to: string) {
+  const a = items.findIndex(item => item.id === from);
+  const b = items.findIndex(item => item.id === to);
+  if (a < 0 || b < 0 || a === b || items[a].hidden || items[b].hidden) return items;
+  // Roles belong to slots. Framing and captions belong to the image.
+  const result = items.slice();
+  result[a] = { ...items[b], role: items[a].role, pinned: true };
+  result[b] = { ...items[a], role: items[b].role, pinned: true };
+  return result;
+}
+
 export function arrangeDraftPhotos<T extends PhotoPlacement & Sample>(photos: T[], placements: PhotoPlacement[] = []): (T & PhotoPlacement)[] {
   const remaining = new Map(photos.map(photo => [photo.id, photo]));
   const result: T[] = [];

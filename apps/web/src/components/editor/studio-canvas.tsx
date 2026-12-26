@@ -1840,7 +1840,7 @@ export function StudioCanvas({
         const id = crypto.randomUUID();
         // DOM keys restart at p1 on every render. Never use them to overwrite a stored file.
         await putDraftPhoto({
-          ...analysis, id, name: compressed.name, role: "", focus: 50,
+          ...analysis, preserved: true, original: compressed === file ? undefined : file, id, name: compressed.name, role: "", focus: 50,
           order: (records.at(-1)?.order ?? -1) + 1, createdAt: Date.now(), blob: compressed,
         });
         if (payloadRef.current.theme === curPayload.theme) {
