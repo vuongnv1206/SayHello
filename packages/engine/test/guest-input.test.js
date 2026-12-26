@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import { parseGuestInput, isInviteSlug, defineTheme, renderDocument, html } from '../src/index.js';
 import { createBackend } from '../src/client/backend.js';
 
+test('Studio replies stay in memory only for the current preview', async () => {
+  const options = { simulate: true, apiUrl: '/api/thiep', sheetUrl: 'https://example.invalid', slug: 'studio' };
+  const backend = createBackend(options);
+  assert.equal(backend.online, false);
+  await backend.send({ type: 'wish', name: 'Mai', message: 'Chúc mừng!' });
+  await backend.send({ type: 'rsvp', name: 'An', wish: 'Hẹn gặp nhé' });
+  assert.deepEqual((await backend.wishes()).map(item => item.message), ['Hẹn gặp nhé', 'Chúc mừng!']);
+  assert.deepEqual(await createBackend(options).wishes(), []);
+});
+
 const rsvp = { type: 'rsvp', name: '  Chị   Lan ', attend: 'Có', guests: '3', side: 'Khách nhà gái', gid: 'ab12cd34', events: 'Lễ vu quy', note: 'Ăn chay' };
 
 test('hồi âm hợp lệ được chuẩn hoá', () => {

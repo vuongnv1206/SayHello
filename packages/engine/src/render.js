@@ -93,6 +93,7 @@ export function renderDocument(theme, invite, opts = {}) {
 
   // Dữ liệu trình duyệt cần (không gửi lại toàn bộ invite: chỉ phần dùng cho tương tác)
   const client = {
+    ...(invite.simulate === true ? { simulate: true } : {}),
     theme: theme.id, tier: theme.tier || 'basic', version: theme.version, slug: d.slug || '', sheetUrl: d.sheetUrl || '',
     // Chỉ nhận đường dẫn cùng nguồn, để dữ liệu thiệp không chuyển được hồi âm sang máy chủ lạ
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',

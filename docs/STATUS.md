@@ -18,6 +18,8 @@ Kiểm tra Chromium bằng `tests/studio-quick-edit.spec.mjs` ở 320, 390, 430 
 
 Tạo thiệp có ảnh qua bản riêng tư trước khi công khai. Sau khi máy chủ trả đường dẫn, Studio lưu trạng thái để tiếp tục tải ảnh theo mã tệp, kiểm tra lại ảnh đã gắn và chỉ hoàn tất sau khi lưu bố cục. `tests/studio-upload-recovery.spec.mjs` dùng API giả lập để kiểm tra mất mạng, mất phản hồi tải ảnh, tải lại trang, lỗi lưu bố cục và ẩn ảnh giữa hai lần gửi. Chưa thử với tài khoản thật. Nếu phản hồi tạo thiệp đầu tiên mất trước khi nhận đường dẫn hoặc mất phản hồi công khai cuối cùng, cần kiểm tra trong Quản lý.
 
+Xem thử khi đủ trường bắt buộc dùng dữ liệu đã kiểm tra, không bù ảnh, tài khoản hoặc sự kiện minh họa. Khi chưa đủ, Studio ghi rõ đang xem mẫu và cho mở Hoàn thiện nhanh. Phản hồi mô phỏng chỉ tồn tại trong bộ nhớ của lần xem. `tests/studio-guest-preview.spec.mjs` kiểm tra HTML và dữ liệu trình duyệt trên 64 mẫu không có ảnh, vị trí quay lại trên Hiyori B và nhãn xem mẫu trên Stitch. Cần tiếp tục rà các lời văn riêng của từng theme và kiểm chứng bản công khai với tài khoản thật.
+
 ### Rà 28 mẫu
 
 **Chờ xem lại về mỹ thuật** · Chủ dự án nêu M14, M21, M22, M08, M09, M10, M06, J02, J03, J04, J07 và đặc biệt M16. Đã chỉnh vòng tiếp theo theo README từng mẫu. Kiểm tra kỹ thuật không thay cho duyệt hình ảnh và chuyển động. Các phần bổ sung sau thẻ Paperless Post và album Việt hóa cần đánh giá riêng.

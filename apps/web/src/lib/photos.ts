@@ -10,7 +10,7 @@ export const listPhotos = (slug: string, owner: string | null) =>
 
 // Khi có ảnh riêng, mọi khung đều dùng ảnh riêng thay vì lẫn ảnh minh hoạ của mẫu.
 export function withPhotos<T extends object>(demo: T, slug: string, photos: Photo[]) {
-  if (!photos.length) return demo;
+  if (!photos.length) return { ...demo, images: { personal: true, album: [] } };
   const urls = Object.fromEntries(photos.map((p) => [p.slot, photoUrl(slug, p.id)]));
   const frames = photos.filter(p => p.slot.startsWith("album-")).sort((a,b) => a.slot.localeCompare(b.slot));
   const album = frames.map(p => photoUrl(slug, p.id));
@@ -51,8 +51,7 @@ export const readLayout = (slug:string, owner:string|null, theme:string) =>
 
 export async function photoData<T extends object>(demo:T,slug:string,owner:string|null,theme:string) {
   const [photos,record] = await Promise.all([listPhotos(slug,owner),readLayout(slug,owner,theme)]);
-  if (["vows","hiyori-b"].includes(theme) && !photos?.length) return {...demo,images:{personal:true,album:[]}};
-  if (!photos) return demo;
+  if (!photos?.length) return {...demo,images:{personal:true,album:[]}};
   if (!record?.data && !photos.some(p=>p.slot.startsWith("library-"))) return withPhotos(demo,slug,photos);
   const layout:PhotoLayout = arrange(photos,record?.data);
   const byId = new Map(photos.map(p=>[p.id,p]));

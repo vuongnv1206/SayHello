@@ -64,7 +64,10 @@ export async function POST(request: Request) {
 
   const hasCustomDate = rawEvents.some((e) => typeof e?.date === "string" && e.date.trim());
 
-  const normalized = parseInvitationInput({
+  const guestPreview = raw.guestPreview === true;
+  const normalized = parseInvitationInput(guestPreview ? {
+    ...raw, slug: "xem-thu", theme: themeId, palette,
+  } : {
     ...raw,
     slug: "xem-thu",
     theme: themeId,
@@ -77,9 +80,11 @@ export async function POST(request: Request) {
     main: hasCustomDate || mergedEvents.length > 0 ? raw.main : 0,
   });
 
-  let photoDemo = entry.demo;
+  if (guestPreview && !normalized.ok) return reply({ error: normalized.error }, 400);
+  let photoDemo = guestPreview ? { ...entry.demo, images: { personal: true, album: [] } } : entry.demo;
   if (typeof raw.photoSlug === "string" && /^[a-z0-9-]{3,64}$/.test(raw.photoSlug)) {
     const user = await currentUser(isSecure(request));
+    if (!user && guestPreview) return reply({ error: "Đăng nhập lại để xem ảnh đã lưu." }, 401);
     if (user) photoDemo = await photoData(entry.demo, raw.photoSlug, user.id, themeId);
   }
   // Local files stay on the device. Render the correct number of photo slots
@@ -98,12 +103,12 @@ export async function POST(request: Request) {
     photoDemo = { ...entry.demo, images };
   }
   const data: Record<string, unknown> = normalized.ok
-    ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu"), apiUrl: "" }
+    ? { ...buildInviteData(photoDemo, normalized.value.content, "xem-thu", { accepting: raw.accepting !== false }), apiUrl: "" }
     : { ...photoDemo, apiUrl: "" };
 
   // Only Studio uses illustrative content. Publishing keeps the engine's
   // strict empty-field and photo rules. Never copy examples into the draft.
-  if (!raw.photoSlug && raw.studio === true && normalized.ok) {
+  if (!guestPreview && !raw.photoSlug && raw.studio === true && normalized.ok) {
     const sample = entry.demo as Record<string, unknown>;
     if (!roles && !raw.hasDraftPhotos) {
       data.images = sample.images;
@@ -122,6 +127,8 @@ export async function POST(request: Request) {
     }
   }
 
+  data.sheetUrl = "";
+  data.simulate = true;
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);
   const renderedData = isAnnounce ? { ...data, kind: "bao-hy" } : data;
   const html = renderDocument(entry.theme, renderedData, {

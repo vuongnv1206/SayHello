@@ -268,6 +268,7 @@ export function InviteEditor({
           starting={showStart}
           missingCount={missing.size}
           onQuickEdit={() => {
+            setPreviewMode(false);
             setQuickFields(missing);
             setSheet("quick");
           }}

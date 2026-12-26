@@ -759,11 +759,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
-    photoSlug: editing || undefined, photoRevision, guest: guest || undefined,
+    photoSlug: editing || undefined, photoRevision, guest: guest || undefined, accepting,
     theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, guest, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 

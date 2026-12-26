@@ -2,7 +2,18 @@
 //   apiUrl   : API của ứng dụng web (/api/thiep/<slug>/), lưu vào Supabase;
 //   sheetUrl : Google Apps Script ghi vào bảng tính;
 //   không khai: lưu trên máy khách để thử thiệp, không gửi đi đâu.
-export function createBackend({ apiUrl = '', sheetUrl = '', slug = 'thiep' } = {}) {
+export function createBackend({ apiUrl = '', sheetUrl = '', slug = 'thiep', simulate = false } = {}) {
+  if (simulate) {
+    const wishes = [];
+    return {
+      online: false,
+      async send(data) {
+        const message = data.type === 'wish' ? data.message : data.type === 'rsvp' ? data.wish : '';
+        if (message) wishes.unshift({ type: 'wish', name: data.name, message, at: Date.now() });
+      },
+      async wishes() { return wishes.slice(); },
+    };
+  }
   const LS = 'sayhello:' + slug;
   const localGet = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
   const localAdd = d => { try { localStorage.setItem(LS, JSON.stringify([d, ...localGet()].slice(0, 200))); } catch {} };

@@ -38,6 +38,7 @@ type BridgeHints = {
 };
 
 type BufferState = {
+  guestPreview: boolean;
   slotId: number;
   html: string;
   key: string;
@@ -990,7 +991,9 @@ export function StudioCanvas({
   const initialPaletteRef = useRef(payload.palette);
   const lastPaletteRef = useRef(payload.palette);
   const payloadRef = useRef(payload);
-  const readOnlyRef = useRef(readOnly);
+  const guestPreview = readOnly && missingCount === 0;
+  const requestVersion = useRef(0);
+  const editPosition = useRef<{ opened: boolean; scrollY: number } | null>(null);
   const hasAnyLoadedRef = useRef(false);
   const swapTimerRef = useRef<number | null>(null);
   const lastLiveTextRef = useRef<string>("");
@@ -1175,34 +1178,44 @@ export function StudioCanvas({
   // Chỉ dựng lại HTML khi đổi mẫu / cấu trúc (không bao giờ dựng lại khi gõ chữ!)
   const loadIntoInactive = useCallback(
     async (options?: { forceResetCover?: boolean; signal?: AbortSignal }) => {
+      const version = ++requestVersion.current;
       const p = payloadRef.current;
       const themeChanged = lastThemeRef.current !== p.theme;
       const query = new URLSearchParams(window.location.search);
       const resume = !hasAnyLoadedRef.current && !options?.forceResetCover &&
         query.get("mau") === p.theme && /^\d{1,7}$/.test(query.get("mo") || "");
+      const current = readCurrentState();
+      if (themeChanged) editPosition.current = null;
+      if (readOnly && !editPosition.current && !themeChanged) editPosition.current = current;
       const prev =
         resume ? { opened: true, scrollY: Number(query.get("mo")) }
         : options?.forceResetCover || themeChanged || !hasAnyLoadedRef.current
           ? { opened: false, scrollY: 0 }
-          : readCurrentState();
+          : !readOnly && editPosition.current ? editPosition.current : current;
       const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
 
       try {
         setError("");
-        const library = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(), placements);
+        const library = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(guestPreview), placements);
         const photos = library.filter(photo => !photo.hidden);
-        if (options?.signal?.aborted) return;
+        if (options?.signal?.aborted || version !== requestVersion.current) return;
         const draftRoles = photos.map(({ role }) => role ? role[0] : "a").join("");
         const draftFocus = photos.map(({ focus }) => focus === 20 ? "t" : focus === 80 ? "b" : "c").join("");
         const res = await fetch("/api/xem-thu/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...p, studio: true, draftRoles, draftFocus, hasDraftPhotos: library.length > 0 }),
+          body: JSON.stringify({ ...p, studio: !guestPreview, guestPreview, draftRoles, draftFocus, hasDraftPhotos: library.length > 0 }),
           signal: options?.signal,
         });
-        if (!res.ok) throw new Error("Chưa dựng được bản xem trước");
+        if (!res.ok) {
+          const result = await res.json().catch(() => null);
+          if (!options?.signal?.aborted && version === requestVersion.current) {
+            setError(result?.error || "Chưa dựng được bản xem trước");
+          }
+          return;
+        }
         const html = await res.text();
-        if (options?.signal?.aborted) return;
+        if (options?.signal?.aborted || version !== requestVersion.current) return;
         const urls = photos.map(({ blob }) => URL.createObjectURL(blob));
         for (const old of draftBatchUrlsRef.current[targetSlot]) {
           URL.revokeObjectURL(old);
@@ -1250,22 +1263,22 @@ export function StudioCanvas({
           scrollY: prev.scrollY,
           guest: p.guest || "",
           hints,
-          readOnly: readOnlyRef.current,
+          readOnly,
         });
-        const key = `${targetSlot}-${Date.now()}`;
+        const key = `${targetSlot}-${version}`;
         // The previous transition may still be scheduled to discard this slot.
         if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
         setBuffers((cur) => {
           const next: [BufferState | null, BufferState | null] = [cur[0], cur[1]];
-          next[targetSlot] = { slotId: targetSlot, html: patched, key };
+          next[targetSlot] = { slotId: targetSlot, html: patched, key, guestPreview };
           return next;
         });
       } catch (e) {
-        if (e instanceof Error && e.name === "AbortError") return;
+        if (version !== requestVersion.current || options?.signal?.aborted || (e instanceof Error && e.name === "AbortError")) return;
         setError("Chưa tải được mẫu thiệp. Kiểm tra kết nối rồi thử lại.");
       }
     },
-    [readCurrentState, placements]
+    [readCurrentState, placements, guestPreview, readOnly]
   );
 
   // Dựng lần đầu & khi cấu trúc thay đổi (double-buffer swap không nháy)
@@ -1394,9 +1407,8 @@ export function StudioCanvas({
     );
   }, [mainEventDate]);
 
-  // Đồng bộ chế độ "Xem thử như khách" 0ms
+  // Khóa thao tác sửa ngay trong lúc dựng bản xem thử.
   useEffect(() => {
-    readOnlyRef.current = readOnly;
     iframeRefs.current[activeSlot]?.contentWindow?.postMessage(
       { type: "sh-studio:readonly", enabled: readOnly },
       "*"
@@ -1418,6 +1430,8 @@ export function StudioCanvas({
       const slot = m.slotId as 0 | 1 | undefined;
       if ((slot !== 0 && slot !== 1) || ev.source !== iframeRefs.current[slot]?.contentWindow) return;
       if (m.type === "sh-studio:ready" && (slot === 0 || slot === 1)) {
+        if (iframeRefs.current[slot]?.dataset.guestPreview !== String(guestPreview)) return;
+        if (!readOnly) editPosition.current = null;
         hasAnyLoadedRef.current = true;
         activeSlotRef.current = slot;
         setActiveSlot(slot);
@@ -1530,7 +1544,7 @@ export function StudioCanvas({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [starting, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession]);
+  }, [starting, readOnly, guestPreview, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession]);
 
   const startEndInline = useCallback(
     (session: InlineEditSession, textToApply: string, commitValue?: string) => {
@@ -1889,13 +1903,16 @@ export function StudioCanvas({
         {[0, 1].map((slot) => {
           const buf = buffers[slot as 0 | 1];
           if (!buf) return null;
-          const isActive = activeSlot === slot;
+          const isActive = activeSlot === slot && buf.guestPreview === guestPreview;
           return (
             <iframe
               key={buf.key}
+              data-guest-preview={String(buf.guestPreview)}
               ref={(node) => { iframeRefs.current[slot as 0 | 1] = node; }}
               srcDoc={buf.html}
               title={`Bản thảo ${themeName}`}
+              aria-hidden={!isActive}
+              inert={!isActive}
               className={`absolute left-0 top-0 origin-top-left border-0 transition-opacity duration-150 ${
                 isActive ? "z-10 opacity-100 pointer-events-auto" : "z-0 opacity-0 pointer-events-none"
               }`}
@@ -1904,14 +1921,14 @@ export function StudioCanvas({
           );
         })}
 
-        {!buffers[0] && !buffers[1] && !error && (
-          <div className="absolute inset-0 flex items-center justify-center">
+        {buffers[activeSlot]?.guestPreview !== guestPreview && !error && (
+          <div role="status" aria-label="Đang dựng thiệp" className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--studio-sheet)]">
             <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--studio-line-strong)] border-t-[var(--studio-ink)]" />
           </div>
         )}
 
         {error && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center">
+          <div role="alert" className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[var(--studio-sheet)] p-6 text-center">
             <p className="text-[14px] text-[var(--studio-muted)]">{error}</p>
             <button
               type="button"
@@ -1923,6 +1940,12 @@ export function StudioCanvas({
           </div>
         )}
 
+        {readOnly && missingCount > 0 && !error && (
+          <div className="absolute inset-x-0 top-3 z-20 flex justify-center">
+            <button type="button" className="min-h-10 cursor-pointer rounded-full border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] px-4 text-[13px] shadow-sm"
+              onClick={onQuickEdit}>Đang xem mẫu · Điền {missingCount} mục để xem thiệp thật</button>
+          </div>
+        )}
         {!cueDismissed && !inline && !couplePop && !datePicker && !photoBanner && !readOnly && !error && (
           <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center px-4">
             {missingCount ? (
