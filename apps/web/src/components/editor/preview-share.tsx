@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog } from "radix-ui";
 import qrcode from "qrcode-generator";
 import { uploadId } from "@sayhello/engine/music";
@@ -11,7 +11,7 @@ import { framedBlob } from "./photos/frame-blob";
 import { listDraftPhotos } from "./photos/draft-photos";
 import { draftMusic } from "./draft-music";
 
-type RecordKey = {editor:string; id?:string; url?:string; expires?:number};
+type RecordKey = {editor:string; id?:string; url?:string; expires?:number; signature?:string};
 type Props = { payload:LivePreviewPayload; placements?:PhotoPlacement[]; missing:number; editing:boolean; complete:()=>void };
 
 function read(key:string):RecordKey | null {
@@ -20,6 +20,17 @@ function read(key:string):RecordKey | null {
     if (info?.editor && (!info.expires || info.expires>Date.now())) return info;
   } catch { /* storage unavailable */ }
   return null;
+}
+
+// Compare the shared inputs locally without storing another copy of wedding details.
+async function signature(p: LivePreviewPayload, photos: PhotoPlacement[]) {
+  const content = JSON.stringify({
+    ...p, guest: undefined, accounts: undefined, photoRevision: p.photoSlug ? p.photoRevision : undefined,
+    photos: photos.map(({id,role,focus,frame,note}) => ({id,role,focus,frame,note})),
+  }, (_, value) => value && typeof value === "object" && !Array.isArray(value)
+    ? Object.fromEntries(Object.keys(value).sort().map(k => [k,value[k]])) : value);
+  const hash = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(content));
+  return Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,"0")).join("");
 }
 
 function qrUrl(link:string) {
@@ -49,6 +60,18 @@ export function PreviewShare({payload:p,placements,missing,editing,complete}:Pro
   const [busy,progress] = useState("");
   const [notice,report] = useState("");
   const [manual,setManual] = useState(false);
+  const [current,setCurrent] = useState("");
+  useEffect(()=>{
+    if (!open || editing || !saved?.url) return;
+    let cancelled=false;
+    async function compare() {
+      const photos=p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(true),placements).filter(photo=>!photo.hidden);
+      return signature(p,photos);
+    }
+    compare().then(value=>{if(!cancelled)setCurrent(value);},()=>{if(!cancelled)setCurrent("");});
+    const timer=saved.expires ? window.setTimeout(()=>{setSaved(null);report("Link đã hết hạn. Bạn có thể tạo link mới.");},Math.max(0,saved.expires-Date.now())) : undefined;
+    return ()=>{cancelled=true; window.clearTimeout(timer);};
+  },[open,editing,saved,p,placements]);
   function remember(value:RecordKey) {
     localStorage.setItem(key,JSON.stringify(value));
     setSaved(value);
@@ -62,6 +85,7 @@ export function PreviewShare({payload:p,placements,missing,editing,complete}:Pro
       const editor = saved?.editor || crypto.randomUUID();
       remember({...saved,editor});
       const photos = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(true),placements).filter(photo=>!photo.hidden);
+      const shared = await signature(p,photos).catch(()=>undefined);
       const fields = {...p,accounts:[],guest:"",draftRoles:photos.map(photo=>photo.role?.[0] || "a").join(""),
         draftNotes:photos.map(photo=>photo.note || ""),draftFocus:photos.map(photo=>photo.focus===20?"t":photo.focus===80?"b":"c").join("")};
       const {id,version,sources} = await requestPreview(editor,{action:"stage",id:saved?.id,fields});
@@ -82,7 +106,8 @@ export function PreviewShare({payload:p,placements,missing,editing,complete}:Pro
         await requestPreview(editor,{id,version,slot:String(slot)},file);
       }
       const {url} = await requestPreview(editor,{action:"commit",id,version});
-      remember({editor,id,url,expires:Date.now()+86400000});
+      setCurrent(shared || "");
+      remember({editor,id,url,signature:shared,expires:Date.now()+86400000});
       report(saved?.id ? "Đã cập nhật. Tải lại trang trên điện thoại để xem." : "Đã tạo bản xem trong 24 giờ.");
     } catch (err) {
       report(err instanceof Error ? err.message : "Chưa tạo được bản xem.");
@@ -104,7 +129,7 @@ export function PreviewShare({payload:p,placements,missing,editing,complete}:Pro
     finally {progress("");}
   }
   const url=saved?.url;
-  return <Dialog.Root open={open && !editing} onOpenChange={next=>{setOpen(next);if(next){setSaved(read(key));report("");setManual(false);}}}>
+  return <Dialog.Root open={open && !editing} onOpenChange={next=>{setOpen(next);if(next){setCurrent("");setSaved(read(key));report("");setManual(false);}}}>
     <Dialog.Trigger aria-label="Chia sẻ bản xem thử" className="h-10 px-2 text-sm font-medium">QR</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[150] bg-black/40" />
@@ -117,6 +142,10 @@ export function PreviewShare({payload:p,placements,missing,editing,complete}:Pro
           Bất kỳ ai có link đều xem được thiệp, ảnh và nhạc trong 24 giờ. Đã ẩn tài khoản mừng cưới. Phản hồi thử không được lưu.
         </Dialog.Description>
         {url && <>
+          {saved?.signature && current && saved.signature !== current && (
+            <p role="status" className="mt-3 text-sm font-medium">Link và mã QR vẫn mở bản cũ. Chọn “Cập nhật link” để chia sẻ thay đổi.</p>
+          )}
+          {saved?.expires && <p className="mt-2 text-sm text-ink-muted">Hết hạn lúc {new Date(saved.expires).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}</p>}
           {/* eslint-disable-next-line @next/next/no-img-element -- QR generated locally */}
           <img className="mx-auto my-3 max-w-full rounded-lg bg-white" src={qrUrl(url)} width="216" height="216" alt="QR xem thử trên điện thoại" />
           <p className="text-sm text-ink-muted">Quét để xem bản đã chia sẻ. Mọi thay đổi chỉ hiện khi bạn cập nhật link.</p>

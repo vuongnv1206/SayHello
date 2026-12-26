@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Hộp QR báo bản cũ và thời hạn link. Kiểm tra đổi tên, tải lại, cập nhật chủ động và hết hạn ở 320/390/1440 px bằng API mô phỏng trong `tests/studio-share-status.spec.mjs`.
+
 - Hoàn thiện nhanh từ hộp chia sẻ bản xem thử, kiểm tra đóng giữa chừng, điền đủ và không tự tạo link ở 320/390/1440 px trong `tests/studio-share-quick.spec.mjs`.
 
 - Lịch mẫu nhiều buổi trong Studio. Kiểm tra mở từng thẻ trên Stitch 320 px, đóng giữ một buổi trống, xác nhận ngày chuyển về một thẻ thật trong `tests/studio-date-preview.spec.mjs`.
