@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi điền nhanh trong Gửi, chụp danh sách ô thiếu lúc mở bảng, tính lại số mục còn thiếu từ dữ liệu hiện tại. Nếu ẩn ô ngay sau ký tự đầu tiên, khách mất con trỏ khi gõ tên và địa điểm. Kiểm tra cả nháp nhiều buổi, xóa trắng, đóng bảng và xem như khách.
+
 - Chạy `npm run test:couple` với `COUPLE_W` lần lượt là 320, 390, 1440 trên bản build. Trang chủ chỉ liệt kê mẫu đang mở. Để kiểm tra chủ sở hữu sửa thiệp dùng mẫu ẩn, tạo trạng thái đã có mẫu đó trong PGlite rồi sửa qua API như bình thường. Giữ kiểm tra từ chối tạo mới hoặc chuyển sang mẫu ẩn trong `tests/studio-api.mjs`.
 
 - Đổi mã phiên bản trên URL ảnh chia sẻ khi đổi dữ liệu công khai, giữ URL thiệp và QR. Không dùng mã sửa thiệp, khóa lưu trữ, tài khoản hoặc tên người nhận trong mã phiên bản. Truy cập ảnh theo quyền hiện tại kể cả URL có mã cũ. Khi đổi cách dựng ảnh toàn hệ thống, cập nhật mốc định dạng trong `card-page.ts`.

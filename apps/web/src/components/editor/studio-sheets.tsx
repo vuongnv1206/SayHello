@@ -491,7 +491,9 @@ export function StudioSheets({
   const copy = invitationCopy(voice && !wording.host ? { ...wording, host } : wording, voice || defaultVoice, host);
   const countdownIndex = events.findIndex(event => event.countdown);
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
-  const quick = sheet === "quick";
+  const inPublish = sheet === "publish" && quickFields.size > 0;
+  const quick = sheet === "quick" || inPublish;
+  const remaining = sheet === "publish" ? missingFields(groom, bride, theme, events).size : 0;
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
   return (
@@ -533,7 +535,10 @@ export function StudioSheets({
           )}
 
           {(sheet === "events" || quick) && (
-            <div className="flex flex-col gap-5">
+            <div inert={saving} className={inPublish ? "mb-5 flex flex-col gap-3" : "flex flex-col gap-5"}>
+              {inPublish && <p role="status" className="text-sm text-[var(--studio-muted)]">
+                {remaining ? `Còn ${remaining} mục cần điền` : "Đã đủ thông tin thiệp"}
+              </p>}
               {!quick && <SceneIndex onToggle={toggleSection} entries={sections} onSelect={onSelectSection} />}
               {(show("groom") || show("bride")) && <div className="grid grid-flow-col auto-cols-fr gap-2">
                 {show("groom") && <label className={studioLabel}>Chú rể
@@ -627,7 +632,7 @@ export function StudioSheets({
                   </div>
                 </div>
               ))}
-              {quick ? (
+              {inPublish ? null : quick ? (
                 <RadixDialog.Close className="h-11 cursor-pointer rounded-full bg-[var(--studio-ink)] text-sm font-medium text-[var(--studio-bg)]">Xong</RadixDialog.Close>
               ) : <>
               {events.length < MAX_DRAFT_EVENTS && (
@@ -819,7 +824,7 @@ export function StudioSheets({
                 <p className="text-[14px]">Thiệp đã có đường dẫn. Khi lưu tiếp, Studio sẽ kiểm tra những ảnh đã tải lên.</p>
               )}
               <div inert={saving} className="flex flex-col gap-4">
-              <div className="flex flex-wrap gap-2 text-[13px]">
+              {!inPublish && <div className="flex flex-wrap gap-2 text-[13px]">
                 {([
                   {
                     key: "couple",
@@ -864,8 +869,8 @@ export function StudioSheets({
                     <span>{item.label}</span>
                   </button>
                 ))}
-              </div>
-              {!missingFields(groom, bride, theme, events).size && <PublishReview payload={reviewPayload} placements={placements} />}
+              </div>}
+              {!remaining && <PublishReview payload={reviewPayload} placements={placements} />}
               <div>
                 <label htmlFor="st-slug" className={studioLabel}>Đường dẫn gửi khách</label>
                 <div className="flex items-center overflow-hidden rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] transition-colors focus-within:border-[var(--studio-ink)]">
@@ -884,7 +889,7 @@ export function StudioSheets({
                   <span className="px-3 text-[13px] text-[var(--studio-muted)]">/</span>
                 </div>
               </div>
-              {!missingFields(groom, bride, theme, events).size && <ShareImages draft={reviewPayload} textOnly={shareTextOnly} onTextOnly={onShareTextOnly} placements={placements} />}
+              {!remaining && <ShareImages draft={reviewPayload} textOnly={shareTextOnly} onTextOnly={onShareTextOnly} placements={placements} />}
               {editing && <ReleaseHistory slug={editing} revision={pendingPhotos?undefined:studioRevision} onPhotos={bumpPhotos} restore={item=>{restoreRelease(item); onClose();}}/>}
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
               <Toggle title="Sổ lưu bút công khai" note="Chỉ hiện lời chúc khách đồng ý chia sẻ và bạn đã duyệt trong Quản lý."
@@ -914,7 +919,7 @@ export function StudioSheets({
 
               <button
                 type="submit"
-                disabled={saving}
+                disabled={saving || remaining > 0}
                 className="mt-1 h-11 w-full cursor-pointer rounded-full bg-[var(--studio-ink)] text-[14px] font-medium text-[var(--studio-bg)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {saving ? saveProgress : resuming ? "Lưu tiếp" : editing ? "Lưu thay đổi" : "Lưu & tạo đường dẫn"}

@@ -22,6 +22,33 @@ try {
     await cover.getByText("An Nhiên", { exact: true }).first().waitFor();
     assert.equal(await fresh.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await fresh.close();
+    const partial=await browser.newPage({viewport:{width,height},colorScheme:"dark",hasTouch:width<768,isMobile:width<768});
+    partial.setDefaultTimeout(10000);
+    await partial.addInitScript(()=>{
+      if(window===top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({
+        theme:"stitch",groom:"Minh",bride:"",main:0,
+        events:[{title:"Lễ cưới",date:"2030-10-10T11:00",venue:"Hà Nội",address:""},
+          {title:"Tiệc cưới",date:"2030-10-11T18:00",venue:"",address:""}]
+      }));
+    });
+    await partial.goto(new URL("/tao-thiep/",process.env.WEB_URL||"http://localhost:3000").href);
+    const partialSend=partial.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/});
+    await partialSend.click();
+    const sheet=partial.getByRole("dialog",{name:"Lưu & gửi khách"});
+    await sheet.getByText("Còn 2 mục cần điền").waitFor();
+    assert.equal(await sheet.getByLabel("Chú rể",{exact:true}).count(),0);
+    await sheet.getByLabel("Cô dâu",{exact:true}).fill("Ánh Tuyết");
+    await sheet.getByText("Còn 1 mục cần điền").waitFor();
+    await sheet.getByPlaceholder("Địa điểm",{exact:true}).fill("Nhà hàng Sông Hương");
+    await sheet.getByText("Đã đủ thông tin thiệp").waitFor();
+    assert.ok(await sheet.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await partial.keyboard.press("Escape");
+    await partial.getByRole("button",{name:"Xem thử",exact:true}).click();
+    const guest=partial.frameLocator('iframe[aria-hidden="false"][data-guest-preview="true"]');
+    await guest.locator("body").waitFor({state:"attached"});
+    const content=await guest.locator("body").textContent();
+    for (const value of ["Ánh Tuyết","Hà Nội","Nhà hàng Sông Hương"]) assert.ok(content.includes(value),value);
+    await partial.close();
     await page.goto(new URL("/tao-thiep/?mau=stitch&chu=Nam", process.env.WEB_URL || "http://localhost:3000").href, { waitUntil: "domcontentloaded" });
     await quick.click();
     assert.equal(await page.getByRole("group", { name: "Tên hai bạn" }).count(), 0);
@@ -57,7 +84,37 @@ try {
     await button("Quay lại sửa").click();
     await dock.waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    console.log("PASS", width, height);
+    const send = page.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/});
+    const publish = page.getByRole("dialog",{name:"Lưu & gửi khách"});
+    await send.click();
+    assert.equal(await publish.getByLabel("Cô dâu",{exact:true}).count(),0);
+    assert.equal(await publish.getByLabel("Chú rể",{exact:true}).count(),0);
+    assert.equal(await publish.getByPlaceholder("Địa điểm",{exact:true}).count(),0);
+    assert.ok(await button("Lưu & tạo đường dẫn").isDisabled());
+    assert.ok(await page.evaluate(()=>!document.activeElement.matches("input,textarea")));
+    const title = publish.getByPlaceholder("Tên buổi lễ");
+    await title.fill("Lễ đính hôn");
+    await button("Chọn ngày và giờ").click();
+    await button("Áp dụng").click();
+    await publish.getByText("Đã đủ thông tin thiệp").waitFor();
+    assert.equal(await title.inputValue(),"Lễ đính hôn");
+    assert.ok(await button("Lưu & tạo đường dẫn").isEnabled());
+    await title.fill("   ");
+    assert.ok(await button("Lưu & tạo đường dẫn").isDisabled());
+    await button("Đóng").click();
+    await send.click();
+    assert.equal(await button("Chọn ngày và giờ").count(),0);
+    await title.fill("Lễ đính hôn");
+    assert.ok(await publish.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await button("Đóng").click();
+    await page.reload({waitUntil:"domcontentloaded"});
+    await send.click();
+    await publish.getByRole("button",{name:"Ngày & địa điểm"}).waitFor();
+    assert.equal(await title.count(),0);
+    await button("Đóng").click();
+    await button("Nội dung").click();
+    assert.equal(await page.getByPlaceholder("Tên buổi lễ").inputValue(),"Lễ đính hôn");
+    console.log("PASS quick and inline publish", width, height);
     await page.close();
   }
 } finally {

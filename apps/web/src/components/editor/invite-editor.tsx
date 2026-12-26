@@ -149,11 +149,11 @@ export function InviteEditor({
   }, [isUndoBlocked, canUndo, canRedo, handleUndo, handleRedo]);
 
   const handleCloseSheet = useCallback(() => {
-    if (sheet === "quick" || sheet === "events" || sheet === "bank" || sheet === "music" || sheet === "photos") {
+    if ((sheet === "publish" && quickFields.size > 0) || sheet === "quick" || sheet === "events" || sheet === "bank" || sheet === "music" || sheet === "photos") {
       bumpStructure();
     }
     setSheet(null);
-  }, [sheet, bumpStructure]);
+  }, [sheet, quickFields, bumpStructure]);
 
   if (!s.ready) {
     return (
@@ -263,7 +263,7 @@ export function InviteEditor({
           {previewMode ? <PreviewShare payload={s.previewPayload} placements={s.placements} missing={missing.size} /> : <ThemeToggle className="!h-8 !w-8 !min-h-0 !min-w-0 rounded-full !border-transparent !bg-transparent hover:!bg-[var(--studio-hover)]" />}
           <button
             type="button"
-            onClick={() => setSheet("publish")}
+            onClick={() => { setQuickFields(missing); setSheet("publish"); }}
             className="inline-flex h-8 cursor-pointer items-center rounded-full bg-[var(--studio-ink)] px-2 text-[13px] sm:px-3.5 font-medium text-[var(--studio-bg)] transition-opacity hover:opacity-90"
           >
             <span className="hidden sm:inline">Lưu &amp; gửi</span><span className="sm:hidden">Gửi</span>
@@ -465,6 +465,7 @@ export function InviteEditor({
         needsAuthToSave={s.needsAuthToSave}
         onSubmit={event=>{
           event.preventDefault();
+          if (missing.size) return;
           if (s.changes.length) confirmRelease(true);
           else void s.submit();
         }}
