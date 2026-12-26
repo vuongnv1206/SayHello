@@ -1,6 +1,7 @@
 "use client";
 
 import { demoHrefFor, previewUrl, type TryNamesState } from "./names-context";
+import { FavoriteHeart } from "../design-favorites";
 import { Phone } from "./phone-preview";
 import { buildCreateHref, COLLECTION_LABELS, saveHandoff, type GalleryItem } from "./gallery-types";
 
@@ -11,6 +12,7 @@ export function ThemeCard({
   announceMode,
   isPicked,
   activeVariant,
+  savedOnly,
   onTogglePick,
   onSelectVariant,
 }: {
@@ -20,11 +22,13 @@ export function ThemeCard({
   announceMode: boolean;
   isPicked: boolean;
   activeVariant: string;
+  savedOnly: boolean;
   onTogglePick: () => void;
   onSelectVariant: (variantId: string) => void;
 }) {
   const demoHref = previewUrl(entry.id, names, announceMode && entry.hasAnnounce, activeVariant, activeGuest);
-  const liteHref = `/demo/${entry.id}/?tier=lite&k=${encodeURIComponent(activeGuest)}`;
+  const liteHref = demoHrefFor(entry.id, activeGuest, activeVariant) + "&tier=lite";
+  const selected = entry.variants.find(v => v.id === activeVariant);
 
   return (
     <article className="flex flex-col items-center">
@@ -40,7 +44,7 @@ export function ThemeCard({
 
       <div className="mt-5 flex w-full max-w-[300px] flex-col gap-2.5 border-t border-line pt-4">
         <div className="flex items-start justify-between gap-2">
-          <div>
+          <div className="min-w-0 flex-1 break-words">
             <h3 className="font-[family-name:var(--font-serif)] text-[30px] font-medium leading-[1.08] text-ink">
               {entry.name}
             </h3>
@@ -51,18 +55,9 @@ export function ThemeCard({
               {entry.verbLabel && <span className="text-ink-muted">{entry.verbLabel}</span>}
             </div>
           </div>
-          <button
-            type="button"
-            aria-pressed={isPicked}
-            onClick={onTogglePick}
-            className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
-              isPicked
-                ? "border-accent bg-accent-soft text-accent"
-                : "border-line bg-elevated/80 text-ink-muted hover:border-accent hover:text-ink"
-            }`}
-          >
-            {isPicked ? "Đã chọn" : "+ So sánh"}
-          </button>
+          <div className="flex shrink-0 justify-end text-accent">
+            <FavoriteHeart theme={entry.id} variant={activeVariant} name={selected ? entry.name + " · " + selected.name : entry.name} />
+          </div>
         </div>
 
         <p className="text-[14px] leading-relaxed text-ink-muted">{entry.tagline}</p>
@@ -99,7 +94,7 @@ export function ThemeCard({
 
         <div className="mt-1.5 flex flex-wrap items-center gap-3">
           <a
-            href={buildCreateHref(entry.id, names, activeVariant, activeGuest)}
+            href={buildCreateHref(entry.id, names, activeVariant, activeGuest) + (savedOnly && !activeVariant ? "&mau-sac=" : "")}
             onClick={() => saveHandoff(entry.id, names, activeVariant, activeGuest)}
             className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
           >
@@ -114,6 +109,18 @@ export function ThemeCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-soft">
+          <button
+            type="button"
+            aria-pressed={isPicked}
+            onClick={onTogglePick}
+            className={`inline-flex min-h-[38px] shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+              isPicked
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-line bg-elevated/80 text-ink-muted hover:border-accent hover:text-ink"
+            }`}
+          >
+            {isPicked ? "Đã chọn" : "+ So sánh"}
+          </button>
           <a
             href={liteHref}
             className="inline-flex min-h-[36px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
@@ -122,7 +129,7 @@ export function ThemeCard({
           </a>
           {entry.hasAnnounce && (
             <a
-              href={demoHrefFor(entry.id, activeGuest, "", true)}
+              href={demoHrefFor(entry.id, activeGuest, activeVariant, true)}
               className="inline-flex min-h-[36px] items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
             >
               Thiệp báo hỷ

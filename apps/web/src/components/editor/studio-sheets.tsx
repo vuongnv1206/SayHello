@@ -11,6 +11,7 @@ import {
   WEDDING_STYLE_FILTERS,
   type WeddingStyleFilter,
 } from "@/lib/theme-styles";
+import { FavoriteHeart, favoriteId, useDesignFavorites } from "../design-favorites";
 import { PhotoEditor } from "./photos/photo-editor";
 import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
@@ -35,7 +36,7 @@ export function TemplatePickerPopover({
   themes: ThemeChoice[];
   currentTheme?: ThemeChoice;
   palette: string;
-  onSelectTheme: (id: string) => void;
+  onSelectTheme: (id: string, variant?: string) => void;
   onResetDesign: () => void;
   canReset: boolean;
   onSelectPalette: (id: string) => void;
@@ -43,6 +44,9 @@ export function TemplatePickerPopover({
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [styleFilter, setStyleFilter] = useState<WeddingStyleFilter>("all");
+  const favorites = useDesignFavorites();
+  const [savedOnly, setSavedOnly] = useState(false);
+  const selected = currentTheme?.topics.find(t => t.id === palette);
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     return themes.filter((t) => {
@@ -54,6 +58,12 @@ export function TemplatePickerPopover({
       return t.name.toLowerCase().includes(s) || t.id.includes(s);
     });
   }, [themes, q, styleFilter]);
+  const choices = list.flatMap(t => {
+    const variants: { id: string; name: string }[] = [{ id: "", name: "Mặc định" }, ...t.topics];
+    const options: { id?: string; name?: string }[] = savedOnly
+      ? variants.filter(v => favorites.has(favoriteId(t.id, v.id))) : [{}];
+    return options.map(v => ({ theme: t, variant: v.id, label: v.name }));
+  });
 
   return (
     <div className="flex min-w-0 items-center gap-2">
@@ -75,7 +85,9 @@ export function TemplatePickerPopover({
           >
             {currentTheme && (
               <div className="mb-3 flex items-center justify-between gap-2 text-[13px]">
-                <span className="truncate font-medium">{currentTheme.name}</span>
+                <FavoriteHeart theme={currentTheme.id} variant={palette}
+                  name={selected ? currentTheme.name + " · " + selected.name : currentTheme.name} />
+                <span className="min-w-0 flex-1 truncate font-medium">{currentTheme.name}</span>
                 <a className="shrink-0 underline underline-offset-4" target="_blank" rel="noopener noreferrer"
                   href={`/demo/${currentTheme.id}/${palette ? encodeURIComponent(palette) + "/" : ""}`}>
                   Xem mẫu gốc
@@ -113,6 +125,12 @@ export function TemplatePickerPopover({
               aria-label="Lọc theo phong cách"
               className="mb-2.5 flex flex-wrap gap-1.5"
             >
+              {(favorites.size > 0 || savedOnly) && (
+                <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}
+                  className="cursor-pointer rounded-full border border-[var(--studio-line)] px-2.5 py-1 text-[13px] aria-pressed:bg-[var(--studio-ink)] aria-pressed:text-[var(--studio-bg)]">
+                  ♥ Yêu thích
+                </button>
+              )}
               {WEDDING_STYLE_FILTERS.map((f) => {
                 const active = styleFilter === f.id;
                 return (
@@ -132,7 +150,7 @@ export function TemplatePickerPopover({
                 );
               })}
             </div>
-            {currentTheme && currentTheme.topics.length > 1 && (
+            {currentTheme && currentTheme.topics.length > 0 && (
               <div className="mb-2.5 flex flex-wrap items-center gap-2 border-b border-[var(--studio-line)] pb-2.5" role="group" aria-label="Đổi bảng màu">
                 <span className="text-[13px] font-medium text-[var(--studio-muted)]">Màu</span>
                 <button
@@ -146,7 +164,7 @@ export function TemplatePickerPopover({
                   }`}
                   style={{ background: "conic-gradient(#d8d4cc, #f5f4f0, #b8b3aa, #d8d4cc)" }}
                 />
-                {currentTheme.topics.slice(0, 6).map((p) => {
+                {currentTheme.topics.map((p) => {
                   const active = p.id === palette;
                   return (
                     <button
@@ -165,15 +183,15 @@ export function TemplatePickerPopover({
                 })}
               </div>
             )}
-            {list.length > 0 ? (
+            {choices.length > 0 ? (
               <div className="grid max-h-[52vh] grid-cols-3 gap-2 overflow-y-auto pr-0.5">
-                {list.map((t) => {
-                  const active = t.id === currentTheme?.id;
+                {choices.map(({ theme: t, variant, label }) => {
+                  const active = t.id === currentTheme?.id && (variant === undefined || palette === variant);
                   return (
                     <button
-                      key={t.id}
+                      key={favoriteId(t.id, variant ?? "")}
                       type="button"
-                      onClick={() => { onSelectTheme(t.id); setOpen(false); }}
+                      onClick={() => { onSelectTheme(t.id, variant); setOpen(false); }}
                       className={`group flex cursor-pointer flex-col overflow-hidden rounded-[8px] border p-1 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] ${
                         active ? "border-[var(--studio-ink)] bg-[var(--studio-hover)]" : "border-transparent hover:bg-[var(--studio-hover)]"
                       }`}
@@ -181,6 +199,7 @@ export function TemplatePickerPopover({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={t.poster} alt="" loading="lazy" className="aspect-[400/720] w-full rounded-[5px] object-cover object-top" />
                       <span className="mt-1 truncate px-0.5 text-[13px] font-medium text-[var(--studio-ink)]">{t.name}</span>
+                      {label && <span className="max-w-full truncate px-0.5 text-[13px] text-[var(--studio-muted)]">{label}</span>}
                     </button>
                   );
                 })}
@@ -190,7 +209,7 @@ export function TemplatePickerPopover({
                 <p>Không tìm thấy mẫu phù hợp.</p>
                 <button
                   type="button"
-                  onClick={() => { setQ(""); setStyleFilter("all"); }}
+                  onClick={() => { setQ(""); setStyleFilter("all"); setSavedOnly(false); }}
                   className="mt-2 inline-flex h-8 cursor-pointer items-center rounded-full border border-[var(--studio-line)] px-3 text-[13px] font-medium text-[var(--studio-ink)] hover:bg-[var(--studio-hover)]"
                 >
                   Hiện tất cả mẫu

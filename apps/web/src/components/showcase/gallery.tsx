@@ -1,5 +1,6 @@
 "use client";
 
+import { favoriteId, useDesignFavorites } from "../design-favorites";
 import { matchesTheme } from "@/lib/theme-search";
 import { useMemo, useState } from "react";
 import { useNames } from "./names-context";
@@ -25,7 +26,18 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [comparing, setComparing] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
-  const byTier = useMemo(() => themes.filter((t) => collection === "all" || t.collection === collection), [themes, collection]);
+  const favorites = useDesignFavorites();
+  const [savedOnly, setSavedOnly] = useState(false);
+  const savedThemes = useMemo(() => themes.flatMap(t => {
+    const variants = [{ id: "", name: "Mặc định", swatch: [] }, ...t.variants]
+      .filter(v => favorites.has(favoriteId(t.id, v.id)));
+    return variants.length ? [{ ...t, variants }] : [];
+  }), [themes, favorites]);
+  const catalog = savedOnly ? savedThemes : themes;
+  const activeVariants = useMemo(() => savedOnly ? Object.fromEntries(savedThemes.map(t => [
+    t.id, t.variants.find(v => v.id === selectedVariants[t.id])?.id ?? t.variants[0].id,
+  ])) : selectedVariants, [savedOnly, savedThemes, selectedVariants]);
+  const byTier = useMemo(() => catalog.filter((t) => collection === "all" || t.collection === collection), [catalog, collection]);
   const byStyle = useMemo(() => byTier.filter((t) => style === "all" || t.styles.includes(style)), [byTier, style]);
   const visible = useMemo(
     () => byStyle.filter((t) => (tone === "all" || t.tones.includes(tone)) && matchesTheme(t, search)),
@@ -40,6 +52,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   );
 
   const resetFilters = () => {
+    setSavedOnly(false);
     setSearch("");
     setCollection("all");
     setStyle("all");
@@ -88,6 +101,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         onAnnounceMode={setAnnounceMode}
       />
 
+      {(savedThemes.length > 0 || savedOnly) && (
+        <button type="button" aria-pressed={savedOnly}
+          onClick={() => { setSavedOnly(!savedOnly); setPage(1); }}
+          className="mt-3 min-h-11 cursor-pointer rounded-full border border-line px-4 text-[14px] aria-pressed:bg-accent-soft aria-pressed:text-accent">
+          ♥ Yêu thích ({savedThemes.length})
+        </button>
+      )}
       {hasActiveFilter && visible.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[14px] text-ink-muted">
           <p>
@@ -125,12 +145,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             activeGuest={activeGuest}
             announceMode={announceMode}
             isPicked={picked.includes(entry.id)}
-            activeVariant={selectedVariants[entry.id] || ""}
+            savedOnly={savedOnly}
+            activeVariant={activeVariants[entry.id] || ""}
             onTogglePick={() => togglePick(entry.id)}
             onSelectVariant={(variantId) =>
               setSelectedVariants((prev) => ({
                 ...prev,
-                [entry.id]: prev[entry.id] === variantId ? "" : variantId,
+                [entry.id]: !savedOnly && prev[entry.id] === variantId ? "" : variantId,
               }))
             }
           />
@@ -199,7 +220,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
           announce={announceMode}
           names={names}
           activeGuest={activeGuest}
-          selectedVariants={selectedVariants}
+          selectedVariants={activeVariants}
           onClose={() => setComparing(false)}
         />
       )}

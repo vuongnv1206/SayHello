@@ -321,9 +321,9 @@ export function InviteEditor({
             themes={s.themes}
             currentTheme={currentTheme}
             palette={s.palette}
-            onSelectTheme={(id) => {
+            onSelectTheme={(id, variant) => {
               setStartDismissed(true);
-              s.selectTheme(id);
+              s.selectTheme(id, variant);
               bumpStructure();
             }}
             onSelectPalette={s.setPalette}

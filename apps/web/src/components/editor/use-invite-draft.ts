@@ -378,6 +378,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (matched) {
         Object.assign(next, switchDesign(next, matched.id));
         setHasPresetTheme(true);
+        if (params.has("mau-sac") && handoff.palette === "") next.palette = "";
         if (handoff.palette && matched.topics.some((v) => v.id === handoff.palette)) next.palette = handoff.palette;
       }
       if (typeof handoff.chu === "string" && handoff.chu.trim()) next.groom = handoff.chu.trim().slice(0, 30);
@@ -448,7 +449,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }, [ready, editing, clonedFrom, localDraft, draftRestored, hasPresetTheme, theme, vows, groom, bride, city, events, palette, placements, savedDesigns, canUndo, photoRevision]);
 
   const selectTheme = useCallback(
-    (id: string) => commitSnapshot((cur) => switchDesign(cur, id), { kind: "discrete" }),
+    (id: string, variant?: string) => commitSnapshot((cur) => {
+      const design = switchDesign(cur, id);
+      return variant === undefined ? design : { ...design, palette: variant };
+    }, { kind: "discrete" }),
     [commitSnapshot]
   );
 
