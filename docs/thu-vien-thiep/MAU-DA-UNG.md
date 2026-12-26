@@ -1,19 +1,6 @@
-# SayHello · Mẫu đã ưng và kế hoạch làm bộ đầu tiên
+# Mẫu đã ưng
 
-[Tiến độ hiện hành](../STATUS.md) · [Quy trình sản xuất](../san-xuat/README.md)
-
-Bảng dưới lưu nguồn và ghi nhận khảo sát. Thứ tự cũ chỉ có giá trị lịch sử.
-
-**[Đợt 0 · Kiểm kê và đối chiếu 44 nguồn](KIEM-KE.md)** · Đã rà 36 mã cho chọn mới, 12 mã lưu trữ và ghi riêng 20 thư mục thử nghiệm. Kế hoạch phân nhóm cũ đã gác.
-
-**Hướng sản xuất.** Chủ dự án ưu tiên “làm giống hết trước để làm vốn”, gác tìm kiếm lan man. Mở từng liên kết dưới đây để đối chiếu trực tiếp. Bám sát cảm giác, tỷ lệ, trình tự, chuyển động và cách dùng ảnh đã được thích. Tự triển khai với mã, hình và chữ được phép dùng. Chỉ thử sáng tạo thêm sau khi bản bám mẫu được xem cạnh nguồn.
-
-## Đã có gì
-
-- Giờ Lành (mốc lịch sử) đã có ba bản xem thử trên máy theo hồ sơ dự án. Giữ Giờ Hẹn, Ngày Hai Nhà và hướng VIP 1C/2D. Chưa phát hành. VIP một ảnh dùng lại ở mở và kết với hai bố cục. Kết có ảnh đôi, lời cảm ơn, tên và ngày cưới. Không xuất kỷ vật.
-- [12 mẫu đầu](bay-mau.md) có ghi chú và [bằng chứng hình, video Hiyori B và Heritage](bay-mau.md#bằng-chứng). [Đợt 5](mo-rong-05.md) ghi 35 bản khảo sát, gồm cả mẫu không chọn. [Đợt 7](nghien-cuu-07.md) thử bốn trang Xitie và xem ba mẫu hoa. Stitch và Exhibit được nhắc lại, chỉ tính một lần.
-- [Kho 240](tra-cuu.html) là phác thảo dùng chung tranh, 74 URL ý tưởng, 215 tệp ảnh liên kết và 38 URL mẫu đối chiếu. 80 trang ảnh chưa xác minh được do HTTP 429. Giữ kho để tra cứu. Chưa có 240 thiệp chạy được.
-- [Bảng sản xuất](../STATUS.md#mốc-sản-xuất) theo dõi từng mẫu và hai tương tác. Kết quả kiểm kê 44 nguồn là dữ liệu lịch sử.
+[Thư viện](README.md) · [Tiến độ](../STATUS.md)
 
 ## Mẫu được nêu đích danh
 
@@ -80,18 +67,3 @@ Một số trang bị thông báo cookie che hoặc thiếu bản đồ. Kiểm 
 - **Film** chỉ giữ ý tưởng. Bản gốc bị chê luộm thuộm, lấn ảnh. Không dựng theo nguyên trạng.
 - **X01 Hidden Edges, X02 Suminagashi, X03 Paper Filigree** và các hướng nghệ thuật chưa hình dung được đều gác. Không tự mở lại theo đề xuất cũ. Các nguồn chưa được nhận xét cũng không tự đưa vào kế hoạch.
 - Bỏ vé tàu, trò chơi, truyện tranh, quản lý khách, chuẩn bị đám cưới và hành trình dự tiệc phức tạp. Chưa bàn giá hoặc mô hình kinh doanh.
-
-## Đề xuất lịch sử (đã thay bằng STATUS)
-
-| Đợt | Mã | Kết quả cần đối chiếu |
-|---|---|---|
-| 0 · Kiểm kê | Toàn bộ danh sách | So với mẫu SayHello đang có. Ghi mã gần nhất, phần tái dùng, phần thiếu, nguồn hình và bằng chứng còn thiếu. Không rút mẫu cũ. |
-| 1 · Ba mẫu mở đường | M01 VOWS, M02 Hiyori B, M03 Heritage | Cùng ảnh và lịch, so ba lý do chọn là khoe bộ ảnh, gửi lời mời trang trọng và giúp phân biệt nhiều lễ. Làm trọn từng bản từ mở đến kết. |
-| 2 · Nhóm vừa xác nhận | M13 Stitch, M14 Exhibit, M21–23 hoa, I01 Duo | So hai cách kể bằng ảnh và ba bố cục hoa. Cho xem tương tác Duo riêng để không ép ghép vào mẫu khác. |
-| 3 · Việt và Á Đông | M08–12, M17–20, I02 | Đối chiếu cách trình bày hai họ, mốc lễ, ảnh đôi và album quạt. |
-| 4 · Các mẫu còn lại | M04–06, M16 | So ảnh ngang, trang dài, ít nội dung, ánh sáng cửa nhà và lịch gọn. |
-| 5 · Nhật và Thái | J01–09, T01–12 | Xem lại phần chưa đủ bằng chứng, dựng đối chiếu lần lượt. Giữ từng hướng riêng trong lúc dựng. |
-
-**Theo dõi từng mã tại [bảng sản xuất](../STATUS.md).** Đối chiếu nguồn gốc với bản Việt trước. Chỉ cân nhắc áp dụng cho mẫu cũ sau khi bộ mới ổn.
-
-**Tiêu chí trước khi trình.** Khách chọn mẫu trước hoặc tải ảnh trước, thử gần hết trước đăng nhập. Chỉ nhập thông tin và chọn ảnh, hệ thống tự dàn, không cần liên hệ người bán. Không tự bịa nội dung. Thử 0, 1, 2, 8 ảnh, ảnh thường ngang dọc sáng tối, tên dài, một và nhiều lễ ở 320, 390, 1440 px. Thiếu ảnh thu gọn, không để ảnh demo lọt vào. Khách mời tìm được giờ, địa điểm và hồi âm ngay. So cả khi bỏ bìa, màu, hiệu ứng. Ghi riêng máy thật, Safari và Zalo chưa kiểm. Không tính biến thể thành chủ đề mới.

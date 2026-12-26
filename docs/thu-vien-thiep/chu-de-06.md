@@ -1,6 +1,5 @@
 # Đợt 6 · Học cả chủ đề lẫn cách thể hiện
 
-Chủ dự án muốn lấy cảm hứng từ cả **đề tài gốc**. Một đề tài tốt có thể đáng giữ ngay cả khi bản mẫu làm rối mắt. Ngược lại, một album tốt có thể dùng cho nhiều đề tài. [Kho ý tưởng](kho-y-tuong.md) tách hai quyết định này. Các tên mới bên dưới dùng trong nghiên cứu. Chưa có chủ đề nào được duyệt triển khai.
 
 ## Thiệp đã xem trên điện thoại mô phỏng
 

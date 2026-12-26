@@ -20,7 +20,7 @@ Chủ dự án xác nhận bảy mẫu dưới đây, theo thứ tự trong tin 
 
 ## Đợt 2 · Năm mẫu bổ sung đều được chủ dự án thích
 
-Phản hồi nguyên văn “5 mẫu bạn đề xuất thêm cũng ok ,có vẻ gu bắt đầu đồng bộ với tôi rồi đấy”. Giữ cả năm trong nhóm ưu tiên. [Ghi chép thao tác và giới hạn](README.md#năm-mẫu-bổ-sung).
+Phản hồi nguyên văn “5 mẫu bạn đề xuất thêm cũng ok ,có vẻ gu bắt đầu đồng bộ với tôi rồi đấy”. Giữ cả năm trong nhóm ưu tiên. [Ghi chép thao tác và giới hạn](#năm-mẫu-bổ-sung).
 
 | Mẫu | Chi tiết người thiết kế đề xuất học | Phản biện |
 |---|---|---|
@@ -43,3 +43,7 @@ Phản hồi nguyên văn “5 mẫu bạn đề xuất thêm cũng ok ,có vẻ
 ## Bằng chứng
 
 [Hiyori B toàn trang](media/hiyori.jpg) · [Video mở đến kết](media/hiyori.mp4) · [Heritage toàn trang](media/heritage.jpg) · [Video mở đến kết](media/heritage.mp4). Xem thêm [đối chiếu và giới hạn](doi-chieu.md), [trải nghiệm di động](trai-nghiem.md) và [tham khảo liên ngành](lien-nganh.md).
+
+## Năm mẫu bổ sung
+
+Chrome cảm ứng mô phỏng 390 × 844, chặn media, không gửi form. Nhận xét về thời gian là quan sát một lượt, không phải đo hiệu năng. Không lưu ảnh người của nguồn khi chưa rõ xuất xứ.
