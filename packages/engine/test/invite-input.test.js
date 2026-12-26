@@ -201,3 +201,20 @@ test('kiểu xuất hiện đi tới data-reveal trong tài liệu thiệp', asy
   assert.match(html, /data-reveal="phong-nhe"/);
   assert.doesNotMatch(renderDocument(theme, { ...demo, revealStyle: 'auto' }), /data-reveal=/);
 });
+
+test('section layout is constrained to the selected theme and survives publication', async () => {
+  const sectionLayout = ['hide:bia', 'hide:lich', 'hide:rsvp', 'hide:album', 'hide:album', 'swap:chuyen', 'swap:bia'];
+  const { value } = parseInvitationInput({ ...body, theme: 'stitch', sectionLayout });
+  assert.deepEqual(value.content.sectionLayout, ['hide:album', 'swap:chuyen']);
+  assert.equal(parseInvitationInput({ ...body, sectionLayout }).value.content.sectionLayout, undefined);
+  const theme = (await import('../../themes/stitch/basic/theme.js')).default;
+  const data = buildInviteData({}, value.content, 'test');
+  data.images = { hero: 'images/a.jpg', album: ['images/b.jpg'] };
+  data.story = [{ title: 'Kỷ niệm', text: 'Ngày đầu' }];
+  const output = renderDocument(theme, data);
+  assert.doesNotMatch(output, /data-scene="album"|data-hidden-scene|data-edit-optional/);
+  assert.match(output, /data-scene="lich"/);
+  const order = sectionLayout => [...renderDocument(theme, { ...data, sectionLayout }).matchAll(/data-scene="(album|chuyen)"/g)].map(m => m[1]);
+  assert.deepEqual(order(['swap:chuyen']), ['album', 'chuyen']);
+  assert.deepEqual(order([]), ['chuyen', 'album']);
+});

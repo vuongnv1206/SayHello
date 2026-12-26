@@ -129,6 +129,8 @@ export async function POST(request: Request) {
 
   data.sheetUrl = "";
   data.simulate = true;
+  data.studioEditor = !guestPreview && raw.studio === true;
+  if (!normalized.ok) data.sectionLayout = raw.sectionLayout;
   const isAnnounce = raw.kind === "bao-hy" && Boolean(entry.theme.announce);
   const renderedData = isAnnounce ? { ...data, kind: "bao-hy" } : data;
   const html = renderDocument(entry.theme, renderedData, {

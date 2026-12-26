@@ -8,22 +8,23 @@ export type DraftDesign = {
   effects: boolean;
   fxPreset: string;
   revealStyle: string;
+  sectionLayout?: string[];
   placements: PhotoPlacement[];
 };
 export type SavedDesigns = Record<string, DraftDesign>;
 
 export function originalDesign(): DraftDesign {
-  return { palette: "", effects: true, fxPreset: "auto", revealStyle: "auto", placements: [] };
+  return { palette: "", effects: true, fxPreset: "auto", revealStyle: "auto", sectionLayout: undefined, placements: [] };
 }
 
 // The active design stays at the top level for compatibility with existing drafts.
 export function switchDesign(current: InviteDraftSnapshot, theme: string): InviteDraftSnapshot {
   if (theme === current.theme) return current;
-  const { palette, effects, fxPreset, revealStyle, placements } = current;
+  const { palette, effects, fxPreset, revealStyle, sectionLayout, placements } = current;
   const saved = { ...current.savedDesigns };
   const target = saved[theme] ?? originalDesign();
   delete saved[theme];
-  saved[current.theme] = { palette, effects, fxPreset, revealStyle, placements: placements ?? [] };
+  saved[current.theme] = { palette, effects, fxPreset, revealStyle, sectionLayout, placements: placements ?? [] };
   return { ...current, ...target, theme, savedDesigns: saved };
 }
 
@@ -67,6 +68,7 @@ export function arrangeDraftPhotos<T extends PhotoPlacement>(photos: T[], placem
 
 export type InviteDraftSnapshot = {
   savedDesigns?: SavedDesigns;
+  sectionLayout?: string[];
   placements?: PhotoPlacement[];
   theme: string;
   palette: string;
@@ -99,6 +101,7 @@ export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
   return {
     // Immutable arrays are replaced as a unit, never edited in place.
     ...(s.savedDesigns && { savedDesigns: s.savedDesigns }),
+    ...(s.sectionLayout && { sectionLayout: s.sectionLayout }),
     ...(s.placements && { placements: s.placements }),
     theme: s.theme,
     palette: s.palette,
@@ -224,6 +227,7 @@ function accountsEqual(a: AccountForm[], b: AccountForm[]): boolean {
 export function snapshotsEqual(a: InviteDraftSnapshot, b: InviteDraftSnapshot): boolean {
   return (
     a.savedDesigns === b.savedDesigns &&
+    a.sectionLayout === b.sectionLayout &&
     a.placements === b.placements &&
     a.theme === b.theme &&
     a.palette === b.palette &&

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type SceneEntry = { id: string; title: string; gate: boolean; image: string; excerpt: string };
+export type SceneEntry = { optional: boolean; hidden: boolean; swap: string; id: string; title: string; gate: boolean; image: string; excerpt: string };
 
 const fallbackTitles: Record<string, string> = {
   "loi-moi": "Lời mời", "hai-nha": "Hai gia đình", "thoi-gian": "Thời gian và địa điểm",
@@ -12,10 +12,10 @@ const fallbackTitles: Record<string, string> = {
 
 export function readSceneIndex(doc: Document): SceneEntry[] {
   const counts = new Map<string, number>();
-  return Array.from(doc.querySelectorAll<HTMLElement>(".sh-gate[data-scene], .sh-scene[data-scene]"))
+  return Array.from(doc.querySelectorAll<HTMLElement>(".sh-gate[data-scene], .sh-scene[data-scene], template[data-hidden-scene]"))
     .filter(section => section.dataset.kind === "gate" || !section.hidden)
     .map(section => {
-      const id = section.id;
+      const id = section.dataset.hiddenScene || section.id;
       const label = section.getAttribute("aria-label") || fallbackTitles[id] || id;
       const count = (counts.get(label) || 0) + 1;
       counts.set(label, count);
@@ -25,6 +25,9 @@ export function readSceneIndex(doc: Document): SceneEntry[] {
       const heading = section.querySelector("h1,h2,h3,time");
       return {
         id, title: count > 1 ? `${label} ${count}` : label,
+        hidden: !!section.dataset.hiddenScene,
+        optional: !!section.dataset.editOptional || !!section.dataset.hiddenScene,
+        swap: section.dataset.swap || "",
         gate: section.dataset.kind === "gate",
         image: img?.src || "",
         excerpt: heading?.textContent?.replace(/\s+/g, " ").trim().slice(0, 45) || "",
@@ -32,11 +35,13 @@ export function readSceneIndex(doc: Document): SceneEntry[] {
     });
 }
 
-export function SceneIndex({ entries, onSelect }: {
+export function SceneIndex({ entries, onSelect, onToggle }: {
+  onToggle: (token: string) => void;
   entries: SceneEntry[];
   onSelect: (scene: SceneEntry) => void;
 }) {
   const [mode, setMode] = useState<"closed" | "list" | "grid">("closed");
+  const [editing, setEditing] = useState(false);
   const grid = mode === "grid";
   if (!entries.length) return null;
   return (
@@ -59,11 +64,17 @@ export function SceneIndex({ entries, onSelect }: {
           {grid ? "Danh sách" : "Tổng quan"}
         </button>
       </div>
+      {mode !== "closed" && entries.some(e => e.optional) && (
+        <button type="button" aria-pressed={editing} onClick={() => setEditing(!editing)}
+          className="min-h-11 w-full cursor-pointer border-t border-[var(--studio-line)] text-[14px] font-medium">
+          {editing ? "Xong" : "Sắp xếp và ẩn"}
+        </button>
+      )}
       {mode !== "closed" && (
         <ol className={`grid gap-1 p-1 pt-0 ${grid ? "grid-cols-2 min-[390px]:grid-cols-3" : "grid-cols-1"}`}>
           {entries.map((entry, i) => (
-            <li key={entry.id}>
-              <button type="button" aria-label={`Đến ${entry.title}`} onClick={() => onSelect(entry)}
+            <li key={entry.id} className="min-w-0">
+              <button type="button" disabled={entry.hidden} aria-label={`${entry.hidden ? "Đã ẩn" : "Đến"} ${entry.title}`} onClick={() => onSelect(entry)}
                 className={`flex w-full cursor-pointer items-center rounded-lg p-1.5 hover:bg-[var(--studio-hover)] ${grid ? "flex-col gap-1.5" : "gap-3 text-left"}`}>
                 <span aria-hidden="true" className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--studio-line)] bg-[var(--studio-hover)] text-[var(--studio-muted)] ${grid ? "aspect-[4/3] w-full" : "h-11 w-10"}`}>
                   {entry.image ? (
@@ -73,8 +84,20 @@ export function SceneIndex({ entries, onSelect }: {
                     {grid && entry.excerpt ? entry.excerpt : String(i + 1).padStart(2, "0")}
                   </span>}
                 </span>
-                <span className="text-[13px] font-medium leading-snug">{entry.title}</span>
+                <span className="text-[13px] font-medium leading-snug">{entry.title}{entry.hidden && " · Đã ẩn"}</span>
               </button>
+              {editing && entry.optional && (
+                <div className="flex flex-wrap justify-center gap-1 rounded-lg bg-[var(--studio-hover)] text-[13px]">
+                  {entry.swap && [-1, 1].map(step => entries[i + step]?.swap === entry.swap && (
+                    <button key={step} type="button" onClick={() => onToggle(entry.swap)}
+                      aria-label={`Đưa ${entry.title} ${step < 0 ? "lên" : "xuống"}`}
+                      className="min-h-11 min-w-11 cursor-pointer text-lg">{step < 0 ? "↑" : "↓"}</button>
+                  ))}
+                  <button type="button" onClick={() => onToggle("hide:" + entry.id)}
+                    aria-label={`${entry.hidden ? "Hiện" : "Ẩn"} ${entry.title}`}
+                    className="min-h-11 min-w-11 cursor-pointer">{entry.hidden ? "Hiện" : "Ẩn"}</button>
+                </div>
+              )}
             </li>
           ))}
         </ol>

@@ -328,7 +328,7 @@ export function InviteEditor({
             }}
             onSelectPalette={s.setPalette}
             onResetDesign={s.resetDesign}
-            canReset={Boolean(s.palette || s.placements?.length || !s.effects || s.fxPreset !== "auto" || s.revealStyle !== "auto")}
+            canReset={Boolean(s.palette || s.sectionLayout?.length || s.placements?.length || !s.effects || s.fxPreset !== "auto" || s.revealStyle !== "auto")}
           />
           {([["events", "Nội dung"], ["photos", "Ảnh"], ["add", "Thêm"]] as const).map(([key, label]) => (
             <button key={key} type="button" onClick={() => setSheet(key)}
@@ -346,6 +346,7 @@ export function InviteEditor({
           setDestination({ ...entry });
           if (entry.gate) setCoverSignal(n => n + 1);
         }}
+        toggleSection={s.toggleSection}
         placements={s.placements}
         setPlacements={s.setPlacements}
         sheet={sheet}

@@ -1,3 +1,4 @@
+import { arrangeScenes } from './section-layout.js';
 import { decorationsFor } from './decoration.js';
 // Dựng nguyên một trang thiệp thành chuỗi HTML (chạy trên máy chủ, hoặc lúc build cho thiệp mẫu).
 // Trình duyệt nhận HTML đầy đủ ngay (bìa hiện không cần chờ JS), rồi client/runtime.js gắn hành vi.
@@ -77,11 +78,14 @@ export function renderDocument(theme, invite, opts = {}) {
   const music = d.music ? (/^(https?:|\/)/.test(d.music) ? d.music : assetBase.replace(/\/?$/, '/') + d.music.replace(/^\.\//, '')) : '';
 
   const bo = s => kind && (theme[CARD_KINDS[kind].key].drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
-  const scenes = theme.scenes.map(s => {
+  const editing = invite.studioEditor === true;
+  const scenes = arrangeScenes(theme, invite.sectionLayout).map(({ scene: s, optional, hidden, swap }) => {
     if (bo(s) || (s.when && !s.when(ctx))) return '';
+    if (hidden) return editing ? html`<template data-hidden-scene="${s.id}" aria-label="${s.label || s.id}"></template>` : '';
+    const controls = editing && optional ? html` data-edit-optional="true" data-swap="${swap}"` : '';
     const body = s.render(ctx);
     if (s.kind === 'gate') return html`<div class="sh-gate" id="${s.id}" data-scene="${s.id}" data-kind="gate" role="region" aria-label="Bìa thiệp"${decoration.foil ? raw(' data-sh-foil') : ''}>${body}</div>`;
-    return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
+    return html`<section class="sh-scene sh-${s.kind}" id="${s.id}" data-scene="${s.id}" data-kind="${s.kind}"${controls}${s.provides.includes('album') ? raw(' data-album') : ''} tabindex="-1"${s.label ? html` aria-label="${s.label}"` : ''}>${body}</section>`;
   });
 
   const clientTopics = variants.map(v => ({

@@ -79,6 +79,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [guest, setGuest] = useState("");
   const flushPhotos = useRef<null | (() => Promise<void>)>(null);
   const [palette, setPaletteState] = useState("");
+  const [sectionLayout, applyLayout] = useState<string[]>();
   const [placements, setPlacementsState] = useState<PhotoPlacement[]>();
   const [savedDesigns, setSavedDesigns] = useState<SavedDesigns>();
   const [groom, setGroomState] = useState("");
@@ -141,6 +142,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const applySnapshotToState = useCallback((next: InviteDraftSnapshot) => {
     setThemeState(next.theme);
     setPaletteState(next.palette);
+    applyLayout(next.sectionLayout);
     setPlacementsState(next.placements);
     setSavedDesigns(next.savedDesigns);
     setGroomState(next.groom);
@@ -236,6 +238,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           next.palette = item.palette;
           setPublished(item.published);
           setAccepting(item.accepting !== false);
+          next.sectionLayout = item.content.sectionLayout;
           next.groom = item.content.groom?.short || "";
           next.bride = item.content.bride?.short || "";
           const fullOf = (p?: { short?: string; full?: string }) => (p?.full && p.full !== p.short ? p.full : "");
@@ -318,6 +321,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             // eslint-disable-next-line react-hooks/set-state-in-effect -- restore browser draft after hydration
             setHasPresetTheme(true);
             if (choice.topics.some((v) => v.id === d.palette)) next.palette = d.palette;
+            next.sectionLayout = Array.isArray(d.sectionLayout) ? d.sectionLayout : undefined;
             next.placements = readPlacements(d.placements);
             next.savedDesigns = {};
             for (const other of catalog) {
@@ -328,6 +332,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
                 effects: design.effects !== false,
                 fxPreset: typeof design.fxPreset === "string" ? design.fxPreset : "auto",
                 revealStyle: typeof design.revealStyle === "string" ? design.revealStyle : "auto",
+                sectionLayout: Array.isArray(design.sectionLayout) ? design.sectionLayout : undefined,
                 placements: readPlacements(design.placements),
               };
             }
@@ -397,7 +402,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -760,10 +765,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
     photoSlug: editing || undefined, photoRevision, guest: guest || undefined, accepting,
-    theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events,
+    theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, order, city, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -780,7 +785,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
         slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-        groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters,
+        groomFull, brideFull, order, voice, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
         accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
@@ -840,7 +845,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   return {
     editing, themes, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
-    placements, setPlacements, resetDesign,
+    placements, setPlacements, resetDesign, sectionLayout,
+    toggleSection: (token: string) => commitSnapshot(cur => {
+      const items = cur.sectionLayout ?? [];
+      return { ...cur, sectionLayout: items.includes(token) ? items.filter(t => t !== token) : [...items, token] };
+    }, { kind: "discrete" }),
     flushPhotos, bumpPhotos: () => setPhotoRevision((v) => v + 1),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,

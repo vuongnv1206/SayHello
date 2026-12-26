@@ -1325,7 +1325,7 @@ export function StudioCanvas({
       window.clearTimeout(t);
       controller.abort();
     };
-  }, [payload.theme, payload.photoRevision, structuralVersion, loadIntoInactive]);
+  }, [payload.theme, payload.photoRevision, payload.sectionLayout, structuralVersion, loadIntoInactive]);
 
   // Xoá inline overlay khi đổi mẫu hoặc đổi cấu trúc
   const prevThemeForInlineRef = useRef(payload.theme);

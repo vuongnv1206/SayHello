@@ -37,6 +37,7 @@ export type Stored = {
     musicStart?: number;
     effects?: boolean;
     fxPreset?: string;
+    sectionLayout?: string[];
     revealStyle?: string;
     texts?: { letter?: string; rsvpLead?: string; thanks?: string };
     accounts?: { who: string; bankCode: string; number: string; name: string }[];

@@ -37,6 +37,20 @@ try {
     await button("Đến Bìa thiệp").click();
     await frame.locator("html.sh-locked .sh-gate").waitFor();
     console.log("PASS", theme, width, labels.length, "sections, list, grid, album and cover");
+    await button("Nội dung").click();
+    await toc.getByText(/Mục lục/).click();
+    await button("Sắp xếp và ẩn").click();
+    if (theme === "stitch") {
+      await button("Đưa Chuyện đôi mình xuống").click();
+      await frame.locator("#album + #chuyen").waitFor({ state: "attached" });
+    }
+    await button("Ẩn " + album).click();
+    await frame.locator('template[data-hidden-scene="album"]').waitFor({ state: "attached" });
+    assert.equal(await frame.locator("#album").count(), 0);
+    await button("Hiện " + album).click();
+    await frame.locator("#album").waitFor({ state: "attached" });
+    if (theme === "stitch") assert.equal(await frame.locator("#album + #chuyen").count(), 1);
+    console.log("PASS", theme, "section layout");
     await page.close();
   }
 } finally {

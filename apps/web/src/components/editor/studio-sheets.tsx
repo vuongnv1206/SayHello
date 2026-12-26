@@ -234,6 +234,7 @@ function missingEventFields(theme: string, events: EventForm[]) {
 export type StudioSheetsProps = {
   sections: SceneEntry[];
   onSelectSection: (entry: SceneEntry) => void;
+  toggleSection: (token: string) => void;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
   quickFields: ReadonlySet<string>;
@@ -297,7 +298,7 @@ export type StudioSheetsProps = {
 export function StudioSheets({
   quickFields,
   sections, onSelectSection,
-  placements, setPlacements,
+  toggleSection, placements, setPlacements,
   sheet,
   onClose,
   onOpenSheet,
@@ -402,7 +403,7 @@ export function StudioSheets({
 
           {(sheet === "events" || quick) && (
             <div className="flex flex-col gap-5">
-              {!quick && <SceneIndex entries={sections} onSelect={onSelectSection} />}
+              {!quick && <SceneIndex onToggle={toggleSection} entries={sections} onSelect={onSelectSection} />}
               {(show("groom") || show("bride")) && <div className="grid grid-flow-col auto-cols-fr gap-2">
                 {show("groom") && <label className={studioLabel}>Chú rể
                   <input className={studioInput} maxLength={30} value={groom} onChange={(e) => onGroom(e.target.value)} />

@@ -1,3 +1,4 @@
+import { readLayout } from './section-layout.js';
 const paperThemes=['botanical-pressed-wildflower','wild-stems'];
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
 // Dùng ở máy chủ; giới hạn khớp với ràng buộc trong supabase/migrations/.
@@ -167,7 +168,9 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     dressColors:(Array.isArray(body.vows?.dressColors)?body.vows.dressColors:[]).slice(0,4)
       .filter(color=>typeof color==='string' && /^#[a-f0-9]{6}$/i.test(color))
   } : null;
+  const sectionLayout = readLayout(body.theme, body.sectionLayout);
   const content = {
+    ...(sectionLayout.length ? { sectionLayout } : {}),
     ...(vows ? {vows} : {}),
     ...(Object.keys(chapters).length ? {chapters} : {}),
     groom: { short: groom, full: clean(body.groomFull, 60) || groom }, bride: { short: bride, full: clean(body.brideFull, 60) || bride },
@@ -223,6 +226,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(voice ? { voice } : {}),
     effects: content.effects !== false,
     ...(content.fxPreset ? { fxPreset: content.fxPreset } : {}),
+    ...(content.sectionLayout ? { sectionLayout: content.sectionLayout } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),

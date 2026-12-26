@@ -28,6 +28,7 @@ export type LivePreviewPayload = {
   musicStart?: number;
   effects: boolean;
   fxPreset?: string;
+  sectionLayout?: string[];
   revealStyle?: string;
   letter?: string;
   chapters?: Record<string, string>;
