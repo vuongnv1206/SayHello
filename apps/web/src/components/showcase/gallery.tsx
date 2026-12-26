@@ -2,7 +2,8 @@
 
 import { favoriteId, useDesignFavorites } from "../design-favorites";
 import { matchesTheme } from "@/lib/theme-search";
-import { useMemo, useState } from "react";
+import { readGallery, rememberGallery, restoreCard } from "./gallery-history";
+import { useEffect, useMemo, useState } from "react";
 import { useNames } from "./names-context";
 import { GalleryFilters } from "./gallery-filters";
 import { ThemeCard } from "./theme-card";
@@ -53,6 +54,53 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
     () => (showAll ? visible : visible.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)),
     [visible, showAll, safePage]
   );
+
+  useEffect(() => {
+    const saved = readGallery(themes);
+    if (!saved) return;
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const frame = requestAnimationFrame(() => {
+      setCollection(saved.collection);
+      setStyle(saved.style);
+      setTone(saved.tone);
+      setPage(saved.page);
+      setShowAll(saved.showAll);
+      setAnnounceMode(saved.announceMode);
+      setSavedOnly(saved.savedOnly);
+      setSearch(saved.search);
+      setSelectedVariants(saved.selectedVariants);
+      setPicked(saved.picked);
+      const position = saved.position;
+      if (!position) return;
+      requestAnimationFrame(() => {
+        if (!cancelled) restoreCard(position);
+        void document.fonts.ready.then(() => {
+          if (!cancelled) restoreCard(position);
+        });
+      });
+    });
+    const events = ["pointerdown", "wheel", "touchstart", "keydown"];
+    events.forEach(type => window.addEventListener(type, cancel, { passive: true }));
+    return () => {
+      cancel();
+      cancelAnimationFrame(frame);
+      events.forEach(type => window.removeEventListener(type, cancel));
+    };
+  }, [themes]);
+
+  useEffect(() => {
+    const save = () => rememberGallery({
+      collection, style, tone, page: safePage, showAll, announceMode, savedOnly, search, selectedVariants, picked,
+    });
+    const onVisibility = () => { if (document.hidden) save(); };
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [collection, style, tone, safePage, showAll, announceMode, savedOnly, search, selectedVariants, picked]);
 
   const resetFilters = () => {
     setSavedOnly(false);

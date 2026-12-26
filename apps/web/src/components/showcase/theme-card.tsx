@@ -33,7 +33,7 @@ export function ThemeCard({
   const selected = entry.variants.find(v => v.id === activeVariant);
 
   return (
-    <article className="flex flex-col items-center">
+    <article data-gallery-card={entry.id} className="flex flex-col items-center">
       <div className="w-full max-w-[248px] transition-transform duration-300 motion-reduce:transition-none sm:max-w-[276px] sm:hover:-translate-y-1.5">
         <Phone key={onTry ? "personal" : "demo"} onTry={onTry}
           id={entry.id}
