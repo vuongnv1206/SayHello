@@ -376,6 +376,8 @@ export type StudioSheetsProps = {
   setPlacements: (items: PhotoPlacement[]) => void;
   quickFields: ReadonlySet<string>;
   sheet: StudioSheetKey;
+  selectedEvent: number | null;
+  selectEvent: (index: number | null) => void;
   onClose: () => void;
   onOpenSheet?: (next: StudioSheetKey) => void;
   onGroom: (value: string) => void;
@@ -467,7 +469,7 @@ export function StudioSheets({
   quickFields,
   sections, onSelectSection,
   restoreRelease, reviewPayload, shareTextOnly, onShareTextOnly, calendarParts = [], sectionLayout = [], toggleSection, placements, setPlacements, coverFrame,
-  sheet,
+  sheet, selectedEvent, selectEvent,
   onClose,
   onOpenSheet,
   onGroom,
@@ -530,7 +532,6 @@ export function StudioSheets({
 }: StudioSheetsProps) {
   const auto = monogram(theme, groom, bride, order);
   const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
-  const [selectedEvent, selectEvent] = useState<number | null>(null);
   const host = defaultHost || (defaultVoice === "trang-trong" ? "families" : "couple");
   const copy = invitationCopy(voice && !wording.host ? { ...wording, host } : wording, voice || defaultVoice, host);
   const countdownIndex = events.findIndex(event => event.countdown);

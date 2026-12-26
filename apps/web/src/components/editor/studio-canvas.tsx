@@ -74,7 +74,7 @@ type StudioCanvasProps = {
   onDateCommit?: (iso: string) => void;
   studioRevision?: string;
   onPhotosUpdated?: () => void;
-  onOpenSheet: (sheet: EditorialKey | "monogram" | "events" | "photos" | "bank" | "music") => void;
+  onOpenSheet: (sheet: EditorialKey | "monogram" | "events" | "photos" | "bank" | "music", eventIndex?: number) => void;
   onOpenedChange?: (opened: boolean) => void;
   onUndoRequest?: () => void;
   onRedoRequest?: () => void;
@@ -650,6 +650,16 @@ function buildBridgeScript(
     var rawEl = ev.target && ev.target.closest ? ev.target : null;
     // Tương tác trực tiếp trên lưới lịch tháng: chỉ đổi ngày được chọn, không mở ô gõ số
     if(rawEl){
+      var eventCard = rawEl.closest("[data-ev]");
+      if(eventCard && !rawEl.closest("a,button,img,form,summary,[role=button],.sh-cal,.sh-cd,[data-sh=countdown]")){
+        var index = Number(eventCard.dataset.ev);
+        if(Number.isInteger(index) && index >= 0 && index !== cfg.hints.mainIndex){
+          ev.preventDefault(); ev.stopPropagation();
+          clearHover();
+          post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: index });
+          return;
+        }
+      }
       var stamp = rawEl.closest(".hy-stamp,.st-tag,.dx-monogram,.sap-cuoi,.sap-vai");
       var field = stamp && !stamp.closest(".sh-gate,button,a,form,[role=button]") ? "monogram" : editorialField(rawEl);
       if(field){
@@ -686,7 +696,7 @@ function buildBridgeScript(
       if(cdEl){
         ev.preventDefault(); ev.stopPropagation();
         clearHover();
-        if(cfg.hints.separateCountdown){ post({ type: "sh-studio:open-sheet", sheet: "events" }); return; }
+        if(cfg.hints.separateCountdown){ post({ type: "sh-studio:open-sheet", sheet: "events", countdown: true }); return; }
         var rawTarget = (cdEl.dataset.target || "").slice(0, 16) || cfg.hints.mainEventIso || "";
         post({ type: "sh-studio:pick-datetime", iso: rawTarget });
         return;
@@ -1600,7 +1610,12 @@ export function StudioCanvas({
         setDatePicker({ iso: startIso, initialIso: startIso });
       } else if (m.type === "sh-studio:open-sheet") {
         if (!readOnly && slot === activeSlotRef.current &&
-          (m.sheet === "monogram" || m.sheet === "bank" || m.sheet === "events" || isEditorialKey(m.sheet))) onOpenSheet(m.sheet);
+          (m.sheet === "monogram" || m.sheet === "bank" || m.sheet === "events" || isEditorialKey(m.sheet))) {
+          const { events, main } = payloadRef.current;
+          const index = m.countdown ? events.findIndex((e, i) => i !== main && e.countdown && e.date) : m.eventIndex;
+          if (index !== undefined && (!Number.isInteger(index) || !events[index])) return;
+          onOpenSheet(m.sheet, index);
+        }
       } else if (m.type === "sh-studio:couple-edit") {
         setCueDismissed(true);
         setCouplePop({

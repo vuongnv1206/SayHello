@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Chạm ngày giờ, địa điểm buổi phụ hoặc đếm ngược riêng để sửa đúng buổi. Kiểm tra Stitch và Hiyori B ở 320/390/1440 px trong `tests/studio-event-target.spec.mjs`.
+
 - Sửa chữ lồng trực tiếp trong phần nội dung thiệp. Kiểm tra thao tác chạm và nhấp tại 320/390/1440 px bằng `tests/studio-stamp.spec.mjs`, kiểm tra chữ tự động và lưu nháp bằng `tests/studio-monogram.spec.mjs`.
 
 - Thư viện hỗ trợ thử lại riêng bản xem ảnh gặp lỗi. `tests/gallery-photos.spec.mjs` mô phỏng lỗi 503 ở 320/390/430/1440 px và kiểm tra giữ khung so sánh còn lại ở 1440 px.

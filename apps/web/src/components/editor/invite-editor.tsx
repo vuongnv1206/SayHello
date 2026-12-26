@@ -31,6 +31,7 @@ export function InviteEditor({
   const s = useInviteDraft(catalog);
   const [confirming,confirmRelease] = useState(false);
   const { commitInlineField, commitCouple, undo, redo, canUndo, canRedo } = s;
+  const [selectedEvent, selectEvent] = useState<number | null>(null);
   const [sheet, setSheet] = useState<StudioSheetKey>(null);
   const [coverFrame, setCoverFrame] = useState<CoverFrame>();
   const [sections, setSections] = useState<SceneEntry[]>([]);
@@ -154,6 +155,7 @@ export function InviteEditor({
     if ((sheet === "publish" && quickFields.size > 0) || sheet === "quick" || sheet === "events" || sheet === "bank" || sheet === "music" || sheet === "photos") {
       bumpStructure();
     }
+    selectEvent(null);
     setSheet(null);
   }, [sheet, quickFields, bumpStructure]);
 
@@ -318,7 +320,7 @@ export function InviteEditor({
           onDateCommit={(iso) => s.patchDate(mainIndex, iso)}
           studioRevision={s.studioRevision}
           onPhotosUpdated={s.bumpPhotos}
-          onOpenSheet={(next) => setSheet(next)}
+          onOpenSheet={(next, index) => { selectEvent(index ?? null); setSheet(next); }}
           onOpenedChange={setOpened}
           onUndoRequest={handleUndoRequest}
           onRedoRequest={handleRedoRequest}
@@ -402,6 +404,8 @@ export function InviteEditor({
         placements={s.placements}
         setPlacements={s.setPlacements}
         sheet={sheet}
+        selectedEvent={selectedEvent}
+        selectEvent={selectEvent}
         quickFields={quickFields}
         onClose={handleCloseSheet}
         onOpenSheet={(next) => setSheet(next)}

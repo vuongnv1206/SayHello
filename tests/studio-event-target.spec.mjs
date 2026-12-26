@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch();
+try {
+  for (const [width,theme,selector] of [
+    [320,"stitch","#lich [data-ev='0'] time"],
+    [390,"hiyori-b",".hy-place[data-ev='0'] h3"],
+    [390,"stitch",".sh-cd"],
+    [1440,"stitch","#lich [data-ev='0'] time"],
+  ]) {
+    const page = await browser.newPage({viewport:{width,height:820},isMobile:width<768,hasTouch:width<768});
+    page.setDefaultTimeout(12000);
+    const events = ["Vu quy","Tân hôn"].map((title,i)=>({
+      title, date:"2030-05-1"+i+"T11:30", venue:"Nhà hàng "+i, address:"Hà Nội", lunar:"", countdown:i===0,
+    }));
+    await page.addInitScript(draft=>{
+      if(window===window.top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify(draft));
+    },{theme,main:1,events,groom:"Nam",bride:"Mai"});
+    await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau="+theme+"&mo=1");
+    const frame=page.frameLocator("iframe.pointer-events-auto");
+    const target=frame.locator("html.sh-open "+selector).first();
+    if(width<768) await target.tap(); else await target.click();
+    const title=page.getByPlaceholder("Tên buổi lễ");
+    await title.waitFor();
+    assert.equal(await title.inputValue(),"Vu quy");
+    await title.fill("Lễ nhà gái");
+    const button=name=>page.getByRole("button",{name,exact:true});
+    await button("Đóng").click();
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events[0].title==="Lễ nhà gái");
+    await button("Nội dung").click();
+    await title.waitFor();
+    assert.equal(await title.inputValue(),"Tân hôn");
+    await button("Đóng").click();
+    const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+    assert.equal(draft.main,1);
+    assert.deepEqual(draft.events.map(e=>e.date),events.map(e=>e.date));
+    console.log("PASS secondary event",theme,width);
+    await page.close();
+  }
+} finally { await browser.close(); }
