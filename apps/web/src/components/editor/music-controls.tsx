@@ -8,6 +8,7 @@ import type { MusicOptions } from "./types";
 type Props = {
   tracks: [string, string][];
   music: string;
+  defaultMusic: string;
   start: number;
   options?: MusicOptions;
   select: (track: string) => void;
@@ -27,7 +28,9 @@ const defaults = musicOptions(undefined);
 const time = (seconds: number) => Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
 
 export function MusicControls(props: Props) {
-  const { tracks, music, select } = props;
+  const { tracks, defaultMusic, select } = props;
+  const music = props.music || defaultMusic;
+  const inherited = tracks.find(([id]) => id === defaultMusic)?.[1];
   const [favorites, setFavorites] = useState(readFavorites);
   const [savedOnly, filter] = useState(false);
   const [volatile, warn] = useState(false);
@@ -51,9 +54,9 @@ export function MusicControls(props: Props) {
       </button>}
       <div className="flex items-center gap-2">
       <div className="min-w-0 flex-1">
-      <Select ariaLabel="Nhạc nền" size="sm" value={music} onChange={select}>
-        {savedOnly && chosen && !saved && <option value={music} disabled>{tracks.find(([id]) => id === music)?.[1]}</option>}
-        <option value="">Theo mẫu</option>
+      <Select ariaLabel="Nhạc nền" size="sm" value={props.music} onChange={select}>
+        {savedOnly && props.music && chosen && !saved && <option value={music} disabled>{tracks.find(([id]) => id === music)?.[1]}</option>}
+        <option value="">{inherited ? "Theo mẫu · " + inherited : "Theo mẫu · Không nhạc"}</option>
         {(savedOnly ? available : tracks).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         <option value="off">Không dùng nhạc</option>
       </Select>
@@ -62,12 +65,12 @@ export function MusicControls(props: Props) {
         className="size-11 shrink-0 rounded-full text-2xl hover:bg-[var(--studio-hover)]">{saved ? "♥" : "♡"}</button>}
       </div>
       {volatile && <p role="status" className="text-[13px]">Chưa lưu được yêu thích trên thiết bị này.</p>}
-      {chosen && <Track key={music} {...props} />}
+      {chosen && <Track key={music} {...props} music={music} inherited={!props.music} />}
     </div>
   );
 }
 
-function Track({ music, start, options = defaults, setStart, update }: Props) {
+function Track({ music, start, options = defaults, setStart, update, inherited }: Props & { inherited: boolean }) {
   const ref = useRef<HTMLAudioElement>(null);
   const [advanced, show] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -104,6 +107,7 @@ function Track({ music, start, options = defaults, setStart, update }: Props) {
       </div>
       {error && <p role="alert" className="text-sm text-danger">Chưa nghe được bản nhạc này. Hãy thử lại.</p>}
       {advanced && <div className="space-y-3 rounded-xl bg-[var(--studio-hover)] p-3 text-sm">
+        {inherited && <p className="text-[13px]">Chỉnh nhạc sẽ giữ bài này khi bạn đổi mẫu.</p>}
         {duration > 1 && <>
           <div>Bắt đầu · {time(Math.min(start,duration-1))}
             <RangeSlider ariaLabel="Bắt đầu" min={0} max={duration-1} value={Math.min(start,duration-1)} onChange={setStart} />

@@ -413,6 +413,7 @@ export function InviteEditor({
         onThanks={s.setThanks}
         voice={s.voice}
         music={s.music}
+        defaultMusic={s.defaultMusic}
         musicStart={s.musicStart}
         musicOptions={s.musicOptions}
         onMusicOptions={s.setMusicOptions}

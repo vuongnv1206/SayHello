@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Nhạc mặc định dùng `themeMusic` trong engine. Trường `musicTrack` của topic hoặc palette nhận mã thư viện, `off` để im lặng, bỏ trường để kế thừa. Chỉ gán nhạc đã xác minh quyền. Dữ liệu khách đã chọn hoặc tắt nhạc luôn ưu tiên. Đừng dùng chuỗi URL của khách làm mã nhạc.
+
 - Nhạc theo đoạn cần truyền cả musicStart và musicOptions qua sh-data. Studio và trang khách dùng chung bindPlayback. Chỉ dùng loop của trình duyệt khi phát cả bài. Với đoạn cắt, quay về đúng mốc đầu thay vì giây 0. Khi thử tua bằng WAV im lặng trong Playwright, trả HTTP 206 và Content-Range cho yêu cầu Range để trình duyệt tua đúng vị trí.
 
 - Gợi ý ảnh bìa trong Studio phải đối chiếu URL blob của ảnh chính theo đúng iframe đang dùng. A Good Day trên desktop có hai ảnh bằng nhau, ảnh phụ đứng trước trong DOM. Với object-fit cover, phần diện tích còn lại bằng tỉ lệ cạnh nhỏ hơn chia cho tỉ lệ cạnh lớn hơn giữa ảnh và khung. Chỉ gợi ý nếu ảnh hiện tại giữ dưới 70%, ảnh mới giữ ít nhất 65% và tăng ít nhất 20 điểm phần trăm. Không suy đoán nội dung bị mất sau mặt nạ trang trí.

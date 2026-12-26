@@ -1,4 +1,5 @@
 export type ThemeTopic = {
+  musicTrack?: string;
   id: string;
   name?: string;
   desc?: string;
@@ -23,6 +24,7 @@ type CardKindSpec = { texts: Readonly<Record<string, string>>; drop: readonly st
 export type ThemeCategory = "doc-ban" | "hien-dai";
 
 export type ThemeSpec = {
+  defaultTopic?: string;
   id: string;
   name: string;
   version: string;

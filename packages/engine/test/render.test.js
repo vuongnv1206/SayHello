@@ -210,3 +210,18 @@ test('icsUrl() dựng tệp lịch đúng giờ, thoát dấu phẩy và bỏ qu
   assert.ok(ics.includes('LOCATION:Nhà hàng A\\, Quận 1\\; TP'));
   assert.equal(icsUrl({ title: 'x', date: 'sai' }), '');
 });
+
+test('case music inherits the demo unless explicitly selected or disabled', () => {
+  const choices = { ...theme, defaultTopic:'morning', topics:[
+    { id:'morning', musicTrack:'binh-minh' }, { id:'quiet', musicTrack:'off' },
+    { id:'plain' }, { id:'bad', musicTrack:'https://example.org/track.mp3' }
+  ] };
+  const demo = { ...invite, music:'/assets/music/dao-buoc.mp3' };
+  const track = (topic, patch = {}) => renderDocument(choices,{...demo,...patch},{topic}).match(/<audio id="sh-audio" src="([^"]+)"/)?.[1];
+  assert.equal(track(''),'/assets/music/binh-minh.mp3');
+  assert.equal(track('plain'),demo.music);
+  assert.equal(track('bad'),demo.music);
+  assert.equal(track('quiet'),undefined);
+  assert.equal(track('morning',{musicSelected:true,music:''}),undefined);
+  assert.equal(track('quiet',{musicSelected:true}),demo.music);
+});

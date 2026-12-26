@@ -373,6 +373,7 @@ export type StudioSheetsProps = {
   onThanks: (value: string) => void;
   voice: string;
   music: string;
+  defaultMusic: string;
   musicStart: number;
   musicOptions?: MusicOptions;
   onMusicOptions: (value: MusicOptions) => void;
@@ -442,7 +443,7 @@ export function StudioSheets({
   defaultHost, defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
   voice,
   music,
-  musicStart, musicOptions, onMusicOptions,
+  defaultMusic, musicStart, musicOptions, onMusicOptions,
   tracks,
   onVoice,
   vows, onVows, onMusic,
@@ -777,7 +778,7 @@ export function StudioSheets({
               </div>
               <div>
                 <span className={studioLabel}>Nhạc nền</span>
-                <MusicControls tracks={tracks} music={music} start={musicStart} options={musicOptions}
+                <MusicControls defaultMusic={defaultMusic} tracks={tracks} music={music} start={musicStart} options={musicOptions}
                   select={onMusic} setStart={onMusicStart} update={onMusicOptions} />
               </div>
               <Toggle title="Hiệu ứng rơi và chạm" note="Tắt nếu muốn thiệp tĩnh hoàn toàn." checked={effects} onChange={onEffects} />

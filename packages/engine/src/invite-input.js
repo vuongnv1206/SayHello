@@ -1,4 +1,4 @@
-import { musicOptions } from './music.js';
+import { MUSIC_TRACKS, musicOptions } from './music.js';
 import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
 import { initialLetter } from './monogram.js';
@@ -19,9 +19,7 @@ export const BANKS = [
 ];
 export const MAX_EVENTS = 4;
 export const MAX_INVITATIONS = 5;
-// Nhạc nền đi kèm ứng dụng web (apps/web/public/assets/music/<id>.mp3)
-/** @type {[string, string][]} */
-export const MUSIC_TRACKS = [['binh-minh', 'Bình minh'], ['dao-buoc', 'Dạo bước'], ['hop-nhac', 'Hộp nhạc']];
+export { MUSIC_TRACKS } from "./music.js";
 // Tuỳ chọn hiệu ứng Animation tổng hợp cho thiệp
 /** @type {[string, string][]} */
 export const FX_PRESETS = [
@@ -254,7 +252,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.fxPreset ? { fxPreset: content.fxPreset } : {}),
     ...(content.sectionLayout ? { sectionLayout: content.sectionLayout } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
-    ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
+    ...(music ? { musicSelected: true, music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
     ...(content.musicOptions && music !== 'off' ? { musicOptions: musicOptions(content.musicOptions,content.musicStart) } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng

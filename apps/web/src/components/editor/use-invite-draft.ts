@@ -599,19 +599,21 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     [commitSnapshot]
   );
 
+  const themeChoice = themes.find(t => t.id === theme);
+  const defaultMusic = themeChoice?.topics.find(t => t.id === palette)?.music ?? themeChoice?.defaultMusic ?? "";
   const setMusic = useCallback(
     (v: string) => commitSnapshot((cur) => ({ ...cur, music: v, musicStart: 0, musicOptions: undefined }), { kind: "discrete" }),
     [commitSnapshot]
   );
 
   const setMusicOptions = useCallback(
-    (value: MusicOptions) => commitSnapshot(cur => ({ ...cur, musicOptions: readMusicOptions(value, cur.musicStart) }), { kind: "burst", key: "musicOptions" }),
-    [commitSnapshot]
+    (value: MusicOptions) => commitSnapshot(cur => ({ ...cur, music: cur.music || defaultMusic, musicOptions: readMusicOptions(value, cur.musicStart) }), { kind: "burst", key: "musicOptions" }),
+    [commitSnapshot, defaultMusic]
   );
 
   const setMusicStart = useCallback(
-    (v: number) => commitSnapshot((cur) => ({ ...cur, musicStart: v, musicOptions: readMusicOptions(cur.musicOptions, v) }), { kind: "burst", key: "musicStart" }),
-    [commitSnapshot]
+    (v: number) => commitSnapshot((cur) => ({ ...cur, music: cur.music || defaultMusic, musicStart: v, musicOptions: readMusicOptions(cur.musicOptions, v) }), { kind: "burst", key: "musicStart" }),
+    [commitSnapshot, defaultMusic]
   );
 
   const setEffects = useCallback(
@@ -812,11 +814,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
-    photoSlug: editing || undefined, photoRevision, guest: guest || undefined, accepting,
+    photoSlug: editing || undefined, photoRevision, defaultMusic, guest: guest || undefined, accepting,
     theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, defaultMusic, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -907,7 +909,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     }), { kind: "discrete" }),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     wording, setWording: (value: InviteDraftSnapshot["wording"]) => commitSnapshot(cur => ({ ...cur, wording: value }), { kind: "discrete" }),
-    families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
+    families, hasFamilies, patchFamily, voice, setVoice, music, defaultMusic, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,

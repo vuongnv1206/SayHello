@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.3 · `tests/studio-theme-music.spec.mjs` kiểm tra Phong Thư → Stitch → Mâm Quả ở 320/390/1440 trên Chromium, giữ bài đã chỉnh và tôn trọng tắt nhạc. Test engine dùng case giả lập có bài riêng, không nhạc, không khai báo và mã không hợp lệ. Git và metadata MP3 chưa cung cấp bằng chứng về quyền sử dụng ba tệp hiện có.
+
 - Đợt 5.3 · `tests/studio-music.spec.mjs` kiểm tra điều khiển nâng cao, yêu thích, lưu nháp và tắt nhạc trên Chromium 320/390/1440. Ở 390 px còn kiểm tra phát lặp đoạn 1–2 giây, tăng âm và dừng trên trang khách với tệp WAV im lặng thay cho nhạc thực tế. Chưa thử Safari iOS, Zalo hoặc loa thật.
 
 - Đợt 5.2 · `tests/studio-cover-fit.spec.mjs` kiểm tra A Good Day trên Chromium. Cùng bộ ảnh thử, khung 320/390 px gợi ý ảnh dọc, 1440 px gợi ý ảnh vuông. Kiểm tra đổi kích thước hai chiều, ghim, chấp nhận và tải lại. `tests/studio-cover-fit.test.mjs` kiểm tra ngưỡng và loại trừ ảnh có lựa chọn riêng. Chưa kiểm chứng mọi mẫu hay điện thoại thật.

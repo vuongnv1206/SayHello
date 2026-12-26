@@ -1,3 +1,23 @@
+// Nhạc nền đi kèm ứng dụng web (apps/web/public/assets/music/<id>.mp3)
+/** @type {[string, string][]} */
+export const MUSIC_TRACKS = [['binh-minh', 'Bình minh'], ['dao-buoc', 'Dạo bước'], ['hop-nhac', 'Hộp nhạc']];
+
+/** Resolve trusted theme metadata only. An empty override means a silent case.
+ * @param {unknown} fallback
+ * @param {unknown} [track]
+ */
+export function themeMusic(fallback, track) {
+  if (track === '' || track === 'off') return '';
+  if (MUSIC_TRACKS.some(([id]) => id === track)) return '/assets/music/' + track + '.mp3';
+  return typeof fallback === 'string' ? fallback : '';
+}
+
+/** @param {unknown} fallback @param {unknown} [track] */
+export function libraryTrack(fallback, track) {
+  const src = themeMusic(fallback, track);
+  return MUSIC_TRACKS.find(([id]) => src === '/assets/music/' + id + '.mp3')?.[0] || '';
+}
+
 /** @param {{end?:number,volume?:number,loop?:boolean,fade?:boolean}|undefined} value */
 export function musicOptions(value, start = 0) {
   const end = value?.end;

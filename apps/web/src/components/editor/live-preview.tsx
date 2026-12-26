@@ -28,6 +28,7 @@ export type LivePreviewPayload = {
   wording?: import("./types").Wording;
   voice: string;
   music: string;
+  defaultMusic?: string;
   musicStart?: number;
   musicOptions?: import("./types").MusicOptions;
   effects: boolean;

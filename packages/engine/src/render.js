@@ -1,3 +1,4 @@
+import { themeMusic } from "./music.js";
 import { arrangeScenes } from './section-layout.js';
 import { decorationsFor } from './decoration.js';
 // Dựng nguyên một trang thiệp thành chuỗi HTML (chạy trên máy chủ, hoặc lúc build cho thiệp mẫu).
@@ -75,7 +76,8 @@ export function renderDocument(theme, invite, opts = {}) {
   const activeVar = matchedTopic || matchedPal;
   const cleanVars = sanitizeVars(activeVar?.vars);
   const palStyle = Object.entries(cleanVars).map(([k, v]) => `${k}:${v}`).join(';');
-  const music = d.music ? (/^(https?:|\/)/.test(d.music) ? d.music : assetBase.replace(/\/?$/, '/') + d.music.replace(/^\.\//, '')) : '';
+  const source = themeMusic(d.music, d.musicSelected ? undefined : activeVar?.musicTrack);
+  const music = source ? (/^(https?:|\/)/.test(source) ? source : assetBase.replace(/\/?$/, '/') + source.replace(/^\.\//, '')) : '';
 
   const bo = s => kind && (theme[CARD_KINDS[kind].key].drop.includes(s.id) || s.provides.includes('rsvp') || s.provides.includes('gift'));
   const editing = invite.studioEditor === true;

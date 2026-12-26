@@ -12,11 +12,12 @@ export type ThemeChoice = {
   poster: string;
   hasAnnounce?: boolean;
   defaultVoice?: string;
+  defaultMusic?: string;
   hasCountdown?: boolean;
   calendarParts?: string[];
   category?: ThemeCategory;
   styles?: WeddingStyle[];
-  topics: { host?: string; id: string; name: string; swatch: string[] }[];
+  topics: { music?: string; host?: string; id: string; name: string; swatch: string[] }[];
 };
 
 export type Milestone = { time: string; label: string };
