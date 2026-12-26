@@ -22,6 +22,8 @@ try {
     const check = async () => {
       await page.getByText(/^Trùng ảnh /).first().waitFor();
       await page.getByText(/^Gần giống ảnh /).first().waitFor();
+      await page.getByAltText("Ảnh nháp 2").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('img[alt^="Ảnh nháp"][src]').length === 4);
       const colors = await page.locator('img[alt^="Ảnh nháp"]').evaluateAll(imgs => Promise.all(imgs.map(async img => {
         await img.decode();
         const ctx = document.createElement("canvas").getContext("2d");

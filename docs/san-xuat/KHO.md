@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Đặt hàng đợi ảnh nháp ngoài vòng đời bảng Ảnh. Khi mở lại, đăng ký nhận nhóm ảnh trước khi đọc IndexedDB, gộp theo ID để tránh mất hoặc trùng ảnh giữa hai thao tác. Chỉ gắn src cho ảnh thu nhỏ quanh vùng nhìn thấy, giữ kích thước khung ổn định để tránh nhảy khi cuộn. Phân biệt số nguồn thumbnail với bộ nhớ của toàn bộ thiệp.
+
 - Lưu vùng căn theo phần trăm khoảng có thể kéo ở mỗi trục. Dùng cùng dữ liệu cho transform-origin trong hộp căn và tọa độ cắt trên canvas. Dựng lại từ bản chưa cắt, dùng chung kết quả cho thumbnail, Studio, thử mẫu và tải lên. Nếu đổi vùng sau một lần lưu lỗi, cấp mã tải lên mới và chỉ gỡ các bản cũ có mã thuộc chính nháp đó.
 
 - Ảnh nháp mới chỉ lưu thêm File gốc vào cùng bản ghi IndexedDB khi nén tạo tệp khác. Chỉ dùng blob đã xử lý cho thiệp và gửi máy chủ. Đừng gắn nhãn bản gốc cho dữ liệu cũ thiếu dấu preserved. Khi kiểm tra chuyển PNG sang WebP, đo alpha ở vùng trống và so từng byte bản tải về sau khi tải lại trang.

@@ -31,7 +31,8 @@ try {
     await page.reload();
     await click("Ảnh");
     const thumbs = page.locator('img[alt^="Ảnh nháp"]');
-    await thumbs.nth(1).waitFor();
+    await thumbs.nth(1).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelectorAll('img[alt^="Ảnh nháp"][src]').length === 2);
     assert.deepEqual(await thumbs.evaluateAll(images => Promise.all(images.map(async image => {
       await image.decode();
       const ctx = document.createElement("canvas").getContext("2d");

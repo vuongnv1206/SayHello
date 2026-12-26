@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DropdownMenu } from "radix-ui";
 import { swapDraftPhotos, arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
@@ -12,10 +12,10 @@ import { AlbumManager } from "./album-manager";
 import {
   deleteDraftPhoto, downloadDraftOriginal,
   listDraftPhotos,
-  putDraftPhoto,
+  type DraftPhotoRecord,
   type DraftPhotoItem,
 } from "./draft-photos";
-import { prepareDraftImage } from "./image-tools";
+import { dismissFailures, importPhotos, importState, subscribeImport, subscribePhotos } from "./draft-import";
 import { PhotoSlotCard } from "./photo-slot-card";
 import { usePhotoUpload, type Chapters, type CropMode } from "./use-photo-upload";
 
@@ -33,25 +33,39 @@ type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: Ph
 type LibraryItem = DraftPhotoItem & PhotoPlacement & { blob: Blob };
 
 function PreviewImage({ item, index }: { item: LibraryItem; index: number }) {
-  const [preview, setPreview] = useState("");
+  const target = useRef<HTMLImageElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!target.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: "240px" });
+    observer.observe(target.current);
+    return () => observer.disconnect();
+  }, []);
+  const visible = near || typeof IntersectionObserver === "undefined";
+  const [preview, setPreview] = useState<{ url: string; frame: PhotoPlacement["frame"] }>();
   const { id, blob, frame } = item;
   useEffect(() => {
-    if (!frame) return;
+    if (!visible || !frame) return;
     let active = true;
     let url = "";
     framedBlob({ id, blob, frame }).then(result => {
       if (active) {
         url = URL.createObjectURL(result);
-        setPreview(url);
+        setPreview({ url, frame });
       }
-    }).catch(() => { if (active) setPreview(""); });
+    }).catch(() => { if (active) setPreview(undefined); });
     return () => {
       active = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [id, blob, frame]);
+  }, [id, blob, frame, visible]);
   // eslint-disable-next-line @next/next/no-img-element -- local draft
-  return <img src={(frame && preview) || item.url} alt={`Ảnh nháp ${index + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />;
+  return <img ref={target} decoding="async" src={visible ? (frame && preview?.frame === frame && preview.url) || item.url : undefined} alt={`Ảnh nháp ${index + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />;
+}
+
+function ImportProgress() {
+  const { status } = useSyncExternalStore(subscribeImport, importState);
+  return status || "+ Kéo thả hoặc chọn ảnh cưới";
 }
 
 function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
@@ -72,79 +86,43 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
     }
     return "";
   });
-  const [failed, setFailed] = useState<{ file: File; message: string }[]>([]);
-  const importing = useRef(false);
+  const busy = useSyncExternalStore(subscribeImport, () => !!importState().status);
+  const failed = useSyncExternalStore(subscribeImport, () => importState().failed);
   const addedUrls = useRef(new Set<string>());
   const [dragging, setDragging] = useState(false);
-  const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    const added = addedUrls.current;
-    const urls: string[] = [];
-    listDraftPhotos(true).then((records) => {
+    const urls = addedUrls.current;
+    const seen = new Set<string>();
+    function append(records: DraftPhotoRecord[]) {
       if (!active) return;
-      const mapped = records.map((r) => {
+      const mapped: LibraryItem[] = [];
+      for (const r of records) {
+        if (seen.has(r.id)) continue;
+        seen.add(r.id);
         const url = URL.createObjectURL(r.blob);
-        urls.push(url);
-        return { blob: r.blob, preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
-      });
-      setItems(mapped);
-    }).catch(() => {
+        urls.add(url);
+        mapped.push({ blob: r.blob, preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size });
+      }
+      if (mapped.length) setItems(prev => [...prev, ...mapped].sort((a,b) => a.order - b.order || a.createdAt - b.createdAt));
+    }
+    const unsubscribe = subscribePhotos(append);
+    listDraftPhotos(true).then(append).catch(() => {
       if (active) setError("Chưa đọc được ảnh nháp. Kiểm tra quyền lưu trên trình duyệt.");
     });
     return () => {
       active = false;
-      urls.forEach((u) => URL.revokeObjectURL(u));
-      added.forEach((url) => URL.revokeObjectURL(url));
-      added.clear();
+      unsubscribe();
+      urls.forEach(url => URL.revokeObjectURL(url));
+      urls.clear();
     };
   }, []);
 
-  async function addFiles(files: File[]) {
-    if (importing.current) return;
-    importing.current = true;
+  function addFiles(files: File[]) {
     setError("");
-    setFailed([]);
-    const added: LibraryItem[] = [];
-    const nextOrder = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1;
-    for (const [i, raw] of files.entries()) {
-      setStatus(`Đang thêm ảnh ${i + 1}/${files.length}…`);
-      let prepared;
-      try {
-        prepared = await prepareDraftImage(raw);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "Không đọc được ảnh.";
-        setFailed(prev => [...prev, { file: raw, message }]);
-        continue;
-      }
-      try {
-        const { file: compressed, analysis } = prepared;
-        const id = `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-        const createdAt = Date.now();
-        const order = nextOrder + added.length;
-        const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
-        const rec = { ...analysis, preserved: true as const, original: raw === compressed ? undefined : raw, id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
-        await putDraftPhoto(rec);
-        const url = URL.createObjectURL(compressed);
-        addedUrls.current.add(url);
-        const item = { blob: compressed, ...analysis, preserved: true as const, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
-        added.push(item);
-        if (added.length === 1) {
-          setItems(prev => [...prev, item]);
-          onChange();
-        }
-      } catch {
-        setFailed(prev => [...prev, { file: raw, message: "Chưa lưu được ảnh. Kiểm tra bộ nhớ." }]);
-      }
-    }
-    if (added.length > 1) {
-      setItems((prev) => [...prev, ...added.slice(1)]);
-      onChange();
-    }
-    importing.current = false;
-    setStatus("");
+    importPhotos(files, onChange);
   }
 
   function changePlacement(id: string, patch: Partial<PhotoPlacement>) {
@@ -177,7 +155,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         <input
           type="file"
           multiple
-          disabled={!!status}
+          disabled={busy}
           accept="image/jpeg,image/png,image/webp"
           className="sr-only"
           aria-label="Tải ảnh cưới nháp"
@@ -187,13 +165,13 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
             if (files.length) void addFiles(files);
           }}
         />
-        <span className="text-[15px] font-semibold text-ink">{status || "+ Kéo thả hoặc chọn ảnh cưới"}</span>
+        <span className="text-[15px] font-semibold text-ink"><ImportProgress /></span>
         <span className="mt-1 text-[13px] text-ink-muted">Giữ ảnh gốc trên thiết bị đến khi lưu thiệp. Chỉ tải bản dùng cho thiệp lên máy chủ.</span>
       </label>
 
       {error && <p role="alert" className="mt-2.5 text-[13px] text-danger">{error}</p>}
 
-      {failed.length > 0 && !status && (
+      {failed.length > 0 && !busy && (
         <div role="alert" className="mt-3 text-[13px]">
           <ul className="max-h-32 overflow-auto text-danger">
             {failed.map(({ file, message }, index) => (
@@ -203,7 +181,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
           <button type="button" className="min-h-11 font-semibold text-ink underline" onClick={() => void addFiles(failed.map(entry => entry.file))}>
             Thử lại ảnh lỗi
           </button>
-          <button type="button" className="ml-4 min-h-11 text-ink-muted" onClick={() => setFailed([])}>Bỏ qua</button>
+          <button type="button" className="ml-4 min-h-11 text-ink-muted" onClick={dismissFailures}>Bỏ qua</button>
         </div>
       )}
       {editing && <FrameDialog url={editing.url} initial={editing.frame} close={() => editFrame("")} apply={frame => {

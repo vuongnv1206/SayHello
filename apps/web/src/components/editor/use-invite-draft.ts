@@ -17,6 +17,7 @@ import {
   duplicateDraftEvent, MAX_DRAFT_EVENTS,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
+import { cancelImport, finishImport } from "./photos/draft-import";
 import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
 import type { InlineFieldKey } from "./studio-types";
@@ -741,7 +742,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const clearDraft = useCallback(() => {
     stopLocalSave.current();
     setLocalSave("idle");
-    void clearDraftPhotos();
+    void cancelImport().then(clearDraftPhotos);
     try {
       window.localStorage.removeItem(DRAFT_KEY);
       window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
@@ -818,6 +819,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     try {
       if (!navigator.onLine) throw new Error("Đang mất kết nối. Kết nối lại rồi thử lưu tiếp.");
       if (editing) await flushPhotos.current?.();
+      if (!editing && !clonedFrom) await finishImport(setSaveProgress);
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
         slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
