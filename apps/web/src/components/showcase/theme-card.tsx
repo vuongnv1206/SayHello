@@ -12,6 +12,7 @@ export function ThemeCard({
   announceMode,
   isPicked,
   activeVariant,
+  onTry,
   savedOnly,
   onTogglePick,
   onSelectVariant,
@@ -22,6 +23,7 @@ export function ThemeCard({
   announceMode: boolean;
   isPicked: boolean;
   activeVariant: string;
+  onTry?: () => void;
   savedOnly: boolean;
   onTogglePick: () => void;
   onSelectVariant: (variantId: string) => void;
@@ -33,7 +35,7 @@ export function ThemeCard({
   return (
     <article className="flex flex-col items-center">
       <div className="w-full max-w-[248px] transition-transform duration-300 motion-reduce:transition-none sm:max-w-[276px] sm:hover:-translate-y-1.5">
-        <Phone
+        <Phone key={onTry ? "personal" : "demo"} onTry={onTry}
           id={entry.id}
           name={entry.name}
           poster={entry.poster}
@@ -100,12 +102,12 @@ export function ThemeCard({
           >
             Dùng mẫu này
           </a>
-          <a
+          {onTry ? <button type="button" onClick={onTry} className="min-h-11 cursor-pointer text-[14px] underline">Thử ảnh</button> : <a
             href={demoHref}
             className="inline-flex min-h-[44px] items-center justify-center border-b border-ink/40 px-1 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {announceMode && entry.hasAnnounce ? "Xem báo hỷ" : "Xem mẫu"}
-          </a>
+          </a>}
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-soft">

@@ -13,6 +13,7 @@ export function Phone({
   className = "",
   compact = false,
   announce = false,
+  onTry,
   variant = "",
 }: {
   id: string;
@@ -21,6 +22,7 @@ export function Phone({
   className?: string;
   compact?: boolean;
   announce?: boolean;
+  onTry?: () => void;
   variant?: string;
 }) {
   const { names, activeGuest } = useNames();
@@ -57,7 +59,7 @@ export function Phone({
           ) : (
             <button
               type="button"
-              onClick={() => setLive(targetUrl)}
+              onClick={onTry || (() => setLive(targetUrl))}
               className="group absolute inset-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +96,7 @@ export function Phone({
       ) : (
         !compact && (
           <p className="mt-2.5 text-center text-[13px] text-ink-soft">
-            Chạm màn hình để mở thử gửi «{activeGuest}»
+            {onTry ? "Chạm để thử với ảnh của tôi" : `Chạm màn hình để mở thử gửi «${activeGuest}»`}
           </p>
         )
       )}

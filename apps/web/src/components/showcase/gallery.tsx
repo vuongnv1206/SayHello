@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useNames } from "./names-context";
 import { GalleryFilters } from "./gallery-filters";
 import { ThemeCard } from "./theme-card";
+import { GalleryPhotos, type PhotoTrial } from "./gallery-photos";
 import { CompareDialog, type Comparison, comparisonName } from "./compare-dialog";
 import type { ColorTone, GalleryItem, WeddingStyle } from "./gallery-types";
 
@@ -23,6 +24,8 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [announceMode, setAnnounceMode] = useState(false);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Comparison[]>([]);
+  const [photos, setPhotos] = useState<PhotoTrial | null>(null);
+  const [trial, setTrial] = useState<Comparison | null>(null);
   const [comparing, setComparing] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
@@ -95,6 +98,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         onAnnounceMode={setAnnounceMode}
       />
 
+      <GalleryPhotos photos={photos} change={setPhotos} />
       {(savedThemes.length > 0 || savedOnly) && (
         <button type="button" aria-pressed={savedOnly}
           onClick={() => { setSavedOnly(!savedOnly); setPage(1); }}
@@ -139,6 +143,10 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             activeGuest={activeGuest}
             announceMode={announceMode}
             isPicked={picked.some(x => x.key === favoriteId(entry.id, activeVariants[entry.id] || ""))}
+            onTry={photos?.length ? () => {
+              const variant = activeVariants[entry.id] || "";
+              setTrial({ key: favoriteId(entry.id, variant), item: entry, variant });
+            } : undefined}
             savedOnly={savedOnly}
             activeVariant={activeVariants[entry.id] || ""}
             onTogglePick={() => {
@@ -211,8 +219,13 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         </div>
       )}
 
+      {trial && (
+        <CompareDialog pair={[trial]} photos={photos} announce={announceMode} names={names}
+          activeGuest={activeGuest} onClose={() => setTrial(null)} />
+      )}
       {comparing && comparePair && (
         <CompareDialog
+          photos={photos}
           pair={comparePair}
           announce={announceMode}
           names={names}

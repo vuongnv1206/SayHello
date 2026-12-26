@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { usePhotoTrial, type PhotoTrial } from "./gallery-photos";
 import { FavoriteHeart } from "../design-favorites";
 import { previewUrl, type TryNamesState } from "./names-context";
 import { buildCreateHref, saveHandoff, type GalleryItem } from "./gallery-types";
@@ -44,14 +45,15 @@ function locate(frame: HTMLIFrameElement, part: Part) {
 
 const pill = "min-h-11 shrink-0 cursor-pointer rounded-full px-3 text-[14px] text-ink-muted hover:bg-subtle aria-pressed:bg-accent-soft aria-pressed:text-accent";
 
-function ComparisonPanel({ design, url, part, active, jump, names, guest }: {
-  design: Comparison; url: string; part: Part; active: boolean; jump: number; names: TryNamesState; guest: string;
+function ComparisonPanel({ photos, announce, design, url, part, active, jump, names, guest }: {
+  photos: PhotoTrial | null; announce: boolean; design: Comparison; url: string; part: Part; active: boolean; jump: number; names: TryNamesState; guest: string;
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(0);
   const [missing, setMissing] = useState(false);
   const { item, variant } = design;
   const label = comparisonName(design);
+  const { html, error } = usePhotoTrial(photos, item.id, variant, names, announce);
   useEffect(() => {
     const frame = ref.current;
     if (!frame || !loaded || part === "cover") return;
@@ -82,14 +84,20 @@ function ComparisonPanel({ design, url, part, active, jump, names, guest }: {
         <FavoriteHeart theme={item.id} variant={variant} name={label} />
       </div>
       <div className="relative w-full max-w-[390px] overflow-hidden rounded-xl border border-line bg-subtle">
-        <iframe ref={ref} title={label} src={url} allow="autoplay 'none'"
+        {photos?.length && !html ? <p role="status" className="grid h-[59dvh] place-items-center p-4 text-center">
+          {error || "Đang thử ảnh của bạn…"}
+        </p> : <iframe ref={ref} title={label} srcDoc={html || undefined} src={html ? undefined : url} allow="autoplay 'none'"
           className="block h-[min(59dvh,740px)] w-full border-0 md:h-[min(62dvh,740px)]"
           onLoad={e => {
             const doc = e.currentTarget.contentDocument;
+            if (html && guest) {
+              doc?.querySelectorAll("[data-guest]").forEach(node => { node.textContent = guest; });
+              doc?.querySelectorAll<HTMLInputElement>("[data-guest-value]").forEach(input => { input.value = guest; });
+            }
             doc?.querySelectorAll("audio,video").forEach(media => { (media as HTMLMediaElement).muted = true; });
             doc?.querySelector("[data-sh=music]")?.remove();
             setLoaded(n => n + 1);
-          }} />
+          }} />}
         {missing && part !== "cover" && <p role="status" className="absolute inset-0 grid place-items-center bg-subtle p-6 text-center text-base">
           Mẫu này không có phần {parts.find(p => p[0] === part)?.[1]} riêng.
         </p>}
@@ -98,15 +106,15 @@ function ComparisonPanel({ design, url, part, active, jump, names, guest }: {
         <a href={buildCreateHref(item.id, names, variant, guest) + (variant ? "" : "&mau-sac=")}
           onClick={() => saveHandoff(item.id, names, variant, guest)}
           className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-accent-ink">Dùng mẫu này</a>
-        <a href={url} className="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">Xem đầy đủ</a>
+        <a href={url} className="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">{html ? "Xem mẫu gốc" : "Xem đầy đủ"}</a>
         <span className="md:hidden"><FavoriteHeart theme={item.id} variant={variant} name={label} /></span>
       </div>
     </section>
   );
 }
 
-export function CompareDialog({ pair, announce, names, activeGuest, onClose }: {
-  pair: [Comparison, Comparison]; announce: boolean; names: TryNamesState; activeGuest: string; onClose: () => void;
+export function CompareDialog({ photos, pair, announce, names, activeGuest, onClose }: {
+  photos: PhotoTrial | null; pair: [Comparison] | [Comparison, Comparison]; announce: boolean; names: TryNamesState; activeGuest: string; onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [part, setPart] = useState<Part>("cover");
@@ -119,7 +127,7 @@ export function CompareDialog({ pair, announce, names, activeGuest, onClose }: {
     <dialog ref={ref} onClose={onClose} aria-labelledby="h-so-sanh"
       className="m-auto max-h-[96dvh] w-[min(98vw,864px)] overflow-y-auto rounded-2xl border border-line bg-elevated p-2 text-ink shadow-2xl backdrop:bg-black/70 md:p-5">
       <div className="flex items-center justify-between px-2">
-        <h2 id="h-so-sanh" className="text-lg font-semibold">So sánh trực tiếp</h2>
+        <h2 id="h-so-sanh" className="text-lg font-semibold">{pair.length === 1 ? comparisonName(pair[0]) : "So sánh trực tiếp"}</h2>
         <button type="button" onClick={() => ref.current?.close()} className={pill}>Đóng</button>
       </div>
       <div role="group" aria-label="Phần thiệp" className="flex gap-1 overflow-x-auto pb-1">
@@ -130,15 +138,15 @@ export function CompareDialog({ pair, announce, names, activeGuest, onClose }: {
             setPart(key);
           }}>{label}</button>)}
       </div>
-      <div className="mb-2 grid grid-cols-2 gap-1 md:hidden">
+      {pair.length > 1 && <div className="mb-2 grid grid-cols-2 gap-1 md:hidden">
         {pair.map((design, i) => <button key={design.key} type="button" aria-pressed={side === i}
           className={pill + " rounded-lg px-1 text-[13px]"} onClick={() => setSide(i)}>
           {i ? "B" : "A"} · {comparisonName(design)}
         </button>)}
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
+      </div>}
+      <div className={pair.length > 1 ? "grid grid-cols-1 md:grid-cols-2 md:gap-5" : "mx-auto max-w-[390px]"}>
         {pair.map((design, i) => (
-          <ComparisonPanel key={design.key + replay} design={design} active={!mobile || side === i} part={part} jump={jump}
+          <ComparisonPanel photos={photos} announce={announce && design.item.hasAnnounce} key={design.key + replay} design={design} active={!mobile || side === i} part={part} jump={jump}
             names={names} guest={activeGuest}
             url={previewUrl(design.item.id, names, announce && design.item.hasAnnounce, design.variant, activeGuest)} />
         ))}

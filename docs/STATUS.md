@@ -22,6 +22,8 @@ Xem thử khi đủ trường bắt buộc dùng dữ liệu đã kiểm tra, kh
 
 Đợt 3 đã có mục lục và lưới tổng quan trong Nội dung. Chạm phần để mở đúng vị trí, chạm bìa để xem lại. `tests/studio-scene-index.spec.mjs` đối chiếu thứ tự, mục trùng tên và điều hướng album trên Phong Thư, Hiyori B và Stitch. Các phần dùng ảnh đại diện khi có, còn lại dùng số thứ tự hoặc tiêu đề. Đã mở ẩn, hiện lại và đổi chỗ có chọn lọc trên ba mẫu thử. Các mẫu khác giữ nguyên thứ tự. Nút ẩn các phần chưa dùng đã có trên ba mẫu thử, tự hiện lại khi đủ dữ liệu cá nhân. Mục Thêm hỗ trợ chuyện đôi mình, lịch trình, lưu ý và lời nhắn trên 28 mẫu, kèm gợi ý trang phục trên 20 mẫu có hiển thị. Xem phạm vi tùy chỉnh tại [đợt 3](STUDIO.md#đợt-3--thiết-kế-theo-case-và-quản-lý-nội-dung).
 
+Thư viện lưu yêu thích theo biến thể, so sánh theo phần và dùng được ảnh nháp khi khách bật **Thử với ảnh của tôi**. Thẻ trên lưới vẫn dùng ảnh đại diện gốc. Xem [đợt 3](STUDIO.md#đợt-3--thiết-kế-theo-case-và-quản-lý-nội-dung).
+
 ### Rà 28 mẫu
 
 Đã rà riêng [M16 từ phong bì đến P.S.](../packages/themes/korean/README.md) với case 7. Cập nhật nhịp chuyện, ảnh hiện theo đường cắt, cửa sổ giữ mở, lịch, vải, nét cào, phiếu hồi âm và dấu sáp. Chờ chủ dự án xem lại trên web và điện thoại.

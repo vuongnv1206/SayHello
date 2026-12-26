@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch();
+const origin = process.env.WEB_URL || "http://localhost:3000";
+try {
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 840 }, isMobile: width < 768, hasTouch: width < 768 });
+    page.setDefaultTimeout(20000);
+    const button = (name, root = page) => root.getByRole("button", { name, exact: true });
+    const search = page.getByLabel("Tìm mẫu thiệp", { exact: true });
+    const requests = [];
+    page.on("request", r => { if (r.method() === "POST") requests.push(r); });
+    await page.goto(origin + "/#mau", { waitUntil: "domcontentloaded" });
+    await search.fill("Hiyori B");
+    const card = page.locator("article").filter({ has: page.getByRole("heading", { name: "Hiyori B", exact: true }) });
+    await button("Thử với ảnh của tôi").click();
+    await page.getByLabel("Chọn ảnh thử thiệp").setInputFiles({
+      name: "broken.png", mimeType: "image/png", buffer: Buffer.from("broken"),
+    });
+    await page.getByRole("alert").filter({hasText:"JPEG"}).waitFor();
+    const data = await page.evaluate(() => {
+      const canvas = document.createElement("canvas");
+      canvas.getContext("2d").fillRect(0, 0, 100, 100);
+      return canvas.toDataURL().split(",")[1];
+    });
+    await page.getByLabel("Chọn ảnh thử thiệp").setInputFiles(Array.from({ length: 8 }, (_, i) => ({
+      name: "local-test-" + i + ".png", mimeType: "image/png", buffer: Buffer.from(data, "base64"),
+    })));
+    await button("Thử ảnh", card).waitFor();
+    assert.equal(requests.filter(r => r.url().includes("xem-thu")).length, 0);
+    await button("Xanh xô thơm", card).click();
+    await button("Thử ảnh", card).click();
+    const dialog = page.getByRole("dialog");
+    const ready = async n => page.waitForFunction(n => {
+      const frames = [...document.querySelectorAll("dialog[open] iframe")];
+      return frames.length === n && frames.every(f => {
+        const doc = f.contentDocument;
+        return doc?.documentElement?.classList.contains("sh-ready") &&
+          [...doc.images].some(img => img.src.startsWith("blob:") && img.naturalWidth > 0);
+      });
+    }, n);
+    await ready(1);
+    assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    const link = dialog.getByRole("link", { name: "Dùng mẫu này" });
+    assert.match(await link.getAttribute("href"), /mau-sac=sage/);
+    await button("Đóng", dialog).click();
+    await button("+ So sánh", card).click();
+    await button("Lam khói", card).click();
+    await button("+ So sánh", card).click();
+    await button("So sánh ngay").click();
+    await ready(2);
+    await button("Album", dialog).click();
+    await page.waitForFunction(() => [...document.querySelectorAll("dialog[open] iframe")].every(f =>
+      f.contentDocument.querySelector('#album img[src^="blob:"]')));
+    await button("Đóng", dialog).click();
+    await button("Trở về mẫu gốc").click();
+    await card.getByRole("link", { name: "Xem mẫu", exact:true }).waitFor();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await button("Thử với ảnh của tôi").click();
+    await search.fill("Hiyori B");
+    await button("Thử ảnh", card).click();
+    await ready(1);
+    await link.click();
+    await page.locator("iframe.pointer-events-auto").contentFrame().locator('img[src^="blob:"]').first().waitFor({state: "attached"});
+    for (const r of requests) {
+      assert.ok(!r.url().includes("/anh/"));
+      assert.doesNotMatch(r.postData() || "", /local-test-|data:image|blob:|multipart\/form-data/);
+    }
+    console.log("PASS", width, "gallery photos, compare, restore, handoff");
+    await page.close();
+  }
+} finally { await browser.close(); }
