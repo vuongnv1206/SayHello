@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [2.2](STUDIO.md) · Phát hiện nháp tạo mới đã đổi ở tab khác khi lưu và gửi. Giữ bản xung đột trong tab, cho chọn bản cần giữ. Tệp gốc dùng chung.
+
 - [2.4](STUDIO.md) · Khi dựng thiệp lỗi trong lúc sửa cùng mẫu, Studio giữ bản xem gần nhất, hiển thị lỗi và cho thử lại. API bỏ cơ chế trả về toàn bộ dữ liệu mẫu khi thông tin không hợp lệ.
 
 - [2.4](STUDIO.md) · Bỏ tài khoản mẫu ngay khi nhập thông tin mừng cưới. Đã kiểm tra 64 mã mẫu, thử nhập QR tổng hợp và chuyển Stitch → Tin Hỷ → Stitch trên Chromium 320, 390 và 1440 px.

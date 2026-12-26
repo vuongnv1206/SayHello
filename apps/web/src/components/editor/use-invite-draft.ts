@@ -1,5 +1,6 @@
 "use client";
 
+import { openLocalDraft } from "./local-draft";
 import { openEditDraft, clearLocalHistory, readLocalHistory, saveLocalHistory } from "./edit-draft";
 import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -29,7 +30,7 @@ import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteD
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
 import type { InlineFieldKey } from "./studio-types";
 import {
-  blankEvent, blankFamilies, choiceForDraft, DRAFT_KEY, SIDES, slugOf, WHO,
+  blankEvent, blankFamilies, choiceForDraft, SIDES, slugOf, WHO,
   type AccountForm, type EventForm, type Family, type Stored, type ThemeChoice,
 } from "./types";
 
@@ -204,6 +205,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [draftRestored, setDraftRestored] = useState(false);
   const [localSave, setLocalSave] = useState<"idle" | "saving" | "saved" | "failed" | "tab">("idle");
   const flushPending = useRef<() => void>(() => {});
+  const deviceDraft = useRef<ReturnType<typeof openLocalDraft> | null>(null);
+  const resolveDraft = useRef<(replace: boolean) => void>(() => {});
   const hasWrittenDraft = useRef(false);
   useEffect(() => () => flushPending.current(), []);
   const stopLocalSave = useRef<() => void>(() => {});
@@ -377,7 +380,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     let historyId: unknown;
 
     try {
-      const rawDraft = window.localStorage.getItem(DRAFT_KEY);
+      deviceDraft.current = openLocalDraft();
+      const rawDraft = deviceDraft.current.initial;
       if (rawDraft) {
         const d = JSON.parse(rawDraft);
         if (d && typeof d === "object") {
@@ -498,8 +502,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       !hasWrittenDraft.current && !canUndo && !photoRevision) return;
     let pending = true;
     const indicator = window.setTimeout(() => setLocalSave("saving"), 0);
-    function save() {
-      if (!pending) return;
+    function save() { persist(false); }
+    function persist(replace: boolean) {
+      if (!pending && !replace) return;
       clearTimeout(indicator);
       try {
         if (editing && editDraft.current) {
@@ -511,11 +516,16 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           return;
         }
         const historyId = crypto.getRandomValues(new Uint32Array(4)).join("-");
-        window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, historyId }));
+        if (!deviceDraft.current) {
+          const recovered = openLocalDraft();
+          if (recovered.initial) throw new Error("Chưa đọc được nháp cũ");
+          deviceDraft.current = recovered;
+        }
+        const result = deviceDraft.current.write(JSON.stringify({ ...localDraft, historyId }), replace);
         saveLocalHistory(historyId, snapshotRef.current, historyRef.current.at(-1), futureRef.current.at(-1));
         hasWrittenDraft.current = true;
         pending = false;
-        setLocalSave("saved");
+        setLocalSave(result);
       } catch {
         setLocalSave("failed");
         return;
@@ -540,6 +550,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       document.removeEventListener("visibilitychange", onHide);
     };
     flushPending.current = save;
+    resolveDraft.current = replace => {
+      pending = true;
+      persist(replace);
+    };
     stopLocalSave.current = () => { pending = false; stop(); };
     return stop;
   }, [ready, editing, clonedFrom, localDraft, draftRestored, hasPresetTheme, theme, vows, groom, bride, city, events, palette, placements, savedDesigns, canUndo, photoRevision]);
@@ -844,12 +858,12 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const clearDraft = useCallback(() => {
+    if (!deviceDraft.current?.clear()) return;
     stopLocalSave.current();
     setLocalSave("idle");
     releaseAudio();
     void cancelImport().then(clearDraftPhotos);
     try {
-      window.localStorage.removeItem(DRAFT_KEY);
       clearLocalHistory();
       window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
     } catch { /* ignore */ }
@@ -950,6 +964,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setNeedsAuthToSave(false);
     setSaveProgress("Đang kiểm tra thiệp…");
     try {
+      const conflict = "Tab khác đã sửa nháp. Đóng bảng này và chọn bản muốn giữ trước khi gửi.";
+      if (!editing && !clonedFrom && !deviceDraft.current?.current()) {
+        resolveDraft.current(false);
+        throw new Error(conflict);
+      }
       if (themeChoice?.archived && !editing && !pendingSlug) {
         throw new Error("Mẫu này đã ngừng nhận thiệp mới. Hãy chọn mẫu khác để lưu thiệp.");
       }
@@ -997,11 +1016,17 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (pendingSlug || (!editing && audio) || records.some(record => !record.hidden)) {
         if (!pendingSlug) {
           // Check durable storage before creating a private invitation.
-          if (!clonedFrom) window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
+          if (!clonedFrom && !editing && deviceDraft.current?.write(JSON.stringify(localDraft)) !== "saved") {
+            setLocalSave("tab");
+            throw new Error(conflict);
+          }
           await save(false, false);
           stopLocalSave.current();
           setPendingSlug(address);
-          if (!clonedFrom) window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...localDraft, pendingSlug: address }));
+          if (!clonedFrom && !editing && deviceDraft.current?.write(JSON.stringify({ ...localDraft, pendingSlug: address })) !== "saved") {
+            setLocalSave("tab");
+            throw new Error(conflict);
+          }
         } else {
           const check = await fetch(endpoint, { cache: "no-store" });
           if (check.status === 401) setNeedsAuthToSave(true);
@@ -1022,8 +1047,9 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       }
       if (!editing && !clonedFrom) {
         stopLocalSave.current();
-        for (const record of records) await deleteDraftPhoto(record.id);
-        window.localStorage.removeItem(DRAFT_KEY);
+        if (deviceDraft.current?.clear()) {
+          for (const record of records) await deleteDraftPhoto(record.id);
+        }
         clearLocalHistory();
         try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* optional */ }
       }
@@ -1037,6 +1063,14 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
+    discardTabDraft: () => {
+      try {
+        deviceDraft.current?.discardTab();
+        stopLocalSave.current();
+        clearLocalHistory();
+        window.location.reload();
+      } catch { setLocalSave("failed"); }
+    },
     resetEditDraft: () => {
       const base = editDraft.current?.base;
       if (!base) return;
@@ -1068,7 +1102,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, wishChoices, wishMotion, setWishMotion, accepting, setAccepting,
-    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),
+    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, replaceLocalDraft: () => resolveDraft.current(true), retryLocalSave: () => flushPending.current(),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };
 }

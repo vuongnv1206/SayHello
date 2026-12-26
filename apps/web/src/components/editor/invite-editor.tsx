@@ -279,6 +279,13 @@ export function InviteEditor({
           <button type="button" className="min-h-11 underline underline-offset-4" onClick={s.resetEditDraft}>Dùng bản trên máy chủ</button>
         </div>
       )}
+      {!s.editing && s.localSave === "tab" && (
+        <div role="status" className="flex flex-wrap items-center justify-center gap-x-3 px-3 text-center text-[13px]">
+          <span>Nháp trên thiết bị đã đổi. Bản này chỉ lưu trong tab hiện tại.</span>
+          <button type="button" className="min-h-11 underline underline-offset-4" onClick={s.discardTabDraft}>Bỏ bản trong tab này</button>
+          <button type="button" className="min-h-11 underline underline-offset-4" onClick={s.replaceLocalDraft}>Thay nháp trên thiết bị bằng bản này</button>
+        </div>
+      )}
       {s.localSave === "failed" && (
         <p role="alert" className="px-3 py-2 text-center text-[13px]">
           Chưa lưu được nháp. Kiểm tra dung lượng và quyền lưu của trình duyệt trước khi thoát.
