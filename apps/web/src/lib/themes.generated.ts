@@ -438,6 +438,15 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     assetBase: "/_e/themes/hiyori-winter/",
     preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
+  "chi-hong": {
+    id: "chi-hong",
+    collection: "standard",
+    creator: "Standard Kit",
+    theme: getStandardTheme("chi-hong") as unknown as ThemeSpec,
+    demo: STANDARD_DEMOS["chi-hong"] as unknown as ThemeDemoData,
+    assetBase: "/_e/themes/chi-hong/",
+    preview: "/_e/themes/gio-lanh/images/sunrise/anh3.jpg",
+  },
   "moc-ban": {
     id: "moc-ban",
     collection: "standard",

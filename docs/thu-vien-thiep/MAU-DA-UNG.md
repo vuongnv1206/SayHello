@@ -6,18 +6,18 @@ Bảng dưới lưu nguồn và ghi nhận khảo sát. Thứ tự cũ chỉ có
 
 **[Đợt 0 · Kiểm kê và đối chiếu 44 nguồn](KIEM-KE.md)** · Đã rà 36 mã cho chọn mới, 12 mã lưu trữ và ghi riêng 20 thư mục thử nghiệm. Kế hoạch phân nhóm cũ đã gác.
 
-**Trạng thái hiện tại · Lên kế hoạch trước.** Chủ dự án ưu tiên “làm giống hết trước để làm vốn”, gác tìm kiếm lan man. Mở từng liên kết dưới đây để đối chiếu trực tiếp. Bám sát cảm giác, tỷ lệ, trình tự, chuyển động và cách dùng ảnh đã được thích. Tự triển khai với mã, hình và chữ được phép dùng. Chỉ thử sáng tạo thêm sau khi bản bám mẫu được xem cạnh nguồn.
+**Hướng sản xuất.** Chủ dự án ưu tiên “làm giống hết trước để làm vốn”, gác tìm kiếm lan man. Mở từng liên kết dưới đây để đối chiếu trực tiếp. Bám sát cảm giác, tỷ lệ, trình tự, chuyển động và cách dùng ảnh đã được thích. Tự triển khai với mã, hình và chữ được phép dùng. Chỉ thử sáng tạo thêm sau khi bản bám mẫu được xem cạnh nguồn.
 
 ## Đã có gì
 
 - Giờ Lành (mốc lịch sử) đã có ba bản xem thử trên máy theo hồ sơ dự án. Giữ Giờ Hẹn, Ngày Hai Nhà và hướng VIP 1C/2D. Chưa phát hành. VIP một ảnh dùng lại ở mở và kết với hai bố cục. Kết có ảnh đôi, lời cảm ơn, tên và ngày cưới. Không xuất kỷ vật.
 - [12 mẫu đầu](bay-mau.md) có ghi chú và [bằng chứng hình, video Hiyori B và Heritage](bay-mau.md#bằng-chứng). [Đợt 5](mo-rong-05.md) ghi 35 bản khảo sát, gồm cả mẫu không chọn. [Đợt 7](nghien-cuu-07.md) thử bốn trang Xitie và xem ba mẫu hoa. Stitch và Exhibit được nhắc lại, chỉ tính một lần.
 - [Kho 240](tra-cuu.html) là phác thảo dùng chung tranh, 74 URL ý tưởng, 215 tệp ảnh liên kết và 38 URL mẫu đối chiếu. 80 trang ảnh chưa xác minh được do HTTP 429. Giữ kho để tra cứu. Chưa có 240 thiệp chạy được.
-- Danh sách dưới là sổ chuẩn cho đợt này. Chưa có bản SayHello được nghiệm thu theo từng nguồn dưới đây. Đã có đề xuất theo từng mã trong bảng kiểm kê. Chưa xếp hạng hoặc chốt số sản phẩm.
+- [Bảng sản xuất](../STATUS.md#mốc-sản-xuất) theo dõi từng mẫu và hai tương tác. Kết quả kiểm kê 44 nguồn là dữ liệu lịch sử.
 
-## 23 mẫu được nêu đích danh
+## Mẫu được nêu đích danh
 
-M01–12 theo hai lần chọn đầu. M13–20 theo phản hồi đợt 5. M21–23 theo bảng hoa mới nhất. Mã cố định để ghi tiến độ, không phải thứ tự ưu tiên. Cột cuối là ghi nhận thiết kế để so, không gán cho chủ dự án từng nhận xét.
+Giữ mã gốc để đối chiếu lịch sử. M07 và M15 chỉ tham khảo phần trong. M23 đã gỡ, giữ liên kết để tra cứu.
 
 | Mã | Mở bản gốc | Điểm cần đối chiếu khi làm |
 |---|---|---|
@@ -27,7 +27,6 @@ M01–12 theo hai lần chọn đầu. M13–20 theo phản hồi đợt 5. M21�
 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | Phong bì, khung hoa vòm, chạm ảnh vào trình xem có số thứ tự |
 | M05 | [Lanna](https://ecard.in.th/lanna) | Nhịp nâu và kem trên trang dài. Chạm nút lịch ở giữa trang quay về đúng mục lễ |
 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | Khung ảnh cong, hai góc hoa và thông tin chính trên trang ngắn |
-| M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | Nền lá nhạt, lời mời thoáng, sau đó mới tới ảnh đôi |
 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Nối chữ đầu của đôi và tên khách với chòm sao |
 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Cửa đôi, tranh cuộn và đèn lồng nối mở với kết |
 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | Mở sương bằng bông tuyết, minh họa nhỏ cho nội dung |
@@ -35,7 +34,6 @@ M01–12 theo hai lần chọn đầu. M13–20 theo phản hồi đợt 5. M21�
 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | Tên trên giấy, chân dung như tranh cuộn, hai họ song song |
 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Đường chỉ đỏ, ảnh trong khung vải, cúc nối từng giờ và lời mời thêu tên ở kết. |
 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Hai tên như nhãn triển lãm, ảnh lệch trục, đánh số, có sổ khách ở cuối. |
-| M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | Ngày lớn kiểu lịch xé, bóng song cửa, ảnh trong khung cửa sắt, cuối có quầng sáng. |
 | M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | Phong bì sáp, lịch dọc gọn, lời mời đóng dấu phản hồi. |
 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | Trăng khuyết ở đầu, pha trăng ở lịch, trăng tròn lúc kết. |
 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | Chòm sao nối chân dung tròn, ngày sáng trên lịch, album dạng lưới. |
@@ -54,36 +52,23 @@ M01–12 theo hai lần chọn đầu. M13–20 theo phản hồi đợt 5. M21�
 
 ## Hai nhóm đã đồng ý tham khảo
 
-Chủ dự án thích hướng Nhật và Thái theo nhóm. Giữ đủ 21 đường dẫn để làm lần lượt, chưa suy ra từng mẫu đã được duyệt riêng. Không bỏ các tên này khi rút gọn kế hoạch.
+Danh sách đang chọn gồm bốn mẫu Nhật và bốn mẫu Thái. Việc chọn nguồn tham khảo chưa phải duyệt từng mẫu. Các nguồn khác vẫn tra được trong [kiểm kê ban đầu](KIEM-KE.md).
 
-### Nhật Bản · J01 toàn trang, J02–09 mới xem màn đầu
+### Nhật Bản
 
 | Mã | Mở bản gốc | Điểm cần đối chiếu khi làm |
 |---|---|---|
-| J01 | [Harebiyori Magazine](https://harebiyori.jp/invitation/sample) | Đã xem toàn trang. Ảnh ngang, tên trái, cột ngày phải, tách giờ đón, lễ và tiệc. |
 | J02 | [Herbier](https://harebiyori.jp/invitation/edit?template=herbier) | Nhành cây như tiêu bản giấy đặt lệch, tên ở dưới. |
 | J03 | [Papercloud](https://harebiyori.jp/invitation/edit?template=papercloud) | Góc giấy vén chéo sau ảnh, ngày phía dưới. |
 | J04 | [Kappan](https://harebiyori.jp/invitation/edit?template=kappan) | Hai tên so le và một đường kẻ trên giấy ngà. |
-| J05 | [Mizuhiki](https://harebiyori.jp/invitation/edit?template=mizuhiki) | Nút dây xanh, trục dọc, nhiều khoảng trắng. |
-| J06 | [Postcard](https://harebiyori.jp/invitation/edit?template=postcard) | Viền thư, phong cảnh lớn, tên và tem ở dưới. |
-| J07 | [OMNIWEB Japanese](https://app.wedding.omniweb.jp/designs/japanese) | Cùng tên, ảnh và ngày với hai bản dưới. |
-| J08 | [OMNIWEB Floral](https://app.wedding.omniweb.jp/designs/floral) | Mẫu đối chứng hoa với cùng dữ liệu. |
-| J09 | [OMNIWEB 41](https://app.wedding.omniweb.jp/designs/tmpl-41) | Chữ sáng dễ chìm trên nền sáng. |
+| J07 | [OMNIWEB Japanese](https://app.wedding.omniweb.jp/designs/japanese) | Tên, ảnh và ngày trên bố cục Nhật tối giản. |
 
-### Thái Lan · T01–12 đã khảo sát các mốc đầu, giữa và cuối
+### Thái Lan
 
 | Mã | Mở bản gốc | Điểm cần đối chiếu khi làm |
 |---|---|---|
 | T01 | [A Good Day](https://saranghada.com/th/templates/a-good-day/sample/) | Ảnh sáng, nét chữ viết tay, cuối có lưới hai cột. |
-| T02 | [Falling in Love](https://saranghada.com/th/templates/falling-in-love/sample/) | Hai ảnh đen trắng xếp dọc, khác cỡ. |
 | T03 | [Always Us](https://saranghada.com/th/templates/always-us/sample/) | Chân dung gần kín màn hình, chi tiết bó hoa, kết mờ sáng. |
-| T04 | [Afterglow](https://saranghada.com/th/templates/afterglow/sample/) | Khung ảnh cong một góc như vòm, nền ấm. |
-| T05 | [Just Two](https://saranghada.com/th/templates/just-two/sample/) | Chân dung mở toàn chiều ngang, lịch và album trên nền ô liu. |
-| T06 | [Soulmate](https://saranghada.com/th/templates/soulmate/sample/) | Dây nét mảnh tạo hai vùng chân dung. |
-| T07 | [Sora](https://saranghada.com/th/templates/sora/sample/) | Mây nét xanh và minh họa đôi, tên hai dòng. |
-| T08 | [Selene](https://saranghada.com/th/templates/selene/sample/) | Cảnh đôi dưới khung cây cọ vẽ một màu xanh. |
-| T09 | [Ai](https://saranghada.com/th/templates/ai/sample/) | Nét đỏ trên nền kem, cặp đôi tạo đường chéo. |
-| T10 | [Carina](https://saranghada.com/th/templates/carina/sample/) | Hai cụm hoa nhạt kẹp tên thư pháp. |
 | T11 | [eCard Botanical](https://ecard.in.th/botanical) | Ảnh vòm cây, lịch dọc, lá ở góc cuối. |
 | T12 | [eCard Demo](https://ecard.in.th/demo) | Ảnh nền phủ đầu, chữ trắng, thanh điều hướng dưới. Giữa còn ô ảnh chưa tải. |
 
@@ -104,7 +89,7 @@ Một số trang bị thông báo cookie che hoặc thiếu bản đồ. Kiểm 
 | 1 · Ba mẫu mở đường | M01 VOWS, M02 Hiyori B, M03 Heritage | Cùng ảnh và lịch, so ba lý do chọn là khoe bộ ảnh, gửi lời mời trang trọng và giúp phân biệt nhiều lễ. Làm trọn từng bản từ mở đến kết. |
 | 2 · Nhóm vừa xác nhận | M13 Stitch, M14 Exhibit, M21–23 hoa, I01 Duo | So hai cách kể bằng ảnh và ba bố cục hoa. Cho xem tương tác Duo riêng để không ép ghép vào mẫu khác. |
 | 3 · Việt và Á Đông | M08–12, M17–20, I02 | Đối chiếu cách trình bày hai họ, mốc lễ, ảnh đôi và album quạt. |
-| 4 · Các mẫu còn lại | M04–07, M15–16 | So ảnh ngang, trang dài, ít nội dung, ánh sáng cửa nhà và lịch gọn. |
+| 4 · Các mẫu còn lại | M04–06, M16 | So ảnh ngang, trang dài, ít nội dung, ánh sáng cửa nhà và lịch gọn. |
 | 5 · Nhật và Thái | J01–09, T01–12 | Xem lại phần chưa đủ bằng chứng, dựng đối chiếu lần lượt. Giữ từng hướng riêng trong lúc dựng. |
 
 **Theo dõi từng mã tại [bảng sản xuất](../STATUS.md).** Đối chiếu nguồn gốc với bản Việt trước. Chỉ cân nhắc áp dụng cho mẫu cũ sau khi bộ mới ổn.

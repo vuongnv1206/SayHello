@@ -1,4 +1,4 @@
-# Sản xuất 23 mẫu tham khảo
+# Sản xuất mẫu tham khảo
 
 [Tiến độ](../STATUS.md) · [Sổ nguồn](../thu-vien-thiep/MAU-DA-UNG.md) · [Quy trình kỹ thuật & 5 lớp chuẩn](../THEMES.md) · [Phiếu đối chiếu](PHIEU.md)
 
@@ -17,6 +17,6 @@
 4. **Tích lũy có chọn lọc.** Ngay khi một trải nghiệm đạt, tách kỹ thuật có ích, giữ tạo hình riêng trong theme. Hợp nhất code trùng, kiểm hồi quy. Chỉ bổ sung kỹ thuật đạt [tiêu chí chọn lọc](KHO.md). Không chờ mẫu thứ hai, không tạo tùy chọn giả định, chỉ tái cấu trúc phần liên quan.
 5. **Bàn giao.** Ghi chi tiết tại README theme và mốc tổng quan tại [STATUS.md](../STATUS.md) theo [quy tắc bàn giao](../../AGENTS.md). Ưu tiên an toàn dữ liệu và lỗi chặn thiệp, sản phẩm hiện tại, tích lũy, cải tiến mẫu cũ rồi biến thể. Bảo toàn mẫu cũ khi đồng bộ docs, code và test.
 
-## Sau bộ 23 mẫu
+## Sau bộ mẫu tham khảo
 
 Tổng kết kho và phân hạng, sáng tạo bộ riêng SayHello đồng thời tiếp tục chọn lọc kỹ thuật mới. Sau đó mở nhiều case và tùy chỉnh cho khách, đánh giá nâng cấp mẫu cũ riêng. Giữ nguồn Nhật, Thái và tương tác I01, I02 trong sổ tham khảo.

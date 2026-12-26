@@ -2,7 +2,9 @@
 
 Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trình](THEMES.md). Git là nguồn lịch sử. Khi bàn giao, cập nhật mục hiện tại, phạm vi local, kết quả, giới hạn và bước tiếp theo.
 
-## Trạng thái hiện tại (25/12/2026)
+## Trạng thái hiện tại
+
+**[Bảng sản xuất](#mốc-sản-xuất)** · 20 mẫu đã có mã, 8 mẫu Nhật và Thái chờ dựng. M23 đã gỡ. Hai tương tác được theo dõi riêng. Mốc tiếp theo là J02 Herbier sau khi kiểm tra phần album I02 của M19. Các lượt đối chiếu dưới đây chưa thay thế việc thử trên máy thật và duyệt phát hành.
 
 - **Rà Source Inspector theo mã mẫu.** Đã sửa [M01](../packages/themes/vows/README.md), [M02](../packages/themes/hiyori-b/README.md), [M06](../packages/themes/jardim/README.md), [M08](../packages/themes/starlit/README.md), [M10](../packages/themes/hiyori-winter/README.md), [M13](../packages/themes/stitch/README.md), [M16](../packages/themes/korean/README.md). Chrome 320/390/1440 đã thử mở, cuộn, kiểm tra tràn ngang, tắt fx và mở thẳng lite với reduced motion trên 14 bản Việt. Đây là kiểm tra kỹ thuật, chưa duyệt ⑥.
 - **Phần còn khác hoặc chưa xác minh.** M03 có cùng nhịp cửa 1,8 giây và lời nhắc 2,4 giây. M04 đã rà từ bìa đến kết ở ba khổ, chỉnh nhịp lời nhắc 2 giây, kiểm riêng dữ liệu khách và album. Xem [khác biệt còn lại](../packages/themes/hiyori-a/README.md). M05 đã đọc mã và rà từ ảnh mở tới cuối ở ba khổ. Hai lần tải nguồn mobile quá hạn load, đã đo lại DOM khi cuộn, trừ media nhúng. Xem [giới hạn Lanna](../packages/themes/lanna/README.md). M09 giữ sen và chữ riêng. Đã so 1.575 đỉnh khi giữ và thả vải [M14](../packages/themes/exhibit/README.md), đo lại quỹ đạo và chỉnh nếp gấp [M21](../packages/themes/botanical-pressed-wildflower/README.md) và [M22](../packages/themes/wild-stems/README.md). Cả ba đã thử Chrome ở 320/390/1440 px, gồm mở nhẹ và đường dự phòng không có CDN. Chưa duyệt ⑥. Chưa thử Safari iOS, Zalo, lưu và gửi RSVP thật.
@@ -140,34 +142,47 @@ git rev-list --left-right --count HEAD...origin/main
 - Sau khi sửa `packages/engine/*`, `packages/standard-kit/*` hoặc `packages/themes/*`, chạy `node apps/web/scripts/sync-engine.mjs` trước khi chạy test hoặc build.
 
 
-## 23 mẫu · Mốc sản xuất
+## Mốc sản xuất
 
-[Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/MAU-DA-UNG.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. I01 đi cùng đợt 2, I02 cùng M19.
+[Quyết định sản xuất](san-xuat/README.md) · [Hồ sơ gốc và nhóm J, T](thu-vien-thiep/MAU-DA-UNG.md). Khi bắt đầu, gắn liên kết phiếu, đường dẫn chạy và mốc duyệt. Giữ nguyên ID và biến thể nguồn. M07 và M15 chỉ tham khảo phần bên trong. M23 lưu lịch sử, không nằm trong 28 mẫu đang theo dõi.
 
 ① Có nguồn · ② Khảo sát · ③ Dựng · ④ Đối chiếu · ⑤ Nghiệm thu và tích lũy · ⑥ Chủ dự án duyệt. ✓ đạt, ~ cần kiểm lại, — chưa ghi nhận. Chuyển mẫu sau ⑤.
 
-| Đợt | Mã | Nguồn | ① | ② | ③ | ④ | ⑤ | ⑥ | Bằng chứng trước đây / hồ sơ |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | M01 | [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Bìa lật, thước năm, album tạp chí và phụ lục](../packages/themes/vows/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn thử máy thật |
-| 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Cửa giấy, cành hoa desktop, album và hồi âm](../packages/themes/hiyori-b/README.md) |
-| 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Cửa xanh ngọc, ảnh đôi, lịch và album tối giản](../packages/themes/heritage/README.md) |
-| 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | — | — | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
-| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
-| 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
-| 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | ✓ | ✓ | ~ | ~ | — | [Bản dựng và đối chiếu](../packages/themes/wild-stems/README.md) |
-| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | — | — | — | — | Đã xóa mẫu khỏi repo (25/12/2026) |
-| 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Đêm sao, chòm sao tên đôi, đèn sao dây treo và thắp sao tên khách](../packages/themes/starlit/README.md) · Đã kiểm Chrome, chờ máy thật |
-| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Giấy son và sen nở](../packages/themes/xitie-chinese/README.md) |
-| 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ✓ | ~ | — | [Vén sương và cành thông nét mực](../packages/themes/hiyori-winter/README.md) |
-| 3 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | ✓ | ✓ | ✓ | ~ | ~ | — | [Phong bì màu đào và vòm hoa](../packages/themes/hiyori-a/README.md) |
-| 3 | M05 | [Lanna](https://ecard.in.th/lanna) | ✓ | ✓ | ✓ | ~ | ~ | — | [Ảnh tràn trang, menu, lịch và album lưới](../packages/themes/lanna/README.md) |
-| 3 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | ✓ | ✓ | ✓ | ~ | ~ | — | [Sáu lớp cành, vòng 28 lá, bướm và thiệp ngắn](../packages/themes/jardim/README.md) |
-| 3 | M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | ✓ | ✓ | ✓ | ~ | ~ | — | [Phong bì sáp và dấu kỷ niệm](../packages/themes/korean/README.md) |
+| Đợt | Mã | Nguồn | ① | ② | ③ | ④ | ⑤ | ⑥ | Điểm cần đối chiếu khi làm | Bằng chứng trước đây / hồ sơ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | M01 | [VOWS](https://xitie.co/demo/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | Lật bìa báo, chú thích ảnh, người nhận trở thành độc giả ở cuối | [Bìa lật, thước năm, album tạp chí và phụ lục](../packages/themes/vows/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn thử máy thật |
+| 1 | M02 | [Hiyori B](https://wedding.knittinghiyori.com/b/) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | Khe giấy và dấu đỏ, hình đôi lớn khi mở, hình nhỏ dưới lời cảm ơn | [Cửa giấy, cành hoa desktop, album và hồi âm](../packages/themes/hiyori-b/README.md) |
+| 1 | M03 | [Heritage](https://weddingsbyuzair.pk/invitations/demo/heritage/) | ✓ | ✓ | ✓ | ✓ | ~ | — | Cửa đỏ, vòm trên giấy ngà, ba lễ được tách rõ trên nền xanh, trở về đường chân trời | [Cửa xanh ngọc, ảnh đôi, lịch và album tối giản](../packages/themes/heritage/README.md) |
+| 2 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ~ | — | — | Đường chỉ đỏ, ảnh trong khung vải, cúc nối từng giờ và lời mời thêu tên ở kết | [Chrome 3 cỡ](../packages/themes/stitch/README.md) |
+| 2 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | Hai tên như nhãn triển lãm, ảnh lệch trục, đánh số, có sổ khách ở cuối | [Đã đối chiếu desktop và mobile, khôi phục lịch cũ và bỏ bản đồ nhúng](../packages/themes/exhibit/README.md) · [Kho](san-xuat/KHO.md) · Còn dữ liệu thật, lưu và thiết bị |
+| 2 | M21 | [Botanical Pressed Wildflower](https://www.paperlesspost.com/card/botanical-pressed-wildflower?variant=48839) | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | Hoa ép quanh khung mời, chuyển tiếp sang lịch và hồi âm nhẹ | [Phong bì, hồi âm, lưu trú và đi lại trên desktop và mobile](../packages/themes/botanical-pressed-wildflower/README.md) · [Kho](san-xuat/KHO.md) · Đã chốt, còn kiểm thiết bị thật |
+| 2 | M22 | [Wild Stems](https://www.paperlesspost.com/card/wild-stems?group=wedding-invitations&variant=76411) | ✓ | ✓ | ✓ | ~ | ~ | — | Nhành hoa dại đặt lệch, nhịp chữ thoáng | [Bản dựng và đối chiếu](../packages/themes/wild-stems/README.md) |
+| 2 | M23 | [Wisteria Canopy](https://www.paperlesspost.com/card/wisteria-canopy-invitation?group=wedding-invitations&variant=35544) | ✓ | ✓ | — | — | — | — | Tán tử đằng rủ trên đầu thiệp | Đã xóa mẫu khỏi repo (25/12/2026) |
+| 3 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | Nối chữ đầu của đôi và tên khách với chòm sao | [Đêm sao, chòm sao tên đôi, đèn sao dây treo và thắp sao tên khách](../packages/themes/starlit/README.md) · Đã kiểm Chrome, chờ máy thật |
+| 3 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | ✓ | ✓ | ✓ | ~ | — | Cửa đôi, tranh cuộn và đèn lồng nối mở với kết | [Giấy son và sen nở](../packages/themes/xitie-chinese/README.md) |
+| 3 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | ✓ | ✓ | ✓ | ✓ | ~ | — | Mở sương bằng bông tuyết, minh họa nhỏ cho nội dung | [Vén sương và cành thông nét mực](../packages/themes/hiyori-winter/README.md) |
+| 3 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | ✓ | ✓ | ✓ | ~ | ~ | — | Phong bì, khung hoa vòm, chạm ảnh vào trình xem có số thứ tự | [Phong bì màu đào và vòm hoa](../packages/themes/hiyori-a/README.md) |
+| 3 | M05 | [Lanna](https://ecard.in.th/lanna) | ✓ | ✓ | ✓ | ~ | ~ | — | Nhịp nâu và kem trên trang dài. Chạm nút lịch ở giữa trang quay về đúng mục lễ | [Ảnh tràn trang, menu, lịch và album lưới](../packages/themes/lanna/README.md) |
+| 3 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | ✓ | ✓ | ✓ | ~ | ~ | — | Khung ảnh cong, hai góc hoa và thông tin chính trên trang ngắn | [Sáu lớp cành, vòng 28 lá, bướm và thiệp ngắn](../packages/themes/jardim/README.md) |
+| 3 | M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | ✓ | ✓ | ✓ | ~ | ~ | — | Phong bì sáp, lịch dọc gọn, lời mời đóng dấu phản hồi | [Phong bì sáp và dấu kỷ niệm](../packages/themes/korean/README.md) |
 | 4 | M11 | [Gấm Son Thêu Hỷ](https://traothiep.vn/i/demo/tc29-gam-son-theu-hy) | ✓ | ✓ | ✓ | ✓ | ~ | — | Khuy Hỷ, chân dung thêu tròn, hai nhà xếp dọc | [Gấm Son](../packages/themes/gam-son/README.md) · chờ thử máy thật |
 | 4 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | ✓ | ✓ | ✓ | ✓ | ~ | — | Tên trên giấy, chân dung như tranh cuộn, hai họ song song | [Bút Nghiên](../packages/themes/but-nghien/README.md) · chờ thử máy thật |
 | 4 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | ✓ | ✓ | ✓ | ✓ | ~ | — | Trăng khuyết ở đầu, pha trăng ở lịch, trăng tròn lúc kết | [Trăng Non](../packages/themes/trang-non/README.md) · chờ thử máy thật |
 | 4 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | ✓ | ✓ | ✓ | ✓ | ~ | — | Chòm sao nối chân dung tròn, ngày sáng trên lịch, album dạng lưới | [Sao Rơi](../packages/themes/sao-roi/README.md) · chờ thử máy thật |
 | 4 | M19 | [TC26 · Mộc Bản Trao Duyên](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | ✓ | ✓ | ✓ | ✓ | ~ | — | Nét khắc, dấu vuông, hai chân dung như tranh dọc | [Mộc Bản](../packages/themes/moc-ban/README.md) · chờ thử máy thật |
-| 4 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | ✓ | — | — | — | — | — | Chưa dựng |
-| 4 | M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | ✓ | — | — | — | — | — | Chưa dựng |
+| 4 | M20 | [TC28 · Chỉ Hồng Se Duyên](https://traothiep.vn/i/demo/tc28-chi-hong-se-duyen) | ✓ | ✓ | ✓ | ✓ | ~ | — | Chỉ nối hai tên, hai họ và mốc chung | [Chỉ Hồng](../packages/themes/chi-hong/README.md) · chờ thử máy thật |
+| 5 | J02 | [Herbier](https://harebiyori.jp/invitation/edit?template=herbier) | ✓ | — | — | — | — | — | Nhành cây như tiêu bản giấy đặt lệch, tên ở dưới | Chưa dựng |
+| 5 | J03 | [Papercloud](https://harebiyori.jp/invitation/edit?template=papercloud) | ✓ | — | — | — | — | — | Góc giấy vén chéo sau ảnh, ngày phía dưới | Chưa dựng |
+| 5 | J04 | [Kappan](https://harebiyori.jp/invitation/edit?template=kappan) | ✓ | — | — | — | — | — | Hai tên so le và một đường kẻ trên giấy ngà | Chưa dựng |
+| 5 | J07 | [OMNIWEB Japanese](https://app.wedding.omniweb.jp/designs/japanese) | ✓ | — | — | — | — | — | Cùng tên, ảnh và ngày trên bố cục Nhật tối giản | Chưa dựng |
+| 5 | T01 | [A Good Day](https://saranghada.com/th/templates/a-good-day/sample/) | ✓ | — | — | — | — | — | Ảnh sáng, nét chữ viết tay, cuối có lưới hai cột | Chưa dựng |
+| 5 | T03 | [Always Us](https://saranghada.com/th/templates/always-us/sample/) | ✓ | — | — | — | — | — | Chân dung gần kín màn hình, chi tiết bó hoa, kết mờ sáng | Chưa dựng |
+| 5 | T11 | [eCard Botanical](https://ecard.in.th/botanical) | ✓ | — | — | — | — | — | Ảnh vòm cây, lịch dọc, lá ở góc cuối | Chưa dựng |
+| 5 | T12 | [eCard Demo](https://ecard.in.th/demo) | ✓ | — | — | — | — | — | Ảnh nền phủ đầu, chữ trắng, thanh điều hướng dưới | Chưa dựng |
+
+### Tương tác được chọn riêng
+
+| Mã | Nguồn | Gắn với | Tình trạng |
+|---|---|---|---|
+| I01 | [Duo](https://xitie.co/demo/duo/?to=An) | Đợt 2 | Chờ thử thao tác chạm đưa hai hình lại gần và chuyển ảnh đôi, giữ lối xem tĩnh. |
+| I02 | [Album Mộc Bản](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | M19 | Nguồn có quạt ảnh. M19 hiện dùng dải ảnh, cần bổ sung quạt và kiểm tra vuốt, chọn ảnh khuất, đóng về đúng tấm. |

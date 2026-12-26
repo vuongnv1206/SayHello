@@ -1,0 +1,57 @@
+@import "../../../standard-kit/src/red-paper.css";
+:root{
+  --sh-font-display:"Cormorant Garamond",Season,Georgia,serif;--sh-font-body:Spectral,Season,Georgia,serif;
+  --sh-bg:#f7f2e9;--sh-surface:#fbf7ee;--sh-panel:#fbf7ee;--sh-ink:#352a26;--sh-muted:#69564a;
+  --sh-accent:#9f3026;--sh-soft:#b23a2e55;--sh-accent-ink:#fff7ee;--sh-radius:8px;
+  --cloth:radial-gradient(circle at 50% 25%,#c1463010,transparent 120px),radial-gradient(130% 70% at 50% 4%,#b23a2e14,transparent 52%),linear-gradient(172deg,#fbf7ee,#f7f2e9 46%,#efe6d5)
+}
+body,.sh-gate{background:#ded2be;font-size:17px}
+.theme-chi-hong{max-width:480px;margin:auto;background:radial-gradient(circle at 50% 155px,#b23a2e12,transparent 165px),linear-gradient(#f7f2e9,#efe6d5)}
+.ch-dust{position:fixed;inset:0;width:min(100%,480px);height:100%;margin:auto;pointer-events:none;z-index:2}
+.sh-gate [data-open]{padding:56px 24px 48px;font:500 17px/1.4 var(--sh-font-body)}
+.sh-gate [data-open]::before,.sh-gate [data-open]::after{filter:sepia(.5) hue-rotate(-36deg);opacity:.75}
+.sh-gate [data-skip]{background:#9d3026;color:#fff8ed}
+.gs-rise{gap:17px}
+.gs-label,.ch-verse,.ch-motto,.gs-recipient small,.gs-date small{font:700 13px/1.4 var(--sh-font-display);letter-spacing:.14em;color:var(--sh-muted);text-transform:uppercase}
+.gs-label,.ch-motto{color:var(--sh-accent)}
+.gs-label{display:flex;align-items:center;justify-content:center;gap:12px}
+.gs-label::before,.gs-label::after{content:"";width:36px;height:1px;background:var(--sh-soft)}
+.ch-knot{display:block;width:110px;height:120px;margin:15px auto 6px;color:#b23a2e;overflow:visible;filter:drop-shadow(0 1px 1px #79160c2e)}
+.ch-knot text{font:700 19px var(--sh-font-display);fill:var(--sh-ink)}
+.gs-rise .ch-knot{background:linear-gradient(transparent,#b23a2e) center top/1.5px 22px no-repeat;padding-top:22px;height:142px;margin-top:-12px}
+.ch-pair{display:block;font:600 27px/1.16 var(--sh-font-display)}
+.ch-pair i,.gs-script{display:block;font:400 22px/1.3 "Great Vibes",Thread,cursive;color:var(--sh-accent)}
+.gs-recipient{font-weight:600}.gs-recipient small{margin-bottom:4px}
+.ch-button{color:#fff9ef;background:linear-gradient(#b94132,#8f291e);box-shadow:0 8px 18px #781e1447,inset 0 1px 1px #ffece04d;padding:11px 30px;border-radius:30px;letter-spacing:.09em;font:700 17px/1.35 var(--sh-font-display)}
+.gs-rise em{font-size:14px;color:var(--sh-muted);margin-top:-7px}
+.gs-script{font-size:34px;margin:10px auto}
+.gs-seam{display:block;color:var(--sh-accent);font-size:18px;line-height:1}
+.gs-seam::before,.gs-portrait+.gs-portrait::before,.ss-fams article+article::before{content:"";display:block;width:1px;height:40px;background:linear-gradient(transparent,#b23a2e);margin:auto}
+#doi-uyen-uong{padding-top:28px}
+#doi-uyen-uong h1{margin:8px 0 18px}
+h1 .ch-pair{font-size:32px}
+.gs-date{border-top:1px solid #6d493325;padding-top:10px;margin:0 auto 16px;max-width:288px}
+.ch-frame,.gs-portrait-img{position:relative;width:min(88%,278px);background:#fffaf3;margin:18px auto;padding:8px;box-shadow:0 9px 22px #54392122}
+.ch-frame::before,.ch-frame::after{position:absolute;content:"";width:16px;height:16px;border:1px solid #b23a2e88}
+.ch-frame::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.ch-frame::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.ch-frame img,.gs-portrait-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.gs-portrait-img{width:min(75%,206px);border-radius:50% 50% 5px 5px}
+.gs-portrait-img img{border-radius:inherit}.gs-portrait-name{font-size:22px}
+.ss-fams{display:flex;flex-direction:column;align-items:center;gap:0}
+.ss-fams .ss-card{width:100%;background:none;outline:none;padding:8px 10px}
+.ss-fams article+article::before{margin:-8px auto 12px;height:34px}
+#lich-trinh li{border-color:#b23a2e}
+#cam-on .ch-pair{margin-top:24px}
+@media(max-height:700px){
+  .gs-rise{gap:9px}.ch-verse{display:none}.gs-rise .ch-knot{margin:0;height:111px;padding-top:14px}
+  .ch-pair{font-size:24px}.gs-rise em{display:none}.sh-gate [data-open]{padding:62px 18px 28px}
+}
+@keyframes ch-pulse{50%{transform:translateY(-2px);box-shadow:0 10px 26px #781e1461}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]){
+    .ch-button{animation:ch-pulse 2.6s ease-in-out infinite}
+    .ss-opening .ch-knot g{transform-origin:50% 46%;transform:scale(.82) rotate(10deg);opacity:.2;transition:transform .7s cubic-bezier(.5,0,.9,.4),opacity .7s ease}
+  }
+}
+html[data-fx=off] .gs-rise{animation:none}

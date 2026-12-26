@@ -69,7 +69,7 @@ SH là đối chứng trong bảng trên. Một nguồn mới có thể dùng l�
 | M04 | [Hiyori A](https://wedding.knittinghiyori.com/a/?photo) | SH33 · Phong Thư | Làm mới | Phong bì mở ra khung hoa, trình xem có thứ tự. Ảnh ngang giữ nguyên chiều rộng. |
 | M05 | [Lanna](https://ecard.in.th/lanna) | SH13 · Bản Đồ Hẹn Ước | Làm mới | Trang dài nâu kem, trở lại lịch từ giữa bài. Nếu chỉ khác màu, giữ điều hướng như lựa chọn. |
 | M06 | [Jardim](https://amorei.com.br/exemplo-de-convite/jardim) | SH17 · Hồng Trắng | Làm mới | Tổ chức thiệp ngắn quanh một ảnh và giờ, hai góc hoa. Thử không có album hay câu chuyện. |
-| M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | SH11 · Hoa Ép | Làm mới | Lời mời trước ảnh, chuyển đoạn bằng lá, chừa đủ chỗ hai họ. So với Jardim cùng dữ liệu. |
+| M07 | [Eucalipto](https://www.melohapedidoshop.com/modelo_eucalipto/home.html) | SH11 · Hoa Ép | Bỏ | Chỉ tham khảo bên trong vì bìa xấu (bỏ ý tưởng làm mẫu). |
 | M08 | [Starlit](https://xitie.co/demo/starlit/?case=10&to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH36 · Dạ Yến | Làm mới | Chữ đầu tạo chòm sao. Thử hai người trùng chữ và thiếu tên khách, vẫn đọc được ngày. |
 | M09 | [Xitie Chinese](https://xitie.co/demo/chinese/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH35 · Sơn Mài VIP | Làm mới | Cửa đôi, tranh cuộn và đèn lồng ở kết, có cách mở nhanh. Không mặc định nghi thức. |
 | M10 | [Hiyori Winter](https://wedding.knittinghiyori.com/c/) | SH27 · Đào Xuân | Làm mới | Sương mở thành khoảng giấy, minh họa mùa đông xuống thân. Bản tĩnh hiện tên ngay. |
@@ -77,7 +77,7 @@ SH là đối chứng trong bảng trên. Một nguồn mới có thể dùng l�
 | M12 | [Bút Nghiên Thảo Ước](https://traothiep.vn/i/demo/tc30-but-nghien-thao-uoc) | SH22 · Hồng Thiệp | Làm mới | Nét bút, cuộn chân dung và hai họ song song. So nửa cuối với M11. |
 | M13 | [Stitch](https://xitie.co/demo/stitch/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH3 · Áo Dài · Lụa | Làm mới | Mũi chỉ mở hai nửa, khung ảnh và cúc lịch. Bỏ ký tay. So với M11 khi tắt màu. |
 | M14 | [Exhibit](https://xitie.co/demo/exhibit/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH5 · Phóng Sự Cưới | Làm mới | Nhãn tác phẩm, ảnh lệch trục và thứ tự xem. Một ảnh bỏ số, không bắt viết chú thích. |
-| M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH10 · Lịch Bàn | Làm mới | Lịch xé, bóng cửa, ảnh nhìn qua khung nhà và ánh sáng kết. Không dựng nhà khối. |
+| M15 | [Oldhouse](https://xitie.co/demo/oldhouse/?to=%E6%B7%91%E8%8A%AC%E9%98%BF%E5%A7%A8) | SH10 · Lịch Bàn | Bỏ | Chỉ tham khảo bên trong vì bìa xấu (bỏ ý tưởng làm mẫu). |
 | M16 | [Korean](https://xitie.co/demo/korean/?to=An&case=7) | SH33 · Phong Thư | Sửa | Phong bì sáp tối giản, giờ theo cột, hồi âm có dấu. So độ dễ đọc trước và sau mở. |
 | M17 | [TC31 · Trăng Non Hẹn Rằm](https://traothiep.vn/i/demo/tc31-trang-non-hen-ram) | SH31 · Giờ Lành Premium | Làm mới | Pha trăng đi qua lịch đến trăng tròn. Không suy diễn ngày âm hoặc pha trăng thật. |
 | M18 | [TC41 · Sao Rơi Đúng Hẹn](https://traothiep.vn/i/demo/tc41-sao-roi-dung-hen) | SH36 · Dạ Yến | Làm mới | Chòm sao nối chân dung, nhấn ngày và lưới ảnh. Hạn chế hạt sáng, so trực tiếp M08. |

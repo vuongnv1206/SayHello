@@ -21,9 +21,9 @@ test('Bìa mở ngay khi tắt hiệu ứng hoặc giảm chuyển động dù �
   }
 });
 
-const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban'];
+const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
 
-for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
+for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {
   const demo=STANDARD_DEMOS[id];
   const {value}=parseInvitationInput({
     theme:id,slug:'ngay-thanh-hon',groom:'Huy',bride:'An',
@@ -32,6 +32,7 @@ for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban'])test(id
   });
   const render=content=>renderDocument(STANDARD_THEMES[id],buildInviteData(demo,content,'ngay-thanh-hon'));
   const bare=render({...value.content,vows:undefined});
+  if(id==='chi-hong')assert.match(bare,/<text [^>]*>(?:A·H|H·A)<\/text>/);
   assert.doesNotMatch(bare,/id="lich-trinh"|id="luu-y"|class="gs-frame"|class="gs-portrait-img"|id="album"/);
   for(const n of [0,1,3,8,15]){
     const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
