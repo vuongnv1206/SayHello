@@ -30,6 +30,8 @@ export type Stored = {
     bride?: { short?: string; full?: string };
     city?: string;
     events?: (EventForm & { main?: boolean })[];
+    groomInitial?: string;
+    brideInitial?: string;
     order?: string;
     families?: (Family & { side: string })[];
     voice?: string;

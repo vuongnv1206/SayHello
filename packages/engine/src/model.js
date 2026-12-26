@@ -1,5 +1,6 @@
 // Biến dữ liệu thiệp (invite.json hoặc bản ghi Supabase) thành ctx mà các cảnh dùng để dựng HTML.
 // Chạy được trên máy chủ: không đọc location/window. Tên khách mời (?k=) do trình duyệt điền vào chỗ [data-guest].
+import { monogram } from './monogram.js';
 import { html, br, splitText } from './html.js';
 import { fmt, gcalUrl, icsUrl } from './date.js';
 import { createVoice, VOICES } from './voice.js';
@@ -122,6 +123,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   return {
     theme, data: d, voice, say, html, br, fmt, splitText, announce, kind,
     texts: d.texts || {},
+    monogram: monogram(theme.id, d.groom.short, d.bride.short, d.order, d.groomInitial, d.brideInitial),
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },
     date: d.date, city: d.city || '',
     events, main,

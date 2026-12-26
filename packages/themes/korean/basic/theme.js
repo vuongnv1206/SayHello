@@ -3,7 +3,7 @@ import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season
 import {bindCoverPull,renderFamilies,guestDetails,renderRsvpBlock,contacts} from '../../../standard-kit/src/helpers.js';
 
 function seal(c){
-  return html`<i class="kr-wax" aria-hidden="true">${Array.from(c.names.first.trim())[0]}·${Array.from(c.names.second.trim())[0]}</i>`;
+  return html`<i class="kr-wax" aria-hidden="true">${c.monogram.first}·${c.monogram.second}</i>`;
 }
 function cover(c){
   return html`<button type="button" data-open data-ritual aria-label="Chạm hoặc vuốt lên để mở thư">

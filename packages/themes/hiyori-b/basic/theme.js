@@ -13,7 +13,7 @@ const photos=c=>{
 };
 const two=n=>String(n).padStart(2,'0');
 const date=c=>parts(c.main?.date||c.date);
-const stamp=c=>html`<span class="hy-stamp" aria-hidden="true">${[c.names.first,c.names.second].map(n=>html`<span>${n.trim().split(/\s+/).pop()?.[0]}</span>`)}</span>`;
+const stamp=c=>html`<span class="hy-stamp" aria-hidden="true">${[c.monogram.first,c.monogram.second].map(n=>html`<span>${n}</span>`)}</span>`;
 const heading=(vi,en)=>html`<header class="hy-head"><span></span><h2>${vi}</h2><em>${en}</em></header>`;
 const range=n=>Array.from({length:n},(_,i)=>i);
 const vine=(x,y,angle,n)=>html`<g transform="translate(${x} ${y}) rotate(${angle})">

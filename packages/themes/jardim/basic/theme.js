@@ -19,7 +19,7 @@ function sprig(){
   </svg>`;
 }
 function initials(c){
-  return [c.names.first,c.names.second].map(n=>Array.from(n.trim())[0]).join(' & ');
+  return [c.monogram.first,c.monogram.second].join(' & ');
 }
 // The six curtains are generated at the actual viewport size, not stretched from a mobile bitmap.
 function garden(host){

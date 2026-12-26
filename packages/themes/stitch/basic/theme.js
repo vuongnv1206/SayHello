@@ -6,7 +6,7 @@ function flower(){
   return html`<svg aria-hidden="true" viewBox="0 0 54 54">${rows.map((row,y)=>[...row].map((v,x)=>v==='x'?html`<path d="M${6*x} ${6*y}l5 5m0 -5l-5 5"/>`:''))}</svg>`;
 }
 function monogram(c) {
-  return html`${c.names.first.slice(0,1)} &amp; ${c.names.second.slice(0,1)}`;
+  return html`${c.monogram.first} &amp; ${c.monogram.second}`;
 }
 function cover(c){
   const day=parts(c.main?.date||c.date);

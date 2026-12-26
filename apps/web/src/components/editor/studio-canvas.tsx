@@ -1242,7 +1242,6 @@ export function StudioCanvas({
         : options?.forceResetCover || themeChanged || !hasAnyLoadedRef.current
           ? { opened: false, scrollY: 0 }
           : !readOnly && editPosition.current ? editPosition.current : current;
-      const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
 
       try {
         setError("");
@@ -1266,6 +1265,8 @@ export function StudioCanvas({
         }
         const html = await res.text();
         if (options?.signal?.aborted || version !== requestVersion.current) return;
+        // A previous preview may have become active while the fetch was pending.
+        const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
         const urls = photos.map(({ blob }) => URL.createObjectURL(blob));
         for (const old of draftBatchUrlsRef.current[targetSlot]) {
           URL.revokeObjectURL(old);
@@ -1358,7 +1359,7 @@ export function StudioCanvas({
       window.clearTimeout(t);
       controller.abort();
     };
-  }, [payload.theme, payload.photoRevision, payload.sectionLayout, editorialContent, structuralVersion, loadIntoInactive]);
+  }, [payload.theme, payload.photoRevision, payload.sectionLayout, payload.groomInitial, payload.brideInitial, payload.order, editorialContent, structuralVersion, loadIntoInactive]);
 
   // Xoá inline overlay khi đổi mẫu hoặc đổi cấu trúc
   const prevThemeForInlineRef = useRef(payload.theme);
@@ -1529,9 +1530,11 @@ export function StudioCanvas({
         onOpenedChange?.(nextOpened);
         if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
         const other: 0 | 1 = slot === 0 ? 1 : 0;
+        const outgoingKey = iframeRefs.current[other]?.dataset.bufferKey;
         swapTimerRef.current = window.setTimeout(() => {
           setBuffers((cur) => {
-            if (!cur[other]) return cur;
+            // Never discard a new render that reused the outgoing slot.
+            if (!outgoingKey || cur[other]?.key !== outgoingKey) return cur;
             const next: [BufferState | null, BufferState | null] = [cur[0], cur[1]];
             next[other] = null;
             return next;
@@ -1988,6 +1991,7 @@ export function StudioCanvas({
           return (
             <iframe
               key={buf.key}
+              data-buffer-key={buf.key}
               data-guest-preview={String(buf.guestPreview)}
               ref={(node) => { iframeRefs.current[slot as 0 | 1] = node; }}
               srcDoc={buf.html}

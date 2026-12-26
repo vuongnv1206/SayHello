@@ -54,7 +54,7 @@ const chuDau = ten => [...(String(ten || '').trim().split(/\s+/).at(-1) || '')][
 const dauSap = (ctx, cls = '', { tach = false, nut = false, rieng = '' } = {}) => {
   const chu = rieng
     ? html`<span class="chu-long mot"><b>${chuDau(rieng)}</b></span>`
-    : html`<span class="chu-long"><b>${chuDau(ctx.names.first)}</b><i>&amp;</i><b>${chuDau(ctx.names.second)}</b></span>`;
+    : html`<span class="chu-long"><b>${ctx.monogram.first}</b><i>&amp;</i><b>${ctx.monogram.second}</b></span>`;
   const mat = k => html`<span class="sap-mat ${k}">${chu}<span class="sap-sang"></span></span>`;
   const ruot = tach ? html`${mat('nua-t')}${mat('nua-p')}` : mat('');
   return nut
@@ -226,7 +226,7 @@ function nguoi(ctx, vai, src, i) {
     <div class="chan-dung" data-troi>
       <figure class="bau">${anh(src, `Ảnh ${nhan.toLowerCase()} ${p.full || p.short}`)}</figure>
       ${hoa('nhanh', 'c1')}${hoa(i ? 'hong' : 'cau', 'c2')}
-      ${dauSap(ctx, 'sap-vai', { rieng: p.short })}
+      ${dauSap(ctx, 'sap-vai', { rieng: ctx.monogram[vai] })}
     </div>` : ''}
     <div class="ly-lich" data-so-le>
       <p class="tieu-nho">${nhan}${f?.side ? ` · ${f.side}` : ''}</p>

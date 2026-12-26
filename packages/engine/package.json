@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.js",
+    "./monogram": "./src/monogram.js",
     "./lunar": "./src/lunar.js"
   },
   "scripts": {

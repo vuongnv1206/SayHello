@@ -53,8 +53,9 @@ export function InviteEditor({
   const handleInlineCommit = useCallback(
     (field: InlineFieldKey, value: string) => {
       commitInlineField(field, value, mainIndex);
+      if (field === "groom" || field === "bride") bumpStructure();
     },
-    [commitInlineField, mainIndex]
+    [commitInlineField, mainIndex, bumpStructure]
   );
 
   const handleUndo = useCallback(() => {
@@ -376,6 +377,11 @@ export function InviteEditor({
         onPatchAccount={s.patchAccount}
         groom={s.groom}
         bride={s.bride}
+        order={s.order}
+        onOrder={s.setOrder}
+        groomInitial={s.groomInitial}
+        brideInitial={s.brideInitial}
+        onInitials={s.setInitials}
         groomFull={s.groomFull}
         brideFull={s.brideFull}
         onGroomFull={s.setGroomFull}

@@ -491,7 +491,7 @@ export default defineTheme({
             <div class="dx-hero-branch" aria-hidden="true"></div>
 
             ${hero
-              ? html`<figure class="dx-mob-arch dx-r"><img src="${hero}" alt="Ảnh cưới ${ctx.names.first} và ${ctx.names.second} dưới tán đào phai" loading="eager"><span class="dx-monogram" aria-hidden="true">${chuDau(ctx.names.first)}<i>·</i>${chuDau(ctx.names.second)}</span></figure>`
+              ? html`<figure class="dx-mob-arch dx-r"><img src="${hero}" alt="Ảnh cưới ${ctx.names.first} và ${ctx.names.second} dưới tán đào phai" loading="eager"><span class="dx-monogram" aria-hidden="true">${ctx.monogram.first}<i>·</i>${ctx.monogram.second}</span></figure>`
               : ''}
 
             <div class="dx-hero-editorial dx-r">

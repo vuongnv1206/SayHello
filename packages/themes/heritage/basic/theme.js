@@ -13,7 +13,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
     <i aria-hidden="true"></i><i aria-hidden="true"></i>
     <span class="hr-cover">
       <small>Trân trọng kính mời</small>
-      <b>${c.names.first.slice(0,1)} <em>&amp;</em> ${c.names.second.slice(0,1)}</b>
+      <b>${c.monogram.first} <em>&amp;</em> ${c.monogram.second}</b>
       <span>${coverDate(c)}</span>
       ${drawing(1)}
       <small>Chạm để mở</small>

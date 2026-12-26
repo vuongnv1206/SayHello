@@ -76,6 +76,8 @@ export type InviteDraftSnapshot = {
   bride: string;
   groomFull: string;
   brideFull: string;
+  groomInitial?: string;
+  brideInitial?: string;
   order: string;
   families: Family[];
   voice: string;
@@ -109,6 +111,8 @@ export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
     bride: s.bride,
     groomFull: s.groomFull,
     brideFull: s.brideFull,
+    ...(s.groomInitial && { groomInitial: s.groomInitial }),
+    ...(s.brideInitial && { brideInitial: s.brideInitial }),
     order: s.order,
     families: s.families.map((f) => ({ ...f })),
     voice: s.voice,
@@ -235,6 +239,7 @@ export function snapshotsEqual(a: InviteDraftSnapshot, b: InviteDraftSnapshot): 
     a.bride === b.bride &&
     a.groomFull === b.groomFull &&
     a.brideFull === b.brideFull &&
+    a.groomInitial === b.groomInitial && a.brideInitial === b.brideInitial &&
     a.order === b.order &&
     a.voice === b.voice &&
     a.music === b.music &&

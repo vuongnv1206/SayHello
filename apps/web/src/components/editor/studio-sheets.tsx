@@ -4,6 +4,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
+import { hasMonogram, monogram } from "@sayhello/engine/monogram";
 import { WeddingDateTimePicker } from "@/components/ui/date-picker";
 import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
 import {
@@ -24,6 +25,15 @@ import { SceneIndex, type SceneEntry } from "./scene-index";
 const studioInput =
   "h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] sm:text-[14px] text-[var(--studio-ink)] placeholder:text-[var(--studio-muted)] outline-none transition-colors hover:border-[var(--studio-line-strong)] focus:border-[var(--studio-ink)]";
 const studioLabel = "mb-1.5 block text-[13px] font-medium text-[var(--studio-muted)]";
+
+function InitialInput({ value, placeholder, change }: { value: string; placeholder: string; change: (v: string) => void }) {
+  const [composing, setComposing] = useState<string | null>(null);
+  return <input className={studioInput} value={composing ?? value} placeholder={placeholder || "Tự động"}
+    onFocus={e => e.target.select()}
+    onCompositionStart={e => setComposing(e.currentTarget.value)}
+    onCompositionEnd={e => { setComposing(null); change(e.currentTarget.value); }}
+    onChange={e => composing === null ? change(e.target.value) : setComposing(e.target.value)} />;
+}
 
 export function TemplatePickerPopover({
   onResetDesign, canReset,
@@ -291,6 +301,11 @@ export type StudioSheetsProps = {
   onPatchAccount: (i: number, p: Partial<AccountForm>) => void;
   groom?: string;
   bride?: string;
+  order: string;
+  onOrder: (value: string) => void;
+  groomInitial: string;
+  brideInitial: string;
+  onInitials: (g: string, b: string) => void;
   groomFull?: string;
   brideFull?: string;
   onGroomFull?: (v: string) => void;
@@ -354,6 +369,7 @@ export function StudioSheets({
   onPatchAccount,
   groom = "",
   bride = "",
+  order, onOrder, groomInitial, brideInitial, onInitials,
   groomFull = "",
   brideFull = "",
   onGroomFull,
@@ -384,6 +400,8 @@ export function StudioSheets({
   needsAuthToSave,
   onSubmit,
 }: StudioSheetsProps) {
+  const auto = monogram(theme, groom, bride, order);
+  const mark = monogram(theme, groom, bride, order, groomInitial, brideInitial);
   const quick = sheet === "quick";
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
@@ -519,6 +537,27 @@ export function StudioSheets({
                       <span className={studioLabel}>Thử tên khách mời</span>
                       <input value={guest} maxLength={40} onChange={(e) => onGuest(e.target.value)} placeholder="Cô Hoa" className={studioInput} />
                     </div>
+                  )}
+                  <button type="button" className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg bg-[var(--studio-hover)] px-3 text-[14px]"
+                    aria-label="Đổi thứ tự tên" onClick={() => onOrder(order === "bride-first" ? "groom-first" : "bride-first")}>
+                    <span>{order === "bride-first" ? "Cô dâu trước" : "Chú rể trước"}</span>
+                    <span>⇄ Đổi thứ tự</span>
+                  </button>
+                  {hasMonogram(theme) && (
+                    <fieldset className="grid min-w-0 gap-2">
+                      <legend className={studioLabel}>Chữ lồng tên · {mark.first || "…"} &amp; {mark.second || "…"}</legend>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(["groom", "bride"] as const).map(role => (
+                          <label key={role} className={studioLabel}>
+                            {role === "groom" ? "Chữ chú rể" : "Chữ cô dâu"}
+                            <InitialInput placeholder={auto[role]} value={role === "groom" ? groomInitial : brideInitial}
+                              change={v => role === "groom" ? onInitials(v, brideInitial) : onInitials(groomInitial, v)} />
+                          </label>
+                        ))}
+                      </div>
+                      {(groomInitial || brideInitial) && <button type="button" className="min-h-11 cursor-pointer text-[14px]"
+                        onClick={() => onInitials("", "")}>Dùng chữ tự động</button>}
+                    </fieldset>
                   )}
                   {onGroomFull && onBrideFull && (
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

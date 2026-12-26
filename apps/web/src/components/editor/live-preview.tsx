@@ -21,6 +21,8 @@ export type LivePreviewPayload = {
   bride: string;
   groomFull: string;
   brideFull: string;
+  groomInitial?: string;
+  brideInitial?: string;
   order: string;
   city: string;
   voice: string;

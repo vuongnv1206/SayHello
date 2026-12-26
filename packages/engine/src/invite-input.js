@@ -1,3 +1,4 @@
+import { initialLetter } from './monogram.js';
 import { readLayout } from './section-layout.js';
 const paperThemes=['botanical-pressed-wildflower','wild-stems'];
 // Kiểm tra dữ liệu cặp đôi nhập khi tạo hoặc sửa thiệp, và ghép nó lên dữ liệu mặc định của mẫu.
@@ -168,6 +169,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     dressColors:(Array.isArray(body.vows?.dressColors)?body.vows.dressColors:[]).slice(0,4)
       .filter(color=>typeof color==='string' && /^#[a-f0-9]{6}$/i.test(color))
   } : null;
+  const groomInitial = initialLetter(body.groomInitial);
+  const brideInitial = initialLetter(body.brideInitial);
   const sectionLayout = readLayout(body.theme, body.sectionLayout);
   const content = {
     ...(sectionLayout.length ? { sectionLayout } : {}),
@@ -175,6 +178,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(Object.keys(chapters).length ? {chapters} : {}),
     groom: { short: groom, full: clean(body.groomFull, 60) || groom }, bride: { short: bride, full: clean(body.brideFull, 60) || bride },
     city: clean(body.city, 40), date: events[main]?.date || '', events, accounts,
+    ...(groomInitial ? { groomInitial } : {}),
+    ...(brideInitial ? { brideInitial } : {}),
     ...(brideFirst ? { order: 'bride-first' } : {}),
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
@@ -218,6 +223,8 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(demo.vowsDemo || ['demo-exhibit', 'demo-stitch', 'demo-starlit', 'demo-korean'].includes(demo.slug) ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
     ...(['exhibit',...paperThemes].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
     slug, apiUrl: '/api/thiep', accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
+    ...(content.groomInitial ? { groomInitial: content.groomInitial } : {}),
+    ...(content.brideInitial ? { brideInitial: content.brideInitial } : {}),
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,
     events,
     places: events.filter(e => e.address || e.venue).map(e => ({ label: e.title, address: e.address || e.venue })),
