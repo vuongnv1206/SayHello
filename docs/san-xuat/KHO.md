@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi chia sẻ bản nháp sang thiết bị khác, URL blob trên máy tạo không dùng được. Dựng bản xem trên máy chủ, bỏ dữ liệu tài khoản mừng cưới trước khi render, tải từng tệp theo phiên bản rồi mới chuyển link sang bản đủ tệp. Kiểm tra cả URL ảnh sau thu hồi và trường hợp cập nhật dở trong `tests/studio-api.mjs`.
+
 - **Mời đích danh** · Chuẩn hóa chữ Unicode trước khi tạo link và đọc tên từ link, bỏ ký tự điều khiển hướng văn bản. Không cắt đôi emoji. Dùng `textContent` cho tên trên thiệp. Ưu tiên vị trí đầu trên bìa và đầu thân thiệp, giữ lời gọi mặc định về sau. Kiểm tra tên có dấu, dấu & và #, sửa ô RSVP và chuyển về link chung. Không dùng tên trong link làm mã xác thực.
 
 - **Lời chúc chuyển động** · [Thắng Trang](https://thiepcuoithangtrang.web.app/) dùng `flyWish` và `flyAcross`, khởi động sau 5 giây, di chuyển khoảng 55 px/s và chừa khoảng giữa các lượt. Đã đọc JS, CSS và khảo sát 320/390/1440, không gửi phản hồi. SayHello dùng một dòng, đợi kết thúc trước lượt tiếp, không lặp tự động. Thông báo nhẹ và Bong bóng trích hai dòng, giữ toàn văn trong sổ. Chọn danh sách theo mẫu trong `packages/engine/src/wish-motion.js`. Chỉ dùng nội dung từ API công khai. Tạm dừng bằng `animation-play-state` để tiếp tục đúng vị trí.

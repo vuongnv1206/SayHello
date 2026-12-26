@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.1 · Chia sẻ bản xem](STUDIO.md) đã kiểm tra cục bộ với PGlite và hai phiên trình duyệt độc lập trong Playwright. Kiểm tra lại 64 mẫu trong Studio và chế độ xem khách. Chưa triển khai migration từ xa hay thử camera điện thoại thật.
+
 - Đợt 6.3 · `tests/guest-name.spec.mjs` mở 64 mẫu ở 390 px trên Chromium với ngày cưới đã qua, kiểm tra số lần hiện tên, ô điền sẵn và bộ đếm. Thử mở lại Phong Thư, tên đặc biệt và link chung Stitch. `tests/studio-api.mjs` kiểm tra chép lời mời, link chung, link riêng, từ chối clipboard và tách danh sách ở 320/390/1440 px bằng clipboard giả lập. Chưa thử Zalo thực. Tiếp theo [7.1](STUDIO.md) là QR và link xem trước có thể thu hồi.
 
 - Đợt 6.2 · Đã nối hiệu ứng sổ vào Lưu & gửi, mặc định tắt. `tests/studio-guestbook.spec.mjs` xác nhận vị trí sổ trên 64 mẫu, chọn và khôi phục Bay ngang trên Phong Thư. `tests/studio-api.mjs` kiểm tra Phong Thư Nâu trầm 320 px với Thông báo nhẹ, Rêu sâu 390 px với Bong bóng, Lam khói 1440 px với Bay ngang. Đã thử tắt, bật lại, phát lại, nhập chữ, hộp thoại mô phỏng, lite và giảm chuyển động trên Chromium. Chưa thử máy thật.

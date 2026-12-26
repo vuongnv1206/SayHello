@@ -122,6 +122,7 @@ Phạm vi thử nghiệm trong `packages/engine/src/section-layout.js` gồm Pho
 ### Đợt 7 · Xem thử an toàn, kiểm tra và phát hành
 
 - [ ] **7.1 (17, 29).** Xem thử đúng dữ liệu sẽ phát hành, gồm các chế độ ở bảng đầu. QR mở trên điện thoại, tải lại để lấy bản mới. Link xem trước riêng có thể thu hồi, không cấp quyền sửa, không ghi phản hồi, mặc định che thông tin ngân hàng khi chia sẻ. Cần nơi lưu bản xem trước và tài nguyên mà thiết bị thứ hai truy cập được. Không lộ URL chỉnh sửa.
+  - Đã có **Xem thử → Chia sẻ bản xem thử → Tạo link và QR**. Người có link xem được nội dung và tài nguyên đã chia sẻ trong 24 giờ. Cập nhật thủ công giữ link, tải lại để thấy thay đổi. Thu hồi từ trình duyệt tạo link. Cần chạy migration `20261226200000_studio_previews.sql` trước khi dùng trên máy chủ. Còn thử quét bằng điện thoại thật qua mạng và nghiệm thu các chế độ xem.
 - [ ] **7.2 (05, 26, 34).** Kiểm tra nền trên dữ liệu và bản render nhiều khổ. Kiểm tra tràn chữ, che mặt, tương phản, lỗi tải, dữ liệu mẫu, sự kiện chính, chỉ đường, QR, RSVP và ảnh chia sẻ. Tự sửa trình bày an toàn. Chỉ cản phát hành khi lỗi bắt buộc. Không chấm điểm hay đưa mục tùy chọn vào số còn thiếu.
 - [ ] **7.3 (27–28, 43).** Ảnh xem trước đường dẫn theo case có tùy chỉnh nhẹ, tải QR và thiệp tĩnh. Sao chép lời mời. Nháp tách khỏi bản công khai. Xác nhận thay đổi quan trọng, cập nhật chủ động, giữ URL, QR và phản hồi. Lỗi cập nhật giữ nguyên bản cũ. Khôi phục lịch sử phát hành không xóa RSVP.
 

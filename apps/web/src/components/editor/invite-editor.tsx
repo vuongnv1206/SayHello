@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { PreviewShare } from "./preview-share";
 import { StudioCanvas } from "./studio-canvas";
 import type { SceneEntry } from "./scene-index";
 import type { CoverFrame } from "./photos/cover-fit";
@@ -249,7 +250,7 @@ export function InviteEditor({
             </svg>
             <span className="hidden sm:inline">{previewMode ? "Quay lại sửa" : "Xem thử"}</span>
           </button>
-          <ThemeToggle className="!h-8 !w-8 !min-h-0 !min-w-0 rounded-full !border-transparent !bg-transparent hover:!bg-[var(--studio-hover)]" />
+          {previewMode ? <PreviewShare payload={s.previewPayload} placements={s.placements} missing={missing.size} /> : <ThemeToggle className="!h-8 !w-8 !min-h-0 !min-w-0 rounded-full !border-transparent !bg-transparent hover:!bg-[var(--studio-hover)]" />}
           <button
             type="button"
             onClick={() => setSheet("publish")}
