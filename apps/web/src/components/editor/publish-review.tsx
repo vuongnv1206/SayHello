@@ -10,7 +10,7 @@ const widths = [320, 390, 1440];
 const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trước khi gửi.";
 
 // Match the whole message once, then check each rendered line, including text after <br>.
-function messageFields(doc: Document, p: LivePreviewPayload) {
+function reviewFields(doc: Document, p: LivePreviewPayload) {
   const normalize = (value = "") => value.normalize("NFC").replace(/\s+/g, " ").trim();
   const messages = [
     { value: normalize(p.thanks), label: "Lời cảm ơn", scene: /cam-on|thanks|closing/ },
@@ -18,17 +18,41 @@ function messageFields(doc: Document, p: LivePreviewPayload) {
     { value: normalize(p.letter), label: "Lời nhắn", scene: /letter|thu-ngo/ },
   ].filter(item => item.value);
   const labels = new WeakMap<Node, string>();
-  if (!messages.length) return labels;
-  for (const el of doc.querySelectorAll("p,blockquote,h2,h3,div,span")) {
-    if (el.childElementCount && [...el.children].some(child => child.tagName !== "BR")) continue;
-    const text = normalize([...el.childNodes].map(node => node.nodeName === "BR" ? " " : node.textContent).join(""));
-    const matches = messages.filter(item => item.value === text);
-    if (!matches.length) continue;
-    const scene = el.closest("[data-scene]")?.getAttribute("data-scene") || "";
-    const label = (matches.find(item => item.scene.test(scene)) || matches[0]).label;
-    for (const child of el.childNodes) if (child.nodeType === Node.TEXT_NODE) labels.set(child, label);
+  const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])]
+    .map(value => normalize(value)).filter(Boolean);
+  // Only reassemble inline typography. Never join unrelated paragraphs or form controls.
+  function collect(el: Element, nodes: Node[], split = false): string | null {
+    if (el.hasAttribute("hidden")) return "";
+    if (!split && el.getAttribute("aria-hidden") === "true") return "";
+    const splitLabel = el.matches(".split[aria-label]") && el.getAttribute("aria-label");
+    let text = "";
+    for (const child of el.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        nodes.push(child);
+        text += child.textContent;
+      } else if (child.nodeName === "BR") text += " ";
+      else if (child.nodeType === Node.ELEMENT_NODE) {
+        const part = child as Element;
+        if (!part.matches("span,b,strong,em,i,small,mark,u,sup,sub,wbr")) return null;
+        const nested = collect(part, nodes, split || !!splitLabel);
+        if (nested === null) return null;
+        text += nested;
+      }
+    }
+    return splitLabel && normalize(splitLabel) !== normalize(text) ? null : text;
   }
-  return labels;
+  for (const el of doc.querySelectorAll("p,blockquote,h1,h2,h3,h4,div,span,figcaption")) {
+    if (el.closest("[hidden],[aria-hidden=true]")) continue;
+    const nodes: Node[] = [];
+    const text = normalize(collect(el, nodes) ?? "");
+    if (!text) continue;
+    const matches = messages.filter(item => item.value === text);
+    const scene = el.closest("[data-scene]")?.getAttribute("data-scene") || "";
+    const label = (matches.find(item => item.scene.test(scene)) || matches[0])?.label ||
+      (fields.includes(text) ? text : "");
+    if (label) for (const node of nodes) if (!labels.has(node)) labels.set(node, label);
+  }
+  return { labels, fields };
 }
 
 function inspect(doc: Document, messages: WeakMap<Node, string>, issues: Set<string>, width: number, fields: string[], cuts: Map<string, Set<string>>) {
@@ -40,7 +64,8 @@ function inspect(doc: Document, messages: WeakMap<Node, string>, issues: Set<str
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const value = node.textContent?.trim();
     const el = node.parentElement;
-    if (!value || !el || el.closest("script,style,svg,template,noscript,[hidden],[aria-hidden=true]")) continue;
+    if (!value || !el || el.closest("script,style,svg,template,noscript,[hidden]")) continue;
+    if (!messages.has(node) && el.closest("[aria-hidden=true]")) continue;
     const field = messages.get(node) || fields.find(text => text.length >= 2 && value.includes(text));
     if (!field || seen.has(field)) continue;
     range.selectNodeContents(node);
@@ -188,17 +213,16 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
     if ([...doc.images].some(img => img.hasAttribute("src") && img.complete && !img.naturalWidth)) {
       issues.add("Có ảnh chưa tải được. Hãy kiểm tra lại trong mục Ảnh.");
     }
-    const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])].filter(Boolean);
     const check = await coverCheck(doc, urls.get(Math.max(0, photos.findIndex(photo => photo.role === "hero"))));
     signal.throwIfAborted();
-    const messages = messageFields(doc, p);
+    const { labels, fields } = reviewFields(doc, p);
     const cuts = new Map<string, Set<string>>();
     for (const width of widths) {
       frame.width = String(width);
       void frame.offsetWidth;
       await doc.fonts.ready;
       signal.throwIfAborted();
-      const lines = inspect(doc, messages, issues, width, fields, cuts);
+      const lines = inspect(doc, labels, issues, width, fields, cuts);
       check?.(issues, lines);
     }
     for (const [field, devices] of cuts) {

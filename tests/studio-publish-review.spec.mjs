@@ -28,9 +28,11 @@ try {
       if (!route.request().postDataJSON().guestPreview) return route.continue();
       await route.fulfill({contentType:"text/html",body:`<!doctype html>
       <style>@media (width:${width}px){p{overflow:hidden;width:5px;white-space:nowrap}}</style>
-      <body><p>Quang</p>
-      <section data-scene="cam-on"><div style="height:21px;line-height:20px;overflow-y:hidden">Cảm ơn bạn!<br>Hẹn gặp lại.</div></section>
-      <section data-scene="rsvp"><p>Mong nhận được hồi âm.</p></section>
+      <body><p><span class="split" aria-label="Quang"><span class="split-w"><span aria-hidden="true">Qu</span><span aria-hidden="true">ang</span></span></span></p>
+      <p aria-hidden="true">Như</p>
+      <p><span class="split" aria-label="Khác"><span aria-hidden="true">Như</span></span></p>
+      <section data-scene="cam-on"><div style="height:21px;line-height:20px;overflow-y:hidden">${width===390?"Cảm ơn bạn!<br>Hẹn gặp lại.":"Cảm <em>ơn bạn!</em><br><strong>Hẹn <span>gặp lại.</span></strong>"}</div></section>
+      <section data-scene="rsvp"><p>${width===390?"Mong nhận được hồi âm.":"Mong <span>nhận được</span> hồi âm."}</p></section>
       <div style="background:#fff"><span style="${width===320?"color:#ccc;background:#fff":width===390?"color:rgba(0,0,0,.35);background:rgba(255,255,255,.4)":"color:#222"}">Tư gia</span></div>
       <div style="height:22px;line-height:20px;overflow:hidden">Buổi lễ<br><span>Nhà riêng</span></div>
       <div style="background:linear-gradient(135deg,#111 0%,#222 100%)"><span style="color:${width===1440?"#333":"white"}">Huế</span></div>
@@ -45,6 +47,7 @@ try {
     await page.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/}).click();
     const note=page.getByText(/Kiểm tra dòng “Quang”/);
     await note.waitFor();
+    assert.equal(await page.getByText(/Kiểm tra dòng “Như”/).count(),0);
     assert.match(await note.innerText(),width===1440?/máy tính/:/điện thoại/);
     assert.match(await page.getByText(/Kiểm tra dòng “Nhà riêng”/).innerText(),/điện thoại và máy tính/);
     assert.match(await page.getByText(/Kiểm tra dòng “Lời cảm ơn”/).innerText(),/điện thoại và máy tính/);

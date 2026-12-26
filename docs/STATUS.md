@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 7.2 · `tests/studio-publish-review.spec.mjs` bổ sung tên tách chữ, lời lồng thẻ và ngắt dòng. Kiểm tra không báo nhầm chữ ẩn và nhãn không khớp trên Chromium 320/390/1440 px. Bảy mẫu đang mở không phát sinh cảnh báo với dữ liệu thử.
+
 - Đợt 7.2 · `tests/studio-publish-review.spec.mjs` kiểm tra mất dòng cuối lời cảm ơn, cắt ngang lời xác nhận theo khổ và chạy bản khách có lời tự viết của bảy mẫu đang mở. Chromium 320/390/1440 px. Tin Hỷ giữ nội dung báo hỷ riêng.
 
 - Tên hai bạn · `tests/studio-same-names.spec.mjs` kiểm tra trên Stitch 320/390/1440 px. Chạm tên thứ hai khi hai người trùng tên, đổi thứ tự, chuyển ô bằng Enter, hủy, áp dụng và tải lại. Chạm cả cụm ưu tiên ô trống nếu thiếu tên.
