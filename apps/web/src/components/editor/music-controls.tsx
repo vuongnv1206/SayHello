@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { bindPlayback, musicOptions } from "@sayhello/engine/music";
+import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
+import type { MusicOptions } from "./types";
+
+type Props = {
+  tracks: [string, string][];
+  music: string;
+  start: number;
+  options?: MusicOptions;
+  select: (track: string) => void;
+  setStart: (seconds: number) => void;
+  update: (value: MusicOptions) => void;
+};
+
+const favoriteKey = "sayhello:nhac-yeu-thich";
+function readFavorites(): string[] {
+  try {
+    const ids = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
+    return Array.isArray(ids) ? ids.filter(id => typeof id === "string") : [];
+  } catch { return []; }
+}
+
+const defaults = musicOptions(undefined);
+const time = (seconds: number) => Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
+
+export function MusicControls(props: Props) {
+  const { tracks, music, select } = props;
+  const [favorites, setFavorites] = useState(readFavorites);
+  const [savedOnly, filter] = useState(false);
+  const [volatile, warn] = useState(false);
+  const chosen = tracks.some(([id]) => id === music);
+  const saved = favorites.includes(music);
+  const available = tracks.filter(([id]) => favorites.includes(id));
+  function toggleFavorite() {
+    const next = saved ? favorites.filter(id => id !== music) : [...favorites, music];
+    if (saved && available.length <= 1) filter(false);
+    setFavorites(next);
+    try {
+      localStorage.setItem(favoriteKey, JSON.stringify(next));
+      warn(false);
+    } catch { warn(true); }
+  }
+  return (
+    <div className="space-y-2">
+      {available.length > 0 && <button type="button" aria-pressed={savedOnly}
+        className="min-h-10 text-[13px] underline underline-offset-4" onClick={() => filter(!savedOnly)}>
+        {savedOnly ? "Hiện tất cả bản nhạc" : "Chỉ xem yêu thích (" + available.length + ")"}
+      </button>}
+      <div className="flex items-center gap-2">
+      <div className="min-w-0 flex-1">
+      <Select ariaLabel="Nhạc nền" size="sm" value={music} onChange={select}>
+        {savedOnly && chosen && !saved && <option value={music} disabled>{tracks.find(([id]) => id === music)?.[1]}</option>}
+        <option value="">Theo mẫu</option>
+        {(savedOnly ? available : tracks).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        <option value="off">Không dùng nhạc</option>
+      </Select>
+      </div>
+      {chosen && <button type="button" aria-pressed={saved} aria-label="Yêu thích bản nhạc" onClick={toggleFavorite}
+        className="size-11 shrink-0 rounded-full text-2xl hover:bg-[var(--studio-hover)]">{saved ? "♥" : "♡"}</button>}
+      </div>
+      {volatile && <p role="status" className="text-[13px]">Chưa lưu được yêu thích trên thiết bị này.</p>}
+      {chosen && <Track key={music} {...props} />}
+    </div>
+  );
+}
+
+function Track({ music, start, options = defaults, setStart, update }: Props) {
+  const ref = useRef<HTMLAudioElement>(null);
+  const [advanced, show] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const audio = ref.current;
+    if (!audio) return;
+    const cleanup = bindPlayback(audio, start, options);
+    return () => {
+      audio.pause();
+      cleanup();
+    };
+  }, [start, options]);
+
+  function listen() {
+    const audio = ref.current;
+    if (!audio) return;
+    if (!audio.paused) { audio.pause(); return; }
+    setError(false);
+    audio.play().catch(e => { if (e.name !== "AbortError") setError(true); });
+  }
+
+  const end = options.end && options.end < duration ? options.end : duration;
+  return (
+    <>
+      <audio ref={ref} src={`/assets/music/${encodeURIComponent(music)}.mp3`} preload={advanced ? "metadata" : "none"}
+        onLoadedMetadata={e => setDuration(Math.min(300,Math.floor(e.currentTarget.duration)))}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setError(true)} />
+      <div className="flex justify-between text-sm">
+        <button type="button" onClick={listen} className="min-h-11 rounded-xl bg-[var(--studio-hover)] px-4">{playing ? "Dừng" : "Nghe thử"}</button>
+        <button type="button" aria-expanded={advanced} className="min-h-11 px-2" onClick={() => show(!advanced)}>{advanced ? "Thu gọn" : "Nâng cao"}</button>
+      </div>
+      {error && <p role="alert" className="text-sm text-danger">Chưa nghe được bản nhạc này. Hãy thử lại.</p>}
+      {advanced && <div className="space-y-3 rounded-xl bg-[var(--studio-hover)] p-3 text-sm">
+        {duration > 1 && <>
+          <div>Bắt đầu · {time(Math.min(start,duration-1))}
+            <RangeSlider ariaLabel="Bắt đầu" min={0} max={duration-1} value={Math.min(start,duration-1)} onChange={setStart} />
+          </div>
+          {start+1 < duration && <div>Kết thúc · {time(end)}
+            <RangeSlider ariaLabel="Kết thúc" min={start+1} max={duration} value={end}
+              onChange={value => update({ ...options, end: value === duration ? 0 : value })} />
+          </div>}
+        </>}
+        <div>Âm lượng · {options.volume}%
+          <RangeSlider ariaLabel="Âm lượng" min={0} max={100} value={options.volume}
+            onChange={volume => update({ ...options, volume })} />
+        </div>
+        <Toggle title="Phát lặp" note="Lặp lại đoạn nhạc đã chọn." checked={options.loop} onChange={loop => update({ ...options, loop })} />
+        <Toggle title="Vào nhạc nhẹ" note="Tăng dần âm lượng khi bắt đầu." checked={options.fade} onChange={fade => update({ ...options, fade })} />
+      </div>}
+    </>
+  );
+}

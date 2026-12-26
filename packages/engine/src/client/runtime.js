@@ -8,6 +8,7 @@ import { foilFx } from '../foil.js';
 import { createVoice } from '../voice.js';
 import { createBackend } from './backend.js';
 import { bindServices } from './services.js';
+import { bindPlayback, musicOptions } from "../music.js";
 import { bindPhotos, setupThumbs } from './photos.js';
 import { bindFilmstrip } from './filmstrip.js';
 import { bindFloatingWishes } from './loi-noi.js';
@@ -57,32 +58,12 @@ function bindMusic(ctx) {
   if (!audio || !btn) return;
   const KEY = 'sayhello:music-off';
   const sync = () => { const on = !audio.paused; btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền'); };
-  let sought = false;
-  const seekStart = () => {
-    const start = Number(ctx.data?.musicStart || 0);
-    if (sought || start <= 0) return;
-    sought = true;
-    const apply = () => { try { audio.currentTime = Math.min(start, Math.max(0, (audio.duration || start) - 1)); } catch {} };
-    if (audio.readyState >= 1) apply();
-    else audio.addEventListener('loadedmetadata', apply, { once: true });
-  };
-  const fadeIn = () => {
-    audio.volume = 0;
-    const t0 = performance.now();
-    const step = now => {
-      if (audio.paused) return;
-      const p = Math.max(0, Math.min(1, (now - t0) / 1200));
-      audio.volume = +(0.6 * p).toFixed(3);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const start = ctx.data.musicStart || 0;
+  bindPlayback(audio, start, musicOptions(ctx.data.musicOptions, start));
   const play = () => {
-    seekStart();
-    const p = audio.play();
-    if (p && typeof p.then === 'function') p.then(fadeIn).catch(() => {});
-    else fadeIn();
-    return p;
+    const promise = audio.play();
+    promise.catch(() => {});
+    return promise;
   };
   audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
   btn.addEventListener('click', () => {

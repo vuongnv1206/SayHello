@@ -10,7 +10,9 @@ import { EventDirections } from "./event-directions";
 import { invitationCopy } from "@sayhello/engine/invitation-copy";
 import { WheelTimePicker } from "./wheel-time-picker";
 import { lunarText } from "@sayhello/engine/lunar";
-import { RangeSlider, Select, Toggle } from "@/components/ui/form-controls";
+import { MusicControls } from "./music-controls";
+import type { MusicOptions } from "./types";
+import { Select, Toggle } from "@/components/ui/form-controls";
 import {
   getThemeStyles,
   WEDDING_STYLE_FILTERS,
@@ -372,6 +374,8 @@ export type StudioSheetsProps = {
   voice: string;
   music: string;
   musicStart: number;
+  musicOptions?: MusicOptions;
+  onMusicOptions: (value: MusicOptions) => void;
   tracks: [string, string][];
   onVoice: (v: string) => void;
   vows: VowsCopy;
@@ -438,7 +442,7 @@ export function StudioSheets({
   defaultHost, defaultVoice, wording = { host: "", region: "" }, onWording, rsvpLead, onRsvpLead, thanks, onThanks,
   voice,
   music,
-  musicStart,
+  musicStart, musicOptions, onMusicOptions,
   tracks,
   onVoice,
   vows, onVows, onMusic,
@@ -468,19 +472,8 @@ export function StudioSheets({
   const quick = sheet === "quick";
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
-  const [playing, setPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  function toggleAudio() {
-    const a = audioRef.current;
-    if (!a || !music || music === "off") return;
-    if (playing) { a.pause(); setPlaying(false); return; }
-    a.currentTime = musicStart > 0 ? musicStart : 0;
-    a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-  }
-
   return (
-    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { audioRef.current?.pause(); setPlaying(false); selectEvent(null); onClose(); } }}>
+    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { selectEvent(null); onClose(); } }}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
         <RadixDialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
@@ -784,30 +777,8 @@ export function StudioSheets({
               </div>
               <div>
                 <span className={studioLabel}>Nhạc nền</span>
-                <div className="flex items-center gap-2">
-                  <div className="min-w-0 flex-1">
-                    <Select size="sm" value={music} onChange={(next) => { audioRef.current?.pause(); setPlaying(false); onMusic(next); }}>
-                      <option value="">Theo mẫu</option>
-                      {tracks.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-                      <option value="off">Không dùng nhạc</option>
-                    </Select>
-                  </div>
-                  {music && music !== "off" && (
-                    <>
-                      <audio ref={audioRef} src={`/assets/music/${encodeURIComponent(music)}.mp3`} preload="none" onEnded={() => setPlaying(false)} />
-                      <button type="button" onClick={toggleAudio} className="h-10 shrink-0 cursor-pointer rounded-[8px] border border-[var(--studio-line)] px-3 text-[13px] hover:bg-[var(--studio-hover)]">
-                        {playing ? "Dừng" : "Nghe thử"}
-                      </button>
-                    </>
-                  )}
-                </div>
-                {music && music !== "off" && (
-                  <div className="mt-3 flex items-center gap-3 text-[13px] text-[var(--studio-muted)]">
-                    <span className="shrink-0">Bắt đầu ở giây</span>
-                    <RangeSlider min={0} max={120} step={5} value={musicStart} onChange={onMusicStart} />
-                    <span className="w-8 text-right tabular-nums text-[var(--studio-ink)]">{musicStart}s</span>
-                  </div>
-                )}
+                <MusicControls tracks={tracks} music={music} start={musicStart} options={musicOptions}
+                  select={onMusic} setStart={onMusicStart} update={onMusicOptions} />
               </div>
               <Toggle title="Hiệu ứng rơi và chạm" note="Tắt nếu muốn thiệp tĩnh hoàn toàn." checked={effects} onChange={onEffects} />
             </div>

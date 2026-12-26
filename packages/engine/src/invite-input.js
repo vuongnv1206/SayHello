@@ -1,3 +1,4 @@
+import { musicOptions } from './music.js';
 import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
 import { initialLetter } from './monogram.js';
@@ -200,6 +201,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(voice ? { voice } : {}),
     ...(music ? { music } : {}),
     ...(musicStart ? { musicStart } : {}),
+    ...(music && music !== 'off' && body.musicOptions ? { musicOptions: musicOptions(body.musicOptions,musicStart) } : {}),
     ...(body.effects === false ? { effects: false } : {}),
     ...(fxPreset && fxPreset !== 'auto' ? { fxPreset } : {}),
     ...(revealStyle && revealStyle !== 'auto' ? { revealStyle } : {}),
@@ -253,6 +255,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(content.sectionLayout ? { sectionLayout: content.sectionLayout } : {}),
     ...(content.revealStyle ? { revealStyle: content.revealStyle } : {}),
     ...(music ? { music: MUSIC_TRACKS.some(([id]) => id === music) ? `/assets/music/${music}.mp3` : '' } : {}),
+    ...(content.musicOptions && music !== 'off' ? { musicOptions: musicOptions(content.musicOptions,content.musicStart) } : {}),
     ...(Number.isInteger(content.musicStart) && content.musicStart > 0 ? { musicStart: content.musicStart } : {}),
     // Lời cảm ơn của cặp đôi là câu trọn vẹn; texts.thanks của nhiều mẫu chỉ là vế sau lời chào nên để khoá riêng
     ...(texts ? { texts: { ...demo.texts, ...(texts.letter ? { letter: texts.letter } : {}), ...(texts.rsvpLead ? { rsvpLead: texts.rsvpLead, ...(content.wording ? { rsvpLeadCustom: texts.rsvpLead } : {}) } : {}), ...(texts.thanks ? { thanksCustom: texts.thanks } : {}) } } : {}),

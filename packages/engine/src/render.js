@@ -109,6 +109,8 @@ export function renderDocument(theme, invite, opts = {}) {
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),
     ...(kind ? { kind } : {}),
+    ...(music && d.musicStart ? {musicStart:d.musicStart} : {}),
+    ...(music && d.musicOptions ? {musicOptions:d.musicOptions} : {}),
     photos: photoList(d, assetBase), focus: d.images?.focus || {},
     voice: ctx.voice, voiceText: theme.voiceText || {}, events: ctx.events.map(e => e.title), date: d.date,
     accounts: ctx.accounts.map(a => ({ who: a.who, bank: a.bank, bankCode: a.bankCode, number: a.number, name: a.name, qr: a.qr })),
@@ -160,7 +162,7 @@ ${extraFont && extraFont !== themeFont ? html`<link rel="preload" as="style" hre
 ${scenes}
 ${kind && kind !== 'an-hoi' ? '' : quickInfo(ctx, { rsvpScene })}
 <aside class="sh-group-note" data-sh="group-note" role="note" hidden><p></p><button type="button" class="sh-x" aria-label="${ctx.say('close')}">×</button></aside>
-${music ? html`<button class="sh-music" type="button" data-sh="music" aria-pressed="false" aria-label="Bật nhạc nền"><i aria-hidden="true">♪</i></button><audio id="sh-audio" src="${music}" preload="none" loop></audio>` : ''}
+${music ? html`<button class="sh-music" type="button" data-sh="music" aria-pressed="false" aria-label="Bật nhạc nền"><i aria-hidden="true">♪</i></button><audio id="sh-audio" src="${music}" preload="none"${d.musicOptions?.loop === false || d.musicStart || d.musicOptions?.end ? '' : ' loop'}></audio>` : ''}
 ${d.effects !== false ? html`<button class="sh-fx-btn" type="button" data-sh="fx" aria-pressed="true" aria-label="Tắt hoa rơi và hiệu ứng chạm"><i aria-hidden="true">✦</i></button>` : ''}
 <script type="application/json" id="sh-data">${jsonScript(client)}</script>
 <script type="module">import { boot } from '@sayhello/engine/client/runtime.js'; import theme from ${jsonScript(themeUrl + 'theme.js')}; boot(theme);</script>

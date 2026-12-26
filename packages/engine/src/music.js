@@ -1,0 +1,71 @@
+/** @param {{end?:number,volume?:number,loop?:boolean,fade?:boolean}|undefined} value */
+export function musicOptions(value, start = 0) {
+  const end = value?.end;
+  const volume = value?.volume;
+  return {
+    end: typeof end === 'number' && Number.isInteger(end) && end > start && end <= 300 ? end : 0,
+    volume: typeof volume === 'number' && Number.isFinite(volume) ? Math.round(Math.max(0,Math.min(100,volume))) : 60,
+    loop: value?.loop !== false,
+    fade: value?.fade !== false,
+  };
+}
+
+/** @param {HTMLAudioElement} audio
+ * @param {number} start
+ * @param {ReturnType<typeof musicOptions>} options */
+export function bindPlayback(audio, start, options) {
+  const target = options.volume / 100;
+  let frame = 0, timer = 0;
+  const from = () => Number.isFinite(audio.duration) ? Math.min(start, Math.max(0,audio.duration-1)) : start;
+  const stopTimer = () => clearTimeout(timer);
+  const reset = () => { audio.currentTime = from(); };
+  function check() {
+    stopTimer();
+    if (audio.paused || !options.end || options.end >= audio.duration) return;
+    const remaining = options.end - audio.currentTime;
+    if (remaining <= 0) {
+      if (!options.loop) audio.pause();
+      reset();
+    }
+    if (!audio.paused) timer = window.setTimeout(check, Math.max(20,(options.end - audio.currentTime)*1000));
+  }
+  function ended() {
+    if (options.loop) {
+      reset();
+      audio.play().catch(() => {});
+    }
+  }
+  function play() {
+    if (audio.currentTime < from() || audio.ended || (options.end && audio.currentTime >= options.end)) reset();
+    cancelAnimationFrame(frame);
+    audio.volume = options.fade ? 0 : target;
+    if (options.fade) {
+      const begin = performance.now();
+      const step = now => {
+        if (audio.paused) return;
+        const p = Math.max(0,Math.min(1,(now-begin)/1200));
+        audio.volume = target*p;
+        if (p < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }
+    check();
+  }
+  const pause = () => { stopTimer(); cancelAnimationFrame(frame); };
+  audio.loop = options.loop && !start && !options.end;
+  audio.volume = options.fade ? 0 : target;
+  audio.addEventListener('loadedmetadata',reset);
+  audio.addEventListener('play',play);
+  audio.addEventListener('pause',pause);
+  audio.addEventListener('timeupdate',check);
+  audio.addEventListener('ended',ended);
+  if (audio.readyState >= 1) reset();
+  return () => {
+    pause();
+    audio.removeEventListener('loadedmetadata',reset);
+    audio.removeEventListener('play',play);
+    audio.removeEventListener('pause',pause);
+    audio.removeEventListener('timeupdate',check);
+    audio.removeEventListener('ended',ended);
+  };
+}

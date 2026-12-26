@@ -368,3 +368,13 @@ test('đổi giọng giữ chủ thể theo mẫu hoặc case, ưu tiên lựa c
   assert.equal(make('blue').texts.rsvpLead,'Hẹn gặp cả nhà');
   assert.equal(make('classic',{voice:''}).invitation,null);
 });
+
+test('music preferences are bounded and disabled tracks carry no playback settings', () => {
+  const input = { ...body, music:'dao-buoc', musicStart:7, musicOptions:{end:15,volume:0,fade:false,loop:false} };
+  const read = patch => parseInvitationInput({...input,...patch}).value.content;
+  assert.deepEqual(buildInviteData({},read({}),'abc').musicOptions,input.musicOptions);
+  assert.deepEqual(read({musicOptions:{end:7,volume:110,loop:'false'}}).musicOptions,{end:0,volume:100,fade:true,loop:true});
+  assert.deepEqual(read({musicOptions:{end:1000,volume:'90'}}).musicOptions,{end:0,volume:60,fade:true,loop:true});
+  assert.equal(read({music:'off'}).musicOptions,undefined);
+  assert.equal(read({music:'off'}).musicStart,undefined);
+});

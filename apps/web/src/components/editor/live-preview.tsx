@@ -29,6 +29,7 @@ export type LivePreviewPayload = {
   voice: string;
   music: string;
   musicStart?: number;
+  musicOptions?: import("./types").MusicOptions;
   effects: boolean;
   fxPreset?: string;
   sectionLayout?: string[];

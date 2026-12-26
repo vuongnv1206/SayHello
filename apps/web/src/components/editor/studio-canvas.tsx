@@ -1376,7 +1376,7 @@ export function StudioCanvas({
       window.clearTimeout(t);
       controller.abort();
     };
-  }, [payload.theme, payload.photoRevision, payload.sectionLayout, payload.groomInitial, payload.brideInitial, payload.order, editorialContent, structuralVersion, loadIntoInactive]);
+  }, [payload.theme, payload.music, payload.musicStart, payload.musicOptions, payload.photoRevision, payload.sectionLayout, payload.groomInitial, payload.brideInitial, payload.order, editorialContent, structuralVersion, loadIntoInactive]);
 
   // Xoá inline overlay khi đổi mẫu hoặc đổi cấu trúc
   const prevThemeForInlineRef = useRef(payload.theme);

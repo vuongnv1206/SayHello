@@ -17,6 +17,8 @@ import {
   duplicateDraftEvent, MAX_DRAFT_EVENTS,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
+import { musicOptions as readMusicOptions } from "@sayhello/engine/music";
+import type { MusicOptions } from "./types";
 import { cancelImport, finishImport } from "./photos/draft-import";
 import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
@@ -98,6 +100,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [wording, applyWording] = useState<InviteDraftSnapshot["wording"]>();
   const [voice, setVoiceState] = useState("");
   const [music, setMusicState] = useState("");
+  const [musicOptions, setOptionsState] = useState<MusicOptions>();
   const [musicStart, setMusicStartState] = useState(0);
   const [effects, setEffectsState] = useState(true);
   const [fxPreset, setFxPresetState] = useState("auto");
@@ -164,6 +167,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setVoiceState(next.voice);
     setMusicState(next.music);
     setMusicStartState(next.musicStart);
+    setOptionsState(next.musicOptions);
     setEffectsState(next.effects);
     setFxPresetState(next.fxPreset);
     setRevealStyleState(next.revealStyle);
@@ -266,6 +270,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           next.voice = item.content.voice || "";
           next.music = item.content.music || "";
           next.musicStart = Number(item.content.musicStart || 0);
+          if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
           next.effects = item.content.effects !== false;
           next.fxPreset = item.content.fxPreset || "auto";
           next.revealStyle = item.content.revealStyle || "auto";
@@ -365,7 +370,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           if (typeof d.wording?.host === "string" && typeof d.wording.region === "string") next.wording = d.wording;
           if (typeof d.voice === "string") next.voice = d.voice;
           if (typeof d.music === "string") next.music = d.music;
-          if (typeof d.musicStart === "number") next.musicStart = d.musicStart;
+          if (typeof d.musicStart === "number") next.musicStart = Math.max(0, Math.min(300, Math.floor(d.musicStart)));
+          if (d.musicOptions) next.musicOptions = readMusicOptions(d.musicOptions, next.musicStart);
           if (typeof d.effects === "boolean") next.effects = d.effects;
           if (typeof d.fxPreset === "string") next.fxPreset = d.fxPreset;
           if (typeof d.revealStyle === "string") next.revealStyle = d.revealStyle;
@@ -423,7 +429,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
@@ -594,12 +600,17 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const setMusic = useCallback(
-    (v: string) => commitSnapshot((cur) => ({ ...cur, music: v }), { kind: "discrete" }),
+    (v: string) => commitSnapshot((cur) => ({ ...cur, music: v, musicStart: 0, musicOptions: undefined }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+
+  const setMusicOptions = useCallback(
+    (value: MusicOptions) => commitSnapshot(cur => ({ ...cur, musicOptions: readMusicOptions(value, cur.musicStart) }), { kind: "burst", key: "musicOptions" }),
     [commitSnapshot]
   );
 
   const setMusicStart = useCallback(
-    (v: number) => commitSnapshot((cur) => ({ ...cur, musicStart: v }), { kind: "burst", key: "musicStart" }),
+    (v: number) => commitSnapshot((cur) => ({ ...cur, musicStart: v, musicOptions: readMusicOptions(cur.musicOptions, v) }), { kind: "burst", key: "musicStart" }),
     [commitSnapshot]
   );
 
@@ -802,10 +813,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
 
   const previewPayload = useMemo<LivePreviewPayload>(() => ({
     photoSlug: editing || undefined, photoRevision, guest: guest || undefined, accepting,
-    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
+    theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events,
     families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
     accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
-  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
+  }), [editing, photoRevision, guest, accepting, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, city, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, main, events, families, accounts]);
 
   const address = pendingSlug || (slugTouched ? slug : slugOf(groom, bride));
 
@@ -823,7 +834,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
         slug: address, theme, palette, published, accepting, groom, bride, city, events, main,
-        groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, music, musicStart, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
+        groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
         accounts: accounts.map((a, i) => ({ ...a, who: WHO[i] })),
@@ -896,7 +907,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     }), { kind: "discrete" }),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     wording, setWording: (value: InviteDraftSnapshot["wording"]) => commitSnapshot(cur => ({ ...cur, wording: value }), { kind: "discrete" }),
-    families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
+    families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
     effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,

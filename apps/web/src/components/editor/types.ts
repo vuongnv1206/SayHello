@@ -2,6 +2,8 @@ import type { ThemeCategory } from "@/lib/theme-types";
 import type { WeddingStyle } from "@/lib/theme-styles";
 import type { VowsCopy } from "./sections/vows-fields";
 
+export type MusicOptions = ReturnType<typeof import("@sayhello/engine/music").musicOptions>;
+
 export type ThemeChoice = {
   archived?: boolean;
   id: string;
@@ -43,6 +45,7 @@ export type Stored = {
     voice?: string;
     music?: string;
     musicStart?: number;
+    musicOptions?: MusicOptions;
     effects?: boolean;
     fxPreset?: string;
     sectionLayout?: string[];

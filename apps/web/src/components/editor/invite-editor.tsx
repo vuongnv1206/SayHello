@@ -414,6 +414,8 @@ export function InviteEditor({
         voice={s.voice}
         music={s.music}
         musicStart={s.musicStart}
+        musicOptions={s.musicOptions}
+        onMusicOptions={s.setMusicOptions}
         tracks={tracks}
         onVoice={s.setVoice}
         vows={s.vows}

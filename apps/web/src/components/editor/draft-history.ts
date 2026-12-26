@@ -140,6 +140,7 @@ export type InviteDraftSnapshot = {
   voice: string;
   music: string;
   musicStart: number;
+  musicOptions?: import("./types").MusicOptions;
   effects: boolean;
   fxPreset: string;
   revealStyle: string;
@@ -192,6 +193,7 @@ export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
     voice: s.voice,
     music: s.music,
     musicStart: s.musicStart,
+    ...(s.musicOptions && { musicOptions: { ...s.musicOptions } }),
     effects: s.effects,
     fxPreset: s.fxPreset,
     revealStyle: s.revealStyle,
@@ -326,6 +328,7 @@ export function snapshotsEqual(a: InviteDraftSnapshot, b: InviteDraftSnapshot): 
     a.voice === b.voice &&
     a.music === b.music &&
     a.musicStart === b.musicStart &&
+    JSON.stringify(a.musicOptions) === JSON.stringify(b.musicOptions) &&
     a.effects === b.effects &&
     a.fxPreset === b.fxPreset &&
     a.revealStyle === b.revealStyle &&
