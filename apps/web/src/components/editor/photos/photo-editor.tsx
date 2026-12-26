@@ -5,6 +5,8 @@ import { DropdownMenu } from "radix-ui";
 import { swapDraftPhotos, arrangeDraftPhotos, photoMatch, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
+import { framedBlob } from "./frame-blob";
+import { FrameDialog } from "./frame-dialog";
 import { PhotoNote } from "./photo-note";
 import { AlbumManager } from "./album-manager";
 import {
@@ -28,10 +30,36 @@ const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 
 
 type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
 
+type LibraryItem = DraftPhotoItem & PhotoPlacement & { blob: Blob };
+
+function PreviewImage({ item, index }: { item: LibraryItem; index: number }) {
+  const [preview, setPreview] = useState("");
+  const { id, blob, frame } = item;
+  useEffect(() => {
+    if (!frame) return;
+    let active = true;
+    let url = "";
+    framedBlob({ id, blob, frame }).then(result => {
+      if (active) {
+        url = URL.createObjectURL(result);
+        setPreview(url);
+      }
+    }).catch(() => { if (active) setPreview(""); });
+    return () => {
+      active = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [id, blob, frame]);
+  // eslint-disable-next-line @next/next/no-img-element -- local draft
+  return <img src={(frame && preview) || item.url} alt={`Ảnh nháp ${index + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />;
+}
+
 function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
+  const [editingId, editFrame] = useState("");
   const [swapping, setSwapping] = useState("");
-  const [library, setItems] = useState<(DraftPhotoItem & PhotoPlacement)[]>([]);
+  const [library, setItems] = useState<LibraryItem[]>([]);
   const items = arrangeDraftPhotos(library, placements);
+  const editing = items.find(item => item.id === editingId);
   const originals = new Map<string, number>();
   const matches = items.map((item, i) => {
     if (item.digest) {
@@ -60,7 +88,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
       const mapped = records.map((r) => {
         const url = URL.createObjectURL(r.blob);
         urls.push(url);
-        return { preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
+        return { blob: r.blob, preserved: r.preserved, sample: r.sample, digest: r.digest, id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
       });
       setItems(mapped);
     }).catch(() => {
@@ -79,7 +107,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
     importing.current = true;
     setError("");
     setFailed([]);
-    const added: DraftPhotoItem[] = [];
+    const added: LibraryItem[] = [];
     const nextOrder = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1;
     for (const [i, raw] of files.entries()) {
       setStatus(`Đang thêm ảnh ${i + 1}/${files.length}…`);
@@ -101,7 +129,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
         await putDraftPhoto(rec);
         const url = URL.createObjectURL(compressed);
         addedUrls.current.add(url);
-        const item = { ...analysis, preserved: true as const, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
+        const item = { blob: compressed, ...analysis, preserved: true as const, id, name: rec.name, role, focus: 50 as const, order, createdAt, url, size: compressed.size };
         added.push(item);
         if (added.length === 1) {
           setItems(prev => [...prev, item]);
@@ -178,6 +206,10 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
           <button type="button" className="ml-4 min-h-11 text-ink-muted" onClick={() => setFailed([])}>Bỏ qua</button>
         </div>
       )}
+      {editing && <FrameDialog url={editing.url} initial={editing.frame} close={() => editFrame("")} apply={frame => {
+        changePlacement(editing.id, { frame, pinned: true, focus: 50 });
+        editFrame("");
+      }} />}
       {swapping && (
         <div className="sticky top-0 z-10 mt-2 flex items-center justify-between rounded-lg bg-subtle px-3 text-[13px] text-ink">
           Chọn ảnh đổi với ảnh {items.findIndex(item => item.id === swapping) + 1}
@@ -202,8 +234,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
                 }}
                 className="relative aspect-[4/5] cursor-crosshair overflow-hidden bg-subtle"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- blob preview cục bộ */}
-                <img src={item.url} alt={`Ảnh nháp ${idx + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />
+                <PreviewImage item={item} index={idx} />
                 <span className="absolute bottom-7 left-1 rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white">
                   #{idx + 1} · {FOCUS_LABELS[item.focus]}
                 </span>
@@ -226,6 +257,7 @@ function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: Plac
                       <DropdownMenu.Trigger aria-label={`Tùy chọn ảnh ${idx + 1}`} className="grid size-10 place-items-center rounded-full bg-black/65 text-white">•••</DropdownMenu.Trigger>
                       <DropdownMenu.Portal>
                         <DropdownMenu.Content align="end" collisionPadding={8} className="z-[9999] rounded-xl border border-line bg-subtle p-1 text-sm text-ink shadow-lg">
+                          {!item.hidden && <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft" onSelect={() => editFrame(item.id)}>Căn ảnh</DropdownMenu.Item>}
                           {!item.hidden && items.some(other => !other.hidden && other.id !== item.id) &&
                             <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft" onSelect={() => setSwapping(item.id)}>Đổi chỗ</DropdownMenu.Item>}
                           {item.preserved && <DropdownMenu.Item className="cursor-pointer rounded-lg px-4 py-3 focus:bg-accent-soft"

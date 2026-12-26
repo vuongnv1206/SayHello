@@ -263,3 +263,10 @@ test('swap retains slots and moves captions and focus with each photo', () => {
   assert.equal(swapDraftPhotos(items, 'a', 'deleted'), items);
   assert.equal(items[0], a);
 });
+
+test('draft framing rejects invalid dimensions and limits zoom and offsets', () => {
+  const read = frame => readPlacements([{ id: 'a', frame }])[0].frame;
+  assert.deepEqual(read({ zoom: 401, x: -1, y: 150 }), { zoom: 300, x: 0, y: 100 });
+  assert.equal(read({ zoom: 100, x: 40, y: 10 }), undefined);
+  assert.equal(read({ zoom: 120, x: Infinity, y: 10 }), undefined);
+});

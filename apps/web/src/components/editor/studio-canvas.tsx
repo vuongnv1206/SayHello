@@ -9,6 +9,7 @@ import { lunarText } from "@sayhello/engine/lunar";
 import type { LivePreviewPayload } from "./live-preview";
 import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
+import { framedBlob } from "./photos/frame-blob";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { compressImage, prepareDraftImage } from "./photos/image-tools";
 import { uploadInvitePhotoForRole } from "./photos/use-photo-upload";
@@ -1268,10 +1269,15 @@ export function StudioCanvas({
           return;
         }
         const html = await res.text();
+        const blobs: Blob[] = [];
+        for (const photo of photos) {
+          if (options?.signal?.aborted || version !== requestVersion.current) return;
+          blobs.push(await framedBlob(photo));
+        }
         if (options?.signal?.aborted || version !== requestVersion.current) return;
         // A previous preview may have become active while the fetch was pending.
         const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
-        const urls = photos.map(({ blob }) => URL.createObjectURL(blob));
+        const urls = blobs.map(blob => URL.createObjectURL(blob));
         for (const old of draftBatchUrlsRef.current[targetSlot]) {
           URL.revokeObjectURL(old);
           allObjectUrlsRef.current.delete(old);

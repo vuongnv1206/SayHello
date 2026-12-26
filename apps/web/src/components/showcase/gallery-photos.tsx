@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { framedBlob } from "../editor/photos/frame-blob";
 import { listDraftPhotos, putDraftPhoto, type DraftPhotoRecord } from "../editor/photos/draft-photos";
 import { arrangeDraftPhotos, readPlacements } from "../editor/draft-history";
 import { DRAFT_KEY } from "../editor/types";
@@ -17,21 +18,14 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
     try {
       const records = await listDraftPhotos(true);
       if (files.length) {
-        const { compressImage } = await import("../editor/photos/image-tools");
+        const { prepareDraftImage } = await import("../editor/photos/image-tools");
         let order = records.reduce((max, r) => Math.max(max, r.order), -1) + 1;
         for (const file of files) {
           if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("format");
-          const blob = await compressImage(file);
-          if (blob.size > 4 * 1024 * 1024) throw new Error("size");
-          const source = URL.createObjectURL(blob);
-          try {
-            const image = new Image();
-            image.src = source;
-            await image.decode();
-          } finally { URL.revokeObjectURL(source); }
+          const { file: blob, analysis } = await prepareDraftImage(file);
           const record: DraftPhotoRecord = {
             id: "draft-" + crypto.getRandomValues(new Uint32Array(4)).join("-"), name: blob.name, createdAt: Date.now(),
-            order, focus: 50, role: order === 0 ? "hero" : "", blob,
+            ...analysis, preserved: true, original: blob === file ? undefined : file, order, focus: 50, role: order === 0 ? "hero" : "", blob,
           };
           await putDraftPhoto(record);
           records.push(record);
@@ -97,7 +91,11 @@ export function usePhotoTrial(photos: PhotoTrial | null, theme: string, palette:
       if (!response.ok) throw new Error("preview");
       const result = await response.text();
       if (controller.signal.aborted) return;
-      for (const item of items) urls.push(URL.createObjectURL(item.blob));
+      for (const item of items) {
+        const blob = await framedBlob(item);
+        if (controller.signal.aborted) return;
+        urls.push(URL.createObjectURL(blob));
+      }
       setHtml(result.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g, (_, index) => urls[Number(index)] || ""));
     }
     render(photos).catch(() => {

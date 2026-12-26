@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 5.1 · Căn ảnh nháp, giữ vùng sau tải lại, hủy và đặt lại đã kiểm tra trên Chromium 320/390/1440 với `tests/studio-framing.spec.mjs`. Kiểm tra dữ liệu gửi và đổi vùng ảnh giữa hai lần thử lưu trong `tests/studio-upload-recovery.spec.mjs` bằng API giả lập. Chưa thử điện thoại thật hay tải lên máy chủ thật.
+
 - Đợt 5.1 · Đã kiểm tra đổi chỗ và giữ ghim sau tải lại, tải đúng từng byte ảnh gốc đã qua nén và ảnh không cần nén, giữ độ trong suốt trên Chromium 320/390/1440 bằng `tests/studio-photo-original.spec.mjs`.
 
 - Đợt 5.1 · Kiểm tra tệp ảnh hỏng xen giữa ảnh tốt, lỗi ghi IndexedDB giả lập, thử lại riêng ảnh lỗi và tự ghim khi căn tay trên Chromium 320/390/1440 bằng `tests/studio-photo-recovery.spec.mjs`.

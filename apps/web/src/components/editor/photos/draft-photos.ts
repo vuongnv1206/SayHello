@@ -1,3 +1,4 @@
+import { framedBlob } from "./frame-blob";
 import { arrangeDraftPhotos, type PhotoPlacement } from "../draft-history";
 
 // Lưu ảnh nháp phía trình duyệt (IndexedDB) khi chưa tạo slug trên máy chủ.
@@ -13,7 +14,7 @@ export type DraftPhotoMeta = {
   createdAt: number;
 };
 
-export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob; original?: File; preserved?: true; uploadId?: string };
+export type DraftPhotoRecord = DraftPhotoMeta & { blob: Blob; original?: File; preserved?: true; retiredUploads?: string[]; uploadFrame?: string; uploadId?: string };
 
 export type DraftPhotoItem = DraftPhotoMeta & { url: string; size: number; preserved?: true };
 
@@ -122,22 +123,29 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
     layout?: { revision: number; data: { order: string[]; palette: string; roles: Record<string,string>; focus: Record<string,number>; notes?: Record<string,string> } };
   };
   const known = new Map(photos.map(photo => [photo.slot, photo.id]));
-  const owned = new Set(records.map(photo => "library-" + photo.uploadId));
+  const obsolete = new Set<string>();
+  const owned = new Set<string>();
+  for (const record of records) {
+    for (const old of record.retiredUploads ?? []) obsolete.add("library-" + old);
+    if (record.uploadId) {
+      const slot = "library-" + record.uploadId;
+      if (record.hidden) obsolete.add(slot);
+      else owned.add(slot);
+    }
+  }
+  for (const slot of obsolete) owned.add(slot);
   if (photos.some(photo => !owned.has(photo.slot))) {
     throw new Error("Thư viện trên máy chủ đã thay đổi. Mở Quản lý để kiểm tra trước khi lưu tiếp.");
   }
-  // A photo may have been hidden locally between attempts. Detach its private
-  // upload before publishing. Keep the original in the local library.
-  for (const rec of records) {
-    if (!rec.hidden) continue;
-    const slot = "library-" + rec.uploadId;
+  // Only detach known uploads hidden or reframed since the previous attempt.
+  for (const slot of obsolete) {
     const id = known.get(slot);
     if (!id) continue;
     const removed = await fetch(url, {
       method: "DELETE", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slot, id }),
     });
-    if (!removed.ok) throw new Error("Chưa gỡ được ảnh đã ẩn khỏi bản riêng tư. Hãy thử lại.");
+    if (!removed.ok) throw new Error("Chưa gỡ được ảnh cũ khỏi bản riêng tư. Hãy thử lại.");
   }
   const order: string[] = [];
   const roles: Record<string, string> = {};
@@ -184,10 +192,24 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
 
 export async function prepareDraftPhotos(placements?: PhotoPlacement[]) {
   const records = await listDraftPhotos(true);
-  for (const record of records) {
-    if (record.uploadId) continue;
-    record.uploadId = crypto.randomUUID();
-    await putDraftPhoto(record);
+  const arranged = arrangeDraftPhotos(records, placements);
+  const sources = new Map(records.map(record => [record.id, record]));
+  for (const item of arranged) {
+    if (item.hidden) continue;
+    const record = sources.get(item.id)!;
+    const key = JSON.stringify(item.frame);
+    if (!record.uploadId || record.uploadFrame !== key) {
+      if (record.uploadId) {
+        record.retiredUploads = [...(record.retiredUploads ?? []), record.uploadId];
+        item.retiredUploads = record.retiredUploads;
+      }
+      record.uploadId = crypto.randomUUID();
+      record.uploadFrame = key;
+      await putDraftPhoto(record);
+    }
+    item.uploadId = record.uploadId;
+    // Never replace the stored source, even on a failed publication.
+    item.blob = await framedBlob(item);
   }
-  return arrangeDraftPhotos(records, placements);
+  return arranged;
 }

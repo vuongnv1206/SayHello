@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Lưu vùng căn theo phần trăm khoảng có thể kéo ở mỗi trục. Dùng cùng dữ liệu cho transform-origin trong hộp căn và tọa độ cắt trên canvas. Dựng lại từ bản chưa cắt, dùng chung kết quả cho thumbnail, Studio, thử mẫu và tải lên. Nếu đổi vùng sau một lần lưu lỗi, cấp mã tải lên mới và chỉ gỡ các bản cũ có mã thuộc chính nháp đó.
+
 - Ảnh nháp mới chỉ lưu thêm File gốc vào cùng bản ghi IndexedDB khi nén tạo tệp khác. Chỉ dùng blob đã xử lý cho thiệp và gửi máy chủ. Đừng gắn nhãn bản gốc cho dữ liệu cũ thiếu dấu preserved. Khi kiểm tra chuyển PNG sang WebP, đo alpha ở vùng trống và so từng byte bản tải về sau khi tải lại trang.
 
 - Khi nén ảnh trả về tệp đầu vào, chưa thể kết luận ảnh đọc được. Nếu thiếu mẫu RGBA, thử giải mã bằng Image.decode trước khi lưu nháp. Tách lỗi giải mã và lỗi lưu từng tệp để thử lại mà không nhân đôi ảnh đã lưu.

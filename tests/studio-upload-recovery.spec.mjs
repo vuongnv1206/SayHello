@@ -9,7 +9,7 @@ try {
   const origin = process.env.WEB_URL || "http://localhost:3000";
   const button = name => page.getByRole("button", { name, exact: true });
   const photos = [], creates = [], updates = [], layouts = [], removed = [];
-  let slug;
+  let slug, preview;
   await page.route("**/quan-ly/**", route => route.fulfill({ body: "OK", contentType: "text/html" }));
   await page.route("**/api/cua-toi/**", route => {
     const request = route.request();
@@ -20,6 +20,7 @@ try {
       if (method === "POST") {
         const id = String(photos.length + 1);
         const photo = { id, slot: "library-" + request.headers()["x-studio-upload"] };
+        if (!photos.length) assert.ok(request.postDataBuffer().equals(preview));
         photos.push(photo);
         if (photos.length === 1) return route.abort("connectionreset");
         return route.fulfill({ json: { photo } });
@@ -52,6 +53,13 @@ try {
     name: i + ".png", mimeType: "image/png", buffer: Buffer.from(bytes, "base64"),
   })));
   await button("Ghim ảnh 2").waitFor();
+  await button("Tùy chọn ảnh 1").click();
+  await page.getByRole("menuitem", { name: "Căn ảnh" }).click();
+  await page.getByRole("slider", { name: "Thu phóng ảnh" }).press("End");
+  await button("Áp dụng").click();
+  await page.waitForFunction(() => document.querySelector('img[alt="Ảnh nháp 1"]')?.naturalWidth === 100);
+  preview = Buffer.from(await page.getByAltText("Ảnh nháp 1").evaluate(async img =>
+    Array.from(new Uint8Array(await (await fetch(img.src)).arrayBuffer()))));
   await button("Đóng").click();
   await button("Gửi").click();
   await page.context().setOffline(true);
@@ -73,16 +81,22 @@ try {
   await button("Đóng").click();
   await button("Ảnh").click();
   await button("Ẩn ảnh 1").click();
+  await button("Tùy chọn ảnh 2").click();
+  await page.getByRole("menuitem", { name: "Căn ảnh" }).click();
+  await page.getByRole("slider", { name: "Thu phóng ảnh" }).press("End");
+  await button("Áp dụng").click();
+  await page.waitForFunction(() => document.querySelector('img[alt="Ảnh nháp 2"]')?.naturalWidth === 100);
   await button("Đóng").click();
   await button("Gửi").click();
   await button("Lưu tiếp").click();
   await page.waitForURL("**/quan-ly/");
   assert.equal(creates.length, 1);
-  assert.equal(photos.length, 2);
+  assert.equal(photos.length, 3);
+  assert.notEqual(photos[1].slot, photos[2].slot);
   assert.equal(layouts.length, 2);
   assert.deepEqual(layouts[0].data.order, ["1", "2"]);
-  assert.deepEqual(removed, [photos[0]]);
-  assert.deepEqual(layouts[1].data.order, ["2"]);
+  assert.deepEqual(removed, [photos[0], photos[1]]);
+  assert.deepEqual(layouts[1].data.order, ["3"]);
   assert.deepEqual(updates.map(item => item.published), [true]);
   assert.equal(await page.evaluate(() => localStorage.getItem("sayhello:nhap-thiep")), null);
   console.log("PASS private creation, interrupted upload, reload, layout retry and final publication");
