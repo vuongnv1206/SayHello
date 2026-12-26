@@ -41,7 +41,7 @@ for (const theme of themes) {
       body: JSON.stringify({ ...body, studio: true }),
     });
     assert.equal(res.status, 200, theme);
-    const preview = await res.text();
+    const preview = (await res.text()).split('id="sh-editor-targets"')[0];
     for (const [mode, html] of [["Studio", preview], ["published", published]]) {
       const section = html.split('data-scene="' + scene + '"')[1]?.split('data-scene="')[0] || "";
       for (const text of expected[key]) assert.ok(section.includes(text), [theme, key, mode, scene, text].join(" / "));

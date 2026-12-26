@@ -1,6 +1,6 @@
 "use client";
 
-import { editorialScenes } from "@/lib/studio-sections";
+import { editorialScenes, type EditorialKey } from "@/lib/studio-sections";
 import { Accordion } from "radix-ui";
 import type { VowsCopy } from "./sections/vows-fields";
 import type { SceneEntry } from "./scene-index";
@@ -9,7 +9,8 @@ const blank = { date: "", title: "", text: "" };
 const input = "w-full min-h-11 rounded-lg border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 py-2 text-base placeholder:text-[var(--studio-muted)]";
 const action = "min-h-11 cursor-pointer text-[14px] font-medium";
 
-export function StudioExtras({ theme, value, onChange, sections, toggleSection }: {
+export function StudioExtras({ focus, theme, value, onChange, sections, toggleSection }: {
+  focus?: EditorialKey;
   theme: string;
   value: VowsCopy;
   onChange: (next: VowsCopy) => void;
@@ -28,19 +29,19 @@ export function StudioExtras({ theme, value, onChange, sections, toggleSection }
   const story = value.story.length ? value.story : [blank];
 
   return (
-    <Accordion.Root type="single" collapsible>
+    <Accordion.Root type="single" defaultValue={focus} collapsible>
       {items.map(([key, label, id]) => {
-        if (!id) return null;
+        if (!id || (focus && focus !== key)) return null;
         const scene = sections.find(s => s.id === id);
         const hidden = scene?.hidden && !scene.autoHidden;
         return (
           <Accordion.Item key={key} value={key}>
-            <Accordion.Header>
+            {!focus && <Accordion.Header>
               <Accordion.Trigger className="group flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">
                 {label}
                 <span aria-hidden="true" className="group-data-[state=open]:rotate-90">›</span>
               </Accordion.Trigger>
-            </Accordion.Header>
+            </Accordion.Header>}
             <Accordion.Content className="grid gap-2 px-2 pb-4">
               {hidden && <button type="button" className={action} onClick={() => toggleSection("hide:" + id)}>
                 Hiện lại {scene.title} trên thiệp

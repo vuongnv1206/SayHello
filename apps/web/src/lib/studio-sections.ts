@@ -7,6 +7,24 @@ export type EditorialScenes = {
   program: string;
 };
 
+export type EditorialKey = keyof EditorialScenes;
+
+export function isEditorialKey(key: unknown): key is EditorialKey {
+  return key === "story" || key === "dressCode" || key === "tips" || key === "privateNote" || key === "program";
+}
+
+// Use the final rendered copy so a sample can be tapped before the first edit.
+export function editorialTargets(theme: string, data: Record<string, unknown>) {
+  const scenes = editorialScenes(theme);
+  if (!scenes) return [];
+  return Object.entries(scenes).flatMap(([key, scene]) => {
+    if (!scene) return [];
+    const value = data[key];
+    const parts = typeof value === "string" ? value.split(/[|\n]/) : [];
+    return [{ key, scene, parts: parts.map(s => s.trim()).filter(Boolean) }];
+  });
+}
+
 const entries = new Map<string, EditorialScenes>();
 function register(themes: string[], overrides: Partial<EditorialScenes> = {}) {
   for (const theme of themes) {

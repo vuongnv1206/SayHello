@@ -18,6 +18,7 @@ assert.equal((await preview({ bride: "" })).status, 400);
 for (const theme of ids) {
   const response = await preview({ theme });
   const html = await response.text();
+  assert.ok(!html.includes("sh-editor-targets"), theme);
   assert.equal(response.status, 200, theme + " " + html.slice(0, 120));
   const data = JSON.parse(html.match(/id="sh-data">([^<]+)<\/script>/)[1]);
   assert.equal(data.simulate, true);

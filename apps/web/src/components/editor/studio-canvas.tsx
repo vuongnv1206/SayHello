@@ -1,5 +1,7 @@
 "use client";
 
+import { isEditorialKey, type EditorialKey } from "@/lib/studio-sections";
+
 // Canvas-First Studio: double-buffered iframe (0% nháy) + sửa chữ/ảnh trực tiếp tại chỗ.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -62,7 +64,7 @@ type StudioCanvasProps = {
   onCoupleCommit?: (groom: string, bride: string) => void;
   onDateCommit?: (iso: string) => void;
   onPhotosUpdated?: () => void;
-  onOpenSheet: (sheet: "events" | "photos" | "bank" | "music") => void;
+  onOpenSheet: (sheet: EditorialKey | "events" | "photos" | "bank" | "music") => void;
   onOpenedChange?: (opened: boolean) => void;
   onUndoRequest?: () => void;
   onRedoRequest?: () => void;
@@ -608,6 +610,28 @@ function buildBridgeScript(
     }
   });
 
+  var editorialTargets = JSON.parse(document.getElementById("sh-editor-targets")?.textContent || "[]");
+  function editorialField(raw) {
+    if(!editorialTargets.length || raw.closest(EXCLUDED_EDIT_SELECTOR) ||
+      raw.closest('img,button,a,form,summary,[role="button"],[data-guest],.sh-cal,.sh-cd,[data-sh=countdown]')) return;
+    var scene = raw.closest("[data-scene]");
+    if(!scene) return;
+    var fields = editorialTargets.filter(function(t){ return t.scene === scene.dataset.scene; });
+    if(!fields.length) return;
+    if(scene.dataset.scene === "chuyen") return "story";
+    if(scene.dataset.scene === "loi-nhan") return "privateNote";
+    var text = (raw.textContent || "").replace(/\\s+/g, " ").trim();
+    if(!text) return;
+    var matched = fields.filter(function(t){
+      return t.parts.some(function(part){
+        var copy = part.replace(/\\s+/g, " ");
+        return copy === text || (text.length >= 4 && copy.includes(text)) ||
+          (copy.length >= 4 && text.includes(copy));
+      });
+    });
+    if(matched.length === 1) return matched[0].key;
+  }
+
   document.addEventListener("click", function(ev){
     if(readOnly) return;
     // Cho phép bấm mở bìa bình thường khi còn đóng
@@ -617,6 +641,13 @@ function buildBridgeScript(
     var rawEl = ev.target && ev.target.closest ? ev.target : null;
     // Tương tác trực tiếp trên lưới lịch tháng: chỉ đổi ngày được chọn, không mở ô gõ số
     if(rawEl){
+      var field = editorialField(rawEl);
+      if(field){
+        ev.preventDefault(); ev.stopPropagation();
+        clearHover();
+        post({ type: "sh-studio:open-sheet", sheet: field });
+        return;
+      }
       var cal = rawEl.closest(".sh-cal");
       if(cal){
         ev.preventDefault(); ev.stopPropagation();
@@ -1528,7 +1559,8 @@ export function StudioCanvas({
         const startIso = m.iso.length >= 16 ? m.iso.slice(0, 16) : mainEventDate || "";
         setDatePicker({ iso: startIso, initialIso: startIso });
       } else if (m.type === "sh-studio:open-sheet") {
-        onOpenSheet(m.sheet);
+        if (!readOnly && slot === activeSlotRef.current &&
+          (m.sheet === "bank" || m.sheet === "events" || isEditorialKey(m.sheet))) onOpenSheet(m.sheet);
       } else if (m.type === "sh-studio:couple-edit") {
         setCueDismissed(true);
         setCouplePop({

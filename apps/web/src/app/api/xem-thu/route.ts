@@ -3,7 +3,7 @@ import { buildInviteData, parseInvitationInput, renderDocument } from "@sayhello
 import { readJson, reply, isSecure } from "@/lib/api";
 import { THEMES, getThemeVariants } from "@/lib/themes";
 import { currentUser } from "@/lib/auth";
-import { personalSceneFields } from "@/lib/studio-sections";
+import { editorialTargets, personalSceneFields } from "@/lib/studio-sections";
 import { photoData } from "@/lib/photos";
 
 type PreviewPayload = Record<string, unknown> & {
@@ -164,7 +164,11 @@ export async function POST(request: Request) {
     })
   );
 
-  return new Response(html, {
+  const targets = data.studioEditor ? editorialTargets(themeId, renderedData) : [];
+  const output = targets.length ? html.replace("</body>", () =>
+    `<script type="application/json" id="sh-editor-targets">${JSON.stringify(targets).replace(/</g, "\\u003c")}</script></body>`
+  ) : html;
+  return new Response(output, {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",

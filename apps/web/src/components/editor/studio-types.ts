@@ -52,7 +52,7 @@ export type InlineEditSession = {
   fontLinks?: string[];
 };
 
-export type StudioSheetKey = "quick" | "add" | "events" | "photos" | "bank" | "music" | "publish" | null;
+export type StudioSheetKey = import("@/lib/studio-sections").EditorialKey | "quick" | "add" | "events" | "photos" | "bank" | "music" | "publish" | null;
 
 export type ContextualSuggestion = {
   tone: "Trang trọng" | "Thân mật" | "Ngắn gọn";

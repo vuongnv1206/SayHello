@@ -15,6 +15,7 @@ import { PhotoEditor } from "./photos/photo-editor";
 import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
 import type { PhotoPlacement } from "./draft-history";
+import { isEditorialKey } from "@/lib/studio-sections";
 import { StudioExtras } from "./studio-extras";
 import type { VowsCopy } from "./sections/vows-fields";
 import { SceneIndex, type SceneEntry } from "./scene-index";
@@ -205,6 +206,11 @@ export function TemplatePickerPopover({
 }
 
 const SHEET_TITLES: Record<Exclude<StudioSheetKey, null>, string> = {
+  story: "Chuyện đôi mình",
+  program: "Lịch trình buổi tiệc",
+  tips: "Lưu ý cho khách",
+  dressCode: "Gợi ý trang phục",
+  privateNote: "Lời nhắn",
   quick: "Hoàn thiện nhanh",
   add: "Thêm vào thiệp",
   events: "Nội dung",
@@ -393,6 +399,10 @@ export function StudioSheets({
               </button>
             </RadixDialog.Close>
           </div>
+
+          {isEditorialKey(sheet) && (
+            <StudioExtras focus={sheet} theme={theme} value={vows} onChange={onVows} sections={sections} toggleSection={toggleSection} />
+          )}
 
           {sheet === "add" && (
             <div className="grid gap-1">
