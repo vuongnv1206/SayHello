@@ -2,6 +2,8 @@
 
 28 mẫu đã triển khai. Tên mẫu mở bản gốc, mã mở hồ sơ SayHello. Xem [tiến độ và duyệt mẫu](../STATUS.md#mốc-sản-xuất).
 
+[Hàn Quốc và Nhật Bản · 22 mẫu từ 10 nguồn mới](HAN-NHAT.md) · Tập trung vào ảnh đôi, ảnh chụp liên tiếp và hướng âm nhạc.
+
 [Khám phá 100 mẫu quốc tế và 27 phân tích thiết kế, kỹ thuật](QUOC-TE.md) · Ưu tiên Hàn Quốc và Nhật Bản. Đây là các nguồn tham khảo cho đợt chọn mẫu tiếp theo.
 
 ## Chọn mẫu theo gu nào?

@@ -2,7 +2,9 @@
 
 [Thư viện thiệp đã triển khai](README.md) · [Đọc sâu 27 mẫu](#đọc-sâu-27-mẫu)
 
-**Nên mở trước** [Pair](https://meri.kr/demo-pair) nếu muốn ảnh cưới dẫn chuyện, [Mizuhiki](https://harebiyori.jp/invitation/edit?template=mizuhiki) nếu thích thiệp trang trọng ít ảnh và [Voyage](https://xitie.co/demo/voyage/) nếu muốn một thao tác đẹp giúp khách lưu lịch. Với nhiều ảnh chụp cùng buổi, thử [Booth](https://meri.kr/demo-booth) trước khi chọn kiểu album.
+[Hàn Quốc và Nhật Bản · 22 mẫu từ 10 nguồn mới](HAN-NHAT.md)
+
+**Gu đã xác nhận** · [Pair](https://meri.kr/demo-pair) và [Booth](https://meri.kr/demo-booth) được đánh giá tốt. Với [Record](https://meri.kr/demo-record), giữ ý tưởng âm nhạc và bỏ hình đĩa nhạc.
 
 **Điều đáng mang về SayHello** là chọn một chi tiết có ích ở nhiều đoạn. Vé phân biệt giờ đón với giờ lễ rồi giúp lưu lịch. Đĩa nhạc gợi cách sắp mục lục. Một tờ lịch vừa mở câu chuyện vừa nhắc lại ngày. Khi bỏ hiệu ứng, khách vẫn cần đọc được ngày, sảnh và tìm thấy đường đi, hồi âm.
 
