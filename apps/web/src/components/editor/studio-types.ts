@@ -6,8 +6,12 @@ export type InlineFieldKey =
   | "address"
   | "rsvpLead"
   | "thanks"
-  | "letter"
-  | "freeText";
+  | "letter";
+
+export const inlineLimits: Record<InlineFieldKey, number> = {
+  groom: 30, bride: 30, eventTitle: 40, venue: 80, address: 120,
+  rsvpLead: 200, thanks: 200, letter: 800,
+};
 
 export type InlineRect = {
   top: number;

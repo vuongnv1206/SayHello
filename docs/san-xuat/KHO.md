@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Chỉ mở ô sửa trực tiếp khi có trường lưu. Không dò tên ngắn theo chuỗi con vì tên An cũng nằm trong nhiều từ khác. Giữ ánh xạ theo phần tử trong suốt vòng đời của bản xem để lần sửa tiếp theo vẫn ghi đúng trường.
+
 - Địa điểm và địa chỉ có thể chung một đoạn, cách nhau bằng `<br>`. Không ghi toàn bộ `textContent` vào một trường. Dùng chỉ số buổi và cho sửa hai giá trị riêng.
 
 - Đặt `data-ev` theo chỉ số gốc trong danh sách lễ, kể cả khi đổi thứ tự hiển thị. Studio dùng chỉ số này để tránh sửa nhầm ngày buổi chính. Giữ liên kết bản đồ, nút, ảnh và lịch tương tác độc lập. Kiểm tra vị trí ô nhập trước khi điền vì Playwright có thể tự cuộn đến ô và che mất lỗi bố cục.

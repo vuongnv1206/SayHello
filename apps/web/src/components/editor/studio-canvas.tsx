@@ -19,6 +19,7 @@ import { compressImage, prepareDraftImage } from "./photos/image-tools";
 import { uploadInvitePhotoForRole } from "./photos/use-photo-upload";
 import {
   suggestionsForField,
+  inlineLimits,
   type InlineEditSession,
   type InlineFieldKey,
 } from "./studio-types";
@@ -343,9 +344,11 @@ function buildBridgeScript(
     window.__sayhello?.applyGuest?.(g || "");
   }
 
+  var boundFields = new WeakMap();
   function classifyText(el){
+    if(boundFields.has(el)) return boundFields.get(el);
     var text = (el.textContent || "").replace(/\\s+/g, " ").trim();
-    if(!text || text.length > 280) return null;
+    if(!text || text.length > 800) return null;
     var low = text.toLowerCase();
     var h = cfg.hints;
     if(h.groom && low === h.groom.toLowerCase()) return { field: "groom", label: "Tên chú rể", multiline: false };
@@ -359,17 +362,11 @@ function buildBridgeScript(
 
     var scene = el.closest("[data-scene],section[id]");
     var sKey = scene ? ((scene.getAttribute("data-scene") || "") + " " + (scene.id || "")).toLowerCase() : "";
-    if(h.groom && text.length < 40 && low.indexOf(h.groom.toLowerCase()) >= 0 && (!h.bride || low.indexOf(h.bride.toLowerCase()) < 0)) {
-      return { field: "groom", label: "Tên chú rể", multiline: false };
-    }
-    if(h.bride && text.length < 40 && low.indexOf(h.bride.toLowerCase()) >= 0 && (!h.groom || low.indexOf(h.groom.toLowerCase()) < 0)) {
-      return { field: "bride", label: "Tên cô dâu", multiline: false };
-    }
     if(/rsvp/.test(sKey) && el.tagName === "P") return { field: "rsvpLead", label: "Lời mời xác nhận", multiline: true };
     if(/thank|closing/.test(sKey) && (el.tagName === "P" || el.tagName === "BLOCKQUOTE")) return { field: "thanks", label: "Lời cảm ơn", multiline: true };
     if(/letter/.test(sKey) && el.tagName === "P") return { field: "letter", label: "Lời nhắn", multiline: true };
     if(/event|venue|time|detail/.test(sKey) && /H[1-4]/.test(el.tagName)) return { field: "eventTitle", label: "Tên buổi lễ", multiline: false };
-    return { field: "freeText", label: "Sửa chữ", multiline: text.length > 44 };
+    return null;
   }
 
   function isCoupleHeading(el){
@@ -594,6 +591,8 @@ function buildBridgeScript(
     if(readOnly){ clearHover(); return; }
     var el = editableTarget(ev.target);
     if(el && isGateBlocked(el)) el = null;
+    if(el && el.tagName !== "IMG" && !classifyText(el) && !isCoupleHeading(el) &&
+       !isFullNamesParagraph(el) && !editorialField(ev.target) && !el.closest("[data-ev]")) el = null;
     if(el === hoverEl) return;
     clearHover();
     if(el){
@@ -650,7 +649,9 @@ function buildBridgeScript(
     var rawEl = ev.target && ev.target.closest ? ev.target : null;
     // Tương tác trực tiếp trên lưới lịch tháng: chỉ đổi ngày được chọn, không mở ô gõ số
     if(rawEl){
-      var eventCard = rawEl.closest("[data-ev]");
+      // Hiyori B nests individual program rows inside the main ceremony.
+      var editorial = editorialField(rawEl);
+      var eventCard = !editorial && rawEl.closest("[data-ev]");
       if(eventCard && !rawEl.closest("a,button,img,form,summary,[role=button],.sh-cal,.sh-cd,[data-sh=countdown]")){
         var index = Number(eventCard.dataset.ev);
         // A combined venue/address or date label cannot be saved as a single text field.
@@ -667,7 +668,7 @@ function buildBridgeScript(
         }
       }
       var stamp = rawEl.closest(".hy-stamp,.st-tag,.dx-monogram,.sap-cuoi,.sap-vai");
-      var field = stamp && !stamp.closest(".sh-gate,button,a,form,[role=button]") ? "monogram" : editorialField(rawEl);
+      var field = stamp && !stamp.closest(".sh-gate,button,a,form,[role=button]") ? "monogram" : editorial;
       if(field){
         ev.preventDefault(); ev.stopPropagation();
         clearHover();
@@ -755,6 +756,7 @@ function buildBridgeScript(
     }
     var info = classifyText(el);
     if(!info) return;
+    boundFields.set(el, info);
     ev.preventDefault();
     ev.stopPropagation();
     clearHover();
@@ -2271,6 +2273,8 @@ export function StudioCanvas({
                   {useTextarea ? (
                     <textarea
                       ref={(node) => { inlineFieldRef.current = node; }}
+                      aria-label={inline.label}
+                      maxLength={inlineLimits[inline.field]}
                       value={inline.value}
                       readOnly={isCommitting}
                       onChange={(e) => updateInlineValue(e.target.value)}
@@ -2292,6 +2296,8 @@ export function StudioCanvas({
                   ) : (
                     <input
                       ref={(node) => { inlineFieldRef.current = node; }}
+                      aria-label={inline.label}
+                      maxLength={inlineLimits[inline.field]}
                       value={inline.value}
                       readOnly={isCommitting}
                       onChange={(e) => updateInlineValue(e.target.value)}

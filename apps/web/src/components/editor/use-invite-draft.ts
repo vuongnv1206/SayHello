@@ -28,7 +28,7 @@ import { videoSource } from "@sayhello/engine/video";
 import { cancelImport, finishImport } from "./photos/draft-import";
 import { clearDraftPhotos, flushDraftPhotosToServer, prepareDraftPhotos, deleteDraftPhoto } from "./photos/draft-photos";
 import { blankVows, hasEditorialFields, type VowsCopy } from "./sections/vows-fields";
-import type { InlineFieldKey } from "./studio-types";
+import { inlineLimits, type InlineFieldKey } from "./studio-types";
 import {
   blankEvent, blankFamilies, choiceForDraft, SIDES, slugOf, WHO,
   type AccountForm, type EventForm, type Family, type Stored, type ThemeChoice,
@@ -662,29 +662,29 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     (field: InlineFieldKey, value: string, mainIndex: number) => {
       commitSnapshot((cur) => {
         const idx = cur.events[mainIndex] ? mainIndex : 0;
-        if (field === "groom") return { ...cur, groom: value.slice(0, 30) };
-        if (field === "bride") return { ...cur, bride: value.slice(0, 30) };
+        if (field === "groom") return { ...cur, groom: value.slice(0, inlineLimits[field]) };
+        if (field === "bride") return { ...cur, bride: value.slice(0, inlineLimits[field]) };
         if (field === "eventTitle") {
           return {
             ...cur,
-            events: cur.events.map((e, j) => (j === idx ? { ...e, title: value.slice(0, 40) } : e)),
+            events: cur.events.map((e, j) => (j === idx ? { ...e, title: value.slice(0, inlineLimits[field]) } : e)),
           };
         }
         if (field === "venue") {
           return {
             ...cur,
-            events: cur.events.map((e, j) => (j === idx ? { ...e, venue: value.slice(0, 80) } : e)),
+            events: cur.events.map((e, j) => (j === idx ? { ...e, venue: value.slice(0, inlineLimits[field]) } : e)),
           };
         }
         if (field === "address") {
           return {
             ...cur,
-            events: cur.events.map((e, j) => (j === idx ? { ...e, address: value.slice(0, 120) } : e)),
+            events: cur.events.map((e, j) => (j === idx ? { ...e, address: value.slice(0, inlineLimits[field]) } : e)),
           };
         }
-        if (field === "rsvpLead") return { ...cur, rsvpLead: value.slice(0, 200) };
-        if (field === "thanks") return { ...cur, thanks: value.slice(0, 200) };
-        if (field === "letter") return { ...cur, letter: value.slice(0, 800) };
+        if (field === "rsvpLead") return { ...cur, rsvpLead: value.slice(0, inlineLimits[field]) };
+        if (field === "thanks") return { ...cur, thanks: value.slice(0, inlineLimits[field]) };
+        if (field === "letter") return { ...cur, letter: value.slice(0, inlineLimits[field]) };
         return cur;
       }, { kind: "discrete" });
     },
