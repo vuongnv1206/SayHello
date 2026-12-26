@@ -240,7 +240,6 @@ html:has(.sh-form :is(input,textarea):focus) .kr-quick{visibility:hidden}
  background:radial-gradient(ellipse 5% 13% at 86% 20%,#79675444,transparent),
  radial-gradient(ellipse 12% 5% at 68% 15%,#79675444,transparent),
  radial-gradient(ellipse 6% 15% at 98% 37%,#79675455,transparent)}
-.kr-pocket svg{filter:drop-shadow(0 -3px 6px #47342345)}
 .kr-slide::before{content:"";position:absolute;inset:0;border-radius:6px;opacity:0;box-shadow:-6px 10px 16px #281c1047,-30px 60px 90px -20px #281c106b}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion=lite],[data-fx=off]){
@@ -420,3 +419,13 @@ html:has(.sh-form :is(input,textarea):focus) .kr-quick{visibility:hidden}
  }
 }
 @keyframes kr-air{to{translate:7vw -8vh}}
+
+.kr-gl .kr-flap .kr-wax{background:none;box-shadow:none;text-shadow:0 1px 1px #ffd8bf}
+.kr-light i{background:
+ radial-gradient(ellipse 3% 10% at 78% 16%,#5d49344d,transparent),
+ radial-gradient(ellipse 10% 4% at 90% 22%,#5d49344d,transparent),
+ radial-gradient(ellipse 4% 11% at 69% 29%,#5d493440,transparent),
+ radial-gradient(ellipse 9% 3% at 82% 35%,#5d493449,transparent),
+ radial-gradient(ellipse 4% 9% at 95% 40%,#5d493435,transparent),
+ linear-gradient(130deg,transparent 54%,#5d493436 54.5%,transparent 55%) top right/42% 46% no-repeat}
+.kr-pocket svg{filter:drop-shadow(-1px -2px 3px #47342346)}

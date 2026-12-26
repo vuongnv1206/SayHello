@@ -184,6 +184,7 @@ export function usePhotoUpload({
           next.order = next.order.map((id) => (id === previous.id ? photo.id : id));
           for (const key of Object.keys(next.roles)) if (next.roles[key] === previous.id) next.roles[key] = photo.id;
           delete next.focus[previous.id];
+          if (next.notes) delete next.notes[previous.id];
         } else if (slot.startsWith("album-")) next.order.push(photo.id);
         if (Object.hasOwn(roles, slot)) next.roles[slot] = photo.id;
         await save(next);
@@ -342,6 +343,7 @@ export async function uploadInvitePhotoForRole(params: {
       order: nextOrder,
       palette: base.palette || palette,
       focus: base.focus,
+      ...(base.notes ? { notes: base.notes } : {}),
     };
   };
 

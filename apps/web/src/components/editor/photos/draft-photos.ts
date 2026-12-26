@@ -94,7 +94,7 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
   if (!status.ok) throw new Error("Chưa kiểm tra được ảnh đã lưu. Vui lòng thử lại.");
   const { photos, layout: saved } = await status.json() as {
     photos: { slot: string; id: string }[];
-    layout?: { revision: number; data: { order: string[]; palette: string; roles: Record<string,string>; focus: Record<string,number> } };
+    layout?: { revision: number; data: { order: string[]; palette: string; roles: Record<string,string>; focus: Record<string,number>; notes?: Record<string,string> } };
   };
   const known = new Map(photos.map(photo => [photo.slot, photo.id]));
   const owned = new Set(records.map(photo => "library-" + photo.uploadId));
@@ -116,6 +116,7 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
   }
   const order: string[] = [];
   const roles: Record<string, string> = {};
+  const notes: Record<string, string> = {};
   const focus: Record<string, number> = {};
 
   for (const rec of records) {
@@ -136,6 +137,7 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
     if (!serverId) throw new Error("Chưa xác nhận được ảnh đã tải lên. Ảnh nháp vẫn còn trên thiết bị.");
     order.push(serverId);
     focus[serverId] = rec.focus;
+    if (theme === "korean" && rec.note?.trim()) notes[serverId] = rec.note.trim().slice(0, 160);
     if (rec.role) roles[rec.role] = serverId;
   }
 
@@ -145,11 +147,11 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
     if (previous && previous.palette === palette && JSON.stringify(previous.order) === JSON.stringify(order) &&
         Object.keys(roles).length === Object.keys(previous.roles).length &&
         Object.entries(roles).every(([key, id]) => previous.roles[key] === id) &&
-        order.every(id => previous.focus[id] === focus[id])) return;
+        order.every(id => previous.focus[id] === focus[id] && previous.notes?.[id] === notes[id])) return;
     const layout = await fetch(url, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ theme, revision: saved?.revision ?? 0, data: { roles, order, palette, focus } }),
+      body: JSON.stringify({ theme, revision: saved?.revision ?? 0, data: { roles, order, palette, focus, ...(theme === "korean" ? { notes } : {}) } }),
     });
     if (!layout.ok) throw new Error("Chưa lưu được bố cục. Ảnh nháp vẫn còn trên thiết bị.");
   }

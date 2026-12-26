@@ -2,7 +2,7 @@ import type { VowsCopy } from "./sections/vows-fields";
 import type { AccountForm, EventForm, Family } from "./types";
 import type { DraftPhotoMeta } from "./photos/draft-photos";
 
-export type PhotoPlacement = Pick<DraftPhotoMeta, "id" | "role" | "focus"> & { pinned?: boolean; hidden?: boolean };
+export type PhotoPlacement = Pick<DraftPhotoMeta, "id" | "role" | "focus"> & { note?: string; pinned?: boolean; hidden?: boolean };
 export type DraftDesign = {
   palette: string;
   effects: boolean;
@@ -38,7 +38,7 @@ export function readPlacements(raw: unknown): PhotoPlacement[] {
     ids.add(item.id);
     const role = ["hero", "bride", "groom", "thanks"].includes(item.role) && !roles.has(item.role) ? item.role : "";
     roles.add(role);
-    result.push({ id: item.id, role, focus: [20, 80].includes(item.focus) ? item.focus : 50, pinned: item.pinned === true, hidden: item.hidden === true });
+    result.push({ id: item.id, role, ...(typeof item.note === "string" && item.note ? { note: item.note.slice(0, 160) } : {}), focus: [20, 80].includes(item.focus) ? item.focus : 50, pinned: item.pinned === true, hidden: item.hidden === true });
   }
   return result;
 }

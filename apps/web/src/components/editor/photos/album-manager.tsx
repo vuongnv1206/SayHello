@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoNote } from "./photo-note";
 import { useState } from "react";
 import { ghost } from "@/components/ui/couple-styles";
 import { Checkbox, Select } from "@/components/ui/form-controls";
@@ -174,6 +175,11 @@ export function AlbumManager({
                       <option value="50">Ở giữa</option>
                       <option value="80">Phía dưới</option>
                     </Select>
+                    {theme === "korean" && inAlbum && p.id !== (presentation.roles.hero || presentation.order[0]) &&
+                      p.id !== (presentation.roles.thanks || presentation.order.at(-1)) && (
+                      <PhotoNote key={presentation.notes?.[p.id]} index={i} value={presentation.notes?.[p.id]}
+                        onCommit={note => onSave({ ...presentation, notes: { ...presentation.notes, [p.id]: note } })} />
+                    )}
                   </div>
                 </div>
               );

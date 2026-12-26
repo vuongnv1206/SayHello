@@ -98,7 +98,9 @@ export async function POST(request: Request) {
     const role = (key: string) => album[roles.indexOf(key)] || "";
     const hero = role("h") || album[0] || "";
     const focus = typeof raw.draftFocus === "string" ? raw.draftFocus : "";
+    const notes = Array.isArray(raw.draftNotes) ? raw.draftNotes : [];
     const images = {
+      ...(themeId === "korean" ? { photoNotes: album.map((_, i) => typeof notes[i] === "string" ? notes[i].trim().slice(0, 160) : "") } : {}),
       personal: true, album, hero, couple: hero, preview: hero,
       focus: Object.fromEntries(album.map((url, i) => [url, focus[i] === "t" ? 20 : focus[i] === "b" ? 80 : 50])),
       bride: role("b"), groom: role("g"), thanks: role("t") || album.at(-1),

@@ -61,6 +61,7 @@ export async function photoData<T extends object>(demo:T,slug:string,owner:strin
   return {...demo, images:{
     hero,couple:hero,preview:hero,bride:url(layout.roles.bride),groom:url(layout.roles.groom),
     thanks:url(layout.roles.thanks)||album.at(-1)||hero,album,
+    ...(theme === "korean" ? { photoNotes: layout.order.map(id => layout.notes?.[id] || "") } : {}),
     albumSlots:layout.order.map(id=>byId.get(id)?.slot), personal:true,
     focus:Object.fromEntries(Object.entries(layout.focus).filter(([id])=>byId.has(id)).map(([id,y])=>[url(id),y]))
   }};

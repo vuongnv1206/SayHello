@@ -384,6 +384,12 @@ test('Jardim · thiệp ngắn dùng lịch, hạn hồi âm và ảnh của kh�
 test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và lịch của khách', () => {
   const demo=STANDARD_DEMOS.korean;
   const preview=renderDocument(STANDARD_THEMES.korean,demo);
+  const personal=renderDocument(STANDARD_THEMES.korean,{...demo,images:{
+    personal:true,album:['/uploads/a.webp','/uploads/b.webp','/uploads/c.webp'],
+    hero:'/uploads/a.webp',thanks:'/uploads/c.webp',photoNotes:['Bìa riêng','Hẹn <em> & anh','Kết riêng'],
+  }});
+  assert.match(personal,/class="kr-margin" hidden>Hẹn &lt;em&gt; &amp; anh/);
+  assert.doesNotMatch(personal,/Bìa riêng|Kết riêng|Lúc này bọn mình/);
   assert.equal((preview.match(/class="kr-margin"/g)||[]).length,8);
   assert.match(preview,/class="kr-echo"/);
   assert.match(preview,/class="kr-bless"/);

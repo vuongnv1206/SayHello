@@ -117,15 +117,17 @@ export async function PATCH(request: Request, {params}:Context) {
   const d = body?.data;
   if (!isInviteSlug(slug) || !Object.hasOwn(THEMES,body?.theme) || !Number.isSafeInteger(body?.revision)
     || !d || !Array.isArray(d.order) || !d.roles || !d.focus || typeof d.palette!=="string" || d.palette.length>100
+    || (d.notes !== undefined && (body.theme !== "korean" || !d.notes || typeof d.notes !== "object" || Array.isArray(d.notes)
+        || Object.values(d.notes).some(note => typeof note !== "string" || note.length > 160)))
     || new Set(d.order).size!==d.order.length || Object.keys(d.roles).some(k=>!Object.hasOwn(roles,k))
     || Object.values(d.focus).some(y=>!Number.isInteger(y)||y<0||y>100)) return reply({error:"Bố cục không hợp lệ"},400);
   const photos = await listPhotos(slug,auth.user.id);
   const allowed = new Set(photos?.filter(p=>!p.slot.endsWith("-cutout")).map(p=>p.id));
-  if (!photos || [...d.order,...Object.values(d.roles),...Object.keys(d.focus)].some(id=>!allowed.has(id)))
+  if (!photos || [...d.order,...Object.values(d.roles),...Object.keys(d.focus),...Object.keys(d.notes || {})].some(id=>!allowed.has(id)))
     return reply({error:"Ảnh đã thay đổi. Vui lòng tải lại."},409);
   const result = await callGuestFunction<LayoutRecord|null>("photo_layout",{
     p_owner:auth.user.id,p_slug:slug,p_theme:body.theme,p_revision:body.revision,
-    p_data:{roles:d.roles,order:d.order,palette:d.palette,focus:d.focus}
+    p_data:{roles:d.roles,order:d.order,palette:d.palette,focus:d.focus,...(d.notes ? { notes: d.notes } : {})}
   });
   return result && !result.conflict ? reply(result) : reply({error:"Bố cục đã thay đổi ở cửa sổ khác. Tải lại để xem."},409);
 }

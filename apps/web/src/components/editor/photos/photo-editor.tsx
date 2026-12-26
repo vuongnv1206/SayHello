@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { arrangeDraftPhotos, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
+import { PhotoNote } from "./photo-note";
 import { AlbumManager } from "./album-manager";
 import {
   deleteDraftPhoto,
@@ -26,7 +27,7 @@ const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 
 
 type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
 
-function DraftPhotoUploader({ onChange, placements, setPlacements }: PlacementProps & { onChange: () => void }) {
+function DraftPhotoUploader({ theme, onChange, placements, setPlacements }: PlacementProps & { theme: string; onChange: () => void }) {
   const [library, setItems] = useState<(DraftPhotoItem & PhotoPlacement)[]>([]);
   const items = arrangeDraftPhotos(library, placements);
   const addedUrls = useRef(new Set<string>());
@@ -186,6 +187,10 @@ function DraftPhotoUploader({ onChange, placements, setPlacements }: PlacementPr
                   <option value="groom">Chú rể</option>
                   <option value="thanks">Ảnh kết</option>
                 </Select>
+                {theme === "korean" && item.id !== (items.find(it => !it.hidden && it.role === "hero") ?? items.find(it => !it.hidden))?.id &&
+                  item.id !== (items.find(it => !it.hidden && it.role === "thanks") ?? items.filter(it => !it.hidden).at(-1))?.id && (
+                  <PhotoNote key={item.note} index={idx} value={item.note} onCommit={note => changePlacement(item.id, { note })} />
+                )}
                 </>}
               </div>
             </div>
@@ -222,7 +227,7 @@ export function PhotoEditor({
   const uploadState = usePhotoUpload({ flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
 
   if (!slug) {
-    return <DraftPhotoUploader onChange={onChange} placements={placements} setPlacements={setPlacements} />;
+    return <DraftPhotoUploader theme={theme} onChange={onChange} placements={placements} setPlacements={setPlacements} />;
   }
 
   const renderSlots = (list: string[][]) =>

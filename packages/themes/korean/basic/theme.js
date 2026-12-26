@@ -119,12 +119,12 @@ function hero(c){
 
 function gallery(c){
   const {album}=pictures(c);
-  const notes=c.data.images?.personal?null:c.data.images?.photoNotes;
+  const notes=c.data.images?.photoNotes;
   const note=src=>notes?.[c.album.indexOf(src)];
   return html`<h2>Ảnh cưới</h2><div class="kr-gallery" data-album-layout="editorial">
     ${album.map(({src,caption},i)=>html`<figure data-photo-index="${i}">
       <img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy">
-      ${caption||note(src)?html`<figcaption><span>${caption}</span>${note(src)?html`<span class="kr-margin" hidden>${note(src)}</span>`:''}</figcaption>`:''}
+      ${caption||note(src)?html`<figcaption><span>${caption||'Giữ ảnh để đọc lời nhắn'}</span>${note(src)?html`<span class="kr-margin" hidden>${note(src)}</span>`:''}</figcaption>`:''}
     </figure>`)}
   </div>`;
 }
@@ -258,11 +258,12 @@ function venue(c){
 // A subdivided flap follows the CSS hinge. Keep the pocket and live letter in the DOM.
 async function paper(button,c,busy){
   if(!window.WebGL2RenderingContext||navigator.connection?.saveData||navigator.deviceMemory<3)return;
-  let renderer,mesh,frame,texture,lining;
+  let renderer,mesh,frame,texture,lining,wax,engraving;
   const stop=()=>{
     cancelAnimationFrame(frame);
     button.classList.remove('kr-gl');
     if(!renderer)return;
+    wax?.geometry.dispose();wax?.material.dispose();engraving?.dispose();
     mesh?.geometry.dispose();mesh?.material.dispose();texture?.dispose();lining?.dispose();
     renderer.domElement.remove();renderer.dispose();renderer.forceContextLoss();
     renderer=null;
@@ -299,7 +300,35 @@ async function paper(button,c,busy){
     lining=new T.CanvasTexture(liner);
     lining.colorSpace=T.SRGBColorSpace;
     mesh=new T.Mesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,map:texture,roughness:.94}));
+    mesh.material.bumpMap=texture;
+    mesh.material.bumpScale=.27;
     mesh.frustumCulled=false;
+
+    // A pressed face, raised rim and uneven outer bead, in seal radii.
+    const relief=new T.PlaneGeometry(2,2,96,96);
+    const points=relief.attributes.position;
+    const cut=document.createElement('canvas');
+    cut.width=cut.height=256;
+    const face=cut.getContext('2d');
+    face.fillStyle='#aaa';face.fillRect(0,0,256,256);
+    face.fillStyle='#111';face.font='italic 54px Georgia';face.textAlign='center';
+    face.fillText(flap.querySelector('.kr-wax').textContent,128,145,150);
+    engraving=new T.CanvasTexture(cut);
+    for(let i=0;i<points.count;i++){
+      const px=points.getX(i),py=points.getY(i);
+      const u=px*Math.sqrt(1-py*py/2),v=py*Math.sqrt(1-px*px/2);
+      const r=Math.hypot(u,v),a=Math.atan2(v,u);
+      const edge=1+r*r*(.025*Math.sin(5*a)+.018*Math.sin(8*a+.4));
+      const bead=Math.exp(-(((r-.845)/.096)**2));
+      const height=.09+bead*(.105+.016*Math.cos(4*a))-.04*Math.exp(-(((r-.695)/.038)**2))-.085*r**24;
+      points.setXYZ(i,u*edge,v*edge,height);
+    }
+    relief.computeVertexNormals();
+    wax=new T.Mesh(relief,new T.MeshPhysicalMaterial({
+      color:0xc28a79,roughness:.5,clearcoat:1,clearcoatRoughness:.1,bumpMap:engraving,bumpScale:.055,
+    }));
+    wax.frustumCulled=false;
+    scene.add(wax);
     const light=new T.DirectionalLight(0xfff6e9,1.95);
     light.position.set(2,3,5);
     scene.add(mesh,light,new T.AmbientLight(0xfffaf4,1.65));
@@ -317,7 +346,7 @@ async function paper(button,c,busy){
       const style=getComputedStyle(flap),matrix=new DOMMatrix(style.transform);
       const a=Math.abs(Math.atan2(matrix.m23,matrix.m22));
       const w=button.clientWidth,h=button.clientHeight,x=flap.offsetWidth,y=flap.offsetHeight;
-      const key=[w,h,a,style.translate].join();
+      const key=[w,h,a,style.translate,button.classList.contains('kr-cracked')].join();
       if(last!==key||Math.abs(lag)>.001){
         if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())||!last){
           camera.fov=360/Math.PI*Math.atan(h/2600);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -335,6 +364,21 @@ async function paper(button,c,busy){
           pos.setXYZ(i,u*x*.5*(1-v*.975),h/2-flap.offsetTop-dy-length*Math.cos(bend),
             length*Math.sin(bend)+Math.sin(v*Math.PI)*2);
         }
+        // Move the top half with the paper. The lower one stays on the pocket.
+        const radius=x*(x>y ? .065 : .1075);
+        const angle=a-Math.sin(a)*Math.min(.32,lag+.085);
+        wax.scale.setScalar(radius);
+        wax.rotation.x=-angle;
+        wax.position.set(0,h/2-flap.offsetTop-dy-y*tip*Math.cos(angle),y*tip*Math.sin(angle)+2);
+        wax.visible=angle<Math.PI/2;
+        const split=button.classList.contains('kr-cracked');
+        if(split!==!!wax.material.clippingPlanes){
+          renderer.localClippingEnabled=split;
+          wax.material.clippingPlanes=split?[new T.Plane()]:null;
+        }
+        if(split)wax.material.clippingPlanes[0].setFromNormalAndCoplanarPoint(
+          new T.Vector3(0,Math.cos(angle),-Math.sin(angle)),wax.position);
+        light.position.set(2+Math.sin(a),3,5-2*Math.sin(a));
         geo.computeVertexNormals();
         pos.needsUpdate=true;
         mesh.material.map=a>Math.PI/2?lining:texture;

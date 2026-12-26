@@ -1255,7 +1255,7 @@ export function StudioCanvas({
         const res = await fetch("/api/xem-thu/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...p, studio: !guestPreview, guestPreview, draftRoles, draftFocus, hasDraftPhotos: library.length > 0 }),
+          body: JSON.stringify({ ...p, studio: !guestPreview, guestPreview, draftRoles, draftFocus, draftNotes: photos.map(photo => photo.note || ""), hasDraftPhotos: library.length > 0 }),
           signal: options?.signal,
         });
         if (!res.ok) {
