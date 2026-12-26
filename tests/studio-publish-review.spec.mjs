@@ -63,6 +63,26 @@ try {
     assert.doesNotMatch(await page.getByRole("dialog").innerText(),/0000000000|9999999999/);
     assert.equal(await page.evaluate(()=>window.reviewRan),undefined);
     assert.equal(await page.locator('iframe[sandbox="allow-same-origin"]').count(),0);
+    const back = page.getByRole("button",{name:/Về mục Gửi/});
+    await page.getByText(/Kiểm tra dòng “Lời cảm ơn”/).click();
+    const thanks = page.getByRole("dialog").getByRole("textbox",{name:"Lời cảm ơn",exact:true});
+    await thanks.waitFor();
+    assert.ok(await thanks.evaluate(el=>el===document.activeElement));
+    assert.ok(await back.evaluate(el=>{const rect=el.getBoundingClientRect();return rect.top>=0 && rect.bottom<=innerHeight;}));
+    await thanks.fill("Cảm ơn cả nhà.");
+    await back.click();
+    await page.getByText(/chỉ đường của buổi 2/).waitFor();
+    assert.equal(await page.getByText(/Kiểm tra dòng “Lời cảm ơn”/).count(),0);
+    await page.getByText(/chỉ đường của buổi 2/).click();
+    assert.equal(await page.getByPlaceholder("Địa điểm",{exact:true}).inputValue(),"Nhà riêng");
+    await back.click();
+    await page.getByText(/Mã QR chưa khớp/).click();
+    await page.getByRole("heading",{name:"Mừng cưới",exact:true}).first().waitFor();
+    await back.click();
+    await note.click();
+    assert.ok(await page.getByRole("dialog").getByRole("textbox",{name:"Chú rể",exact:true}).evaluate(el=>el===document.activeElement));
+    await back.click();
+    await note.waitFor();
     if (width === 390) {
       await page.keyboard.press("Escape");
       await page.unroute("**/api/xem-thu/");

@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 7.2 · `tests/studio-publish-review.spec.mjs` thử từ cảnh báo đến ô tên, lời cảm ơn, chỉ đường buổi thứ hai và Mừng cưới. Đã kiểm tra nút quay lại khi cuộn và bỏ cảnh báo sau khi sửa trên Chromium với dữ liệu mô phỏng. Kiểm tra riêng bảy mẫu với bản khách thực do engine dựng.
+
 - Đợt 7.2 · `tests/studio-publish-review.spec.mjs` bổ sung tên tách chữ, lời lồng thẻ và ngắt dòng. Kiểm tra không báo nhầm chữ ẩn và nhãn không khớp trên Chromium 320/390/1440 px. Bảy mẫu đang mở không phát sinh cảnh báo với dữ liệu thử.
 
 - Đợt 7.2 · `tests/studio-publish-review.spec.mjs` kiểm tra mất dòng cuối lời cảm ơn, cắt ngang lời xác nhận theo khổ và chạy bản khách có lời tự viết của bảy mẫu đang mở. Chromium 320/390/1440 px. Tin Hỷ giữ nội dung báo hỷ riêng.

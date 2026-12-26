@@ -1,7 +1,7 @@
 "use client";
 
 // Các ngăn kéo tối giản mở từ thanh dưới cùng hoặc nút "Lưu & gửi" của Canvas-First Studio.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Dialog as RadixDialog, DropdownMenu, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
@@ -360,7 +360,7 @@ function missingEventFields(theme: string, events: EventForm[]) {
 
 import { ShareImages } from "../share-images";
 import { ReleaseHistory, type Release } from "./release-history";
-import { PublishReview } from "./publish-review";
+import { PublishReview, type ReviewTarget } from "./publish-review";
 
 export type StudioSheetsProps = {
   restoreRelease: (item:Release)=>void;
@@ -552,6 +552,24 @@ export function StudioSheets({
         onClick={() => onInitials("", "")}>Dùng chữ tự động</button>}
     </fieldset>
   );
+  const [reviewTarget, setReviewTarget] = useState<ReviewTarget>();
+  const dialog = useRef<HTMLDivElement>(null);
+  function editWarning(target: ReviewTarget) {
+    setReviewTarget(target);
+    selectEvent(typeof target === "number" ? target : null);
+    onOpenSheet?.(typeof target === "number" ? "event" : target === "photos" || target === "bank" ? target : "events");
+  }
+  useEffect(() => {
+    if (reviewTarget === undefined || !sheet || !dialog.current) return;
+    const field = dialog.current.querySelector<HTMLElement>('[data-review-field="' + reviewTarget + '"]');
+    const details = field?.closest("details");
+    if (details) details.open = true;
+    dialog.current.scrollTop = 0;
+    if (field) {
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center" });
+    } else dialog.current.querySelector<HTMLButtonElement>("[data-review-back]")?.focus();
+  }, [reviewTarget, sheet]);
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const inPublish = sheet === "publish" && quickFields.size > 0;
   const singleEvent = sheet === "event";
@@ -561,12 +579,20 @@ export function StudioSheets({
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
   return (
-    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { selectEvent(null); onClose(); } }}>
+    <RadixDialog.Root open={Boolean(sheet)} onOpenChange={(next) => { if (!next && !saving) { setReviewTarget(undefined); selectEvent(null); onClose(); } }}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
-        <RadixDialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
+        <RadixDialog.Content ref={dialog} className="fixed inset-x-0 bottom-0 z-50 max-h-[84vh] overflow-y-auto rounded-t-[18px] border border-[var(--studio-line)] bg-[var(--studio-chrome-solid)] p-5 text-[var(--studio-ink)] shadow-[var(--shadow-card)] outline-none sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-16 sm:max-h-[calc(100svh-88px)] sm:w-[min(92vw,420px)] sm:rounded-[14px]">
           <div aria-hidden="true" className="mx-auto mb-3 h-1 w-9 rounded-full bg-[var(--studio-line-strong)] sm:hidden" />
-          <div className="mb-4 flex items-center justify-between border-b border-[var(--studio-line)] pb-3">
+          <div className={`mb-4 flex items-center justify-between border-b border-[var(--studio-line)] pb-3 ${reviewTarget !== undefined ? "sticky top-0 z-10 bg-[var(--studio-chrome-solid)]" : ""}`}>
+            {reviewTarget !== undefined && <button type="button" data-review-back
+              className="min-h-11 text-sm underline underline-offset-4"
+              onClick={() => {
+                setReviewTarget(undefined);
+                selectEvent(null);
+                onOpenSheet?.("publish");
+                if (dialog.current) dialog.current.scrollTop = 0;
+              }}>‹ Về mục Gửi</button>}
             <RadixDialog.Title className="text-[15.5px] font-semibold">
               {sheet ? SHEET_TITLES[sheet] : ""}
             </RadixDialog.Title>
@@ -605,13 +631,13 @@ export function StudioSheets({
                 {remaining ? `Còn ${remaining} mục cần điền` : "Đã đủ thông tin thiệp"}
               </p>}
               {!singleEvent && <>
-              {!quick && <SceneIndex onToggle={toggleSection} entries={sections} onSelect={onSelectSection} />}
+              {!quick && <SceneIndex onToggle={toggleSection} entries={sections} onSelect={entry => { setReviewTarget(undefined); onSelectSection(entry); }} />}
               {(show("groom") || show("bride")) && <div className="grid grid-flow-col auto-cols-fr gap-2">
                 {show("groom") && <label className={studioLabel}>Chú rể
-                  <input className={studioInput} maxLength={30} value={groom} onChange={(e) => onGroom(e.target.value)} />
+                  <input className={studioInput} maxLength={30} data-review-field="groom" value={groom} onChange={(e) => onGroom(e.target.value)} />
                 </label>}
                 {show("bride") && <label className={studioLabel}>Cô dâu
-                  <input className={studioInput} maxLength={30} value={bride} onChange={(e) => onBride(e.target.value)} />
+                  <input className={studioInput} maxLength={30} data-review-field="bride" value={bride} onChange={(e) => onBride(e.target.value)} />
                 </label>}
               </div>}
               {!quick && <h3 className="text-base font-medium">Lịch lễ</h3>}
@@ -739,8 +765,8 @@ export function StudioSheets({
                   {initialFields}
                   {onGroomFull && onBrideFull && (
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <input value={groomFull} maxLength={60} onChange={(e) => onGroomFull(e.target.value)} placeholder="Họ tên đầy đủ chú rể" className={studioInput} />
-                      <input value={brideFull} maxLength={60} onChange={(e) => onBrideFull(e.target.value)} placeholder="Họ tên đầy đủ cô dâu" className={studioInput} />
+                      <input data-review-field="groomFull" value={groomFull} maxLength={60} onChange={(e) => onGroomFull(e.target.value)} placeholder="Họ tên đầy đủ chú rể" className={studioInput} />
+                      <input data-review-field="brideFull" value={brideFull} maxLength={60} onChange={(e) => onBrideFull(e.target.value)} placeholder="Họ tên đầy đủ cô dâu" className={studioInput} />
                     </div>
                   )}
                 </div>
@@ -775,10 +801,10 @@ export function StudioSheets({
                     {copy.greeting} {guest?.trim() || copy.guest} {copy.ending}
                   </p>}
                   <label className={studioLabel}>Lời mời xác nhận
-                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.rsvpLead || "Theo mẫu"} maxLength={200} value={rsvpLead} onChange={e => onRsvpLead(e.target.value)} />
+                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.rsvpLead || "Theo mẫu"} maxLength={200} data-review-field="rsvpLead" value={rsvpLead} onChange={e => onRsvpLead(e.target.value)} />
                   </label>
                   <label className={studioLabel}>Lời cảm ơn
-                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.thanksCustom || "Theo mẫu"} maxLength={200} value={thanks} onChange={e => onThanks(e.target.value)} />
+                    <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.thanksCustom || "Theo mẫu"} maxLength={200} data-review-field="thanks" value={thanks} onChange={e => onThanks(e.target.value)} />
                   </label>
                 </div>
               </details>}
@@ -937,7 +963,7 @@ export function StudioSheets({
                   </button>
                 ))}
               </div>}
-              {!remaining && <PublishReview payload={reviewPayload} placements={placements} />}
+              {!remaining && <PublishReview onEdit={editWarning} payload={reviewPayload} placements={placements} />}
               <div>
                 <label htmlFor="st-slug" className={studioLabel}>Đường dẫn gửi khách</label>
                 <div className="flex items-center overflow-hidden rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] transition-colors focus-within:border-[var(--studio-ink)]">

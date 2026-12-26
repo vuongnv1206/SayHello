@@ -6,6 +6,20 @@ import { listDraftPhotos } from "./photos/draft-photos";
 import { coverCheck, lowContrast } from "./photos/review-cover";
 import { framedBlob } from "./photos/frame-blob";
 
+export type ReviewTarget = "groom" | "bride" | "groomFull" | "brideFull" | "thanks" | "rsvpLead" | "bank" | "photos" | number;
+type ReviewNote = { text: string; target?: ReviewTarget };
+type Report = (text: string, target?: ReviewTarget) => void;
+
+function fieldTarget(field: string, p: LivePreviewPayload): ReviewTarget | undefined {
+  if (field === "Lời cảm ơn") return "thanks";
+  if (field === "Lời mời xác nhận") return "rsvpLead";
+  for (const key of ["groom", "bride", "groomFull", "brideFull"] as const) {
+    if (p[key]?.trim().normalize("NFC") === field) return key;
+  }
+  const index = p.events.findIndex(event => [event.venue, event.address].some(value => value.trim().normalize("NFC") === field));
+  return index >= 0 ? index : undefined;
+}
+
 const widths = [320, 390, 1440];
 const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trước khi gửi.";
 
@@ -106,12 +120,12 @@ type GuestDetails = {
   accounts?: LivePreviewPayload["accounts"];
 };
 
-function inspectDetails(root: Document, data: GuestDetails, p: LivePreviewPayload, issues: Set<string>) {
+function inspectDetails(root: Document, data: GuestDetails, p: LivePreviewPayload, report: Report) {
   const news = p.theme === "tin-hy";
   if (!news) {
     const main = p.events[p.main];
     if (!main || data.date?.slice(0, 16) !== main.date) {
-      issues.add("Ngày giờ trên thiệp chưa khớp với buổi lễ chính. Hãy kiểm tra mục Nội dung.");
+      report("Ngày giờ trên thiệp chưa khớp với buổi lễ chính. Hãy kiểm tra mục Nội dung.", p.main);
     }
     // Inspect the same per-event links guests use, even if two events share an address.
     const links = [...root.querySelectorAll<HTMLAnchorElement>("a[data-evs][href]")];
@@ -122,7 +136,7 @@ function inspectDetails(root: Document, data: GuestDetails, p: LivePreviewPayloa
         address: arrival ? event.venue.trim().normalize("NFC").replace(/\s+/g, " ") + ", " + address : address });
       const found = links.some(link => link.dataset.evs?.split(" ").includes(String(index)) &&
         link.getAttribute("href") === expected);
-      if (!found) issues.add("Kiểm tra chỉ đường của buổi " + (index + 1) + " trong mục Nội dung.");
+      if (!found) report("Kiểm tra chỉ đường của buổi " + (index + 1) + " trong mục Nội dung.", index);
     });
   }
 
@@ -145,7 +159,7 @@ function inspectDetails(root: Document, data: GuestDetails, p: LivePreviewPayloa
   };
   if (!valid || actual.some(a => !codes.some(img => matches(img, a))) ||
       codes.some(img => !actual.some(a => matches(img, a)))) {
-    issues.add("Mã QR chưa khớp với tài khoản. Hãy kiểm tra mục Mừng cưới trước khi gửi.");
+    report("Mã QR chưa khớp với tài khoản. Hãy kiểm tra mục Mừng cưới trước khi gửi.", "bank");
   }
 }
 
@@ -158,7 +172,7 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
       draftNotes: photos.map(photo => photo.note || ""),
       draftFocus: photos.map(photo => photo.focus === 20 ? "t" : photo.focus === 80 ? "b" : "c").join("") }),
   });
-  if (!response.ok) return [(await response.json()).error || unavailable];
+  if (!response.ok) return [{ text: (await response.json()).error || unavailable }];
   const source = await response.text();
   signal.throwIfAborted();
   // Parse inertly so neither a second soundtrack nor external embeds can start.
@@ -167,7 +181,12 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
   root.documentElement.classList.add("sh-open");
   const data = JSON.parse(root.querySelector("#sh-data")?.textContent || "{}");
   const issues = new Set<string>();
-  inspectDetails(root, data, p, issues);
+  const targets = new Map<string, ReviewTarget>();
+  const report: Report = (text, target) => {
+    issues.add(text);
+    if (target !== undefined) targets.set(text, target);
+  };
+  inspectDetails(root, data, p, report);
   if (data.slug?.startsWith("demo-") || !data.simulate) issues.add("Hãy kiểm tra lại dữ liệu mẫu trước khi gửi.");
   if (data.accepting) {
     if (p.theme === "tin-hy") {
@@ -209,9 +228,9 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
     await Promise.race([loaded, new Promise<void>(resolve => signal.addEventListener("abort", () => resolve(), {once:true}))]);
     signal.throwIfAborted();
     const doc = frame.contentDocument!;
-    if (!doc.body || !doc.body.children.length) return [unavailable];
+    if (!doc.body || !doc.body.children.length) return [{ text: unavailable }];
     if ([...doc.images].some(img => img.hasAttribute("src") && img.complete && !img.naturalWidth)) {
-      issues.add("Có ảnh chưa tải được. Hãy kiểm tra lại trong mục Ảnh.");
+      report("Có ảnh chưa tải được. Hãy kiểm tra lại trong mục Ảnh.", "photos");
     }
     const check = await coverCheck(doc, urls.get(Math.max(0, photos.findIndex(photo => photo.role === "hero"))));
     signal.throwIfAborted();
@@ -223,37 +242,46 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
       await doc.fonts.ready;
       signal.throwIfAborted();
       const lines = inspect(doc, labels, issues, width, fields, cuts);
-      check?.(issues, lines);
+      if (check) {
+        const photoIssues = new Set<string>();
+        check(photoIssues, lines);
+        photoIssues.forEach(text => report(text, "photos"));
+      }
     }
     for (const [field, devices] of cuts) {
       const label = field.length > 28 ? field.slice(0, 28) + "…" : field;
-      issues.add("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + [...devices].join(" và ") + ".");
+      report("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + [...devices].join(" và ") + ".", fieldTarget(field, p));
     }
-    return [...issues];
+    return [...issues].map(text => ({ text, target: targets.get(text) }));
   } finally {
     frame.remove();
     urls.forEach(url => URL.revokeObjectURL(url));
   }
 }
 
-export function PublishReview({ payload, placements }: { payload: LivePreviewPayload; placements?: PhotoPlacement[] }) {
-  const [notes, setNotes] = useState<string[]>([]);
+export function PublishReview({ payload, placements, onEdit }: { onEdit: (target: ReviewTarget) => void; payload: LivePreviewPayload; placements?: PhotoPlacement[] }) {
+  const [notes, setNotes] = useState<ReviewNote[]>([]);
   useEffect(() => {
     const controller = new AbortController();
     const timer = setTimeout(() => {
       const deadline = setTimeout(() => {
         controller.abort();
-        setNotes([unavailable]);
+        setNotes([{ text: unavailable }]);
       }, 12000);
       review(payload, placements, controller.signal)
         .then(result => { if (!controller.signal.aborted) setNotes(result); })
-        .catch(() => { if (!controller.signal.aborted) setNotes([unavailable]); })
+        .catch(() => { if (!controller.signal.aborted) setNotes([{ text: unavailable }]); })
         .finally(() => clearTimeout(deadline));
       controller.signal.addEventListener("abort", () => clearTimeout(deadline), {once:true});
     }, 300);
     return () => { clearTimeout(timer); controller.abort(); };
   }, [payload, placements]);
   return notes.length ? <ul role="status" className="space-y-1 text-sm text-[var(--studio-ink)]">
-    {notes.map(note => <li key={note}>{note}</li>)}
+    {notes.map(({ text, target }) => <li key={text}>
+      {target === undefined ? text : <button type="button" onClick={() => onEdit(target)}
+        className="flex min-h-11 w-full items-center justify-between gap-2 text-left underline decoration-current/30 underline-offset-4">
+        {text}<span aria-hidden="true">›</span>
+      </button>}
+    </li>)}
   </ul> : null;
 }
