@@ -222,6 +222,7 @@ import papercloud from '../../themes/papercloud/basic/theme.js';
 import kappan from '../../themes/kappan/basic/theme.js';
 import omniweb from '../../themes/omniweb/basic/theme.js';
 import alwaysus from '../../themes/alwaysus/basic/theme.js';
+import ecardgarden from '../../themes/ecardgarden/basic/theme.js';
 import chiHong from '../../themes/chi-hong/basic/theme.js';
 import mocBan from '../../themes/moc-ban/basic/theme.js';
 import saoRoi from '../../themes/sao-roi/basic/theme.js';
@@ -234,6 +235,7 @@ for(const [theme,hero,thanks] of [
   [kappan,sun(3),sun(1)],
   [omniweb,still('hero'),still('thanks')],
   [alwaysus,still('hero'),still('thanks')],
+  [ecardgarden,still('garden-couple'),still('thanks')],
   [chiHong,sun(3),sun(1)],
   [mocBan,still('hero'),still('thanks')],
   [saoRoi,sun(1),sun(3)],
