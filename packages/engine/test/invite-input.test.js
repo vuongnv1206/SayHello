@@ -338,3 +338,20 @@ test('người mời, giọng văn và lời tự viết độc lập', () => {
   assert.equal(custom.texts.thanksCustom,'Cảm ơn nhiều');
   assert.equal(make({wording:{host:'__proto__',region:'invalid'}}).invitation,null);
 });
+
+test('người mời xuất hiện trong thân thiệp, độc lập với bìa và thông tin nhanh', async () => {
+  for (const {id, theme, demo} of await publishedInvites()) {
+    const { content } = parseInvitationInput({ ...body, theme:id, voice:'trang-trong',
+      thanks:'Cảm ơn riêng', rsvpLead:'Hẹn riêng',
+      wording:{host:'bride', region:'south'} }).value;
+    if (id === 'tin-hy') {
+      assert.equal(content.wording, undefined);
+      continue;
+    }
+    const page = renderDocument(theme, buildInviteData(demo, content, 'abc'));
+    const scenes = page.slice(page.indexOf('<section'), page.indexOf('class="sh-quick-btn"'));
+    assert.ok(scenes.includes('Gia đình nhà gái trân trọng kính mời'), id);
+    assert.ok(scenes.includes('Cảm ơn riêng'), id + ' thiếu cảm ơn');
+    assert.ok(scenes.includes('Hẹn riêng'), id + ' thiếu lời xác nhận');
+  }
+});

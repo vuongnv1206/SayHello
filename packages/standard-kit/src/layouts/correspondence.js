@@ -24,7 +24,7 @@ function cover(ctx,post) {
     <div class="cover-letter">
       <h1>${pair(ctx)}</h1>
       <p class="ed-date">${day(ctx)}</p>
-      <p class="ed-to">Trân trọng kính mời <b>${ctx.guest('Quý khách')}</b></p>
+      <p class="ed-to">${ctx.invitation?.greeting||'Trân trọng kính mời'} <b>${ctx.guest('Quý khách')}</b></p>
       <button type="button" data-open>${post?'Mở lời mời':'Mở thiệp'}</button>
     </div>
    </div>
@@ -59,7 +59,7 @@ export function buildCorrespondence(post,illustrated=false){
     {id:'mo-man',label:'Lời mời',provides:['when','where'],render:ctx=>html`<div class="ed-intro">
       ${shot(pictures(ctx,illustrated ? undefined : post?'postcard':'mono').lead,ctx.names.pair,'lead ed-in')}
       <div class="intro-letter ed-in"><p class="ed-kicker">${ceremony(ctx)}</p>
-       <p class="ed-invite">${br(invitation(ctx))}</p><h2>${pair(ctx)}</h2>
+       <p class="ed-invite">${ctx.invitationLine() || br(invitation(ctx))}</p><h2>${pair(ctx)}</h2>
        <div data-ev="${ctx.events.indexOf(ctx.main)}"><p class="ed-date">${day(ctx)}</p>
        ${(!ctx.kind || ctx.kind==='an-hoi') && ctx.main ? html`<p>${gioCua(ctx.main.date)} · ${ctx.main.venue || ''}</p>`:''}</div>
        ${ctx.kind!=='cam-on'?html`<nav><a href="#su-kien">Giờ và địa điểm</a>${ctx.has('rsvp')?html`<a href="#rsvp">Hồi âm</a>`:''}</nav>`:''}

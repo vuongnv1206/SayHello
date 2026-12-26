@@ -26,7 +26,7 @@ function hero(c){
   const {hero:src}=pictures(c);
   return html`${src?html`<img class="ln-photo${c.data.slug==='demo-lanna'?' ln-sunrise':''}" src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
     <div class="ln-copy">
-      <p>Trân trọng mời ${c.guest()}</p>
+      <p>${c.invitation?.greeting||'Trân trọng mời'} ${c.guest()}</p>
       <h1>${c.names.first}<span><i>&amp;</i> ${c.names.second}</span></h1>
       <p class="ln-note">Hai trái tim · Một lời hẹn</p>
       <time>${weddingDate(c)}</time>
@@ -78,9 +78,9 @@ function mount(el,c){
 }
 function invite(c){
   return html`<div class="ln-wrap ln-welcome">
-    ${heading('Wedding invitation','Chung vui cùng chúng mình')}
-    <div class="ln-letter ln-rise"><p>Thân mời ${c.guest()} đến dự lễ cưới của ${c.names.first} và ${c.names.second}.</p>
-      <p>${br(c.texts.letter||'Chúng mình rất mong được gặp bạn trong ngày thành hôn. Mời bạn đến dùng bữa và cùng hai gia đình nâng ly mừng ngày vui.')}</p>
+    ${heading('Wedding invitation',c.invitation?'Ngày chung đôi':'Chung vui cùng chúng mình')}
+    <div class="ln-letter ln-rise"><p>${c.invitation?.greeting||'Thân mời'} ${c.guest()} đến dự lễ cưới của ${c.names.first} và ${c.names.second}.</p>
+      <p>${br(c.invitation?.ending||c.texts.letter||'Chúng mình rất mong được gặp bạn trong ngày thành hôn. Mời bạn đến dùng bữa và cùng hai gia đình nâng ly mừng ngày vui.')}</p>
       <div class="ln-sign">${c.names.pair}</div>
     </div></div>`;
 }

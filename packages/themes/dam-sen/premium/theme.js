@@ -264,7 +264,7 @@ export default defineTheme({
     {id:'thoi-gian',kind:'content',render:schedule,provides:['when','where','map'],when:c=>c.events.length},
     {id:'album',kind:'content',render:album,mount:mountAlbum,provides:['album'],when:c=>curate(c).album.length},
     {id:'xac-nhan',kind:'content',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<div class="reply-wrap"><div class="reply">
-      ${lotus()}<h2>Hồi âm</h2>${rsvpForm(c,{eventLabel:e=>{
+      ${lotus()}<h2>Hồi âm</h2>${c.texts.rsvpLead?html`<p>${c.texts.rsvpLead}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);
         return d&&e.date.includes('T')?html`<time>${d.h}:${d.mi}</time> ${e.title}`:e.title;
       }})}</div></div>`},

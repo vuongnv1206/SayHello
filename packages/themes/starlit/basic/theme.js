@@ -238,7 +238,7 @@ function introduction(c) {
       <span class="sl-moon-ring" aria-hidden="true">✦</span>
     </button>
     <p class="sl-hero-label">Wedding Invitation</p>
-    <p class="sl-hero-greeting">Thân mời <span class="sl-greet-name">${c.guest('bạn')}</span> đến chung vui dưới bầu trời đêm</p>
+    <p class="sl-hero-greeting">${c.invitation?.greeting||'Thân mời'} <span class="sl-greet-name">${c.guest('bạn')}</span> đến chung vui dưới bầu trời đêm</p>
     <h1 class="sl-hero-names"><span>${c.names.first}</span><em class="sl-amp">&amp;</em><span>${c.names.second}</span></h1>
     ${showFull ? html`<p class="sl-hero-full">${[full1, full2].filter(Boolean).join(' · ')}</p>` : ''}
     ${p ? html`<p class="sl-hero-date">${ngayDu(p)}${c.main?.lunar ? html`<span class="sl-hero-lunar">${c.main.lunar}</span>` : ''}</p>` : ''}

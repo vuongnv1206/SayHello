@@ -81,7 +81,7 @@ function invitation(ctx, style) {
     ${image ? photo(image,n.pair,'lead ed-in') : ''}
     <div class="ed-in">
       <p class="ed-kicker">${label(ctx)}</p>
-      <p class="ed-invite">${br(message || '')}</p>
+      <p class="ed-invite">${ctx.invitationLine() || br(message || '')}</p>
       <h2>${pair(n)}</h2>
       <div data-ev="${ctx.events.indexOf(main)}">
         <p class="ed-date">${date(ctx)}</p>

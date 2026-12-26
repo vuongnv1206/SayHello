@@ -24,7 +24,7 @@ function cover(c,mode){
     ${lead}
     ${mode!=='news'?html`<h1>${pair(c)}</h1>`:''}
     <div class="stamps">${stamps(c)}</div>
-    <p class="ed-to">${c.announce||c.kind==='cam-on'?'Kính gửi':'Trân trọng kính mời'} <b>${c.guest('Quý khách')}</b></p>
+    <p class="ed-to">${c.announce||c.kind==='cam-on'?'Kính gửi':c.invitation?.greeting||'Trân trọng kính mời'} <b>${c.guest('Quý khách')}</b></p>
     <button type="button" data-open>Mở thiệp</button>
   </div></div>`;
 }
@@ -34,7 +34,7 @@ function opening(c,mode){
   const letter=c.texts.letter||(c.announce?'Hai gia đình trân trọng báo tin lễ thành hôn của':c.kind==='cam-on'?'Trân trọng cảm ơn quý khách đã chung vui cùng hai gia đình.':'Hai gia đình trân trọng kính mời quý khách đến chung vui cùng');
   return html`<div class="ed-page introduction">
     ${mode==='news'?html`<p class="ed-kicker">${title(c)}</p>`:photo(hero,c.names.pair,'lead ed-in')}
-    <p class="ed-in">${br(letter)}</p>
+    <p class="ed-in">${c.invitationLine() || br(letter)}</p>
     <h2 class="ed-in">${pair(c)}</h2>
     <div class="stamps">${stamps(c)}</div>
     ${mode==='news'?photo(hero,c.names.pair,'lead ed-in'):''}

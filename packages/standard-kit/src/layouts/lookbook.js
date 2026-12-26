@@ -109,7 +109,7 @@ export function buildLookbookLayout(topic) {
             <div class="${cls}-band-alt">
               <div class="${cls}-sec">
                 <p class="${cls}-kicker ${cls}-r">Hai gia đình</p>
-                <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : 'Trân trọng kính mời')}</h2>
+                <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : ctx.invitation?.greeting || 'Trân trọng kính mời')}</h2>
                 ${ctx.group?.note ? html`<p class="${cls}-lead ${cls}-r">${ctx.group.note}</p>` : ''}
                 ${renderFamilies(ctx, cls)}
                 ${renderCouplePortraits(ctx, anh, cls)}

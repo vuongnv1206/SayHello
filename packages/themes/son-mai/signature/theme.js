@@ -45,7 +45,7 @@ const [reply, gift, wishes] = [
   scene('xac-nhan', ctx => html`
     <small class="kicker">Trân trọng hồi âm</small>
     <h2>${ctx.texts.rsvpTitle || 'Xác nhận tham dự'}</h2>
-    ${rsvpForm(ctx, {
+    ${ctx.texts.rsvpLead?html`<p>${ctx.texts.rsvpLead}</p>`:''}${rsvpForm(ctx, {
       eventLabel: e => {
         const d = parts(e.date);
         return d && e.date.includes('T') && !ctx.announce ? html`${e.title}<time>${d.h}:${d.mi}</time>` : e.title;

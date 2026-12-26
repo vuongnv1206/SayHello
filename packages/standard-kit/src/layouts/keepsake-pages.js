@@ -90,7 +90,7 @@ export function buildPages(desk){
       <div class="ed-in">
         <p class="ed-kicker">${title(c)}</p>
         <h2>${pair(c.names)}</h2>
-        <p class="ed-invite">${br(c.texts.letter||({'bao-hy':'Hai gia đình trân trọng báo tin vui.', 'cam-on':'Cảm ơn quý khách đã chung vui cùng hai gia đình.', 'an-hoi':'Hai gia đình trân trọng báo tin lễ ăn hỏi.'})[c.kind]||'Hai gia đình trân trọng kính mời quý khách đến chung vui trong ngày thành hôn của chúng tôi.')}</p>
+        <p class="ed-invite">${c.invitationLine() || br(c.texts.letter||({'bao-hy':'Hai gia đình trân trọng báo tin vui.', 'cam-on':'Cảm ơn quý khách đã chung vui cùng hai gia đình.', 'an-hoi':'Hai gia đình trân trọng báo tin lễ ăn hỏi.'})[c.kind]||'Hai gia đình trân trọng kính mời quý khách đến chung vui trong ngày thành hôn của chúng tôi.')}</p>
         ${c.kind==='cam-on'?'':dates(c,(d,e)=>html`<b>${ngayDu(d)}</b>${c.announce?'':html`<span>${[gioCua(e.date),e.venue].filter(Boolean).join(' · ')}</span>`}`)}
         <nav>${c.events.length&&!c.announce&&c.kind!=='cam-on'?html`<a href="#su-kien">Xem lịch</a>`:''}
           ${c.has('rsvp')?html`<a href="#rsvp">Hồi âm</a>`:''}</nav>

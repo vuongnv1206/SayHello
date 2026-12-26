@@ -99,7 +99,7 @@ export function buildFolioLayout(topic) {
           return html`
             <div class="${cls}-sec ${cls}-center">
               <p class="${cls}-kicker ${cls}-r">Gia đình hai bên</p>
-              <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : 'Trân trọng kính mời')}</h2>
+              <h2 class="${cls}-h2 ${cls}-r">${ctx.announce ? 'Hai gia đình trân trọng báo tin' : (ctx.kind === 'cam-on' ? 'Hai gia đình' : ctx.invitation?.greeting || 'Trân trọng kính mời')}</h2>
               ${ctx.group?.note ? html`<p class="${cls}-lead ${cls}-r">${ctx.group.note}</p>` : ''}
 
               ${renderCouplePortraits(ctx, anh, cls)}

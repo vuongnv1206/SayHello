@@ -3,10 +3,10 @@ import { chromium } from "playwright";
 
 const browser = await chromium.launch();
 try {
-  for (const width of [320, 390, 1440]) {
+  for (const [theme,width] of [["stitch",320],["stitch",390],["stitch",1440],["exhibit",320],["korean",390],["hiyori-a",1440]]) {
     const page = await browser.newPage({ viewport:{ width, height:760 }, isMobile:width<768, hasTouch:width<768 });
     page.setDefaultTimeout(10000);
-    await page.goto(new URL("/tao-thiep/?mau=stitch&chu=Nam&dau=An",process.env.WEB_URL || "http://localhost:3000").href);
+    await page.goto(new URL("/tao-thiep/?mau=" + theme + "&chu=Nam&dau=An",process.env.WEB_URL || "http://localhost:3000").href);
     await page.getByRole("button",{name:"Nội dung",exact:true}).click();
     const panel = page.locator("details").filter({hasText:"Lời mời và xưng hô"});
     await panel.locator("summary").click();
@@ -18,8 +18,8 @@ try {
       const doc = document.querySelector("iframe.pointer-events-auto")?.contentDocument;
       const text = doc?.querySelector(".sh-invitation")?.textContent || "";
       return text.includes("Gia đình nhà gái trân trọng kính mời") && text.includes("nâng ly") &&
-        doc.querySelector("#cam-on")?.textContent.includes("Cảm ơn riêng") &&
-        doc.querySelector("#loi-moi")?.textContent.includes("Gia đình nhà gái trân trọng kính mời");
+        [...doc.querySelectorAll("section")].some(el => el.textContent.includes("Cảm ơn riêng")) &&
+        [...doc.querySelectorAll("section")].some(el => el.textContent.includes("Gia đình nhà gái trân trọng kính mời"));
     });
     await panel.getByLabel("Lời cảm ơn").fill("Cảm ơn riêng");
     await choose(0,"Gia đình nhà gái");
@@ -31,6 +31,6 @@ try {
     await page.reload();
     await check();
     await page.close();
-    console.log("PASS",width);
+    console.log("PASS",theme,width);
   }
 } finally { await browser.close(); }

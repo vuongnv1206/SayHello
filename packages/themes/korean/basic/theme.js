@@ -106,7 +106,7 @@ function hero(c){
   const src=pictures(c).hero,d=parts(c.main?.date),{first,second}=c.names;
   const roman=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D');
   return html`<div class="kr-page">
-    <div class="kr-hi">Gửi ${c.guest('bạn')}, đến chung vui nhé!</div>
+    <div class="kr-hi">${c.invitation?html`${c.invitation.greeting} ${c.guest()}`:html`Gửi ${c.guest('bạn')}, đến chung vui nhé!`}</div>
     ${d?html`<div class="kr-num">${d.mm}<i></i>${d.dd}</div>`:''}
     ${src?html`<img class="kr-photo" src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
     <h1 class="${Math.max(first.length,second.length)>10?'kr-long':''}"><span>${first}</span><i>&amp;</i><span>${second}</span></h1>

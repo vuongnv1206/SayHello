@@ -116,7 +116,7 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const voice = Object.hasOwn(VOICES, d.voice) ? d.voice : theme.voice;
   const invitation = kind ? null : invitationCopy(d.wording, voice);
   if (invitation) {
-    d.texts = { ...d.texts, rsvpLead: d.texts?.rsvpLeadCustom || invitation.rsvpLead,
+    d.texts = { ...d.texts, inviteKicker: invitation.greeting, kinhMoi: invitation.greeting, rsvpLead: d.texts?.rsvpLeadCustom || invitation.rsvpLead,
       thanksCustom: d.texts?.thanksCustom || invitation.thanksCustom };
   }
   const say = createVoice(voice, theme.voiceText);
@@ -130,7 +130,10 @@ export function buildContext(theme, invite, { assetBase = '' } = {}) {
   const main = events.find(e => e.main) || events[events.length - 1] || null;
 
   return {
-    theme, data: d, invitation, voice, say, html, br, fmt, splitText, announce, kind,
+    theme, data: d, invitation, voice, say,
+    invitationLine() {
+      return invitation ? html`${invitation.greeting} ${this.guest()} ${invitation.ending}` : '';
+    }, html, br, fmt, splitText, announce, kind,
     texts: d.texts || {},
     monogram: monogram(theme.id, d.groom.short, d.bride.short, d.order, d.groomInitial, d.brideInitial),
     names: { groom: d.groom.short, bride: d.bride.short, first: first.short, second: second.short, pair: `${first.short} & ${second.short}`, firstFull: first.full || first.short, secondFull: second.full || second.short },

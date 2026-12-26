@@ -547,7 +547,7 @@ export default defineTheme({
           <p class="gl-nhan gl-x">${ctx.kind === 'cam-on' ? 'Trân trọng cảm ơn' : 'Trân trọng báo tin'}</p>
           <h2 class="gl-x x-phong">${ctx.texts.inviteTitle}</h2>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
-          <p class="gl-loi gl-x">${ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length > 1 ? 'hai gia đình chúng tôi' : ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+          <p class="gl-loi gl-x">${ctx.invitationLine() || (ctx.announce ? html`Xin được chia sẻ niềm vui cùng ${ctx.guest('quý khách')}.` : ctx.kind === 'cam-on' ? html`Tình cảm của ${ctx.guest('quý khách')} là niềm hạnh phúc của chúng tôi.` : html`Sự hiện diện của ${ctx.guest('quý khách')} là niềm vinh hạnh cho ${ctx.families.length > 1 ? 'hai gia đình chúng tôi' : ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`)}</p>
           ${p ? html`
           <div class="gl-to-ngay gl-x x-phong" data-ev="${ctx.events.indexOf(ctx.main)}">
             <span>${p.weekday}</span>

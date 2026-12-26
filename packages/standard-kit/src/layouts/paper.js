@@ -59,7 +59,7 @@ function greeting(ctx, letter) {
   return html`<div class="pp-page pp-intro">
     ${letter ? html`<div class="pp-letter pp-in">
       <p class="pp-label">${title(ctx)}</p>
-      <h2>Gửi ${ctx.guest(formal ? 'quý khách' : 'bạn')},</h2>
+      <h2>${ctx.invitation?.greeting||'Gửi'} ${ctx.guest(formal ? 'quý khách' : 'bạn')},</h2>
       ${note ? html`<p class="pp-message">${br(note)}</p>` : ''}
       ${signature(n)}
     </div>` : html`<div class="pp-in">

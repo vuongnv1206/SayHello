@@ -627,7 +627,7 @@ export function StudioSheets({
                   )}
                 </div>
               </details>
-              <details className="group border-t border-[var(--studio-line)]">
+              {theme !== "tin-hy" && <details className="group border-t border-[var(--studio-line)]">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm [&::-webkit-details-marker]:hidden">
                   Lời mời và xưng hô<span aria-hidden="true" className="group-open:rotate-180">⌄</span>
                 </summary>
@@ -663,7 +663,7 @@ export function StudioSheets({
                     <textarea rows={2} className={studioInput + " h-auto py-2"} placeholder={copy?.thanksCustom || "Theo mẫu"} maxLength={200} value={thanks} onChange={e => onThanks(e.target.value)} />
                   </label>
                 </div>
-              </details>
+              </details>}
               {onPatchFamily && (order === "bride-first" ? [1, 0] : [0, 1]).map(idx => {
                 const fam = families[idx];
                 if (!fam) return null;

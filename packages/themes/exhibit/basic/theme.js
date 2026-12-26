@@ -287,7 +287,7 @@ function mountTicket(el,c) {
 function ticket(c) {
   const date=parts(c.main?.date);
   return html`<div class="ex-ticket">
-    <div class="ex-ticket-copy"><p>Vé mời <small>№ ${date?.dd}${date?.mm}</small></p><p>Kính mời ${c.guest()}</p>
+    <div class="ex-ticket-copy"><p>Vé mời <small>№ ${date?.dd}${date?.mm}</small></p><p>${c.invitation?.greeting||'Kính mời'} ${c.guest()}</p>
     ${c.texts.letter?html`<p>${br(c.texts.letter)}</p>`:''}
     ${c.events.map((e,i)=>html`<div class="ex-ticket-event" data-ev="${i}"><p>${gioCua(e.date)} · ${e.venue}</p></div>`)}</div>
     <div class="ex-ticket-stub">${c.has('rsvp')?html`

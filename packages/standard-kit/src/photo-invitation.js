@@ -4,7 +4,7 @@ import {renderFamilies} from './helpers.js';
 
 export function invite(c){
   return html`<h2>Be Our Guest</h2>
-    <p>Trân trọng kính mời<br>${c.guest()}<br>${c.texts.letter?br(c.texts.letter):html`đến chung vui cùng hai gia đình<br>trong ngày thành hôn của chúng mình.`}</p>
+    <p>${c.invitation?.greeting||'Trân trọng kính mời'}<br>${c.guest()}<br>${c.invitation?.ending || (c.texts.letter?br(c.texts.letter):html`đến chung vui cùng hai gia đình<br>trong ngày thành hôn của chúng mình.`)}</p>
     <strong>${c.names.pair}</strong>`;
 }
 export function portraits(c){

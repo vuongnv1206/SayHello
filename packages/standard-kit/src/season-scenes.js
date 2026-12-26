@@ -35,8 +35,8 @@ export function portraits(c,seam,cls){
 }
 export function scenes(mark,{hourInTitle=false}={}){
   return {
-    invite:{id:'loi-moi',label:'Lời mời',render:c=>html`${mark()}<h2>Trân trọng kính mời<br>${c.guest()}</h2>
-      <p>${br(c.texts.letter||'Mời bạn đến chung vui cùng hai gia đình trong ngày chúng mình thành hôn.')}</p>
+    invite:{id:'loi-moi',label:'Lời mời',render:c=>html`${mark()}<h2>${c.invitation?.greeting||'Trân trọng kính mời'}<br>${c.guest()}</h2>
+      <p>${br(c.invitation?.ending||c.texts.letter||'Mời bạn đến chung vui cùng hai gia đình trong ngày chúng mình thành hôn.')}</p>
       <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p>${renderFamilies(c,'ss')}`},
     day:{id:'ngay',label:'Ngày cưới',provides:['countdown'],when:c=>!!c.main?.date,render:c=>html`${mark()}<h2>Ngày chung đôi</h2>${calendar(c,{date:c.main.date})}${c.has('countdown')?countdown(c):''}`},
     events:{id:'su-kien',label:'Địa điểm',provides:['when','where','map'],render:c=>html`${mark()}<h2>Lịch cưới</h2>${renderEvents(c,'ss',undefined,{hourInTitle})}`},

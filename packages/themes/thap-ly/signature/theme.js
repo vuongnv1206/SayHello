@@ -193,7 +193,7 @@ export default defineTheme({
       <button type="button" data-open>Mở thiệp</button>
     </div>`),kind:'gate',mount:gate},
     scene('loi-moi',c=>html`<div class="invitation">${initials(c)}
-      <small>${c.texts.coverInvite}</small><h2>${c.guest('Quý khách')}</h2>
+      <small>${c.invitation?.greeting||c.texts.coverInvite}</small><h2>${c.guest('Quý khách')}</h2>
       <p>${c.kind?c.texts.coverLine:'đến dự lễ thành hôn của'}</p>
       <h3>${c.names.firstFull}<em>&amp;</em>${c.names.secondFull}</h3>
       ${!c.announce && c.kind!=='cam-on' && c.events.length?html`<a href="#thoi-gian">Lịch và địa điểm ↓</a>`:''}</div>`),
@@ -203,7 +203,7 @@ export default defineTheme({
     {id:'album',kind:'content',provides:['album'],render:album,mount:hangPhotos,when:c=>curate(c).album.length},
     {...scene('xac-nhan',c=>html`<div class="rsvp-grid"><div class="place-wrap"><div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
       <div class="reply"><h2>Hồi âm</h2>
-      ${rsvpForm(c,{eventLabel:e=>{
+      ${c.texts.rsvpLead?html`<p>${c.texts.rsvpLead}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);
         return d && e.date.includes('T')?html`<time>${d.h}:${d.mi}</time>${e.title}`:e.title;
       }})}</div></div>`,['rsvp'],c=>c.has('rsvp')),mount:placeCard},

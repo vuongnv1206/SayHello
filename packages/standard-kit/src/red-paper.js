@@ -10,8 +10,8 @@ export function redPaperSections(s,seam,closing){
   return [
     {...s.invite,mount(el,c){
       reveal(c,'.gs-seam,.gs-portrait,.ss-fams article,#lich-trinh li,.sh-scene h2:not(#cam-on h2)',{step:75,classes:['gs-wait','gs-visible']});
-    },render:c=>html`${seam()}<h2>Trân trọng kính mời</h2><p class="gs-script">${c.guest()}</p>
-      <p>${br(c.texts.letter||'Đến chung vui cùng chúng mình và hai gia đình trong ngày thành hôn.')}</p>`},
+    },render:c=>html`${seam()}<h2>${c.invitation?.greeting||'Trân trọng kính mời'}</h2><p class="gs-script">${c.guest()}</p>
+      <p>${br(c.invitation?.ending||c.texts.letter||'Đến chung vui cùng chúng mình và hai gia đình trong ngày thành hôn.')}</p>`},
     {id:'gia-dinh',label:'Hai gia đình',when:c=>!!c.families?.length,render:c=>html`${seam()}<h2>Hai gia đình</h2>${renderFamilies(c,'ss')}`},
     {id:'doi-minh',label:'Đôi uyên ương',render:c=>portraits(c,seam,'gs')},
     s.story,s.day,{...s.events,when:c=>c.events.length>0},

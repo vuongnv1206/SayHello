@@ -499,7 +499,7 @@ export default defineTheme({
               <div class="dx-chap-top">
                 <span class="dx-roman">I</span>
                 <span class="dx-chap-line" aria-hidden="true"></span>
-                <p class="dx-kicker">${ctx.texts.inviteLine || (ctx.announce ? 'Trân trọng báo tin vui' : 'Trân trọng kính mời')}</p>
+                <p class="dx-kicker">${ctx.invitation?.greeting || ctx.texts.inviteLine || (ctx.announce ? 'Trân trọng báo tin vui' : 'Trân trọng kính mời')}</p>
               </div>
 
               <h2 class="dx-hero-names" style="--dai:${coTen(ctx)}">

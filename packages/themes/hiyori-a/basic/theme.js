@@ -277,8 +277,8 @@ function colors(c){
 function sections(s){
   return [
     {...s.invite,render:c=>html`${trim(false)}${wreath(c)}
-      <div class="ha-letter"><p>Trân trọng kính mời ${c.guest()}</p>
-        <p>${br(c.texts.letter||'Đến chung vui cùng hai gia đình trong ngày chúng mình thành hôn.')}</p>
+      <div class="ha-letter"><p>${c.invitation?.greeting||'Trân trọng kính mời'} ${c.guest()}</p>
+        <p>${br(c.invitation?.ending||c.texts.letter||'Đến chung vui cùng hai gia đình trong ngày chúng mình thành hôn.')}</p>
         <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p></div>${renderFamilies(c,'ss')}`},
     {...s.day,render:c=>html`${trim(true)}${heading('Save the Date','Ngày cưới')}
       <div style="--month:'${new Intl.DateTimeFormat('en',{month:'long',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(c.main.date))}'">${calendar(c,{date:c.main.date})}</div>${c.has('countdown')?html`<p class="ha-count">Cùng đếm ngược</p>${countdown(c)}`:''}`},

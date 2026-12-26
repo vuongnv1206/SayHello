@@ -4,7 +4,7 @@ import premium, { cacLe, buoiMoi, chiaAnh } from '../premium/theme.js';
 function invitationPage(ctx) {
   const photo = chiaAnh(ctx).hero;
   return html`<div class="stationery">
-    <p>${ctx.texts.inviteTitle}</p>
+    ${ctx.invitation?html`<p>${ctx.invitationLine()}</p>`:html`<p>${ctx.texts.inviteTitle}</p>`}
     <h1>${ctx.names.first} <i>&amp;</i> ${ctx.names.second}</h1>
     ${cacLe(ctx).map(({ e, i, chinh, le, gio }) => {
       const date = parts(e.date);

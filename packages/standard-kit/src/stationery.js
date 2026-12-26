@@ -27,7 +27,7 @@ function card(c,art) {
     <div class="bf-copy">
       <h1 class="bf-names"><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
       <div class="bf-print">
-        <p>Trân trọng kính mời<br>${c.guest()}</p>
+        <p>${c.invitation?.greeting||'Trân trọng kính mời'}<br>${c.guest()}</p>
         ${c.events.map((e,i)=>html`<div data-ev="${i}" class="bf-date ${e===c.main?'is-main':''}">
           <p>${parts(e.date)?ngayDu(parts(e.date)):''}</p>
           ${!c.announce&&c.kind!=='cam-on'?html`<p>${gioCua(e.date)}</p>`:''}
@@ -62,7 +62,7 @@ function invitation(c,art,liner) {
     <dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h2>Hồi âm</h2></dialog>`:''}
     <p class="bf-label">Lời mời từ</p>
     <p>${c.names.firstFull} &amp; ${c.names.secondFull}</p>
-    <p class="bf-letter">${br(c.texts.letter||(c.kind==='cam-on'?'Cảm ơn bạn đã cùng chúng mình lưu lại những khoảnh khắc đáng nhớ.':c.announce?'Chúng mình xin được báo tin vui đến bạn.':'')||"Chúng mình mong được cùng bạn nâng ly, kể nhau nghe những câu chuyện cũ và lưu lại một kỷ niệm mới trong ngày thành hôn.")}</p>
+    <p class="bf-letter">${br(c.invitation?.ending||c.texts.letter||(c.kind==='cam-on'?'Cảm ơn bạn đã cùng chúng mình lưu lại những khoảnh khắc đáng nhớ.':c.announce?'Chúng mình xin được báo tin vui đến bạn.':'')||"Chúng mình mong được cùng bạn nâng ly, kể nhau nghe những câu chuyện cũ và lưu lại một kỷ niệm mới trong ngày thành hôn.")}</p>
   </div>`;
 }
 

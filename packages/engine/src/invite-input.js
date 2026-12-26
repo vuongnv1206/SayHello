@@ -145,7 +145,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     accounts.push({ who: a.who === 'Cô dâu' ? 'Cô dâu' : 'Chú rể', bank: bank[1], bankCode: bank[0], number, name });
   }
 
-  const wording = readWording(body.wording);
+  const wording = news ? undefined : readWording(body.wording);
   const voice = clean(body.voice, 20);
   if (voice && !Object.hasOwn(VOICES, voice)) return fail('Giọng lời mời không hợp lệ');
   const music = clean(body.music, 20);
