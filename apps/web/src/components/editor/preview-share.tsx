@@ -12,7 +12,7 @@ import { listDraftPhotos } from "./photos/draft-photos";
 import { draftMusic } from "./draft-music";
 
 type RecordKey = {editor:string; id?:string; url?:string; expires?:number};
-type Props = { payload:LivePreviewPayload; placements?:PhotoPlacement[]; missing:number };
+type Props = { payload:LivePreviewPayload; placements?:PhotoPlacement[]; missing:number; editing:boolean; complete:()=>void };
 
 function read(key:string):RecordKey | null {
   try {
@@ -42,7 +42,8 @@ async function requestPreview(editor:string, data:object, file?:Blob) {
   return result;
 }
 
-export function PreviewShare({payload:p,placements,missing}:Props) {
+export function PreviewShare({payload:p,placements,missing,editing,complete}:Props) {
+  const [open,setOpen] = useState(false);
   const key = "sayhello:preview:"+(p.photoSlug || "draft");
   const [saved,setSaved] = useState<RecordKey|null>(null);
   const [busy,progress] = useState("");
@@ -103,7 +104,7 @@ export function PreviewShare({payload:p,placements,missing}:Props) {
     finally {progress("");}
   }
   const url=saved?.url;
-  return <Dialog.Root onOpenChange={open=>{if(open){setSaved(read(key));report("");setManual(false);}}}>
+  return <Dialog.Root open={open && !editing} onOpenChange={next=>{setOpen(next);if(next){setSaved(read(key));report("");setManual(false);}}}>
     <Dialog.Trigger aria-label="Chia sẻ bản xem thử" className="h-10 px-2 text-sm font-medium">QR</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[150] bg-black/40" />
@@ -131,7 +132,11 @@ export function PreviewShare({payload:p,placements,missing}:Props) {
         </>}
         {!!missing && <p className="mt-3 text-sm">Hoàn thiện {missing} mục còn thiếu trước khi chia sẻ.</p>}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" disabled={!!busy || !!missing} className={primary} onClick={save}>{busy || (url?"Cập nhật link":"Tạo link và QR")}</button>
+          {missing ? (
+            <button type="button" className={primary} disabled={!!busy} onClick={complete}>Hoàn thiện nhanh</button>
+          ) : (
+            <button type="button" disabled={!!busy} className={primary} onClick={save}>{busy || (url?"Cập nhật link":"Tạo link và QR")}</button>
+          )}
           {url && <button type="button" disabled={!!busy} className="min-h-11 text-sm text-danger underline" onClick={revoke}>Thu hồi link</button>}
         </div>
         <p role="status" className="mt-2 text-sm">{notice}</p>

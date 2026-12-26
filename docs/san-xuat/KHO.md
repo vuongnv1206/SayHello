@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi chuyển từ hộp chia sẻ sang Hoàn thiện nhanh, giữ trạng thái link trong thành phần chia sẻ nhưng chỉ mở một hộp thoại tại một thời điểm. Kiểm tra không có yêu cầu tạo link khi đóng hộp nhập.
+
 - Khi lịch đang dùng dữ liệu mẫu, chỉ số thẻ và buổi chính trên thiệp có thể khác bản nháp. Dùng chỉ số của mẫu để cập nhật hình ảnh lịch, dùng chỉ số của nháp để lưu dữ liệu.
 
 - Bộ chọn lịch cần ngày giờ buổi chính đã dựng. Đếm ngược có thể ẩn hoặc trỏ đến buổi khác. Không lấy ngày buổi đầu để bù cho buổi chính chưa nhập.
