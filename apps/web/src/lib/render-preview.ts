@@ -166,11 +166,13 @@ export async function renderPreview(request: Request, input: unknown) {
   const renderedAny = renderedData as {
     groom?: { short?: string };
     bride?: { short?: string };
-    events?: Array<{ title?: string; venue?: string; address?: string }>;
+    date?: string;
+    events?: Array<{ title?: string; venue?: string; address?: string; main?: boolean; date?: string }>;
     texts?: { rsvpLead?: string; thanks?: string; letter?: string };
   };
   const hintsHeader = encodeURIComponent(
     JSON.stringify({
+      mainEventIso: (renderedAny.events?.find(e => e.main)?.date || renderedAny.date || renderedAny.events?.at(-1)?.date || "").slice(0, 16),
       groom: (renderedAny.groom?.short || "").trim(),
       bride: (renderedAny.bride?.short || "").trim(),
       eventTitles: (renderedAny.events || []).map((e) => (e.title || "").trim()).filter(Boolean),

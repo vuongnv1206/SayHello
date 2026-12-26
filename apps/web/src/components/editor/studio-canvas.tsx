@@ -331,7 +331,7 @@ function buildBridgeScript(
     var cap = fig.querySelector("figcaption");
     var m = cap ? /Tháng\\s*(\\d+)\\s*năm\\s*(\\d{4})/i.exec(cap.textContent || "") : null;
     var cd = document.querySelector("[data-sh=countdown], .sh-cd");
-    var tm = cd ? /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/.exec(cfg.hints.mainEventIso || cd.dataset.target || "") : null;
+    var tm = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/.exec(cfg.hints.mainEventIso || cd?.dataset.target || "");
     var year = m ? Number(m[2]) : (tm ? Number(tm[1]) : 2027);
     var month = m ? Number(m[1]) : (tm ? Number(tm[2]) : 1);
     var dayEl = fig.querySelector(".is-day");
@@ -1356,7 +1356,7 @@ export function StudioCanvas({
         } catch { /* ignore */ }
 
         const mainIdx = p.events[p.main] ? p.main : 0;
-        const mainIso = (p.events[mainIdx]?.date || p.events[0]?.date || "").slice(0, 16);
+        const mainIso = (p.events[mainIdx]?.date || serverHints?.mainEventIso || "").slice(0, 16);
         const hints: BridgeHints = {
           groom: p.groom.trim() || serverHints?.groom || "",
           bride: p.bride.trim() || serverHints?.bride || "",
@@ -1544,7 +1544,7 @@ export function StudioCanvas({
   }, [cancelSignal, clearInlineSession]);
 
   // Đồng bộ ngày giờ chính sang lịch & đếm ngược 0ms (kể cả khi Undo / Redo)
-  const mainEventDate = payload.events[payload.main]?.date || payload.events[0]?.date || "";
+  const mainEventDate = (payload.events[payload.main] ?? payload.events[0])?.date || "";
   const lastSyncedDateRef = useRef(mainEventDate);
   useEffect(() => {
     if (!hasAnyLoadedRef.current || !mainEventDate || mainEventDate === lastSyncedDateRef.current) return;

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Bộ chọn lịch cần ngày giờ buổi chính đã dựng. Đếm ngược có thể ẩn hoặc trỏ đến buổi khác. Không lấy ngày buổi đầu để bù cho buổi chính chưa nhập.
+
 - Khi mở hộp Tên hai bạn, iframe chỉ báo thao tác. Đọc giá trị từ nháp vì chữ đã dựng trong iframe có thể là tên minh họa. Kiểm tra lại cả hai ô sau khi chỉ sửa một ô và mở lại nháp.
 
 - Với hai tên ngắn trùng nhau, chỉ dùng thứ tự hiển thị để gán vai trò khi tiêu đề có đúng hai nút chữ trùng khớp. Không thay đồng loạt theo chuỗi tên.
