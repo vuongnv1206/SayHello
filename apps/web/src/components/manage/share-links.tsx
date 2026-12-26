@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ShareImages } from "../share-images";
 import { Collapsible } from "radix-ui";
 import { guestDisplayName } from "@sayhello/engine/guest-input";
 import { Select } from "@/components/ui/form-controls";
@@ -156,6 +157,7 @@ export function ShareLinks({ slug, replied }: { slug: string; replied: string[] 
           <a className={ghost} href={url} target="_blank" rel="noopener">Xem thiệp</a>
           <button type="button" className={ghost} aria-expanded={shown === ""} onClick={() => setShown(shown === "" ? null : "")}>Mã QR</button>
         </div>
+        <ShareImages slug={slug}/>
         {manual && <label className="mt-3 block text-sm">Chọn và sao chép thủ công
           <textarea readOnly rows={3} value={manual} onFocus={e=>e.target.select()} className={field} />
         </label>}

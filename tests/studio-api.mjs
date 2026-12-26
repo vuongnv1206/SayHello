@@ -143,7 +143,27 @@ try {
     assert.equal((await save(false)).status(),200);
     assert.deepEqual(await (await owner.request.get(url)).body(),data);
     assert.equal((await guest.request.get(url)).status(),404);
+    const imageUrl = BASE+'/t/anh-rieng/anh/';
+    assert.equal((await guest.request.get(imageUrl+'?kho=doc')).status(),404);
     assert.equal((await save(true)).status(),200);
+    const image = async (args) => {
+      const result=await guest.request.post(BASE+'/api/xem-thu/anh/',{headers,data:{...form(),...args}});
+      assert.equal(result.status(),200);
+      assert.match(result.headers()['cache-control'],/no-store/);
+      return result.body();
+    };
+    for(const portrait of [false,true]){
+      const response = await guest.request.get(imageUrl+(portrait?'?kho=doc':''));
+      assert.equal(response.status(),200);
+      assert.equal(response.headers()['content-type'],'image/png');
+      const bytes=await response.body();
+      assert.equal(bytes.readUInt32BE(16),portrait?1080:1200);
+      assert.equal(bytes.readUInt32BE(20),portrait?1350:630);
+      assert.ok(bytes.equals(await image({portrait})), 'preview and public PNG should match');
+    }
+    const palette = value=>image({theme:'hiyori-b',palette:value});
+    assert.ok(!(await palette('rose')).equals(await palette('sage')));
+    console.log('PASS public and draft PNG, case colors and private access');
     const range = await guest.request.get(url,{headers:{Range:'bytes=401-501'}});
     assert.equal(range.status(),206);
     assert.deepEqual(await range.body(),data.subarray(401,502));
@@ -232,6 +252,13 @@ try {
       writeText:async value=>{window.testClipboard=value;}
     },configurable:true}));
     const share = admin.locator('section[aria-labelledby=h-share]');
+    await share.getByText('Xem và tải ảnh thiệp').click();
+    await share.getByAltText('Ảnh xem trước đường dẫn').waitFor();
+    await share.getByRole('button',{name:'Thiệp ảnh dọc'}).click();
+    const download = admin.waitForEvent('download');
+    await share.getByRole('link',{name:/1080 × 1350/}).click();
+    assert.equal((await download).suggestedFilename(),'anh-rieng-doc.png');
+    await share.getByText('Xem và tải ảnh thiệp').click();
     const name = share.getByLabel('Tên khách trên thiệp');
     const preview = share.locator('[data-share-message]');
     const clipboard = () => admin.evaluate(()=>window.testClipboard);

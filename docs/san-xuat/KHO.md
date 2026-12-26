@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Ảnh đường dẫn và thiệp PNG dùng chung `apps/web/src/lib/share-image.tsx`. Đọc giờ Việt Nam qua `fmt`, dùng phông cục bộ. Kiểm tra quyền công khai trước khi dựng từ slug. Bản nháp dùng POST riêng, không lưu cache. Đối chiếu byte PNG cùng dữ liệu trong `tests/studio-api.mjs`.
+
 - Với ảnh `object-fit: cover`, quy đổi vị trí mặt từ ảnh gốc theo tỉ lệ phóng và `object-position` của từng khổ. Đo chữ bằng các dòng Range riêng. Dùng lại kết quả dò trong lần kiểm tra, không giữ tọa độ trong nháp. Bỏ qua ảnh biến đổi hình học khi chưa biết cách ánh xạ.
 
 - Khi rà chỉ đường, đối chiếu cả chỉ số buổi trong `data-evs` và URL. Một liên kết xuất hiện đúng trên thiệp vẫn có thể gắn nhầm buổi. Với QR, so sánh cục bộ mã ngân hàng, số tài khoản và tên đã chuẩn hóa trong URL với dữ liệu thiệp. Tránh ghi thông tin tài khoản vào cảnh báo.

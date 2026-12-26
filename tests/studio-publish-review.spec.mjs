@@ -66,6 +66,20 @@ try {
       assert.equal(await page.locator('iframe[sandbox="allow-same-origin"]').count(),0);
       assert.equal(await page.getByRole("dialog").locator("ul[role=status]").count(),0,await page.getByRole("dialog").innerText());
       console.log("PASS real guest markup, no warnings");
+      const request=page.waitForRequest(req=>req.url().endsWith("/api/xem-thu/anh/"));
+      await page.getByText("Xem và tải ảnh thiệp").click();
+      const data=(await request).postDataJSON();
+      assert.equal(data.accounts,undefined);
+      assert.equal(data.guest,undefined);
+      assert.equal(data.main,1);
+      await page.getByAltText("Ảnh xem trước đường dẫn").waitFor();
+      await page.getByRole("button",{name:"Thiệp ảnh dọc"}).click();
+      const download=page.waitForEvent("download");
+      await page.getByRole("link",{name:/1080 × 1350/}).click();
+      assert.equal((await download).suggestedFilename(),"thiep-cuoi-doc.png");
+      const bounds=await page.getByAltText("Thiệp ảnh dọc").boundingBox();
+      assert.ok(bounds.x>=0 && bounds.x+bounds.width<=390);
+      console.log("PASS mobile draft PNG download");
     }
     assert.equal(qrRequests,0,"The audit must not fetch the mismatched QR");
     await page.close();
