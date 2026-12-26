@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Tạo tệp chia sẻ từ cùng blob PNG sau khi ghép ảnh. Kiểm tra hỗ trợ tệp trước khi hiện nút để có thể gọi trình chia sẻ ngay trong lượt chạm. Khi khách hủy, giữ ảnh hiện tại và nút tải.
+
 - Chỉ ghi dấu kiểm tra nội dung sau khi máy chủ xác nhận cập nhật link. Sắp xếp khóa trước khi so sánh, giữ thứ tự ảnh và sự kiện. Link cũ chưa có dấu kiểm tra chỉ hiện hạn dùng đến lần cập nhật kế tiếp.
 
 - Khi chuyển từ hộp chia sẻ sang Hoàn thiện nhanh, giữ trạng thái link trong thành phần chia sẻ nhưng chỉ mở một hộp thoại tại một thời điểm. Kiểm tra không có yêu cầu tạo link khi đóng hộp nhập.

@@ -42,13 +42,28 @@ function ImagePanel({draft,slug,placements,textOnly,onTextOnly}:Source) {
   const [portrait,select] = useState(false);
   const savedText = !portrait && textOnly;
   const hide = Boolean(savedText || downloadText);
+  const filename=(slug || "thiep-cuoi")+(portrait?"-doc":"-ngang")+".png";
   const [url,setUrl] = useState("");
+  const [file,setFile] = useState<File>();
+  const [attempt,retry] = useState(0);
+  const [notice,notify] = useState("");
+  async function share() {
+    if (!file) return;
+    notify("");
+    try {
+      await navigator.share({files:[file]});
+    } catch (err) {
+      if (!(err instanceof Error && err.name==="AbortError")) notify("Chưa chia sẻ được. Bạn có thể tải ảnh PNG để gửi.");
+    }
+  }
   const [error,report] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     let objectUrl = "";
     async function load() {
       setUrl("");
+      setFile(undefined);
+      notify("");
       report("");
       const cover = draft && !draft.photoSlug && !hide ? await localCover(placements) : undefined;
       if (controller.signal.aborted) return;
@@ -61,7 +76,7 @@ function ImagePanel({draft,slug,placements,textOnly,onTextOnly}:Source) {
         const message = (await response.json().catch(()=>null))?.error;
         throw new Error(message || (response.status===404?"Chỉ tải được ảnh khi thiệp đã công khai.":"Chưa dựng được ảnh."));
       }
-      const blob = await response.blob();
+      let blob = await response.blob();
       if (controller.signal.aborted) return;
       objectUrl = URL.createObjectURL(blob);
       const img = new Image();
@@ -75,23 +90,34 @@ function ImagePanel({draft,slug,placements,textOnly,onTextOnly}:Source) {
         const output = await composite(img,cover,portrait,response.headers.get("X-Share-Side")==="right");
         if (controller.signal.aborted) return;
         URL.revokeObjectURL(objectUrl);
-        objectUrl = URL.createObjectURL(output);
+        blob = output;
+        objectUrl = URL.createObjectURL(blob);
       }
       showOption(hide || response.headers.get("X-Share-Photo")==="1");
+      // Prepare the file before the tap so sharing keeps the browser's user activation.
+      if (typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+        try {
+          const png = new File([blob],filename,{type:"image/png"});
+          if (navigator.canShare({files:[png]})) setFile(png);
+        } catch { /* Download remains available in restricted webviews. */ }
+      }
       setUrl(objectUrl);
     }
     load().catch(err => {
       if (!controller.signal.aborted) report(err instanceof Error && err.name==="Error" ? err.message : "Không đọc được ảnh. Hãy thử lại.");
     });
     return () => {controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl);};
-  },[draft,slug,portrait,placements,hide]);
+  },[draft,slug,portrait,placements,hide,attempt,filename]);
   return <div className="mt-3 grid min-w-0 gap-3">
     <div className="flex flex-wrap gap-2">
       {["Ảnh đường dẫn","Thiệp ảnh dọc"].map((label,i) => <button key={label} type="button"
         className={ghost+" aria-pressed:underline underline-offset-4"} aria-pressed={portrait===Boolean(i)}
         onClick={()=>{if (portrait!==Boolean(i)) hidePhoto(false); select(Boolean(i));}}>{label}</button>)}
     </div>
-    {error ? <p role="alert" className="text-sm">{error}</p> : !url ? <p role="status">Đang dựng ảnh…</p> :
+    {error ? <>
+      <p role="alert" className="text-sm">{error}</p>
+      <button type="button" className={ghost} onClick={()=>retry(n=>n+1)}>Thử lại</button>
+    </> : !url ? <p role="status">Đang dựng ảnh…</p> :
       <>
         {/* eslint-disable-next-line @next/next/no-img-element -- private object URL */}
         <img alt={portrait?"Thiệp ảnh dọc":"Ảnh xem trước đường dẫn"} src={url}
@@ -102,7 +128,9 @@ function ImagePanel({draft,slug,placements,textOnly,onTextOnly}:Source) {
           checked={!!textOnly} onChange={value=>{hidePhoto(false);onTextOnly(value);}}/>}
         {hasPhoto && !savedText && <button type="button" className="min-h-11 text-sm underline underline-offset-4"
           onClick={()=>hidePhoto(!hide)}>{hide?"Dùng ảnh chính":"Chỉ tải bản chữ"}</button>}
-        <a className={ghost} href={url} download={(slug || "thiep-cuoi")+(portrait?"-doc":"-ngang")+".png"}>
+        {file && <button type="button" className={ghost} onClick={share}>Chia sẻ ảnh</button>}
+        {notice && <p role="status" className="text-sm">{notice}</p>}
+        <a className={ghost} href={url} download={filename}>
           Tải ảnh PNG · {portrait?"1080 × 1350":"1200 × 630"}
         </a>
       </>}
