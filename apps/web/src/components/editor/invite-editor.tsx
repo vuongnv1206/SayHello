@@ -369,6 +369,8 @@ export function InviteEditor({
       <StudioSheets
         restoreRelease={item=>{s.restoreRelease(item);setPreviewMode(false);}}
         reviewPayload={s.previewPayload}
+        shareTextOnly={s.shareTextOnly}
+        onShareTextOnly={s.setShareTextOnly}
         coverFrame={coverFrame}
         sections={sections}
         onSelectSection={(entry) => {

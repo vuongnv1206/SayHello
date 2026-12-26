@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { Collapsible } from "radix-ui";
+import { Toggle } from "@/components/ui/form-controls";
 import { ghost } from "@/components/ui/couple-styles";
 import type { LivePreviewPayload } from "./editor/live-preview";
 
 import type { PhotoPlacement } from "./editor/draft-history";
 import { shareFrame, shareCrop } from "@/lib/share-frame";
 
-type Source = {draft: LivePreviewPayload; slug?: never; placements?: PhotoPlacement[]} | {slug: string; draft?: never; placements?: never};
+type Source = {textOnly?:boolean; onTextOnly?:(value:boolean)=>void; draft: LivePreviewPayload; slug?: never; placements?: PhotoPlacement[]} | {slug: string; draft?: never; placements?: never; textOnly?:never; onTextOnly?:never};
 
 async function localCover(placements?: PhotoPlacement[]) {
   const [{arrangeDraftPhotos},{listDraftPhotos},{framedBlob}] = await Promise.all([
@@ -35,10 +36,12 @@ async function composite(img:HTMLImageElement, cover: {blob:Blob;focus?:number},
   return new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),"image/png"));
 }
 
-function ImagePanel({draft,slug,placements}:Source) {
-  const [hide,hidePhoto] = useState(false);
+function ImagePanel({draft,slug,placements,textOnly,onTextOnly}:Source) {
+  const [downloadText,hidePhoto] = useState(false);
   const [hasPhoto,showOption] = useState(false);
   const [portrait,select] = useState(false);
+  const savedText = !portrait && textOnly;
+  const hide = Boolean(savedText || downloadText);
   const [url,setUrl] = useState("");
   const [error,report] = useState("");
   useEffect(() => {
@@ -86,14 +89,18 @@ function ImagePanel({draft,slug,placements}:Source) {
     <div className="flex flex-wrap gap-2">
       {["Ảnh đường dẫn","Thiệp ảnh dọc"].map((label,i) => <button key={label} type="button"
         className={ghost+" aria-pressed:underline underline-offset-4"} aria-pressed={portrait===Boolean(i)}
-        onClick={()=>select(Boolean(i))}>{label}</button>)}
+        onClick={()=>{if (portrait!==Boolean(i)) hidePhoto(false); select(Boolean(i));}}>{label}</button>)}
     </div>
     {error ? <p role="alert" className="text-sm">{error}</p> : !url ? <p role="status">Đang dựng ảnh…</p> :
       <>
         {/* eslint-disable-next-line @next/next/no-img-element -- private object URL */}
         <img alt={portrait?"Thiệp ảnh dọc":"Ảnh xem trước đường dẫn"} src={url}
           className="mx-auto max-h-[46dvh] max-w-full rounded-xl object-contain"/>
-        {hasPhoto && <button type="button" className="min-h-11 text-sm underline underline-offset-4"
+        {!portrait && onTextOnly && hide && <Toggle
+          title="Dùng bản chữ khi chia sẻ đường dẫn"
+          note="Áp dụng sau khi lưu thiệp. Ảnh bên trong thiệp vẫn giữ nguyên."
+          checked={!!textOnly} onChange={value=>{hidePhoto(false);onTextOnly(value);}}/>}
+        {hasPhoto && !savedText && <button type="button" className="min-h-11 text-sm underline underline-offset-4"
           onClick={()=>hidePhoto(!hide)}>{hide?"Dùng ảnh chính":"Chỉ tải bản chữ"}</button>}
         <a className={ghost} href={url} download={(slug || "thiep-cuoi")+(portrait?"-doc":"-ngang")+".png"}>
           Tải ảnh PNG · {portrait?"1080 × 1350":"1200 × 630"}

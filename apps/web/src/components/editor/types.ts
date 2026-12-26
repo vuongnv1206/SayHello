@@ -53,6 +53,7 @@ export type Stored = {
     videoPoster?: string;
     musicStart?: number;
     musicOptions?: MusicOptions;
+    shareTextOnly?: boolean;
     effects?: boolean;
     fxPreset?: string;
     sectionLayout?: string[];

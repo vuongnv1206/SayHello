@@ -102,6 +102,7 @@ function storedSnapshot(item:Pick<Stored, 'theme'|'palette'|'content'>, clone=fa
   next.music = clone && uploadId(item.content.music) ? "off" : item.content.music || "";
   next.musicStart = Number(item.content.musicStart || 0);
   if (item.content.musicOptions) next.musicOptions = readMusicOptions(item.content.musicOptions, next.musicStart);
+  next.shareTextOnly = item.content.shareTextOnly === true;
   next.effects = item.content.effects !== false;
   next.fxPreset = item.content.fxPreset || "auto";
   next.revealStyle = item.content.revealStyle || "auto";
@@ -172,6 +173,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [music, setMusicState] = useState("");
   const [musicOptions, setOptionsState] = useState<MusicOptions>();
   const [musicStart, setMusicStartState] = useState(0);
+  const [shareTextOnly, setShareTextOnlyState] = useState(false);
   const [effects, setEffectsState] = useState(true);
   const [fxPreset, setFxPresetState] = useState("auto");
   const [revealStyle, setRevealStyleState] = useState("auto");
@@ -245,6 +247,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setMusicState(next.music);
     setMusicStartState(next.musicStart);
     setOptionsState(next.musicOptions);
+    setShareTextOnlyState(next.shareTextOnly === true);
     setEffectsState(next.effects);
     setFxPresetState(next.fxPreset);
     setRevealStyleState(next.revealStyle);
@@ -413,6 +416,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           if (typeof d.music === "string") next.music = d.music;
           if (typeof d.musicStart === "number") next.musicStart = Math.max(0, Math.min(300, Math.floor(d.musicStart)));
           if (d.musicOptions) next.musicOptions = readMusicOptions(d.musicOptions, next.musicStart);
+          next.shareTextOnly = d.shareTextOnly === true;
           if (typeof d.effects === "boolean") next.effects = d.effects;
           if (typeof d.fxPreset === "string") next.fxPreset = d.fxPreset;
           if (typeof d.revealStyle === "string") next.revealStyle = d.revealStyle;
@@ -474,7 +478,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
-  const localDraft = useMemo(() => ({ pendingSlug, published, guestbook, wishChoices, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, guestbook, wishChoices, accepting, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  const localDraft = useMemo(() => ({ pendingSlug, published, guestbook, wishChoices, accepting, shareTextOnly, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [pendingSlug, published, guestbook, wishChoices, accepting, shareTextOnly, slug, slugTouched, savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, groomInitial, brideInitial, order, families, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
 
   useEffect(() => {
     if (!ready || clonedFrom || (editing && !editDraft.current)) return;
@@ -683,6 +687,11 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const setMusicStart = useCallback(
     (v: number) => commitSnapshot((cur) => ({ ...cur, music: cur.music || defaultMusic, musicStart: v, musicOptions: readMusicOptions(cur.musicOptions, v) }), { kind: "burst", key: "musicStart" }),
     [commitSnapshot, defaultMusic]
+  );
+
+  const setShareTextOnly = useCallback(
+    (value:boolean) => commitSnapshot(cur=>({...cur,shareTextOnly:value}),{kind:"discrete"}),
+    [commitSnapshot]
   );
 
   const setEffects = useCallback(
@@ -907,13 +916,13 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     const previous = storedSnapshot(item);
     commitSnapshot(current=>({
       ...previous,slug:current.slug,slugTouched:current.slugTouched,
-      accounts:current.accounts,music:current.music,musicStart:current.musicStart,musicOptions:current.musicOptions,
+      shareTextOnly:current.shareTextOnly,accounts:current.accounts,music:current.music,musicStart:current.musicStart,musicOptions:current.musicOptions,
       savedDesigns:current.savedDesigns,placements:current.placements,
     }),{kind:"discrete"});
     setHasFamilies(!!item.content.families?.length);
   }
 
-  const changes = importantChanges(baseline,{groom,bride,groomFull,brideFull,theme,main,events,accounts,published,accepting,guestbook});
+  const changes = importantChanges(baseline,{shareTextOnly,groom,bride,groomFull,brideFull,theme,main,events,accounts,published,accepting,guestbook});
 
   async function submit() {
     if (saving) return;
@@ -932,7 +941,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       if (!editing && !clonedFrom) await finishImport(setSaveProgress);
       const records = editing || clonedFrom ? [] : await prepareDraftPhotos(placements);
       const payload = {
-        slug: address, theme, palette, published, guestbook, wishMotion, accepting, groom, bride, city, events, main,
+        slug: address, theme, palette, published, shareTextOnly, guestbook, wishMotion, accepting, groom, bride, city, events, main,
         groomFull, brideFull, groomInitial, brideInitial, order, voice, wording, video, videoPoster, music, musicStart, musicOptions, effects, fxPreset, revealStyle, sectionLayout, letter, chapters,
         vows: hasEditorialFields(theme) ? vows : undefined, rsvpLead, thanks,
         families: families.map((f, i) => ({ ...f, side: SIDES[i] })),
@@ -1035,7 +1044,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     wording, setWording: (value: InviteDraftSnapshot["wording"]) => commitSnapshot(cur => ({ ...cur, wording: value }), { kind: "discrete" }),
     families, hasFamilies, patchFamily, voice, setVoice, video, videoPoster, setVideo, music, defaultMusic, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
-    effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
+    shareTextOnly, setShareTextOnly, effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
     events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,

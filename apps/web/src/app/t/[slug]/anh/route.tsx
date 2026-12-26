@@ -20,9 +20,12 @@ export async function GET(request: Request, { params }: RouteContext<"/t/[slug]/
     const entry = stored && Object.hasOwn(THEMES, stored.theme) ? THEMES[stored.theme] : undefined;
     if (!stored || !entry) return missing();
 
-    const cover = new URL(request.url).searchParams.get("anh")==="an" ? undefined : await shareCover(slug,null,stored.theme);
+    const query = new URL(request.url).searchParams;
+    const portrait = query.get("kho")==="doc";
+    const textOnly = query.get("anh")==="an" || (!portrait && stored.content.shareTextOnly===true);
+    const cover = textOnly ? undefined : await shareCover(slug,null,stored.theme);
     return await shareImage({entry, slug, kind, cover, palette:stored.palette, content:stored.content,
-      portrait:new URL(request.url).searchParams.get("kho")==="doc"});
+      portrait});
   } catch (error) {
     console.error(error);
     return new Response("Chưa dựng được ảnh", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });

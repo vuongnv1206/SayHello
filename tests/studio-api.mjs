@@ -736,6 +736,38 @@ try {
     await studio.waitForURL('**/quan-ly/');
     assert.equal((await guest.request.get(BASE+blue.url)).status(),200);
     assert.ok(blueCover.equals(await png()));
+    const shareSwitch=studio.getByRole('switch',{name:/Dùng bản chữ khi chia sẻ đường dẫn/});
+    const showShare=async()=>{
+      await open();
+      await tap('Gửi');
+      await tap('Xem và tải ảnh thiệp');
+      await studio.getByAltText('Ảnh xem trước đường dẫn').waitFor();
+    };
+    const publishShare=async()=>{
+      await tap('Lưu thay đổi');
+      await tap('Cập nhật thiệp');
+      await studio.waitForURL('**/quan-ly/');
+    };
+    await showShare();
+    await tap('Chỉ tải bản chữ');
+    await shareSwitch.click();
+    await shareSwitch.waitFor();
+    await studio.waitForFunction(()=>Object.keys(localStorage).some(key=>localStorage.getItem(key)?.includes('"shareTextOnly":true')));
+    await showShare();
+    assert.equal(await shareSwitch.getAttribute('aria-checked'),'true');
+    assert.ok(blueCover.equals(await png()));
+    await publishShare();
+    assert.equal((await read()).content.shareTextOnly,true);
+    assert.equal((await guest.request.get(page+'anh/')).headers()['x-share-photo'],'0');
+    assert.equal((await guest.request.get(page+'anh/?kho=doc')).headers()['x-share-photo'],'1');
+    assert.ok((await (await guest.request.get(page)).text()).includes(blue.id));
+    assert.ok(!blueCover.equals(await png()));
+    await showShare();
+    await shareSwitch.click();
+    await studio.getByRole('button',{name:'Chỉ tải bản chữ',exact:true}).waitFor();
+    await publishShare();
+    assert.ok(blueCover.equals(await png()));
+    console.log('PASS persistent link image choice, separate guest photos and portrait export');
     await studio.close();
   });
 } catch (e) { console.error(log); throw e; }

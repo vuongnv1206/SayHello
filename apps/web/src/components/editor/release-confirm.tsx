@@ -2,7 +2,7 @@ import { AlertDialog } from "radix-ui";
 import { ghost, primary } from "@/components/ui/couple-styles";
 import type { InviteDraftSnapshot } from "./draft-history";
 
-export type ReleaseFields = Pick<InviteDraftSnapshot,"groom"|"bride"|"groomFull"|"brideFull"|"theme"|"main"|"events"|"accounts"> &
+export type ReleaseFields = Pick<InviteDraftSnapshot,"groom"|"bride"|"groomFull"|"brideFull"|"theme"|"main"|"events"|"accounts"|"shareTextOnly"> &
   { published:boolean; accepting:boolean; guestbook:boolean };
 
 export function importantChanges(before:ReleaseFields | null, after:ReleaseFields) {
@@ -30,6 +30,7 @@ export function importantChanges(before:ReleaseFields | null, after:ReleaseField
     .map(a=>[!!a.shared,a.bankCode,a.number,a.name]));
   if (after.theme !== "tin-hy" && bank(before)!==bank(after)) changes.push("Tài khoản mừng cưới");
   if (before.accepting !== after.accepting) changes.push(after.accepting?"Mở xác nhận tham dự":"Dừng nhận xác nhận tham dự");
+  if (!!before.shareTextOnly !== !!after.shareTextOnly) changes.push(after.shareTextOnly?"Dùng bản chữ khi chia sẻ đường dẫn":"Hiện lại ảnh cưới khi chia sẻ đường dẫn");
   if (before.guestbook !== after.guestbook) changes.push(after.guestbook?"Hiện sổ lưu bút công khai":"Ẩn sổ lưu bút");
   return changes;
 }

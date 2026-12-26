@@ -207,6 +207,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(music ? { music } : {}),
     ...(musicStart ? { musicStart } : {}),
     ...(music && music !== 'off' && body.musicOptions ? { musicOptions: musicOptions(body.musicOptions,musicStart) } : {}),
+    ...(body.shareTextOnly === true ? { shareTextOnly: true } : {}),
     ...(body.effects === false ? { effects: false } : {}),
     ...(fxPreset && fxPreset !== 'auto' ? { fxPreset } : {}),
     ...(revealStyle && revealStyle !== 'auto' ? { revealStyle } : {}),

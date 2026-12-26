@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.3 · Ảnh đường dẫn](STUDIO.md) đã kiểm tra Chromium 390 px và PGlite với lựa chọn dùng bản chữ, lưu nháp, tải lại, xác nhận cập nhật và bật lại ảnh. Ảnh ngang công khai chỉ đổi sau khi lưu. Thiệp ảnh dọc và ảnh trong thiệp giữ nguyên. Chưa kiểm tra bộ nhớ đệm Zalo và Messenger thật.
+
 - [7.2 · Nền chuyển màu và ảnh bìa](STUDIO.md) đã thử cảnh báo chữ tối trên nền chuyển màu tối. Kiểm tra 140.608 màu RGB với lớp sáng dưới tên của A Good Day, đo điểm nền qua ảnh chụp Chromium trên A Good Day và Everafter ở 320, 390, 1440 px. Chưa xác minh thiết bị thật hoặc mọi vị trí chữ trên ảnh.
 
 - [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã thử cắt dòng ngang, dọc và tương phản trong khung lồng nhau ở 320, 390, 1440 px. Chromium 390 px không báo sai với dữ liệu thử cơ bản trên Exhibit, Botanical Pressed Wildflower, Stitch, Heritage, Hiyori B, Vows và Tin Hỷ. Tin Hỷ chỉ kiểm tra lời chúc. Còn các nền nhiều lớp và hiệu ứng phức tạp.
