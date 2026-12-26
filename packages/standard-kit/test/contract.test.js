@@ -383,6 +383,10 @@ test('Jardim · thiệp ngắn dùng lịch, hạn hồi âm và ảnh của kh�
 
 test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và lịch của khách', () => {
   const demo=STANDARD_DEMOS.korean;
+  const preview=renderDocument(STANDARD_THEMES.korean,demo);
+  assert.equal((preview.match(/class="kr-margin"/g)||[]).length,8);
+  assert.match(preview,/class="kr-echo"/);
+  assert.match(preview,/class="kr-bless"/);
   const {value}=parseInvitationInput({
     theme:'korean',slug:'loi-hen',groom:'Nguyễn Hoàng Minh Quân',bride:'Nguyễn Thị Quỳnh Anh',
     events:[{title:'Tiệc cưới',date:'2027-05-21T18:00',venue:'Sảnh Lam'}],
@@ -397,6 +401,7 @@ test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và l�
   for(const n of [0,1,3,8,15]){
     const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
     const doc=renderDocument(theme,{...data,images:{personal:true,album}});
+    assert.doesNotMatch(doc,/class="kr-margin"|Đi dọc bờ biển|Lúc này bọn mình vẫn còn đi chân trần/);
     for(const text of ['Buổi chiều bên hồ','Chỉ gửi người nhận','Cổng số ba','#315474','Hẹn trước ngày 15','https://zalo.me/123456789','lich-1.ics'])assert.ok(doc.includes(text),text);
     for(const src of [demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
     assert.equal(doc.includes('id="album"'),n>1);

@@ -54,9 +54,28 @@ function bind(button,c,start){
     set('lift',y+'px');
     set('drop',y+h*scale-eh*tuck-back.offsetTop+'px');
   }
+  // Separate the two faces at the hinge, including during a reversible pull.
+  const wax=button.querySelector('.kr-flap .kr-wax');
+  const lower=wax.cloneNode(true);
+  lower.setAttribute('aria-hidden','true');
+  pocket.parentElement.append(lower);
+  function split(active){
+    if(button.classList.contains('kr-cracked')===active)return;
+    button.classList.toggle('kr-cracked',active);
+    if(!active||c.reduced||c.effectsOff)return;
+    for(let i=0;i<11;i++){
+      const chip=document.createElement('i');
+      chip.className='kr-chip';
+      chip.style.setProperty('--dx',(i-5)*9+'px');
+      chip.style.setProperty('--dy',(-5-(i*17)%32)+'px');
+      lower.parentElement.append(chip);
+      chip.onanimationend=chip.onanimationcancel=()=>chip.remove();
+    }
+  }
   function move(p){
     if(committed)return;
     progress=p;
+    split(p>.016);
     set('p',p);
     button.classList.toggle('kr-flipped',p>.5);
   }
@@ -64,12 +83,14 @@ function bind(button,c,start){
     if(committed)return;
     committed=true;
     set('p',progress);
+    if(!c.reduced&&!c.effectsOff&&progress<=.016)setTimeout(()=>{if(!c.opened)split(true)},175);
     start();
   }
   if(!c.opened){
     const page=document.querySelector('.kr-page').cloneNode(true);
     page.querySelectorAll('[data-sh]').forEach(el=>el.removeAttribute('data-sh'));
     page.querySelectorAll('img').forEach(el=>{el.alt='';el.removeAttribute('tabindex')});
+    page.inert=true;
     copy.replaceChildren(page);
     fit();
     addEventListener('resize',fit);
@@ -92,16 +113,18 @@ function hero(c){
     <div class="kr-roman" aria-hidden="true"><span>${roman(first)}</span><span>${roman(second)}</span></div>
     ${d?html`<time>${d.dd} · ${d.mm} · ${d.y}<span>${d.weekday}</span></time>`:''}
     ${d&&c.has('countdown')?countdown(c):''}
-    <em>with love</em>
+    <em><button type="button" class="kr-echo">with love<span hidden> · Gửi ${c.guest('bạn')}</span></button></em>
   </div>`;
 }
 
 function gallery(c){
   const {album}=pictures(c);
+  const notes=c.data.images?.personal?null:c.data.images?.photoNotes;
+  const note=src=>notes?.[c.album.indexOf(src)];
   return html`<h2>Ảnh cưới</h2><div class="kr-gallery" data-album-layout="editorial">
     ${album.map(({src,caption},i)=>html`<figure data-photo-index="${i}">
       <img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy">
-      ${caption?html`<figcaption>${caption}</figcaption>`:''}
+      ${caption||note(src)?html`<figcaption><span>${caption}</span>${note(src)?html`<span class="kr-margin" hidden>${note(src)}</span>`:''}</figcaption>`:''}
     </figure>`)}
   </div>`;
 }
@@ -109,6 +132,38 @@ function gallery(c){
 function book(el){
   const grid=el.querySelector('.kr-gallery'),figs=[...grid.children];
   if(figs.length>2)figs.at(-1).classList.add('kr-last');
+  let hold=0,pressed,origin,shownAt=0;
+  const release=()=>{clearTimeout(hold);pressed=null;origin=null};
+  grid.addEventListener('pointerdown',e=>{
+    release();
+    pressed=e.target.closest('figure');
+    if(!pressed?.querySelector('.kr-margin')||pressed.classList.contains('kr-noted')||!e.isPrimary)return release();
+    origin=[e.clientX,e.clientY];
+    hold=setTimeout(()=>{
+      pressed.classList.add('kr-noted');
+      pressed.querySelector('.kr-margin').hidden=false;
+      shownAt=performance.now();
+    },550);
+  });
+  grid.addEventListener('pointermove',e=>{
+    if(origin&&Math.abs(e.clientX-origin[0])+Math.abs(e.clientY-origin[1])>10)release();
+  });
+  grid.addEventListener('pointerup',()=>{
+    if(pressed?.classList.contains('kr-noted'))shownAt=performance.now();
+    release();
+  });
+  for(const event of ['pointercancel','pointerleave'])grid.addEventListener(event,release);
+  grid.addEventListener('contextmenu',e=>{
+    if(e.target.closest('figure')?.querySelector('.kr-margin')&&matchMedia('(pointer:coarse)').matches)e.preventDefault();
+  });
+  grid.addEventListener('click',e=>{
+    const fig=e.target.closest('.kr-noted');
+    if(!fig)return;
+    e.preventDefault();e.stopPropagation();
+    if(performance.now()-shownAt<400)return;
+    fig.classList.remove('kr-noted');
+    fig.querySelector('.kr-margin').hidden=true;
+  },true);
   const wide=matchMedia('(min-width:1024px)');
   let pending;
   function layout(){
@@ -168,6 +223,7 @@ function book(el){
     function mark(){
       if(!img.naturalWidth)return;
       f.dataset.ratio=img.naturalWidth/img.naturalHeight;
+      f.style.setProperty('--ratio',f.dataset.ratio);
       repaint();
     }
     if(img.complete)mark();else img.addEventListener('load',mark,{once:true});
@@ -300,19 +356,39 @@ function scratch(el,c){
   function show(){canvas.hidden=btn.hidden=true;el.classList.add('kr-read')}
   btn.onclick=show;
   if(!g||c.reduced||c.effectsOff)return show();
+  const photo=document.querySelector('#doi-uyen-uong .kr-photo');
+  if(photo)canvas.parentElement.style.setProperty('--portrait','url("'+photo.src+'")');
   const tint=()=>{
-    g.fillStyle='rgba(239,230,217,.74)';
+    g.fillStyle='#dfd8ce';
     g.fillRect(0,0,480,680);
     g.fillStyle='#44392d';g.textAlign='center';g.font='22px Georgia';
     g.fillText('Chà nhẹ để đọc thư',240,615);
-    bindScratch(canvas,g,show,{brush:50,coverage:.45});
+    bindScratch(canvas,g,show,{brush:59,coverage:.38});
+    if(!window.IntersectionObserver)return;
+    let used=false;
+    canvas.addEventListener('pointerdown',()=>{used=true},{once:true});
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio<.5)return;
+      observer.disconnect();
+      setTimeout(()=>{
+        const start=performance.now();
+        let previous;
+        function wipe(now){
+          if(used||canvas.hidden||c.reduced||c.effectsOff)return;
+          const t=Math.min(1,(now-start)/1150),u=t*t*(3-2*t);
+          const x=480*(.13+.76*u),y=680*(.5-.11*Math.sin(u*2.5));
+          g.save();g.globalCompositeOperation='destination-out';
+          g.lineWidth=105;g.lineCap='round';g.beginPath();
+          if(previous)g.moveTo(...previous);else g.moveTo(x,y);
+          g.lineTo(x,y);g.stroke();g.restore();
+          previous=[x,y];
+          if(t<1)requestAnimationFrame(wipe);
+        }
+        requestAnimationFrame(wipe);
+      },500);
+    },{threshold:.5});
+    observer.observe(canvas);
   };
-  const image=document.querySelector('#doi-uyen-uong .kr-photo');
-  if(image?.naturalWidth){
-    const s=Math.max(480/image.naturalWidth,680/image.naturalHeight);
-    const w=image.naturalWidth*s,h=image.naturalHeight*s;
-    g.drawImage(image,(480-w)/2,(680-h)/2,w,h);
-  }else{g.fillStyle='#cbbba4';g.fillRect(0,0,480,680)}
   tint();
   c.on('effects',()=>{if(c.effectsOff)show()});
   c.on('motion',()=>{if(c.reduced)show()});
@@ -320,23 +396,41 @@ function scratch(el,c){
 
 function finish(c){
   const src=pictures(c).thanks;
-  return html`<p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng chúng mình.')}</p>
+  return html`<div class="kr-sign"><p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng chúng mình.')}</p>
     <h2>${c.names.pair}</h2><p>Thân mến</p><em>yours, always</em>
-    ${contacts(c,'kr')}
+    ${contacts(c,'kr')}</div>
+    <div class="kr-bless">
     <p>Để lại dấu của bạn trên lá thư này nhé</p>
     <button type="button" class="kr-stamp" aria-label="Giữ để đóng dấu kỷ niệm">
       <span>${seal(c)}</span>Giữ để đóng dấu kỷ niệm
     </button>
-    <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output>
+    <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output></div>
     <button type="button" class="kr-ps" aria-expanded="false">P.S.</button>
-    <div hidden><p>Hẹn gặp bạn trong ngày vui của chúng mình!</p>
+    <div hidden><p>${c.guest('Bạn')} ơi, nhớ chụp cùng chúng mình một tấm ảnh nhé!</p>
     ${src?html`<img class="ss-end" src="${src}" loading="lazy" alt="${c.names.pair}">`:''}</div>`;
+}
+function burst(c,left,top,count){
+  if(c.effectsOff||c.reduced)return;
+  for(let i=0;i<count;i++){
+    const petal=document.createElement('i');
+    petal.className='kr-petal';
+    petal.style.left=left+'px';petal.style.top=top+'px';
+    document.body.append(petal);
+    const x=(i-(count-1)/2)*18,y=30+Math.random()*80;
+    const anim=petal.animate([{transform:'scale(.4)'},{transform:'translate('+x+'px,-'+y+'px) rotate(125deg)'},{opacity:0,transform:'translate('+x*1.5+'px,62px) rotate(310deg)'}],{duration:960+i*42,easing:'ease-out'});
+    anim.onfinish=()=>petal.remove();
+  }
 }
 function stamp(el,c){
   const button=el.querySelector('.kr-stamp'),ps=el.querySelector('.kr-ps');
   bindHoldAction(button,c,{duration:900,onComplete(){
     button.disabled=true;
-    el.querySelector('output').hidden=false;
+    const imprint=()=>{
+      el.querySelector('output').hidden=false;
+      const box=button.querySelector('.kr-wax').getBoundingClientRect();
+      burst(c,box.left+box.width/2,box.top+box.height/2,12);
+    };
+    if(c.reduced||c.effectsOff)imprint();else setTimeout(imprint,270);
   }});
   ps.onclick=()=>{
     const box=ps.nextElementSibling;
@@ -346,7 +440,6 @@ function stamp(el,c){
 }
 
 function effects(el,c){
-  const root=document.documentElement;
   const hero=document.querySelector('#doi-uyen-uong');
   const quick=document.querySelector('.sh-quick-btn');
   if(quick){
@@ -364,44 +457,67 @@ function effects(el,c){
       link.href='#'+id;link.textContent=label;bar.append(link);
     }
   }
-  let context;
+  const echo=hero.querySelector('.kr-echo');
+  if(echo)echo.onclick=()=>{echo.querySelector('span').hidden=false};
   hero.addEventListener('click',e=>{
-    if(c.effectsOff||c.reduced||e.target.closest('a,button'))return;
-    for(let i=0;i<9;i++){
-      const petal=document.createElement('i');
-      petal.className='kr-petal';
-      petal.style.left=e.clientX+'px';petal.style.top=e.clientY+'px';
-      document.body.append(petal);
-      const x=(i-4)*21,y=30+Math.random()*80;
-      const anim=petal.animate([{transform:'scale(.4)'},{transform:'translate('+x+'px,-'+y+'px) rotate(125deg)'},{opacity:0,transform:'translate('+x*1.5+'px,62px) rotate(310deg)'}],{duration:960+i*42,easing:'ease-out'});
-      anim.onfinish=()=>petal.remove();
-    }
+    if(!e.target.closest('a,button'))burst(c,e.clientX,e.clientY,9);
   });
-  let version=0;
-  async function sync(){
-    const id=++version;
-    context?.revert();
+
+  const final=document.querySelector('.kr-last');
+  const cloth=document.querySelector('#luu-y .guest-details');
+  const scenes=[...document.querySelectorAll('.sh-scene:not(#doi-uyen-uong)')];
+  let observer,frame;
+  function paint(){
+    frame=0;
+    const vh=innerHeight;
+    for(const scene of scenes){
+      const r=scene.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)continue;
+      const p=(vh/2-r.top-Math.min(vh,r.height)/2)/vh;
+      scene.style.setProperty('--light-x',(-7*p).toFixed(2)+'vw');
+      scene.style.setProperty('--light-y',(5*p).toFixed(2)+'vh');
+    }
+    if(cloth){
+      const r=cloth.getBoundingClientRect();
+      cloth.style.setProperty('--glint',(100*r.bottom/(vh+r.height))+'%');
+    }
+    if(final){
+      const img=final.querySelector('img');
+      const top=Math.max(0,(vh-img.offsetHeight)/2);
+      final.style.setProperty('--pin',top+'px');
+      if(!final.classList.contains('kr-developed')){
+        const k=Math.min(1,Math.max(0,(top-final.getBoundingClientRect().top)/(.46*vh)));
+        final.style.setProperty('--reveal',String(k*k*(3-2*k)));
+        if(k===1)final.classList.add('kr-developed');
+      }
+    }
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(paint)}
+  function sync(){
+    observer?.disconnect();
+    cancelAnimationFrame(frame);frame=0;
+    removeEventListener('scroll',queue);
+    removeEventListener('resize',queue);
+    document.querySelectorAll('.kr-wait').forEach(node=>node.classList.remove('kr-wait'));
     if(!c.opened||c.effectsOff||c.reduced)return;
-    try{
-      const {gsap,ScrollTrigger}=await c.lib('scroll');
-      if(id!==version)return;
-      context=gsap.context(()=>{
-        const lines=document.querySelectorAll('#chuyen article,.sh-scene h2,.kr-times article,#dia-diem article,.guest-details,.kr-rsvp');
-        for(const item of lines){
-          if(item.getBoundingClientRect().top<innerHeight*.9)continue;
-          gsap.from(item,{opacity:0,x:26,duration:.95,ease:'power3.out',clearProps:'opacity,transform',
-            scrollTrigger:{trigger:item,start:'top 94%',once:true}});
-        }
-        const final=document.querySelector('.kr-last');
-        if(final){
-          gsap.fromTo(final,{'--reveal':0},{'--reveal':1,ease:'none',scrollTrigger:{trigger:final,start:'top 50%',end:'bottom 96%',scrub:true}});
-        }
-        document.querySelectorAll('.kr-gallery figure:not(.kr-last)').forEach((item,i)=>{
-          gsap.fromTo(item,{rotationY:i%2?24:-24,y:48},{rotationY:0,y:0,ease:'none',scrollTrigger:{trigger:item,start:'top bottom',end:'center 64%',scrub:.35}});
-        });
-        ScrollTrigger.refresh();
-      },root);
-    }catch{/* Static reading stays available offline. */}
+    addEventListener('scroll',queue,{passive:true});
+    addEventListener('resize',queue);
+    paint();
+    if(!window.IntersectionObserver)return;
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){
+        const node=entry.target;
+        node.classList.remove('kr-wait');
+        node.classList.add('kr-shown');
+        observer.unobserve(node);
+      }
+    },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    const targets=document.querySelectorAll('#chuyen article,.sh-scene h2,.kr-gallery figure:not(.kr-last),.kr-times article,#dia-diem iframe,.guest-details>*,.kr-note,.kr-rsvp,.kr-sign>*,.kr-stamp');
+    for(const node of targets){
+      if(node.classList.contains('kr-shown')||node.getBoundingClientRect().top<innerHeight*.9)continue;
+      node.classList.add('kr-enter','kr-wait');
+      observer.observe(node);
+    }
   }
   c.on('open',sync);c.on('motion',sync);c.on('effects',sync);
   if(c.opened)sync();

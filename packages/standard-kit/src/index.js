@@ -288,6 +288,8 @@ for(const [theme,hero,thanks] of [
     sample.story=[];
   }
   if(theme.id==='korean'){
+    sample.images.photoNotes=['Lúc này bọn mình vẫn còn đi chân trần.','Gió thổi tung cả bó hoa trên tay.','Anh cứ đứng thế đến lúc em gọi.','Thuyền qua đúng lúc máy ảnh bấm.','Cả bàn ngồi nghe sóng đến tận khuya.','Nắng vừa kịp lọt qua tán cây.','Mình đi thật chậm, chẳng ai giục.','Chỉ còn hai đứa và tiếng sóng.'];
+    sample.images.captions=['Đi dọc bờ biển','Gió vén tóc em','Đứng chờ em một chút','Cánh buồm phía xa','Bữa tối bên bờ cát','Nắng cuối chiều','Mình về cùng nhau','Khép lại một ngày'];
     sample.images.album=[beach('walk'),beach('bride'),beach('groom'),beach('sail'),beach('dinner'),sun(7),sun(8),sun(6)];
     sample.story=[
       {date:'2018.04',title:'Trận cầu đầu tiên',text:'Anh giao cầu, em đỡ hụt. Cả sân đã về hết mà hai đứa vẫn ở lại tập thêm một chút.'},

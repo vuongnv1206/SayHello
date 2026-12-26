@@ -24,6 +24,8 @@ Xem thử khi đủ trường bắt buộc dùng dữ liệu đã kiểm tra, kh
 
 ### Rà 28 mẫu
 
+Đã rà riêng [M16 từ phong bì đến P.S.](../packages/themes/korean/README.md) với case 7. Cập nhật nhịp chuyện, ảnh hiện theo đường cắt, cửa sổ giữ mở, lịch, vải, nét cào, phiếu hồi âm và dấu sáp. Chờ chủ dự án xem lại trên web và điện thoại.
+
 **Chờ xem lại về mỹ thuật** · Chủ dự án nêu M14, M21, M22, M08, M09, M10, M06, J02, J03, J04, J07 và đặc biệt M16. Đã chỉnh vòng tiếp theo theo README từng mẫu. Kiểm tra kỹ thuật không thay cho duyệt hình ảnh và chuyển động. Các phần bổ sung sau thẻ Paperless Post và album Việt hóa cần đánh giá riêng.
 
 Đã kiểm tra các URL theo [bảng sản xuất](#mốc-sản-xuất) bằng Source Inspector và Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Đối chiếu ảnh và hành vi trên bản thường. Với Paperless Post vào Preview, với Harebiyori xem phần thiệp trong trình biên tập. Các lần cuộn và ảnh chụp ở vị trí tương đối dùng để tìm sai khác, không phải so khớp từng khung. Bản Việt dùng tài nguyên cục bộ, chặn tải ngoài trong lượt tự động. Xem ghi chú từng README về phần giữ và phần sửa.
