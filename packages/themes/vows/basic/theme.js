@@ -1,4 +1,4 @@
-import {bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
+import { br, bindScratch,defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
 import {mountCover} from './cover.js';
 import {contacts,mountPaperChoice,paperChoice,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
@@ -384,7 +384,7 @@ export default defineTheme({
   {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`
    ${endSrc(c)?html`<img class="closing" src="${endSrc(c)}" loading="lazy" alt="${c.names.pair}">`:''}
    <div class="bouquet" aria-hidden="true">${bouquet()}</div>
-   <h2>Trân trọng cảm ơn</h2><p>${c.texts.thanksCustom||c.texts.thankBody||'Cảm ơn bạn đã dành thời gian cho ngày vui của chúng mình.'}</p>
+   <h2>Trân trọng cảm ơn</h2><p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : c.texts.thankBody||'Cảm ơn bạn đã dành thời gian cho ngày vui của chúng mình.'}</p>
    <h3>${c.names.pair}</h3><em>${ngayDu(date(c))}</em>
    <div class="credits"><p>Thực hiện <i>${c.names.pair}</i></p>
     <p>Ngày cưới <i>${ngayDu(date(c))}</i></p>

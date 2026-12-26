@@ -145,7 +145,7 @@ export function paperInvitation({art,liner,fx,...options}){
     {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'bf')}`},
     {id:'rsvp',label:'Xác nhận tham dự',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>Xác nhận tham dự</h2>${c.data.deadline?html`<p class="bf-deadline">${c.data.deadline}</p>`:''}${renderRsvpBlock(c,'bf')}`},
     {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<h2>Lời chúc</h2>${renderGuestbookBlock(c,'bf')}`},
-    {id:'cam-on',kind:'finale',label:'Cảm ơn',mount:fx?.closingRitual?(el,c)=>mountRitual(el,c,fx.closingRitual):undefined,render:c=>html`${photographs(c).thanks?html`<figure class="bf-thanks-fig"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<div class="bf-signoff">${art()}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${ritualBlock(fx?.closingRitual)}${contacts(c,'bf')}</div>`},
+    {id:'cam-on',kind:'finale',label:'Cảm ơn',mount:fx?.closingRitual?(el,c)=>mountRitual(el,c,fx.closingRitual):undefined,render:c=>html`${photographs(c).thanks?html`<figure class="bf-thanks-fig"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<div class="bf-signoff">${art()}<h2>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${ritualBlock(fx?.closingRitual)}${contacts(c,'bf')}</div>`},
   ],
 });
 }

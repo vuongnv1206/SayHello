@@ -72,7 +72,7 @@ export function buildCorrespondence(post,illustrated=false){
      }},
     ...(post?[family,schedule,photos]:[photos,family,schedule]),
     section('rsvp',post?'Hồi âm cho hai nhà':'Xác nhận tham dự',ctx=>html`
-      <p class="ed-note">${ctx.texts.rsvpLead || 'Xin quý khách hồi âm để hai gia đình đón tiếp chu đáo.'}</p>
+      <p class="ed-note">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : 'Xin quý khách hồi âm để hai gia đình đón tiếp chu đáo.'}</p>
       ${post && ctx.main?html`<p class="reply-place" data-ev="${ctx.events.indexOf(ctx.main)}">${ctx.main.venue}<br>${ctx.main.address}<br>${day(ctx)}</p>`:''}
       ${rsvpForm(ctx,{wish:false,eventLabel:e=>html`${gioCua(e.date)} ${e.title}`})}`,{provides:['rsvp']}),
     section('mung-cuoi','Mừng cưới',gifts,{provides:['gift'],when:ctx=>ctx.accounts.length>0}),
@@ -81,7 +81,7 @@ export function buildCorrespondence(post,illustrated=false){
       ${shot(pictures(ctx).thanks,ctx.names.pair,'ed-in')}
       <div class="closing-letter ed-in">${post ? gate() : ''}<p class="ed-kicker">${post?(ctx.data.city || 'Trân trọng'):'Trân trọng'}</p>
       <h2>${ctx.texts.thankHeading || 'Lời cảm ơn'}</h2>
-      <p>${ctx.texts.thanksCustom || 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.'}</p>
+      <p>${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.'}</p>
       <p class="ed-sign">${pair(ctx)}</p></div></div>`},
   ],
  };

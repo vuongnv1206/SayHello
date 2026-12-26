@@ -532,7 +532,7 @@ export default defineTheme({
         ${tieu('Hồi âm', 'Xác nhận tham dự')}
         <div class="tui-thu pt-r"${vao('rut')}>
           <div class="to-giay phieu">
-            <p class="phieu-dan">${ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
+            <p class="phieu-dan">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
             ${rsvpForm(ctx, { eventLabel: e => html`${e.title} <em>${gioCua(e.date)}</em>`, yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi hồi âm', wish: false })}
           </div>
           <span class="tui-mieng" aria-hidden="true"></span>
@@ -592,7 +592,7 @@ export default defineTheme({
           </div>
           <div class="loi-cam pt-r"${vao('ten')}>
             <h2 class="tieu-cam">Lời cảm ơn</h2>
-            <p>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
+            <p>${t.thanksCustom ? br(t.thanksCustom) : html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
             <p class="ky" style="--dai:${coTen(ctx)}">${tenDoi(ctx, 'doi')}</p>
             <p class="co-ngay">${ngayDu(parts(date))}</p>
             <nav class="pt-return" aria-label="Xem lại thiệp"><a href="#thoi-gian">Xem lại lịch</a>${ctx.has('rsvp') ? html`<a href="#xac-nhan">Hồi âm</a>` : ''}</nav>

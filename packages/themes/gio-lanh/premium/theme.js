@@ -703,7 +703,7 @@ export default defineTheme({
           <div class="gl-tua">
 
             <h2 class="gl-x">${ctx.texts.rsvpTitle}</h2>
-            <p class="gl-loi gl-x">${ctx.texts.rsvpLead || html`Xin ${ctx.guest('quý khách')} cho chúng tôi biết trước để được đón tiếp chu đáo.`}</p>
+            <p class="gl-loi gl-x">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : html`Xin ${ctx.guest('quý khách')} cho chúng tôi biết trước để được đón tiếp chu đáo.`}</p>
           </div>
           <div class="gl-to gl-x x-phong">${rsvpForm(ctx, { eventLabel: e => html`<b>${gioPhut(e.date)}</b> ${e.title}${parts(e.date) ? html` · ${parts(e.date).dd}/${parts(e.date).mm}` : ''}`, submit: ctx.texts.rsvpSubmit, wish: false })}</div>
         </div>`,
@@ -756,7 +756,7 @@ export default defineTheme({
           : raw(`<div class="gl-cuoi-anh gl-ve" aria-hidden="true"><span class="gl-ve-troi">${SVG_HY}</span></div>`)}
         <div class="gl-khoi">
           <h2 class="gl-x">${ctx.texts.thanksTitle}</h2>
-          <p class="gl-loi gl-x">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce || ctx.kind === 'cam-on' ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+          <p class="gl-loi gl-x">${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} ${ctx.announce || ctx.kind === 'cam-on' ? 'đã chung niềm vui' : 'đã dành thời gian chung vui'} cùng ${ctx.families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
           <p class="gl-doi" style="${coTen(ctx)}"><span class="gl-t1 gl-x x-trai">${ctx.names.first}</span> <i class="gl-va gl-x x-phong">&amp;</i> <span class="gl-t2 gl-x x-phai">${ctx.names.second}</span></p>
           <p class="gl-ngay-cuoi gl-x" data-ev="${ctx.events.indexOf(ctx.main)}">${ngayDu(ctx.date)}</p>
         </div>

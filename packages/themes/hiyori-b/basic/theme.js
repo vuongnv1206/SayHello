@@ -1,4 +1,4 @@
-import {defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
+import { br, defineTheme,html,calendar,countdown,parts,mapUrl} from '@sayhello/engine';
 import {bindReplyDialog,ngayDu,gioCua,renderFamilies,renderRsvpBlock,renderGuestbookBlock,renderGiftBlock} from '../../../standard-kit/src/helpers.js';
 
 const topics=[
@@ -179,9 +179,9 @@ export default defineTheme({
  ${e.address||e.venue?html`<a target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Mở bản đồ ↗</a>`:''}
  ${e.ics&&!c.announce?html`<div><a href="${e.gcal}" target="_blank" rel="noopener">Google Calendar</a><a href="${e.ics}" download="lich-cuoi.ics">Lịch iPhone</a></div>`:''}</article>`)}`},
  {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>photos(c).length>0,render:c=>html`${heading('Ảnh cưới','Wedding Album')}<div class="hy-prints" data-album-layout="editorial">${photos(c).map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" width="400" height="480" loading="lazy"><figcaption>${c.captions[c.album.indexOf(src)]||''}</figcaption></figure>`)}</div>`},
- {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${heading('Hồi âm','R.S.V.P.')}<div class="hy-reply">${stamp(c)}<p>${c.names.pair}</p><p>${c.invitation ? c.texts.rsvpLead : 'Mong được gặp bạn trong ngày vui.'}</p>${c.data.deadline?html`<p class="hy-deadline">${c.data.deadline}</p>`:''}<div class="hy-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div><dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h3>Hồi âm</h3></dialog></div><div class="hy-inline">${renderRsvpBlock(c,'hy')}</div>`,mount(el,c){bindReplyDialog(el,c,el.querySelector('.hy-answers'));el.classList.add('hy-dialog-ready');}},
+ {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${heading('Hồi âm','R.S.V.P.')}<div class="hy-reply">${stamp(c)}<p>${c.names.pair}</p><p>${c.invitation ? br(c.texts.rsvpLead) : 'Mong được gặp bạn trong ngày vui.'}</p>${c.data.deadline?html`<p class="hy-deadline">${c.data.deadline}</p>`:''}<div class="hy-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div><dialog aria-label="Xác nhận tham dự"><button type="button" aria-label="Đóng">×</button><h3>Hồi âm</h3></dialog></div><div class="hy-inline">${renderRsvpBlock(c,'hy')}</div>`,mount(el,c){bindReplyDialog(el,c,el.querySelector('.hy-answers'));el.classList.add('hy-dialog-ready');}},
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>html`${heading('Mừng cưới','Wedding Gift')}${renderGiftBlock(c,'hy')}`},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`${heading('Lời chúc','Guest Book')}${renderGuestbookBlock(c,'hy')}`},
- {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<div class="hy-end"><em>Thank you</em><p>${c.texts.thanksCustom||'Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.'}</p>${portrait(c,true)}${c.names.pair}<small>${date(c)?ngayDu(date(c)):''}</small></div>`}
+ {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<div class="hy-end"><em>Thank you</em><p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình.'}</p>${portrait(c,true)}${c.names.pair}<small>${date(c)?ngayDu(date(c)):''}</small></div>`}
  ]
 });

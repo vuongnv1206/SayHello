@@ -223,7 +223,7 @@ function closing(ctx) {
   return html`<div class="evening">
     ${photo(chiaAnh(ctx).thanks,ctx.names.pair)}
     <div class="rise"><h2>${ctx.texts.thanksTitle}</h2>
-    <p>${ctx.texts.thanksCustom || ctx.texts.thanks || 'Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.'}</p>
+    <p>${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : ctx.texts.thanks || 'Cảm ơn quý khách đã dành thời gian chung vui cùng gia đình chúng tôi.'}</p>
     <div class="last-light" aria-hidden="true"><i></i></div>
     <h3>${pair(ctx)}</h3>
     ${!ctx.kind ? html`<p data-rendezvous></p>` : ''}</div>

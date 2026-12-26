@@ -653,7 +653,7 @@ export default defineTheme({
         ${dauPhan('Xin hồi âm sớm', 'Xác nhận tham dự')}
         <div class="bang don"${vao('mo-thu')}>
           ${bonGoc()}
-          <p class="don-dan">${ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
+          <p class="don-dan">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
           ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
         </div>
       </div>`,
@@ -704,7 +704,7 @@ export default defineTheme({
         <div class="ds-phan ds-cam">
           ${dauPhan(ctx.announce || ctx.kind === 'cam-on' ? 'Chung niềm vui' : 'Hẹn gặp quý khách', 'Lời cảm ơn')}
           ${thanks ? html`<div class="ket"><i class="trang-ket" aria-hidden="true"${vao('trang-moc')}></i><div${vao('troi-len')}>${khungAnh(thanks, 'vom', `${n.first} và ${n.second} gửi lời cảm ơn`, 'cam')}</div></div>` : ''}
-          <p class="loi"${vao('len')}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
+          <p class="loi"${vao('len')}>${t.thanksCustom ? br(t.thanksCustom) : html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
           <div${vao('viet', 1)}><p class="ky" style="--dai:${coTen(ctx)}">${tenDoi(ctx)}</p></div>
           <p class="co-ngay"${vao('len', 2)}>${ngayDu(parts(date))}</p>
           <div class="dam-cuoi" aria-hidden="true">${art('sen-no', 'sen-thay')}${art('la-noi', 'la a')}${art('la-noi-2', 'la b')}${art('goc-sen', 'bui a')}${art('goc-sen', 'bui b')}</div>

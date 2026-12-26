@@ -1,4 +1,4 @@
-import {eventTimes,defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
+import { br, eventTimes,defineTheme,html,countdown,mapUrl,parts} from '@sayhello/engine';
 import {bindReplyDialog,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock,guestDetails,hasGuestDetails} from '../../../standard-kit/src/helpers.js';
 
 import {drawing,skyline} from './art.js';
@@ -82,7 +82,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
    <h2>Chuyện đôi mình</h2>
    ${c.story.map(s=>html`<article><time>${s.date}</time><div><h3>${s.title}</h3><p>${s.text}</p></div></article>`)}`},
  {id:'album',label:'Ảnh cưới',provides:['album'],when:c=>c.album.length>0,render:c=>html`<h2>Ảnh cưới</h2><div class="hr-album" data-album-layout="editorial">${[...new Set(c.album)].map((src,i)=>html`<figure><img src="${src}" alt="Ảnh cưới ${i+1}" loading="lazy" decoding="async">${c.captions[c.album.indexOf(src)]?html`<figcaption>${c.captions[c.album.indexOf(src)]}</figcaption>`:''}</figure>`)}</div>`},
- {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>${c.invitation && c.voice==='trang-trong'?'Xác nhận tham dự':'Bạn sẽ đến chứ?'}</h2><p>${c.texts.rsvpLead||'Mong bạn hồi âm để hai gia đình chuẩn bị đón tiếp.'}</p>
+ {id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<h2>${c.invitation && c.voice==='trang-trong'?'Xác nhận tham dự':'Bạn sẽ đến chứ?'}</h2><p>${c.texts.rsvpLead ? br(c.texts.rsvpLead) : 'Mong bạn hồi âm để hai gia đình chuẩn bị đón tiếp.'}</p>
  ${c.data.deadline?html`<p class="hr-deadline">${c.data.deadline}</p>`:''}
  <div class="hr-answers"><button type="button" data-answer="Có">Sẽ tham dự</button><button type="button" data-answer="Không">Xin phép vắng</button></div>
  ${c.main&&(c.main.address||c.main.venue)?html`<a class="hr-main-map" data-ev="${c.events.indexOf(c.main)}" href="${mapUrl({...c.main,label:c.main.venue})}" target="_blank" rel="noopener noreferrer">Chỉ đường đến tiệc ↗</a>`:""}
@@ -90,7 +90,7 @@ export default defineTheme({id:'heritage',version:'1.0.0',name:'Heritage',layout
  <div class="hr-inline">${renderRsvpBlock(c,'hr')}</div>`,mount(el,c){bindReplyDialog(el,c,el.querySelector('.hr-answers'));el.classList.add('hr-dialog-ready');}},
  {id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.accounts.length>0,render:c=>renderGiftBlock(c,'hr')},
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<details><summary>Gửi lời chúc</summary>${renderGuestbookBlock(c,'hr')}</details>`},
- {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<p>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p><h2>${c.names.pair}</h2><small>${coverDate(c)}</small>${skyline()}`,
+ {id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`<p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p><h2>${c.names.pair}</h2><small>${coverDate(c)}</small>${skyline()}`,
   mount(el,c){
     if(c.reduced||c.effectsOff||!window.IntersectionObserver)return;
     for(const path of el.querySelectorAll('.hr-sky path:not([stroke="none"])'))path.setAttribute('pathLength','1');

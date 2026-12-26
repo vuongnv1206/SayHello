@@ -1,5 +1,5 @@
 // Three independent review editions. Published theme ids remain unchanged.
-import {html,parts} from '@sayhello/engine';
+import { br, html,parts} from '@sayhello/engine';
 import {study,photos,names,dateChoices,firstVisible,mountCover,timetable,day} from './study.js';
 
 function landscape(iso){
@@ -104,7 +104,7 @@ function close(c,vip,basic){
     ${image?html`<img class="last-print" src="${image}" loading="lazy" alt="${c.names.pair}">`:''}
     ${basic||vip?(image?'':dateChoices(c,e=>landscape(e.date))):html`<div class="double" aria-hidden="true">&amp;</div>`}
     <h2>${c.texts.thanksTitle}</h2>
-    <p>${c.texts.thanksCustom||c.texts.thanks||'Cảm ơn quý khách đã dành thời gian chung vui cùng hai gia đình chúng tôi.'}</p>
+    <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : c.texts.thanks||'Cảm ơn quý khách đã dành thời gian chung vui cùng hai gia đình chúng tôi.'}</p>
     ${names(c)}
     ${dateChoices(c,(e,le,gio)=>html`<small>${day(e.date)}</small>${vip?html`<p>${le} · ${gio}</p>`:''}`)}
   </div>`;

@@ -1,4 +1,4 @@
-import {html,parts} from '@sayhello/engine';
+import { br, html,parts} from '@sayhello/engine';
 import {study} from './study.js';
 import {cacLe,buoiMoi} from './premium/theme.js';
 
@@ -82,7 +82,7 @@ export function proof(base){
   scenes['cam-on']={...scenes['cam-on'],render:c=>html`<div class="farewell">
     ${c.data.images?.thanks && c.img('thanks')!==c.img('hero')?html`<img src="${c.img('thanks')}" alt="${c.names.pair}" loading="lazy">`:''}
     <h2>${c.texts.thanksTitle}</h2>
-    <p>${c.texts.thanksCustom||c.texts.thanks||html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian chung vui cùng chúng tôi.`}</p>
+    <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : c.texts.thanks||html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian chung vui cùng chúng tôi.`}</p>
     ${pair(c)}
     ${vip?landscape(c):''}
     ${rows(c,({e,gio,le})=>html`<p>${date(e)}</p>${vip?html`<strong>${le} · ${gio}</strong>`:''}`)}

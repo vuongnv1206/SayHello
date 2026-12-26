@@ -1,4 +1,4 @@
-import { familyDetails } from '@sayhello/engine';
+import { br, familyDetails } from '@sayhello/engine';
 import base from '../theme.js';
 import {defineTheme,html,parts,mapUrl,rsvpForm,qrUrl,wishForm,wishList,countdown} from '@sayhello/engine';
 
@@ -203,7 +203,7 @@ export default defineTheme({
     {id:'album',kind:'content',provides:['album'],render:album,mount:hangPhotos,when:c=>curate(c).album.length},
     {...scene('xac-nhan',c=>html`<div class="rsvp-grid"><div class="place-wrap"><div class="place"><small>Kính mời</small><div class="place-name">${c.guest('Quý khách')}</div></div></div>
       <div class="reply"><h2>Hồi âm</h2>
-      ${c.texts.rsvpLead?html`<p>${c.texts.rsvpLead}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
+      ${c.texts.rsvpLead?html`<p>${br(c.texts.rsvpLead)}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);
         return d && e.date.includes('T')?html`<time>${d.h}:${d.mi}</time>${e.title}`:e.title;
       }})}</div></div>`,['rsvp'],c=>c.has('rsvp')),mount:placeCard},
@@ -217,6 +217,6 @@ export default defineTheme({
       <h2>Sổ lời chúc</h2>${wishForm(c)}${wishList(c)}</div>`,['guestbook']),
     {...scene('cam-on',c=>html`<div class="last">
       ${curate(c).last?html`<img class="farewell" src="${curate(c).last}" alt="${c.names.pair}" loading="lazy">`:initials(c)}
-      <h2>Cảm ơn</h2><p>${c.texts.thanksCustom || c.texts.thanks.replace('{k}','quý khách')}</p>
+      <h2>Cảm ơn</h2><p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : c.texts.thanks.replace('{k}','quý khách')}</p>
       <h3>${c.names.pair}</h3>${fan()}</div>`),kind:'finale'}
   ]});

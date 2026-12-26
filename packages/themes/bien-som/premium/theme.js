@@ -456,7 +456,7 @@ export default defineTheme({
       id: 'xac-nhan', label: 'Xác nhận tham dự', provides: ['rsvp'],
       render: ctx => html`
         ${loiDi(2)}
-        ${tieuDe('Xác nhận tham dự', ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
+        ${tieuDe('Xác nhận tham dự', ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`)}
         <div class="bs-nhan-vai bs-giay">
           ${rsvpForm(ctx, {
             yes: 'Sẽ tham dự', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false,
@@ -506,7 +506,7 @@ export default defineTheme({
         ${canh()}
         ${thanks ? html`<figure class="bs-vien bs-cuoi bs-r r-len"><img src="${thanks}" alt="Ảnh cưới của ${n.first} và ${n.second}" loading="lazy"></figure>` : ''}
         ${tieuDe('Lời cảm ơn')}
-        <p class="bs-loi bs-r r-len">${t.thanksCustom || html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
+        <p class="bs-loi bs-r r-len">${t.thanksCustom ? br(t.thanksCustom) : html`Cảm ơn ${ctx.guest('quý khách')} ${t.thanks} ${families.length ? 'gia đình chúng tôi' : 'chúng tôi'}.`}</p>
         <p class="bs-doi bs-ky bs-r r-theu" style="--dai:${coTen(ctx)}">${doiTen(ctx)}</p>
         <p data-ev="${ctx.events.indexOf(ctx.main)}" class="bs-ngay-ket bs-r r-len">${ngayDu(parts(date))}</p>`;
       },

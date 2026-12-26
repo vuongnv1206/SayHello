@@ -108,6 +108,6 @@ export default seasonTheme({
     {...s.details,when:c=>s.details.when({...c,data:{...c.data,program:''}}),render:c=>html`${heading('Trang phục','Dress Code','Wear your best smile & color')}${s.details.render({...c,data:{...c.data,program:''}})}`},
     {...s.events,render:location},{...s.album,render:gallery,mount:undefined},s.note,
     {...s.reply,render:c=>html`<div class="ea-reply">${heading(c.data.deadline||'Xác nhận tham dự','Will You Attend?','We’d love to have you with us')}${renderRsvpBlock(c,'ss')}</div>`},
-    s.book,s.gift,{...s.end,render:c=>html`${pictures(c).thanks?html`<img class="ss-end" src="${pictures(c).thanks}" loading="lazy" alt="${c.names.pair}">`:''}<h2>${c.names.pair}</h2><small>${c.texts.thanksCustom||'Same love · A brighter tomorrow'}</small>`}
+    s.book,s.gift,{...s.end,render:c=>html`${pictures(c).thanks?html`<img class="ss-end" src="${pictures(c).thanks}" loading="lazy" alt="${c.names.pair}">`:''}<h2>${c.names.pair}</h2><small>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Same love · A brighter tomorrow'}</small>`}
   ],
 });

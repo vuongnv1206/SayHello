@@ -165,7 +165,7 @@ export function renderCountdownAndCal(ctx, cls) {
 export function renderRsvpBlock(ctx, cls) {
   return html`
     <div class="${cls}-card ${cls}-form-box ${cls}-r">
-      <p class="${cls}-lead">${ctx.texts?.rsvpLead || 'Sự hiện diện của bạn là niềm vinh hạnh lớn của hai gia đình.'}</p>
+      <p class="${cls}-lead">${ctx.texts?.rsvpLead ? br(ctx.texts?.rsvpLead) : 'Sự hiện diện của bạn là niềm vinh hạnh lớn của hai gia đình.'}</p>
       ${rsvpForm(ctx)}
     </div>
   `;

@@ -138,7 +138,7 @@ export function buildPaperLayout(layout) {
         ${photo(chiaAnh(ctx).thanks, ctx.names.pair, 'pp-main pp-in')}
         ${letter ? '' : seal()}
         <h2>${ctx.texts.thankHeading || 'Lời cảm ơn'}</h2>
-        <p>${ctx.texts.thanksCustom || (letter ? 'Cảm ơn bạn đã dành thời gian đọc lá thư này.' : 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.')}</p>
+        <p>${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : (letter ? 'Cảm ơn bạn đã dành thời gian đọc lá thư này.' : 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.')}</p>
         ${signature(ctx.names)}</div>` },
     ],
   };

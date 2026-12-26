@@ -53,6 +53,13 @@ const clean = (v, max) => {
   return [...s].slice(0, max).join('').trim();
 };
 
+// Chỉ lời văn được giữ xuống dòng. Lọc từng dòng trước khi giới hạn tổng số ký tự.
+const cleanMessage = value => {
+  if (typeof value !== 'string') return clean(value, 200);
+  const lines = value.replace(/\r\n?/g, '\n').split('\n').map(line => clean(line, 200));
+  return [...lines.join('\n').trim()].slice(0, 200).join('').trim();
+};
+
 // "2027-10-24T09:00" (giờ Việt Nam) -> "2027-10-24T09:00:00+07:00"; ngày không có thật (30/02) bị từ chối
 const parseLocal = v => {
   const m = typeof v === 'string' && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(v);
@@ -164,8 +171,8 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   const letter = (body.theme === 'thu-tay' || news) && typeof body.letter === 'string'
     ? body.letter.slice(0, 1600).split(/\r?\n/).map(line => clean(line, 800)).join('\n').trim()
     : '';
-  const rsvpLead = clean(body.rsvpLead, 200);
-  const thanks = clean(body.thanks, 200);
+  const rsvpLead = cleanMessage(body.rsvpLead);
+  const thanks = cleanMessage(body.thanks);
   const rawStart = Number.parseInt(body.musicStart, 10);
   const musicStart = music && music !== 'off' && Number.isInteger(rawStart) && rawStart > 0 ? Math.min(300, rawStart) : 0;
 

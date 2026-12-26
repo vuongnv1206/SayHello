@@ -53,6 +53,7 @@ try {
     await restored.waitFor({state:"attached"});
     assert.equal(await restored.textContent(),"Tiệc tân hôn");
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).thanks),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn thật nhiều!");
+    assert.equal(await frame.locator("#cam-on p").first().locator("br").count(),1);
     console.log("PASS inline persistence",width);
     await page.close();
   }

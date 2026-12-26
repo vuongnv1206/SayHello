@@ -294,7 +294,7 @@ function sections(s){
         ${c.data.deadline?html`<p>${c.data.deadline}</p>`:''}${renderRsvpBlock(c,'ss')}</div>`},
     s.gift,s.book,
     {...s.end,render:c=>html`<em class="ha-thanks">Thank you</em>
-      <h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>
+      <h2>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>
       <div class="ha-last">${pictures(c).thanks?html`<img class="ss-end" src="${pictures(c).thanks}" loading="lazy" alt="${c.names.pair}">`:''}${garland()}</div>`},
   ];
 }

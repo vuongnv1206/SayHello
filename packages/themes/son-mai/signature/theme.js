@@ -1,4 +1,4 @@
-import { familyDetails } from '@sayhello/engine';
+import { br, familyDetails } from '@sayhello/engine';
 import base from '../theme.js';
 import { defineTheme, html, parts, mapUrl, ambient, rsvpForm, wishForm, wishList, qrUrl, countdown } from '@sayhello/engine';
 
@@ -45,7 +45,7 @@ const [reply, gift, wishes] = [
   scene('xac-nhan', ctx => html`
     <small class="kicker">Trân trọng hồi âm</small>
     <h2>${ctx.texts.rsvpTitle || 'Xác nhận tham dự'}</h2>
-    ${ctx.texts.rsvpLead?html`<p>${ctx.texts.rsvpLead}</p>`:''}${rsvpForm(ctx, {
+    ${ctx.texts.rsvpLead?html`<p>${br(ctx.texts.rsvpLead)}</p>`:''}${rsvpForm(ctx, {
       eventLabel: e => {
         const d = parts(e.date);
         return d && e.date.includes('T') && !ctx.announce ? html`${e.title}<time>${d.h}:${d.mi}</time>` : e.title;
@@ -145,7 +145,7 @@ export default defineTheme({
           <div class="farewell-copy">
             <small class="kicker light">Lời kết</small>
             <h2>Lời cảm ơn</h2>
-            <p>${c.texts.thanksCustom || html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian đến chung vui và gửi lời chúc tốt đẹp tới gia đình chúng tôi.`}</p>
+            <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian đến chung vui và gửi lời chúc tốt đẹp tới gia đình chúng tôi.`}</p>
             <h3>${c.names.pair}</h3>
           </div>
         </div>

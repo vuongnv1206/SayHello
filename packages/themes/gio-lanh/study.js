@@ -1,5 +1,5 @@
 // Only loaded by tests/theme-review.mjs?study. No mutation of the published theme.
-import {html, parts, calendar, countdown, wishForm, wishList, ambient} from '@sayhello/engine';
+import { br, html, parts, calendar, countdown, wishForm, wishList, ambient} from '@sayhello/engine';
 import {cacLe, buoiMoi, gioPhut} from './premium/theme.js';
 
 const day = iso => {
@@ -187,7 +187,7 @@ function finale(c,vip){
       ${names(c)}<figcaption>${le} · ${gio}</figcaption>
     </figure>`):html`${thanks?html`<img src="${thanks}" alt="${c.names.pair}" loading="lazy">`:''}${names(c)}`}
     <h2>${c.texts.thanksTitle}</h2>
-    <p>${c.texts.thanksCustom || c.texts.thanks || html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian chung vui cùng chúng tôi.`}</p>
+    <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : c.texts.thanks || html`Cảm ơn ${c.guest('quý khách')} đã dành thời gian chung vui cùng chúng tôi.`}</p>
   </div>`;
 }
 export function study(base) {

@@ -346,10 +346,17 @@ function buildBridgeScript(
     window.__sayhello?.applyGuest?.(g || "");
   }
 
+  function fieldText(el){
+    if(!el.querySelector("br")) return el.textContent || "";
+    var copy = el.cloneNode(true);
+    copy.querySelectorAll("br").forEach(function(br){ br.replaceWith("\\n"); });
+    return copy.textContent || "";
+  }
+
   var boundFields = new WeakMap();
   function classifyText(el){
     if(boundFields.has(el)) return boundFields.get(el);
-    var text = (el.textContent || "").replace(/\\s+/g, " ").trim();
+    var text = fieldText(el).replace(/\\s+/g, " ").trim();
     if(!text || text.length > 800) return null;
     var low = text.toLowerCase();
     var h = cfg.hints;
@@ -778,7 +785,7 @@ function buildBridgeScript(
     ev.stopPropagation();
     clearHover();
     var nid = assignNodeId(el);
-    var text = (el.textContent || "").replace(/\\s+/g, " ").trim();
+    var text = fieldText(el).replace(/\\s+/g, " ").trim();
     var source = info.multiline && cfg.hints[info.field];
     if(source && source.replace(/\\s+/g, " ").trim() === text) text = source;
     if(!originalValues[nid]) originalValues[nid] = text;
@@ -807,7 +814,11 @@ function buildBridgeScript(
   function setNodeText(nid, text, field, prevText){
     var el = nodesById[nid];
     if(el){
-      el.textContent = text;
+      el.replaceChildren();
+      text.split("\\n").forEach(function(line, i){
+        if(i) el.append(document.createElement("br"));
+        el.append(line);
+      });
     }
     // Đồng bộ tên cô dâu/chú rể lặp lại nhiều chỗ trong thiệp 0ms
     if((field === "groom" || field === "bride") && prevText && prevText !== text){

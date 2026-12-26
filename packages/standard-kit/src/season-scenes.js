@@ -47,7 +47,7 @@ export function scenes(mark,{hourInTitle=false}={}){
     reply:{id:'rsvp',label:'Hồi âm',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`${mark()}<h2>Xác nhận tham dự</h2>${c.data.deadline?html`<p>${c.data.deadline}</p>`: ''}${renderRsvpBlock(c,'ss')}`},
     gift:{id:'mung-cuoi',label:'Mừng cưới',provides:['gift'],when:c=>c.has('gift'),render:c=>html`<h2>Mừng cưới</h2>${renderGiftBlock(c,'ss')}`},
     book:{id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<h2>Lời chúc</h2>${renderGuestbookBlock(c,'ss')}`},
-    end:{id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`${pictures(c).thanks?html`<img class="ss-end" src="${pictures(c).thanks}" loading="lazy" alt="${c.names.pair}">`:''}${mark()}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>`},
+    end:{id:'cam-on',kind:'finale',label:'Cảm ơn',render:c=>html`${pictures(c).thanks?html`<img class="ss-end" src="${pictures(c).thanks}" loading="lazy" alt="${c.names.pair}">`:''}${mark()}<h2>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>`},
   };
 }
 

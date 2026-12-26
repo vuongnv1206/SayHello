@@ -535,7 +535,7 @@ export default defineTheme({
         ${dauMuc('Hồi âm', 'Xác nhận tham dự', 'hoa-no')}
         <div class="ha">
           <div class="ha-to"><div class="phieu">
-            <p class="phieu-dan">${ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
+            <p class="phieu-dan">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
             ${rsvpForm(ctx, { eventLabel: e => html`${e.title}${benNha(e) ? html` · ${e.venue}` : ''}`, yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div></div>
         </div>
@@ -589,7 +589,7 @@ export default defineTheme({
             ${thanks ? html`<div class="co-anh mq-r"${vao('chan-dung')}>${khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'vom')}</div>` : ''}
             <div class="co-chu">
               <div class="mq-r"${vao('viet', 1)}><h2><span>Lời cảm ơn</span></h2></div>
-              <p class="mq-r"${vao('noi-len', 2)}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
+              <p class="mq-r"${vao('noi-len', 2)}>${t.thanksCustom ? br(t.thanksCustom) : html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
               <p class="ky mq-r"${vao('noi-len', 3)}>${n.first} &amp; ${n.second}</p>
               <p data-ev="${ctx.events.indexOf(ctx.main)}" class="co-ngay mq-r"${vao('noi-len', 4)}>${ngayDu(parts(date))}</p>
             </div>

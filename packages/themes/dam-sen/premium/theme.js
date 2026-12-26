@@ -1,4 +1,4 @@
-import { familyDetails } from '@sayhello/engine';
+import { br, familyDetails } from '@sayhello/engine';
 import base from '../theme.js';
 import {defineTheme,wishForm,wishList,html,parts,mapUrl,rsvpForm,ambient,qrUrl,countdown} from '@sayhello/engine';
 
@@ -264,7 +264,7 @@ export default defineTheme({
     {id:'thoi-gian',kind:'content',render:schedule,provides:['when','where','map'],when:c=>c.events.length},
     {id:'album',kind:'content',render:album,mount:mountAlbum,provides:['album'],when:c=>curate(c).album.length},
     {id:'xac-nhan',kind:'content',provides:['rsvp'],when:c=>c.has('rsvp'),render:c=>html`<div class="reply-wrap"><div class="reply">
-      ${lotus()}<h2>Hồi âm</h2>${c.texts.rsvpLead?html`<p>${c.texts.rsvpLead}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
+      ${lotus()}<h2>Hồi âm</h2>${c.texts.rsvpLead?html`<p>${br(c.texts.rsvpLead)}</p>`:''}${rsvpForm(c,{eventLabel:e=>{
         const d=parts(e.date);
         return d&&e.date.includes('T')?html`<time>${d.h}:${d.mi}</time> ${e.title}`:e.title;
       }})}</div></div>`},
@@ -293,7 +293,7 @@ export default defineTheme({
       return html`<div class="close">
         ${last?html`<figure class="close-photo"><img src="${last}" alt="${c.names.pair}" loading="lazy"></figure>`:html`<span class="lotus-end" aria-hidden="true"></span>`}
         <h2>Cảm ơn</h2>
-        <p>${c.texts.thanksCustom||html`Cảm ơn ${c.guest('quý khách')} ${c.texts.thanks}`}</p>
+        <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : html`Cảm ơn ${c.guest('quý khách')} ${c.texts.thanks}`}</p>
         <h3>${c.names.pair}</h3>
         ${lotus()}
       </div>`;

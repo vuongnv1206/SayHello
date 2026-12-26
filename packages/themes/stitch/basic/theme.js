@@ -1,4 +1,4 @@
-import {eventTimes,defineTheme,html,calendar,bindScratch,countdown,mapUrl,parts,lunarText} from '@sayhello/engine';
+import { br, eventTimes,defineTheme,html,calendar,bindScratch,countdown,mapUrl,parts,lunarText} from '@sayhello/engine';
 import {bindCoverPull,contacts,paperChoice,mountPaperChoice,guestDetails,hasGuestDetails,renderFamilies,ngayDu,gioCua,renderRsvpBlock,renderGiftBlock,renderGuestbookBlock} from '../../../standard-kit/src/helpers.js';
 
 function flower(){
@@ -281,7 +281,7 @@ export default defineTheme({
  {id:'luu-but',label:'Lời chúc',provides:['guestbook'],when:c=>c.has('guestbook'),render:c=>html`<details><summary>Gửi lời chúc</summary>${renderGuestbookBlock(c,'st')}</details>`},
  {id:'cam-on',motion:threadMotion,kind:'finale',label:'Cảm ơn',render:c=>html`
     <em class="st-farewell">Hẹn gặp nhau</em>
-    <p>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p>
+    <p>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui cùng hai gia đình.'}</p>
     <h2>${c.names.pair}</h2>
     <p class="st-invite-sew" hidden>Thêu tên ${c.invitation?.guest||'bạn'} vào tấm vải kỷ niệm</p>
     <button type="button" class="hoop" disabled aria-label="Thêu tên trên vải">

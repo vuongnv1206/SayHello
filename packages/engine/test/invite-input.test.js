@@ -392,3 +392,10 @@ test("wedding video accepts supported sources and limits poster roles", () => {
   }
   assert.equal(parseInvitationInput({...body,video:"https://example.org/a.mp4",videoPoster:"unlisted"}).value.content.videoPoster,"hero");
 });
+
+test('giữ xuống dòng lời cảm ơn và RSVP, lọc ký tự điều khiển và giới hạn tổng', () => {
+  const { content } = parseInvitationInput({ ...full,
+    thanks: '  Hẹn gặp\r\n  bạn\u0000 nhé! ', rsvpLead: 'A\n' + '🍀'.repeat(210) }).value;
+  assert.equal(content.texts.thanks, 'Hẹn gặp\nbạn nhé!');
+  assert.equal(content.texts.rsvpLead, 'A\n' + '🍀'.repeat(198));
+});

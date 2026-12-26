@@ -703,7 +703,7 @@ export default defineTheme({
         <div class="dx-folio">
           ${chuong('VI', 'Hồi âm trân trọng', ctx.texts.rsvpTitle || 'Xác nhận tham dự')}
           <div class="dx-letter-sheet dx-r">
-            <p class="dx-lead">${ctx.texts.rsvpLead || html`Xin ${ctx.guest('quý khách')} cho gia đình chúng tôi biết trước để được đón tiếp chu đáo.`}</p>
+            <p class="dx-lead">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : html`Xin ${ctx.guest('quý khách')} cho gia đình chúng tôi biết trước để được đón tiếp chu đáo.`}</p>
             ${rsvpForm(ctx, {
               eventLabel: e => html`<b>${gioPhut(e.date)}</b> ${e.title}${parts(e.date) ? html` · ${parts(e.date).dd}/${parts(e.date).mm}` : ''}`,
               submit: ctx.texts.rsvpSubmit,
@@ -779,7 +779,7 @@ export default defineTheme({
             ${thanks ? html`<figure class="dx-finale-arch dx-r"><img src="${thanks}" alt="Cổng vòm nắng sớm dưới hoa đào" loading="lazy"></figure>` : ''}
             <div class="dx-finale-copy dx-r">
               ${chuong('IX', 'Khép lại tập thiệp', ctx.texts.thanksTitle || 'Lời cảm ơn')}
-              <p class="dx-finale-text">${ctx.texts.thanksCustom || ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${ctx.families.length ? 'hai bên gia đình' : 'chúng tôi'}.`}</p>
+              <p class="dx-finale-text">${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : ctx.texts.thanks || html`Cảm ơn ${ctx.guest('quý khách')} đã dành thời gian chung vui cùng ${ctx.families.length ? 'hai bên gia đình' : 'chúng tôi'}.`}</p>
               <p class="dx-finale-names">${ctx.names.first} <i>&amp;</i> ${ctx.names.second}</p>
               <p class="dx-finale-date" data-ev="${ctx.events.indexOf(ctx.main)}">${ngayDu(ctx.date)}</p>
               ${ctx.kind ? '' : html`

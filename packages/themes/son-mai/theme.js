@@ -595,7 +595,7 @@ export default defineTheme({
           <div class="to-trung">
             <div class="sm-r"${vao('an-xuong')}>${art('hy', 'huy')}</div>
             <header class="sm-dau"><p class="nho">Hồi âm</p><h2><span>Xác nhận tham dự</span></h2></header>
-            <p class="dan sm-r"${vao('noi')}>${ctx.texts.rsvpLead || `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
+            <p class="dan sm-r"${vao('noi')}>${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : `Xin vui lòng xác nhận để ${ctx.families.length ? 'hai gia đình' : 'chúng tôi'} đón tiếp chu đáo.`}</p>
             ${rsvpForm(ctx, { yes: 'Sẽ đến chung vui', no: 'Xin cáo lỗi', submit: 'Gửi xác nhận', wish: false })}
           </div>
         </div>
@@ -655,7 +655,7 @@ export default defineTheme({
             ${thanks ? html`<div class="co-anh sm-r"${vao('moc-trang')}>${khungAnh(thanks, `Ảnh cưới của ${n.first} và ${n.second}`, 'trang sm-nghieng')}</div>` : ''}
             <div class="co-chu">
               <div class="sm-r"${vao('mai-chu', 1)}><h2><span class="sm-vang">Lời cảm ơn</span></h2></div>
-              <p class="sm-r"${vao('noi', 2)}>${t.thanksCustom || html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
+              <p class="sm-r"${vao('noi', 2)}>${t.thanksCustom ? br(t.thanksCustom) : html`Cảm ơn <b>${ctx.guest('quý khách')}</b> ${t.thanks}`}</p>
               <p class="ky sm-r"${vao('noi', 3)}>${n.first} &amp; ${n.second}</p>
               <p class="co-ngay sm-r"${vao('noi', 4)}>${ngayDu(parts(date))}</p>
             </div>

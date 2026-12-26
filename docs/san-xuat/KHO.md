@@ -308,3 +308,7 @@ Nếu cần thêm ảnh, xem cách người nhận cầm và đọc tờ giấy.
 - [Kho Case](../../apps/web/src/lib/demo-cases.ts) tạo hồ sơ hư cấu độc lập, ghép ảnh theo bối cảnh từ [danh sách nguồn](../../apps/web/public/demo-cases/SOURCES.md). Chỉ chọn hồ sơ ở đường demo, không ghép vào registry hay lời mời thật. Khi gộp mẫu, chỉ định đại diện ở demoThemeId. Mỗi nhóm cũ chỉ giới thiệu một thiết kế.
 - Tham khảo [dữ liệu Xitie](https://xitie.co/demo-data/demo-cases.js) và [Korean](https://xitie.co/templates/wedding-korean/render.js). Cùng một mẫu có thể thử nhiều bộ dữ liệu. Cách xử lý nền phụ thuộc ảnh thật. [Bộ đo](../../packages/engine/src/photo-profile.js) lấy mẫu 24 × 24, ưu tiên ảnh tối dưới 92, sau đó xét độ lệch chuẩn viền trên và hai bên. Ngưỡng 42 được chọn cho vòm Giờ Lành để giữ ảnh biển ở chế độ dịu. Dùng lớp viền khi nền nhiều chi tiết. Khi không đọc được canvas, trả về màu mặc định.
 - Đổi lần lượt ảnh biển, ngoài trời và buổi tối trong cùng thiết kế. Thử không ảnh, ảnh đơn, tên dài và lite. Kiểm tra cảm giác toàn bìa và số ảnh còn lại trong album sau khi trừ các ảnh xen.
+
+### Xuống dòng lời cảm ơn và xác nhận
+
+Trong mẫu mới, dùng `br()` của engine với từng chuỗi do cặp đôi nhập. Hàm này thoát HTML trước khi chuyển dấu xuống dòng thành `<br>`. Giữ riêng nhánh lời mặc định có đánh dấu tên khách. Khi sửa trực tiếp, đọc lại phần tử `br` thành dấu xuống dòng để tránh ghép hai từ. Kiểm tra bằng `tests/studio-copy-lines.spec.mjs`.

@@ -347,6 +347,6 @@ export default defineTheme({
           <p><strong>${c.guest('Khách mời')}</strong><br>Chữ ký ngày <time></time><br>Trưng bày cùng ${c.names.pair}</p>
         </div>
         <button class="ex-clear" type="button" hidden>Ký lại</button>
-      </div>${photographs(c).thanks?html`<figure class="ex-closing ex-frame"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<h2>${c.texts.thanksCustom||'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c)}<a class="ex-top" href="#loi-moi">Về đầu thiệp ↑</a>`},
+      </div>${photographs(c).thanks?html`<figure class="ex-closing ex-frame"><img src="${photographs(c).thanks}" alt="${c.names.pair}" loading="lazy" width="900" height="680"></figure>`:''}<h2>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã chung vui.'}</h2><p>${c.names.pair}</p>${contacts(c)}<a class="ex-top" href="#loi-moi">Về đầu thiệp ↑</a>`},
   ],
 });

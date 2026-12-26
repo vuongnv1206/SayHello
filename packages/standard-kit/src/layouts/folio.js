@@ -1,5 +1,5 @@
 import {spray,marker,bellGifts} from './bells.js';
-import { html, reveal, perform, ambient, hoverFx, dragOpen, parts } from '@sayhello/engine';
+import { br, html, reveal, perform, ambient, hoverFx, dragOpen, parts } from '@sayhello/engine';
 import {
   chiaAnh,
   ngayDu,
@@ -204,7 +204,7 @@ export function buildFolioLayout(topic) {
               <div class="${cls}-sheet">
                 ${anh.thanks ? html`<figure class="${cls}-arch-photo ${cls}-r"><img src="${anh.thanks}" alt="Cảm ơn" loading="lazy" /></figure>` : ''}
                 <h2 class="${cls}-h2 ${cls}-r">${t.thankHeading || 'Trân trọng cảm ơn'}</h2>
-                <p class="${cls}-lead ${cls}-r">${t.thanksCustom || t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
+                <p class="${cls}-lead ${cls}-r">${t.thanksCustom ? br(t.thanksCustom) : t.thankBody || 'Sự hiện diện và lời chúc phúc của bạn là món quà quý giá nhất đối với chúng mình.'}</p>
                 <div class="lan-signature">${spray()}<p class="${cls}-sign ${cls}-r">${n.first} &amp; ${n.second}</p></div>
               </div>
             </div>

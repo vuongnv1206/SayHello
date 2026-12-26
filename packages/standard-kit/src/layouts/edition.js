@@ -166,7 +166,7 @@ export function buildEdition(style) {
         ${garden && ctx.main ? html`<div class="ed-rsvp-info ed-in" data-ev="${ctx.events.indexOf(ctx.main)}">
           <strong>${ctx.main.venue}</strong>${gioCua(ctx.main.date)} · ${date(ctx)}
         </div>` : ''}
-        <p class="ed-note">${ctx.texts.rsvpLead || 'Xin quý khách hồi âm để hai gia đình đón tiếp chu đáo.'}</p>
+        <p class="ed-note">${ctx.texts.rsvpLead ? br(ctx.texts.rsvpLead) : 'Xin quý khách hồi âm để hai gia đình đón tiếp chu đáo.'}</p>
         ${rsvpForm(ctx,{wish:false,eventLabel:e=>html`${gioCua(e.date)} ${e.title}`})}`,{provides:['rsvp']}),
       section('mung-cuoi','Mừng cưới',gifts,{provides:['gift'],when:ctx=>ctx.accounts.length>0}),
       section('luu-but','Sổ lời chúc',ctx=>html`${wishForm(ctx)}${wishList(ctx)}`,{provides:['guestbook']}),
@@ -174,7 +174,7 @@ export function buildEdition(style) {
         ${garden ? branches() : ''}
         ${photo(pictures(ctx).thanks,ctx.names.pair,'ed-in')}
         <h2 class="ed-in">${ctx.texts.thankHeading || 'Lời cảm ơn'}</h2>
-        <p>${ctx.texts.thanksCustom || 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.'}</p>
+        <p>${ctx.texts.thanksCustom ? br(ctx.texts.thanksCustom) : 'Hai gia đình trân trọng cảm ơn quý khách đã dành thời gian chung vui.'}</p>
         <p class="ed-sign ed-in">${pair(ctx.names)}</p></div>`},
     ],
   };

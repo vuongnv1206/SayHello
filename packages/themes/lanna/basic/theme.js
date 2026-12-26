@@ -152,7 +152,7 @@ function sections(s){
     {...s.book,render:c=>html`<div class="ln-wrap">${heading('Digital Guestbook','Sổ lưu bút')}${renderGuestbookBlock(c,'ss')}</div>`},
     {...s.gift,render:c=>html`<div class="ln-wrap">${heading('Gift Registry','Mừng cưới')}${renderGiftBlock(c,'ss')}</div>`},
     {...s.end,render:c=>html`${pictures(c).thanks?html`<img class="ln-end${c.data.slug==='demo-lanna'?' ln-demo-end':''}" src="${pictures(c).thanks}" alt="${c.names.pair}" loading="lazy">`:''}
-      <div class="ln-footer"><p>${c.names.first} <i>&amp;</i> ${c.names.second}</p><small>${c.texts.thanksCustom||'Cảm ơn bạn đã đến chung vui cùng chúng mình.'}</small></div>`},
+      <div class="ln-footer"><p>${c.names.first} <i>&amp;</i> ${c.names.second}</p><small>${c.texts.thanksCustom ? br(c.texts.thanksCustom) : 'Cảm ơn bạn đã đến chung vui cùng chúng mình.'}</small></div>`},
   ];
 }
 export default seasonTheme({
