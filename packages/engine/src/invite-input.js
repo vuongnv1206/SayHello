@@ -1,4 +1,5 @@
 import { videoSource } from "./video.js";
+import { wishStyle } from "./wish-motion.js";
 import { MUSIC_TRACKS, uploadId, musicOptions } from './music.js';
 import { readMilestones } from './milestones.js';
 import { googleMapsLink } from './maps.js';
@@ -152,6 +153,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
   if (video && !videoSource(video)) return fail('Liên kết video chưa được hỗ trợ. Dùng YouTube, Vimeo hoặc tệp MP4, WebM qua HTTPS.');
   const music = clean(body.music, 64);
   if (music && music !== 'off' && !uploadId(music) && !MUSIC_TRACKS.some(([id]) => id === music)) return fail('Bản nhạc không hợp lệ');
+  const wishMotion = wishStyle(body.theme,body.palette,body.wishMotion);
   const fxPreset = clean(body.fxPreset, 20);
   if (fxPreset && !FX_PRESETS.some(([id]) => id === fxPreset)) return fail('Kiểu hiệu ứng không hợp lệ');
   const revealStyle = clean(body.revealStyle, 20);
@@ -201,7 +203,7 @@ export function parseInvitationInput(body, { slug: fixedSlug } = {}) {
     ...(families.length ? { families } : {}),
     ...(voice ? { voice } : {}),
     ...(video ? { video, videoPoster: ['thanks','none'].includes(body.videoPoster) ? body.videoPoster : 'hero' } : {}),
-    ...(body.guestbook === true ? { guestbook: true } : {}),
+    ...(body.guestbook === true ? { guestbook: true, ...(wishMotion !== "off" ? {wishMotion} : {}) } : {}),
     ...(music ? { music } : {}),
     ...(musicStart ? { musicStart } : {}),
     ...(music && music !== 'off' && body.musicOptions ? { musicOptions: musicOptions(body.musicOptions,musicStart) } : {}),
@@ -242,7 +244,7 @@ export function buildInviteData(demo, content, slug, { accepting = true } = {}) 
     ...(paperThemes.includes(demo.slug?.replace(/^demo-/,''))?{stays:content.vows?.stays||'',travel:content.vows?.travel||'',privateNote:content.vows?.privateNote||'',dressCode:content.vows?.dressCode||'',dressColors:content.vows?.dressColors||[],contacts:content.vows?.contacts||''}:{}),
     ...(demo.vowsDemo || ['demo-exhibit', 'demo-stitch', 'demo-starlit', 'demo-korean'].includes(demo.slug) ? {privateNote:content.vows?.privateNote||'',contacts:content.vows?.contacts||'',paperInvite:content.vows?.paperInvite===true} : {}),
     ...(['exhibit',...paperThemes].includes(demo.slug?.replace(/^demo-/, '')) ? { story: content.vows?.story || [], ...(!demo.images?.personal && !demo.images?.albumSlots ? { images: { album: [] } } : {}) } : {}),
-    slug, apiUrl: '/api/thiep', guestbook: content.guestbook === true, accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
+    slug, apiUrl: '/api/thiep', guestbook: content.guestbook === true, wishMotion: content.wishMotion, accepting: accepting !== false, order: content.order === 'bride-first' ? 'bride-first' : 'groom-first',
     ...(content.groomInitial ? { groomInitial: content.groomInitial } : {}),
     ...(content.brideInitial ? { brideInitial: content.brideInitial } : {}),
     groom: content.groom, bride: content.bride, city: content.city || '', date: content.date,

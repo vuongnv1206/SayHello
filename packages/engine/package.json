@@ -10,6 +10,7 @@
     "./milestones": "./src/milestones.js",
     "./invitation-copy": "./src/invitation-copy.js",
     "./video": "./src/video.js",
+    "./wish-motion": "./src/wish-motion.js",
     "./music": "./src/music.js",
     "./maps": "./src/maps.js",
     "./lunar": "./src/lunar.js"

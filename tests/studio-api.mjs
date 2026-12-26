@@ -70,10 +70,10 @@ try {
     const api = BASE+'/api/cua-toi/thiep/anh-rieng/';
     const publicUrl = BASE+'/api/thiep/anh-rieng/';
     const list = async () => (await (await guest.request.get(publicUrl)).json()).wishes;
-    const save = async guestbook => {
+    const save = async (guestbook,wishMotion="off",palette="") => {
       const fields = form('phong-thu',true);
       fields.events.push({title:'Tiệc cưới',date:'2027-10-24T18:00',venue:'Nhà hàng'});
-      const r = await owner.request.put(api,{headers,data:{...fields,guestbook}});
+      const r = await owner.request.put(api,{headers,data:{...fields,guestbook,wishMotion,palette}});
       assert.equal(r.status(),200,await r.text());
     };
     await save(false);
@@ -151,6 +151,62 @@ try {
     assert.deepEqual(await list(),[{name:'Mai',message:'Gửi Mai'}]);
     await page.reload();
     await page.locator('.sh-wish').getByText('Gửi Mai').waitFor();
+    const excerpt = page.locator('.sh-wish-motion p');
+    const checkStatic = async () => {
+      await page.locator('.sh-wish').getByText('Gửi Mai').waitFor();
+      assert.equal(await excerpt.count(),0);
+    };
+    await checkStatic();
+    for (const [width,style,palette] of [[320,'toast','nau-tram'],[390,'bubble','reu-sau'],[1440,'fly','lam-khoi']]) {
+      await save(true,style,palette);
+      await page.setViewportSize({width,height:840});
+      await page.goto(BASE+'/t/anh-rieng/?open=1&tier=standard');
+      await excerpt.waitFor({state:'attached'});
+      assert.equal(await page.locator('.sh-wish-motion').getAttribute('data-style'),style);
+      assert.equal(await excerpt.locator('span').textContent(),'Gửi Mai');
+      const rect = await excerpt.evaluate(el=>{
+        const animation = el.getAnimations()[0];
+        const {delay,duration} = animation.effect.getTiming();
+        animation.currentTime = delay+duration/2;
+        return el.getBoundingClientRect().toJSON();
+      });
+      assert.ok(rect.x>=-1 && rect.right<=width+1 && rect.height>20,JSON.stringify(rect));
+      await wish.locator('[name=message]').focus();
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.sh-wish-motion p')).animationPlayState==='paused');
+      assert.equal(await excerpt.isVisible(),false);
+      await page.evaluate(()=>{
+        document.activeElement.blur();
+        const d=document.createElement('dialog');
+        d.id='test-viewer';
+        document.body.append(d);
+        d.showModal();
+      });
+      assert.equal(await excerpt.isVisible(),false);
+      await page.evaluate(()=>document.querySelector('#test-viewer').close());
+      await excerpt.waitFor();
+      await page.getByRole('button',{name:'Tắt hiệu ứng lời chúc'}).click();
+      await checkStatic();
+      await page.getByRole('button',{name:'Bật hiệu ứng lời chúc'}).click();
+      await excerpt.waitFor();
+      await page.locator('[data-sh=fx]').click();
+      await checkStatic();
+      await page.locator('[data-sh=fx]').click();
+      await excerpt.waitFor();
+      await excerpt.evaluate(el=>el.getAnimations()[0].finish());
+      await page.getByRole('button',{name:'Xem lại hiệu ứng lời chúc'}).click();
+      await excerpt.waitFor();
+      assert.equal(await excerpt.locator('span').textContent(),'Gửi Mai');
+      console.log('PASS',width,style);
+    }
+    await page.goto(BASE+'/t/anh-rieng/?open=1&tier=lite');
+    await checkStatic();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(BASE+'/t/anh-rieng/?open=1');
+    await checkStatic();
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await save(true,'fly','nau-tram');
+    await page.goto(BASE+'/t/anh-rieng/?open=1&tier=standard');
+    await checkStatic();
     await save(false);
     assert.deepEqual(await list(),[]);
   });

@@ -6,7 +6,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- Đợt 6.2 · Đã tách lời chúc khỏi RSVP trên 63 mẫu mời cưới, kiểm tra HTML trong `tests/studio-guestbook.spec.mjs`. Kiểm tra chọn hai buổi, bỏ chọn hết, chọn lại, đổi sang cáo lỗi, tên điền sang lời chúc và xóa đồng ý bằng `tests/studio-api.mjs` trên Phong Thư. `tests/guest-api.mjs` kiểm tra nhánh tham dự trên Giờ Lành. Tiếp tục hiệu ứng theo case.
+- Đợt 6.2 · Đã nối hiệu ứng sổ vào Lưu & gửi, mặc định tắt. `tests/studio-guestbook.spec.mjs` xác nhận vị trí sổ trên 64 mẫu, chọn và khôi phục Bay ngang trên Phong Thư. `tests/studio-api.mjs` kiểm tra Phong Thư Nâu trầm 320 px với Thông báo nhẹ, Rêu sâu 390 px với Bong bóng, Lam khói 1440 px với Bay ngang. Đã thử tắt, bật lại, phát lại, nhập chữ, hộp thoại mô phỏng, lite và giảm chuyển động trên Chromium. Chưa thử máy thật. Tiếp tục đường dẫn và tên khách ở [6.3](STUDIO.md).
+
+- Đợt 6.2 · Đã tách lời chúc khỏi RSVP trên 63 mẫu mời cưới, kiểm tra HTML trong `tests/studio-guestbook.spec.mjs`. Kiểm tra chọn hai buổi, bỏ chọn hết, chọn lại, đổi sang cáo lỗi, tên điền sang lời chúc và xóa đồng ý bằng `tests/studio-api.mjs` trên Phong Thư. `tests/guest-api.mjs` kiểm tra nhánh tham dự trên Giờ Lành.
 
 - Đợt 6.2 · Cần áp dụng `20261226190000_guestbook.sql` trước API mới. Lời cũ giữ trong quản lý và chuyển sang riêng tư vì chưa có xác nhận cho phép chia sẻ. Chưa chạy migration trên máy chủ thật. `tests/studio-guestbook.spec.mjs` kiểm tra trường đồng ý trên 64 mẫu và công tắc Studio 320/390/1440. `tests/studio-api.mjs` kiểm tra gửi, duyệt và tắt sổ với Phong Thư trên Chromium và Postgres cục bộ. Bài cũ `tests/couple-flow.mjs` dừng trước bước kiểm duyệt khi chờ nút VIP trong bộ lọc Phân hạng chất lượng.
 

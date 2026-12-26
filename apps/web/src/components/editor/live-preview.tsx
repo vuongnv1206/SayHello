@@ -11,6 +11,7 @@ const SCREEN_H = 822;
 
 export type LivePreviewPayload = {
   guestbook?: boolean;
+  wishMotion?: string;
   accepting?: boolean;
   vows?: import("./sections/vows-fields").VowsCopy;
   photoSlug?: string;

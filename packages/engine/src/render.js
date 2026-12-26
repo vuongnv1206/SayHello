@@ -1,4 +1,5 @@
 import { videoSource } from "./video.js";
+import { wishStyle } from "./wish-motion.js";
 import { themeMusic } from "./music.js";
 import { arrangeScenes } from './section-layout.js';
 import { decorationsFor } from './decoration.js';
@@ -124,6 +125,7 @@ export function renderDocument(theme, invite, opts = {}) {
     // Chỉ nhận đường dẫn cùng nguồn, để dữ liệu thiệp không chuyển được hồi âm sang máy chủ lạ
     apiUrl: /^\/(?![\/\\])/.test(d.apiUrl || '') ? d.apiUrl : '',
     guestbook: d.guestbook === true,
+    wishMotion: d.guestbook === true ? wishStyle(theme.id,activeVar?.id,d.wishMotion) : "off",
     accepting: d.accepting !== false,
     effects: d.effects !== false,
     ...(announce ? { announce: true } : {}),

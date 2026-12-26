@@ -264,15 +264,43 @@ html[data-album-style="signature"] :is(.ed-album figure.is-active, .dy-reel figu
 html[data-motion="lite"] .sh-scene .sh-album-lon img { transition: none; transform: none; }
 @media (prefers-reduced-motion: reduce) { .sh-scene .sh-album-lon img { transition: none; transform: none; } }
 
-/* Lời chúc nổi ở góc trái (client/loi-noi.js) */
-.sh-loi-noi { position: fixed; left: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px); z-index: 34; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; width: min(310px, 100vw - 92px); pointer-events: none; }
-.sh-loi-noi p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; margin: 0; padding: 7px 14px; border-radius: 18px; background: #2f2620; color: #fff; text-align: left; font: 400 13px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 6px 16px rgba(0, 0, 0, .22); animation: sh-loi-noi 7.4s ease both; }
-.sh-loi-noi b { color: #ffd98a; font-weight: 600; }
-@keyframes sh-loi-noi { 0% { opacity: 0; translate: -24px 14px; } 7% { opacity: .94; translate: 0 0; } 88% { opacity: .94; translate: 0 -4px; } 100% { opacity: 0; translate: 0 -18px; } }
-html[data-fx="off"] .sh-loi-noi, html.sh-locked .sh-loi-noi, html.sh-dang-xem .sh-loi-noi, html[data-motion="lite"] .sh-loi-noi { display: none; }
-html:has(.sh-form :is(textarea, input:not([type=radio], [type=checkbox])):focus) .sh-loi-noi { display: none; }
-/* Màn hình nhỏ dành trọn chiều rộng cho thiệp. Khách đọc lời chúc trong sổ. */
-@media (max-width: 679px), (max-height: 640px) { .sh-loi-noi { display: none; } }
+/* Guestbook excerpts never take pointer events or move the invitation layout. */
+.sh-wish-motion {
+  position:fixed; inset:0; overflow:hidden; z-index:34; pointer-events:none;
+  --wish-x:max(16px,env(safe-area-inset-left));
+}
+.sh-wish-motion p {
+  position:absolute; bottom:calc(76px + env(safe-area-inset-bottom)); left:var(--wish-x);
+  box-sizing:border-box; max-width:min(340px,100% - 2 * var(--wish-x)); margin:0; padding:12px 16px;
+  color:#fff; background:#231f20f7; border-radius:12px; box-shadow:0 4px 20px #0002;
+  font:400 16px/1.4 system-ui,sans-serif; letter-spacing:normal; text-align:left; text-transform:none;
+  animation:sh-toast 7s ease 3s both;
+}
+.sh-wish-motion p:only-child { overflow-wrap:anywhere; }
+.sh-wish-motion b { display:block; font-size:14px; color:#ffe4b6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-wish-motion span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.sh-wish-motion[data-style=bubble] p {
+  border-radius:24px 24px 24px 5px; padding:14px 20px; color:#282224; background:#fffaf3fa;
+  box-shadow:0 6px 24px #26152124,inset 0 0 0 1px #35162420; animation-name:sh-bubble;
+}
+.sh-wish-motion[data-style=bubble] b { color:#764435; }
+.sh-wish-motion[data-style=fly] p {
+  top:calc(9% + env(safe-area-inset-top)); left:100%; bottom:auto; display:flex; align-items:center;
+  gap:10px; padding:8px 16px; border-radius:40px; width:max-content; max-width:min(580px,95vw);
+  animation:sh-fly var(--wish-duration,14s) linear 5s both;
+}
+.sh-wish-motion[data-style=fly] b { max-width:36%; flex-shrink:0; }
+.sh-wish-motion[data-style=fly] span { display:block; white-space:nowrap; text-overflow:ellipsis; }
+.sh-wish-toggle { min-height:44px; font:inherit; font-size:14px; color:inherit; background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+@keyframes sh-toast { 0% {opacity:0;transform:translateY(12px)} 7%,90% {opacity:1;transform:none} 100% {opacity:0;transform:translateY(-8px)} }
+@keyframes sh-bubble { 0% {opacity:0;transform:translateY(32px) scale(.94)} 10% {opacity:1;transform:none} 85% {opacity:1;transform:translateY(-14px)} 100% {opacity:0;transform:translateY(-38px)} }
+@keyframes sh-fly { from {transform:translateX(0)} to {transform:translateX(calc(-100vw - 100%))} }
+.sh-wish-motion[data-paused] p,
+html:is(.sh-locked,.sh-dang-xem) .sh-wish-motion p,
+html:has(dialog[open],input:focus,textarea:focus,select:focus,[contenteditable=true]:focus) .sh-wish-motion p {
+  visibility:hidden; animation-play-state:paused;
+}
+@media (prefers-reduced-motion:reduce) { .sh-wish-motion { display:none; } }
 
 /* Ảnh chiều sâu 2.5D / 3D Ken Burns (depth25d.js) */
 :where(.sh-pair) { position: relative; }

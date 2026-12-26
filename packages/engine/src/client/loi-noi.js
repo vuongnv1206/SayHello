@@ -1,51 +1,74 @@
-// Lời chúc của khách nổi dần ở góc trái màn hình sau khi thiệp mở, xoay vòng từng lời.
-// Không chặn chạm; tắt theo nút ✦; bản đứng yên không dựng. Thiệp mẫu chưa có lời chúc thì chiếu vài lời
-// ví dụ để cặp đôi thấy trước (không lưu, thiệp thật không bao giờ có lời ví dụ).
-
-const VI_DU = [
-  { name: 'Chị Lan', message: 'Chúc hai em trăm năm hạnh phúc, sớm đón tin vui!' },
-  { name: 'Anh Khoa', message: 'Mừng ngày chung đôi của hai bạn.' },
-  { name: 'Bích Ngọc', message: 'Cô dâu xinh quá, hẹn gặp trong ngày cưới nhé!' },
-  { name: 'Gia đình bác Tư', message: 'Chúc hai cháu thuận vợ thuận chồng.' },
-];
-const NHIP = 3800, SONG = 7400;
-
+// A single non-interactive excerpt at a time. The original messages remain in the guestbook.
 export function bindFloatingWishes(data, ctx, doc = document) {
-  if (data.effects === false || !doc.querySelector('[data-sh=wishes], form[data-sh=wish]')) return;
-  const mau = !data.apiUrl && !data.sheetUrl && String(data.slug).startsWith('demo-');
-  const nguon = () => {
-    const that = ctx.wishes.filter(w => w?.message);
-    return that.length || !mau ? that : VI_DU;
+  const mode = data.wishMotion;
+  if (!data.guestbook || !data.apiUrl || data.simulate || data.effects === false ||
+      !['fly','toast','bubble'].includes(mode) || ctx.reduced) return;
+  const list = doc.querySelector('[data-sh=wishes]');
+  if (!list) return;
+  const layer = doc.createElement('div');
+  layer.className = 'sh-wish-motion';
+  layer.dataset.style = mode;
+  layer.setAttribute('aria-hidden','true');
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.className = 'sh-wish-toggle';
+  let index = 0, stopped = false, running = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = () => {
+    running = false;
+    layer.replaceChildren();
+    layer.remove();
+    button.remove();
   };
-  let lop = null, hen = 0, i = 0;
-  const dua = w => {
-    if (!lop || !w?.message) return;
-    const p = doc.createElement('p');
-    const ten = doc.createElement('b');
-    ten.textContent = `${w.name || 'Khách mời'}: `;
-    p.append(ten, doc.createTextNode(String(w.message)));
-    lop.append(p);
-    while (lop.children.length > 2) lop.firstElementChild.remove();
-    setTimeout(() => p.remove(), SONG);
+  const next = () => {
+    const wish = ctx.wishes[index++];
+    if (!wish) {
+      layer.replaceChildren();
+      stopped = true;
+      button.textContent = 'Xem lại hiệu ứng lời chúc';
+      return;
+    }
+    const item = doc.createElement('p');
+    const name = doc.createElement('b');
+    name.textContent = wish.name;
+    const text = doc.createElement('span');
+    text.textContent = wish.message;
+    item.append(name,text);
+    layer.replaceChildren(item);
+    if (mode === 'fly') {
+      const seconds = Math.max(11,(doc.documentElement.clientWidth + item.offsetWidth)/55);
+      item.style.setProperty('--wish-duration',seconds+'s');
+    }
+    item.addEventListener('animationend',next,{once:true});
   };
-  const nhip = () => {
-    clearTimeout(hen);
-    if (!lop) return;
-    const ds = nguon();
-    if (ds.length && !doc.hidden && doc.documentElement.dataset.fx !== 'off') dua(ds[i++ % ds.length]);
-    hen = setTimeout(nhip, NHIP);
+  const sync = () => {
+    if (!ctx.opened || ctx.effectsOff || ctx.reduced || motion.matches || !ctx.wishes.length) {
+      stop();
+      return;
+    }
+    if (running) return;
+    running = true;
+    index = 0;
+    list.before(button);
+    doc.body.append(layer);
+    button.textContent = stopped ? 'Bật hiệu ứng lời chúc' : 'Tắt hiệu ứng lời chúc';
+    if (!stopped) next();
   };
-  const bat = () => {
-    if (lop || ctx.reduced) return;
-    lop = doc.createElement('div');
-    lop.className = 'sh-loi-noi';
-    lop.setAttribute('aria-hidden', 'true'); // lời chúc đã đọc được ở sổ lời chúc
-    doc.body.append(lop);
-    hen = setTimeout(nhip, 3200);
-  };
-  const tat = () => { clearTimeout(hen); lop?.remove(); lop = null; };
-  ctx.on('open', bat);
-  ctx.on('wish', () => setTimeout(() => dua(ctx.wishes[0]), 600));
-  ctx.on('motion', ({ motion }) => { if (motion === 'lite') tat(); });
-  if (ctx.opened) bat();
+  button.addEventListener('click',() => {
+    stopped = !stopped;
+    if (stopped) {
+      layer.replaceChildren();
+      button.textContent = 'Bật hiệu ứng lời chúc';
+    } else {
+      index = 0;
+      button.textContent = 'Tắt hiệu ứng lời chúc';
+      next();
+    }
+  });
+  const visibility = () => layer.toggleAttribute('data-paused',doc.hidden);
+  visibility();
+  doc.addEventListener('visibilitychange',visibility);
+  motion.addEventListener?.('change',sync);
+  for (const event of ['open','wishes','motion','effects']) ctx.on(event,sync);
+  sync();
 }

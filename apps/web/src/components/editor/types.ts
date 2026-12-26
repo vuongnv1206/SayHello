@@ -33,6 +33,7 @@ export type Stored = {
   accepting?: boolean;
   content: {
     guestbook?: boolean;
+    wishMotion?: string;
     vows?: VowsCopy;
     chapters?: Record<string, string>;
     groom?: { short?: string; full?: string };

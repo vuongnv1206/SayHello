@@ -19,6 +19,7 @@ const failures = [];
 for (const theme of ids) {
   const enabled = await (await preview({theme,guestbook:true})).text();
   const disabled = await (await preview({theme})).text();
+  assert.ok(enabled.includes('data-sh="wishes"'),theme);
   if (theme !== "tin-hy") {
     assert.match(enabled,/name="attend" value="Có" required/,theme);
     assert.doesNotMatch(enabled,/name="attend"[^>]*checked|name="wish"/,theme);
@@ -39,9 +40,14 @@ try {
     const preview = page.waitForResponse(r=>r.url().endsWith("/api/xem-thu/") && r.request().postDataJSON()?.guestbook===true);
     await toggle.click();
     assert.ok((await (await preview).text()).includes('name="consent"'));
-    await page.waitForFunction(()=>Object.keys(localStorage).some(key=>localStorage[key].includes('"guestbook":true')));
+    const effect = page.getByRole('combobox',{name:'Hiệu ứng lời chúc'});
+    await effect.click();
+    assert.equal(await page.getByRole('option',{name:'Bong bóng'}).count(),0);
+    await page.getByRole('option',{name:'Bay ngang'}).click();
+    await page.waitForFunction(()=>Object.keys(localStorage).some(key=>localStorage[key].includes('"fly"') && localStorage[key].includes('"guestbook":true')));
     await page.reload();
     await open();
+    assert.ok((await effect.innerText()).includes('Bay ngang'));
     const off = page.waitForResponse(r=>r.url().endsWith("/api/xem-thu/") && r.request().postDataJSON()?.guestbook===false);
     await toggle.click();
     assert.ok(!(await (await off).text()).includes('name="consent"'));

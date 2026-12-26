@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Dialog as RadixDialog, Popover as RadixPopover } from "radix-ui";
 import { hasMonogram, monogram } from "@sayhello/engine/monogram";
 import { EventMilestones } from "./event-milestones";
+import { wishStyles } from "@sayhello/engine/wish-motion";
 import { QrImport } from "./qr-import";
 import { EventDirections } from "./event-directions";
 import { invitationCopy } from "@sayhello/engine/invitation-copy";
@@ -392,6 +393,8 @@ export type StudioSheetsProps = {
   onSlug: (v: string) => void;
   published: boolean;
   onPublished: (v: boolean) => void;
+  wishMotion: string;
+  onWishMotion: (v:string) => void;
   guestbook: boolean;
   onGuestbook: (v: boolean) => void;
   accepting: boolean;
@@ -460,7 +463,7 @@ export function StudioSheets({
   published,
   onPublished,
   accepting,
-  onGuestbook, guestbook,
+  onGuestbook, guestbook, wishMotion, onWishMotion,
   onAccepting,
   effects,
   onEffects,
@@ -871,6 +874,15 @@ export function StudioSheets({
               <Toggle title="Mở công khai cho khách xem" note="Tắt để giữ thiệp ở chế độ riêng tư." checked={published} onChange={onPublished} />
               <Toggle title="Sổ lưu bút công khai" note="Chỉ hiện lời chúc khách đồng ý chia sẻ và bạn đã duyệt trong Quản lý."
                 checked={guestbook} onChange={onGuestbook} />
+              {guestbook && effects && <div className="space-y-2">
+                <p className={studioLabel}>Hiệu ứng lời chúc</p>
+                <Select ariaLabel="Hiệu ứng lời chúc" size="sm" value={wishMotion} onChange={onWishMotion}>
+                  <option value="off">Tắt</option>
+                  {wishStyles(theme,palette).map(id => <option key={id} value={id}>
+                    {id === "toast" ? "Thông báo nhẹ" : id === "bubble" ? "Bong bóng" : "Bay ngang"}
+                  </option>)}
+                </Select>
+              </div>}
               <Toggle title="Nhận hồi âm và lời chúc" note="Tắt khi đã chốt số bàn tiệc." checked={accepting} onChange={onAccepting} />
 
               </div>

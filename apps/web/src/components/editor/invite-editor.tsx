@@ -428,6 +428,7 @@ export function InviteEditor({
         onSlug={s.setSlug}
         published={s.published}
         onPublished={s.setPublished}
+        wishMotion={s.wishMotion} onWishMotion={s.setWishMotion}
         guestbook={s.guestbook} onGuestbook={s.setGuestbook}
         accepting={s.accepting}
         onAccepting={s.setAccepting}
