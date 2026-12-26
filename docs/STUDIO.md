@@ -83,6 +83,7 @@ Phạm vi thử nghiệm trong `packages/engine/src/section-layout.js` gồm Pho
 - [ ] **3.3 (02, 21, 35–36, 41).** Nối thư viện, demo, so sánh và yêu thích với dữ liệu đợt 2. Tạo thumbnail khi cần. Không chạy hàng loạt iframe. Không ghép bìa của mẫu này với album của mẫu khác.
 - **Chữ lồng tên.** Nội dung → Thông tin thêm cho đổi thứ tự tên. Trên Stitch, Jardim, Heritage, Korean, Hiyori B, Phong Thư và Đào Xuân có thêm hai ô chữ đại diện. Lấy tiếng đầu hoặc cuối theo `packages/engine/src/monogram.js`, chuẩn hóa dấu tiếng Việt và giữ hai chữ khi trùng. Chữ tự chọn đi theo từng người khi đổi thứ tự hoặc đổi mẫu. Bỏ trống để lấy theo tên. Kiểu chữ, vị trí và dấu nối theo thiết kế gốc. Chưa có bộ kiểu thay thế cho từng case. Xem `tests/studio-monogram.spec.mjs`.
 - [ ] **3.4 (15, 33, 39).** Kho hiệu ứng dành cho sản xuất. Chọn lọc từng case, thường chỉ 2–3 lựa chọn khi có giá trị. Tự tạo monogram, hỗ trợ Đ, dấu, ký tự trùng, đổi thứ tự và chỉnh chữ đại diện. Palette chỉ lấy từ bộ đã tuyển chọn.
+  - [x] Giữ hạt tròn mặc định, thêm một kiểu chạm phù hợp cho Wild Stems (cánh hoa), Starlit (ánh sao) và Exhibit (mảnh giấy). Ẩn lựa chọn khi tắt hiệu ứng hoặc mẫu không hỗ trợ.
 
 **Nghiệm thu.** Kiểm tra nội dung đã ẩn, phần không được hỗ trợ, đảo thứ tự, phục hồi, case cố định. Mọi mẫu cưới phải có cách thể hiện thông tin cốt lõi Việt Nam. Dữ liệu quan trọng bị thiếu trên bản hiển thị phải được cảnh báo. Rà theo [quy trình nguồn](THEMES.md) và [Kho sáng tạo](san-xuat/KHO.md) khi bắt đầu sản xuất từng mẫu.
 

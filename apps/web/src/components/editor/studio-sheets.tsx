@@ -37,6 +37,13 @@ import { SceneIndex, type SceneEntry } from "./scene-index";
 
 const studioInput =
   "h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] sm:text-[14px] text-[var(--studio-ink)] placeholder:text-[var(--studio-muted)] outline-none transition-colors hover:border-[var(--studio-line-strong)] focus:border-[var(--studio-ink)]";
+// Only these designs draw individual particles with the theme's own colors.
+const touchOptions = new Map([
+  ["starlit", ["anh-sao", "Ánh sao"]],
+  ["wild-stems", ["hoa-roi", "Cánh hoa"]],
+  ["exhibit", ["kim-tuyen", "Mảnh giấy"]],
+]);
+
 const studioLabel = "mb-1.5 block text-[13px] font-medium text-[var(--studio-muted)]";
 
 function InitialInput({ value, placeholder, change }: { value: string; placeholder: string; change: (v: string) => void }) {
@@ -445,6 +452,8 @@ export type StudioSheetsProps = {
   onAccepting: (v: boolean) => void;
   effects: boolean;
   onEffects: (v: boolean) => void;
+  fxPreset: string;
+  onFxPreset: (value: string) => void;
   saving: boolean;
   resuming: boolean;
   saveProgress: string;
@@ -510,7 +519,7 @@ export function StudioSheets({
   onGuestbook, guestbook, wishMotion, onWishMotion,
   onAccepting,
   effects,
-  onEffects,
+  onEffects, fxPreset, onFxPreset,
   saving,
   resuming,
   saveProgress,
@@ -527,6 +536,7 @@ export function StudioSheets({
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const inPublish = sheet === "publish" && quickFields.size > 0;
   const quick = sheet === "quick" || inPublish;
+  const particle = touchOptions.get(theme);
   const remaining = sheet === "publish" ? missingFields(groom, bride, theme, events).size : 0;
   // Chụp danh sách khi mở để ô đang nhập không biến mất sau ký tự đầu tiên.
   const show = (key: string) => !quick || quickFields.has(key);
@@ -847,7 +857,17 @@ export function StudioSheets({
                 <MusicControls slug={editing} defaultMusic={defaultMusic} tracks={tracks} music={music} start={musicStart} options={musicOptions}
                   select={onMusic} setStart={onMusicStart} update={onMusicOptions} />
               </div>
-              <Toggle title="Hiệu ứng rơi và chạm" note="Tắt nếu muốn thiệp tĩnh hoàn toàn." checked={effects} onChange={onEffects} />
+              <Toggle title="Hiệu ứng rơi và chạm" note="Tắt để giảm chuyển động. Thiệp vẫn giữ cách mở của mẫu." checked={effects} onChange={onEffects} />
+              {effects && particle && (
+                <div className="space-y-2">
+                  <p className={studioLabel}>Khi chạm vào thiệp</p>
+                  <Select ariaLabel="Khi chạm vào thiệp" size="sm" value={fxPreset} onChange={onFxPreset}>
+                    <option value="auto">Hạt tròn theo mẫu</option>
+                    <option value={particle[0]}>{particle[1]}</option>
+                    {fxPreset !== "auto" && fxPreset !== particle[0] && <option value={fxPreset}>Hiệu ứng đã lưu</option>}
+                  </Select>
+                </div>
+              )}
             </div>
           )}
 

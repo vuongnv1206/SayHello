@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Studio cập nhật ngay hiệu ứng chạm trên toàn thiệp. `tests/studio-touch.spec.mjs` kiểm tra hình hạt, tắt, hoàn tác, tải lại nháp và giảm chuyển động trên Chromium 320/390/1440 px.
+
 - [3.3](STUDIO.md) · Khôi phục phần thiệp và bên A/B khi quay lại so sánh mẫu từ Studio. Đã thử Quay lại, đóng hộp và tải lại trên Chromium 320, 390 và 1440 px.
 
 - [3.3](STUDIO.md) · Giữ vị trí đọc từ khung so sánh và thử ảnh khi chuyển sang Studio. Đã thử cuộn riêng trong album, chọn biến thể và thử ảnh cá nhân trên Chromium.

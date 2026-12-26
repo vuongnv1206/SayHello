@@ -476,6 +476,8 @@ export function InviteEditor({
         onAccepting={s.setAccepting}
         effects={s.effects}
         onEffects={s.setEffects}
+        fxPreset={s.fxPreset}
+        onFxPreset={s.setFxPreset}
         saving={s.saving}
         resuming={Boolean(s.pendingSlug)}
         saveProgress={s.saveProgress}

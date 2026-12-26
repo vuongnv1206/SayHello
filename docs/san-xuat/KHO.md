@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Chỉ mở bộ chọn hình hạt cho mẫu dùng `touch` ở chế độ `dust`. Mẫu vẽ vòng tròn không dùng đường SVG của hạt. Kiểm tra hình thực tế sau `pointerdown` trong iframe đang hiển thị và kiểm tra riêng khi bật giảm chuyển động vì máy chậm có thể tự chuyển sang `lite`.
+
 - **Khôi phục so sánh.** Ghi phần đang chọn và bên A/B cùng cặp mẫu trong mục lịch sử thư viện. Kiểm tra đủ hai biến thể hợp lệ trước khi mở lại. Khi đã đóng hoặc đang thử ảnh cá nhân, chỉ lưu cặp mẫu để tránh tự hiển thị ảnh minh họa thay cho ảnh khách.
 
 - **Từ so sánh sang Studio.** Lấy trạng thái mở bìa, mã phần và độ lệch của chính khung được chọn tại thời điểm bấm. Dựng lại liên kết từ dữ liệu gốc để tránh dùng lại vị trí cũ sau khi quay về bìa. Kiểm tra bằng cách cuộn riêng một khung trước khi chọn.
