@@ -223,7 +223,7 @@ export function InviteEditor({
                 ? canUndo
                   ? "Chưa lưu thay đổi"
                   : "Chế độ chỉnh sửa"
-                : s.localSave === "saved" ? "Đã lưu trên thiết bị" : ""}
+                : s.localSave === "saving" ? "Đang lưu…" : s.localSave === "saved" ? "Đã lưu trên thiết bị" : ""}
           </span>
           <button
             type="button"
@@ -255,6 +255,7 @@ export function InviteEditor({
       {s.localSave === "failed" && (
         <p role="alert" className="px-3 py-2 text-center text-[13px]">
           Chưa lưu được nháp. Kiểm tra dung lượng và quyền lưu của trình duyệt trước khi thoát.
+          <button type="button" onClick={s.retryLocalSave} className="ml-2 min-h-10 cursor-pointer underline underline-offset-4">Thử lưu lại</button>
         </p>
       )}
 
@@ -262,6 +263,8 @@ export function InviteEditor({
       {currentTheme && (
         <StudioCanvas
           payload={s.previewPayload}
+          placements={s.placements}
+          setPlacements={s.setPlacements}
           starting={showStart}
           missingCount={missing.size}
           onQuickEdit={() => {
@@ -318,6 +321,8 @@ export function InviteEditor({
               bumpStructure();
             }}
             onSelectPalette={s.setPalette}
+            onResetDesign={s.resetDesign}
+            canReset={Boolean(s.palette || s.placements?.length || !s.effects || s.fxPreset !== "auto" || s.revealStyle !== "auto")}
           />
           {([["events", "Nội dung"], ["photos", "Ảnh"], ["add", "Thêm"]] as const).map(([key, label]) => (
             <button key={key} type="button" onClick={() => setSheet(key)}
@@ -329,6 +334,8 @@ export function InviteEditor({
       )}
 
       <StudioSheets
+        placements={s.placements}
+        setPlacements={s.setPlacements}
         sheet={sheet}
         quickFields={quickFields}
         onClose={handleCloseSheet}

@@ -14,6 +14,8 @@ Kiểm tra Chromium bằng `tests/studio-quick-edit.spec.mjs` ở 320, 390, 430 
 
 Đã tách dữ liệu minh họa trong Studio khỏi bộ dựng bản phát hành. `tests/studio-full-template.spec.mjs` đối chiếu danh sách phần và nguồn ảnh với 64 bản demo, sau đó thử một vị trí ảnh thật. Kiểm tra này so sánh HTML, chưa đánh giá độ giống về chuyển động hoặc bố cục trên từng thiết bị.
 
+Đợt 2 đang triển khai. Mỗi mẫu nhớ màu, hiệu ứng, vai trò ảnh, vị trí, vùng cắt và trạng thái ghim/ẩn trên cùng kho ảnh nháp. Khôi phục thiết kế gốc giữ nội dung và ảnh, có thể hoàn tác. `tests/studio-design-memory.spec.mjs` thử Hiyori B → Stitch → Hiyori B trên 390 px, thay tên, tải lại, ghim, ẩn, sắp lại, hoàn tác và giả lập hết dung lượng rồi thử lưu lại. Còn kiểm tra đồng bộ với tài khoản, khôi phục sau gián đoạn mạng và các case có bố cục độc lập trong cùng theme.
+
 ### Rà 28 mẫu
 
 **Chờ xem lại về mỹ thuật** · Chủ dự án nêu M14, M21, M22, M08, M09, M10, M06, J02, J03, J04, J07 và đặc biệt M16. Đã chỉnh vòng tiếp theo theo README từng mẫu. Kiểm tra kỹ thuật không thay cho duyệt hình ảnh và chuyển động. Các phần bổ sung sau thẻ Paperless Post và album Việt hóa cần đánh giá riêng.

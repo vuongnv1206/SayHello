@@ -5,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 import type { LivePreviewPayload } from "./live-preview";
-import { listDraftPhotos, upsertDraftPhotoBySlot } from "./photos/draft-photos";
+import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
+import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { compressImage } from "./photos/image-tools";
 import { uploadInvitePhotoForRole } from "./photos/use-photo-upload";
 import {
@@ -43,6 +44,8 @@ type BufferState = {
 };
 
 type StudioCanvasProps = {
+  placements?: PhotoPlacement[];
+  setPlacements: (items: PhotoPlacement[]) => void;
   starting: boolean;
   payload: LivePreviewPayload;
   themeName: string;
@@ -669,7 +672,7 @@ function buildBridgeScript(
       ev.preventDefault(); ev.stopPropagation();
       var pk = assignPhotoKey(el);
       var role = detectPhotoRole(el);
-      post({ type: "sh-studio:photo-pick", photoKey: pk, role: role });
+      post({ type: "sh-studio:photo-pick", photoKey: pk, role: role, source: el.currentSrc || el.src });
       return;
     }
     // Bảo vệ các cụm tên đầy đủ (.ho-ten, .bf-intro, #loi-moi) qua ngăn lịch lễ / thông tin thêm
@@ -933,6 +936,8 @@ html.sh-open:not(.sh-readonly) :is(.st-date,.bf-date.is-main,.bf-ev-time,.bf-ev-
 }
 
 export function StudioCanvas({
+  placements,
+  setPlacements,
   starting,
   payload,
   themeName,
@@ -979,7 +984,7 @@ export function StudioCanvas({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const inlineContainerRef = useRef<HTMLDivElement>(null);
   const inlineFieldRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
-  const pendingPhotoInfoRef = useRef<{ photoKey: string; role: PhotoRole } | null>(null);
+  const pendingPhotoInfoRef = useRef<{ photoKey: string; role: PhotoRole; photoId?: string } | null>(null);
   const activeSlotRef = useRef<0 | 1>(0);
   const lastThemeRef = useRef(payload.theme);
   const initialPaletteRef = useRef(payload.palette);
@@ -999,6 +1004,7 @@ export function StudioCanvas({
   const photoUrlsByKeyRef = useRef<Map<string, string>>(new Map());
   const allObjectUrlsRef = useRef<Set<string>>(new Set());
   const draftBatchUrlsRef = useRef<[string[], string[]]>([[], []]);
+  const draftIdsRef = useRef<[string[], string[]]>([[], []]);
 
   const syncFontLinks = useCallback((urls: unknown, fontFaces?: unknown) => {
     if (typeof document === "undefined") return;
@@ -1183,14 +1189,15 @@ export function StudioCanvas({
 
       try {
         setError("");
-        const photos = p.photoSlug ? [] : await listDraftPhotos();
+        const library = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(), placements);
+        const photos = library.filter(photo => !photo.hidden);
         if (options?.signal?.aborted) return;
         const draftRoles = photos.map(({ role }) => role ? role[0] : "a").join("");
         const draftFocus = photos.map(({ focus }) => focus === 20 ? "t" : focus === 80 ? "b" : "c").join("");
         const res = await fetch("/api/xem-thu/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...p, studio: true, draftRoles, draftFocus }),
+          body: JSON.stringify({ ...p, studio: true, draftRoles, draftFocus, hasDraftPhotos: library.length > 0 }),
           signal: options?.signal,
         });
         if (!res.ok) throw new Error("Chưa dựng được bản xem trước");
@@ -1203,6 +1210,7 @@ export function StudioCanvas({
         }
         urls.forEach(url => allObjectUrlsRef.current.add(url));
         draftBatchUrlsRef.current[targetSlot] = urls;
+        draftIdsRef.current[targetSlot] = photos.map(photo => photo.id);
         const rawHtml = html.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g,
           (path, index) => urls[Number(index)] || path);
         lastThemeRef.current = p.theme;
@@ -1257,7 +1265,7 @@ export function StudioCanvas({
         setError("Chưa tải được mẫu thiệp. Kiểm tra kết nối rồi thử lại.");
       }
     },
-    [readCurrentState]
+    [readCurrentState, placements]
   );
 
   // Dựng lần đầu & khi cấu trúc thay đổi (double-buffer swap không nháy)
@@ -1486,6 +1494,7 @@ export function StudioCanvas({
             ? (m.role as PhotoRole)
             : "";
         pendingPhotoInfoRef.current = {
+          photoId: draftIdsRef.current[slot][draftBatchUrlsRef.current[slot].indexOf(m.source)],
           photoKey: typeof m.photoKey === "string" && m.photoKey ? m.photoKey : "__fallback__",
           role,
         };
@@ -1704,13 +1713,46 @@ export function StudioCanvas({
   }, [inline?.nodeId, inline?.value, inline?.rect.width, inline?.rect.height, useTextarea, zoomFixScale, isCommitting]);
 
   async function handlePickedFile(file: File | undefined) {
-    if (!file || !file.type.startsWith("image/")) return;
-    setPhotoBanner(null);
-    const compressed = await compressImage(file);
     const pending = pendingPhotoInfoRef.current;
     pendingPhotoInfoRef.current = null;
+    if (!file || !file.type.startsWith("image/")) return;
+    setPhotoBanner(null);
+    const curPayload = payloadRef.current;
+    const compressed = await compressImage(file);
     const pk = pending?.photoKey || "__fallback__";
     const role: PhotoRole = pending ? pending.role : "hero";
+
+    if (!curPayload.photoSlug) {
+      try {
+        const records = await listDraftPhotos();
+        const photos = arrangeDraftPhotos(records, placements);
+        const index = photos.findIndex(photo => photo.id === pending?.photoId);
+        const id = crypto.randomUUID();
+        // DOM keys restart at p1 on every render. Never use them to overwrite a stored file.
+        await putDraftPhoto({
+          id, name: compressed.name, role: "", focus: 50,
+          order: (records.at(-1)?.order ?? -1) + 1, createdAt: Date.now(), blob: compressed,
+        });
+        if (payloadRef.current.theme === curPayload.theme) {
+          const next: PhotoPlacement[] = photos.map(photo => ({
+            ...photo, role: role && photo.role === role ? "" : photo.role,
+          }));
+          const previous = photos[index];
+          const replacement: PhotoPlacement = {
+            id, role: role || previous?.role || "", focus: 50, pinned: previous?.pinned,
+          };
+          if (previous) {
+            next[index] = replacement;
+            next.push({ id: previous.id, focus: previous.focus, role: "", hidden: true });
+          } else next.push(replacement);
+          setPlacements(next);
+        }
+        onPhotosUpdated?.();
+      } catch {
+        setPhotoBanner({ text: "Chưa lưu được ảnh. Hãy kiểm tra bộ nhớ và thử lại." });
+      }
+      return;
+    }
 
     const prevUrl = photoUrlsByKeyRef.current.get(pk);
     if (prevUrl) {
@@ -1724,20 +1766,6 @@ export function StudioCanvas({
       { type: "sh-studio:set-photo", photoKey: pk, url },
       "*"
     );
-
-    const curPayload = payloadRef.current;
-    if (!curPayload.photoSlug) {
-      await upsertDraftPhotoBySlot(pk, {
-        name: compressed.name,
-        role,
-        focus: 50,
-        order: 0,
-        createdAt: Date.now(),
-        blob: compressed,
-      }).catch(() => {});
-      onPhotosUpdated?.();
-      return;
-    }
 
     const res = await uploadInvitePhotoForRole({
       slug: curPayload.photoSlug,

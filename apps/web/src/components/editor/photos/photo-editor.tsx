@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { arrangeDraftPhotos, rotateUnpinned, type PhotoPlacement } from "../draft-history";
 import { subCard } from "@/components/ui/couple-styles";
 import { Select } from "@/components/ui/form-controls";
 import { AlbumManager } from "./album-manager";
 import {
   deleteDraftPhoto,
   listDraftPhotos,
-  patchDraftPhoto,
   putDraftPhoto,
   type DraftPhotoItem,
 } from "./draft-photos";
@@ -24,16 +24,21 @@ const slots = [
 
 const FOCUS_LABELS: Record<20 | 50 | 80, string> = { 20: "Trên", 50: "Giữa", 80: "Dưới" };
 
-function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
-  const [items, setItems] = useState<DraftPhotoItem[]>([]);
+type PlacementProps = { placements?: PhotoPlacement[]; setPlacements: (items: PhotoPlacement[]) => void };
+
+function DraftPhotoUploader({ onChange, placements, setPlacements }: PlacementProps & { onChange: () => void }) {
+  const [library, setItems] = useState<(DraftPhotoItem & PhotoPlacement)[]>([]);
+  const items = arrangeDraftPhotos(library, placements);
+  const addedUrls = useRef(new Set<string>());
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
+    const added = addedUrls.current;
     const urls: string[] = [];
-    listDraftPhotos().then((records) => {
+    listDraftPhotos(true).then((records) => {
       if (!active) return;
       const mapped = records.map((r) => {
         const url = URL.createObjectURL(r.blob);
@@ -41,10 +46,14 @@ function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
         return { id: r.id, name: r.name, role: r.role, focus: r.focus, order: r.order, createdAt: r.createdAt, url, size: r.blob.size };
       });
       setItems(mapped);
+    }).catch(() => {
+      if (active) setError("Chưa đọc được ảnh nháp. Kiểm tra quyền lưu trên trình duyệt.");
     });
     return () => {
       active = false;
       urls.forEach((u) => URL.revokeObjectURL(u));
+      added.forEach((url) => URL.revokeObjectURL(url));
+      added.clear();
     };
   }, []);
 
@@ -62,44 +71,36 @@ function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
         }
         const id = `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         const createdAt = Date.now();
-        const order = items.length + added.length;
+        const order = library.reduce((max, photo) => Math.max(max, photo.order), -1) + 1 + added.length;
         const role: DraftPhotoItem["role"] = order === 0 ? "hero" : "";
         const rec = { id, name: compressed.name, role, focus: 50 as const, order, createdAt, blob: compressed };
         await putDraftPhoto(rec);
-        added.push({ id, name: rec.name, role, focus: 50, order, createdAt, url: URL.createObjectURL(compressed), size: compressed.size });
-      }
-      if (added.length) {
-        setItems((prev) => [...prev, ...added]);
-        onChange();
+        const url = URL.createObjectURL(compressed);
+        addedUrls.current.add(url);
+        added.push({ id, name: rec.name, role, focus: 50, order, createdAt, url, size: compressed.size });
       }
     } catch {
       setError("Chưa lưu tạm được ảnh trên trình duyệt này.");
     } finally {
+      if (added.length) {
+        setItems((prev) => [...prev, ...added]);
+        onChange();
+      }
       setStatus("");
     }
   }
 
-  async function setRole(id: string, role: DraftPhotoItem["role"]) {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, role } : role && it.role === role ? { ...it, role: "" } : it)));
-    if (role) {
-      for (const it of items) {
-        if (it.id !== id && it.role === role) await patchDraftPhoto(it.id, { role: "" }).catch(() => {});
-      }
-    }
-    await patchDraftPhoto(id, { role }).catch(() => {});
-    onChange();
-  }
-
-  async function setFocus(id: string, focus: 20 | 50 | 80) {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, focus } : it)));
-    await patchDraftPhoto(id, { focus }).catch(() => {});
-    onChange();
+  function changePlacement(id: string, patch: Partial<PhotoPlacement>) {
+    setPlacements(items.map(it => it.id === id ? { ...it, ...patch }
+      : patch.role && it.role === patch.role ? { ...it, role: "" } : it));
   }
 
   async function remove(item: DraftPhotoItem) {
+    try { await deleteDraftPhoto(item.id); }
+    catch { setError("Chưa xoá được ảnh. Vui lòng thử lại."); return; }
     URL.revokeObjectURL(item.url);
     setItems((prev) => prev.filter((it) => it.id !== item.id));
-    await deleteDraftPhoto(item.id).catch(() => {});
+    addedUrls.current.delete(item.url);
     onChange();
   }
 
@@ -134,6 +135,10 @@ function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
 
       {error && <p role="alert" className="mt-2.5 text-[13px] text-danger">{error}</p>}
 
+      {items.filter(item => !item.pinned && !item.hidden).length > 1 && (
+        <button type="button" className="mt-3 min-h-11 cursor-pointer text-[14px] underline underline-offset-4"
+          onClick={() => setPlacements(rotateUnpinned(items))}>Thử cách sắp ảnh khác</button>
+      )}
       {items.length > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {items.map((item, idx) => (
@@ -144,32 +149,44 @@ function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
                   const nextFocus: 20 | 50 | 80 = relY < 0.34 ? 20 : relY > 0.66 ? 80 : 50;
-                  void setFocus(item.id, nextFocus);
+                  changePlacement(item.id, { focus: nextFocus });
                 }}
                 className="relative aspect-[4/5] cursor-crosshair overflow-hidden bg-subtle"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- blob preview cục bộ */}
                 <img src={item.url} alt={`Ảnh nháp ${idx + 1}`} className="h-full w-full object-cover" style={{ objectPosition: `50% ${item.focus}%` }} />
-                <span className="absolute left-2 top-2 rounded-[4px] bg-black/65 px-2 py-0.5 text-[11.5px] font-medium text-white">
+                <span className="absolute left-2 top-2 rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white">
                   #{idx + 1} · {FOCUS_LABELS[item.focus]}
                 </span>
                 <button
                   type="button"
                   aria-label={`Xoá ảnh nháp ${idx + 1}`}
                   onClick={(e) => { e.stopPropagation(); void remove(item); }}
-                  className="absolute right-2 top-2 cursor-pointer rounded-[4px] bg-black/65 px-2 py-0.5 text-[11.5px] font-medium text-white hover:bg-danger"
+                  className="absolute right-2 top-2 cursor-pointer rounded-[4px] bg-black/65 px-2 py-0.5 text-[13px] font-medium text-white hover:bg-danger"
                 >
                   Xoá
                 </button>
               </div>
               <div className="p-2">
-                <Select size="xs" ariaLabel={`Vai trò ảnh ${idx + 1}`} value={item.role} onChange={(next) => void setRole(item.id, next as DraftPhotoItem["role"])}>
+                <button type="button" aria-label={`${item.hidden ? "Hiện" : "Ẩn"} ảnh ${idx + 1}`}
+                  className="min-h-10 w-full cursor-pointer text-[13px] underline underline-offset-4"
+                  onClick={() => changePlacement(item.id, { hidden: !item.hidden })}>
+                  {item.hidden ? "Hiện lại trên thiệp" : "Ẩn trên mẫu này"}
+                </button>
+                {!item.hidden && <>
+                <button type="button" aria-pressed={!!item.pinned} aria-label={`Ghim ảnh ${idx + 1}`}
+                  className="mb-1 min-h-10 w-full cursor-pointer rounded-lg text-[13px] aria-pressed:bg-[var(--studio-hover)]"
+                  onClick={() => changePlacement(item.id, { pinned: !item.pinned })}>
+                  {item.pinned ? "Đã ghim" : "Ghim vị trí"}
+                </button>
+                <Select size="xs" ariaLabel={`Vai trò ảnh ${idx + 1}`} value={item.role} onChange={(next) => changePlacement(item.id, { role: next as DraftPhotoItem["role"] })}>
                   <option value="">Trong album</option>
                   <option value="hero">Ảnh đôi chính</option>
                   <option value="bride">Cô dâu</option>
                   <option value="groom">Chú rể</option>
                   <option value="thanks">Ảnh kết</option>
                 </Select>
+                </>}
               </div>
             </div>
           ))}
@@ -180,6 +197,7 @@ function DraftPhotoUploader({ onChange }: { onChange: () => void }) {
 }
 
 export function PhotoEditor({
+  placements, setPlacements,
   flush,
   slug,
   onChange,
@@ -189,6 +207,8 @@ export function PhotoEditor({
   palette,
   restorePalette,
 }: {
+  placements?: PhotoPlacement[];
+  setPlacements: (items: PhotoPlacement[]) => void;
   flush: { current: null | (() => Promise<void>) };
   theme: string;
   palette: string;
@@ -202,7 +222,7 @@ export function PhotoEditor({
   const uploadState = usePhotoUpload({ flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
 
   if (!slug) {
-    return <DraftPhotoUploader onChange={onChange} />;
+    return <DraftPhotoUploader onChange={onChange} placements={placements} setPlacements={setPlacements} />;
   }
 
   const renderSlots = (list: string[][]) =>

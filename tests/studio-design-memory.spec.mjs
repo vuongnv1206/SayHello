@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const origin = process.env.WEB_URL || "http://localhost:3000";
+  const button = name => page.getByRole("button", { name, exact: true });
+  const draft = () => page.evaluate(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+  const choose = async id => {
+    await button("Thiết kế").click();
+    await page.getByPlaceholder("Tìm mẫu thiệp...").fill(id);
+    await page.locator('[role=dialog] button:has(img)').first().click();
+    await page.waitForFunction(id => JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.theme === id, id);
+  };
+  await page.goto(origin + "/tao-thiep/?mau=hiyori-b&chu=An&dau=Mai", { waitUntil: "domcontentloaded" });
+  await button("Thiết kế").click();
+  await button("Xanh xô thơm").click();
+  await page.keyboard.press("Escape");
+  await button("Ảnh").click();
+  const bytes = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    return canvas.toDataURL().split(",")[1];
+  });
+  await page.getByLabel("Tải ảnh cưới nháp").setInputFiles([1,2,3].map(i => ({
+    name: i + ".png", mimeType: "image/png", buffer: Buffer.from(bytes, "base64"),
+  })));
+  await button("Ghim ảnh 2").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep"))?.placements?.[1]?.pinned);
+  const initial = (await draft()).placements;
+  await button("Thử cách sắp ảnh khác").click();
+  await button("Ẩn ảnh 1").click();
+  await button("Hiện ảnh 1").waitFor();
+  await button("Đóng").click();
+  await choose("stitch");
+  assert.equal((await draft()).palette, "");
+  await button("Nội dung").click();
+  await page.getByLabel("Chú rể", { exact: true }).fill("Quang");
+  await button("Đóng").click();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await choose("hiyori-b");
+  const restored = await draft();
+  assert.equal(restored.groom, "Quang");
+  assert.equal(restored.palette, "sage");
+  assert.deepEqual(restored.placements, [{ ...initial[2], hidden: true }, initial[1], initial[0]]);
+  await button("Thiết kế").click();
+  await page.getByText("Khôi phục thiết kế gốc", { exact: false }).click();
+  await page.waitForFunction(() => !JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette);
+  assert.equal((await draft()).groom, "Quang");
+  await button("Quay lại bước trước").click();
+  await button("Ảnh").click();
+  await button("Ghim ảnh 3").waitFor();
+  await button("Hiện ảnh 1").waitFor();
+  assert.equal(await button("Ghim ảnh 2").getAttribute("aria-pressed"), "true");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).palette === "sage");
+  console.log("PASS Studio theme memory, pins, reset, undo, rapid reload");
+  await button("Đóng").click();
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === "sayhello:nhap-thiep") throw new DOMException("Storage full", "QuotaExceededError");
+      write.call(this, key, value);
+    };
+    window.restoreWrite = () => { Storage.prototype.setItem = write; };
+  });
+  await button("Nội dung").click();
+  await page.getByLabel("Chú rể", { exact: true }).fill("Huy");
+  await button("Đóng").click();
+  await button("Thử lưu lại").waitFor();
+  assert.equal((await draft()).groom, "Quang");
+  await page.evaluate(() => window.restoreWrite());
+  await button("Thử lưu lại").click();
+  assert.equal((await draft()).groom, "Huy");
+  console.log("PASS quota failure preserves previous draft and retries user edits");
+} finally {
+  await browser.close();
+}

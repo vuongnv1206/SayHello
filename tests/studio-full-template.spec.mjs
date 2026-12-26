@@ -8,12 +8,12 @@ assert.ok(ids.length > 0);
 const failures = [];
 for (const theme of ids) {
   const demo = await fetch(origin + "/demo/" + theme + "/");
-  const preview = draftRoles => fetch(origin + "/api/xem-thu/", {
+  const preview = (draftRoles, hasDraftPhotos = false) => fetch(origin + "/api/xem-thu/", {
     method: "POST", headers: { Origin: origin, "Content-Type": "application/json" },
-    body: JSON.stringify({ theme, studio: true, groom: "Minh Tân", events: [{}], draftRoles }),
+    body: JSON.stringify({ theme, studio: true, groom: "Minh Tân", events: [{}], draftRoles, hasDraftPhotos }),
   });
-  const [editor, personal] = await Promise.all([preview(""), preview("h")]);
-  assert.ok(demo.ok && editor.ok && personal.ok, theme);
+  const [editor, personal, hidden] = await Promise.all([preview(""), preview("h", true), preview("", true)]);
+  assert.ok(demo.ok && editor.ok && personal.ok && hidden.ok, theme);
   const inspect = html => ({
     scenes: [...html.matchAll(/\bdata-scene="([^"]+)"/g)].map(m => m[1]),
     // The couple order can swap portraits. QR notes include personalized names.
@@ -23,6 +23,9 @@ for (const theme of ids) {
   const expected = inspect(await demo.text());
   const actual = inspect(await editor.text());
   const uploaded = inspect(await personal.text());
+  const empty = inspect(await hidden.text());
+  assert.deepEqual(empty.images.filter(src => !src.startsWith("https://img.vietqr.io/") &&
+    (expected.images.includes(src) || src.includes("/anh/draft-"))), [], theme + " shows photos after hiding all");
   assert.ok(uploaded.images.some(src => src.includes("/anh/draft-0/")), theme + " missing uploaded photo");
   assert.deepEqual(uploaded.images.filter(src => !src.startsWith("https://img.vietqr.io/") &&
     expected.images.includes(src)), [], theme + " still shows demo photos");

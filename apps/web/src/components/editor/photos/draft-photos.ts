@@ -1,3 +1,5 @@
+import { arrangeDraftPhotos, type PhotoPlacement } from "../draft-history";
+
 // Lưu ảnh nháp phía trình duyệt (IndexedDB) khi chưa tạo slug trên máy chủ.
 export type DraftPhotoMeta = {
   id: string;
@@ -39,7 +41,7 @@ function txDone(tx: IDBTransaction): Promise<void> {
   });
 }
 
-export async function listDraftPhotos(): Promise<DraftPhotoRecord[]> {
+export async function listDraftPhotos(requireAccess = false): Promise<DraftPhotoRecord[]> {
   try {
     const db = await openDb();
     const tx = db.transaction(STORE_NAME, "readonly");
@@ -52,6 +54,7 @@ export async function listDraftPhotos(): Promise<DraftPhotoRecord[]> {
     db.close();
     return items.sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
   } catch {
+    if (requireAccess) throw new Error("Chưa đọc được ảnh nháp. Kiểm tra quyền lưu trên trình duyệt.");
     return [];
   }
 }
@@ -60,72 +63,6 @@ export async function putDraftPhoto(record: DraftPhotoRecord): Promise<void> {
   const db = await openDb();
   const tx = db.transaction(STORE_NAME, "readwrite");
   tx.objectStore(STORE_NAME).put(record);
-  await txDone(tx);
-  db.close();
-}
-
-export async function upsertDraftPhotoBySlot(
-  slotKey: string,
-  record: Omit<DraftPhotoRecord, "id" | "slotKey"> & { id?: string }
-): Promise<DraftPhotoRecord[]> {
-  const db = await openDb();
-  const tx = db.transaction(STORE_NAME, "readwrite");
-  const store = tx.objectStore(STORE_NAME);
-  const existingList = await new Promise<DraftPhotoRecord[]>((resolve, reject) => {
-    const req = store.getAll();
-    req.onsuccess = () => resolve((req.result as DraftPhotoRecord[]) || []);
-    req.onerror = () => reject(req.error);
-  });
-
-  const sorted = [...existingList].sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
-  const existing = sorted.find((r) => r.slotKey === slotKey);
-  const targetId =
-    existing?.id || record.id || `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const nextRole = record.role || existing?.role || "";
-
-  const updatedList: DraftPhotoRecord[] = [];
-  for (const item of sorted) {
-    if (item.id === targetId) continue;
-    if (nextRole && item.role === nextRole) {
-      const cleared: DraftPhotoRecord = { ...item, role: "" };
-      store.put(cleared);
-      updatedList.push(cleared);
-    } else {
-      updatedList.push(item);
-    }
-  }
-
-  const nextOrder = existing
-    ? existing.order
-    : sorted.length > 0
-      ? Math.max(...sorted.map((x) => x.order)) + 1
-      : record.order;
-
-  const nextRecord: DraftPhotoRecord = {
-    ...record,
-    id: targetId,
-    slotKey,
-    role: nextRole,
-    order: nextOrder,
-  };
-  store.put(nextRecord);
-  updatedList.push(nextRecord);
-
-  await txDone(tx);
-  db.close();
-  return updatedList.sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
-}
-
-export async function patchDraftPhoto(id: string, patch: Partial<DraftPhotoMeta>): Promise<void> {
-  const db = await openDb();
-  const tx = db.transaction(STORE_NAME, "readwrite");
-  const store = tx.objectStore(STORE_NAME);
-  const existing = await new Promise<DraftPhotoRecord | undefined>((resolve, reject) => {
-    const req = store.get(id);
-    req.onsuccess = () => resolve(req.result as DraftPhotoRecord | undefined);
-    req.onerror = () => reject(req.error);
-  });
-  if (existing) store.put({ ...existing, ...patch });
   await txDone(tx);
   db.close();
 }
@@ -151,10 +88,9 @@ export async function clearDraftPhotos(): Promise<void> {
 }
 
 /** Đẩy toàn bộ ảnh nháp trong IndexedDB lên máy chủ sau khi tạo thiệp thành công. */
-export async function flushDraftPhotosToServer(slug: string, theme: string, palette: string): Promise<void> {
-  const records = await listDraftPhotos();
+export async function flushDraftPhotosToServer(slug: string, theme: string, palette: string, placements?: PhotoPlacement[]): Promise<void> {
+  const records = arrangeDraftPhotos(await listDraftPhotos(true), placements).filter(record => !record.hidden);
   if (!records.length) return;
-  const idMap = new Map<string, string>();
   const order: string[] = [];
   const roles: Record<string, string> = {};
   const focus: Record<string, number> = {};
@@ -165,22 +101,22 @@ export async function flushDraftPhotosToServer(slug: string, theme: string, pale
       headers: { "Content-Type": rec.blob.type || "image/webp" },
       body: rec.blob,
     });
-    if (!res.ok) continue;
+    if (!res.ok) throw new Error("Thiệp đã được tạo nhưng chưa tải đủ ảnh. Ảnh nháp vẫn còn trên thiết bị.");
     const data = await res.json().catch(() => null);
     const serverId = data?.photo?.id as string | undefined;
-    if (!serverId) continue;
-    idMap.set(rec.id, serverId);
+    if (!serverId) throw new Error("Chưa xác nhận được ảnh đã tải lên. Ảnh nháp vẫn còn trên thiết bị.");
     order.push(serverId);
     focus[serverId] = rec.focus;
     if (rec.role) roles[rec.role] = serverId;
   }
 
   if (order.length) {
-    await fetch(`/api/cua-toi/thiep/${encodeURIComponent(slug)}/anh/`, {
+    const layout = await fetch(`/api/cua-toi/thiep/${encodeURIComponent(slug)}/anh/`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ theme, revision: 0, data: { roles, order, palette, focus } }),
-    }).catch(() => {});
+    });
+    if (!layout.ok) throw new Error("Chưa lưu được bố cục. Ảnh nháp vẫn còn trên thiết bị.");
   }
-  await clearDraftPhotos();
+  for (const record of records) await deleteDraftPhoto(record.id);
 }

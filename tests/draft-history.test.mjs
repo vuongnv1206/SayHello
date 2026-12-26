@@ -6,7 +6,36 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
+  arrangeDraftPhotos, originalDesign, readPlacements, rotateUnpinned, switchDesign,
 } from '../apps/web/src/components/editor/draft-history.ts';
+
+test('switching A → B → A keeps the latest wedding details and each design separately', () => {
+  const a = makeSnapshot({ placements: [{ id: 'x', focus: 80, role: 'hero', pinned: true }] });
+  const b = switchDesign(a, 'stitch');
+  assert.equal(b.palette, '');
+  assert.deepEqual(b.placements, []);
+  const edited = { ...b, groom: 'An', events: [{ title: 'Tiệc', date: '2030-10-10T11:30' }], palette: 'blue' };
+  const back = switchDesign(edited, a.theme);
+  assert.equal(back.palette, 'crimson');
+  assert.deepEqual(back.placements, a.placements);
+  assert.deepEqual(back.events, edited.events);
+  assert.equal(back.groom, 'An');
+  const reset = { ...back, ...originalDesign() };
+  assert.equal(switchDesign(reset, 'stitch').palette, 'blue');
+  assert.deepEqual(reset.events, edited.events);
+  assert.equal(switchDesign(back, back.theme), back);
+});
+
+test('photo order keeps pins and skips missing files without adding image bytes to history', () => {
+  const photos = ['x','y','z'].map(id => ({ id, focus: 50, role: '', blob: new Blob(['abc']) }));
+  const saved = readPlacements(photos.map(p => ({ ...p, pinned: p.id === 'y' })));
+  assert.ok(saved.every(p => !('blob' in p)));
+  const rotated = rotateUnpinned(saved);
+  assert.deepEqual(rotated.map(p => p.id), ['z','y','x']);
+  const arranged = arrangeDraftPhotos(photos.slice(1), rotated);
+  assert.deepEqual(arranged.map(p => p.id), ['z','y']);
+  assert.equal(arranged[0].blob, photos[2].blob);
+});
 
 function makeSnapshot(overrides = {}) {
   return {

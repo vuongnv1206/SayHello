@@ -9,6 +9,8 @@ import {
   popHistory,
   pushHistory,
   snapshotsEqual,
+  switchDesign, originalDesign, readPlacements,
+  type PhotoPlacement, type SavedDesigns,
   type InviteDraftSnapshot,
 } from "./draft-history";
 import type { LivePreviewPayload } from "./live-preview";
@@ -77,6 +79,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [guest, setGuest] = useState("");
   const flushPhotos = useRef<null | (() => Promise<void>)>(null);
   const [palette, setPaletteState] = useState("");
+  const [placements, setPlacementsState] = useState<PhotoPlacement[]>();
+  const [savedDesigns, setSavedDesigns] = useState<SavedDesigns>();
   const [groom, setGroomState] = useState("");
   const [bride, setBrideState] = useState("");
   const [groomFull, setGroomFullState] = useState("");
@@ -108,7 +112,10 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [saving, setSaving] = useState(false);
   const [clonedFrom, setClonedFrom] = useState("");
   const [draftRestored, setDraftRestored] = useState(false);
-  const [localSave, setLocalSave] = useState<"idle" | "saved" | "failed">("idle");
+  const [localSave, setLocalSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  const flushPending = useRef<() => void>(() => {});
+  const hasWrittenDraft = useRef(false);
+  useEffect(() => () => flushPending.current(), []);
   const stopLocalSave = useRef<() => void>(() => {});
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
@@ -132,6 +139,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const applySnapshotToState = useCallback((next: InviteDraftSnapshot) => {
     setThemeState(next.theme);
     setPaletteState(next.palette);
+    setPlacementsState(next.placements);
+    setSavedDesigns(next.savedDesigns);
     setGroomState(next.groom);
     setBrideState(next.bride);
     setGroomFullState(next.groomFull);
@@ -307,6 +316,19 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
             // eslint-disable-next-line react-hooks/set-state-in-effect -- restore browser draft after hydration
             setHasPresetTheme(true);
             if (choice.topics.some((v) => v.id === d.palette)) next.palette = d.palette;
+            next.placements = readPlacements(d.placements);
+            next.savedDesigns = {};
+            for (const other of catalog) {
+              const design = d.savedDesigns?.[other.id];
+              if (other.id === choice.id || !design || typeof design !== "object") continue;
+              next.savedDesigns[other.id] = {
+                palette: other.topics.some(t => t.id === design.palette) ? design.palette : "",
+                effects: design.effects !== false,
+                fxPreset: typeof design.fxPreset === "string" ? design.fxPreset : "auto",
+                revealStyle: typeof design.revealStyle === "string" ? design.revealStyle : "auto",
+                placements: readPlacements(design.placements),
+              };
+            }
           }
           if (typeof d.groom === "string") next.groom = d.groom;
           if (typeof d.bride === "string") next.bride = d.bride;
@@ -340,8 +362,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     if (handoff) {
       const matched = typeof handoff.mau === "string" && handoff.mau ? choiceForDraft(catalog, handoff.mau) : undefined;
       if (matched) {
-        if (matched.id !== next.theme) next.palette = "";
-        next.theme = matched.id;
+        Object.assign(next, switchDesign(next, matched.id));
         setHasPresetTheme(true);
         if (handoff.palette && matched.topics.some((v) => v.id === handoff.palette)) next.palette = handoff.palette;
       }
@@ -367,15 +388,21 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setReady(true);
   }, [catalog, initialThemeId, applySnapshotToState, clearBurst]);
 
+  const localDraft = useMemo(() => ({ savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }), [savedDesigns, placements, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+
   useEffect(() => {
     if (!ready || editing || clonedFrom) return;
     const hasInput = Boolean((hasEditorialFields(theme) && (vows.paperInvite || vows.contacts || vows.stays || vows.travel || vows.tips || vows.program || vows.deadline || vows.story.length || vows.privateNote || vows.dressCode || vows.dressColors.length)) || groom.trim() || bride.trim() || city.trim() || events.some((e) => e.title || e.date || e.venue));
-    if (!hasInput) return;
+    if (!hasInput && !draftRestored && !hasPresetTheme && !palette && !placements?.length && !savedDesigns &&
+      !hasWrittenDraft.current && !canUndo && !photoRevision) return;
     let pending = true;
+    const indicator = window.setTimeout(() => setLocalSave("saving"), 0);
     function save() {
       if (!pending) return;
+      clearTimeout(indicator);
       try {
-        window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }));
+        window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
+        hasWrittenDraft.current = true;
         pending = false;
         setLocalSave("saved");
       } catch {
@@ -384,6 +411,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       }
       // Consume once, only after the local draft is durable. Reload must keep later edits.
       try { window.sessionStorage.removeItem(HANDOFF_STORAGE_KEY); } catch { /* storage disabled */ }
+      if (!window.location.pathname.startsWith("/tao-thiep")) return;
       const url = new URL(window.location.href);
       for (const key of ["mau", "mau-sac", "chu", "dau", "ngay", "guest", "k", "mo"]) url.searchParams.delete(key);
       if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
@@ -396,20 +424,26 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     document.addEventListener("visibilitychange", onHide);
     const stop = () => {
       window.clearTimeout(timer);
+      window.clearTimeout(indicator);
       window.removeEventListener("pagehide", save);
       document.removeEventListener("visibilitychange", onHide);
     };
-    stopLocalSave.current = stop;
+    flushPending.current = save;
+    stopLocalSave.current = () => { pending = false; stop(); };
     return stop;
-  }, [ready, editing, clonedFrom, theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest]);
+  }, [ready, editing, clonedFrom, localDraft, draftRestored, hasPresetTheme, theme, vows, groom, bride, city, events, palette, placements, savedDesigns, canUndo, photoRevision]);
 
   const selectTheme = useCallback(
-    (id: string) => commitSnapshot((cur) => ({ ...cur, theme: id, palette: "" }), { kind: "discrete" }),
+    (id: string) => commitSnapshot((cur) => switchDesign(cur, id), { kind: "discrete" }),
     [commitSnapshot]
   );
 
-  const setTheme = useCallback(
-    (id: string) => commitSnapshot((cur) => ({ ...cur, theme: id }), { kind: "discrete" }),
+  const resetDesign = useCallback(
+    () => commitSnapshot((cur) => ({ ...cur, ...originalDesign() }), { kind: "discrete" }),
+    [commitSnapshot]
+  );
+  const setPlacements = useCallback(
+    (items: PhotoPlacement[]) => commitSnapshot((cur) => ({ ...cur, placements: readPlacements(items) }), { kind: "discrete" }),
     [commitSnapshot]
   );
 
@@ -742,7 +776,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       });
       if (response.status === 401) {
         try {
-          window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ theme, palette, groom, bride, groomFull, brideFull, order, families, voice, music, musicStart, effects, fxPreset, revealStyle, letter, chapters, vows, rsvpLead, thanks, city, events, main, accounts, guest }));
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify(localDraft));
           window.sessionStorage.setItem(HANDOFF_STORAGE_KEY, JSON.stringify({ mau: theme, palette, chu: groom.trim(), dau: bride.trim(), ngay: events[main]?.date?.slice(0, 10) || "", guest: guest.trim() }));
         } catch { /* ignore */ }
         setNeedsAuthToSave(true);
@@ -752,7 +786,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Chưa lưu được, bạn thử lại");
       if (!editing && typeof data.slug === "string" && data.slug) {
-        await flushDraftPhotosToServer(data.slug, theme, palette).catch(() => {});
+        await flushDraftPhotosToServer(data.slug, theme, palette, placements);
       }
       stopLocalSave.current();
       try {
@@ -767,7 +801,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   }
 
   return {
-    editing, themes, ready, theme, setTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    editing, themes, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    placements, setPlacements, resetDesign,
     flushPhotos, bumpPhotos: () => setPhotoRevision((v) => v + 1),
     groom, setGroom, bride, setBride, commitCouple, groomFull, setGroomFull, brideFull, setBrideFull, order, setOrder,
     families, hasFamilies, patchFamily, voice, setVoice, music, setMusic, musicStart, setMusicStart,
@@ -776,7 +811,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     events, setEvents, addEvent, removeEvent, main, setMain, setMainEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     address, setSlug, published, setPublished, accepting, setAccepting,
-    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave,
+    error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, retryLocalSave: () => flushPending.current(),
     canUndo, undo, canRedo, redo, previewPayload, submit,
   };
 }

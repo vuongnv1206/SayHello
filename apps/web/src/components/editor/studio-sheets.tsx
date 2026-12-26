@@ -14,12 +14,14 @@ import {
 import { PhotoEditor } from "./photos/photo-editor";
 import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
+import type { PhotoPlacement } from "./draft-history";
 
 const studioInput =
   "h-10 w-full rounded-[8px] border border-[var(--studio-line)] bg-[var(--studio-input)] px-3 text-[16px] sm:text-[14px] text-[var(--studio-ink)] placeholder:text-[var(--studio-muted)] outline-none transition-colors hover:border-[var(--studio-line-strong)] focus:border-[var(--studio-ink)]";
 const studioLabel = "mb-1.5 block text-[13px] font-medium text-[var(--studio-muted)]";
 
 export function TemplatePickerPopover({
+  onResetDesign, canReset,
   themes,
   currentTheme,
   palette,
@@ -30,6 +32,8 @@ export function TemplatePickerPopover({
   currentTheme?: ThemeChoice;
   palette: string;
   onSelectTheme: (id: string) => void;
+  onResetDesign: () => void;
+  canReset: boolean;
   onSelectPalette: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -73,6 +77,13 @@ export function TemplatePickerPopover({
                   Xem mẫu gốc
                 </a>
               </div>
+            )}
+            {canReset && (
+              <button type="button" onClick={() => { onResetDesign(); setOpen(false); }}
+                className="mb-3 w-full cursor-pointer rounded-xl bg-[var(--studio-hover)] p-2 text-left text-[13px]">
+                Khôi phục thiết kế gốc
+                <span className="block text-[var(--studio-muted)]">Giữ thông tin và ảnh của bạn</span>
+              </button>
             )}
             <div className="relative mb-2">
               <input
@@ -220,6 +231,8 @@ function missingEventFields(theme: string, events: EventForm[]) {
 }
 
 export type StudioSheetsProps = {
+  placements?: PhotoPlacement[];
+  setPlacements: (items: PhotoPlacement[]) => void;
   quickFields: ReadonlySet<string>;
   sheet: StudioSheetKey;
   onClose: () => void;
@@ -278,6 +291,7 @@ export type StudioSheetsProps = {
 
 export function StudioSheets({
   quickFields,
+  placements, setPlacements,
   sheet,
   onClose,
   onOpenSheet,
@@ -486,6 +500,8 @@ export function StudioSheets({
 
           {sheet === "photos" && (
             <PhotoEditor
+              placements={placements}
+              setPlacements={setPlacements}
               flush={flushPhotos}
               key={JSON.stringify([editing, theme])}
               theme={theme}

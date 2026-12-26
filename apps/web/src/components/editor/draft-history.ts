@@ -1,7 +1,73 @@
 import type { VowsCopy } from "./sections/vows-fields";
 import type { AccountForm, EventForm, Family } from "./types";
+import type { DraftPhotoMeta } from "./photos/draft-photos";
+
+export type PhotoPlacement = Pick<DraftPhotoMeta, "id" | "role" | "focus"> & { pinned?: boolean; hidden?: boolean };
+export type DraftDesign = {
+  palette: string;
+  effects: boolean;
+  fxPreset: string;
+  revealStyle: string;
+  placements: PhotoPlacement[];
+};
+export type SavedDesigns = Record<string, DraftDesign>;
+
+export function originalDesign(): DraftDesign {
+  return { palette: "", effects: true, fxPreset: "auto", revealStyle: "auto", placements: [] };
+}
+
+// The active design stays at the top level for compatibility with existing drafts.
+export function switchDesign(current: InviteDraftSnapshot, theme: string): InviteDraftSnapshot {
+  if (theme === current.theme) return current;
+  const { palette, effects, fxPreset, revealStyle, placements } = current;
+  const saved = { ...current.savedDesigns };
+  const target = saved[theme] ?? originalDesign();
+  delete saved[theme];
+  saved[current.theme] = { palette, effects, fxPreset, revealStyle, placements: placements ?? [] };
+  return { ...current, ...target, theme, savedDesigns: saved };
+}
+
+export function readPlacements(raw: unknown): PhotoPlacement[] {
+  if (!Array.isArray(raw)) return [];
+  const ids = new Set<string>();
+  const roles = new Set<string>();
+  const result: PhotoPlacement[] = [];
+  for (const item of raw) {
+    if (!item || typeof item.id !== "string" || !item.id || ids.has(item.id)) continue;
+    ids.add(item.id);
+    const role = ["hero", "bride", "groom", "thanks"].includes(item.role) && !roles.has(item.role) ? item.role : "";
+    roles.add(role);
+    result.push({ id: item.id, role, focus: [20, 80].includes(item.focus) ? item.focus : 50, pinned: item.pinned === true, hidden: item.hidden === true });
+  }
+  return result;
+}
+
+export function rotateUnpinned(items: PhotoPlacement[]): PhotoPlacement[] {
+  const movable = items.filter(item => !item.pinned && !item.hidden);
+  let index = 0;
+  return items.map(item => item.pinned || item.hidden ? item : movable[++index % movable.length]);
+}
+
+export function arrangeDraftPhotos<T extends PhotoPlacement>(photos: T[], placements: PhotoPlacement[] = []): (T & PhotoPlacement)[] {
+  const remaining = new Map(photos.map(photo => [photo.id, photo]));
+  const result: T[] = [];
+  const roles = new Set<string>();
+  for (const placement of placements) {
+    const photo = remaining.get(placement.id);
+    if (!photo) continue;
+    result.push({ ...photo, ...placement });
+    roles.add(placement.role);
+    remaining.delete(photo.id);
+  }
+  for (const photo of remaining.values()) {
+    result.push(photo.role && roles.has(photo.role) ? { ...photo, role: "" } : photo);
+  }
+  return result;
+}
 
 export type InviteDraftSnapshot = {
+  savedDesigns?: SavedDesigns;
+  placements?: PhotoPlacement[];
   theme: string;
   palette: string;
   groom: string;
@@ -31,6 +97,9 @@ export type InviteDraftSnapshot = {
 
 export function cloneSnapshot(s: InviteDraftSnapshot): InviteDraftSnapshot {
   return {
+    // Immutable arrays are replaced as a unit, never edited in place.
+    ...(s.savedDesigns && { savedDesigns: s.savedDesigns }),
+    ...(s.placements && { placements: s.placements }),
     theme: s.theme,
     palette: s.palette,
     groom: s.groom,
@@ -154,6 +223,8 @@ function accountsEqual(a: AccountForm[], b: AccountForm[]): boolean {
 
 export function snapshotsEqual(a: InviteDraftSnapshot, b: InviteDraftSnapshot): boolean {
   return (
+    a.savedDesigns === b.savedDesigns &&
+    a.placements === b.placements &&
     a.theme === b.theme &&
     a.palette === b.palette &&
     a.groom === b.groom &&

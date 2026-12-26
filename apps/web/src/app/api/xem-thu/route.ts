@@ -85,10 +85,10 @@ export async function POST(request: Request) {
   // Local files stay on the device. Render the correct number of photo slots
   // before the theme lays out its album, then Studio substitutes object URLs.
   const roles = !raw.photoSlug && typeof raw.draftRoles === "string" ? raw.draftRoles : "";
-  if (roles && /^[ahgbt]+$/.test(roles)) {
+  if (!raw.photoSlug && (raw.hasDraftPhotos === true || roles) && /^[ahgbt]*$/.test(roles)) {
     const album = Array.from(roles, (_, i) => `/api/thiep/xem-thu/anh/draft-${i}/`);
     const role = (key: string) => album[roles.indexOf(key)] || "";
-    const hero = role("h") || album[0];
+    const hero = role("h") || album[0] || "";
     const focus = typeof raw.draftFocus === "string" ? raw.draftFocus : "";
     const images = {
       personal: true, album, hero, couple: hero, preview: hero,
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
   // strict empty-field and photo rules. Never copy examples into the draft.
   if (!raw.photoSlug && raw.studio === true && normalized.ok) {
     const sample = entry.demo as Record<string, unknown>;
-    if (!roles) {
+    if (!roles && !raw.hasDraftPhotos) {
       data.images = sample.images;
       data.slug = sample.slug;
     }
