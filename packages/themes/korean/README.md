@@ -30,6 +30,6 @@ Standard tạm thời. Mã công khai `korean` · [Case 7](https://xitie.co/demo
 
 ### Phần sau bìa
 
-Ở khổ ngang từ 1024 px, mốc chuyện xen trái phải, thư cào nằm ngang, đơn hồi âm và phong bì kết bên phải lời nhắn. Dưới 1024 px đọc theo một cột. Lịch có vệt sáng trỏ ngày cưới, mẫu vải đổi ánh khi cuộn. Lớp sương tự mở một nét trong 1,15 giây khi nhìn thấy nửa khung, dừng khi khách tự cào. Đọc ngay vẫn có sẵn. Nhấn giữ dấu 900 ms, chày chạm sáp sau 270 ms và cánh hoa tỏa ra.
+Ở khổ ngang từ 1024 px, mốc chuyện xen trái phải, thư cào nằm ngang, đơn hồi âm và phong bì kết bên phải lời nhắn. Dưới 1024 px đọc theo một cột. Lịch có vệt sáng trỏ ngày cưới, mẫu vải đổi ánh khi cuộn. Khi nửa khung vào màn hình, sau 500 ms lớp sương tự mở một nét trong 1,15 giây. Nét mẫu và thao tác thật dùng chung năm vệt ngón tay, bề rộng 118 px hoặc 210 px khi khung rộng hơn 700 px. Chạm tay sẽ dừng nét mẫu. Đọc ngay vẫn có sẵn. Phong bì hồi âm của nguồn dùng ảnh chụp cảnh 3D. Bản Việt dựng lại bằng SVG có vân giấy, nếp gấp và bóng lá vì chưa xác minh được quyền phân phối ảnh nguồn. Chỉ dấu sáp bắt thao tác giữ để khách vẫn cuộn được trên giấy. Nhấn giữ dấu 900 ms, chày chạm sáp sau 270 ms và cánh hoa tỏa ra.
 
 Khác biệt còn lại gồm hình chụp, loại chữ Việt, hoa văn, số lễ, số ảnh và biểu mẫu. Trong Studio → Ảnh, nhập “Ghi chú khi giữ ảnh” cho ảnh thuộc album. Bìa và ảnh kết có vai trò riêng. Ghi chú tối đa 160 ký tự theo ID ảnh trong bố cục của M16. Khách nhận thiệp có thể đọc nội dung này. Chuyển động trong chế độ thường có thể được engine giảm tự động trên máy chậm.

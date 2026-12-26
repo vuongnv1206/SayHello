@@ -48,9 +48,7 @@ Thư viện lưu yêu thích theo biến thể, so sánh theo phần và dùng �
 
 ### Rà 28 mẫu
 
-M16 có ghi chú theo ID ảnh từ Studio đến trang khách, dấu sáp WebGL và bản CSS dự phòng. Xem [hồ sơ M16](../packages/themes/korean/README.md). Chưa nghiệm thu trên điện thoại thật.
-
-Đã rà riêng [M16 từ phong bì đến P.S.](../packages/themes/korean/README.md) với case 7. Cập nhật nhịp chuyện, ảnh hiện theo đường cắt, cửa sổ giữ mở, lịch, vải, nét cào, phiếu hồi âm và dấu sáp. Chờ chủ dự án xem lại trên web và điện thoại.
+Đã đối chiếu [M16 từ phong bì đến P.S.](../packages/themes/korean/README.md) với case 7 trên Chromium ở 320, 390 và 1440 px. Đã kiểm tra mở và hủy kéo, ghi chú ảnh, cuộn ngược, lau sương và giữ dấu. Phong bì hồi âm dùng giấy SVG và sáp tương tác riêng. Chưa nghiệm thu trên điện thoại thật. Chờ chủ dự án xem lại trên web và điện thoại.
 
 **Chờ xem lại về mỹ thuật** · Chủ dự án nêu M14, M21, M22, M08, M09, M10, M06, J02, J03, J04, J07 và đặc biệt M16. Đã chỉnh vòng tiếp theo theo README từng mẫu. Kiểm tra kỹ thuật không thay cho duyệt hình ảnh và chuyển động. Các phần bổ sung sau thẻ Paperless Post và album Việt hóa cần đánh giá riêng.
 

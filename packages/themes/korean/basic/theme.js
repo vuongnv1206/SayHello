@@ -406,7 +406,31 @@ function scratch(el,c){
     g.fillRect(0,0,480,680);
     g.fillStyle='#44392d';g.textAlign='center';g.font='22px Georgia';
     g.fillText('Chà nhẹ để đọc thư',240,615);
-    bindScratch(canvas,g,show,{brush:59,coverage:.38});
+    // The guided pass and manual wiping share five overlapping fingertip tracks.
+    let distance=0,nx=0,ny=1;
+    function paintStroke(ctx,from,to,rect){
+      const size=rect.width>700?210:118;
+      if(!from){from=to;distance=0;nx=0;ny=1}
+      const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);
+      const steps=Math.max(1,Math.ceil(len*14/size));
+      ctx.globalCompositeOperation='destination-out';
+      for(let step=1;step<=steps;step++){
+        const x=from.x+dx*step/steps,y=from.y+dy*step/steps;
+        nx=.9*nx-.1*dy/(len||1);
+        ny=.9*ny+.1*dx/(len||1);
+        const norm=Math.hypot(nx,ny)||1;
+        distance+=len/steps;
+        for(let finger=-2;finger<=2;finger++){
+          const wave=Math.sin(distance/(size*(.81+finger*.13))+finger*2.1);
+          const offset=size*(finger*.19+.025*wave)/norm;
+          const radius=size*(.125+.028*wave-(Math.abs(finger)===2?.02:0));
+          ctx.beginPath();
+          ctx.arc(x+nx*offset,y+ny*offset,radius,0,Math.PI*2);
+          ctx.fill();
+        }
+      }
+    }
+    bindScratch(canvas,g,show,{brush:118,coverage:.38,paintStroke});
     if(!window.IntersectionObserver)return;
     let used=false;
     canvas.addEventListener('pointerdown',()=>{used=true},{once:true});
@@ -419,12 +443,14 @@ function scratch(el,c){
         function wipe(now){
           if(used||canvas.hidden||c.reduced||c.effectsOff)return;
           const t=Math.min(1,(now-start)/1150),u=t*t*(3-2*t);
-          const x=480*(.13+.76*u),y=680*(.5-.11*Math.sin(u*2.5));
-          g.save();g.globalCompositeOperation='destination-out';
-          g.lineWidth=105;g.lineCap='round';g.beginPath();
-          if(previous)g.moveTo(...previous);else g.moveTo(x,y);
-          g.lineTo(x,y);g.stroke();g.restore();
-          previous=[x,y];
+          const rect=canvas.getBoundingClientRect();
+          if(!rect.width||!rect.height)return;
+          const point={x:rect.width*(.13+.76*u),y:rect.height*((rect.width>700?.46:.5)-.11*Math.sin(u*2.5))};
+          g.save();
+          g.scale(canvas.width/rect.width,canvas.height/rect.height);
+          paintStroke(g,previous,point,rect);
+          g.restore();
+          previous=point;
           if(t<1)requestAnimationFrame(wipe);
         }
         requestAnimationFrame(wipe);
@@ -437,6 +463,36 @@ function scratch(el,c){
   c.on('motion',()=>{if(c.reduced)show()});
 }
 
+// The reply is a stationary sheet. Only the pool of wax accepts a hold.
+function replyPaper(){
+  return html`<svg class="kr-reply-paper" aria-hidden="true" viewBox="0 0 600 410">
+    <defs>
+      <linearGradient id="kr-ivory" x2=".87" y2="1">
+        <stop stop-color="#f8eede"/><stop offset=".54" stop-color="#ebdac2"/><stop offset="1" stop-color="#dfcdb6"/>
+      </linearGradient>
+      <linearGradient id="kr-folded" x1=".1" x2=".8" y2="1">
+        <stop stop-color="#f7edde"/><stop offset=".6" stop-color="#eadac5"/><stop offset="1" stop-color="#faebd6"/>
+      </linearGradient>
+      <filter id="kr-fibre"><feTurbulence baseFrequency=".62" numOctaves="3" seed="11" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <filter id="kr-soft"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="kr-crease"><feGaussianBlur stdDeviation="2.3"/></filter>
+      <path id="kr-leaf" d="M0 0Q3 -32 46 -39Q36 -8 0 0Z"/>
+    </defs>
+    <rect width="600" height="410" fill="url(#kr-ivory)"/>
+    <path d="M0 410Q148 357 300 222Q440 344 600 410" fill="url(#kr-folded)" stroke="#fff7ec" stroke-width="2"/>
+    <path d="M-2 2Q136 131 300 259Q468 127 602 1" stroke="#724f35" stroke-width="7" fill="none" filter="url(#kr-crease)" opacity=".63"/>
+    <path d="M0 0H600Q466 124 310 249Q300 257 290 249Q135 125 0 0" fill="url(#kr-folded)" stroke="#fff7ea" stroke-width="2"/>
+    <rect width="600" height="410" filter="url(#kr-fibre)" opacity=".23" style="mix-blend-mode:multiply"/>
+    <g fill="#523720" filter="url(#kr-soft)" opacity=".4">
+      <path fill-rule="evenodd" d="M-10 -10H610V420H-10Z M34 -4L514 -4L529 366L53 437Z"/>
+      <path d="M268 -12L286 -12L311 429H294Z M-8 181L610 -54V-32L-8 203Z"/>
+      <g transform="translate(500 -12) rotate(-16)">
+        <path d="M0 0Q-93 16 -235 42M-92 13Q-72 55 -110 111M-172 28L-217 106" fill="none" stroke="#523720" stroke-width="6"/>
+        ${[[-28,6,92],[-61,13,137],[-98,17,83],[-135,24,166],[-172,32,236],[-199,35,137],[-226,42,213],[-207,86,146],[-212,100,188],[-193,70,81],[-87,63,102],[-95,89,164],[-91,49,212]].map(([x,y,r])=>html`<use href="#kr-leaf" transform="translate(${x} ${y}) rotate(${r})"/>`)}
+      </g>
+    </g>
+  </svg>`;
+}
 function finish(c){
   const src=pictures(c).thanks;
   return html`<div class="kr-sign"><p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng chúng mình.')}</p>
@@ -445,8 +501,9 @@ function finish(c){
     <div class="kr-bless">
     <p>${c.invitation&&c.voice==='trang-trong'?'Xin để lại dấu ấn trên lá thư này':'Để lại dấu của bạn trên lá thư này nhé'}</p>
     <button type="button" class="kr-stamp" aria-label="Giữ để đóng dấu kỷ niệm">
-      <span>${seal(c)}</span>Giữ để đóng dấu kỷ niệm
+      ${replyPaper()}${seal(c)}<i class="kr-drip" aria-hidden="true"></i>
     </button>
+    <p class="kr-hold-hint">Giữ để đóng dấu kỷ niệm</p>
     <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output></div>
     <button type="button" class="kr-ps" aria-expanded="false">P.S.</button>
     <div hidden><p>${c.invitation?html`Mong được chụp một tấm ảnh cùng ${c.guest()}!`:html`${c.guest('Bạn')} ơi, nhớ chụp cùng chúng mình một tấm ảnh nhé!`}</p>
@@ -466,7 +523,18 @@ function burst(c,left,top,count){
 }
 function stamp(el,c){
   const button=el.querySelector('.kr-stamp'),ps=el.querySelector('.kr-ps');
-  bindHoldAction(button,c,{duration:900,onComplete(){
+  let nudge,pressing=false;
+  bindHoldAction(button,c,{duration:900,onStart(){
+    pressing=true;
+    clearTimeout(nudge);
+    button.classList.remove('kr-nudge');
+  },onCancel(){
+    if(!pressing)return;
+    pressing=false;
+    button.classList.add('kr-nudge');
+    nudge=setTimeout(()=>button.classList.remove('kr-nudge'),1600);
+  },onComplete(){
+    pressing=false;
     button.disabled=true;
     const imprint=()=>{
       el.querySelector('output').hidden=false;
@@ -522,12 +590,13 @@ function effects(el,c){
     }
     if(cloth){
       const r=cloth.getBoundingClientRect();
-      cloth.style.setProperty('--glint',(100*r.bottom/(vh+r.height))+'%');
+      cloth.style.setProperty('--glint',(100*(vh-r.top)/(vh+r.height))+'%');
     }
-    if(final){
+    if(final&&final.querySelector('img').offsetHeight){
       const img=final.querySelector('img');
       const top=Math.max(0,(vh-img.offsetHeight)/2);
       final.style.setProperty('--pin',top+'px');
+      final.style.setProperty('--photo-height',img.offsetHeight+'px');
       if(!final.classList.contains('kr-developed')){
         const k=Math.min(1,Math.max(0,(top-final.getBoundingClientRect().top)/(.46*vh)));
         final.style.setProperty('--reveal',String(k*k*(3-2*k)));
