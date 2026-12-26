@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 2.2 · Đã kiểm tra chọn và kéo thả nối tiếp, chờ lượt cuối trước khi gửi, giữ lỗi qua lượt nhập mới và thử lại trên Chromium 320/390/1440 px bằng `tests/studio-photo-queue.spec.mjs` và `tests/studio-photo-recovery.spec.mjs`. Kéo thả dùng sự kiện mô phỏng.
+
 - Kiểm tra nghe thử khi chỉnh âm lượng, lặp và mốc bắt đầu bằng tệp im lặng trong `tests/studio-music.spec.mjs` trên Chromium 320/390/1440 px.
 
 - Xác nhận trước khi xóa ảnh nháp khỏi kho. `tests/studio-remove-photo.spec.mjs` kiểm tra hủy, ẩn trên Stitch, dùng lại trên Hiyori B và xóa khỏi IndexedDB ở 320/390/1440 px.

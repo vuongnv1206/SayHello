@@ -25,39 +25,64 @@ function publish(next: State) {
 }
 
 export function dismissFailures() {
-  if (!task) publish(idle);
+  if (!state.status) publish(idle);
 }
 
 export async function cancelImport() {
   generation++;
+  waiting = 0;
+  current = "";
   await task;
   publish(idle);
 }
 
 export async function finishImport(progress: (message: string) => void) {
-  if (task) {
+  while (task) {
     progress("Đang chờ thêm ảnh vào bản nháp…");
     await task;
   }
   if (state.failed.length) throw new Error("Có ảnh chưa thêm được. Mở mục Ảnh để thử lại hoặc bỏ qua.");
 }
 
-export function importPhotos(files: File[], onChange: () => void) {
-  if (task || !files.length) return;
+function enqueue(work: (token: number) => Promise<void>) {
   const token = generation;
-  publish({ status: "Đang chuẩn bị ảnh…", failed: [] });
-  task = run(files, token, onChange).finally(() => { task = undefined; });
+  const next = (task ?? Promise.resolve()).then(() => {
+    if (token === generation) return work(token);
+  }).finally(() => {
+    if (task === next) task = undefined;
+  });
+  task = next;
+  return next;
+}
+
+let waiting = 0;
+let current = "";
+function report(status: string, failed: Failure[]) {
+  current = status;
+  publish({ status: waiting ? status + " · Chờ thêm " + waiting + " ảnh" : status, failed });
+}
+
+export function importPhotos(files: File[], onChange: () => void) {
+  if (!files.length) return;
+  waiting += files.length;
+  if (!state.status) publish({ ...state, status: "Đang chuẩn bị ảnh…" });
+  else report(current || "Đang chuẩn bị ảnh…", state.failed);
+  void enqueue(async token => {
+    waiting -= files.length;
+    const previous = state.failed.filter(entry => !files.includes(entry.file));
+    await run(files, token, onChange, next => {
+      report(next.status || (waiting ? "Đang chuẩn bị ảnh…" : ""), next.status ? previous : previous.concat(next.failed));
+    });
+  });
 }
 
 // Keep gallery failures local so they never block publishing in Studio.
 export async function importGalleryPhotos(files: File[], progress: (message: string) => void) {
   const failed: Failure[] = [];
-  if (task) await task;
-  task = run(files, generation, () => {}, next => {
+  await enqueue(token => run(files, token, () => {}, next => {
     progress(next.status);
     if (!next.status) failed.push(...next.failed);
-  }).finally(() => { task = undefined; });
-  await task;
+  }));
   return failed;
 }
 

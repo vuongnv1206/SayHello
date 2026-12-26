@@ -17,7 +17,7 @@ try {
     const data = await page.evaluate(() => {
       const decode = window.createImageBitmap.bind(window);
       window.createImageBitmap = async (file, ...args) => {
-        if (file.name === "10.png" || file.name === "wait.png") await new Promise(resolve => { window.releaseImport = resolve; });
+        if (file.name === "10.png" || file.name === "wait.png" || file.name === "drop.png") await new Promise(resolve => { window.releaseImport = resolve; });
         return decode(file, ...args);
       };
       return document.createElement("canvas").toDataURL().split(",")[1];
@@ -31,7 +31,7 @@ try {
     await click("Đóng");
     await click("Ảnh");
     await page.getByText("Đang thêm ảnh 11/40…").waitFor();
-    assert.ok(await input.isDisabled());
+    assert.ok(await input.isEnabled());
     await page.evaluate(() => window.releaseImport());
     await thumbs.nth(39).waitFor();
     assert.equal(await thumbs.count(), 40);
@@ -44,20 +44,36 @@ try {
     console.log(width, "initial thumbnail sources", loaded, "of 40");
     await input.setInputFiles([file("wait.png"), { ...file("broken.png"), buffer: Buffer.from("bad") }]);
     await page.getByText("Đang thêm ảnh 1/2…").waitFor();
+    await input.setInputFiles([file("queued.png")]);
+    await page.getByText(/Chờ thêm 1 ảnh/).waitFor();
+    await input.evaluate((el, data) => {
+      const transfer = new DataTransfer();
+      const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+      transfer.items.add(new File([bytes], "drop.png", { type: "image/png" }));
+      el.closest("label").dispatchEvent(new DragEvent("drop", { bubbles: true, dataTransfer: transfer }));
+    }, data);
+    await page.getByText(/Chờ thêm 2 ảnh/).waitFor();
     await click("Đóng");
     await click(width >= 640 ? "Lưu & gửi" : "Gửi");
     await page.getByPlaceholder("Địa điểm", { exact: true }).fill("Nhà hàng thử");
     await click("Lưu & tạo đường dẫn");
     await page.getByText("Đang chờ thêm ảnh vào bản nháp…").first().waitFor();
     assert.equal(writes.length, 0);
+    await page.evaluate(() => { window.previousRelease = window.releaseImport; window.releaseImport(); });
+    await page.waitForFunction(() => window.releaseImport !== window.previousRelease);
+    assert.equal(writes.length, 0);
+    assert.equal(await page.getByText(/Có ảnh chưa thêm được/).count(), 0);
     await page.evaluate(() => window.releaseImport());
     await page.getByText(/Có ảnh chưa thêm được/).first().waitFor();
     assert.equal(writes.length, 0);
     await click("Đóng");
     await click("Ảnh");
     await page.getByText(/broken.png/).first().waitFor();
-    await thumbs.nth(40).waitFor();
-    assert.equal(await thumbs.count(), 41);
+    await thumbs.nth(42).waitFor();
+    assert.equal(await thumbs.count(), 43);
+    await input.setInputFiles([file("after-error.png")]);
+    await thumbs.nth(43).waitFor();
+    await page.getByText(/broken.png/).first().waitFor();
     await click("Bỏ qua");
     await page.close();
   }

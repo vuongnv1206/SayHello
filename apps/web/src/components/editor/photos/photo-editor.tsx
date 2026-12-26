@@ -159,7 +159,6 @@ function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacem
         <input
           type="file"
           multiple
-          disabled={busy}
           accept="image/jpeg,image/png,image/webp"
           className="sr-only"
           aria-label="Tải ảnh cưới nháp"
