@@ -143,6 +143,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [editing, setEditing] = useState<string | null>(null);
   const [unavailableTheme, setUnavailableTheme] = useState("");
   const initialThemeId = useMemo(() => defaultThemeId(catalog.filter((t) => !t.archived)), [catalog]);
+  const [pendingPhotos,setPendingPhotos] = useState(false);
   const [photoRevision, setPhotoRevision] = useState(0);
   const [ready, setReady] = useState(false);
   const [theme, setThemeState] = useState(initialThemeId);
@@ -316,6 +317,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const next = storedSnapshot(item,!editTarget);
           if (editTarget) {
             setEditing(item.slug);
+            setPendingPhotos(!!item.photoDraft);
             next.slug = item.slug;
             next.slugTouched = true;
           } else {
@@ -1017,7 +1019,8 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       setWishChoices(base.settings.wishChoices);
       setDraftRestored(false);
     },
-    changes, restoreRelease, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
+    pendingPhotos:!!editing && !!baseline?.revision && (pendingPhotos || photoRevision>0),
+    studioRevision:baseline?.revision, changes, restoreRelease, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
     placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];

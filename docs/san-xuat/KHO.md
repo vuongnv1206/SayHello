@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi thay ảnh đã phát hành, khóa dòng thiệp trước khi lấy danh sách ảnh khách được đọc và bố cục hiện tại. Loại tệp còn được bản công khai tham chiếu khỏi hàng đợi dọn và hạn mức tệp chờ. Chỉ gỡ tham chiếu sau khi lưu nội dung trong cùng giao dịch. Kiểm tra cả URL ảnh cũ, trang khách và PNG đường dẫn khi ghi thất bại.
+
 - Nháp sửa thiệp đã lưu dùng mã phiên bản do máy chủ trả sau khi xác thực. So sánh với dữ liệu ban đầu để chỉ ghi phần thay đổi, tách khỏi nháp tạo mới. So giá trị đã đọc trước khi ghi hoặc xóa để tránh xóa nháp khác. Nếu tab khác đã ghi, chuyển sang bộ nhớ phiên và báo cho người dùng trước khi đóng tab.
 
 - Lịch sử chỉ lưu bản công khai trước khi bị thay thế trong cùng giao dịch. Đọc theo chủ và ID thiệp, không khôi phục bằng cách tạo lại thiệp vì RSVP và lời chúc gắn với ID cũ. Đưa bản đã chọn qua cùng hàm chuyển dữ liệu như khi mở Studio và thêm vào hàng đợi hoàn tác.

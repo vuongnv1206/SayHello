@@ -17,7 +17,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- [7.3 · Nháp khi sửa thiệp đã lưu](STUDIO.md) đã thử trên Chromium 390 px với hai tab, tải lại sau khi mở lịch sử, lỗi 502 rồi lưu lại thành công. Bản công khai giữ nguyên trong khi sửa nội dung. Ảnh của thiệp đã lưu vẫn cập nhật riêng.
+- [7.3 · Ảnh nháp](STUDIO.md) đã kiểm tra bằng PGlite và Chromium 390 px. Tải, đổi ảnh chính, xóa, đổi bố cục, lỗi phiên bản, quyền đọc ảnh, tải lại và phát hành PNG đều đã thử trong `tests/studio-api.mjs`. Chưa chạy migration trên máy chủ.
+
+- [7.3 · Nháp khi sửa thiệp đã lưu](STUDIO.md) đã thử trên Chromium 390 px với hai tab, tải lại sau khi mở lịch sử, lỗi 502 rồi lưu lại thành công. Bản công khai giữ nguyên trong khi sửa nội dung.
 
 - [7.3 · Lịch sử phát hành](STUDIO.md) đã thử 12 lần cập nhật trên PGlite, giữ 10 bản, kiểm tra quyền đọc, mở lại và hoàn tác trên Chromium 390 px. Khôi phục giữ nguyên đường dẫn, tài khoản đang dùng, trạng thái nhận phản hồi, từng bản ghi RSVP và lời chúc. Chưa chạy migration lịch sử trên máy chủ.
 

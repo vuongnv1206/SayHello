@@ -4,6 +4,7 @@ import { isInviteSlug, MAX_INVITATIONS, parseInvitationInput } from "@sayhello/e
 import { currentUser, type SessionUser } from "@/lib/auth";
 import { isSecure, reply } from "@/lib/api";
 import { callGuestFunction, guestStoreReady } from "@/lib/guest-store";
+import { drainPhotoCleanup } from "./photos";
 import { THEMES, getThemeVariants, isArchivedTheme } from "@/lib/themes";
 
 export async function requireUser(request: Request): Promise<{ user: SessionUser } | { error: Response }> {
@@ -56,6 +57,7 @@ export async function saveInvitation(body: unknown, user: SessionUser, existingS
       p_accepting: v.accepting,
     });
     if (outcome === "conflict") return reply({error:"Thiệp đã thay đổi ở nơi khác. Hãy giữ tab này và mở lại thiệp ở tab mới để đối chiếu trước khi cập nhật."},409);
+    if (revision && outcome==="ok") await drainPhotoCleanup().catch(console.error);
     if (outcome === "ok") return reply({ ok: true, slug: v.slug }, existingSlug ? 200 : 201);
     const [status, error] = FAILURES[outcome] || [400, FAILURES.invalid[1]];
     return reply({ error }, status);

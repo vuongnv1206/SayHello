@@ -341,6 +341,8 @@ export type StudioSheetsProps = {
   palette: string;
   restorePalette: (v: string) => void;
   editing: string | null;
+  pendingPhotos: boolean;
+  studioRevision?: string;
   flushPhotos: { current: null | (() => Promise<void>) };
   bumpPhotos: () => void;
   chapters: Record<string, string>;
@@ -429,7 +431,7 @@ export function StudioSheets({
   palette,
   restorePalette,
   editing,
-  flushPhotos,
+  pendingPhotos, studioRevision, flushPhotos,
   bumpPhotos,
   chapters,
   setChapters,
@@ -754,6 +756,7 @@ export function StudioSheets({
               coverFrame={coverFrame}
               placements={placements}
               setPlacements={setPlacements}
+              studioRevision={studioRevision}
               flush={flushPhotos}
               key={JSON.stringify([editing, theme])}
               theme={theme}
@@ -809,6 +812,7 @@ export function StudioSheets({
 
           {sheet === "publish" && (
             <form onSubmit={onSubmit} className="flex flex-col gap-4">
+              {pendingPhotos && <p role="status" className="text-sm">Ảnh nháp sẽ được lưu cùng nội dung thiệp. Hãy xem thử trước khi cập nhật.</p>}
               {resuming && !saving && (
                 <p className="text-[14px]">Thiệp đã có đường dẫn. Khi lưu tiếp, Studio sẽ kiểm tra những ảnh đã tải lên.</p>
               )}

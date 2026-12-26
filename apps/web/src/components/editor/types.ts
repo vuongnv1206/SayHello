@@ -27,6 +27,7 @@ export type Family = { representative?: string; rank?: string; father: string; m
 export type AccountForm = { shared?: boolean; bankCode: string; number: string; name: string };
 export type Stored = {
   studioRevision?: string;
+  photoDraft?: boolean;
   slug: string;
   theme: string;
   palette: string;

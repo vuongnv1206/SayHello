@@ -58,6 +58,7 @@ const FUNCTIONS = {
   complete_photo_cleanup: { args: ['p_keys'] },
   get_contacts: { args: ['p_owner', 'p_slug'] },
   save_contacts: { args: ['p_owner', 'p_slug', 'p_text', 'p_revision'] },
+  studio_edit_photo: { args: ['p_owner','p_slug','p_revision','p_action','p_input'] },
   photo_layout: { args: ['p_owner','p_slug','p_theme','p_data','p_revision'] },
   studio_preview: { args: ['p_action','p_id','p_editor','p_version','p_slot','p_data'] },
   stage_music: { args: ['p_owner','p_slug','p_id','p_audio'] },

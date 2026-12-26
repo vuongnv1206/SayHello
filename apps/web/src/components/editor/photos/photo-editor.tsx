@@ -291,6 +291,7 @@ function DraftPhotoUploader({ coverFrame, theme, onChange, placements, setPlacem
 }
 
 export function PhotoEditor({
+  studioRevision,
   coverFrame,
   placements, setPlacements,
   flush,
@@ -311,11 +312,12 @@ export function PhotoEditor({
   restorePalette: (value: string) => void;
   chapters?: Chapters;
   setChapters: (update: (current: Chapters) => Chapters) => void;
+  studioRevision?: string;
   slug: string;
   onChange: () => void;
 }) {
   const [cropMode, setCropMode] = useState<CropMode>("full");
-  const uploadState = usePhotoUpload({ flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
+  const uploadState = usePhotoUpload({ studioRevision, flushRef: flush, slug, onChange, chapters, setChapters, theme, palette, restorePalette });
 
   if (!slug) {
     return <DraftPhotoUploader coverFrame={coverFrame} theme={theme} onChange={onChange} placements={placements} setPlacements={setPlacements} />;
@@ -342,7 +344,7 @@ export function PhotoEditor({
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[13.5px] text-ink-muted">Tự động nén ảnh điện thoại trước khi tải lên. Ảnh lưu ngay sau khi chọn.</p>
+        <p className="text-[13.5px] text-ink-muted">{studioRevision ? "Ảnh được lưu vào nháp. Khách chỉ thấy thay đổi sau khi bạn lưu thiệp." : "Ảnh được nén và lưu ngay sau khi chọn."}</p>
         <div className="inline-flex items-center gap-1 rounded-[6px] border border-line bg-subtle p-1 text-[13px]" role="group" aria-label="Xem trước khung cắt ảnh">
           {([["full", "Toàn ảnh"], ["portrait", "Khung 3:4"], ["landscape", "Khung 4:3"]] as const).map(([mode, text]) => (
             <button

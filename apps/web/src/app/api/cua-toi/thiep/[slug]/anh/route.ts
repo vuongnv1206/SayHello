@@ -12,6 +12,17 @@ import { drainPhotoCleanup, listPhotos, photoUrl, removePhotoObjects, storageReq
 const MAX = 4 * 1024 * 1024;
 type Context = RouteContext<"/api/cua-toi/thiep/[slug]/anh">;
 
+function editPhoto<T>(request:Request, action:"set_photo"|"photo_layout", args:Record<string,unknown>) {
+  const revision = request.headers.get("X-Studio-Revision");
+  if (revision===null) return callGuestFunction<T>(action,args);
+  return callGuestFunction<T>("studio_edit_photo",{
+    p_owner:args.p_owner,p_slug:args.p_slug,p_revision:revision,
+    p_action:action==="set_photo"?"slot":"layout",
+    p_input:action==="set_photo"?{slot:args.p_slot,id:args.p_id,expected:args.p_expected}:
+      {theme:args.p_theme,revision:args.p_revision,data:args.p_data},
+  });
+}
+
 export async function GET(request: Request, { params }: Context) {
   const { slug } = await params;
   if (!isInviteSlug(slug)) return reply({ error: "Không có thiệp này" }, 404);
@@ -74,7 +85,7 @@ export async function POST(request: Request, { params }: Context) {
     const reserved = await callGuestFunction<string>("reserve_photo_upload", { p_owner: auth.user.id, p_slug: slug, p_id: id });
     if (reserved !== "ok") return reply({ error: reserved === "limit_reached" ? "Còn nhiều ảnh chờ dọn. Vui lòng thử lại sau." : "Không có thiệp này" }, reserved === "limit_reached" ? 429 : 404);
     await storageRequest(`object/wedding-photos/${key}`, { method: "POST", headers: { "Content-Type": "image/webp" }, body: new Uint8Array(image) });
-    const result = await callGuestFunction<{ status: string; old_key: string | null }>("set_photo", {
+    const result = await editPhoto<{ status: string; old_key: string | null }>(request,"set_photo", {
       p_owner: auth.user.id, p_slug: slug, p_slot: slot, p_id: id, p_expected: photos.find((p) => p.slot === slot)?.id || null,
     });
     if (result.status !== "ok") {
@@ -100,7 +111,7 @@ export async function DELETE(request: Request, { params }: Context) {
   const auth = await requireUser(request);
   if ("error" in auth) return auth.error;
   try {
-    const result = await callGuestFunction<{ status: string; old_key: string | null }>("set_photo", { p_owner: auth.user.id, p_slug: slug, p_slot: body.slot, p_id: null, p_expected: body.id });
+    const result = await editPhoto<{ status: string; old_key: string | null }>(request,"set_photo", { p_owner: auth.user.id, p_slug: slug, p_slot: body.slot, p_id: null, p_expected: body.id });
     if (result.status !== "ok") return reply({ error: "Ảnh đã thay đổi hoặc không thuộc thiệp này" }, result.status === "not_found" ? 404 : 409);
     await drainPhotoCleanup().catch(console.error);
     return reply({ ok: true });
@@ -125,7 +136,7 @@ export async function PATCH(request: Request, {params}:Context) {
   const allowed = new Set(photos?.filter(p=>!p.slot.endsWith("-cutout")).map(p=>p.id));
   if (!photos || [...d.order,...Object.values(d.roles),...Object.keys(d.focus),...Object.keys(d.notes || {})].some(id=>!allowed.has(id)))
     return reply({error:"Ảnh đã thay đổi. Vui lòng tải lại."},409);
-  const result = await callGuestFunction<LayoutRecord|null>("photo_layout",{
+  const result = await editPhoto<LayoutRecord|null>(request,"photo_layout",{
     p_owner:auth.user.id,p_slug:slug,p_theme:body.theme,p_revision:body.revision,
     p_data:{roles:d.roles,order:d.order,palette:d.palette,focus:d.focus,...(d.notes ? { notes: d.notes } : {})}
   });

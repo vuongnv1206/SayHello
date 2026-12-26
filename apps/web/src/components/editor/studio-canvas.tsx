@@ -71,6 +71,7 @@ type StudioCanvasProps = {
   onInlineCommit: (field: InlineFieldKey, value: string, previousText: string) => void;
   onCoupleCommit?: (groom: string, bride: string) => void;
   onDateCommit?: (iso: string) => void;
+  studioRevision?: string;
   onPhotosUpdated?: () => void;
   onOpenSheet: (sheet: EditorialKey | "events" | "photos" | "bank" | "music") => void;
   onOpenedChange?: (opened: boolean) => void;
@@ -1007,7 +1008,7 @@ export function StudioCanvas({
   onInlineCommit,
   onCoupleCommit,
   onDateCommit,
-  onPhotosUpdated,
+  studioRevision, onPhotosUpdated,
   onOpenSheet,
   onOpenedChange,
   onUndoRequest,
@@ -1903,7 +1904,7 @@ export function StudioCanvas({
     );
 
     const res = await uploadInvitePhotoForRole({
-      slug: curPayload.photoSlug,
+      studioRevision, slug: curPayload.photoSlug,
       theme: curPayload.theme,
       palette: curPayload.palette,
       blob: compressed,

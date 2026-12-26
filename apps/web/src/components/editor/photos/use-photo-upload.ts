@@ -9,6 +9,7 @@ export type CropMode = "full" | "portrait" | "landscape";
 export type Chapters = Record<string, string>;
 
 export function usePhotoUpload({
+  studioRevision,
   flushRef,
   slug,
   onChange,
@@ -19,6 +20,7 @@ export function usePhotoUpload({
   restorePalette,
 }: {
   flushRef: { current: null | (() => Promise<void>) };
+  studioRevision?: string;
   slug: string;
   onChange: () => void;
   chapters?: Chapters;
@@ -76,7 +78,7 @@ export function usePhotoUpload({
       .then(async () => {
         const response = await fetch(`/api/cua-toi/thiep/${slug}/anh/`, {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": "application/json" },
           body: JSON.stringify({ theme, revision: revision.current, data: { ...next, palette } }),
         });
         const result = await response.json();
@@ -118,7 +120,7 @@ export function usePhotoUpload({
   async function uploadBlob(slot: string, blob: Blob) {
     const response = await fetch(`/api/cua-toi/thiep/${slug}/anh/?slot=${slot}`, {
       method: "POST",
-      headers: { "Content-Type": blob.type || "image/webp" },
+      headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": blob.type || "image/webp" },
       body: blob,
     });
     const data = await response.json();
@@ -205,7 +207,7 @@ export function usePhotoUpload({
     try {
       const r = await fetch(`/api/cua-toi/thiep/${slug}/anh/`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": "application/json" },
         body: JSON.stringify({ slot: photo.slot, id: photo.id }),
       });
       const data = await r.json();
@@ -250,7 +252,7 @@ export function usePhotoUpload({
       } else {
         const delRes = await fetch(`/api/cua-toi/thiep/${slug}/anh/`, {
           method: "DELETE",
-          headers: { "Content-Type": "application/json" },
+          headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": "application/json" },
           body: JSON.stringify({ slot: fromSlot, id: fromPhoto.id }),
         });
         if (!delRes.ok) throw new Error("Đã sao chép sang vị trí mới nhưng chưa gỡ ảnh cũ");
@@ -274,6 +276,7 @@ export type ServerPhotoUploadResult =
 
 /** Tải một ảnh lên thiệp đã lưu (GET layout -> POST ?slot=library -> PATCH layout), tự thử lại 1 lần khi 409. */
 export async function uploadInvitePhotoForRole(params: {
+  studioRevision?: string;
   slug: string;
   theme: string;
   palette?: string;
@@ -281,7 +284,7 @@ export async function uploadInvitePhotoForRole(params: {
   role?: "" | "hero" | "bride" | "groom" | "thanks";
   replacePhotoId?: string;
 }): Promise<ServerPhotoUploadResult> {
-  const { slug, theme, palette = "", blob, role = "", replacePhotoId } = params;
+  const { studioRevision, slug, theme, palette = "", blob, role = "", replacePhotoId } = params;
   const encodedSlug = encodeURIComponent(slug);
   const getUrl = `/api/cua-toi/thiep/${encodedSlug}/anh/?theme=${encodeURIComponent(theme)}`;
 
@@ -309,7 +312,7 @@ export async function uploadInvitePhotoForRole(params: {
 
   const uploadRes = await fetch(`/api/cua-toi/thiep/${encodedSlug}/anh/?slot=library`, {
     method: "POST",
-    headers: { "Content-Type": blob.type || "image/webp" },
+    headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": blob.type || "image/webp" },
     body: blob,
   });
   if (uploadRes.status === 401) {
@@ -350,7 +353,7 @@ export async function uploadInvitePhotoForRole(params: {
   const patchLayout = async (revision: number, data: PhotoLayout) => {
     const res = await fetch(`/api/cua-toi/thiep/${encodedSlug}/anh/`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { ...(studioRevision ? {"X-Studio-Revision":studioRevision} : {}), "Content-Type": "application/json" },
       body: JSON.stringify({ theme, revision, data }),
     });
     const body = (await res.json().catch(() => null)) as (LayoutRecord & { error?: string }) | null;

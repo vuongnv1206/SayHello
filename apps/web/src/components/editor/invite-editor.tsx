@@ -306,6 +306,7 @@ export function InviteEditor({
           onInlineCommit={handleInlineCommit}
           onCoupleCommit={(g, b) => { commitCouple(g, b); bumpStructure(); }}
           onDateCommit={(iso) => s.patchDate(mainIndex, iso)}
+          studioRevision={s.studioRevision}
           onPhotosUpdated={s.bumpPhotos}
           onOpenSheet={(next) => setSheet(next)}
           onOpenedChange={setOpened}
@@ -391,6 +392,8 @@ export function InviteEditor({
         palette={s.palette}
         restorePalette={s.restorePalette}
         editing={s.editing}
+        studioRevision={s.studioRevision}
+        pendingPhotos={s.pendingPhotos}
         flushPhotos={s.flushPhotos}
         bumpPhotos={() => { s.bumpPhotos(); bumpStructure(); }}
         chapters={s.chapters}

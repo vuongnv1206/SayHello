@@ -8,7 +8,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/thiep
   if (!isInviteSlug(slug) || !/^[a-f0-9-]{36}$/.test(id)) return reply({ error: "Không có ảnh này" }, 404);
   try {
     let photos = await listPhotos(slug, null);
-    if (!photos) {
+    if (!photos?.some(p=>p.id===id)) {
       const user = await currentUser(isSecure(request));
       photos = user ? await listPhotos(slug, user.id) : null;
     }

@@ -607,5 +607,84 @@ try {
     assert.equal(await first.evaluate(k=>localStorage.getItem(k),key),null);
     await first.close();
   });
+  await step('ảnh nháp và bố cục chỉ phát hành cùng nội dung khi lưu thành công',async()=>{
+    const api=BASE+'/api/cua-toi/thiep/anh-rieng/', photos=api+'anh/';
+    const page=BASE+'/t/anh-rieng/';
+    const read=async()=> (await (await owner.request.get(api)).json()).item;
+    const fields={...form('stitch',true),groom:'Ảnh'};
+    assert.equal((await owner.request.put(api,{headers,data:fields})).status(),200);
+    const current=await read();
+    const revision=current.studioRevision;
+    const draft={'X-Studio-Revision':revision};
+    const put=async studioRevision=>owner.request.put(api,{headers,data:{...fields,studioRevision}});
+    const upload=async(color,slot,extra={})=>{
+      const res=await owner.request.post(photos+'?slot='+slot,{headers:{Origin:BASE,'Content-Type':'image/png',...extra},
+        data:await sharp({create:{width:400,height:500,channels:3,background:color}}).png().toBuffer()});
+      assert.equal(res.status(),201,await res.text());
+      return (await res.json()).photo;
+    };
+    const red=await upload('#ff0000','hero');
+    const png=async()=> (await guest.request.get(page+'anh/')).body();
+    const before=await png();
+    const green=await upload('#00ff00','hero',draft);
+    const blue=await upload('#0000ff','library',draft);
+    const layout={roles:{hero:blue.id},order:[blue.id],focus:{},palette:''};
+    const patch=await owner.request.patch(photos,{headers:{...headers,...draft},data:{theme:'stitch',revision:0,data:layout}});
+    assert.equal(patch.status(),200,await patch.text());
+    assert.equal((await owner.request.get(BASE+blue.url)).status(),200);
+    assert.equal((await other.request.get(BASE+blue.url)).status(),404);
+    assert.equal((await guest.request.get(BASE+green.url)).status(),404);
+    const verifyOld=async()=>{
+      assert.equal((await guest.request.get(BASE+red.url)).status(),200);
+      assert.equal((await guest.request.get(BASE+blue.url)).status(),404);
+      const html=await (await guest.request.get(page)).text();
+      assert.ok(html.includes(red.id) && !html.includes(blue.id));
+      assert.ok(before.equals(await png()));
+    };
+    await verifyOld();
+    assert.equal((await put(crypto.randomUUID())).status(),409);
+    await verifyOld();
+    assert.equal((await put(revision)).status(),200);
+    const after=await read();
+    assert.notEqual(after.studioRevision,revision);
+    assert.equal((await guest.request.get(BASE+red.url)).status(),404);
+    assert.equal((await guest.request.get(BASE+blue.url)).status(),200);
+    assert.ok((await (await guest.request.get(page)).text()).includes(blue.id));
+    assert.ok(!before.equals(await png()));
+    const remove=async rev=>owner.request.delete(photos,{headers:{...headers,'X-Studio-Revision':rev},data:{id:blue.id,slot:blue.slot}});
+    assert.equal((await remove(revision)).status(),409);
+    assert.equal((await remove(after.studioRevision)).status(),200);
+    assert.equal((await guest.request.get(BASE+blue.url)).status(),200);
+    assert.equal((await put(after.studioRevision)).status(),200);
+    assert.equal((await guest.request.get(BASE+blue.url)).status(),404);
+    assert.equal((await db.query('select count(*)::int n from public.studio_photo_release')).rows[0].n,0);
+    assert.equal((await owner.request.delete(photos,{headers,data:{id:green.id,slot:green.slot}})).status(),200);
+    const live=await png();
+    const studio=await owner.newPage();
+    studio.setDefaultTimeout(15000);
+    await studio.setViewportSize({width:390,height:844});
+    const open=()=>studio.goto(BASE+'/tao-thiep/?sua=anh-rieng',{waitUntil:'domcontentloaded'});
+    const tap=name=>studio.getByRole('button',{name,exact:true}).click();
+    await open();
+    const ready=studio.waitForResponse(r=>r.request().method()==='GET' && r.url().startsWith(photos+'?theme='));
+    await tap('Ảnh');
+    await ready;
+    const patchDone=studio.waitForResponse(r=>r.request().method()==='PATCH' && r.url()===photos);
+    await studio.getByLabel('Tải nhiều ảnh cưới').setInputFiles({name:'studio.png',mimeType:'image/png',
+      buffer:await sharp({create:{width:500,height:400,channels:3,background:'#ffaa00'}}).png().toBuffer()});
+    const saved=await patchDone;
+    assert.equal(saved.status(),200);
+    assert.equal(saved.request().headers()['x-studio-revision'],(await read()).studioRevision);
+    assert.equal((await read()).photoDraft,true);
+    assert.ok(live.equals(await png()));
+    await open();
+    await tap('Gửi');
+    await studio.getByText(/Ảnh nháp sẽ được lưu/).waitFor();
+    await tap('Lưu thay đổi');
+    await studio.waitForURL('**/quan-ly/');
+    assert.equal((await read()).photoDraft,false);
+    assert.ok(!live.equals(await png()));
+    await studio.close();
+  });
 } catch (e) { console.error(log); throw e; }
 finally { await browser?.close(); child.kill(); await new Promise(r => gateway.close(r)); await db.close(); }
