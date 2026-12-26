@@ -1,53 +1,415 @@
-import {html,bindHoldAction,parts} from '@sayhello/engine';
+import {html,br,parts,calendar,countdown,mapUrl,bindHoldAction,bindScratch} from '@sayhello/engine';
 import {seasonTheme,pictures,weddingDate} from '../../../standard-kit/src/season-scenes.js';
-
-import {bindCoverPull} from '../../../standard-kit/src/helpers.js';
+import {bindCoverPull,renderFamilies,guestDetails,renderRsvpBlock,contacts} from '../../../standard-kit/src/helpers.js';
 
 function seal(c){
-  const initial=name=>Array.from(name.trim())[0]||'';
-  return html`<i class="kr-wax" aria-hidden="true">${initial(c.names.first)}·${initial(c.names.second)}</i>`;
+  return html`<i class="kr-wax" aria-hidden="true">${Array.from(c.names.first.trim())[0]}·${Array.from(c.names.second.trim())[0]}</i>`;
 }
 function cover(c){
-  return html`<button type="button" data-open data-ritual>
-    <span class="kr-mail">
-      <span class="kr-paper"></span>
-      <span class="kr-letter">${c.names.pair}</span>
-      <span class="kr-pocket"></span>
-      <span class="kr-flap"><i></i>${seal(c)}</span>
+  return html`<button type="button" data-open data-ritual aria-label="Chạm hoặc vuốt lên để mở thư">
+    <span class="kr-back"></span>
+    <span class="kr-slide"><span class="kr-clip"><span class="kr-copy" aria-hidden="true"></span></span></span>
+    <span class="kr-pocket">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="kr-fold" x2=".88" y2="1">
+            <stop stop-color="#c2b5a6"/><stop offset=".56" stop-color="#f0e8dc"/><stop offset="1" stop-color="#d9cfc2"/>
+          </linearGradient>
+          <linearGradient id="kr-lip" x1=".2" x2=".7" y2="1">
+            <stop stop-color="#e5d9c9"/><stop offset=".7" stop-color="#faf4e9"/><stop offset="1" stop-color="#ddd2c2"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#kr-fold)" d="M0 0 150 169 300 0V300H0Z"/>
+        <path stroke="#fffaf1" fill="none" d="M1 2 150 171 299 2"/>
+        <path fill="url(#kr-lip)" stroke="#b7aa99" stroke-width=".6" d="M1 300Q75 247 142 141Q150 130 158 141Q225 247 299 300Z"/>
+      </svg>
     </span>
+    <span class="kr-flap"><i></i>${seal(c)}</span>
+    <span class="kr-light"></span>
     <span class="kr-guide">Chạm hoặc vuốt lên để mở thư</span>
   </button><button type="button" data-skip>Bỏ qua</button>`;
 }
+
+// The paper cropped by the pocket expands into the first viewport.
 function bind(button,c,start){
-  bindCoverPull(button,c,p=>button.style.setProperty('--angle',p*115+'deg'),start,
-    {reset:()=>button.style.removeProperty('--angle')});
+  const gate=button.closest('.sh-gate'),back=button.querySelector('.kr-back');
+  const copy=button.querySelector('.kr-copy'),pocket=button.querySelector('.kr-pocket svg');
+  let progress=0,committed=false;
+  const set=(k,v)=>button.style.setProperty('--'+k,v);
+  function fit(){
+    if(committed||gate.hidden)return;
+    const w=button.clientWidth,h=button.clientHeight,ew=back.offsetWidth,eh=back.offsetHeight;
+    if(!ew||!w)return;
+    const wide=ew>eh;
+    const [side,edge,lip]=pocket.querySelectorAll('path');
+    const tip=wide?186:169,fold=wide?154:141;
+    side.setAttribute('d',`M0 0 150 ${tip} 300 0V300H0Z`);
+    edge.setAttribute('d',`M1 2 150 ${tip+2} 299 2`);
+    lip.setAttribute('d',`M1 300Q75 247 142 ${fold}Q150 ${fold-11} 158 ${fold}Q225 247 299 300Z`);
+    const scale=.91*ew/w,tuck=ew<eh ? .62 : .2;
+    const y=Math.max(h*.035,(h-h*scale-eh*(1-tuck))/2);
+    set('scale',scale);
+    set('cut',Math.max(0,h-eh*.9/scale)+'px');
+    set('start',back.offsetTop+eh*.055+'px');
+    set('lift',y+'px');
+    set('drop',y+h*scale-eh*tuck-back.offsetTop+'px');
+  }
+  function move(p){
+    if(committed)return;
+    progress=p;
+    set('p',p);
+    button.classList.toggle('kr-flipped',p>.5);
+  }
+  function commit(){
+    if(committed)return;
+    committed=true;
+    set('p',progress);
+    start();
+  }
+  if(!c.opened){
+    const page=document.querySelector('.kr-page').cloneNode(true);
+    page.querySelectorAll('[data-sh]').forEach(el=>el.removeAttribute('data-sh'));
+    page.querySelectorAll('img').forEach(el=>{el.alt='';el.removeAttribute('tabindex')});
+    copy.replaceChildren(page);
+    fit();
+    addEventListener('resize',fit);
+    bindCoverPull(button,c,move,commit,{reset:()=>move(0)});
+    c.on('open',()=>{removeEventListener('resize',fit);copy.replaceChildren()});
+    const quiet=()=>{if(committed&&(c.reduced||c.effectsOff)&&!c.opened)gate.querySelector('[data-skip]').click()};
+    c.on('effects',quiet);c.on('motion',quiet);
+    if(!c.reduced&&!c.effectsOff)paper(button,c,()=>committed);
+  }
 }
+
 function hero(c){
-  const {hero:src}=pictures(c);
-  const date=parts(c.main?.date);
-  return html`${src?html`<img src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
-    <div class="kr-top">Gửi ${c.guest()}, trân trọng mời
-      ${date?html`<div>${date.mm}<hr>${date.dd}</div>`:''}
-    </div>
-    <div class="kr-title"><h1><span>${c.names.first}</span><i>&amp;</i><span>${c.names.second}</span></h1>
-      <time>${weddingDate(c)}</time>
-    </div>`;
+  const src=pictures(c).hero,d=parts(c.main?.date),{first,second}=c.names;
+  const roman=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D');
+  return html`<div class="kr-page">
+    <div class="kr-hi">Gửi ${c.guest('bạn')}, đến chung vui nhé!</div>
+    ${d?html`<div class="kr-num">${d.mm}<i></i>${d.dd}</div>`:''}
+    ${src?html`<img class="kr-photo" src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
+    <h1 class="${Math.max(first.length,second.length)>10?'kr-long':''}"><span>${first}</span><i>&amp;</i><span>${second}</span></h1>
+    <div class="kr-roman" aria-hidden="true"><span>${roman(first)}</span><span>${roman(second)}</span></div>
+    ${d?html`<time>${d.dd} · ${d.mm} · ${d.y}<span>${d.weekday}</span></time>`:''}
+    ${d&&c.has('countdown')?countdown(c):''}
+    <em>with love</em>
+  </div>`;
+}
+
+function gallery(c){
+  const {album}=pictures(c);
+  return html`<h2>Ảnh cưới</h2><div class="kr-gallery" data-album-layout="editorial">
+    ${album.map(({src,caption},i)=>html`<figure data-photo-index="${i}">
+      <img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy">
+      ${caption?html`<figcaption>${caption}</figcaption>`:''}
+    </figure>`)}
+  </div>`;
+}
+// Group by intrinsic ratios, leaving the last image for the window reveal.
+function book(el){
+  const grid=el.querySelector('.kr-gallery'),figs=[...grid.children];
+  if(figs.length>2)figs.at(-1).classList.add('kr-last');
+  const wide=matchMedia('(min-width:1024px)');
+  let pending;
+  function layout(){
+    const rows=[],last=figs.length>2?figs.at(-1):null;
+    const ratio=f=>+f.dataset.ratio||.75;
+    const sum=row=>row.reduce((n,f)=>n+ratio(f),0);
+    figs.forEach(f=>{f.style.marginLeft=''});
+    if(wide.matches){
+      for(const f of figs){
+        if(f===last)break;
+        if(!rows.length||sum(rows.at(-1))>=1.9)rows.push([]);
+        rows.at(-1).push(f);
+      }
+      if(rows.length>1&&rows.at(-1).length===1&&sum(rows.at(-1))<1){
+        const tail=rows.pop();
+        rows.at(-1).push(...tail);
+      }
+      rows.forEach((row,i)=>{
+        const total=Math.max(1.9,sum(row));
+        row.forEach(f=>f.style.width='calc((100% - '+(row.length-1)*20+'px) * '+ratio(f)/total+')');
+        if(i%2===0&&sum(row)<1.9)row[0].style.marginLeft='auto';
+      });
+    }else{
+      figs.forEach(f=>{f.style.width='';f.style.marginLeft=''});
+      let run=[];
+      const flush=()=>{
+        while(run.length>7){
+          rows.push(run.splice(0,Math.min(6,run.length-4)),[run.shift()]);
+        }
+        if(run.length)rows.push(run);
+        run=[];
+      };
+      for(let i=0;i<figs.length;i++){
+        const f=figs[i];
+        if(f===last)break;
+        if(!i||ratio(f)>1.05){flush();rows.push([f])}
+        else if(figs.length>=7)run.push(f);
+        else if(i%3===2&&i+1<figs.length-1&&ratio(figs[i+1])<=1.05)rows.push([f,figs[++i]]);
+        else rows.push([f]);
+      }
+      flush();
+    }
+    if(last)rows.push([last]);
+    const signature=wide.matches+':'+rows.map(row=>row.length).join();
+    if(grid.dataset.groups===signature)return;
+    grid.dataset.groups=signature;
+    grid.replaceChildren(...rows.map(row=>{
+      const div=document.createElement('div');
+      div.className=row[0]===last?'kr-window':wide.matches?'kr-row':row.length>2?'kr-strip':row.length===2?'kr-pair':'kr-single';
+      div.append(...row);
+      return div;
+    }));
+  }
+  const repaint=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(layout)};
+  for(const f of figs){
+    const img=f.querySelector('img');
+    function mark(){
+      if(!img.naturalWidth)return;
+      f.dataset.ratio=img.naturalWidth/img.naturalHeight;
+      repaint();
+    }
+    if(img.complete)mark();else img.addEventListener('load',mark,{once:true});
+  }
+  wide.addEventListener('change',repaint);
+  layout();
+}
+function schedule(c){
+  return html`<h2>Thông tin lễ cưới</h2><p>${weddingDate(c)}</p>
+    ${c.main?.date?calendar(c,{date:c.main.date}):''}
+    <div class="kr-times">${c.events.map((e,i)=>{
+      const d=parts(e.date);
+      return html`<article data-ev="${i}">
+        <div>${d&&!c.announce&&c.kind!=='cam-on'?html`<time>${d.h}:${d.mi}</time>`:''}
+          <div><h3>${e.title}</h3>${e.date?.slice(0,10)!==c.main?.date?.slice(0,10)&&d?html`<small>${d.dd}/${d.mm}/${d.y}</small>`:''}
+          ${e.venue||e.address||e.coords?html`<a href="#kr-place-${i}">${e.venue||e.address||'Địa điểm'}</a>`: ''}
+          ${e.note?html`<p>${br(e.note)}</p>`: ''}</div></div>
+        ${!c.announce&&c.kind!=='cam-on'&&e.gcal?html`<a target="_blank" rel="noopener" href="${e.gcal}">Thêm vào Google Calendar ↗</a>`:''}
+        ${!c.announce&&c.kind!=='cam-on'&&e.ics?html`<a href="${e.ics}" download="lich-${i+1}.ics" data-sh="ics">Thêm vào Outlook / Apple Calendar ↓</a>`:''}
+      </article>`;
+    })}</div>${renderFamilies(c,'kr')}`;
+}
+function venue(c){
+  return html`${c.events.map((e,i)=>{
+    const q=e.address||e.coords||e.venue;
+    return html`<article data-ev="${i}" id="kr-place-${i}"><h2>${e.venue||e.title}</h2><p>${e.address}</p>
+      ${q?html`<iframe loading="lazy" title="Bản đồ ${e.venue||e.title}" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&amp;output=embed"></iframe>
+      <a class="kr-link" target="_blank" rel="noopener" href="${mapUrl({...e,label:e.venue})}">Chỉ đường ↗</a>`:''}
+    </article>`;
+  })}`;
+}
+
+// A subdivided flap follows the CSS hinge. Keep the pocket and live letter in the DOM.
+async function paper(button,c,busy){
+  if(!window.WebGL2RenderingContext||navigator.connection?.saveData||navigator.deviceMemory<3)return;
+  let renderer,mesh,frame,texture;
+  const stop=()=>{
+    cancelAnimationFrame(frame);
+    button.classList.remove('kr-gl');
+    if(!renderer)return;
+    mesh?.geometry.dispose();mesh?.material.dispose();texture?.dispose();
+    renderer.domElement.remove();renderer.dispose();renderer.forceContextLoss();
+    renderer=null;
+  };
+  try{
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true});
+    if(!context)return;
+    const {THREE:T}=await c.lib('three');
+    if(busy()||c.opened||c.reduced||c.effectsOff){context.getExtension('WEBGL_lose_context')?.loseContext();return}
+    renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    const flap=button.querySelector('.kr-flap'),scene=new T.Scene();
+    const camera=new T.PerspectiveCamera(45,1,300,1900);
+    camera.position.z=1300;
+    const geo=new T.PlaneGeometry(1,1,32,28),pos=geo.attributes.position;
+    const image=document.createElement('canvas');
+    image.width=image.height=256;
+    const g=image.getContext('2d');
+    g.fillStyle='#f9f3e9';g.fillRect(0,0,256,256);
+    for(let i=0;i<24000;i++){g.fillStyle=i%2?'#927b6012':'#ffffff39';g.fillRect(Math.random()*256,Math.random()*256,1,1)}
+    texture=new T.CanvasTexture(image);texture.colorSpace=T.SRGBColorSpace;
+    mesh=new T.Mesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,map:texture,roughness:.94}));
+    mesh.frustumCulled=false;
+    const light=new T.DirectionalLight(0xfff6e9,1.95);
+    light.position.set(2,3,5);
+    scene.add(mesh,light,new T.AmbientLight(0xfffaf4,1.65));
+    canvas.className='kr-3d';
+    button.append(canvas);
+    let last='',previous=0,lag=0;
+    function draw(){
+      if(c.opened||c.reduced||c.effectsOff||!button.isConnected||context.isContextLost())return stop();
+      if(last&&!busy()&&previous===0&&!Number(button.style.getPropertyValue('--p'))&&
+          renderer.domElement.width===Math.floor(button.clientWidth*renderer.getPixelRatio())&&
+          renderer.domElement.height===Math.floor(button.clientHeight*renderer.getPixelRatio())){
+        frame=requestAnimationFrame(draw);
+        return;
+      }
+      const style=getComputedStyle(flap),matrix=new DOMMatrix(style.transform);
+      const a=Math.abs(Math.atan2(matrix.m23,matrix.m22));
+      const w=button.clientWidth,h=button.clientHeight,x=flap.offsetWidth,y=flap.offsetHeight;
+      const key=[w,h,a,style.translate].join();
+      if(last!==key||Math.abs(lag)>.001){
+        if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())||!last){
+          camera.fov=360/Math.PI*Math.atan(h/2600);camera.aspect=w/h;camera.updateProjectionMatrix();
+          renderer.setSize(w,h,false);
+        }
+        last=key;
+        lag=lag*.74+(a-previous)*.86;
+        previous=a;
+        const tip=x>y ? .62 : .565;
+        const dy=parseFloat(style.translate.split(' ')[1])||0;
+        for(let i=0;i<pos.count;i++){
+          const v=Math.floor(i/33)/28,u=i%33/16-1;
+          const bend=a-Math.sin(a)*v*Math.min(.32,lag+.085);
+          const length=v*y*tip;
+          pos.setXYZ(i,u*x*.5*(1-v*.975),h/2-flap.offsetTop-dy-length*Math.cos(bend),
+            length*Math.sin(bend)+Math.sin(v*Math.PI)*2);
+        }
+        geo.computeVertexNormals();
+        pos.needsUpdate=true;
+        mesh.material.color.set(a>1.57?0x695b4e:0xfffdfa);
+        canvas.style.zIndex=a>1.57?'2':'6';
+        renderer.render(scene,camera);
+        button.classList.add('kr-gl');
+      }
+      frame=requestAnimationFrame(draw);
+    }
+    c.on('open',stop);
+    draw();
+  }catch{stop()}
+}
+
+function scratch(el,c){
+  const canvas=el.querySelector('canvas'),btn=el.querySelector('button');
+  const g=canvas.getContext('2d');
+  function show(){canvas.hidden=btn.hidden=true;el.classList.add('kr-read')}
+  btn.onclick=show;
+  if(!g||c.reduced||c.effectsOff)return show();
+  const tint=()=>{
+    g.fillStyle='rgba(239,230,217,.74)';
+    g.fillRect(0,0,480,680);
+    g.fillStyle='#44392d';g.textAlign='center';g.font='22px Georgia';
+    g.fillText('Chà nhẹ để đọc thư',240,615);
+    bindScratch(canvas,g,show,{brush:50,coverage:.45});
+  };
+  const image=document.querySelector('#doi-uyen-uong .kr-photo');
+  if(image?.naturalWidth){
+    const s=Math.max(480/image.naturalWidth,680/image.naturalHeight);
+    const w=image.naturalWidth*s,h=image.naturalHeight*s;
+    g.drawImage(image,(480-w)/2,(680-h)/2,w,h);
+  }else{g.fillStyle='#cbbba4';g.fillRect(0,0,480,680)}
+  tint();
+  c.on('effects',()=>{if(c.effectsOff)show()});
+  c.on('motion',()=>{if(c.reduced)show()});
+}
+
+function finish(c){
+  const src=pictures(c).thanks;
+  return html`<p>${br(c.texts.thanksCustom||'Cảm ơn bạn đã chung vui cùng chúng mình.')}</p>
+    <h2>${c.names.pair}</h2><p>Thân mến</p><em>yours, always</em>
+    ${contacts(c,'kr')}
+    <p>Để lại dấu của bạn trên lá thư này nhé</p>
+    <button type="button" class="kr-stamp" aria-label="Giữ để đóng dấu kỷ niệm">
+      <span>${seal(c)}</span>Giữ để đóng dấu kỷ niệm
+    </button>
+    <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output>
+    <button type="button" class="kr-ps" aria-expanded="false">P.S.</button>
+    <div hidden><p>Hẹn gặp bạn trong ngày vui của chúng mình!</p>
+    ${src?html`<img class="ss-end" src="${src}" loading="lazy" alt="${c.names.pair}">`:''}</div>`;
 }
 function stamp(el,c){
-  const button=el.querySelector('.kr-stamp');
-  const done=el.querySelector('output');
+  const button=el.querySelector('.kr-stamp'),ps=el.querySelector('.kr-ps');
   bindHoldAction(button,c,{duration:900,onComplete(){
     button.disabled=true;
-    done.hidden=false;
+    el.querySelector('output').hidden=false;
   }});
+  ps.onclick=()=>{
+    const box=ps.nextElementSibling;
+    box.hidden=!box.hidden;
+    ps.setAttribute('aria-expanded',String(!box.hidden));
+  };
 }
+
+function effects(el,c){
+  const root=document.documentElement;
+  const hero=document.querySelector('#doi-uyen-uong');
+  const quick=document.querySelector('.sh-quick-btn');
+  if(quick){
+    const bar=document.createElement('nav');
+    bar.className='kr-quick';
+    bar.setAttribute('aria-label','Đi nhanh');
+    quick.before(bar);
+    bar.append(quick);
+    quick.setAttribute('aria-label',quick.textContent);
+    const indicator=new IntersectionObserver(([entry])=>bar.classList.toggle('kr-at-top',entry.isIntersecting));
+    indicator.observe(hero.querySelector('.kr-hi'));
+    for(const [id,label] of [['dia-diem','Địa điểm'],['rsvp','Hồi âm']]){
+      if(!document.getElementById(id))continue;
+      const link=document.createElement('a');
+      link.href='#'+id;link.textContent=label;bar.append(link);
+    }
+  }
+  let context;
+  hero.addEventListener('click',e=>{
+    if(c.effectsOff||c.reduced||e.target.closest('a,button'))return;
+    for(let i=0;i<9;i++){
+      const petal=document.createElement('i');
+      petal.className='kr-petal';
+      petal.style.left=e.clientX+'px';petal.style.top=e.clientY+'px';
+      document.body.append(petal);
+      const x=(i-4)*21,y=30+Math.random()*80;
+      const anim=petal.animate([{transform:'scale(.4)'},{transform:'translate('+x+'px,-'+y+'px) rotate(125deg)'},{opacity:0,transform:'translate('+x*1.5+'px,62px) rotate(310deg)'}],{duration:960+i*42,easing:'ease-out'});
+      anim.onfinish=()=>petal.remove();
+    }
+  });
+  let version=0;
+  async function sync(){
+    const id=++version;
+    context?.revert();
+    if(!c.opened||c.effectsOff||c.reduced)return;
+    try{
+      const {gsap,ScrollTrigger}=await c.lib('scroll');
+      if(id!==version)return;
+      context=gsap.context(()=>{
+        const lines=document.querySelectorAll('#chuyen article,.sh-scene h2,.kr-times article,#dia-diem article,.guest-details,.kr-rsvp');
+        for(const item of lines){
+          if(item.getBoundingClientRect().top<innerHeight*.9)continue;
+          gsap.from(item,{opacity:0,x:26,duration:.95,ease:'power3.out',clearProps:'opacity,transform',
+            scrollTrigger:{trigger:item,start:'top 94%',once:true}});
+        }
+        const final=document.querySelector('.kr-last');
+        if(final){
+          gsap.fromTo(final,{'--reveal':0},{'--reveal':1,ease:'none',scrollTrigger:{trigger:final,start:'top 50%',end:'bottom 96%',scrub:true}});
+        }
+        document.querySelectorAll('.kr-gallery figure:not(.kr-last)').forEach((item,i)=>{
+          gsap.fromTo(item,{rotationY:i%2?24:-24,y:48},{rotationY:0,y:0,ease:'none',scrollTrigger:{trigger:item,start:'top bottom',end:'center 64%',scrub:.35}});
+        });
+        ScrollTrigger.refresh();
+      },root);
+    }catch{/* Static reading stays available offline. */}
+  }
+  c.on('open',sync);c.on('motion',sync);c.on('effects',sync);
+  if(c.opened)sync();
+}
+
 export default seasonTheme({
   id:'korean',name:'Korean · Dấu Sáp',tagline:'Vén nắp thư màu ngà, đóng dấu kỷ niệm bên lời cảm ơn.',
-  colors:['#ebe6dd','#ad7862','#3a302b'],hero,mark:()=>html`<hr class="kr-rule">`,
+  fonts:'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500&display=swap',
+  colors:['#e8e0d5','#8d7255','#2b2622'],hero,mark:()=>'',autoReveal:false,
   gate:{id:'wax-letter',render:cover,duration:2800,bind},
-  sections:s=>[s.invite,s.day,s.events,s.album,s.story,s.details,s.note,s.reply,s.gift,s.book,
-    {...s.end,mount:stamp,render:c=>html`${s.end.render(c)}
-      <button type="button" class="kr-stamp">${seal(c)}<span>Giữ để đóng dấu kỷ niệm</span></button>
-      <output hidden>Thư đã có dấu của ${c.guest('bạn')}.</output>`},
+  sections:s=>[
+    s.story,{...s.album,render:gallery,mount:book},
+    {...s.events,provides:['when','where','map','countdown'],render:schedule,mount:effects},
+    {...s.details,when:c=>!!(c.data.dressCode||c.data.dressColors?.length),render:c=>guestDetails({data:{dressCode:c.data.dressCode,dressColors:c.data.dressColors}})},
+    {id:'dia-diem',label:'Địa điểm',when:c=>c.events.some(e=>e.venue||e.address||e.coords),render:venue},
+    {id:'dan-do',label:'Dặn dò',when:c=>!!(c.data.tips||c.data.program),render:c=>guestDetails({data:{tips:c.data.tips,program:c.data.program}})},
+    {...s.note,mount:scratch,render:c=>html`<h2>Đôi lời gửi bạn</h2>
+      <div class="kr-note"><p>${br(c.data.privateNote)}</p><canvas width="480" height="680" aria-hidden="true"></canvas></div>
+      <button type="button" class="kr-link">Đọc thư ngay</button>`},
+    {...s.reply,render:c=>html`<h2>Xác nhận tham dự</h2><p>${c.data.deadline}</p>
+      <div class="kr-rsvp">${renderRsvpBlock(c,'kr')}</div>`},
+    s.gift,s.book,{...s.end,mount:stamp,render:finish},
   ],
 });

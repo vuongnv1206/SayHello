@@ -231,7 +231,7 @@ for(const [theme,hero,thanks] of [
   [hiyoriA,still('thanks'),still('hero')],
   [lanna,sun(3),sun(1)],
   [jardim,beach('hero'),beach('thanks')],
-  [korean,beach('thanks'),beach('hero')],
+  [korean,beach('hero'),beach('thanks')],
 ]){
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
@@ -242,6 +242,20 @@ for(const [theme,hero,thanks] of [
       album:[still('gate'),still('street'),still('tea'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
     sample.program='09:00 | Lễ gia tiên\n11:00 | Đón khách\n11:30 | Khai tiệc\n13:00 | Chụp ảnh cùng hai gia đình';
     sample.tips='Tìm đường đến tiệc thế nào? | Bạn chọn Chỉ đường ở phần Lịch cưới để mở bản đồ.\nMình đi cùng người thân được không? | Khi hồi âm, bạn cho chúng mình biết tổng số khách để hai nhà chuẩn bị nhé.';
+  }
+  if(theme.id==='korean'){
+    sample.images.album=[beach('walk'),beach('bride'),beach('groom'),beach('sail'),beach('dinner'),sun(7),sun(8),sun(6)];
+    sample.story=[
+      {date:'2018.04',title:'Trận cầu đầu tiên',text:'Anh giao cầu, em đỡ hụt. Cả sân đã về hết mà hai đứa vẫn ở lại tập thêm một chút.'},
+      {date:'2020.07',title:'Chiếc xe cũ',text:'Xe hỏng ngay ngày đầu đi biển. Chờ bác sửa xe, hai đứa ngồi bên đường ăn hết nửa quả dưa.'},
+      {date:'2023.05',title:'Ô cửa đầy nắng',text:'Ngày dọn về nhà mới, mình treo bóng bay ngoài ban công. Gió kéo cả chùm sang nhà bên.'},
+      {date:'2026.06',title:'Bó hoa trên sân',text:'Anh mang hoa về sân cầu năm ấy. Em vẫn đỡ hụt quả đầu tiên, nhưng lần này đã kịp nói đồng ý.'}
+    ];
+    sample.dressCode='Nếu thích, bạn có thể chọn màu áo theo những sắc trời, nắng và mây của buổi tiệc.';
+    sample.dressColors=['#577dac','#f8f6f0','#e7ae61','#a6c3d8'];
+    sample.tips='Đón khách | Mời bạn đến sớm 15 phút để cùng chụp ảnh.\nGửi xe | Có chỗ gửi xe tại sảnh chính.';
+    sample.deadline='Mong bạn hồi âm trước ngày 10 tháng 4.';
+    sample.privateNote='Hôm ấy, nhớ tìm chúng mình giữa đám đông nhé.\n\nCó rất nhiều điều muốn kể, nhưng điều đầu tiên vẫn là cảm ơn bạn đã có mặt trong những năm tháng ấy.\n\nHẹn nhau một tấm ảnh thật vui!';
   }
   if(theme.id==='jardim')sample.deadline='Hồi âm trước 10 tháng 4';
   if(theme.id==='lanna'){

@@ -11,7 +11,7 @@ const editorialNames = new Map([
   ["trang-non", "Trăng Non Hẹn Rằm"],
   ["but-nghien", "Bút Nghiên Thảo Ước"],
   ["gam-son", "Gấm Son Thêu Hỷ"],
-  ["vows", "VOWS"], ["hiyori-a", "Hiyori A"], ["lanna", "Lanna"], ["jardim", "Jardim"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
+  ["vows", "VOWS"], ["hiyori-a", "Hiyori A"], ["lanna", "Lanna"], ["jardim", "Jardim"], ["korean", "Korean"], ["hiyori-b", "Hiyori B"], ["exhibit", "Exhibit"],
   ["botanical-pressed-wildflower", "Hoa Đồng Nội"], ["wild-stems", "Wild Stems"], ["heritage", "Heritage"], ["stitch", "Stitch"], ["starlit", "Đêm Sao"], ["hiyori-winter", "Mùa Đông"], ["xitie-chinese", "Song Hỷ"],
 ]);
 export const hasEditorialFields = (theme: string) => editorialNames.has(theme);
@@ -43,7 +43,7 @@ export function VowsFields({value,onChange,theme}:{theme:string;value:VowsCopy;o
         <input className={field} maxLength={150} value={value.deadline||""} onChange={e=>set({deadline:e.target.value})}/>
       </label>
     </>}
-    {(theme==="vows"||exhibit||theme==="stitch"||theme==="starlit")&&<>
+    {(theme==="vows"||exhibit||theme==="stitch"||theme==="starlit"||theme==="korean")&&<>
       <label className="mt-4 flex items-center gap-2">
         <input type="checkbox" checked={!!value.paperInvite} onChange={e=>set({paperInvite:e.target.checked})}/>
         Hỏi khách có muốn nhận thiệp giấy khi hồi âm

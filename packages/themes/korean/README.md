@@ -1,23 +1,23 @@
 # M16 · Korean · Dấu Sáp
 
-## Rà lại bằng Source Inspector
+Standard tạm thời. Mã công khai `korean` · [Case 7](https://xitie.co/demo/korean/?to=An&case=7) · [Bố cục và tương tác](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Demo `/demo/korean/?k=An`. Chờ chủ dự án xem ở bước ⑥.
 
-[nguồn] wk-grain trên body::after dùng fractalNoise, ô 280 px và 8 vị trí mỗi 840 ms. Đã bổ sung lớp hạt không bắt chạm. [đo] Chrome 320/390/1440 nhận kr-grain và dừng khi tắt ✦. Đã thử lại mở và cuộn desktop sau lần đầu chờ quá hạn. Chưa kiểm chi phí trên máy thật.
+## Căn cứ và chuyển thể
 
-Standard tạm thời. Mã công khai `korean`. [Nguồn](https://xitie.co/demo/korean/?to=An&case=7) · [Bố cục](basic/theme.js) · [Mỹ thuật](basic/theme.css) · Đường dẫn thử `/demo/korean/`.
+- **Bố cục.** [nguồn] Source Inspector ở 320, 390 và 1440 px, đối chiếu HTML, demo-cases.js và render.js. Xác nhận `data-cover="edge"`. Tháng, ngày và đường kẻ ở trên ảnh thẳng góc. Tên hai phía, dòng chữ Latin, ngày và thứ, đếm ngược, chữ ký. Desktop chia đôi từ 1024 px. Sau đó là bốn mốc, album, lịch tối, màu áo, địa điểm, dặn dò, thư cào, hồi âm và phong bì kết.
+- **Chất liệu và chữ.** [nguồn] style.css dùng Xitie Serif, Cormorant Garamond, Noto Sans TC và Great Vibes. [bản Việt] Cormorant Garamond, EB Garamond và Great Vibes từ kho, Noto Sans cho tiếng Việt. Tên co theo độ dài, dòng thứ hai bỏ dấu. Bóng cửa, hạt giấy 280 px đổi 8 bước trong 840 ms và dấu sáp dựng riêng. Không chép ảnh, font riêng hoặc họa tiết nguồn.
+- **Mở thư.** [nguồn] dress(), intro-drag.js, letter3d.js và wk-card-seq. Khổ dọc min(76vw, 46svh) × 1,25, khổ ngang min(44vw, 74svh, 672px) × 0,67. [bản Việt] bindCoverPull điều khiển nắp. Bản sao DOM đầu thiệp nằm trong hai lớp cắt ngược chiều. Nắp gập 980 ms từ 140 ms, xuống dưới ở 480 ms, rút và phóng thư từ 600 ms trong 2,2 giây. Three.js qua c.lib uốn lưới nắp, CSS gập dự phòng. Sáp và túi là lớp DOM/SVG, chưa mô phỏng nứt sáp, bụi hay ánh sáng vật lý như bản WebGL gốc.
+- **Cuộn.** [nguồn] planBook chia theo tỷ lệ, với từ 7 ảnh thì gom dải trên điện thoại. [bản Việt] 8 ảnh thay vì 6, desktop xếp hàng theo tỷ lệ cộng dồn 1,9. GSAP và ScrollTrigger mở ô cửa trên ảnh cuối và xoay ảnh theo cuộn. Có thể cuộn ngược, bản tĩnh vẫn đọc được.
+- **Tương tác.** Chạm trang đầu rải cánh, bấm ảnh xem lớn, cào thư hoặc chọn Đọc thư ngay, giữ dấu 900 ms, mở P.S. Ảnh kết nằm trong P.S. Giữ biểu mẫu SayHello, các lễ của hai nhà và lời chúc khi bật. Đóng dấu chỉ là kỷ niệm tại chỗ. Tắt ✦ hoặc giảm chuyển động bỏ hiệu ứng và hiện thư. Không đưa công cụ quảng bá, AR và nhạc demo của nguồn vào thiệp.
 
-## Cơ chế và mỹ thuật
+## Đối chiếu
 
-[nguồn] Đọc HTML, templates/wedding-korean/style.css và render.js. Nhánh CSS có phong bì 76vw hoặc 46svh, cao 1,25 lần chiều rộng. Khổ ngang desktop cao 0,67. Nắp xoay 180° trong 980 ms từ 140 ms, hạ lớp tại 480 ms. Rút thư từ 600 ms trong 2,2 giây. Giữ dấu 900 ms.
+[đo] Chromium, cùng mốc sau chạm 620 / 1460 / 2130 ms và sau khi mở. Tọa độ CSS làm tròn của ảnh và dòng tên sau mở trùng nguồn.
 
-[bản Việt] Chốt case=7, data-cover=edge. Ảnh viền thẳng trên giấy, tháng trước ngày. Desktop chia đôi, ảnh bên phải. Dùng Cormorant Garamond trong kho (Book) và Season cho tiếng Việt. Nắp gập và bóng cửa sổ bằng CSS, kéo bằng bindCoverPull. Chưa có mô phỏng giấy WebGL, chữ Xitie Serif và dòng phiên âm của nguồn. Giữ dấu cuối thiệp 900 ms chỉ phản hồi tại chỗ.
+| Khung | Ảnh x, y | Rộng × cao | Tên y | Ngày y |
+| --- | --- | --- | --- | --- |
+| 320 × 568 | 24, 112 | 272 × 320 | 448 | 527 |
+| 390 × 844 | 24, 112 | 342 × 572 | 700 | 779 |
+| 1440 × 900 | 756, 72 | 540 × 756 | 682 | 804 |
 
-## Kiểm chứng
-
-[đo] Ảnh ở 320 px rộng 272, cao 320. 390 px ảnh 342 × 572, y=112 nguồn và 113 bản Việt. 1440 px cùng x=756, y=72 và 540 × 756. Hàng tên y=682/683.
-
-[đo] Đối chiếu nguồn và bản Việt trong Chromium ở 320 × 568, 390 × 844 và 1440 × 900. Kiểm tra chiều ngang trang, bìa, nội dung mở và tám ảnh album riêng. Ảnh minh họa từ kho dự án chỉ dùng cho demo. Khi không có ảnh đầu, theme giữ tên và thông tin lễ.
-
-[đo] Mở ảnh đầu album tại 390 px, chuyển sang ảnh kế bằng phím mũi tên, thấy bộ đếm 3 / 10 gồm cả ảnh đầu và ảnh kết, đóng bằng Escape. Có hai liên kết chỉ đường ngoài và biểu mẫu hồi âm. Không gửi phản hồi.
-
-Chưa đo sai lệch xuyên suốt từng khung, chưa kiểm lại lưu qua trình tạo, phản hồi tài khoản thật, Safari iOS và Zalo trên thiết bị. Chờ chủ dự án xem, chưa duyệt phát hành.
+[đo] Kiểm tra từ đầu đến cuối, tên dài không tràn trang, 0/1/3/8/15 ảnh qua renderDocument. Đã thử hủy kéo, mở, bỏ qua, album, cào, giữ ngắn/dài, P.S., tắt ✦, mở thẳng, lite và giảm chuyển động. Cả hai bản đồ nhúng tải được qua link LAN, nút Hồi âm đi đến form với tên An. Chưa gửi hồi âm, mở ứng dụng bản đồ ngoài hoặc thử Safari iOS/Zalo trên máy thật. Nội dung tiếng Việt, ảnh và số lễ làm thay đổi chiều dài các phần sau.

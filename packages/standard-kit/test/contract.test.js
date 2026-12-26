@@ -372,3 +372,31 @@ test('Jardim · thiệp ngắn dùng lịch, hạn hồi âm và ảnh của kh�
     for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
   }
 });
+
+test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và lịch của khách', () => {
+  const demo=STANDARD_DEMOS.korean;
+  const {value}=parseInvitationInput({
+    theme:'korean',slug:'loi-hen',groom:'Nguyễn Hoàng Minh Quân',bride:'Nguyễn Thị Quỳnh Anh',
+    events:[{title:'Tiệc cưới',date:'2027-05-21T18:00',venue:'Sảnh Lam'}],
+    vows:{story:[{date:'2020.01',title:'Lần hẹn đầu',text:'Buổi chiều bên hồ'}],
+      deadline:'Hẹn trước ngày 15',dressColors:['#315474'],privateNote:'Chỉ gửi người nhận',
+      tips:'Lối vào | Cổng số ba',contacts:'Cô dâu | https://zalo.me/123456789'}
+  });
+  const theme=STANDARD_THEMES.korean;
+  const bare=renderDocument(theme,buildInviteData(demo,{...value.content,vows:undefined},'loi-hen'));
+  assert.doesNotMatch(bare,/id="album"|id="chuyen"|id="loi-nhan"|id="luu-y"|id="dan-do"|Trận cầu đầu tiên/);
+  const data=buildInviteData(demo,value.content,'loi-hen');
+  for(const n of [0,1,3,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/anh-'+i+'.webp');
+    const doc=renderDocument(theme,{...data,images:{personal:true,album}});
+    for(const text of ['Buổi chiều bên hồ','Chỉ gửi người nhận','Cổng số ba','#315474','Hẹn trước ngày 15','https://zalo.me/123456789','lich-1.ics'])assert.ok(doc.includes(text),text);
+    for(const src of [demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
+    assert.equal(doc.includes('id="album"'),n>1);
+    for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
+    let prev=-1;
+    for(const id of ['doi-uyen-uong','chuyen',...(n>1?['album']:[]),'su-kien','luu-y','dia-diem','dan-do','loi-nhan','rsvp','cam-on']){
+      const pos=doc.indexOf('id="'+id+'"');
+      assert.ok(pos>prev,id);prev=pos;
+    }
+  }
+});
