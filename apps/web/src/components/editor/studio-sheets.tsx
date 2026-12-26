@@ -15,6 +15,8 @@ import { PhotoEditor } from "./photos/photo-editor";
 import { blankEvent, SIDES, TITLES, WHO, type AccountForm, type EventForm, type Family, type ThemeChoice } from "./types";
 import type { StudioSheetKey } from "./studio-types";
 import type { PhotoPlacement } from "./draft-history";
+import { StudioExtras } from "./studio-extras";
+import type { VowsCopy } from "./sections/vows-fields";
 import { SceneIndex, type SceneEntry } from "./scene-index";
 
 const studioInput =
@@ -277,6 +279,8 @@ export type StudioSheetsProps = {
   musicStart: number;
   tracks: [string, string][];
   onVoice: (v: string) => void;
+  vows: VowsCopy;
+  onVows: (v: VowsCopy) => void;
   onMusic: (v: string) => void;
   onMusicStart: (v: number) => void;
   address: string;
@@ -338,7 +342,7 @@ export function StudioSheets({
   musicStart,
   tracks,
   onVoice,
-  onMusic,
+  vows, onVows, onMusic,
   onMusicStart,
   address,
   onSlug,
@@ -392,6 +396,7 @@ export function StudioSheets({
 
           {sheet === "add" && (
             <div className="grid gap-1">
+              <StudioExtras theme={theme} value={vows} onChange={onVows} sections={sections} toggleSection={toggleSection} />
               {(["music", "bank"] as const).map((key) => (
                 <button key={key} type="button" onClick={() => onOpenSheet?.(key)}
                   className="flex min-h-12 cursor-pointer items-center justify-between rounded-lg px-2 text-left text-base hover:bg-[var(--studio-hover)]">

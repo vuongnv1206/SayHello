@@ -1316,6 +1316,8 @@ export function StudioCanvas({
     }
   }, [destination, readOnly, activeSlot, buffers, payload, loadIntoInactive]);
 
+  // History clones nested fields even on unrelated edits. Refresh only on content changes.
+  const editorialContent = JSON.stringify(payload.vows);
   useEffect(() => {
     const controller = new AbortController();
     const t = window.setTimeout(() => {
@@ -1325,7 +1327,7 @@ export function StudioCanvas({
       window.clearTimeout(t);
       controller.abort();
     };
-  }, [payload.theme, payload.photoRevision, payload.sectionLayout, structuralVersion, loadIntoInactive]);
+  }, [payload.theme, payload.photoRevision, payload.sectionLayout, editorialContent, structuralVersion, loadIntoInactive]);
 
   // Xoá inline overlay khi đổi mẫu hoặc đổi cấu trúc
   const prevThemeForInlineRef = useRef(payload.theme);
