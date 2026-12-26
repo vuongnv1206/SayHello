@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi đổi thiết lập nghe thử, dọn riêng bộ hẹn giờ và trình nghe sự kiện. Chỉ dừng phần tử âm thanh khi đóng hoặc thay bài. Kiểm tra cả vị trí phát và số lần nhận sự kiện pause bằng tệp im lặng.
+
 - Hộp xác nhận xóa giữ ID ảnh, không giữ chỉ số đang hiển thị vì album có thể đổi thứ tự. Dùng URL ảnh thu nhỏ có sẵn và cho phép ngắt dòng tên tệp dài.
 
 - Tệp được thêm khi thay ảnh vẫn tồn tại trong kho sau hoàn tác. Đánh dấu ẩn tệp mới trong lịch sử bố cục của mẫu để tránh tự thêm vào album. Không chuyển khung cắt cũ sang ảnh mới. Khi thay ảnh, giữ những mẫu đã lưu độc lập với tệp mới. Khi thêm ảnh vào kho theo cách thông thường, vẫn dùng chung.

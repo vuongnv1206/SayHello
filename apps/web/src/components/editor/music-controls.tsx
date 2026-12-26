@@ -114,11 +114,15 @@ function Track({ src, start, options = defaults, setStart, update, inherited }: 
   useEffect(() => {
     const audio = ref.current;
     if (!audio) return;
-    const cleanup = bindPlayback(audio, start, options);
-    return () => {
-      audio.pause();
-      cleanup();
-    };
+    return () => audio.pause();
+  }, []);
+  useEffect(() => {
+    const audio = ref.current;
+    if (audio && !audio.paused && audio.readyState >= 1) audio.currentTime = start;
+  }, [start]);
+  useEffect(() => {
+    const audio = ref.current;
+    if (audio) return bindPlayback(audio, start, options);
   }, [start, options]);
 
   function listen() {

@@ -38,6 +38,30 @@ try {
     await button("Hiện tất cả bản nhạc").click();
     assert.equal(await slider("Âm lượng").count(),0);
     await button("Nâng cao").click();
+    await slider("Bắt đầu").waitFor();
+    await button("Nghe thử").click();
+    await page.waitForFunction(()=>document.querySelector("audio").currentTime>.5);
+    await page.evaluate(()=>{
+      const audio=document.querySelector("audio");
+      window.previewPauses=0;
+      audio.addEventListener("pause",()=>window.previewPauses++);
+    });
+    await slider("Âm lượng").press("ArrowRight");
+    await page.waitForFunction(()=>document.querySelector("audio").volume===.61);
+    await page.getByText("Phát lặp",{exact:true}).click();
+    await page.getByText("Phát lặp",{exact:true}).click();
+    await slider("Âm lượng").press("ArrowLeft");
+    assert.ok(await page.evaluate(()=>{
+      const a=document.querySelector("audio");
+      return !window.previewPauses && !a.paused && a.currentTime>=.5 && a.volume===.6;
+    }));
+    await slider("Bắt đầu").press("ArrowRight");
+    await page.waitForFunction(()=>document.querySelector("audio").currentTime>=1);
+    await slider("Bắt đầu").press("ArrowLeft");
+    await page.waitForFunction(()=>document.querySelector("audio").currentTime<.9);
+    assert.equal(await page.evaluate(()=>window.previewPauses),0);
+    await button("Dừng").click();
+    await button("Nghe thử").waitFor();
     await slider("Bắt đầu").press("ArrowRight");
     await slider("Kết thúc").press("Home");
     await slider("Âm lượng").press("ArrowRight");

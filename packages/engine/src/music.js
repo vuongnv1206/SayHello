@@ -79,7 +79,14 @@ export function bindPlayback(audio, start, options) {
   audio.addEventListener('pause',pause);
   audio.addEventListener('timeupdate',check);
   audio.addEventListener('ended',ended);
-  if (audio.readyState >= 1) reset();
+  if (audio.paused) {
+    if (audio.readyState >= 1) reset();
+  } else {
+    // Editing a playing preview should not restart it or reapply the fade.
+    audio.volume = target;
+    if (audio.currentTime < from() || (options.end && audio.currentTime >= options.end)) reset();
+    check();
+  }
   return () => {
     pause();
     audio.removeEventListener('loadedmetadata',reset);

@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Kiểm tra nghe thử khi chỉnh âm lượng, lặp và mốc bắt đầu bằng tệp im lặng trong `tests/studio-music.spec.mjs` trên Chromium 320/390/1440 px.
+
 - Xác nhận trước khi xóa ảnh nháp khỏi kho. `tests/studio-remove-photo.spec.mjs` kiểm tra hủy, ẩn trên Stitch, dùng lại trên Hiyori B và xóa khỏi IndexedDB ở 320/390/1440 px.
 
 - Thay ảnh trực tiếp, hoàn tác và làm lại trên Stitch, kiểm tra đổi qua lại với Hiyori B đã lưu. `tests/studio-replace-photo.spec.mjs` kiểm tra màu ảnh đang hiện, khung 300%, ghim và bản nháp ở 320/390/1440 px, có tải lại ở 390 px.
