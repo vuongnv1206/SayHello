@@ -588,6 +588,24 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     [commitSnapshot]
   );
 
+  const replaceCanvasPhoto = useCallback((items: PhotoPlacement[], addedId: string) => {
+    setPlacements(items);
+    // Files outlive undo. Hide the new file in earlier revisions of this design,
+    // otherwise arrangeDraftPhotos would treat it as a fresh album photo.
+    const theme = snapshotRef.current.theme;
+    const hide = (list: PhotoPlacement[] = []): PhotoPlacement[] => [
+      ...list, { id: addedId, role: "", focus: 50, hidden: true },
+    ];
+    historyRef.current = historyRef.current.map(snapshot => {
+      if (snapshot.theme === theme) return { ...snapshot, placements: hide(snapshot.placements) };
+      const saved = snapshot.savedDesigns?.[theme];
+      if (!saved) return snapshot;
+      return { ...snapshot, savedDesigns: { ...snapshot.savedDesigns,
+        [theme]: { ...saved, placements: hide(saved.placements) },
+      } };
+    });
+  }, [setPlacements]);
+
   const setPalette = useCallback(
     (v: string) => commitSnapshot((cur) => ({ ...cur, palette: v }), { kind: "discrete" }),
     [commitSnapshot]
@@ -1093,7 +1111,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     },
     pendingPhotos:!!editing && !!baseline?.revision && (pendingPhotos || photoRevision>0),
     studioRevision:baseline?.revision, changes, restoreRelease, editing, themes, unavailableTheme, ready, theme, setTheme: selectTheme, selectTheme, hasPresetTheme, guest, setGuest, palette, setPalette, restorePalette,
-    placements, savedDesigns, setPlacements, resetDesign, sectionLayout,
+    placements, savedDesigns, setPlacements, replaceCanvasPhoto, resetDesign, sectionLayout,
     toggleSection: (token: string | string[]) => commitSnapshot(cur => {
       const items = cur.sectionLayout ?? [];
       if (Array.isArray(token)) return { ...cur, sectionLayout: [...new Set([...items, ...token])] };

@@ -305,7 +305,7 @@ export function InviteEditor({
           defaultHost={defaultHost}
           payload={s.previewPayload}
           placements={s.placements}
-          setPlacements={s.setPlacements}
+          setPlacements={s.replaceCanvasPhoto}
           starting={showStart}
           missingCount={missing.size}
           onQuickEdit={() => {

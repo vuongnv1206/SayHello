@@ -62,7 +62,7 @@ type StudioCanvasProps = {
   onSections: (entries: SceneEntry[]) => void;
   destination: SceneEntry | null;
   placements?: PhotoPlacement[];
-  setPlacements: (items: PhotoPlacement[]) => void;
+  setPlacements: (items: PhotoPlacement[], addedId: string) => void;
   starting: boolean;
   payload: LivePreviewPayload;
   defaultHost?: string;
@@ -1944,9 +1944,9 @@ export function StudioCanvas({
           };
           if (previous) {
             next[index] = replacement;
-            next.push({ id: previous.id, focus: previous.focus, role: "", hidden: true });
+            next.push({ ...previous, role: "", hidden: true });
           } else next.push(replacement);
-          setPlacements(next);
+          setPlacements(next, id);
         }
         onPhotosUpdated?.();
       } catch {

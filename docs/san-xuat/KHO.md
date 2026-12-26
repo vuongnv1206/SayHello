@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Tệp được thêm khi thay ảnh vẫn tồn tại trong kho sau hoàn tác. Đánh dấu ẩn tệp mới trong lịch sử bố cục của mẫu để tránh tự thêm vào album. Không chuyển khung cắt cũ sang ảnh mới.
+
 - Kiểm tra nhập ảnh bằng lỗi ghi ở giữa lượt chọn nhiều tệp. Đếm lượt ghi trước và sau khi thử lại, kiểm tra số ảnh khi xem mẫu. Giữ danh sách lỗi thử ảnh riêng để không chặn xuất bản trong Studio.
 
 - Khi xuất QR PNG, vẽ từng ô theo số pixel nguyên trên nền trắng, chừa bốn ô mỗi cạnh. Kiểm tra bằng cách giải mã tệp tải xuống sau khi đổi người nhận và trở về link chung.
