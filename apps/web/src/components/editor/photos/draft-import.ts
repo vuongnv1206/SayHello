@@ -49,7 +49,19 @@ export function importPhotos(files: File[], onChange: () => void) {
   task = run(files, token, onChange).finally(() => { task = undefined; });
 }
 
-async function run(files: File[], token: number, onChange: () => void) {
+// Keep gallery failures local so they never block publishing in Studio.
+export async function importGalleryPhotos(files: File[], progress: (message: string) => void) {
+  const failed: Failure[] = [];
+  if (task) await task;
+  task = run(files, generation, () => {}, next => {
+    progress(next.status);
+    if (!next.status) failed.push(...next.failed);
+  }).finally(() => { task = undefined; });
+  await task;
+  return failed;
+}
+
+async function run(files: File[], token: number, onChange: () => void, update = publish) {
   const failed: Failure[] = [];
   let pending: DraftPhotoRecord[] = [];
   let saved = 0;
@@ -63,7 +75,7 @@ async function run(files: File[], token: number, onChange: () => void) {
     let order = (records.at(-1)?.order ?? -1) + 1;
     for (const [i, raw] of files.entries()) {
       if (token !== generation) return;
-      publish({ status: `Đang thêm ảnh ${i + 1}/${files.length}…`, failed: idle.failed });
+      update({ status: `Đang thêm ảnh ${i + 1}/${files.length}…`, failed: idle.failed });
       attempted = i;
       let prepared;
       try {
@@ -101,6 +113,6 @@ async function run(files: File[], token: number, onChange: () => void) {
       if (!failed.some(entry => entry.file === file)) failed.push({ file, message: "Chưa đọc được kho ảnh trên thiết bị." });
     }
   } finally {
-    if (token === generation) publish({ status: "", failed });
+    if (token === generation) update({ status: "", failed });
   }
 }

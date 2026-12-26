@@ -18,8 +18,14 @@ try {
     await page.getByLabel("Chọn ảnh thử thiệp").setInputFiles({
       name: "broken.png", mimeType: "image/png", buffer: Buffer.from("broken"),
     });
-    await page.getByRole("alert").filter({hasText:"JPEG"}).waitFor();
+    await page.getByRole("alert").filter({hasText:"broken.png"}).waitFor();
     const data = await page.evaluate(() => {
+      const put=IDBObjectStore.prototype.put;
+      window.photoWrites=0;
+      IDBObjectStore.prototype.put=function(record,...args){
+        if(this.name==="photos" && ++window.photoWrites===3) throw new DOMException("Full","QuotaExceededError");
+        return put.call(this,record,...args);
+      };
       const canvas = document.createElement("canvas");
       canvas.getContext("2d").fillRect(0, 0, 100, 100);
       return canvas.toDataURL().split(",")[1];
@@ -27,6 +33,12 @@ try {
     await page.getByLabel("Chọn ảnh thử thiệp").setInputFiles(Array.from({ length: 8 }, (_, i) => ({
       name: "local-test-" + i + ".png", mimeType: "image/png", buffer: Buffer.from(data, "base64"),
     })));
+    await page.getByRole("alert").filter({hasText:"local-test-2.png"}).waitFor();
+    assert.equal(await page.evaluate(()=>window.photoWrites),8);
+    await button("Thử lại 1 ảnh lỗi").click();
+    await page.getByRole("alert").filter({hasText:"local-test-2.png"}).waitFor({state:"detached"});
+    await button("Trở về mẫu gốc").waitFor();
+    assert.equal(await page.evaluate(()=>window.photoWrites),9);
     await button("Thử ảnh", card).waitFor();
     assert.equal(requests.filter(r => r.url().includes("xem-thu")).length, 0);
     await button("Xanh xô thơm", card).click();
@@ -44,6 +56,7 @@ try {
     await button("Thử lại", dialog).click();
     await ready(1);
     assert.equal(await button("Thử lại", dialog).count(), 0);
+    assert.equal(requests.filter(r=>r.url().includes("/api/xem-thu/")).at(-1).postDataJSON().draftRoles.length,8);
     assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     const link = dialog.getByRole("link", { name: "Dùng mẫu này" });
     assert.match(await link.getAttribute("href"), /mau-sac=sage/);

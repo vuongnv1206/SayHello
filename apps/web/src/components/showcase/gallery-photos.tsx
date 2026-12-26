@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { framedBlob } from "../editor/photos/frame-blob";
-import { listDraftPhotos, putDraftPhoto, type DraftPhotoRecord } from "../editor/photos/draft-photos";
+import { listDraftPhotos, type DraftPhotoRecord } from "../editor/photos/draft-photos";
 import { arrangeDraftPhotos, readPlacements } from "../editor/draft-history";
 import { DRAFT_KEY } from "../editor/types";
 import type { TryNamesState } from "./names-context";
@@ -12,39 +12,29 @@ export type PhotoTrial = DraftPhotoRecord[];
 export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; change: (photos: PhotoTrial | null) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [failed, setFailed] = useState<{file: File; message: string}[]>([]);
+  const [progress, setProgress] = useState("");
   async function load(files: File[] = []) {
     setBusy(true);
     setError("");
+    setFailed([]);
     try {
-      const records = await listDraftPhotos(true);
       if (files.length) {
-        const { prepareDraftImage } = await import("../editor/photos/image-tools");
-        let order = records.reduce((max, r) => Math.max(max, r.order), -1) + 1;
-        for (const file of files) {
-          if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("format");
-          const { file: blob, analysis } = await prepareDraftImage(file);
-          const record: DraftPhotoRecord = {
-            id: "draft-" + crypto.getRandomValues(new Uint32Array(4)).join("-"), name: blob.name, createdAt: Date.now(),
-            ...analysis, preserved: true, original: blob === file ? undefined : file, order, focus: analysis.focus ?? 50, role: order === 0 ? "hero" : "", blob,
-          };
-          await putDraftPhoto(record);
-          records.push(record);
-          order++;
-        }
+        const { importGalleryPhotos } = await import("../editor/photos/draft-import");
+        const failures = await importGalleryPhotos(files, setProgress);
+        setFailed(failures);
       }
-      change(records);
-    } catch (e) {
-      setError(e instanceof Error && e.message === "size" ? "Ảnh vẫn quá lớn sau khi nén. Hãy chọn ảnh nhỏ hơn." :
-        "Chưa đọc hoặc lưu được ảnh. Kiểm tra quyền lưu và chọn ảnh JPEG, PNG hoặc WebP.");
-      change(await listDraftPhotos());
-    } finally { setBusy(false); }
+      change(await listDraftPhotos(true));
+    } catch {
+      setError("Chưa đọc được ảnh. Kiểm tra quyền lưu trên trình duyệt.");
+    } finally { setProgress(""); setBusy(false); }
   }
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px]">
       <button type="button" disabled={busy} aria-pressed={photos !== null}
-        onClick={() => { setError(""); if (photos) change(null); else void load(); }}
+        onClick={() => { setError(""); setFailed([]); if (photos) change(null); else void load(); }}
         className="min-h-11 cursor-pointer rounded-full border border-line px-4 font-medium text-ink aria-pressed:bg-accent-soft aria-pressed:text-accent">
-        {busy ? "Đang chuẩn bị ảnh…" : photos ? "Trở về mẫu gốc" : "Thử với ảnh của tôi"}
+        {busy ? progress || "Đang chuẩn bị ảnh…" : photos ? "Trở về mẫu gốc" : "Thử với ảnh của tôi"}
       </button>
       {photos && <>
         <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-full bg-accent px-4 text-accent-ink focus-within:ring-2">
@@ -58,7 +48,14 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
         </label>
         <p className="text-[13px] text-ink-muted">{photos.length ? "Chạm vào mẫu để thử. " : ""}Ảnh được lưu vào bản nháp trên thiết bị này.</p>
       </>}
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="min-w-0 [overflow-wrap:anywhere]" role="alert">{error}</p>}
+      {!busy && failed.length > 0 && <div className="w-full min-w-0">
+        <ul role="alert" className="max-h-32 overflow-auto [overflow-wrap:anywhere]">
+          {failed.map(({file,message},i) => <li key={i}>{file.name} · {message}</li>)}
+        </ul>
+        <button type="button" className="min-h-11 cursor-pointer underline underline-offset-4"
+        onClick={() => void load(failed.map(entry => entry.file))}>Thử lại {failed.length} ảnh lỗi</button>
+      </div>}
     </div>
   );
 }

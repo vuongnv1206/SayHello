@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Kiểm tra nhập ảnh bằng lỗi ghi ở giữa lượt chọn nhiều tệp. Đếm lượt ghi trước và sau khi thử lại, kiểm tra số ảnh khi xem mẫu. Giữ danh sách lỗi thử ảnh riêng để không chặn xuất bản trong Studio.
+
 - Khi xuất QR PNG, vẽ từng ô theo số pixel nguyên trên nền trắng, chừa bốn ô mỗi cạnh. Kiểm tra bằng cách giải mã tệp tải xuống sau khi đổi người nhận và trở về link chung.
 
 - Chia sẻ lời mời bằng nội dung đang xem. Tin nhắn đã chứa link cá nhân hóa nên chỉ truyền trường `text` để ứng dụng nhận không chèn link lần hai.

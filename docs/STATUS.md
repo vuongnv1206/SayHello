@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Thử ảnh trong thư viện tiếp tục sau tệp lỗi. `tests/gallery-photos.spec.mjs` kiểm tra ảnh hỏng, lỗi ghi ảnh thứ ba trong tám ảnh và chỉ ghi lại một tệp ở 320/390/430/1440 px.
+
 - Quản lý cho tải QR riêng và chung dạng PNG hoặc SVG. `tests/studio-api.mjs` giải mã PNG vừa tải để đối chiếu với link ở 320/390/1440 px.
 
 - Trang Quản lý hỗ trợ chia sẻ lời mời hoặc báo hỷ qua trình đơn hệ thống. Kiểm tra lời mời riêng, link chung, hủy và từ chối bằng Web Share mô phỏng trong `tests/studio-api.mjs`.
