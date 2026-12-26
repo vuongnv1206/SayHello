@@ -66,6 +66,7 @@ type StudioCanvasProps = {
   starting: boolean;
   payload: LivePreviewPayload;
   defaultHost?: string;
+  defaultVoice?: string;
   themeName: string;
   missingCount: number;
   onQuickEdit: () => void;
@@ -1068,6 +1069,7 @@ export function StudioCanvas({
   starting,
   payload,
   defaultHost,
+  defaultVoice,
   themeName,
   structuralVersion,
   missingCount,
@@ -2013,12 +2015,17 @@ export function StudioCanvas({
     onPhotosUpdated?.();
   }
 
-  const suggestions = useMemo(() => (inline ? suggestionsForField(inline.field) : []), [inline]);
+  const speaker = payload.wording?.host || defaultHost;
+  const voice = payload.voice || defaultVoice;
+  const field = inline?.field;
+  const suggestions = useMemo(() => field ? suggestionsForField(field, speaker, voice) : [], [field, speaker, voice]);
 
   function applyTone(tone: string, variants: string[]) {
     if (!inline || !variants.length || isCommitting) return;
-    const idx = (toneCycle[tone] ?? 0) % variants.length;
-    setToneCycle((c) => ({ ...c, [tone]: idx + 1 }));
+    const key = inline.field + ":" + tone;
+    let idx = (toneCycle[key] ?? 0) % variants.length;
+    if (variants[idx] === inline.value) idx = (idx + 1) % variants.length;
+    setToneCycle((c) => ({ ...c, [key]: idx + 1 }));
     updateInlineValue(variants[idx]);
     inlineFieldRef.current?.focus({ preventScroll: true });
   }

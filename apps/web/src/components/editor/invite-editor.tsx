@@ -302,7 +302,8 @@ export function InviteEditor({
           onCoverFrame={setCoverFrame}
           onSections={setSections}
           destination={destination}
-          defaultHost={defaultHost}
+          defaultHost={defaultHost || (currentTheme?.defaultVoice === "trang-trong" ? "families" : "couple")}
+          defaultVoice={currentTheme?.defaultVoice}
           payload={s.previewPayload}
           placements={s.placements}
           setPlacements={s.replaceCanvasPhoto}

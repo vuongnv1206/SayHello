@@ -7,12 +7,14 @@ try {
     const page=await browser.newPage({viewport:{width,height:800},isMobile:width<768,hasTouch:width<768});
     page.setDefaultTimeout(10000);
     const confirmation=width===390 ? "Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!" : "Chúng mình rất mong được gặp bạn tại buổi lễ.";
-    await page.addInitScript(confirmation=>{
+    const host=width===320?"bride":width===390?"groom":"families";
+    await page.addInitScript(({confirmation,host})=>{
       if(window===window.top && !localStorage.getItem("sayhello:nhap-thiep"))
         localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({theme:"stitch",groom:"An",bride:"Mai",main:0,
+          wording:{host,region:""},voice:"trang-trong",
           rsvpLead:confirmation,thanks:"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!",
           events:[{title:"Vu quy",date:"2030-12-10T11:00",venue:"Nhà hàng",address:"Hà Nội",lunar:""}]}));
-    },confirmation);
+    },{confirmation,host});
     await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau=stitch&mo=1");
     const frame=page.frameLocator("iframe.pointer-events-auto");
     const tap=el=>width<768?el.tap():el.click();
@@ -41,6 +43,16 @@ try {
     await tap(thanks);
     const note=page.getByRole("textbox",{name:"Lời cảm ơn",exact:true});
     await note.waitFor({timeout:3000});
+    assert.equal(await note.inputValue(),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!");
+    const subject={bride:"Gia đình nhà gái",groom:"Gia đình nhà trai",families:"Hai gia đình"}[host];
+    const tone=name=>page.getByRole("button",{name,exact:true});
+    await tap(tone("Trang trọng"));
+    assert.ok((await note.inputValue()).startsWith(subject+" trân trọng cảm ơn quý khách"));
+    await tap(tone("Thân mật"));
+    assert.ok((await note.inputValue()).startsWith(subject+" cảm ơn bạn"));
+    await tap(tone("Thân mật"));
+    assert.ok((await note.inputValue()).includes(subject.toLowerCase()));
+    await tap(tone("Hoàn tác").last());
     assert.equal(await note.inputValue(),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!");
     await note.fill("Chúng mình rất mong được gặp lại bạn.");
     await note.press("Enter");

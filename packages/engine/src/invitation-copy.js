@@ -14,13 +14,18 @@ export function defaultHost(theme, variant) {
   return theme.voice === 'trang-trong' ? 'families' : 'couple';
 }
 
+export function invitationSubject(host, formal) {
+  if (!hosts.includes(host)) return undefined;
+  const couple = formal ? 'Chúng tôi' : 'Chúng mình';
+  return { families: 'Hai gia đình', groom: 'Gia đình nhà trai', bride: 'Gia đình nhà gái', couple }[host];
+}
+
 export function invitationCopy(input, voice, fallbackHost) {
   const wording = readWording(input);
   if (!wording) return null;
   const formal = voice === 'trang-trong';
   const guest = formal ? 'quý khách' : 'bạn';
-  const couple = formal ? 'Chúng tôi' : 'Chúng mình';
-  const subject = { families: 'Hai gia đình', groom: 'Gia đình nhà trai', bride: 'Gia đình nhà gái', couple }[wording.host || fallbackHost];
+  const subject = invitationSubject(wording.host || fallbackHost, formal);
   const greeting = subject ? subject + (formal ? ' trân trọng kính mời' : ' thân mời') : 'Trân trọng kính mời';
   const us = subject?.toLocaleLowerCase('vi') || (formal ? 'chúng tôi' : 'chúng mình');
   const ending = {
