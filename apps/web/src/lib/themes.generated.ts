@@ -490,7 +490,7 @@ export const THEMES: Record<string, ThemeRegistryEntry> = {
     theme: getStandardTheme("alwaysus") as unknown as ThemeSpec,
     demo: STANDARD_DEMOS["alwaysus"] as unknown as ThemeDemoData,
     assetBase: "/_e/themes/alwaysus/",
-    preview: "/_e/standard-kit/assets/hero.webp",
+    preview: "/_e/themes/bien-som/images/coast/hero.webp",
   },
   "ecardgarden": {
     id: "ecardgarden",

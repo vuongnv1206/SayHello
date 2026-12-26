@@ -409,9 +409,9 @@ test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và l�
   }
 });
 
-test('A Good Day · không lẫn ảnh và lịch trình mẫu vào thiệp khách',()=>{
-  const theme=STANDARD_THEMES['a-good-day'],demo=STANDARD_DEMOS['a-good-day'];
-  const {value}=parseInvitationInput({theme:'a-good-day',slug:'ngay-vui',bride:'Nguyễn Thị Minh Anh',groom:'Trần Hoàng Quang Huy',
+for(const key of ['a-good-day','alwaysus'])test(key+' · không lẫn ảnh và lịch trình mẫu vào thiệp khách',()=>{
+  const theme=STANDARD_THEMES[key],demo=STANDARD_DEMOS[key];
+  const {value}=parseInvitationInput({theme:key,slug:'ngay-vui',bride:'Nguyễn Thị Minh Anh',groom:'Trần Hoàng Quang Huy',
     events:[{title:'Tiệc cưới',date:'2027-06-18T17:30',venue:'Sảnh Sen'}],
     vows:{program:'17:00 | Đón bạn ở sảnh',privateNote:'Hẹn nhau ở sân trước'}});
   const data=buildInviteData(demo,value.content,'ngay-vui');
@@ -421,7 +421,7 @@ test('A Good Day · không lẫn ảnh và lịch trình mẫu vào thiệp khá
     assert.equal(doc.includes('id="album"'),n>1);
     assert.match(doc,/Đón bạn ở sảnh/);
     assert.match(doc,/Hẹn nhau ở sân trước/);
-    assert.doesNotMatch(doc,/id="chan-dung"|Đón khách và chụp ảnh/);
+    assert.doesNotMatch(doc,/id="(?:chan-dung|doi-minh|khoanh-khac)"|Đón khách và chụp ảnh/);
     for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
     for(const src of [demo.images.bride,demo.images.groom,demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
   }

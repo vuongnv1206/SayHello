@@ -1,8 +1,21 @@
 # T03 · Always Us
 
-[Nguồn Thái](https://saranghada.com/th/templates/always-us/sample/). Đã đọc JS và CSS mở đầu cùng biến Ken Burns trong DOM. Khung 56,25dvh, ảnh đầu lia từ −8% đến 8% trong 2,4 giây ở tỉ lệ 1,2. Ảnh thứ hai hiện trong 400 ms từ giây 1,1 và thu 1,44 → 1,2 trong hai giây. Chọn thêm 400 ms để chuyển trang. Một ảnh chỉ lia, thiếu toàn bộ ảnh bỏ phim.
+Mã công khai `alwaysus` · Standard. [Mẫu Thái](https://saranghada.com/th/templates/always-us/sample/) · [Demo](http://localhost:3000/demo/alwaysus/?k=An).
 
-Chữ Couple và bó hoa SVG tự vẽ thay đồ họa nguồn. Dùng ảnh minh họa nội bộ cho demo. Giữ lịch, địa điểm, RSVP và album của engine. Chờ thử thiết bị thật và chủ dự án duyệt.
+## Từ nguồn đến bản Việt
 
-[đo] Chromium 320, 390, 1440 px. Từng cỡ đã thử dữ liệu mẫu, không ảnh ở lite và tên dài kèm giảm chuyển động. Không tràn ngang, mở được thông tin nhanh và phóng ảnh album. Đã kiểm tra lớp mở biến mất ở cả 9 trường hợp.
-Mã công khai `alwaysus` · Standard. Hai khung mở chỉ mượn ảnh đã có trong thiệp, được gỡ khi mở xong.
+Đọc HTML, CSS và JS công khai bằng `inspect:source`, sau đó đo DOM trong Chromium. Khung mở rộng tối đa 56,25dvh. Chờ hai ảnh hoàn tất hoặc tối đa 4 giây. Ảnh đầu lia từ −8% đến 8% trong 2,4 giây ở tỉ lệ 1,2. Ảnh sau hiện trong 400 ms từ giây 1,1 và thu 1,44 → 1,2 trong hai giây. Mở ở giây 3,1 tính từ khi chạy. Bỏ qua hoạt động cả lúc chờ. Thiếu ảnh thì chỉ dùng khung còn lại hoặc bỏ phim.
+
+Bìa cao 700–1000 px theo 100svh. Ảnh co giãn theo phần còn lại sau tiêu đề, tên và ngày. Trên máy tính ảnh bên trái đứng yên, bìa bên phải rộng tối đa 480 px. Dùng Judson cho tên và tiêu đề, Inter cho ngày và thân bài. Hai dòng chữ viết tay dùng Couple thay đồ họa gốc. Bó hoa và trái tim vẽ lại bằng SVG. Nhãn nhỏ tăng lên 13 px.
+
+Sau lời mời là chân dung, đếm ngược, lịch đổi tháng, ảnh dọc, lịch trình, địa điểm, RSVP, quà nếu có, sổ lời chúc, album hai cột và ảnh cảm ơn mờ dần. Dùng chung các phần trùng với A Good Day trong [photo-invitation.js](../../standard-kit/src/photo-invitation.js). Demo dùng tranh minh họa nội bộ, ảnh đôi bên biển thay ảnh bó hoa. Giữ biểu mẫu SayHello, không hiển thị số tim giả.
+
+## Đối chiếu
+
+| Khung | Ảnh bìa gốc và bản Việt | Vị trí ngày từ đầu trang |
+| --- | --- | --- |
+| 320 × 568 | 320 × 493 | 660 px |
+| 390 × 844 | 390 × 612 | 801 px |
+| 1440 × 900 | 480 × 623 | 840 px |
+
+Ở 390 px, lời mời bắt đầu tại 916 px, chân dung 1361 px, đếm ngược 1774 px, ảnh dọc 2803 px và lịch trình 3528 px. Nội dung tiếng Việt và trường tùy chọn làm thay đổi chiều cao các phần sau. Đã thử mở nhanh, đổi tháng, xem ảnh, tắt hiệu ứng và bản nhẹ trong Chromium. Kiểm tra dữ liệu khách với 0, 1, 3, 8, 15 ảnh. Chờ Safari iOS, Zalo trên máy thật và chủ dự án duyệt.

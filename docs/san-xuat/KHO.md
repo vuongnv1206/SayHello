@@ -74,6 +74,8 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 
 ## Mở thiệp và tương tác
 
+- [Always Us](../../packages/themes/alwaysus/README.md) · Khi hai ảnh chuyển tiếp theo cùng một nhịp, đợi cả hai tải hoặc lỗi rồi mới chạy đồng hồ chung. Giới hạn chờ 4 giây, loại khung lỗi, giữ Bỏ qua từ đầu và hủy bộ hẹn giờ khi mở. Chỉ dùng khi có ảnh phù hợp cho chuyển động cận cảnh.
+
 - [Đêm Sao](../../packages/themes/starlit/README.md) ghép chữ đầu thành chòm sao. Khi thử lại, so chạm ngắn và giữ đủ thời gian, tắt ✦ riêng với chế độ nhẹ. [Song Hỷ](../../packages/themes/xitie-chinese/README.md) và [Mùa Đông](../../packages/themes/hiyori-winter/README.md) dùng chung xử lý bỏ qua trong [season-scenes.js](../../packages/standard-kit/src/season-scenes.js). Hai bản dựng đang đối chiếu, chưa đưa vào danh mục Admin.
 
 - [Trục đọc Heritage](../../packages/themes/heritage/README.md). Căn cửa và thân theo cùng một khổ trên desktop. Lịch lễ đổi màu trong khổ thiệp, để lề ngoài giữ màu giấy. Đặt lối chỉ đường của lễ chính ngay dưới hồi âm, áp dụng lọc sự kiện của engine.

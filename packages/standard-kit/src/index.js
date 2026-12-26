@@ -235,7 +235,7 @@ for(const [theme,hero,thanks] of [
   [papercloud,still('thanks'),still('hero')],
   [kappan,sun(3),sun(1)],
   [omniweb,still('hero'),still('thanks')],
-  [alwaysus,still('hero'),still('thanks')],
+  [alwaysus,beach('hero'),still('garden-couple')],
   [ecardgarden,still('garden-couple'),still('thanks')],
   [everafter,still('hero'),still('thanks')],
   [chiHong,sun(3),sun(1)],
@@ -260,10 +260,14 @@ for(const [theme,hero,thanks] of [
     sample.program='09:00 | Lễ gia tiên\n11:00 | Đón khách\n11:30 | Khai tiệc\n13:00 | Chụp ảnh cùng hai gia đình';
     sample.tips='Tìm đường đến tiệc thế nào? | Bạn chọn Chỉ đường ở phần Lịch cưới để mở bản đồ.\nMình đi cùng người thân được không? | Khi hồi âm, bạn cho chúng mình biết tổng số khách để hai nhà chuẩn bị nhé.';
   }
-  if(theme.id==='a-good-day'){
+  if(theme.id==='a-good-day'||theme.id==='alwaysus'){
     sample.images={...sample.images,bride:beach('bride'),groom:beach('groom'),
       album:[beach('walk'),beach('sail'),beach('dinner'),sun(6),sun(7),sun(8),still('garden-couple'),still('tea')]};
     sample.program='09:00 | Đón khách và chụp ảnh\n09:30 | Lễ thành hôn\n11:00 | Gặp mặt hai gia đình\n11:30 | Khai tiệc';
+    if(theme.id==='alwaysus'){
+      sample.images.storyPhoto=beach('thanks');
+      sample.images.album[6]=still('table');
+    }
     sample.story=[];
   }
   if(theme.id==='korean'){
