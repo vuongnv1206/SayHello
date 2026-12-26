@@ -302,7 +302,7 @@ test('Nhóm thiệp giấy có nguồn giữ một bảng màu và không đưa 
     const theme = STANDARD_THEMES[id];
     const demo = STANDARD_DEMOS[id];
     assert.equal(theme.topics.length, 1, id);
-    assert.equal(new Set(demo.images.album).size, id==='lanna'?9:8, id);
+    assert.equal(new Set(demo.images.album).size, ['lanna','ecardgarden'].includes(id)?9:8, id);
     const doc = renderDocument(theme, {...demo, images:{personal:true, album:[]}});
     assert.ok(!doc.includes('id="album"'), id);
     for (const src of [demo.images.hero, demo.images.thanks, ...demo.images.album]) {
@@ -409,7 +409,7 @@ test('Korean case 7 · đúng thứ tự, ảnh, thư riêng, liên hệ và l�
   }
 });
 
-for(const key of ['a-good-day','alwaysus'])test(key+' · không lẫn ảnh và lịch trình mẫu vào thiệp khách',()=>{
+for(const key of ['a-good-day','alwaysus','ecardgarden'])test(key+' · không lẫn ảnh và lịch trình mẫu vào thiệp khách',()=>{
   const theme=STANDARD_THEMES[key],demo=STANDARD_DEMOS[key];
   const {value}=parseInvitationInput({theme:key,slug:'ngay-vui',bride:'Nguyễn Thị Minh Anh',groom:'Trần Hoàng Quang Huy',
     events:[{title:'Tiệc cưới',date:'2027-06-18T17:30',venue:'Sảnh Sen'}],
@@ -421,8 +421,10 @@ for(const key of ['a-good-day','alwaysus'])test(key+' · không lẫn ảnh và 
     assert.equal(doc.includes('id="album"'),n>1);
     assert.match(doc,/Đón bạn ở sảnh/);
     assert.match(doc,/Hẹn nhau ở sân trước/);
-    assert.doesNotMatch(doc,/id="(?:chan-dung|doi-minh|khoanh-khac)"|Đón khách và chụp ảnh/);
+    assert.doesNotMatch(doc,/id="(?:chan-dung|khoanh-khac)"|Đón khách và chụp ảnh/);
     for(const src of album)assert.equal(doc.split('src="'+src+'"').length-1,1);
+    if(key!=='ecardgarden')assert.doesNotMatch(doc,/id="doi-minh"/);
+    else assert.doesNotMatch(doc,/Lễ gia tiên|Chụp ảnh lưu niệm|#788697/);
     for(const src of [demo.images.bride,demo.images.groom,demo.images.hero,demo.images.thanks,...demo.images.album])assert.ok(!doc.includes('src="'+src+'"'));
   }
 });

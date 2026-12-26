@@ -252,6 +252,13 @@ for(const [theme,hero,thanks] of [
   const sample=sampleWedding();
   const album=sample.images.album.map(src=>src===hero?sample.images.hero:src);
   sample.images={hero,preview:hero,thanks,album};
+  if(theme.id==='ecardgarden'){
+    sample.images={...sample.images,bride:beach('bride'),groom:beach('groom'),
+      album:[still('hero'),still('gate'),still('tea'),still('street'),still('table'),sun(2),sun(6),sun(7),sun(8)]};
+    sample.program='09:00 | Lễ gia tiên\n10:00 | Gặp mặt hai gia đình\n11:00 | Đón khách\n11:30 | Khai tiệc\n12:00 | Nâng ly\n13:00 | Chụp ảnh lưu niệm';
+    sample.dressColors=['#788697','#acc9da','#96bc93','#338557','#305251'];
+    sample.dressCode='Nếu thích, bạn có thể chọn một trong những màu dưới đây.';
+  }
   if(theme.id==='omniweb')sample.images={...sample.images,bride:still('bride'),groom:still('groom')};
   if(['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'].includes(theme.id)){
     const scroll=['but-nghien','sao-roi','chi-hong'].includes(theme.id);
