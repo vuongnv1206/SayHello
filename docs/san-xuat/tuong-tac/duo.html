@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hai mình · Thử tương tác Duo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6eee6;color:#214f4a;text-align:center;font:18px Georgia,serif}
+main,section{display:grid;place-content:center;justify-items:center;min-height:100svh;padding:22px 0}
+main{gap:20px}
+section{position:absolute;inset:0 0 auto;background:linear-gradient(#fffaf0 45%,#d6eae4);touch-action:pan-y}
+[hidden]{display:none}
+button{background:none;color:inherit;border:0;font:inherit;cursor:pointer;padding:14px}
+button:focus-visible{outline:2px solid}
+h1,h2{font:italic clamp(24px,6vw,44px) Georgia;margin:20px 0}
+small{letter-spacing:3px}
+#pair{display:flex;width:min(94vw,490px);padding:0;touch-action:none}
+.bird{width:50%;overflow:visible;transform:translateX(calc(var(--side,1)*9.5%*var(--p,0))) rotate(calc(var(--side,1)*16deg*var(--p,0)*(1 - var(--p,0))))}
+.bird:last-child{--side:-1}
+.use{transform-origin:center}
+.bird:last-child .use{transform:scaleX(-1)}
+#skip,#again{text-decoration:underline;text-underline-offset:5px;font-size:16px}
+#photo{position:relative;padding:0}
+img{display:block;width:min(78vw,40svh,390px);border-radius:50% 50% 6px 6px}
+output{position:absolute;bottom:12%;left:5%;width:90%;background:#fffaf0;border-radius:40px;padding:10px}
+output:empty{display:none}
+#heart{position:absolute;color:#a33d39;font-size:56px;opacity:0;pointer-events:none}
+.open .bird{transition:transform .34s cubic-bezier(.3,.7,.3,1),opacity .16s .26s;opacity:0}
+.open #heart{animation:meet .46s .28s cubic-bezier(.3,1.5,.5,1) forwards}
+.open{animation:reveal .88s .62s cubic-bezier(.6,0,.3,1) forwards;pointer-events:none}
+@keyframes meet{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes reveal{from{clip-path:circle(150vmax at 50% var(--y))}to{clip-path:circle(0 at 50% var(--y))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><g id="swan" stroke="#37645e" stroke-width="2" stroke-linecap="round">
+<path d="M18 153q76 10 160 0M55 167q35 4 72 0" fill="none"/>
+<path d="M23 91Q67 110 111 94C141 82 98 24 144 24Q172 22 165 52Q154 44 149 51C142 68 180 117 131 136Q47 154 23 91Z" fill="#fffdf5"/>
+<path d="M45 79Q55 136 124 117Q104 86 45 79Z" fill="#edf2eb"/>
+<path d="M165 42l16 12-17-2Z" fill="#dc9961"/><circle cx="154" cy="37" r="2"/>
+</g></defs></svg>
+<main inert>
+<small>12 · 04 · 2027</small>
+<h1>An &amp; Minh</h1>
+<button id="photo" aria-label="Chạm để đọc lời nhắn"><img src="../../../packages/standard-kit/assets/garden-couple.webp" alt="Đôi mình trong vườn"><output aria-live="polite"></output></button>
+<span>Chạm ảnh để đọc lời nhắn</span>
+<button id="again">Xem lại</button>
+</main>
+<section aria-label="Mở thiệp">
+<small>12 · 04 · 2027</small>
+<h2>An <svg width="64" height="18" aria-hidden="true"><path d="M2 9q5-12 10 0t10 0t10 0t10 0t10 0t10 0" fill="none" stroke="currentColor"/></svg> Minh</h2>
+<button id="pair" aria-label="Đưa hai thiên nga lại gần">
+<svg class="bird" viewBox="0 0 200 180"><use class="use" href="#swan"/></svg>
+<svg class="bird" viewBox="0 0 200 180"><use class="use" href="#swan"/></svg>
+</button>
+<span id="heart">♥</span>
+<button id="hint">Chạm hoặc kéo để mở</button>
+<button id="skip">Xem tĩnh</button>
+</section>
+<script>
+const find = selector => document.querySelector(selector);
+const cover = find('section'), main = find('main'), pair = find('#pair');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const lite = new URLSearchParams(location.search).get('tier') === 'lite';
+let drag, frame, timer, target = 0, progress = 0, last;
+function paint(value) {
+  progress = value;
+  pair.style.setProperty('--p', value);
+}
+function tick(now) {
+  const step = 1 - Math.exp(-Math.min(64, now - last) / 45);
+  last = now;
+  paint(progress + (target - progress) * step);
+  if (Math.abs(progress - target) > .002) frame = requestAnimationFrame(tick);
+  else { paint(target); frame = 0; }
+}
+function follow(value) {
+  target = value;
+  if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+}
+function finish() {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  frame = 0;
+  drag = null;
+  cover.hidden = true;
+  main.inert = false;
+  find('#photo').focus({preventScroll:true});
+}
+function start() {
+  if (cover.hidden || cover.classList.contains('open')) return;
+  if (motion.matches || lite) return finish();
+  cancelAnimationFrame(frame);
+  const box = pair.getBoundingClientRect();
+  const y = box.top - cover.getBoundingClientRect().top + box.height * .30;
+  cover.style.setProperty('--y', y + 'px');
+  find('#heart').style.top = (y - 34) + 'px';
+  cover.classList.add('open');
+  paint(1);
+  timer = setTimeout(finish, 1800);
+}
+cover.onanimationend = e => { if (e.animationName === 'reveal') finish(); };
+pair.onpointerdown = e => {
+  if (cover.classList.contains("open") || drag || e.button !== 0) return;
+  pair.setPointerCapture(e.pointerId);
+  drag = e;
+};
+pair.onpointermove = e => {
+  if (drag?.pointerId === e.pointerId) follow(Math.min(1, Math.abs(e.clientX - drag.clientX) / (.3 * innerWidth)));
+};
+pair.onpointerup = e => {
+  if (drag?.pointerId !== e.pointerId) return;
+  const dx = Math.abs(e.clientX - drag.clientX), dy = Math.abs(e.clientY - drag.clientY);
+  drag = null;
+  if ((dx <= 8 && dy <= 8) || dx > .105 * innerWidth) start();
+  else follow(0);
+};
+pair.onlostpointercapture = e => {
+  if (drag?.pointerId === e.pointerId) { drag = null; follow(0); }
+};
+pair.onclick = e => { if (!e.detail) start(); };
+find('#hint').onclick = start;
+find('#skip').onclick = finish;
+find('#photo').onclick = () => {
+  const note = find('output');
+  note.textContent = note.textContent ? '' : 'Hẹn gặp bạn dưới tán cây nhé!';
+};
+find('#again').onclick = () => {
+  find('output').textContent = '';
+  main.inert = true;
+  cover.classList.remove('open');
+  paint(0);
+  cover.hidden = false;
+  pair.focus();
+};
+motion.onchange = () => { if (motion.matches && !cover.hidden) finish(); };
+if (motion.matches || lite) finish();
+</script>
+</html>

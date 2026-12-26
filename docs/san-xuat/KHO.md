@@ -121,3 +121,7 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 - **Trăng khuyết dần đầy**. [Trăng Non](../../packages/themes/trang-non/README.md) đặt đĩa tối rộng 118% trong một hình tròn cắt tràn. Trượt đĩa từ 26% tới 120% để vầng sáng lớn dần. Tính tâm sáng theo tọa độ trong nút mở, dùng điểm mặc định khi mở bằng phím. Kiểm riêng thời điểm vầng trăng đầy và thời điểm bìa biến mất để tránh che mất đoạn cuối.
 
 - **Quạt ảnh có dải chọn**. [Mộc Bản](../../packages/themes/moc-ban/README.md#i02) xếp tối đa chín ảnh và dùng dải thu nhỏ của engine để chọn phần bị che. Kiểm tra khi đóng trình xem sau khi vuốt. Trình duyệt trả tiêu điểm về ảnh mở ban đầu, vì vậy bỏ qua lần nhận tiêu điểm đó để giữ đúng tấm đang xem. Với ảnh đơn, bỏ quạt và dải chọn.
+
+### I01 · [Duo](tuong-tac/duo.html)
+
+Thử riêng theo [nguồn](https://xitie.co/demo/duo/?to=An). Chạm trong 8 px hoặc kéo ngang quá 10,5% chiều rộng để mở. Kéo ngắn thả về, làm mượt với hằng số 45 ms. Hai mỏ thiên nga chỉ cần đi 9,5% bề rộng mỗi hình để gặp nhau, đi đủ 48,5% như hình gốc sẽ xuyên qua nhau. Sau 620 ms, thu màn mở trong 880 ms để lộ ảnh đôi. Thử lời nhắn bằng chữ khi chạm ảnh. Lite và giảm chuyển động vào thẳng ảnh. Đã thử Chromium 320/390/1440 px.

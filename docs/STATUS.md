@@ -4,7 +4,7 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
-**[Bảng sản xuất](#mốc-sản-xuất)** · 25 mẫu đã có mã, 3 mẫu Nhật và Thái chờ dựng. M23 đã gỡ. Hai tương tác được theo dõi riêng. I02 đã tích hợp vào M19. Mốc tiếp theo là T03 Always Us. Các lượt đối chiếu dưới đây chưa thay thế việc thử trên máy thật và duyệt phát hành.
+**[Bảng sản xuất](#mốc-sản-xuất)** · 25 mẫu đã có mã, 3 mẫu Thái chờ dựng. M23 đã gỡ. I01 có bản thử riêng. I02 đã tích hợp vào M19. Mốc tiếp theo là T03 Always Us. Các lượt đối chiếu dưới đây chưa thay thế việc thử trên máy thật và duyệt phát hành.
 
 - **Rà Source Inspector theo mã mẫu.** Đã sửa [M01](../packages/themes/vows/README.md), [M02](../packages/themes/hiyori-b/README.md), [M06](../packages/themes/jardim/README.md), [M08](../packages/themes/starlit/README.md), [M10](../packages/themes/hiyori-winter/README.md), [M13](../packages/themes/stitch/README.md), [M16](../packages/themes/korean/README.md). Chrome 320/390/1440 đã thử mở, cuộn, kiểm tra tràn ngang, tắt fx và mở thẳng lite với reduced motion trên 14 bản Việt. Đây là kiểm tra kỹ thuật, chưa duyệt ⑥.
 - **Phần còn khác hoặc chưa xác minh.** M03 có cùng nhịp cửa 1,8 giây và lời nhắc 2,4 giây. M04 đã rà từ bìa đến kết ở ba khổ, chỉnh nhịp lời nhắc 2 giây, kiểm riêng dữ liệu khách và album. Xem [khác biệt còn lại](../packages/themes/hiyori-a/README.md). M05 đã đọc mã và rà từ ảnh mở tới cuối ở ba khổ. Hai lần tải nguồn mobile quá hạn load, đã đo lại DOM khi cuộn, trừ media nhúng. Xem [giới hạn Lanna](../packages/themes/lanna/README.md). M09 giữ sen và chữ riêng. Đã so 1.575 đỉnh khi giữ và thả vải [M14](../packages/themes/exhibit/README.md), đo lại quỹ đạo và chỉnh nếp gấp [M21](../packages/themes/botanical-pressed-wildflower/README.md) và [M22](../packages/themes/wild-stems/README.md). Cả ba đã thử Chrome ở 320/390/1440 px, gồm mở nhẹ và đường dự phòng không có CDN. Chưa duyệt ⑥. Chưa thử Safari iOS, Zalo, lưu và gửi RSVP thật.
@@ -184,5 +184,5 @@ git rev-list --left-right --count HEAD...origin/main
 
 | Mã | Nguồn | Gắn với | Tình trạng |
 |---|---|---|---|
-| I01 | [Duo](https://xitie.co/demo/duo/?to=An) | Đợt 2 | Chờ thử thao tác chạm đưa hai hình lại gần và chuyển ảnh đôi, giữ lối xem tĩnh. |
+| I01 | [Duo](https://xitie.co/demo/duo/?to=An) | Đợt 2 | [Bản thử riêng](san-xuat/tuong-tac/duo.html) · chạm hoặc kéo, ảnh đôi, lời nhắn và xem tĩnh. Chưa chọn mẫu áp dụng. |
 | I02 | [Album Mộc Bản](https://traothiep.vn/i/demo/tc26-moc-ban-trao-duyen) | M19 | [Quạt ảnh M19](../packages/themes/moc-ban/README.md#i02) đã thử chạm, vuốt và chọn ảnh khuất trên Chromium. Chờ thử máy thật. |
