@@ -21,6 +21,17 @@ test('Bìa mở ngay khi tắt hiệu ứng hoặc giảm chuyển động dù �
   }
 });
 
+test('Mộc Bản · quạt chỉ có dải chọn từ hai ảnh, không nhân đôi ảnh trong HTML',()=>{
+  const demo=STANDARD_DEMOS['moc-ban'];
+  for(const n of [0,1,2,8,15]){
+    const album=Array.from({length:n},(_,i)=>'/uploads/quạt-'+i+'.webp');
+    const page=renderDocument(STANDARD_THEMES['moc-ban'],{...demo,images:{...demo.images,album}});
+    assert.equal(page.includes('class="mb-fan"'),n>0);
+    assert.equal(page.includes('class="mb-thumbs"'),n>1);
+    for(const src of album)assert.equal(page.split('src="'+src+'"').length-1,1);
+  }
+});
+
 const sourcePaper = ['hiyori-a', 'lanna', 'jardim', 'korean', 'gam-son', 'but-nghien','trang-non','sao-roi','moc-ban','chi-hong'];
 
 for(const id of ['gam-son','but-nghien','trang-non','sao-roi','moc-ban','chi-hong'])test(id+' · lịch trình, hỏi đáp và ảnh khách không lấy từ thiệp mẫu', () => {

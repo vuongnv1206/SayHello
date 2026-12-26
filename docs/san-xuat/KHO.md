@@ -117,3 +117,5 @@ Tổng hợp từ brainstorm ngày 25/12/2026 để nhìn rõ mỗi phần của
 - **Giữ đúng ảnh đã gán khi chia thư viện**. [photographs](../../packages/standard-kit/src/paper-invitation.js) giữ ảnh bìa và ảnh kết trước khi lọc trùng trong album. Danh sách thư viện vẫn chứa các ảnh này. Khi kiểm, đổi cả hai ảnh khỏi mặc định, lưu, đổi mẫu rồi quay lại và mở phiên khách. Kiểm chính xác từng vị trí vì đếm đủ ảnh vẫn có thể bỏ sót lỗi mất ảnh kết.
 
 - **Trăng khuyết dần đầy**. [Trăng Non](../../packages/themes/trang-non/README.md) đặt đĩa tối rộng 118% trong một hình tròn cắt tràn. Trượt đĩa từ 26% tới 120% để vầng sáng lớn dần. Tính tâm sáng theo tọa độ trong nút mở, dùng điểm mặc định khi mở bằng phím. Kiểm riêng thời điểm vầng trăng đầy và thời điểm bìa biến mất để tránh che mất đoạn cuối.
+
+- **Quạt ảnh có dải chọn**. [Mộc Bản](../../packages/themes/moc-ban/README.md#i02) xếp tối đa chín ảnh và dùng dải thu nhỏ của engine để chọn phần bị che. Kiểm tra khi đóng trình xem sau khi vuốt. Trình duyệt trả tiêu điểm về ảnh mở ban đầu, vì vậy bỏ qua lần nhận tiêu điểm đó để giữ đúng tấm đang xem. Với ảnh đơn, bỏ quạt và dải chọn.

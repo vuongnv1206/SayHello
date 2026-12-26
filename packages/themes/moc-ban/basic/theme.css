@@ -68,3 +68,17 @@ h1{margin:12px auto}
     .ss-opening .mb-proof{animation:mb-bloom .5s ease .3s both}
   }
 }
+#album{overflow-x:clip}
+.mb-fan{display:grid;place-items:center;min-height:clamp(250px,43vw,360px);touch-action:pan-y pinch-zoom}
+.mb-fan img{grid-area:1/1;position:relative;width:min(58%,250px);aspect-ratio:3/4;object-fit:cover;border:8px solid #fff7ee;border-radius:14px;box-shadow:0 22px 34px #2614102e;opacity:var(--alpha,1);filter:blur(var(--blur,0));transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--tilt,0deg)) scale(var(--scale,1));user-select:none;-webkit-user-drag:none}
+.mb-fan img:only-child{width:min(100%,300px);border-radius:0}
+.mb-fan img:not(:only-child):is(:hover,:focus-visible){opacity:1;filter:none;transform:translate(var(--dx),calc(var(--dy) - 12px)) rotate(var(--hover)) scale(calc(var(--scale) + .05))}
+.mb-thumbs{display:flex;gap:8px;overflow-x:auto;margin:24px auto 6px;padding:6px 0;scrollbar-width:thin}
+.mb-thumbs button{flex:none;width:48px;height:60px;padding:2px;border:2px solid transparent;background:none;cursor:pointer}
+.mb-thumbs button[aria-pressed=true]{border-color:var(--sh-accent)}
+.mb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.mb-fan{min-height:300px}.mb-fan img{width:min(64%,210px);filter:none;box-shadow:0 14px 26px #26141024}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .mb-fan img{transition:transform .22s ease,opacity .22s ease,filter .22s ease}
+}
+.mb-fan img[hidden]{display:none}

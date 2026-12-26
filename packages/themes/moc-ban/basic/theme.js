@@ -41,6 +41,64 @@ function hero(c){
       ${c.has('rsvp')?html`<a href="#rsvp">Hồi âm</a>`:''}
     </nav>`;
 }
+function album(c){
+  const {album}=pictures(c);
+  return html`<h2>Tranh ngày cưới</h2>
+    <div data-album-layout="editorial">
+      <div class="mb-fan">${album.map(({src,caption},i)=>html`<img src="${src}" alt="${caption||'Ảnh cưới '+(i+1)}" loading="lazy">`)}</div>
+      ${album.length>1?html`<div class="mb-thumbs" role="group" aria-label="Chọn ảnh trong quạt" data-no-zoom></div><output aria-live="polite"></output>`:''}
+    </div>`;
+}
+function mountFan(el,c){
+  const fan=el.querySelector('.mb-fan'),photos=[...fan.children],strip=el.querySelector('.mb-thumbs');
+  if(!strip)return;
+  const count=Math.min(9,photos.length),middle=(count-1)/2,front=Math.ceil(middle);
+  const angles=[-9,7,-5,4,0,-4,5,-7,9];
+  let selected=front;
+  const thumbs=photos.map((img,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.setAttribute('aria-label','Chọn ảnh '+(i+1));
+    button.append(img.cloneNode());
+    button.addEventListener('click',()=>select(i));
+    strip.append(button);
+    // Closing the viewer restores focus to the opener, even after a swipe.
+    img.addEventListener('focus',()=>{
+      if(!document.documentElement.classList.contains('sh-dang-xem')&&img.matches(':focus-visible'))select(i);
+    });
+    return button;
+  });
+  function select(i){
+    selected=(i+photos.length)%photos.length;
+    photos.forEach((img,j)=>{
+      const slot=(j-selected+front+photos.length)%photos.length;
+      img.hidden=slot>=count;
+      thumbs[j].setAttribute('aria-pressed',String(j===selected));
+      if(img.hidden)return;
+      const x=slot-middle,d=Math.abs(x),angle=angles[slot],scale=1-Math.min(.34,d*.075);
+      const style=img.style;
+      style.zIndex=String(Math.round(100-d*10)+(j===selected?1:0));
+      style.setProperty('--dx',x*42+'px');
+      style.setProperty('--dy',d*9+'px');
+      style.setProperty('--tilt',angle+'deg');
+      style.setProperty('--hover',angle*.45+'deg');
+      style.setProperty('--scale',scale);
+      style.setProperty('--alpha',1-Math.min(.58,d*.14));
+      style.setProperty('--blur',Math.min(2.4,d*.55)+'px');
+    });
+    el.querySelector('output').textContent=(selected+1)+' / '+photos.length;
+    c.centerThumb(strip,thumbs[selected]);
+  }
+  select(front);
+  let down;
+  fan.addEventListener('pointerdown',e=>{if(e.isPrimary)down=e.clientX;});
+  fan.addEventListener('pointercancel',()=>{down=null;});
+  fan.addEventListener('pointerup',e=>{
+    if(!e.isPrimary||down==null)return;
+    const delta=e.clientX-down;down=null;
+    if(Math.abs(delta)>40)select(selected-Math.sign(delta));
+  });
+}
 function closing(c){
   const {thanks}=pictures(c);
   return html`${birds()}<h2>Đôi lứa nên duyên</h2>
@@ -53,5 +111,5 @@ export default seasonTheme({
   fonts:'https://fonts.googleapis.com/css2?family=Phudu:wght@600;700&family=Charm&family=Lora:wght@400;600&family=EB+Garamond&display=swap',
   colors:['#f5ead0','#9a2d17','#2c5271'],hero,mark:seam,
   gate:{id:'woodblock',render:cover,duration:1000},
-  sections:s=>redPaperSections(s,seam,closing)
+  sections:s=>redPaperSections({...s,album:{...s.album,render:album,mount:mountFan}},seam,closing)
 });
