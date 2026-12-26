@@ -6,6 +6,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [7.2 · Độ tương phản và ảnh chính](STUDIO.md) đã kiểm tra trên Chromium. Khổ 320 dùng bộ dò thật với ảnh có sẵn của Biển Sớm trong khung cố ý cắt mặt. Khổ 1440 dùng vùng mặt mô phỏng để kiểm tra chữ đè mặt. Khổ 390 giữ mặc định tắt dò mặt. Đã chạy lại thử nghiệm căn ảnh và tương phản A Good Day, Everafter.
+
 - [7.2 · Ngày giờ, chỉ đường và QR](STUDIO.md) đã thử bản render 64 mẫu với hai buổi, hai tài khoản giả và lễ chính thứ hai. Playwright kiểm tra sai lệch từng trường và bảo đảm bước kiểm tra không tải QR sai. Chưa kiểm tra đích thực tế của link rút gọn hay ảnh từ nhà cung cấp.
 
 - [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã có cảnh báo bố cục, ảnh và RSVP. Playwright kiểm tra lỗi riêng từng khổ và mẫu Hiyori B với dữ liệu hợp lệ trong `tests/studio-publish-review.spec.mjs`.

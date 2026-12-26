@@ -1,14 +1,20 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']});
 try {
   for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({viewport:{width:width===320?1440:390,height:844}});
     page.setDefaultTimeout(10000);
     let qrRequests = 0;
     await page.route("https://img.vietqr.io/**", route => { if (route.request().url().includes("9999999999")) qrRequests++; return route.abort(); });
+    if (width !== 320) await page.route("**/studio-focus.js", route => route.fulfill({contentType:"text/javascript",
+      body:"self.onmessage=({data})=>{data.close();self.postMessage({focus:50,faces:[{x:.5,y:.5,w:.2,h:.2},{x:.15,y:.5,w:.15,h:.15}]})}"}));
+    await page.route("**/api/thiep/test/anh/cover/",route=>route.fulfill(width===320 ? {path:"packages/themes/bien-som/images/coast/bride.webp",contentType:"image/webp"} : {contentType:"image/svg+xml",
+      body:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320"><rect width="640" height="320" fill="white"/></svg>'}));
     await page.addInitScript(() => {
+      Object.defineProperty(navigator, "hardwareConcurrency", { value: 8 });
+      Object.defineProperty(navigator, "deviceMemory", { value: 8 });
       if (window === top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify({
         theme:"hiyori-b",groom:"Quang",bride:"Như",accepting:true,
         accounts:[{bankCode:"VCB",number:"0000000000",name:"TEST"},{bankCode:"",number:"",name:""}],
@@ -21,17 +27,22 @@ try {
       if (!route.request().postDataJSON().guestPreview) return route.continue();
       await route.fulfill({contentType:"text/html",body:`<!doctype html>
       <style>@media (width:${width}px){p{overflow:hidden;width:5px;white-space:nowrap}}</style>
-      <body><p>Quang</p><img src="/api/thiep/not-found/anh/missing/">
+      <body><p style="color:#ccc;background:#fff">Quang</p>
+      <img data-contrast-photo="personal" src="/api/thiep/test/anh/cover/" style="position:absolute;left:0;top:100px;width:200px;height:${width===320?32:200}px;object-fit:cover">
+      <span style="position:absolute;left:90px;top:190px">Như</span><img src="/api/thiep/not-found/anh/missing/">
       <a data-evs="0" href="https://maps.app.goo.gl/ABC123">Sai buổi</a>
       <img data-sh="qr" src="https://img.vietqr.io/image/VCB-9999999999-qr_only.png?accountName=TEST">
       <script type="application/json" id="sh-data">{"simulate":true,"accepting":true,"date":"2030-02-13T09:00:00+07:00","accounts":[{"who":"Chú rể","bankCode":"VCB","number":"0000000000","name":"TEST"}]}</script>
       <script>parent.reviewRan=true</script></body>`});
     });
-    await page.goto(process.env.WEB_URL+"/tao-thiep/",{waitUntil:"domcontentloaded"});
+    await page.goto(process.env.WEB_URL+"/tao-thiep/"+(width===390?"":"?thuCanAnh=1"),{waitUntil:"domcontentloaded"});
     await page.getByRole("button",{name:/^(Lưu & gửi|Gửi)$/}).click();
     const note=page.getByText(/Kiểm tra dòng/);
     await note.waitFor();
     assert.match(await note.innerText(),width===1440?/máy tính/:/điện thoại/);
+    await page.getByText(/Chữ trên nền màu/).waitFor();
+    assert.equal(await page.getByText(/cắt khuôn mặt/).count(),width===390?0:1);
+    assert.equal(await page.getByText(/che khuôn mặt/).count(),width===1440?1:0);
     await page.getByText(/Có ảnh chưa tải/).waitFor();
     await page.getByText(/chưa thấy biểu mẫu/).waitFor();
     await page.getByText(/Ngày giờ trên thiệp/).waitFor();

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Với ảnh `object-fit: cover`, quy đổi vị trí mặt từ ảnh gốc theo tỉ lệ phóng và `object-position` của từng khổ. Đo chữ bằng các dòng Range riêng. Dùng lại kết quả dò trong lần kiểm tra, không giữ tọa độ trong nháp. Bỏ qua ảnh biến đổi hình học khi chưa biết cách ánh xạ.
+
 - Khi rà chỉ đường, đối chiếu cả chỉ số buổi trong `data-evs` và URL. Một liên kết xuất hiện đúng trên thiệp vẫn có thể gắn nhầm buổi. Với QR, so sánh cục bộ mã ngân hàng, số tài khoản và tên đã chuẩn hóa trong URL với dữ liệu thiệp. Tránh ghi thông tin tài khoản vào cảnh báo.
 
 - Khi đo tràn chữ trước khi gửi, lấy bản khách và đo vùng chữ bằng Range theo từng khổ trong iframe riêng. Bỏ qua vùng cuộn và biến đổi hình học để giảm báo nhầm. Tắt script và nhúng media trong bản đo, dọn iframe và thu hồi URL blob khi đóng. Kiểm tra tĩnh không thay thế việc xem chuyển động thật.

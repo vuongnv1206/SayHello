@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { LivePreviewPayload } from "./live-preview";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { listDraftPhotos } from "./photos/draft-photos";
+import { coverCheck, lowContrast } from "./photos/review-cover";
 import { framedBlob } from "./photos/frame-blob";
 
 const widths = [320, 390, 1440];
@@ -10,6 +11,7 @@ const unavailable = "Chưa kiểm tra được bố cục. Hãy xem thử trư�
 
 function inspect(doc: Document, issues: Set<string>, width: number, fields: string[]) {
   const win = doc.defaultView!;
+  const lines: DOMRect[] = [];
   const seen = new Set<string>();
   const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
   const range = doc.createRange();
@@ -22,6 +24,10 @@ function inspect(doc: Document, issues: Set<string>, width: number, fields: stri
     range.selectNodeContents(node);
     const bounds = range.getBoundingClientRect();
     if (!bounds.width || !bounds.height || win.getComputedStyle(el).visibility === "hidden") continue;
+    lines.push(...range.getClientRects());
+    if (lowContrast(win.getComputedStyle(el))) {
+      issues.add("Chữ trên nền màu có thể khó đọc. Hãy kiểm tra bảng màu trong mục Thiết kế.");
+    }
     // Only flag definite clipping, not intentional carousels, scroll areas or entrance transforms.
     let clipped = bounds.width > width + 2;
     for (let parent: HTMLElement | null = el; parent && parent !== doc.body; parent = parent.parentElement) {
@@ -40,6 +46,7 @@ function inspect(doc: Document, issues: Set<string>, width: number, fields: stri
       issues.add("Kiểm tra dòng “" + label + "” có thể bị cắt trên " + (width < 500 ? "điện thoại." : "máy tính."));
     }
   }
+  return lines;
 }
 
 type GuestDetails = {
@@ -149,12 +156,15 @@ async function review(p: LivePreviewPayload, placements: PhotoPlacement[] | unde
       issues.add("Có ảnh chưa tải được. Hãy kiểm tra lại trong mục Ảnh.");
     }
     const fields = [p.groom, p.bride, p.groomFull, p.brideFull, ...p.events.flatMap(e => [e.venue, e.address])].filter(Boolean);
+    const check = await coverCheck(doc, urls.get(Math.max(0, photos.findIndex(photo => photo.role === "hero"))));
+    signal.throwIfAborted();
     for (const width of widths) {
       frame.width = String(width);
       void frame.offsetWidth;
       await doc.fonts.ready;
       signal.throwIfAborted();
-      inspect(doc, issues, width, fields);
+      const lines = inspect(doc, issues, width, fields);
+      check?.(issues, lines);
     }
     return [...issues];
   } finally {

@@ -2,6 +2,7 @@
 const root = new URL("/studio-face/", self.location.origin).href;
 let detector;
 let focus;
+let faces;
 
 function suggestedFocus(detections) {
   if (!detections.length || detections.length > 2) return 50;
@@ -26,12 +27,20 @@ self.onmessage = async ({ data }) => {
       detector.setOptions({ model: "short", minDetectionConfidence: 0.75 });
       detector.onResults(result => {
         focus = suggestedFocus(result.detections);
+        faces = result.detections.slice(0, 4).flatMap(({ boundingBox: box }) => {
+          const { xCenter: x, yCenter: y, height: h, width: w } = box;
+          if (![x,y,h,w].every(Number.isFinite) || h < .09 || w < .09 ||
+              x-w/2 < 0 || x+w/2 > 1 || y-h/2 < 0 || y+h/2 > 1) return [];
+          return [{x,y,w,h}];
+        });
         result.image?.close?.();
       });
     }
     focus = 50;
+    faces = [];
     await detector.send({ image: data });
-    self.postMessage({ focus });
+    self.postMessage({ focus, faces });
+    faces = [];
   } catch {
     self.postMessage({ error: true });
   } finally {
