@@ -25,6 +25,12 @@ const parts = [
   ["story", "Câu chuyện"], ["album", "Album"], ["rsvp", "Hồi âm"],
 ] as const;
 type Part = typeof parts[number][0];
+export type ComparisonView = { part: Part; side: number };
+export function readComparisonView(input: unknown): ComparisonView | undefined {
+  if (!input || typeof input !== "object" || !("part" in input) || !("side" in input)) return;
+  const part = parts.find(([key]) => key === input.part)?.[0];
+  if (part && (input.side === 0 || input.side === 1)) return { part, side: input.side };
+}
 type Runtime = {
   open: () => void;
   opened: boolean;
@@ -178,13 +184,16 @@ function ComparisonPanel({ switchSide, photos, announce, design, url, part, acti
   );
 }
 
-export function CompareDialog({ photos, pair, announce, names, activeGuest, onClose }: {
+export function CompareDialog({ photos, pair, announce, names, activeGuest, onClose, initial, onView }: {
+  initial?: ComparisonView;
+  onView?: (view: ComparisonView) => void;
   photos: PhotoTrial | null; pair: [Comparison] | [Comparison, Comparison]; announce: boolean; names: TryNamesState; activeGuest: string; onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [part, setPart] = useState<Part>("cover");
+  const [part, setPart] = useState<Part>(initial?.part ?? "cover");
   const mobile = useSyncExternalStore(listenWidth, () => window.matchMedia(mobileQuery).matches, () => false);
-  const [side, setSide] = useState(0);
+  const [side, setSide] = useState(initial?.side ?? 0);
+  useEffect(() => { onView?.({ part, side }); }, [onView, part, side]);
   const tabs = useRef<HTMLDivElement>(null);
   const swipe = mobile && pair.length === 2 ? setSide : undefined;
   useEffect(() => {
@@ -192,7 +201,12 @@ export function CompareDialog({ photos, pair, announce, names, activeGuest, onCl
   }, [swipe]);
   const [jump, setJump] = useState(0);
   const [replay, setReplay] = useState(0);
-  useEffect(() => { ref.current?.showModal(); }, []);
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    dialog?.querySelector<HTMLElement>('[aria-label="Phần thiệp"] [aria-pressed="true"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, []);
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="h-so-sanh"
       className="m-auto max-h-[96dvh] w-[min(98vw,864px)] overflow-y-auto rounded-2xl border border-line bg-elevated p-2 text-ink shadow-2xl backdrop:bg-black/70 md:p-5">

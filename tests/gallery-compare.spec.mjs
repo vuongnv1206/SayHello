@@ -124,7 +124,20 @@ try {
     const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
     assert.equal(draft.theme, same ? "hiyori-b" : "stitch");
     assert.equal(draft.palette, same ? "blue" : "linen");
-    console.log("PASS", width, same ? "two cases" : "two themes", "six sections and scrolled handoff");
+    await page.goBack({waitUntil:"domcontentloaded"});
+    await dialog.waitFor();
+    await positions(["album", "album"]);
+    assert.equal(await button(dialog,"Album").getAttribute("aria-pressed"), "true");
+    if (mobile) {
+      assert.equal(await dialog.getByRole("button",{name:/^B ·/}).getAttribute("aria-pressed"),"true");
+      assert.ok(await frames.last().isVisible());
+    }
+    await button(dialog,"Đóng").click();
+    await dialog.waitFor({state:"detached"});
+    await page.reload({waitUntil:"domcontentloaded"});
+    await button(page,"So sánh ngay").waitFor();
+    assert.equal(await dialog.count(),0);
+    console.log("PASS", width, same ? "two cases" : "two themes", "six sections, scrolled handoff, Back and explicit close");
     await page.close();
   }
 } finally { await browser.close(); }

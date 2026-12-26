@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Khôi phục so sánh.** Ghi phần đang chọn và bên A/B cùng cặp mẫu trong mục lịch sử thư viện. Kiểm tra đủ hai biến thể hợp lệ trước khi mở lại. Khi đã đóng hoặc đang thử ảnh cá nhân, chỉ lưu cặp mẫu để tránh tự hiển thị ảnh minh họa thay cho ảnh khách.
+
 - **Từ so sánh sang Studio.** Lấy trạng thái mở bìa, mã phần và độ lệch của chính khung được chọn tại thời điểm bấm. Dựng lại liên kết từ dữ liệu gốc để tránh dùng lại vị trí cũ sau khi quay về bìa. Kiểm tra bằng cách cuộn riêng một khung trước khi chọn.
 
 - **Vuốt trong khung so sánh.** Gắn sự kiện vào tài liệu của khung đang hiện sau khi tải, gỡ khi chuyển khung. Chừa album, vùng cuộn ngang và các điều khiển của mẫu. Thanh A/B vẫn dùng được khi nội dung thiệp có cử chỉ riêng.

@@ -8,7 +8,7 @@ import { useNames } from "./names-context";
 import { GalleryFilters } from "./gallery-filters";
 import { ThemeCard } from "./theme-card";
 import { GalleryPhotos, type PhotoTrial } from "./gallery-photos";
-import { CompareDialog, type Comparison, comparisonName } from "./compare-dialog";
+import { CompareDialog, type Comparison, type ComparisonView, comparisonName } from "./compare-dialog";
 import type { ColorTone, GalleryItem, WeddingStyle } from "./gallery-types";
 
 export { HANDOFF_STORAGE_KEY, type ColorTone, type GalleryItem, type WeddingStyle } from "./gallery-types";
@@ -27,7 +27,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   const [picked, setPicked] = useState<Comparison[]>([]);
   const [photos, setPhotos] = useState<PhotoTrial | null>(null);
   const [trial, setTrial] = useState<Comparison | null>(null);
-  const [comparing, setComparing] = useState(false);
+  const [comparison, setComparison] = useState<ComparisonView>();
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
   const favorites = useDesignFavorites();
@@ -71,6 +71,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       setSearch(saved.search);
       setSelectedVariants(saved.selectedVariants);
       setPicked(saved.picked);
+      if (!cancelled) setComparison(saved.comparison);
       const position = saved.position;
       if (!position) return;
       requestAnimationFrame(() => {
@@ -92,6 +93,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
   useEffect(() => {
     const save = () => rememberGallery({
       collection, style, tone, page: safePage, showAll, announceMode, savedOnly, search, selectedVariants, picked,
+      comparison: photos?.length ? undefined : comparison,
     });
     const onVisibility = () => { if (document.hidden) save(); };
     window.addEventListener("pagehide", save);
@@ -100,7 +102,7 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
       window.removeEventListener("pagehide", save);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [collection, style, tone, safePage, showAll, announceMode, savedOnly, search, selectedVariants, picked]);
+  }, [collection, style, tone, safePage, showAll, announceMode, savedOnly, search, selectedVariants, picked, photos, comparison]);
 
   const resetFilters = () => {
     setSavedOnly(false);
@@ -257,10 +259,10 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
             So sánh: <strong className="font-semibold text-ink">{picked.map(comparisonName).join(" & ")}</strong> ({picked.length}/2)
           </span>
           <div className="flex items-center gap-2">
-            <button type="button" disabled={!comparePair} onClick={() => setComparing(true)} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full bg-accent px-4 text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45">
+            <button type="button" disabled={!comparePair} onClick={() => setComparison({ part: "cover", side: 0 })} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full bg-accent px-4 text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45">
               So sánh ngay
             </button>
-            <button type="button" onClick={() => { setPicked([]); setComparing(false); }} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-line-strong px-4 text-[13.5px] font-medium text-ink-muted hover:border-accent hover:text-ink">
+            <button type="button" onClick={() => { setPicked([]); setComparison(undefined); }} className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-line-strong px-4 text-[13.5px] font-medium text-ink-muted hover:border-accent hover:text-ink">
               Bỏ chọn
             </button>
           </div>
@@ -271,14 +273,16 @@ export function Gallery({ themes }: { themes: GalleryItem[] }) {
         <CompareDialog pair={[trial]} photos={photos} announce={announceMode} names={names}
           activeGuest={activeGuest} onClose={() => setTrial(null)} />
       )}
-      {comparing && comparePair && (
+      {comparison && comparePair && (
         <CompareDialog
           photos={photos}
           pair={comparePair}
+          initial={comparison}
+          onView={setComparison}
           announce={announceMode}
           names={names}
           activeGuest={activeGuest}
-          onClose={() => setComparing(false)}
+          onClose={() => setComparison(undefined)}
         />
       )}
     </>

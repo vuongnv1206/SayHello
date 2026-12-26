@@ -1,5 +1,5 @@
 import { favoriteId } from "../design-favorites";
-import type { Comparison } from "./compare-dialog";
+import { readComparisonView, type ComparisonView, type Comparison } from "./compare-dialog";
 import type { ColorTone, GalleryItem, WeddingStyle } from "./gallery-types";
 
 type BrowseState = {
@@ -13,6 +13,7 @@ type BrowseState = {
   search: string;
   selectedVariants: Record<string, string>;
   picked: Comparison[];
+  comparison?: ComparisonView;
 };
 
 type Position = { id: string; top: number };
@@ -75,6 +76,7 @@ export function readGallery(themes: GalleryItem[]): (BrowseState & { position?: 
     savedOnly: saved.savedOnly === true,
     search: typeof saved.search === "string" ? saved.search : "",
     selectedVariants, picked,
+    comparison: picked.length === 2 ? readComparisonView(saved.comparison) : undefined,
     position: Number.isFinite(saved.position?.top) && themes.some(t => t.id === saved.position.id)
       ? saved.position : undefined,
   };
