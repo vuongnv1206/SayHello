@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Ảnh bão hòa màu có thể cần lớp sáng mạnh hơn ảnh xám cùng độ chói. Khi đổi lớp nền A Good Day, chạy `node --test packages/engine/test/photo-contrast.test.js` và `tests/studio-photo-contrast.spec.mjs` trên bản build. Kiểm tra theo vùng của khung ảnh thực. Với nền chuyển màu tuyến tính RGB đục, dùng biên trên và dưới của từng kênh để loại trường hợp chưa đủ chắc chắn trước khi cảnh báo.
+
 - Khi kiểm tra chữ trong Studio, dùng vùng chữ thực của Range và kiểm tra chiều cao cuộn khi khung cắt theo chiều dọc. Gộp các khổ cùng lỗi trước khi thông báo. Chỉ kết luận tương phản khi xác định được màu nền dưới chữ. Kiểm tra riêng thiệp báo hỷ bằng biểu mẫu lời chúc. Chạy `tests/studio-publish-review.spec.mjs` với WEB_URL trỏ tới bản build.
 
 - Với thiệp riêng tư, chốt chế độ mô phỏng ngay lúc dựng HTML và bỏ cả hai địa chỉ gửi. Kiểm thử bằng cách giữ tab mở, công khai ở tab khác rồi gửi thử từ tab cũ. Kiểm tra không phát sinh POST. Tránh phục vụ HTML cũ sau khi đổi quyền truy cập, kể cả khi làm mới bộ nhớ đệm ngầm.

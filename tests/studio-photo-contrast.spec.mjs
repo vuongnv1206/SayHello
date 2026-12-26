@@ -34,12 +34,12 @@ try {
     await page.waitForFunction(key => document.querySelector('#doi-uyen-uong')?.style.getPropertyValue("--photo-"+key), paper ? "top":"panel");
     for (const width of [320,390,1440]) {
       await page.setViewportSize({width,height:844});
-      for (const kind of ["white","black","split"]) {
+      for (const kind of (paper ? ["white","black","split","magenta"] : ["white","black","split"])) {
         const alpha = await hero.evaluate(async (el,kind) => {
           const canvas = document.createElement("canvas");
           canvas.width=640; canvas.height=640;
           const ctx=canvas.getContext("2d");
-          ctx.fillStyle=kind==="white"?"white":"black";
+          ctx.fillStyle=kind==="magenta"?"#ff00e6":kind==="white"?"white":"black";
           ctx.fillRect(0,0,640,640);
           if(kind==="split"){ctx.fillStyle="white";ctx.fillRect(0,320,640,320);}
           const img=el.querySelector("[data-contrast-photo]");
@@ -50,9 +50,9 @@ try {
         },kind);
         if (paper) {
           assert.equal(alpha[0]>0,kind!=="white",width+" "+kind+" top "+alpha);
-          assert.equal(alpha[1]>0,kind==="black",width+" "+kind+" bottom "+alpha);
+          assert.equal(alpha[1]>0,kind==="black"||kind==="magenta",width+" "+kind+" bottom "+alpha);
         } else if (kind!=="split") assert.equal(alpha[2]>0,kind==="white",width+" "+kind+" panel "+alpha);
-        if (kind !== (paper?"black":"white")) continue;
+        if (kind !== (paper?"black":"white") && kind!=="magenta") continue;
         const zones = await hero.evaluate(el => {
           const box=el.getBoundingClientRect();
           return [...el.querySelectorAll(".ag-title,.ag-names,.ea-panel h1,.ea-date,.ea-panel .u")].map(node=>{

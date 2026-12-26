@@ -15,7 +15,8 @@ export function zoneAlpha(pixels, darkPanel) {
     const l = luminance(pixels[i],pixels[i+1],pixels[i+2]);
     worst = darkPanel ? Math.max(worst,l) : Math.min(worst,l);
   }
-  return darkPanel ? .84 * clamp((worst - .09) / .33) : .69 * clamp((.39 - worst) / .29);
+  // Saturated midtones lighten more slowly than neutral grey in sRGB.
+  return darkPanel ? .84 * clamp((worst - .09) / .33) : .69 * clamp((.42 - worst) / .26);
 }
 
 export function bindPhotoContrast(img) {

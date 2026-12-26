@@ -13,7 +13,23 @@ function luminance(channels: number[]) {
   return .2126*r + .7152*g + .0722*b;
 }
 
-// Only make a claim for a known solid backing. A photograph or gradient needs sampling.
+// Bound every sRGB channel across the gradient. Only warn if even the
+// highest possible contrast is insufficient, regardless of text position.
+function gradientContrast(css: CSSStyleDeclaration, ink: number[]) {
+  if (css.backgroundBlendMode !== "normal" || css.backgroundSize !== "auto" ||
+      css.backgroundClip !== "border-box" || css.backgroundRepeat !== "repeat") return false;
+  const stops: number[][] = [];
+  const shape = css.backgroundImage.replace(/rgb\(\d+, \d+, \d+\)/g, value => {
+    stops.push(color(value)!.channels);
+    return "C";
+  });
+  if (!/^linear-gradient\((?:(?:-?[\d.]+deg|to (?:left|right|top|bottom)), )?C(?: -?[\d.]+(?:%|px))?(?:, C(?: -?[\d.]+(?:%|px))?)+\)$/.test(shape)) return false;
+  const light = luminance([0,1,2].map(i=>Math.max(...stops.map(stop=>stop[i]))));
+  const dark = luminance([0,1,2].map(i=>Math.min(...stops.map(stop=>stop[i]))));
+  const fg = luminance(ink);
+  return (light+.05)/(fg+.05)<4.5 && (fg+.05)/(dark+.05)<4.5;
+}
+
 export function lowContrast(el: HTMLElement, bounds: DOMRect) {
   const win = el.ownerDocument.defaultView!;
   const style = win.getComputedStyle(el);
@@ -23,11 +39,16 @@ export function lowContrast(el: HTMLElement, bounds: DOMRect) {
   let remaining = 1;
   for (let node: HTMLElement|null = el; node; node = node.parentElement) {
     const css = win.getComputedStyle(node);
-    if (css.backgroundImage !== "none" || css.opacity !== "1" || css.mixBlendMode !== "normal" ||
+    if (css.opacity !== "1" || css.mixBlendMode !== "normal" ||
         css.filter !== "none" || css.backdropFilter && css.backdropFilter !== "none") return false;
     // A positioned photograph or a pseudo-element can paint over the parent's solid fill.
     if (["::before","::after"].some(pseudo=>win.getComputedStyle(node!,pseudo).content !== "none")) return false;
     if (node !== el && node.querySelector("img,picture,svg,video,canvas")) return false;
+    if (css.backgroundImage !== "none") {
+      const box = node.getBoundingClientRect();
+      return remaining === 1 && ink.alpha === 1 && bounds.left >= box.left && bounds.right <= box.right &&
+        bounds.top >= box.top && bounds.bottom <= box.bottom && gradientContrast(css,ink.channels);
+    }
     const layer = color(css.backgroundColor);
     if (!layer) return false;
     if (layer.alpha) {

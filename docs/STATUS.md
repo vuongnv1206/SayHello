@@ -17,7 +17,9 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
-- [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã thử cắt dòng ngang, dọc và tương phản trong khung lồng nhau ở 320, 390, 1440 px. Chromium 390 px không báo sai với dữ liệu thử cơ bản trên Exhibit, Botanical Pressed Wildflower, Stitch, Heritage, Hiyori B, Vows và Tin Hỷ. Tin Hỷ chỉ kiểm tra lời chúc. Chưa đo nền ảnh, gradient và các lớp trang trí phức tạp.
+- [7.2 · Nền chuyển màu và ảnh bìa](STUDIO.md) đã thử cảnh báo chữ tối trên nền chuyển màu tối. Kiểm tra 140.608 màu RGB với lớp sáng dưới tên của A Good Day, đo điểm nền qua ảnh chụp Chromium trên A Good Day và Everafter ở 320, 390, 1440 px. Chưa xác minh thiết bị thật hoặc mọi vị trí chữ trên ảnh.
+
+- [7.2 · Kiểm tra trước khi gửi](STUDIO.md) đã thử cắt dòng ngang, dọc và tương phản trong khung lồng nhau ở 320, 390, 1440 px. Chromium 390 px không báo sai với dữ liệu thử cơ bản trên Exhibit, Botanical Pressed Wildflower, Stitch, Heritage, Hiyori B, Vows và Tin Hỷ. Tin Hỷ chỉ kiểm tra lời chúc. Còn các nền nhiều lớp và hiệu ứng phức tạp.
 
 - [2.4 và 7.1 · Bản khách](STUDIO.md) đã thử 64 mẫu với 0 và 1 ảnh trong chế độ xem như khách. Chromium và PGlite đã kiểm tra tab chủ mở khi thiệp riêng tư vẫn chỉ mô phỏng RSVP và lời chúc sau khi phát hành ở tab khác. Lần mở mới nhận cấu hình thật, chuyển lại riêng tư thì khách nhận 404. HTML thiệp dùng no-store, chưa đo tải máy chủ và bộ nhớ đệm trên CDN thật.
 

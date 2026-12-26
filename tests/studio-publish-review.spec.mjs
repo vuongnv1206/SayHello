@@ -30,7 +30,7 @@ try {
       <body><p>Quang</p>
       <div style="background:#fff"><span style="${width===320?"color:#ccc;background:#fff":width===390?"color:rgba(0,0,0,.35);background:rgba(255,255,255,.4)":"color:#222"}">Tư gia</span></div>
       <div style="height:22px;line-height:20px;overflow:hidden">Buổi lễ<br><span>Nhà riêng</span></div>
-      <div style="background:linear-gradient(#111,#222)"><span style="color:white">Huế</span></div>
+      <div style="background:linear-gradient(135deg,#111 0%,#222 100%)"><span style="color:${width===1440?"#333":"white"}">Huế</span></div>
       <img data-contrast-photo="personal" src="/api/thiep/test/anh/cover/" style="position:absolute;left:0;top:100px;width:200px;height:${width===320?32:200}px;object-fit:cover">
       <span style="position:absolute;left:90px;top:190px">Như</span><img src="/api/thiep/not-found/anh/missing/">
       <a data-evs="0" href="https://maps.app.goo.gl/ABC123">Sai buổi</a>
@@ -44,7 +44,7 @@ try {
     await note.waitFor();
     assert.match(await note.innerText(),width===1440?/máy tính/:/điện thoại/);
     assert.match(await page.getByText(/Kiểm tra dòng “Nhà riêng”/).innerText(),/điện thoại và máy tính/);
-    assert.equal(await page.getByText(/Chữ trên nền màu/).count(),width===1440?0:1);
+    assert.equal(await page.getByText(/Chữ trên nền màu/).count(),1);
     assert.equal(await page.getByText(/cắt khuôn mặt/).count(),width===390?0:1);
     assert.equal(await page.getByText(/che khuôn mặt/).count(),width===1440?1:0);
     await page.getByText(/Có ảnh chưa tải/).waitFor();
