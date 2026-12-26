@@ -25,7 +25,7 @@ body{font-size:16px;line-height:1.6;overflow-x:clip}
 .au-page:not(:has(img)){min-height:0;padding-top:90px}
 #doi-uyen-uong .au-main{height:0;min-height:300px;flex:1;object-fit:cover;object-position:center 40%}
 .au-title{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px;width:100%}
-.au-date{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:calc(100% - 80px);aspect-ratio:448/141;white-space:nowrap;font:400 clamp(32px,16cqw,80px)/1.1 Couple,cursive;transform:rotate(-4deg);color:#432e20}
+.au-date{display:block;width:calc(100% - 80px);height:auto;color:var(--sh-ink)}
 .au-names{display:flex;align-items:center;justify-content:center;gap:4px;font:400 clamp(24px,7.65cqw,32px)/1.15 var(--sh-font-display);width:100%;min-height:51.2px;margin:0;max-width:100%;padding:0 6px}
 .au-names span{max-width:calc(50% - 20px);overflow-wrap:anywhere;text-wrap:balance}
 .au-names svg,.au-sign svg{flex:none;color:#956844}
@@ -51,17 +51,21 @@ h2{font-size:32px;line-height:1.6;margin:0 0 24px}
 #su-kien article:not([data-ev]){margin-top:0}
 #rsvp .sh-btn,#luu-but .sh-btn{background:var(--gold);color:var(--sh-ink)}
 .ag-grid img{aspect-ratio:2/3}
-#cam-on{padding:0 16px 90px;margin-bottom:0}
-.au-end{position:relative;isolation:isolate;display:grid;align-content:center;min-height:600px;padding:60px 24px}
+#album{padding:0 16px}
+#album .ag-grid{gap:12px}
+#album .ag-grid img{aspect-ratio:2/3}
+#cam-on{padding:0 0 90px;margin-bottom:0}
+.au-end{position:relative;isolation:isolate;display:grid;align-content:center;min-height:600px;padding:120px 24px 36px}
 .au-end .ss-end{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;z-index:-2;mask-image:linear-gradient(black 25%,transparent)}
 .au-end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#f8f0e8c7 40%,var(--sh-bg))}
 .au-end blockquote{font:400 20px/2 var(--sh-font-display);margin:0 auto;max-width:420px;overflow-wrap:anywhere}
-.au-end blockquote:before,.au-end blockquote:after{color:var(--sh-accent);font-size:28px;line-height:0}
-.au-end blockquote:before{content:"“ ";vertical-align:super}
-.au-end blockquote:after{content:" ”";vertical-align:sub}
+.au-end blockquote:before,.au-end blockquote:after{color:var(--gold);font-size:56px;line-height:0}
+.au-end blockquote:before{content:"“";vertical-align:-.12em}
+.au-end blockquote:after{content:"”";vertical-align:-.55em}
+.au-end p{font:18px/1.6 var(--sh-font-display);margin:0}
 .au-end p:before{content:"";display:block;width:26px;border-top:1px solid var(--gold);margin:30px auto}
 .au-sign p{margin-top:160px}
-.au-sign{margin-top:110px;font:20px var(--sh-font-display)}
+.au-sign{margin-top:174px;font:20px var(--sh-font-display)}
 @media(min-width:1024px){
  #doi-minh .ag-pair{min-height:383px}
  .sh-scene,#doi-uyen-uong{margin-left:50%;width:50%;max-width:none}
@@ -75,3 +79,14 @@ h2{font-size:32px;line-height:1.6;margin:0 0 24px}
 #rsvp .sh-choice span:before{content:"✓";display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:1px solid #805637;font:32px/1 var(--sh-font-body)}
 #rsvp [value="Không"]+span:before{content:"×"}
 #rsvp :checked+span:before{background:#805637;color:white}
+
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=lite],[data-fx=off]) .sh-scene :is(h2,p,.ag-grid figure,.ag-pair,.sh-cd,dl):not(.ag-wait){
+    transition-duration:var(--au-duration,1s);
+    transition-timing-function:cubic-bezier(.22,1,.36,1)
+  }
+  .sh-scene :is(.ag-pair,.sh-cd,dl){--au-duration:.7s}
+  .sh-scene :is(h2,p).ag-wait:not(:focus-within){translate:0 25px}
+  #album figure.ag-wait{translate:none}
+  #album figure:nth-child(even):not(.ag-wait){transition-delay:80ms}
+}

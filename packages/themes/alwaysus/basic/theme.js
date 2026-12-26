@@ -72,7 +72,19 @@ function hero(c){
     <div class="au-page">
       ${src?html`<img class="au-main ag-photo" src="${src}" alt="${c.names.pair}" fetchpriority="high">`:''}
       <div class="au-title">
-        <div class="au-date">Save the Date</div>
+        <svg class="au-date" viewBox="0 0 448 141" role="img" aria-label="Save the Date" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <title>Save the Date</title>
+          <path d="M52 54C74 34 77 0 52 2C31 3 2 32 2 56C2 84 57 93 53 116C50 136 17 139 26 121Q34 105 76 79
+            M92 74C84 63 68 87 79 85Q86 83 93 71C87 96 103 82 111 70Q108 84 115 101Q121 77 134 60
+            M137 80C155 72 142 63 137 76C130 99 151 87 160 78"/>
+          <path d="M194 29Q184 87 196 116M161 52Q207 45 252 43
+            M211 22Q204 81 207 94C220 57 223 67 223 80S234 89 240 79
+            C254 67 242 65 238 78C233 100 255 87 264 78"/>
+          <path d="M302 3Q296 63 299 118M298 101C295 42 325 1 341 31C363 72 314 145 284 138C259 132 296 91 361 80
+            M376 74C367 64 353 88 364 85Q370 82 378 71C373 101 395 78 405 32Q392 87 412 117
+            M373 50Q401 45 446 45M424 80C438 69 425 65 422 78C416 98 436 87 444 77"/>
+          <path stroke-width="3.5" d="M3 49Q8 21 38 6M194 30L191 51M302 4L299 52M405 32L402 49"/>
+        </svg>
         <h1 class="au-names"><span>${c.names.first}</span>${bouquet()}<span>${c.names.second}</span></h1>
         ${d?html`<time class="au-day" datetime="${c.main.date}">${d.dd}.${d.mm}.${d.y}</time>`:''}
       </div>
