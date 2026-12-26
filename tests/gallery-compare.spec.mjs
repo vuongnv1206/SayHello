@@ -101,7 +101,30 @@ try {
       await positions(["album", "album"]);
       await dialog.getByRole("status").waitFor({ state: "hidden" });
     }
-    console.log("PASS", width, same ? "two cases" : "two themes", "six sections and handoff");
+    if (mobile) {
+      await button(page, "So sánh ngay").click();
+      await button(dialog, "Album").click();
+      await positions(["album","album"]);
+      await dialog.getByRole("button", {name:/^B ·/}).click();
+    }
+    const chosen = mobile ? frames.last() : frames.first();
+    const offset = await chosen.evaluate(frame => {
+      const album = frame.contentDocument.getElementById("album");
+      frame.contentWindow.scrollBy({top: 64, behavior:"instant"});
+      return album.getBoundingClientRect().top;
+    });
+    const links = dialog.getByRole("link", {name:"Dùng mẫu này"});
+    await links.first().click();
+    await page.waitForFunction(expected => {
+      const doc = document.querySelector("iframe.pointer-events-auto")?.contentDocument;
+      const rect = doc?.getElementById("album")?.getBoundingClientRect();
+      return doc?.documentElement?.classList.contains("sh-open") && rect && Math.abs(rect.top - expected) < 5;
+    }, offset);
+    await page.waitForFunction(() => localStorage.getItem("sayhello:nhap-thiep"));
+    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
+    assert.equal(draft.theme, same ? "hiyori-b" : "stitch");
+    assert.equal(draft.palette, same ? "blue" : "linen");
+    console.log("PASS", width, same ? "two cases" : "two themes", "six sections and scrolled handoff");
     await page.close();
   }
 } finally { await browser.close(); }

@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- **Từ so sánh sang Studio.** Lấy trạng thái mở bìa, mã phần và độ lệch của chính khung được chọn tại thời điểm bấm. Dựng lại liên kết từ dữ liệu gốc để tránh dùng lại vị trí cũ sau khi quay về bìa. Kiểm tra bằng cách cuộn riêng một khung trước khi chọn.
+
 - **Vuốt trong khung so sánh.** Gắn sự kiện vào tài liệu của khung đang hiện sau khi tải, gỡ khi chuyển khung. Chừa album, vùng cuộn ngang và các điều khiển của mẫu. Thanh A/B vẫn dùng được khi nội dung thiệp có cử chỉ riêng.
 
 - **Lối tắt theo bố cục thiệp.** Khi dựng HTML, dùng `ctx.sceneVisible(id)` để xác định đích của liên kết trong hàm render sau khi lọc nội dung và áp dụng lựa chọn ẩn. Không gọi trong điều kiện `when` vì lúc đó danh sách còn đang được tính. Kiểm tra cả thuộc tính href và data-go. Giữ cố định cảnh lịch trình thay thế lịch cưới nếu mẫu dùng chung dữ liệu.

@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- [3.3](STUDIO.md) · Giữ vị trí đọc từ khung so sánh và thử ảnh khi chuyển sang Studio. Đã thử cuộn riêng trong album, chọn biến thể và thử ảnh cá nhân trên Chromium.
+
 - [3.3](STUDIO.md) · Thêm vuốt A/B khi so sánh hai mẫu hoặc hai biến thể trên điện thoại. Kiểm tra sáu phần, chuyển sang Studio và mẫu thiếu phần ở `tests/gallery-compare.spec.mjs`.
 
 - [3.2](STUDIO.md) · Mở rộng ẩn phần theo mẫu cho 29 thiết kế và đổi thứ tự từng cặp trên 28 mẫu. Đã thử mục lục, tổng quan, điều hướng và hiện lại phần đã ẩn trên Chromium với Heritage 320, Hiyori B 390 và Stitch 1440 px.

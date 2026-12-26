@@ -92,6 +92,24 @@ function ComparisonPanel({ switchSide, photos, announce, design, url, part, acti
   const [missing, setMissing] = useState(false);
   const { item, variant } = design;
   const label = comparisonName(design);
+  const createHref = buildCreateHref(item.id, names, variant, guest) + (variant ? "" : "&mau-sac=");
+  function updateDestination(link: HTMLAnchorElement) {
+    const frame = ref.current;
+    const doc = frame?.contentDocument;
+    const url = new URL(createHref, window.location.href);
+    if (!missing && doc?.documentElement.classList.contains("sh-open")) {
+      url.searchParams.set("mo", String(Math.max(0, Math.round(frame?.contentWindow?.scrollY ?? 0))));
+      // The two panels may be scrolled independently, even within the same scene.
+      for (const scene of doc.querySelectorAll<HTMLElement>(".sh-scene[data-scene]")) {
+        const rect = scene.getBoundingClientRect();
+        if (rect.top <= 1 && rect.bottom > 1 && scene.dataset.scene) {
+          url.searchParams.set("moc", scene.dataset.scene + ":" + Math.round(rect.top));
+          break;
+        }
+      }
+    }
+    link.href = url.href;
+  }
   useEffect(() => {
     const root = ref.current?.contentDocument?.documentElement;
     if (loaded && root && active && switchSide) return listenSwipe(root, switchSide, true);
@@ -146,8 +164,12 @@ function ComparisonPanel({ switchSide, photos, announce, design, url, part, acti
         </p>}
       </div>
       <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2">
-        <a href={buildCreateHref(item.id, names, variant, guest) + (variant ? "" : "&mau-sac=")}
-          onClick={() => saveHandoff(item.id, names, variant, guest)}
+        <a href={createHref}
+          onPointerDown={event => updateDestination(event.currentTarget)}
+          onClick={event => {
+            updateDestination(event.currentTarget);
+            saveHandoff(item.id, names, variant, guest);
+          }}
           className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-accent-ink">Dùng mẫu này</a>
         <a href={url} className="inline-flex min-h-11 items-center text-[14px] underline underline-offset-4">{html ? "Xem mẫu gốc" : "Xem đầy đủ"}</a>
         <span className="md:hidden"><FavoriteHeart theme={item.id} variant={variant} name={label} /></span>

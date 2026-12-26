@@ -61,8 +61,9 @@ try {
   await demo.goBack({waitUntil:"domcontentloaded"});
   await demo.waitForFunction(y=>document.documentElement.classList.contains("sh-open") && Math.abs(scrollY-y)<5,y,{timeout:8000});
   assert.ok(await demo.evaluate(()=>!window.__sayhello.music?.playing));
+  const beforeWheel = await demo.evaluate(() => scrollY);
   await demo.mouse.wheel(0,20);
-  await demo.waitForTimeout(100);
+  await demo.waitForFunction(before => scrollY > before, beforeWheel);
   const scene = await demo.evaluate(()=>{
     const sections=[...document.querySelectorAll(".sh-scene")].filter(s=>s.offsetHeight>100);
     const target=sections[Math.floor(sections.length/2)];

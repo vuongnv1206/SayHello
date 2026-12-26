@@ -68,7 +68,18 @@ try {
     await ready(1);
     const selected=new URL(await link.getAttribute("href"),origin).searchParams;
     assert.match(selected.get("ngay"),/^\d{4}-\d\d-15$/);
+    await button("Album", dialog).click();
+    await page.waitForFunction(() => {
+      const frame = document.querySelector("dialog[open] iframe");
+      const rect = frame?.contentDocument?.getElementById("album")?.getBoundingClientRect();
+      return rect && rect.top < 100 && rect.bottom > 0;
+    });
     await link.click();
+    await page.waitForFunction(() => {
+      const doc = document.querySelector("iframe.pointer-events-auto")?.contentDocument;
+      const rect = doc?.getElementById("album")?.getBoundingClientRect();
+      return doc?.documentElement?.classList.contains("sh-open") && rect && rect.top < 100 && rect.bottom > 0;
+    });
     await page.locator("iframe.pointer-events-auto").contentFrame().locator('img[src^="blob:"]').first().waitFor({state: "attached"});
     await page.waitForFunction(()=>localStorage.getItem("sayhello:nhap-thiep"));
     const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
