@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Sửa lời dài · `tests/studio-inline-save.spec.mjs` thử 18 dòng, vùng nhìn cao 350 px, giữ vùng chọn và cuộn đến cuối trên Chromium 320/390 px. Kiểm tra Escape trong lúc ghép chữ dùng sự kiện mô phỏng. Chưa kiểm tra Telex với bàn phím thật.
+
 - Thanh sửa lời · `tests/studio-inline-save.spec.mjs` kiểm tra từng nút từ 44 × 44 px, nhãn vừa nút và thanh không đè ô lời cảm ơn trên Stitch ở 320/390/1440 px. Đã mô phỏng thay đổi chiều cao visualViewport trên Chromium ở hai khổ điện thoại. Cần thử bàn phím thật trên iOS và Android.
 
 - Đợt 4.1 · `tests/studio-suggestions.test.mjs` kiểm tra 4 người đứng tên × 2 giọng văn cho 3 loại lời. `tests/studio-inline-save.spec.mjs` kiểm tra đổi câu và hoàn tác trên Stitch ở 320/390/1440 px. `tests/studio-wording.spec.mjs` vẫn đạt.

@@ -79,6 +79,34 @@ try {
     assert.ok((await note.inputValue()).includes(subject.toLowerCase()));
     await tap(tone("Hoàn tác").last());
     assert.equal(await note.inputValue(),"Chúng mình rất mong được gặp lại bạn.\nCảm ơn bạn!");
+    if(width<768) {
+      const long=Array.from({length:18},(_,i)=>"Dòng "+(i+1)).join("\n");
+      await note.fill(long);
+      await note.evaluate(el=>el.setSelectionRange(5,9));
+      await page.evaluate(()=>{
+        Object.defineProperty(window.visualViewport,"height",{configurable:true,value:350});
+        window.visualViewport.dispatchEvent(new Event("resize"));
+      });
+      await page.waitForFunction(()=>{
+        const input=document.querySelector('textarea[aria-label="Lời cảm ơn"]');
+        const field=input.getBoundingClientRect();
+        const bar=document.querySelector('[aria-label="Chỉnh lời thiệp"]').getBoundingClientRect();
+        return document.activeElement===input && field.top>=0 && field.bottom<=bar.top &&
+          bar.bottom<=350 && input.scrollHeight>input.clientHeight && getComputedStyle(input).overflowY==="auto";
+      });
+      assert.equal(await note.inputValue(),long);
+      assert.deepEqual(await note.evaluate(el=>[el.selectionStart,el.selectionEnd]),[5,9]);
+      await note.dispatchEvent("keydown",{key:"Escape",isComposing:true});
+      assert.equal(await note.inputValue(),long);
+      await note.press("Control+End");
+      await note.press("End");
+      await note.press("Space");
+      await page.waitForFunction(()=>document.querySelector('textarea[aria-label="Lời cảm ơn"]').scrollTop>0);
+      await page.evaluate(()=>{
+        delete window.visualViewport.height;
+        window.visualViewport.dispatchEvent(new Event("resize"));
+      });
+    }
     await note.fill("Chúng mình rất mong được gặp lại bạn.");
     await note.press("Enter");
     await note.pressSequentially("Cảm ơn thật nhiều!");

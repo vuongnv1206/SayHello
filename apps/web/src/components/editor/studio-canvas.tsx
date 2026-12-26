@@ -1101,6 +1101,7 @@ export function StudioCanvas({
   const [datePicker, setDatePicker] = useState<{ iso: string; initialIso: string } | null>(null);
   const [isCommitting, setIsCommitting] = useState(false);
   const [activeBoxWidth, setActiveBoxWidth] = useState(0);
+  const [writingPanel, setWritingPanel] = useState(false);
   const [activeBoxHeight, setActiveBoxHeight] = useState(0);
   const [toneCycle, setToneCycle] = useState<Record<string, number>>({});
   const [dragOver, setDragOver] = useState(false);
@@ -1730,6 +1731,8 @@ export function StudioCanvas({
         syncFontLinks(m.fontLinks, m.fontFaces);
         lastLiveTextRef.current = m.text;
         setActiveBoxWidth(m.rect?.width ?? 0);
+        setVisibleStage(null);
+        setWritingPanel(false);
         setActiveBoxHeight(m.rect?.height ?? 0);
         setInline({
           nodeId: m.nodeId,
@@ -1908,11 +1911,23 @@ export function StudioCanvas({
   const zoomFixScale = needsZoomFix ? rawFontPx / inputFontPx : 1;
   const useTextarea = Boolean(inline && (inline.multiline || inline.isWrapped));
 
+  const visibleTop = visibleStage?.top ?? 0;
+  const visibleBottom = visibleStage?.bottom ?? stageHeight;
+  const visibleHeight = visibleBottom - visibleTop;
+  // Keep the same textarea and selection when the styled copy outgrows the viewport.
+  useIsomorphicLayoutEffect(() => {
+    if (!inline || !useTextarea || isCommitting || writingPanel || visibleHeight <= 0) return;
+    const top = inline.rect.top - visibleTop;
+    const bottom = visibleHeight - top - Math.max(activeBoxHeight, inline.rect.height);
+    if (top < 4 || bottom < 4 || Math.max(top, bottom) < 70) setWritingPanel(true);
+  }, [inline, useTextarea, isCommitting, writingPanel, visibleTop, visibleHeight, activeBoxHeight]);
+
   // Auto-resize <textarea> height & expand narrow <input> horizontally on overflow
   useIsomorphicLayoutEffect(() => {
     if (!inline || isCommitting) return;
     const el = inlineFieldRef.current;
     if (!el) return;
+    if (writingPanel) return;
     if (useTextarea && el instanceof HTMLTextAreaElement) {
       const measure = () => {
         const minLocalH = inline.rect.height / zoomFixScale;
@@ -1935,7 +1950,7 @@ export function StudioCanvas({
         setActiveBoxWidth((prev) => (nextBoxW > prev + 0.5 ? nextBoxW : prev));
       }
     }
-  }, [inline?.nodeId, inline?.value, inline?.rect.width, inline?.rect.height, useTextarea, zoomFixScale, isCommitting]);
+  }, [inline?.nodeId, inline?.value, inline?.rect.width, inline?.rect.height, useTextarea, zoomFixScale, isCommitting, writingPanel]);
 
   async function handlePickedFile(file: File | undefined) {
     const pending = pendingPhotoInfoRef.current;
@@ -2059,7 +2074,15 @@ export function StudioCanvas({
   const barMin = (visibleStage?.top ?? 0) + 6;
   const barMax = (visibleStage?.bottom ?? stageHeight) - 60;
   const preferredTop = inline && barTop > barMax ? inline.rect.top - 64 : barTop;
-  const toolbarTop = Math.max(barMin, Math.min(preferredTop, barMax));
+  const toolbarTop = writingPanel ? Math.max(barMin, barMax) : Math.max(barMin, Math.min(preferredTop, barMax));
+  const panelHeight = Math.max(44, Math.min(240, visibleHeight - 84));
+  const panelWidth = Math.min(540, stageWidth - 24);
+  const panelStyle: React.CSSProperties = {
+    position: "absolute", inset: 0, width: "100%", height: "100%",
+    padding: "12px 16px", fontSize: 16, lineHeight: 1.5, whiteSpace: "pre-wrap",
+    overflowY: "auto", overscrollBehavior: "contain", overflowWrap: "anywhere",
+    background: "var(--studio-chrome-solid)", color: "var(--studio-ink)", borderRadius: 16,
+  };
 
   const sharedFieldStyle: React.CSSProperties | undefined = inline
     ? {
@@ -2081,7 +2104,7 @@ export function StudioCanvas({
         textAlign: inline.style.textAlign as React.CSSProperties["textAlign"],
         textTransform: inline.style.textTransform as React.CSSProperties["textTransform"],
         textIndent: scaleCssLength(inline.style.textIndent, zoomFixScale),
-        whiteSpace: useTextarea ? (inline.style.whiteSpace as React.CSSProperties["whiteSpace"]) : "nowrap",
+        whiteSpace: inline.multiline ? "pre-wrap" : useTextarea ? (inline.style.whiteSpace as React.CSSProperties["whiteSpace"]) : "nowrap",
         wordBreak: inline.style.wordBreak as React.CSSProperties["wordBreak"],
         overflowWrap: inline.style.overflowWrap as React.CSSProperties["overflowWrap"],
         paddingTop: scaleCssLength(inline.style.paddingTop, zoomFixScale),
@@ -2343,7 +2366,11 @@ export function StudioCanvas({
                       ? "pointer-events-none absolute overflow-visible rounded-[4px]"
                       : "pointer-events-auto absolute overflow-visible rounded-[4px] bg-white/10 outline outline-2 outline-[#2563EB] outline-offset-2 backdrop-blur-[2px]"
                   }
-                  style={{
+                  style={writingPanel ? {
+                    top: toolbarTop - panelHeight - 10,
+                    left: (stageWidth - panelWidth) / 2,
+                    width: panelWidth, height: panelHeight, borderRadius: 16,
+                  } : {
                     top: inline.rect.top,
                     left: boxLeft,
                     width: boxWidth,
@@ -2368,10 +2395,11 @@ export function StudioCanvas({
                         commitInline(inline, inline.value);
                       }}
                       onKeyDown={(e) => {
+                        if (e.nativeEvent.isComposing || e.keyCode === 229) return;
                         if (e.key === "Escape") { e.preventDefault(); cancelInline(inline); }
                         if (e.key === "Enter" && !e.shiftKey && (!inline.multiline || e.ctrlKey || e.metaKey)) { e.preventDefault(); commitInline(inline, inline.value); }
                       }}
-                      style={sharedFieldStyle}
+                      style={writingPanel ? panelStyle : sharedFieldStyle}
                       className="m-0 resize-none overflow-hidden border-0 bg-transparent p-0 outline-none"
                     />
                   ) : (
@@ -2391,6 +2419,7 @@ export function StudioCanvas({
                         commitInline(inline, inline.value);
                       }}
                       onKeyDown={(e) => {
+                        if (e.nativeEvent.isComposing || e.keyCode === 229) return;
                         if (e.key === "Escape") { e.preventDefault(); cancelInline(inline); }
                         if (e.key === "Enter") { e.preventDefault(); commitInline(inline, inline.value); }
                       }}
