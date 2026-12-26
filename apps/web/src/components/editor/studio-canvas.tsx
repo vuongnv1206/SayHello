@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Link from "next/link";
 import { lunarText } from "@sayhello/engine/lunar";
 import type { LivePreviewPayload } from "./live-preview";
+import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { compressImage } from "./photos/image-tools";
@@ -38,6 +39,7 @@ type BridgeHints = {
 };
 
 type BufferState = {
+  payload: LivePreviewPayload;
   guestPreview: boolean;
   slotId: number;
   html: string;
@@ -45,6 +47,8 @@ type BufferState = {
 };
 
 type StudioCanvasProps = {
+  onSections: (entries: SceneEntry[]) => void;
+  destination: SceneEntry | null;
   placements?: PhotoPlacement[];
   setPlacements: (items: PhotoPlacement[]) => void;
   starting: boolean;
@@ -823,6 +827,19 @@ function buildBridgeScript(
       openFromStudio(ctx);
       revealOpenEffects();
       post({ type: "sh-studio:opened" });
+    } else if(m.type === "sh-studio:jump" && ctx && !readOnly){
+      var section = document.getElementById(m.id);
+      if(!section || !section.matches(".sh-scene[data-scene]")) return;
+      if(!ctx.opened){
+        openFromStudio(ctx);
+        var cover = document.querySelector(".sh-gate");
+        if(cover) cover.hidden = true;
+        revealOpenEffects();
+      }
+      requestAnimationFrame(function(){
+        section.scrollIntoView({ block: "start", behavior: "instant" });
+        section.focus({ preventScroll: true });
+      });
     } else if(m.type === "sh-studio:preview-names"){
       previewNames(m);
     } else if(m.type === "sh-studio:preview-text"){
@@ -937,6 +954,7 @@ html.sh-open:not(.sh-readonly) :is(.st-date,.bf-date.is-main,.bf-ev-time,.bf-ev-
 }
 
 export function StudioCanvas({
+  destination, onSections,
   placements,
   setPlacements,
   starting,
@@ -993,6 +1011,7 @@ export function StudioCanvas({
   const payloadRef = useRef(payload);
   const guestPreview = readOnly && missingCount === 0;
   const requestVersion = useRef(0);
+  const pendingSection = useRef<SceneEntry | null>(null);
   const editPosition = useRef<{ opened: boolean; scrollY: number } | null>(null);
   const hasAnyLoadedRef = useRef(false);
   const swapTimerRef = useRef<number | null>(null);
@@ -1259,8 +1278,8 @@ export function StudioCanvas({
             : serverHints?.addresses || [],
         };
         const patched = injectStudioHtml(rawHtml, targetSlot, {
-          opened: prev.opened,
-          scrollY: prev.scrollY,
+          opened: !!pendingSection.current || prev.opened,
+          scrollY: pendingSection.current ? 0 : prev.scrollY,
           guest: p.guest || "",
           hints,
           readOnly,
@@ -1270,7 +1289,7 @@ export function StudioCanvas({
         if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
         setBuffers((cur) => {
           const next: [BufferState | null, BufferState | null] = [cur[0], cur[1]];
-          next[targetSlot] = { slotId: targetSlot, html: patched, key, guestPreview };
+          next[targetSlot] = { slotId: targetSlot, html: patched, key, guestPreview, payload: p };
           return next;
         });
       } catch (e) {
@@ -1282,6 +1301,21 @@ export function StudioCanvas({
   );
 
   // Dựng lần đầu & khi cấu trúc thay đổi (double-buffer swap không nháy)
+  const lastDestination = useRef<SceneEntry | null>(null);
+  useEffect(() => {
+    if (lastDestination.current === destination) return;
+    lastDestination.current = destination;
+    pendingSection.current = null;
+    if (!destination || destination.gate || readOnly) return;
+    const frame = iframeRefs.current[activeSlot];
+    if (frame?.contentWindow && buffers[activeSlot]?.payload === payload) {
+      frame.contentWindow.postMessage({ type: "sh-studio:jump", id: destination.id }, "*");
+    } else {
+      pendingSection.current = destination;
+      void loadIntoInactive();
+    }
+  }, [destination, readOnly, activeSlot, buffers, payload, loadIntoInactive]);
+
   useEffect(() => {
     const controller = new AbortController();
     const t = window.setTimeout(() => {
@@ -1435,6 +1469,19 @@ export function StudioCanvas({
         hasAnyLoadedRef.current = true;
         activeSlotRef.current = slot;
         setActiveSlot(slot);
+        const doc = iframeRefs.current[slot]?.contentDocument;
+        if (doc && !readOnly) {
+          onSections(readSceneIndex(doc));
+          const jump = pendingSection.current;
+          if (jump) {
+            pendingSection.current = null;
+            const section = doc.getElementById(jump.id);
+            if (section) {
+              section.scrollIntoView({ block: "start", behavior: "instant" });
+              section.focus({ preventScroll: true });
+            }
+          }
+        }
         if (starting) {
           const { groom, bride } = payloadRef.current;
           iframeRefs.current[slot]?.contentWindow?.postMessage({ type: "sh-studio:preview-names", groom, bride }, "*");
@@ -1544,7 +1591,7 @@ export function StudioCanvas({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [starting, readOnly, guestPreview, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession]);
+  }, [starting, readOnly, guestPreview, loadIntoInactive, onOpenSheet, onOpenedChange, onUndoRequest, onRedoRequest, onDateCommit, mainEventDate, syncFontLinks, clearInlineSession, onSections]);
 
   const startEndInline = useCallback(
     (session: InlineEditSession, textToApply: string, commitValue?: string) => {

@@ -48,6 +48,19 @@ Các đợt dưới đây là thứ tự thực hiện đề xuất. Đánh dấ
 
 ### Đợt 3 · Thiết kế theo case và quản lý nội dung
 
+#### Đề xuất cho mục 3.1 · Phạm vi thay đổi của từng mẫu
+
+Studio đọc danh sách phần sau khi mẫu đã dựng, theo thứ tự thực tế. Mỗi phần dùng ID có sẵn trong `theme.scenes` để liên kết với dữ liệu. Đổi tên hiển thị hoặc ngôn ngữ không làm đổi ID. Không lưu HTML, ảnh thu nhỏ hay vị trí cuộn vào cấu hình bố cục.
+
+| Khả năng | Khi mẫu chưa khai báo | Khi mẫu cho phép |
+|---|---|---|
+| Đi tới phần | Bìa dùng thao tác xem lại bìa. Phần còn lại mở thiệp và đến ID đã chọn. | Mẫu có điều hướng riêng có thể cung cấp cách mở cảnh tương ứng. |
+| Thay đổi thứ tự | Giữ nguyên thứ tự gốc. | Chỉ trao đổi vị trí các nhóm liền kề trong cùng vùng đã được tác giả cho phép. Giữ nguyên thứ tự bên trong nhóm. |
+| Ẩn hoặc thêm lại | Các điều kiện hiển thị của mẫu vẫn có hiệu lực. | Chỉ ẩn phần tùy chọn. Hiện lại vẫn phải có đủ dữ liệu. Ẩn không xóa dữ liệu. |
+| Tùy chỉnh chuyển động | Dùng chuyển động gốc và tùy chọn tắt chung. | Chỉ hiện danh sách được tuyển chọn cho case. Tôn trọng giảm chuyển động và Lite. |
+
+Ví dụ cần kiểm tra trước khi mở quyền sắp xếp gồm Phong Thư với ảnh xen giữa các khối, Hiyori B với ảnh phụ thuộc vai trò và Stitch với cảnh mở thiệp. Bìa, thông tin buổi chính và các phần cần cho tương tác gốc luôn được bảo vệ. Mọi cấu hình lưu phải được kiểm tra lại ở máy chủ với đúng mẫu và case. Khi ID không còn được hỗ trợ, giữ phần hợp lệ và dùng thứ tự gốc cho phần còn lại. Cùng bộ quy tắc phải áp dụng cho Studio, xem thử và thiệp gửi khách.
+
 - [ ] **3.1 (04, 15, 20, 42, 53).** Đề xuất riêng hợp đồng khả năng theo theme/case trước khi thay đổi lớn ở engine. Thử trên một mẫu phong thư, một mẫu thiên về ảnh và một mẫu nhiều chuyển cảnh. Giữ cơ chế nguồn, chỉ mở những tùy chọn đã kiểm chứng. Bìa mặc định nguyên bản, chỉ tắt hoặc đổi kiểu khi case hỗ trợ. Có thể phát lại hiệu ứng trong Studio.
 - [ ] **3.2 (10, 40, 54–55).** Mục lục theo đúng thứ tự, thumbnail nhỏ và tổng quan lưới. Chỉ sắp xếp trong hai giao diện này, có nút lên/xuống. Khóa cảnh cốt lõi, giữ nhóm liên kết. Thêm theo vị trí do case quyết định, xem trước khi hữu ích, bật lại phần đã ẩn. Có thao tác ẩn các phần chưa dùng. Không có ba cấu hình độ dài thiệp.
 - [ ] **3.3 (02, 21, 35–36, 41).** Nối thư viện, demo, so sánh và yêu thích với dữ liệu đợt 2. Tạo thumbnail khi cần. Không chạy hàng loạt iframe. Không ghép bìa của mẫu này với album của mẫu khác.

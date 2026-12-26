@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { StudioCanvas } from "./studio-canvas";
+import type { SceneEntry } from "./scene-index";
 import { missingFields, StudioSheets, TemplatePickerPopover } from "./studio-sheets";
 import type { InlineFieldKey, StudioSheetKey } from "./studio-types";
 import { useInviteDraft } from "./use-invite-draft";
@@ -26,6 +27,8 @@ export function InviteEditor({
   const s = useInviteDraft(catalog);
   const { commitInlineField, commitCouple, undo, redo, canUndo, canRedo } = s;
   const [sheet, setSheet] = useState<StudioSheetKey>(null);
+  const [sections, setSections] = useState<SceneEntry[]>([]);
+  const [destination, setDestination] = useState<SceneEntry | null>(null);
   const [quickFields, setQuickFields] = useState<ReadonlySet<string>>(new Set());
   const missing = missingFields(s.groom, s.bride, s.theme, s.events);
   const [opened, setOpened] = useState(false);
@@ -262,6 +265,8 @@ export function InviteEditor({
       {/* Sân khấu trung tâm: tấm thiệp thật chiếm trọn không gian */}
       {currentTheme && (
         <StudioCanvas
+          onSections={setSections}
+          destination={destination}
           payload={s.previewPayload}
           placements={s.placements}
           setPlacements={s.setPlacements}
@@ -335,6 +340,12 @@ export function InviteEditor({
       )}
 
       <StudioSheets
+        sections={sections}
+        onSelectSection={(entry) => {
+          setSheet(null);
+          setDestination({ ...entry });
+          if (entry.gate) setCoverSignal(n => n + 1);
+        }}
         placements={s.placements}
         setPlacements={s.setPlacements}
         sheet={sheet}
