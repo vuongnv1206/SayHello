@@ -48,6 +48,31 @@ try {
     const tone=name=>page.getByRole("button",{name,exact:true});
     await tap(tone("Trang trọng"));
     assert.ok((await note.inputValue()).startsWith(subject+" trân trọng cảm ơn quý khách"));
+    const bounds = await tone("Xong").evaluate(btn => {
+      const bar = btn.parentElement.getBoundingClientRect();
+      const field = document.querySelector('textarea[aria-label="Lời cảm ơn"]').getBoundingClientRect();
+      return {bar:bar.toJSON(),field:field.toJSON(), targets:[...btn.parentElement.children].map(el=>({
+        width:el.offsetWidth,height:el.offsetHeight,fits:el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight
+      }))};
+    });
+    assert.ok(bounds.targets.every(target=>target.height>=44 && target.width>=44 && target.fits),JSON.stringify(bounds.targets));
+    assert.ok(bounds.bar.height<=56 && bounds.bar.left>=0 && bounds.bar.right<=width);
+    assert.ok(bounds.bar.bottom<=bounds.field.top || bounds.bar.top>=bounds.field.bottom);
+    if(width<768) {
+      await page.evaluate(bottom=>{
+        Object.defineProperty(window.visualViewport,"height",{configurable:true,value:bottom});
+        window.visualViewport.dispatchEvent(new Event("resize"));
+      },bounds.field.bottom+12);
+      await page.waitForFunction(()=> {
+        const bar=document.querySelector('[aria-label="Chỉnh lời thiệp"]').getBoundingClientRect();
+        const field=document.querySelector('textarea[aria-label="Lời cảm ơn"]').getBoundingClientRect();
+        return bar.top>=0 && bar.bottom<=visualViewport.height && (bar.bottom<=field.top || bar.top>=field.bottom);
+      });
+      await page.evaluate(()=>{
+        delete window.visualViewport.height;
+        window.visualViewport.dispatchEvent(new Event("resize"));
+      });
+    }
     await tap(tone("Thân mật"));
     assert.ok((await note.inputValue()).startsWith(subject+" cảm ơn bạn"));
     await tap(tone("Thân mật"));

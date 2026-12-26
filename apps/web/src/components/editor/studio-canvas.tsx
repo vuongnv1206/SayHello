@@ -1095,6 +1095,7 @@ export function StudioCanvas({
   const [error, setError] = useState("");
   const [stageWidth, setStageWidth] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
+  const [visibleStage, setVisibleStage] = useState<{ top: number; bottom: number } | null>(null);
   const [inline, setInline] = useState<InlineEditSession | null>(null);
   const [couplePop, setCouplePop] = useState<{ groom: string; bride: string } | null>(null);
   const [datePicker, setDatePicker] = useState<{ iso: string; initialIso: string } | null>(null);
@@ -1852,7 +1853,7 @@ export function StudioCanvas({
 
   // Parent visualViewport resize detection for mobile virtual keyboard occlusion
   useEffect(() => {
-    if (!inline || isCommitting) return;
+    if (!inlineRef.current || isCommitting) return;
     const vv = window.visualViewport;
     if (!vv) return;
     const onVvResize = () => {
@@ -1860,6 +1861,9 @@ export function StudioCanvas({
       const stageEl = stageRef.current;
       if (!cur || !stageEl || committingRef.current) return;
       const stageRect = stageEl.getBoundingClientRect();
+      const top = Math.max(0, vv.offsetTop - stageRect.top);
+      const bottom = Math.min(stageRect.height, vv.offsetTop + vv.height - stageRect.top);
+      setVisibleStage({ top, bottom });
       const bottomInViewport = stageRect.top + (cur.rect.top + cur.rect.height);
       if (bottomInViewport > vv.offsetTop + vv.height - 64) {
         iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
@@ -1868,9 +1872,14 @@ export function StudioCanvas({
         );
       }
     };
+    onVvResize();
     vv.addEventListener("resize", onVvResize);
-    return () => vv.removeEventListener("resize", onVvResize);
-  }, [inline, isCommitting]);
+    vv.addEventListener("scroll", onVvResize);
+    return () => {
+      vv.removeEventListener("resize", onVvResize);
+      vv.removeEventListener("scroll", onVvResize);
+    };
+  }, [inline?.nodeId, isCommitting, stageHeight]);
 
   // Programmatic focus without browser scroll jump
   useEffect(() => {
@@ -2046,7 +2055,11 @@ export function StudioCanvas({
 
   // Viewport-safe floating bar position
   const barTop = inline ? (inline.rect.top + boxHeight) + 10 : 0;
-  const showBarAbove = inline ? barTop + 52 > stageHeight - 8 : false;
+  const compactBar = stageWidth < 460 && suggestions.length > 0;
+  const barMin = (visibleStage?.top ?? 0) + 6;
+  const barMax = (visibleStage?.bottom ?? stageHeight) - 60;
+  const preferredTop = inline && barTop > barMax ? inline.rect.top - 64 : barTop;
+  const toolbarTop = Math.max(barMin, Math.min(preferredTop, barMax));
 
   const sharedFieldStyle: React.CSSProperties | undefined = inline
     ? {
@@ -2391,12 +2404,9 @@ export function StudioCanvas({
               {/* Thanh gợi ý nổi siêu gọn ngay dưới (hoặc trên) chữ vừa chạm */}
               {!isCommitting && (
                 <div
-                  className="pointer-events-auto absolute left-1/2 flex w-max max-w-[calc(100%-20px)] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--studio-line)] bg-[var(--studio-chrome)] px-2 py-1.5 shadow-lg backdrop-blur-md"
-                  style={
-                    showBarAbove
-                      ? { top: Math.max(8, inline.rect.top - 52) }
-                      : { top: Math.min(stageHeight - 56, Math.max(8, barTop)) }
-                  }
+                  role="group" aria-label="Chỉnh lời thiệp"
+                  className={`pointer-events-auto absolute left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-chrome)] p-1 shadow-lg backdrop-blur-md ${compactBar ? "w-[calc(100%-12px)]" : "w-max gap-1"}`}
+                  style={{ top: toolbarTop }}
                 >
                   {suggestions.map((group) => (
                     <button
@@ -2408,12 +2418,12 @@ export function StudioCanvas({
                         suppressBlurRef.current = false;
                         applyTone(group.tone, group.variants);
                       }}
-                      className="inline-flex h-7 cursor-pointer items-center rounded-full px-2.5 text-[12.5px] font-medium text-[var(--studio-ink)] transition-colors hover:bg-[var(--studio-hover)]"
+                      className={`inline-flex h-11 cursor-pointer items-center justify-center rounded-full text-[13px] leading-4 font-medium text-[var(--studio-ink)] transition-colors hover:bg-[var(--studio-hover)] ${compactBar ? "min-w-0 flex-1 px-1" : "px-2"}`}
                     >
                       {group.tone}
                     </button>
                   ))}
-                  {inline.value !== inline.originalText && (
+                  {(compactBar || inline.value !== inline.originalText) && (
                     <button
                       type="button"
                       onPointerDown={(e) => { e.preventDefault(); suppressBlurRef.current = true; }}
@@ -2423,9 +2433,11 @@ export function StudioCanvas({
                         updateInlineValue(inline.originalText);
                         inlineFieldRef.current?.focus({ preventScroll: true });
                       }}
-                      className="inline-flex h-7 cursor-pointer items-center rounded-full px-2 text-[12.5px] text-[var(--studio-muted)] hover:text-[var(--studio-ink)]"
+                      disabled={inline.value === inline.originalText}
+                      aria-label="Hoàn tác" title="Hoàn tác"
+                      className="inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-2 text-[13px] text-[var(--studio-muted)] hover:text-[var(--studio-ink)] disabled:opacity-40"
                     >
-                      Hoàn tác
+                      {compactBar ? <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3" /></svg> : "Hoàn tác"}
                     </button>
                   )}
                   <button
@@ -2436,7 +2448,7 @@ export function StudioCanvas({
                       suppressBlurRef.current = false;
                       commitInline(inline, inline.value);
                     }}
-                    className="inline-flex h-7 cursor-pointer items-center rounded-full bg-[var(--studio-ink)] px-3 text-[12.5px] font-medium text-[var(--studio-bg)]"
+                    className="inline-flex h-11 shrink-0 cursor-pointer items-center rounded-full bg-[var(--studio-ink)] px-3 text-[13px] font-medium text-[var(--studio-bg)]"
                   >
                     Xong
                   </button>

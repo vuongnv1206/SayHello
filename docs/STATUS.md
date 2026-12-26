@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Thanh sửa lời · `tests/studio-inline-save.spec.mjs` kiểm tra từng nút từ 44 × 44 px, nhãn vừa nút và thanh không đè ô lời cảm ơn trên Stitch ở 320/390/1440 px. Đã mô phỏng thay đổi chiều cao visualViewport trên Chromium ở hai khổ điện thoại. Cần thử bàn phím thật trên iOS và Android.
+
 - Đợt 4.1 · `tests/studio-suggestions.test.mjs` kiểm tra 4 người đứng tên × 2 giọng văn cho 3 loại lời. `tests/studio-inline-save.spec.mjs` kiểm tra đổi câu và hoàn tác trên Stitch ở 320/390/1440 px. `tests/studio-wording.spec.mjs` vẫn đạt.
 
 - Đợt 4.1 · `tests/studio-copy-lines.spec.mjs` xác nhận HTML xem như khách giữ xuống dòng và thoát ký tự đặc biệt trên 63 thiệp mời, Tin Hỷ không dùng lại lời mời. Đã thử sửa và tải lại trên Stitch ở 320/390/1440 px.
