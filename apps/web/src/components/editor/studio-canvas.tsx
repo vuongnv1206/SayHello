@@ -74,7 +74,7 @@ type StudioCanvasProps = {
   onDateCommit?: (iso: string) => void;
   studioRevision?: string;
   onPhotosUpdated?: () => void;
-  onOpenSheet: (sheet: EditorialKey | "events" | "photos" | "bank" | "music") => void;
+  onOpenSheet: (sheet: EditorialKey | "monogram" | "events" | "photos" | "bank" | "music") => void;
   onOpenedChange?: (opened: boolean) => void;
   onUndoRequest?: () => void;
   onRedoRequest?: () => void;
@@ -650,7 +650,8 @@ function buildBridgeScript(
     var rawEl = ev.target && ev.target.closest ? ev.target : null;
     // Tương tác trực tiếp trên lưới lịch tháng: chỉ đổi ngày được chọn, không mở ô gõ số
     if(rawEl){
-      var field = editorialField(rawEl);
+      var stamp = rawEl.closest(".hy-stamp,.st-tag,.dx-monogram,.sap-cuoi,.sap-vai");
+      var field = stamp && !stamp.closest(".sh-gate,button,a,form,[role=button]") ? "monogram" : editorialField(rawEl);
       if(field){
         ev.preventDefault(); ev.stopPropagation();
         clearHover();
@@ -979,6 +980,7 @@ function injectStudioHtml(
   const hoverCss = `<style id="sh-studio-hover">
 html:not(.sh-readonly) [data-sh-hover="txt"]{outline:1.5px solid rgba(37,99,235,.78)!important;outline-offset:3px!important;border-radius:3px!important;cursor:text!important;}
 html:not(.sh-readonly) [data-sh-hover="img"]{outline:2px solid rgba(37,99,235,.85)!important;outline-offset:-2px!important;cursor:pointer!important;}
+html.sh-open:not(.sh-readonly) :is(.hy-stamp,.st-tag,.dx-monogram,.sap-cuoi,.sap-vai):not(.sh-gate *,button *,a *,form *,[role=button] *){cursor:pointer!important;pointer-events:auto!important;}
 html.sh-open:not(.sh-readonly) .sh-cd{cursor:pointer!important;border-radius:10px!important;transition:box-shadow .15s ease!important;}
 html.sh-open:not(.sh-readonly) .sh-cd:hover{box-shadow:0 0 0 1.5px rgba(37,99,235,.55)!important;}
 html.sh-open:not(.sh-readonly) .sh-cal figcaption{cursor:pointer!important;border-radius:4px!important;transition:opacity .15s ease!important;}
@@ -1598,7 +1600,7 @@ export function StudioCanvas({
         setDatePicker({ iso: startIso, initialIso: startIso });
       } else if (m.type === "sh-studio:open-sheet") {
         if (!readOnly && slot === activeSlotRef.current &&
-          (m.sheet === "bank" || m.sheet === "events" || isEditorialKey(m.sheet))) onOpenSheet(m.sheet);
+          (m.sheet === "monogram" || m.sheet === "bank" || m.sheet === "events" || isEditorialKey(m.sheet))) onOpenSheet(m.sheet);
       } else if (m.type === "sh-studio:couple-edit") {
         setCueDismissed(true);
         setCouplePop({

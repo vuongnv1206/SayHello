@@ -18,6 +18,8 @@ Trong Admin mở **Gợi ý thiết kế theo nhu cầu**, dùng ô tìm chung. 
 
 ## Kinh nghiệm triển khai
 
+- Khi cho sửa dấu sáp trong Studio, bắt thao tác trên cả dấu vì lớp ánh sáng có thể nằm trước chữ. Loại trừ bìa và nút mở phong thư. Thử mẫu đã ẩn bằng bản nháp cũ thay vì đường dẫn tạo mới.
+
 - Khi thử ảnh A/B, mỗi khung quản lý riêng lượt tải và URL blob. Tải lại cả cặp khi một bên lỗi sẽ làm mất vị trí đọc ở bên kia.
 
 - Khi tạo dữ liệu nháp bằng Playwright `addInitScript`, chỉ ghi ở cửa sổ chính. Iframe xem thử có thể tải lại sau khi sửa bố cục và ghi đè nháp vừa lưu nếu script chạy trong mọi khung.

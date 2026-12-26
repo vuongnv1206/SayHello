@@ -330,6 +330,7 @@ const SHEET_TITLES: Record<Exclude<StudioSheetKey, null>, string> = {
   privateNote: "Lời nhắn",
   quick: "Hoàn thiện nhanh",
   add: "Thêm vào thiệp",
+  monogram: "Chữ lồng tên",
   events: "Nội dung",
   photos: "Ảnh cưới",
   bank: "Mừng cưới",
@@ -533,6 +534,22 @@ export function StudioSheets({
   const host = defaultHost || (defaultVoice === "trang-trong" ? "families" : "couple");
   const copy = invitationCopy(voice && !wording.host ? { ...wording, host } : wording, voice || defaultVoice, host);
   const countdownIndex = events.findIndex(event => event.countdown);
+  const initialFields = hasMonogram(theme) && (
+    <fieldset className="grid min-w-0 gap-2">
+      <legend className={studioLabel}>Chữ lồng tên · {mark.first || "…"} &amp; {mark.second || "…"}</legend>
+      <div className="grid grid-cols-2 gap-2">
+        {(["groom", "bride"] as const).map(role => (
+          <label key={role} className={studioLabel}>
+            {role === "groom" ? "Chữ chú rể" : "Chữ cô dâu"}
+            <InitialInput placeholder={auto[role]} value={role === "groom" ? groomInitial : brideInitial}
+              change={v => role === "groom" ? onInitials(v, brideInitial) : onInitials(groomInitial, v)} />
+          </label>
+        ))}
+      </div>
+      {(groomInitial || brideInitial) && <button type="button" className="min-h-11 cursor-pointer text-[14px]"
+        onClick={() => onInitials("", "")}>Dùng chữ tự động</button>}
+    </fieldset>
+  );
   const activeEvent = selectedEvent !== null && events[selectedEvent] ? selectedEvent : main;
   const inPublish = sheet === "publish" && quickFields.size > 0;
   const quick = sheet === "quick" || inPublish;
@@ -578,6 +595,7 @@ export function StudioSheets({
             </div>
           )}
 
+          {sheet === "monogram" && initialFields}
           {(sheet === "events" || quick) && (
             <div inert={saving} className={inPublish ? "mb-5 flex flex-col gap-3" : "flex flex-col gap-5"}>
               {inPublish && <p role="status" className="text-sm text-[var(--studio-muted)]">
@@ -708,22 +726,7 @@ export function StudioSheets({
                     <span>{order === "bride-first" ? "Cô dâu trước" : "Chú rể trước"}</span>
                     <span>⇄ Đổi thứ tự</span>
                   </button>
-                  {hasMonogram(theme) && (
-                    <fieldset className="grid min-w-0 gap-2">
-                      <legend className={studioLabel}>Chữ lồng tên · {mark.first || "…"} &amp; {mark.second || "…"}</legend>
-                      <div className="grid grid-cols-2 gap-2">
-                        {(["groom", "bride"] as const).map(role => (
-                          <label key={role} className={studioLabel}>
-                            {role === "groom" ? "Chữ chú rể" : "Chữ cô dâu"}
-                            <InitialInput placeholder={auto[role]} value={role === "groom" ? groomInitial : brideInitial}
-                              change={v => role === "groom" ? onInitials(v, brideInitial) : onInitials(groomInitial, v)} />
-                          </label>
-                        ))}
-                      </div>
-                      {(groomInitial || brideInitial) && <button type="button" className="min-h-11 cursor-pointer text-[14px]"
-                        onClick={() => onInitials("", "")}>Dùng chữ tự động</button>}
-                    </fieldset>
-                  )}
+                  {initialFields}
                   {onGroomFull && onBrideFull && (
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <input value={groomFull} maxLength={60} onChange={(e) => onGroomFull(e.target.value)} placeholder="Họ tên đầy đủ chú rể" className={studioInput} />

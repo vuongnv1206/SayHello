@@ -25,7 +25,13 @@ try {
       await button("Nội dung").click();
       await page.getByText(/Thông tin thêm \(khách thử/).click();
     };
-    await page.goto(origin + "/tao-thiep/?mau=" + theme + "&chu=Đăng+Minh&dau=Đan+Nhi", {waitUntil:"domcontentloaded"});
+    if (["dao-xuan", "phong-thu"].includes(theme)) {
+      await page.addInitScript(theme => {
+        if (window === window.top && !localStorage.getItem("sayhello:nhap-thiep"))
+          localStorage.setItem("sayhello:nhap-thiep", JSON.stringify({theme, groom:"Đăng Minh", bride:"Đan Nhi"}));
+      }, theme);
+      await page.goto(origin + "/tao-thiep/", {waitUntil:"domcontentloaded"});
+    } else await page.goto(origin + "/tao-thiep/?mau=" + theme + "&chu=Đăng+Minh&dau=Đan+Nhi", {waitUntil:"domcontentloaded"});
     await mark(automatic === "NM" ? "MN" : "ĐĐ");
     await more();
     await page.getByLabel("Chữ chú rể").fill("đ");
