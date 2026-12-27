@@ -184,6 +184,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   const [rsvpLead, setRsvpLeadState] = useState("");
   const [thanks, setThanksState] = useState("");
   const [city, setCityState] = useState("");
+  const [removedEvent, setRemovedEvent] = useState<{ index: number; title: string } | null>(null);
   const [events, setEventsState] = useState<EventForm[]>([blankEvent()]);
   const [main, setMainState] = useState(0);
   const [accounts, setAccountsState] = useState<AccountForm[]>(WHO.map(() => ({ bankCode: "", number: "", name: "" })));
@@ -260,6 +261,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     setRsvpLeadState(next.rsvpLead);
     setThanksState(next.thanks);
     setCityState(next.city);
+    setRemovedEvent(null);
     setEventsState(next.events);
     setMainState(next.main);
     setAccountsState(next.accounts);
@@ -638,13 +640,16 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
   );
 
   const removeEvent = useCallback(
-    (index: number) =>
+    (index: number) => {
+      const { events } = snapshotRef.current;
+      if (events.length <= 1 || !Number.isInteger(index) || !events[index]) return;
       commitSnapshot((cur) => {
-        if (cur.events.length <= 1 || index < 0 || index >= cur.events.length) return cur;
         const nextEvents = cur.events.filter((_, j) => j !== index);
         const nextMain = cur.main === index ? 0 : cur.main > index ? cur.main - 1 : cur.main;
         return { ...cur, events: nextEvents, main: nextMain };
-      }, { kind: "discrete" }),
+      }, { kind: "discrete" });
+      setRemovedEvent({ index, title: events[index].title.trim() || "Buổi lễ " + (index + 1) });
+    },
     [commitSnapshot]
   );
 
@@ -1134,7 +1139,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     families, hasFamilies, patchFamily, voice, setVoice, video, videoPoster, setVideo, music, defaultMusic, setMusic, musicStart, setMusicStart, musicOptions, setMusicOptions,
     shareTextOnly, setShareTextOnly, effects, setEffects, fxPreset, setFxPreset, revealStyle, setRevealStyle, vows, setVows, chapters, setChapters,
     letter, setLetter, rsvpLead, setRsvpLead, thanks, setThanks, city, setCity,
-    events, setEvents, addEvent, duplicateEvent, removeEvent, main, setMain, setMainEvent, setCountdownEvent,
+    events, setEvents, addEvent, duplicateEvent, removeEvent, removedEvent, main, setMain, setMainEvent, setCountdownEvent,
     patchEvent, patchDate, accounts, patchAccount, commitInlineField,
     pendingSlug, saveProgress, address, setSlug, published, setPublished, guestbook, setGuestbook, wishChoices, wishMotion, setWishMotion, accepting, setAccepting,
     error, needsAuthToSave, saving, clonedFrom, draftRestored, clearDraft, localSave, replaceLocalDraft: () => resolveDraft.current(true), retryLocalSave: () => resolveDraft.current(false),

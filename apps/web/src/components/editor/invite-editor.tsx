@@ -430,6 +430,8 @@ export function InviteEditor({
         onDuplicateEvent={(i) => { s.duplicateEvent(i); bumpStructure(); }}
         onCountdown={currentTheme?.hasCountdown ? (i) => { s.setCountdownEvent(i); bumpStructure(); } : undefined}
         onSetMain={(i) => { s.setMainEvent(i); bumpStructure(); }}
+        removedEvent={canUndo ? s.removedEvent : null}
+        onUndoRemoval={handleUndo}
         onRemoveEvent={(i) => { s.removeEvent(i); bumpStructure(); }}
         onPatchEvent={s.patchEvent}
         onPatchDate={s.patchDate}

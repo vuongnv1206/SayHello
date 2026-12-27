@@ -7,6 +7,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 700 }, isMobile: width < 768, hasTouch: width < 768 });
     page.setDefaultTimeout(8000);
     const button = name => page.getByRole("button", { name, exact: true });
+    const restore = button("Hoàn tác xoá buổi lễ");
     const title = page.getByPlaceholder("Tên buổi lễ");
     await page.goto(new URL("/tao-thiep/?mau=stitch&chu=Nam&dau=An&ngay=2028-06-23", process.env.WEB_URL || "http://localhost:3000").href);
     await button("Nội dung").click();
@@ -53,9 +54,34 @@ try {
     await button("2. Chính · Tân hôn").waitFor();
     await page.getByText("Đếm ngược · Buổi chính", { exact: true }).waitFor();
     await timer("24");
+    await restore.click();
+    await timer("23");
+    assert.equal(await title.inputValue(), "Vu quy");
+    assert.equal(await restore.count(), 0);
+    await button("3. Chính · Tân hôn").waitFor();
+    await button("Xoá").click();
+    await timer("24");
+    await restore.waitFor();
     await page.getByText("Đếm ngược · Buổi chính", { exact: true }).click();
     await page.getByRole("button", { name: /^1.*Đón dâu.*2028/ }).click();
     await timer("23");
+    assert.equal(await restore.count(), 0);
+    const readEvents=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events);
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events[0]?.countdown);
+    const beforeRemoval=await readEvents();
+    await button("2. Chính · Tân hôn").click();
+    await button("Xoá").click();
+    await page.getByText("Đã xoá Tân hôn",{exact:true}).waitFor();
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")).events.length===1);
+    assert.equal(await title.inputValue(), "Đón dâu");
+    await restore.click();
+    await button("2. Chính · Tân hôn").waitFor();
+    assert.equal(await title.inputValue(), "Tân hôn");
+    await timer("23");
+    await page.waitForFunction(()=>{
+      const draft=JSON.parse(localStorage.getItem("sayhello:nhap-thiep"));
+      return draft.main===1 && draft.events.length===2 && draft.events[0].countdown && !draft.events[1].countdown;
+    });
     assert.ok(await page.getByRole("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.keyboard.press("Escape");
     await page.reload();
@@ -64,6 +90,8 @@ try {
     assert.equal(await title.inputValue(), "Tân hôn");
     await updatedDate.waitFor();
     await timer("23");
+    assert.deepEqual(await readEvents(),beforeRemoval);
+    console.log("PASS restore event details, main and countdown",width);
     await page.close();
   }
 } finally { await browser.close(); }

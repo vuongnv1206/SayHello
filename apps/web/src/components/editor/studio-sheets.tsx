@@ -400,6 +400,8 @@ export type StudioSheetsProps = {
   onDuplicateEvent: (i: number) => void;
   onCountdown?: (i: number) => void;
   onSetMain: (i: number) => void;
+  removedEvent: { index: number; title: string } | null;
+  onUndoRemoval: () => void;
   onRemoveEvent: (i: number) => void;
   onPatchEvent: (i: number, p: Partial<EventForm>) => void;
   onPatchDate: (i: number, d: string) => void;
@@ -490,7 +492,7 @@ export function StudioSheets({
   onDuplicateEvent,
   onCountdown,
   onSetMain,
-  onRemoveEvent,
+  removedEvent, onUndoRemoval, onRemoveEvent,
   onPatchEvent,
   onPatchDate,
   accounts,
@@ -710,6 +712,14 @@ export function StudioSheets({
                       <button type="button" className="ml-auto min-h-11 cursor-pointer text-[var(--studio-muted)] hover:text-red-500" onClick={() => { onRemoveEvent(i); selectEvent(null); }}>Xoá</button>
                     )}
                   </div>}
+                  {!quick && !singleEvent && removedEvent && (
+                    <div role="status" className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--studio-hover)] px-3 text-sm">
+                      <span className="min-w-0 flex-1 break-words">Đã xoá {removedEvent.title}</span>
+                      <button type="button" aria-label="Hoàn tác xoá buổi lễ"
+                        className="min-h-11 shrink-0 cursor-pointer font-medium underline underline-offset-4"
+                        onClick={() => { onUndoRemoval(); selectEvent(removedEvent.index); }}>Hoàn tác</button>
+                    </div>
+                  )}
                   <div className="flex flex-col gap-2.5">
                     {show(`${i}.title`) && <>
                     <input data-review-field="title" value={ev.title} maxLength={40} onChange={(e) => onPatchEvent(i, { title: e.target.value })} placeholder="Tên buổi lễ" className={studioInput} />
