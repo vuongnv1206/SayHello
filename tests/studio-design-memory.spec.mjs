@@ -86,6 +86,13 @@ try {
   await button("Đóng").click();
   await button("Thử lưu lại").waitFor();
   assert.equal((await draft()).groom, "Quang");
+  const warning = page.waitForEvent("dialog", { timeout: 5000 });
+  await page.evaluate(() => setTimeout(() => location.reload(), 0));
+  const dialog = await warning;
+  assert.equal(dialog.type(), "beforeunload");
+  await dialog.dismiss();
+  await button("Thử lưu lại").waitFor();
+  assert.equal((await draft()).groom, "Quang");
   await page.evaluate(() => window.restoreWrite());
   await button("Thử lưu lại").click();
   await button("Thử lưu lại").waitFor({ state: "detached" });

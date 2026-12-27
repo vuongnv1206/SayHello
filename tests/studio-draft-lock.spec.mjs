@@ -52,6 +52,18 @@ try {
   await a.reload();
   await saved(a);
   assert.equal(await shared(),"Dũng");
+  await hold();
+  await edit(a,"Lâm");
+  await queued(1);
+  const prompts = [];
+  const accept = dialog => { prompts.push(dialog.type()); return dialog.accept(); };
+  a.on("dialog", accept);
+  await a.reload();
+  a.off("dialog", accept); // Reloading the lock owner releases its lock.
+  await saved(a);
+  assert.deepEqual(prompts, []);
+  assert.equal(await shared(),"Lâm");
+  console.log("PASS last-chance save without an unnecessary warning");
   console.log("PASS concurrent queued saves, superseded edit, tab recovery and pagehide");
 
   const fallback = await browser.newPage();

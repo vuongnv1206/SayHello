@@ -4,6 +4,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
+- Studio 2.2 · Đã kiểm tra cảnh báo trước khi tải lại lúc hết dung lượng và lưu thành công khi còn chờ khóa, không cảnh báo thừa. Chromium qua studio-design-memory và studio-draft-lock. Build, typecheck, lint, test đạt. Chưa kiểm tra trên Safari iOS thật.
+
 - Studio 5.1 · Giữ vị trí khi cuộn lúc chờ ghim ảnh. studio-replace-photo tái hiện lỗi trước sửa và đạt sau sửa ở 320/390/1440. studio-full-template và studio-guest-preview đạt phần kiểm dữ liệu 64 mẫu cùng các luồng trình duyệt đại diện. Build, typecheck, lint, test đạt.
 
 - Studio 5.1 · [Kế hoạch](STUDIO.md). Bản thử dùng lại ảnh thứ tám chỉ tạo một URL ảnh trong kiểm thử mô phỏng. Đạt gallery-photos ở 320/390/430/1440, studio-full-template với 64 mẫu và studio-replace-photo ở 320/390/1440 (chạy lại sau một lần quá hạn chờ mở thiệp). Build, typecheck, lint và test đạt. Tiếp theo đo album lớn trên điện thoại thật.

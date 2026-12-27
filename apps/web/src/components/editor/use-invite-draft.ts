@@ -505,6 +505,17 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
     let pending = true;
     const indicator = window.setTimeout(() => setLocalSave("saving"), 0);
     function save() { persist(false); }
+    function beforeLeave(event: BeforeUnloadEvent) {
+      save();
+      if (!pending) return;
+      event.preventDefault();
+      event.returnValue = true;
+    }
+    function saved(result: "idle" | "saved" | "tab") {
+      pending = false;
+      window.removeEventListener("beforeunload", beforeLeave);
+      setLocalSave(result);
+    }
     function persist(replace: boolean) {
       if (!pending && !replace) return;
       clearTimeout(indicator);
@@ -513,8 +524,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           const {published,accepting,guestbook,wishChoices} = localDraft;
           const result = editDraft.current.save({snapshot:snapshotRef.current,
             settings:{published,accepting,guestbook,wishChoices}});
-          pending = false;
-          setLocalSave(result);
+          saved(result);
           return;
         }
         const historyId = crypto.getRandomValues(new Uint32Array(4)).join("-");
@@ -526,8 +536,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
         const result = deviceDraft.current.write(JSON.stringify({ ...localDraft, historyId }), replace);
         saveLocalHistory(historyId, snapshotRef.current, historyRef.current.at(-1), futureRef.current.at(-1));
         hasWrittenDraft.current = true;
-        pending = false;
-        setLocalSave(result);
+        saved(result);
       } catch {
         setLocalSave("failed");
         return;
@@ -552,18 +561,21 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
       });
     }
     const timer = window.setTimeout(() => schedule(false), 600);
+    window.addEventListener("beforeunload", beforeLeave);
     window.addEventListener("pagehide", save);
     document.addEventListener("visibilitychange", onHide);
     const stop = () => {
       active = false;
       window.clearTimeout(timer);
       window.clearTimeout(indicator);
+      window.removeEventListener("beforeunload", beforeLeave);
       window.removeEventListener("pagehide", save);
       document.removeEventListener("visibilitychange", onHide);
     };
     flushPending.current = save;
     resolveDraft.current = replace => {
       pending = true;
+      window.addEventListener("beforeunload", beforeLeave);
       schedule(replace);
     };
     stopLocalSave.current = () => { pending = false; stop(); };
