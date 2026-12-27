@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 4.2 · `tests/studio-countdown-restore.spec.mjs` cố định đồng hồ để thử qua lại giữa giờ đã qua và sắp tới, Huỷ, Áp dụng và tải lại trên Stitch ở 320/390/1440 px. Kiểm tra đủ bốn ô số và lời âm lịch riêng.
+
 - Đợt 4.2 · Bộ chọn nhanh ngày giờ buổi phụ. `tests/studio-event-target.spec.mjs` kiểm tra Huỷ và Áp dụng trên Stitch 320/390/1440 px và Hiyori B 390 px. Đổi cả ngày và giờ ở 1440 px, giữ mốc chính. Trên Stitch 320/390 px thử đếm ngược theo buổi phụ. `tests/studio-date-preview.spec.mjs` kiểm tra lịch khi tắt đếm ngược.
 
 - Đợt 4.2 · `tests/studio-event-target.spec.mjs` sửa trực tiếp tên buổi phụ trên Stitch 320/390/1440 px, địa chỉ trùng và địa điểm trên Hiyori B 390 px. Kiểm tra dữ liệu buổi chính không đổi. `tests/studio-inline-save.spec.mjs` kiểm tra sửa nhiều lần và tải lại.

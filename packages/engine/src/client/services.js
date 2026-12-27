@@ -205,13 +205,30 @@ export function bindServices(root, ctx) {
   // Đếm ngược
   const cds = [...root.querySelectorAll('[data-sh=countdown]')];
   if (cds.length) {
-    const tick = () => cds.forEach(el => {
-      const ms = Date.parse(el.dataset.target) - Date.now();
-      if (Number.isNaN(ms) || ms <= 0) { el.textContent = el.dataset.done || ''; el.classList.add('is-done'); return; }
-      const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
-      el.querySelectorAll('[data-u]').forEach(b => { const s = pad(v[+b.dataset.u]); if (b.textContent !== s) b.textContent = s; });
+    const update = cds.map(el => {
+      // Keep the theme's own units and labels when Studio previews a past date.
+      const units = [...el.childNodes];
+      function tick() {
+        const ms = Date.parse(el.dataset.target) - Date.now();
+        if (Number.isNaN(ms) || ms <= 0) {
+          if (!el.classList.contains('is-done')) {
+            el.textContent = el.dataset.done || '';
+            el.classList.add('is-done');
+          }
+          return;
+        }
+        if (el.classList.contains('is-done')) {
+          el.replaceChildren(...units);
+          el.classList.remove('is-done');
+        }
+        const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+        el.querySelectorAll('[data-u]').forEach(b => { const s = pad(v[+b.dataset.u]); if (b.textContent !== s) b.textContent = s; });
+      }
+      el.addEventListener('sh:countdown-change', tick);
+      tick();
+      return tick;
     });
-    tick(); setInterval(tick, 1000);
+    setInterval(() => update.forEach(tick => tick()), 1000);
   }
 
   // Ngăn kéo Thông tin nhanh (dialog gốc của trình duyệt: có sẵn bẫy focus, phím Esc)

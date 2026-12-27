@@ -8,7 +8,7 @@ import { isEditorialKey, type EditorialKey } from "@/lib/studio-sections";
 // Canvas-First Studio: double-buffered iframe (0% nháy) + sửa chữ/ảnh trực tiếp tại chỗ.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { lunarText } from "@sayhello/engine/lunar";
+import { eventLunarText } from "@sayhello/engine/lunar";
 import type { LivePreviewPayload } from "./live-preview";
 import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
@@ -171,18 +171,9 @@ function buildBridgeScript(
   function updateCountdownDom(iso, secondary){
     if(cfg.hints.separateCountdown && !secondary) return;
     var targetIso = iso.length === 16 ? iso + ":00+07:00" : iso;
-    var ms = Date.parse(targetIso) - Date.now();
     document.querySelectorAll("[data-sh=countdown], .sh-cd").forEach(function(el){
       el.dataset.target = targetIso;
-      if(Number.isNaN(ms) || ms <= 0) return;
-      el.classList.remove("is-done");
-      var vals = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
-      el.querySelectorAll("[data-u]").forEach(function(b){
-        var idx = Number(b.getAttribute("data-u"));
-        if(Number.isFinite(idx) && vals[idx] !== undefined){
-          b.textContent = pad2(vals[idx]);
-        }
-      });
+      el.dispatchEvent(new Event("sh:countdown-change"));
     });
   }
 
@@ -1613,7 +1604,7 @@ export function StudioCanvas({
     const eventIndex = datePicker?.eventIndex;
     const countdown = eventIndex !== undefined && payload.events[eventIndex]?.countdown;
     iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-      { type: "sh-studio:set-datetime", iso, lunar: lunarText(iso), eventIndex, countdown }, "*"
+      { type: "sh-studio:set-datetime", iso, lunar: eventLunarText(payload.events[eventIndex ?? payload.main], iso), eventIndex, countdown }, "*"
     );
   }
   function cancelDate() {
@@ -1626,7 +1617,7 @@ export function StudioCanvas({
     if (!hasAnyLoadedRef.current || !mainEventDate || mainEventDate === lastSyncedDateRef.current) return;
     lastSyncedDateRef.current = mainEventDate;
     iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-      { type: "sh-studio:set-datetime", iso: mainEventDate, lunar: lunarText(mainEventDate) },
+      { type: "sh-studio:set-datetime", iso: mainEventDate, lunar: eventLunarText(payloadRef.current.events[payloadRef.current.main], mainEventDate) },
       "*"
     );
   }, [mainEventDate]);
@@ -1712,7 +1703,7 @@ export function StudioCanvas({
       } else if (m.type === "sh-studio:date-picked" && typeof m.iso === "string") {
         lastSyncedDateRef.current = m.iso;
         iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-          { type: "sh-studio:set-datetime", iso: m.iso, lunar: lunarText(m.iso) },
+          { type: "sh-studio:set-datetime", iso: m.iso, lunar: eventLunarText(payloadRef.current.events[payloadRef.current.main], m.iso) },
           "*"
         );
         onDateCommit?.(m.iso);

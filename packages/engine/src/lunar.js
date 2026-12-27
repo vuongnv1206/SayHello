@@ -133,3 +133,8 @@ export function lunarText(iso) {
   // Chỉ khi quá giới hạn ô nhập (tháng nhuận, số và tên năm đều dài) mới bỏ chữ "Nhằm"
   return full.length <= MAX_LENGTH ? full : `N${text.slice(1)}`;
 }
+
+/** Keep a couple's handwritten note when the ceremony moves. */
+export function eventLunarText(event, iso) {
+  return event?.lunar && event.lunar !== lunarText(event.date) ? event.lunar : lunarText(iso);
+}

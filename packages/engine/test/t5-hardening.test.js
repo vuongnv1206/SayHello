@@ -129,13 +129,18 @@ test('services.js countdown handles NaN / invalid date without rendering "NaN"',
     const unitEls = [0, 1, 2, 3].map(u => ({ dataset: { u: String(u) }, textContent: '00' }));
     return {
       dataset: { target, done },
-      textContent: '',
-      classList: { add: c => classes.add(c), has: c => classes.has(c) },
-      querySelectorAll: () => unitEls,
+      childNodes: unitEls,
+      get textContent() { return this.childNodes.map(node => node.textContent).join(''); },
+      set textContent(value) { this.childNodes = [{ textContent: value }]; },
+      replaceChildren(...nodes) { this.childNodes = nodes; },
+      addEventListener(name, handler) { if (name === 'sh:countdown-change') this.refresh = handler; },
+      classList: { add: c => classes.add(c), contains: c => classes.has(c), remove: c => classes.delete(c) },
+      querySelectorAll() { return this.childNodes.filter(node => node.dataset); },
     };
   };
 
   const invalidCd = makeCdEl('invalid-date', 'Đã tới ngày vui');
+  const originalUnits = [...invalidCd.childNodes];
   const missingCd = makeCdEl('', 'Hôm nay');
   const prevAddEventListener = globalThis.addEventListener;
   const prevSetInterval = globalThis.setInterval;
@@ -159,8 +164,13 @@ test('services.js countdown handles NaN / invalid date without rendering "NaN"',
   }
 
   assert.equal(invalidCd.textContent, 'Đã tới ngày vui');
-  assert.equal(invalidCd.classList.has('is-done'), true);
+  assert.equal(invalidCd.classList.contains('is-done'), true);
   assert.doesNotMatch(invalidCd.textContent, /NaN/);
   assert.equal(missingCd.textContent, 'Hôm nay');
-  assert.equal(missingCd.classList.has('is-done'), true);
+  assert.equal(missingCd.classList.contains('is-done'), true);
+  invalidCd.dataset.target = new Date(Date.now() + 3600000).toISOString();
+  invalidCd.refresh();
+  assert.equal(invalidCd.classList.contains('is-done'), false);
+  assert.equal(invalidCd.childNodes.length, 4);
+  originalUnits.forEach((unit, index) => assert.equal(invalidCd.childNodes[index], unit));
 });

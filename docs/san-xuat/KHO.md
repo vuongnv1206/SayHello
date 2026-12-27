@@ -312,3 +312,7 @@ Nếu cần thêm ảnh, xem cách người nhận cầm và đọc tờ giấy.
 ### Xuống dòng lời cảm ơn và xác nhận
 
 Trong mẫu mới, dùng `br()` của engine với từng chuỗi do cặp đôi nhập. Hàm này thoát HTML trước khi chuyển dấu xuống dòng thành `<br>`. Giữ riêng nhánh lời mặc định có đánh dấu tên khách. Khi sửa trực tiếp, đọc lại phần tử `br` thành dấu xuống dòng để tránh ghép hai từ. Kiểm tra bằng `tests/studio-copy-lines.spec.mjs`.
+
+### Bộ đếm khi đổi mốc trong Studio
+
+Giữ các nút DOM gốc của bộ đếm trước lần cập nhật đầu để khôi phục cả nhãn và kiểu riêng của mẫu khi mốc mới nằm trong tương lai. Studio đổi `data-target` và phát `sh:countdown-change` trên bộ đếm. Engine cập nhật ngay bằng cùng hàm chạy mỗi giây.

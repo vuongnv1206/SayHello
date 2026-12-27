@@ -6,7 +6,7 @@ import { importantChanges, type ReleaseFields } from "./release-confirm";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialLetter } from "@sayhello/engine/monogram";
 import { readMilestones } from "@sayhello/engine/milestones";
-import { lunarText } from "@sayhello/engine/lunar";
+import { eventLunarText, lunarText } from "@sayhello/engine/lunar";
 import { HANDOFF_STORAGE_KEY } from "@/components/showcase/gallery";
 import {
   cloneSnapshot,
@@ -848,7 +848,7 @@ export function useInviteDraft(catalog: ThemeChoice[]) {
           ...cur,
           events: cur.events.map((e, j) =>
             j === i
-              ? { ...e, date, lunar: !e.lunar || e.lunar === lunarText(e.date) ? lunarText(date) : e.lunar }
+              ? { ...e, date, lunar: eventLunarText(e, date) }
               : e
           ),
         }),
