@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bindPreviewPhotos, previewPhotoIndices } from "../editor/photos/preview-photos";
 import { framedBlob } from "../editor/photos/frame-blob";
 import { listDraftPhotos, type DraftPhotoRecord } from "../editor/photos/draft-photos";
 import { arrangeDraftPhotos, readPlacements } from "../editor/draft-history";
@@ -90,12 +91,12 @@ export function usePhotoTrial(photos: PhotoTrial | null, theme: string, palette:
       if (!response.ok) throw new Error("preview");
       const result = await response.text();
       if (controller.signal.aborted) return;
-      for (const item of items) {
-        const blob = await framedBlob(item);
+      for (const index of previewPhotoIndices(result, items.length)) {
+        const blob = await framedBlob(items[index]);
         if (controller.signal.aborted) return;
-        urls.push(URL.createObjectURL(blob));
+        urls[index] = URL.createObjectURL(blob);
       }
-      setHtml(result.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g, (_, index) => urls[Number(index)] || ""));
+      setHtml(bindPreviewPhotos(result, urls));
     }
     render(photos).catch(() => {
       if (!controller.signal.aborted) setError("Chưa tải được bản thử ảnh.");

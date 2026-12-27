@@ -76,8 +76,31 @@ try {
           [...doc.images].some(img => img.src.startsWith("blob:") && img.naturalWidth > 0);
       });
     }, n);
+    if (width === 390) {
+      // Model a case that reuses just the last photo in all its frames.
+      await page.route("**/api/xem-thu/", async route => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace(/\/api\/thiep\/xem-thu\/anh\/draft-\d+\//g,
+          "/api/thiep/xem-thu/anh/draft-7/");
+        await route.fulfill({ response, body });
+      }, { times: 1 });
+      await page.evaluate(() => {
+        const create = URL.createObjectURL;
+        window.trialUrls = [];
+        URL.createObjectURL = blob => {
+          const url = create.call(URL, blob);
+          if (blob.type.startsWith("image/")) window.trialUrls.push(url);
+          return url;
+        };
+      });
+    }
     await button("Thử lại", dialog).click();
     await ready(1);
+    if (width === 390) {
+      const urls = await page.evaluate(() => window.trialUrls);
+      assert.equal(urls.length, 1);
+      assert.equal(await dialog.locator("iframe").contentFrame().locator('img[src^="blob:"]').first().getAttribute("src"), urls[0]);
+    }
     assert.equal(await button("Thử lại", dialog).count(), 0);
     assert.equal(requests.filter(r=>r.url().includes("/api/xem-thu/")).at(-1).postDataJSON().draftRoles.length,8);
     assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));

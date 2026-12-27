@@ -4,6 +4,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ## Trạng thái hiện tại
 
+- Studio 5.1 · [Kế hoạch](STUDIO.md). Bản thử dùng lại ảnh thứ tám chỉ tạo một URL ảnh trong kiểm thử mô phỏng. Đạt gallery-photos ở 320/390/430/1440, studio-full-template với 64 mẫu và studio-replace-photo ở 320/390/1440 (chạy lại sau một lần quá hạn chờ mở thiệp). Build, typecheck, lint và test đạt. Tiếp theo đo album lớn trên điện thoại thật.
+
 ### Kho Case và Giờ Lành
 
 - Đã gộp demo chính của Giờ Lành, Lễ Đường, Hồng Thiệp và Áo Dài thành một đại diện mỗi nhóm. Chỉ áp dụng cho /demo/<mã>/, giữ ID đăng ký, liên kết biến thể cụ thể, giá và dữ liệu khách. Danh mục vẫn có 29 mẫu.

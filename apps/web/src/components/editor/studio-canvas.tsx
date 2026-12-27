@@ -13,6 +13,7 @@ import type { LivePreviewPayload } from "./live-preview";
 import { readSceneIndex, type SceneEntry } from "./scene-index";
 import { listDraftPhotos, putDraftPhoto } from "./photos/draft-photos";
 import { observeCover, type CoverFrame } from "./photos/cover-fit";
+import { bindPreviewPhotos, previewPhotoIndices } from "./photos/preview-photos";
 import { framedBlob } from "./photos/frame-blob";
 import { arrangeDraftPhotos, type PhotoPlacement } from "./draft-history";
 import { compressImage, prepareDraftImage } from "./photos/image-tools";
@@ -1373,31 +1374,31 @@ export function StudioCanvas({
         let html = await res.text();
         const audioId = uploadId(p.music);
         const audio = await draftMusic(audioId);
-        const blobs: Blob[] = [];
-        for (const photo of photos) {
+        const blobs = new Array<Blob>(photos.length);
+        for (const index of previewPhotoIndices(html, photos.length)) {
           if (options?.signal?.aborted || version !== requestVersion.current) return;
-          blobs.push(await framedBlob(photo));
+          blobs[index] = await framedBlob(photos[index]);
         }
         if (options?.signal?.aborted || version !== requestVersion.current) return;
         // A previous preview may have become active while the fetch was pending.
         const targetSlot: 0 | 1 = hasAnyLoadedRef.current ? (activeSlotRef.current === 0 ? 1 : 0) : 0;
         const urls = blobs.map(blob => URL.createObjectURL(blob));
+        html = bindPreviewPhotos(html, urls);
         if (audioId) {
           const path = "/nhac/"+audioId+"/";
           const url = audio ? URL.createObjectURL(audio) : p.photoSlug ? "/api/thiep/"+encodeURIComponent(p.photoSlug)+path : "";
           if (audio) urls.push(url);
           html = html.replaceAll("/api/thiep/xem-thu"+path,url);
         }
-        for (const old of draftBatchUrlsRef.current[targetSlot]) {
+        draftBatchUrlsRef.current[targetSlot].forEach(old => {
           URL.revokeObjectURL(old);
           allObjectUrlsRef.current.delete(old);
-        }
+        });
         urls.forEach(url => allObjectUrlsRef.current.add(url));
         draftBatchUrlsRef.current[targetSlot] = urls;
         heroIndexRef.current[targetSlot] = Math.max(0, photos.findIndex(photo => photo.role === "hero"));
         draftIdsRef.current[targetSlot] = photos.map(photo => photo.id);
-        const rawHtml = html.replace(/\/api\/thiep\/xem-thu\/anh\/draft-(\d+)\//g,
-          (path, index) => urls[Number(index)] || path);
+        const rawHtml = html;
         lastThemeRef.current = p.theme;
         initialPaletteRef.current = p.palette;
         lastPaletteRef.current = p.palette;
