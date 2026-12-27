@@ -4,21 +4,44 @@ import { chromium } from "playwright";
 const browser = await chromium.launch();
 try {
   for (const [width,theme,selector] of [
-    [320,"stitch","#lich [data-ev='0'] time"],
+    [320,"stitch","#lich [data-ev='0'] p"],
     [390,"hiyori-b",".hy-place[data-ev='0'] em"],
     [390,"stitch",".sh-cd"],
-    [1440,"stitch","#lich [data-ev='0'] time"],
+    [1440,"stitch","#lich [data-ev='0'] p"],
   ]) {
     const page = await browser.newPage({viewport:{width,height:820},isMobile:width<768,hasTouch:width<768});
     page.setDefaultTimeout(12000);
     const events = ["Vu quy","Tân hôn"].map((title,i)=>({
-      title, date:"2030-05-1"+i+"T11:30", venue:"Nhà hàng "+i, address:"Hà Nội", lunar:"", countdown:i===0,
+      title, date:"2030-05-1"+i+"T11:30", venue:"Nhà hàng "+i, address:"Hà Nội", lunar:"", countdown:i===(width===1440?1:0),
     }));
     await page.addInitScript(draft=>{
       if(window===window.top) localStorage.setItem("sayhello:nhap-thiep",JSON.stringify(draft));
     },{theme,main:1,events,groom:"Nam",bride:"Mai"});
     await page.goto((process.env.WEB_URL || "http://localhost:3000")+"/tao-thiep/?mau="+theme+"&mo=1");
     const frame=page.frameLocator("iframe.pointer-events-auto");
+    const clock=frame.locator("html.sh-open #lich [data-ev='0'] "+(theme==="stitch"?"time":".hy-row time")).first();
+    const picker=page.getByRole("dialog",{name:"Chỉnh ngày và giờ cưới"});
+    const cover=frame.locator(theme==="stitch"?".st-date":".hy-top > p").first();
+    await clock.waitFor();
+    const original=await cover.textContent();
+    for(const action of ["Huỷ","Áp dụng"]) {
+      if(width<768) await clock.tap(); else await clock.click();
+      await picker.waitFor();
+      assert.deepEqual(await picker.locator('[aria-selected="true"]').allTextContents(),["10","05","2030","11","30"]);
+      await picker.getByRole("listbox",{name:"Giờ",exact:true}).getByRole("option",{name:"12",exact:true}).click();
+      if(width===1440) await picker.getByRole("listbox",{name:"Ngày",exact:true}).getByRole("option",{name:"09",exact:true}).click();
+      await page.waitForFunction(()=>document.querySelector("iframe.pointer-events-auto")?.contentDocument?.querySelector("#lich [data-ev='0'] time")?.textContent.includes("12 giờ"));
+      assert.equal(await cover.textContent(),original);
+      if(theme==="stitch") assert.match(await frame.locator(".sh-cd").first().getAttribute("data-target"),width===1440?/^2030-05-11T11:30/:/^2030-05-10T12:30/);
+      await picker.getByRole("button",{name:action,exact:true}).click();
+      const expected=action==="Huỷ"?"11":"12";
+      await page.waitForFunction(({hour,day})=>{
+        const draft=JSON.parse(localStorage.getItem("sayhello:nhap-thiep"));
+        return draft.events[0].date==="2030-05-"+day+"T"+hour+":30" && document.querySelector("iframe.pointer-events-auto")?.contentDocument?.querySelector("#lich [data-ev='0'] time")?.textContent.includes(hour+" giờ");
+      },{hour:expected,day:width===1440&&expected==="12"?"09":"10"});
+      assert.equal(await cover.textContent(),original);
+    }
+    events[0].date=width===1440?"2030-05-09T12:30":"2030-05-10T12:30";
     const target=frame.locator("html.sh-open "+selector).first();
     if(width<768) await target.tap(); else await target.click();
     const title=page.getByPlaceholder("Tên buổi lễ");

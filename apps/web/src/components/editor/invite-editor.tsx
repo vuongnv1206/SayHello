@@ -319,7 +319,7 @@ export function InviteEditor({
           readOnly={previewMode}
           onInlineCommit={handleInlineCommit}
           onCoupleCommit={(g, b) => { commitCouple(g, b); bumpStructure(); }}
-          onDateCommit={(iso) => { s.patchDate(mainIndex, iso); if (!s.events[mainIndex]?.date) bumpStructure(); }}
+          onDateCommit={(iso, index) => { s.patchDate(index ?? mainIndex, iso); if (index !== undefined || !s.events[mainIndex]?.date) bumpStructure(); }}
           studioRevision={s.studioRevision}
           onPhotosUpdated={s.bumpPhotos}
           onOpenSheet={(next, index) => { selectEvent(index ?? null); setSheet(next === "events" && index !== undefined ? "event" : next); }}

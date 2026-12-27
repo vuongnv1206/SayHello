@@ -76,7 +76,7 @@ type StudioCanvasProps = {
   comparing?: boolean;
   onInlineCommit: (field: InlineFieldKey, value: string, eventIndex?: number) => void;
   onCoupleCommit?: (groom: string, bride: string) => void;
-  onDateCommit?: (iso: string) => void;
+  onDateCommit?: (iso: string, eventIndex?: number) => void;
   studioRevision?: string;
   onPhotosUpdated?: () => void;
   onOpenSheet: (sheet: EditorialKey | "monogram" | "events" | "photos" | "bank" | "music", eventIndex?: number) => void;
@@ -168,8 +168,8 @@ function buildBridgeScript(
   var WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
   var EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  function updateCountdownDom(iso){
-    if(cfg.hints.separateCountdown) return;
+  function updateCountdownDom(iso, secondary){
+    if(cfg.hints.separateCountdown && !secondary) return;
     var targetIso = iso.length === 16 ? iso + ":00+07:00" : iso;
     var ms = Date.parse(targetIso) - Date.now();
     document.querySelectorAll("[data-sh=countdown], .sh-cd").forEach(function(el){
@@ -220,7 +220,7 @@ function buildBridgeScript(
     });
   }
 
-  function updateDateTimeDom(iso, lunar){
+  function updateDateTimeDom(iso, lunar, eventIndex, countdown){
     var dm = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/.exec(iso || "");
     if(!dm) return;
     var year = Number(dm[1]);
@@ -238,6 +238,11 @@ function buildBridgeScript(
     var gioStr = minute ? (hour + " giờ " + pad2(minute)) : (hour + " giờ");
     var mainIdx = Number.isFinite(cfg.hints.mainIndex) ? cfg.hints.mainIndex : 0;
 
+    var secondary = Number.isInteger(eventIndex) && eventIndex !== mainIdx;
+    if(secondary){
+      mainIdx = eventIndex;
+      if(countdown) updateCountdownDom(iso, true);
+    } else {
     cfg.hints.mainEventIso = iso.slice(0, 16);
     updateCalendarDom(year, month, safeDay);
     updateCountdownDom(iso);
@@ -254,9 +259,10 @@ function buildBridgeScript(
       if(b) b.textContent = String(safeDay);
       if(spans[1]) spans[1].innerHTML = "Tháng " + month + "<br>" + year;
     });
-    var mainBuu = document.querySelector(".buoi-o.chinh .buu-thiep") ||
+    }
+    var mainBuu = (!secondary && document.querySelector(".buoi-o.chinh .buu-thiep")) ||
       document.querySelector('.buoi-o[data-ev="' + mainIdx + '"] .buu-thiep') ||
-      document.querySelector(".buu-thiep");
+      (!secondary && document.querySelector(".buu-thiep"));
     if(mainBuu){
       var tb = mainBuu.querySelector(".tem b");
       var ts = mainBuu.querySelector(".tem small");
@@ -271,13 +277,13 @@ function buildBridgeScript(
     }
 
     // botanical-pressed-wildflower & paper-invitation
-    document.querySelectorAll(".bf-face-date").forEach(function(el){ el.textContent = ngayDuStr; });
-    document.querySelectorAll(".bf-date.is-main").forEach(function(el){
+    if(!secondary) document.querySelectorAll(".bf-face-date").forEach(function(el){ el.textContent = ngayDuStr; });
+    if(!secondary) document.querySelectorAll(".bf-date.is-main").forEach(function(el){
       var ps = el.querySelectorAll("p");
       if(ps[0]) ps[0].textContent = ngayDuStr;
       if(ps.length >= 3 && ps[1]) ps[1].textContent = gioStr;
     });
-    var bfMainEv = document.querySelector('.bf-ev[data-ev="' + mainIdx + '"]') || document.querySelector(".bf-ev");
+    var bfMainEv = document.querySelector('.bf-ev[data-ev="' + mainIdx + '"]') || (!secondary && document.querySelector(".bf-ev"));
     if(bfMainEv){
       var bfTime = bfMainEv.querySelector(".bf-ev-time");
       if(bfTime){
@@ -288,7 +294,7 @@ function buildBridgeScript(
     }
 
     // stitch
-    document.querySelectorAll(".st-date").forEach(function(btn){
+    if(!secondary) document.querySelectorAll(".st-date").forEach(function(btn){
       var first = btn.querySelector("span");
       if(first) first.textContent = ngayDuStr;
       var nextP = btn.nextElementSibling;
@@ -300,7 +306,7 @@ function buildBridgeScript(
         nextStrong.textContent = partsArr.length > 1 ? (gioStr + " · " + partsArr.slice(1).join(" · ")) : gioStr;
       }
     });
-    var stEv = document.querySelector('#lich article[data-ev="' + mainIdx + '"]') || document.querySelector('#lich article[data-ev="0"]');
+    var stEv = document.querySelector('#lich article[data-ev="' + mainIdx + '"]') || (!secondary && document.querySelector('#lich article[data-ev="0"]'));
     if(stEv){
       var stTime = stEv.querySelector("time");
       if(stTime) stTime.textContent = gioStr + " · " + ngayDuStr;
@@ -315,13 +321,13 @@ function buildBridgeScript(
     }
 
     // hiyori-b
-    var hyTopDate = document.querySelector(".hy-top > p");
+    var hyTopDate = !secondary && document.querySelector(".hy-top > p");
     if(hyTopDate && /^\\d{4}\\s*\\.\\s*\\d{2}\\s*\\.\\s*\\d{2}$/.test((hyTopDate.textContent || "").trim())){
       hyTopDate.textContent = year + " . " + pad2(month) + " . " + pad2(safeDay);
     }
-    var hyMonth = document.querySelector(".hy-month");
+    var hyMonth = !secondary && document.querySelector(".hy-month");
     if(hyMonth && EN_MONTHS[month - 1]) hyMonth.textContent = EN_MONTHS[month - 1];
-    var hyEv = document.querySelector('#lich [data-ev="' + mainIdx + '"] .hy-row') || document.querySelector('#lich [data-ev="0"] .hy-row');
+    var hyEv = document.querySelector('#lich [data-ev="' + mainIdx + '"] .hy-row') || (!secondary && document.querySelector('#lich [data-ev="0"] .hy-row'));
     if(hyEv){
       var hyTime = hyEv.querySelector("time");
       if(hyTime) hyTime.textContent = gioStr;
@@ -492,6 +498,7 @@ function buildBridgeScript(
 
   function isDateClickNode(raw){
     if(!raw || !raw.closest) return false;
+    if(raw.closest("#lich [data-ev] .hy-row time,#lich [data-ev] .hy-row small")) return true;
     if(raw.closest(DATE_CLICK_SELECTOR)) return true;
     var p = raw.closest("p, time");
     if(p && p.previousElementSibling && p.previousElementSibling.classList && p.previousElementSibling.classList.contains("st-date")) return true;
@@ -690,6 +697,12 @@ function buildBridgeScript(
           ev.preventDefault(); ev.stopPropagation();
           clearHover();
           post({ type: "sh-studio:open-sheet", sheet: "events", eventIndex: 0 });
+          return;
+        }
+        if(!mainCard && !cfg.hints.sampleSchedule && isDateClickNode(rawEl)){
+          ev.preventDefault(); ev.stopPropagation();
+          clearHover();
+          post({ type: "sh-studio:pick-datetime", eventIndex: index, iso: "" });
           return;
         }
         var target = editableTarget(rawEl);
@@ -977,7 +990,7 @@ function buildBridgeScript(
     } else if(m.type === "sh-studio:scroll-into-view"){
       if(hiddenNode) ensureInlineVisible(typeof m.targetTopRatio === "number" ? m.targetTopRatio : 0.22);
     } else if(m.type === "sh-studio:set-datetime" && typeof m.iso === "string"){
-      updateDateTimeDom(m.iso, typeof m.lunar === "string" ? m.lunar : "");
+      updateDateTimeDom(m.iso, typeof m.lunar === "string" ? m.lunar : "", m.eventIndex, m.countdown);
     } else if(m.type === "sh-studio:readonly"){
       readOnly = Boolean(m.enabled);
       document.documentElement.classList.toggle("sh-readonly", readOnly);
@@ -1116,7 +1129,7 @@ export function StudioCanvas({
   const [visibleStage, setVisibleStage] = useState<{ top: number; bottom: number } | null>(null);
   const [inline, setInline] = useState<InlineEditSession | null>(null);
   const [couplePop, setCouplePop] = useState<{ groom: string; bride: string; focus?: "groom" | "bride" } | null>(null);
-  const [datePicker, setDatePicker] = useState<{ iso: string; initialIso: string } | null>(null);
+  const [datePicker, setDatePicker] = useState<{ iso: string; initialIso: string; eventIndex?: number } | null>(null);
   const [isCommitting, setIsCommitting] = useState(false);
   const [activeBoxWidth, setActiveBoxWidth] = useState(0);
   const [writingPanel, setWritingPanel] = useState(false);
@@ -1596,6 +1609,17 @@ export function StudioCanvas({
   }, [cancelSignal, clearInlineSession]);
 
   // Đồng bộ ngày giờ chính sang lịch & đếm ngược 0ms (kể cả khi Undo / Redo)
+  function previewDate(iso: string) {
+    const eventIndex = datePicker?.eventIndex;
+    const countdown = eventIndex !== undefined && payload.events[eventIndex]?.countdown;
+    iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
+      { type: "sh-studio:set-datetime", iso, lunar: lunarText(iso), eventIndex, countdown }, "*"
+    );
+  }
+  function cancelDate() {
+    if (datePicker) previewDate(datePicker.initialIso);
+    setDatePicker(null);
+  }
   const mainEventDate = (payload.events[payload.main] ?? payload.events[0])?.date || "";
   const lastSyncedDateRef = useRef(mainEventDate);
   useEffect(() => {
@@ -1694,6 +1718,14 @@ export function StudioCanvas({
         onDateCommit?.(m.iso);
       } else if (m.type === "sh-studio:pick-datetime" && typeof m.iso === "string") {
         setCueDismissed(true);
+        if (m.eventIndex !== undefined) {
+          const event = payloadRef.current.events[m.eventIndex];
+          if (!Number.isInteger(m.eventIndex) || !event) return;
+          if (!event.date) { onOpenSheet?.("events", m.eventIndex); return; }
+          const iso = event.date.slice(0, 16);
+          setDatePicker({ iso, initialIso: iso, eventIndex: m.eventIndex });
+          return;
+        }
         const startIso = m.iso.length >= 16 ? m.iso.slice(0, 16) : mainEventDate || "";
         setDatePicker({ iso: startIso, initialIso: startIso });
       } else if (m.type === "sh-studio:open-sheet") {
@@ -2345,39 +2377,21 @@ export function StudioCanvas({
         {datePicker && (
           <div
             className="absolute inset-0 z-40 flex items-center justify-center bg-black/25 p-3 backdrop-blur-[1px]"
-            onPointerDown={() => {
-              iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-                { type: "sh-studio:set-datetime", iso: datePicker.initialIso, lunar: lunarText(datePicker.initialIso) },
-                "*"
-              );
-              setDatePicker(null);
-            }}
+            onPointerDown={cancelDate}
           >
             <WheelTimePicker
               value={datePicker.iso}
               onPreview={(nextIso) => {
-                setDatePicker((cur) => (cur ? { ...cur, iso: nextIso } : cur));
-                iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-                  { type: "sh-studio:set-datetime", iso: nextIso, lunar: lunarText(nextIso) },
-                  "*"
-                );
+                setDatePicker(cur => cur ? { ...cur, iso: nextIso } : cur);
+                previewDate(nextIso);
               }}
               onCommit={(finalIso) => {
-                lastSyncedDateRef.current = finalIso;
-                iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-                  { type: "sh-studio:set-datetime", iso: finalIso, lunar: lunarText(finalIso) },
-                  "*"
-                );
-                onDateCommit?.(finalIso);
+                if (datePicker.eventIndex === undefined) lastSyncedDateRef.current = finalIso;
+                previewDate(finalIso);
+                onDateCommit?.(finalIso, datePicker.eventIndex);
                 setDatePicker(null);
               }}
-              onCancel={() => {
-                iframeRefs.current[activeSlotRef.current]?.contentWindow?.postMessage(
-                  { type: "sh-studio:set-datetime", iso: datePicker.initialIso, lunar: lunarText(datePicker.initialIso) },
-                  "*"
-                );
-                setDatePicker(null);
-              }}
+              onCancel={cancelDate}
             />
           </div>
         )}
