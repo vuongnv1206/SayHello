@@ -17,12 +17,11 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
   async function load(files: File[] = []) {
     setBusy(true);
     setError("");
-    setFailed([]);
     try {
       if (files.length) {
         const { importGalleryPhotos } = await import("../editor/photos/draft-import");
         const failures = await importGalleryPhotos(files, setProgress);
-        setFailed(failures);
+        setFailed(previous => [...previous.filter(entry => !files.includes(entry.file)), ...failures]);
       }
       change(await listDraftPhotos(true));
     } catch {
@@ -32,7 +31,7 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px]">
       <button type="button" disabled={busy} aria-pressed={photos !== null}
-        onClick={() => { setError(""); setFailed([]); if (photos) change(null); else void load(); }}
+        onClick={() => { setError(""); if (photos) change(null); else void load(); }}
         className="min-h-11 cursor-pointer rounded-full border border-line px-4 font-medium text-ink aria-pressed:bg-accent-soft aria-pressed:text-accent">
         {busy ? progress || "Đang chuẩn bị ảnh…" : photos ? "Trở về mẫu gốc" : "Thử với ảnh của tôi"}
       </button>
@@ -49,12 +48,14 @@ export function GalleryPhotos({ photos, change }: { photos: PhotoTrial | null; c
         <p className="text-[13px] text-ink-muted">{photos.length ? "Chạm vào mẫu để thử. " : ""}Ảnh được lưu vào bản nháp trên thiết bị này.</p>
       </>}
       {error && <p className="min-w-0 [overflow-wrap:anywhere]" role="alert">{error}</p>}
-      {!busy && failed.length > 0 && <div className="w-full min-w-0">
+      {photos && !busy && failed.length > 0 && <div className="w-full min-w-0">
         <ul role="alert" className="max-h-32 overflow-auto [overflow-wrap:anywhere]">
           {failed.map(({file,message},i) => <li key={i}>{file.name} · {message}</li>)}
         </ul>
         <button type="button" className="min-h-11 cursor-pointer underline underline-offset-4"
-        onClick={() => void load(failed.map(entry => entry.file))}>Thử lại {failed.length} ảnh lỗi</button>
+          onClick={() => void load(failed.map(entry => entry.file))}>Thử lại {failed.length} ảnh lỗi</button>
+        <button type="button" className="ml-4 min-h-11 cursor-pointer text-ink-muted"
+          onClick={() => setFailed([])}>Bỏ qua ảnh lỗi</button>
       </div>}
     </div>
   );

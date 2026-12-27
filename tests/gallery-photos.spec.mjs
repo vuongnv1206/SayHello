@@ -35,10 +35,33 @@ try {
     })));
     await page.getByRole("alert").filter({hasText:"local-test-2.png"}).waitFor();
     assert.equal(await page.evaluate(()=>window.photoWrites),8);
-    await button("Thử lại 1 ảnh lỗi").click();
+    await button("Thử lại 2 ảnh lỗi").waitFor();
+    await button("Trở về mẫu gốc").click();
+    assert.equal(await page.getByRole("alert").filter({hasText:"broken.png"}).count(),0);
+    await button("Thử với ảnh của tôi").click();
+    await button("Thử lại 2 ảnh lỗi").click();
+    await button("Thử lại 1 ảnh lỗi").waitFor();
+    await page.getByRole("alert").filter({hasText:"broken.png"}).waitFor();
+    await button("Bỏ qua ảnh lỗi").click();
+    assert.equal(await page.getByRole("alert").filter({hasText:"broken.png"}).count(),0);
     await page.getByRole("alert").filter({hasText:"local-test-2.png"}).waitFor({state:"detached"});
     await button("Trở về mẫu gốc").waitFor();
     assert.equal(await page.evaluate(()=>window.photoWrites),9);
+    const readLibrary=()=>page.evaluate(()=>new Promise((resolve,reject)=>{
+      const request=indexedDB.open("sayhello-draft-photos");
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        const rows=db.transaction("photos").objectStore("photos").getAll();
+        rows.onerror=()=>reject(rows.error);
+        rows.onsuccess=()=>resolve(rows.result.map(({id,name,order,role})=>({id,name,order,role})));
+        db.close();
+      };
+    }));
+    const library=await readLibrary();
+    assert.equal(library.length,8);
+    assert.equal(library.filter(photo=>photo.role==="hero").length,1);
+    assert.equal(new Set(library.map(photo=>photo.name)).size,8);
     await button("Thử ảnh", card).waitFor();
     assert.equal(requests.filter(r => r.url().includes("xem-thu")).length, 0);
     await button("Xanh xô thơm", card).click();
@@ -85,6 +108,23 @@ try {
     await page.getByLabel("Tên chú rể",{exact:true}).fill("Khánh Minh");
     await page.getByLabel("Tên cô dâu",{exact:true}).fill("Ngọc Hà");
     await button("Ngày cưới").click();
+    await page.waitForFunction(()=>{
+      const calendar=document.querySelector('[aria-label="Chọn ngày cưới"]');
+      const box=calendar?.getBoundingClientRect();
+      return box && box.top>=0 && box.bottom<=innerHeight && calendar.scrollWidth<=calendar.clientWidth;
+    });
+    if(width===320){
+      const calendar=page.getByRole("dialog",{name:"Chọn ngày cưới"});
+      for(let i=0;i<12;i++){
+        await button("Tháng sau",calendar).click();
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+        assert.ok(await calendar.evaluate(el=>{
+          const box=el.getBoundingClientRect();
+          return box.top>=0 && box.bottom<=innerHeight && el.scrollWidth<=el.clientWidth;
+        }),"calendar overflow after advancing "+(i+1)+" months");
+      }
+      await button("Năm trước",calendar).click();
+    }
     await button("Năm sau").click();
     await button("15",page.getByRole("dialog",{name:"Chọn ngày cưới"})).click();
     await button("Thử ảnh", card).click();
@@ -108,6 +148,10 @@ try {
     const draft=await page.evaluate(()=>JSON.parse(localStorage.getItem("sayhello:nhap-thiep")));
     assert.deepEqual([draft.theme,draft.groom,draft.bride,draft.events[draft.main].date.slice(0,10)],
       ["hiyori-b","Khánh Minh","Ngọc Hà",selected.get("ngay")]);
+    assert.deepEqual(await readLibrary(),library);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("iframe.pointer-events-auto").contentFrame().locator('img[src^="blob:"]').first().waitFor({state:"attached"});
+    assert.deepEqual(await readLibrary(),library);
     for (const r of requests) {
       assert.ok(!r.url().includes("/anh/"));
       assert.doesNotMatch(r.postData() || "", /local-test-|data:image|blob:|multipart\/form-data/);

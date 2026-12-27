@@ -17,6 +17,8 @@ Làm trên main. Xem [hợp đồng kỹ thuật](AGENT-NOTES.md) và [quy trìn
 
 ### Studio tạo thiệp
 
+- Đợt 3.3 · `tests/gallery-photos.spec.mjs` thử hai đợt ảnh lỗi, thử lại, bỏ qua, so sánh và chuyển sang Hiyori B ở 320/390/430/1440 px. Đối chiếu mã, thứ tự và vai trò tám ảnh sau tải lại. Kiểm tra 12 tháng trên khung 320 × 568 px.
+
 - Đợt 4.2 · `tests/studio-events.spec.mjs` kiểm tra Hoàn tác xóa buổi ngay trong Lịch lễ trên Stitch 320/390/1440 px. Thử xóa buổi chính và buổi làm mốc đếm ngược riêng, kiểm tra nút biến mất khi chỉnh tiếp và đối chiếu danh sách sau tải lại.
 
 - Đợt 4.2 · `tests/studio-countdown-restore.spec.mjs` cố định đồng hồ để thử qua lại giữa giờ đã qua và sắp tới, Huỷ, Áp dụng và tải lại trên Stitch ở 320/390/1440 px. Kiểm tra đủ bốn ô số và lời âm lịch riêng.

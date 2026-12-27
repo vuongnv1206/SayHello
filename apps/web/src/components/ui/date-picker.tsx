@@ -82,11 +82,11 @@ function CalendarGrid({
       <div className="mb-3 flex items-center justify-between gap-1.5">
         <button type="button" aria-label="Tháng trước" onClick={() => onShiftMonth(-1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-line-strong hover:bg-elevated">‹</button>
         <div className="flex items-center gap-1.5 whitespace-nowrap">
-          <span className="font-[family-name:var(--font-serif)] text-[19px] font-medium whitespace-nowrap text-ink">{MONTHS[view.m - 1]}</span>
+          <span className="font-[family-name:var(--font-serif)] text-[17px] font-medium whitespace-nowrap text-ink">{MONTHS[view.m - 1]}</span>
           <div className="flex items-center rounded-[6px] border border-line bg-subtle px-1 py-0.5 text-[13px] font-medium text-accent tabular-nums">
-            <button type="button" aria-label="Năm trước" onClick={() => onShiftMonth(-12)} className="cursor-pointer px-1 text-ink-muted hover:text-ink">‹</button>
+            <button type="button" aria-label="Năm trước" onClick={() => onShiftMonth(-12)} className="inline-flex h-8 w-6 cursor-pointer items-center justify-center text-base text-ink-muted hover:text-ink">‹</button>
             <span className="px-1">{view.y}</span>
-            <button type="button" aria-label="Năm sau" onClick={() => onShiftMonth(12)} className="cursor-pointer px-1 text-ink-muted hover:text-ink">›</button>
+            <button type="button" aria-label="Năm sau" onClick={() => onShiftMonth(12)} className="inline-flex h-8 w-6 cursor-pointer items-center justify-center text-base text-ink-muted hover:text-ink">›</button>
           </div>
         </div>
         <button type="button" aria-label="Tháng sau" onClick={() => onShiftMonth(1)} className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line bg-subtle text-ink transition-colors hover:border-line-strong hover:bg-elevated">›</button>
@@ -178,7 +178,7 @@ export function WeddingDatePicker({ value, onChange, label = "Ngày cưới" }: 
           collisionPadding={12}
           align="end"
           aria-label="Chọn ngày cưới"
-          className="z-[60] w-[300px] max-w-[calc(100vw-24px)] rounded-[10px] border border-line bg-elevated p-4 text-ink shadow-[var(--shadow-card)] outline-none"
+          className="z-[60] w-[300px] max-w-[calc(100vw-24px)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto overscroll-contain rounded-[10px] border border-line bg-elevated p-2 sm:p-4 text-ink shadow-[var(--shadow-card)] outline-none"
         >
           <CalendarGrid view={view} todayIso={todayIso} selectedY={parsed?.y ?? view.y} selectedM={parsed?.m ?? view.m} selectedD={parsed?.d ?? 1} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={(y, m, d) => { onChange(toIsoDate(y, m, d)); setOpen(false); }} />
           <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5 text-[13px]">
@@ -267,7 +267,7 @@ export function WeddingDateTimePicker({ id, value, onChange, required = false }:
           onOpenAutoFocus={(e) => {
             if (document.activeElement === inputRef.current) e.preventDefault();
           }}
-          className="z-[60] w-[min(520px,calc(100vw-24px))] rounded-[10px] border border-line bg-elevated p-4 text-ink shadow-[var(--shadow-card)] outline-none"
+          className="z-[60] w-[min(520px,calc(100vw-24px))] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto overscroll-contain rounded-[10px] border border-line bg-elevated p-4 text-ink shadow-[var(--shadow-card)] outline-none"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
             <CalendarGrid view={view} todayIso={todayIso} selectedY={activeY} selectedM={activeM} selectedD={activeD} hasSelection={Boolean(parsed)} onShiftMonth={shiftMonth} onPickDate={pickDate} />
