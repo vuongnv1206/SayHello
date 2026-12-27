@@ -1343,14 +1343,8 @@ export function StudioCanvas({
       const query = new URLSearchParams(window.location.search);
       const resume = !hasAnyLoadedRef.current && !options?.forceResetCover &&
         query.get("mau") === p.theme && /^\d{1,7}$/.test(query.get("mo") || "");
-      const current = readCurrentState();
       if (themeChanged) editPosition.current = null;
-      if (readOnly && !editPosition.current && !themeChanged) editPosition.current = current;
-      const prev =
-        resume ? { opened: true, scrollY: Number(query.get("mo")) }
-        : options?.forceResetCover || themeChanged || !hasAnyLoadedRef.current
-          ? { opened: false, scrollY: 0 }
-          : !readOnly && editPosition.current ? editPosition.current : current;
+      if (readOnly && !editPosition.current && !themeChanged) editPosition.current = readCurrentState();
 
       try {
         const library = p.photoSlug ? [] : arrangeDraftPhotos(await listDraftPhotos(guestPreview), placements);
@@ -1436,6 +1430,12 @@ export function StudioCanvas({
             ? p.events.map((e) => e.address.trim()).filter(Boolean)
             : serverHints?.addresses || [],
         };
+        // Customers may open or scroll the card during the fetch and photo processing.
+        const prev =
+          resume ? { opened: true, scrollY: Number(query.get("mo")) }
+          : options?.forceResetCover || themeChanged || !hasAnyLoadedRef.current
+            ? { opened: false, scrollY: 0 }
+            : !readOnly && editPosition.current ? editPosition.current : readCurrentState();
         const patched = injectStudioHtml(rawHtml, targetSlot, {
           opened: !!pendingSection.current || prev.opened,
           scrollY: pendingSection.current ? 0 : prev.scrollY,

@@ -29,10 +29,28 @@ try {
     await color(true);
     const currentFrame=page.locator("iframe.pointer-events-auto");
     const previous=await currentFrame.elementHandle();
+    await currentFrame.contentFrame().locator("html.sh-open").waitFor();
+    // The couple keeps scrolling while the pinned layout is rendering.
+    const started = page.waitForRequest("**/api/xem-thu/");
+    const release = Promise.withResolvers();
+    await page.route("**/api/xem-thu/", async route => {
+      await release.promise;
+      await route.continue();
+    }, { times: 1 });
     await button("Ghim ảnh 1").click();
+    await started;
+    const offset = await currentFrame.evaluate(el => {
+      const win = el.contentWindow;
+      win.scrollTo({ top: 480, behavior: "instant" });
+      return win.scrollY;
+    });
+    release.resolve();
+    assert.ok(offset > 300);
     await page.waitForFunction(el=>el!==document.querySelector("iframe.pointer-events-auto"),previous);
     await color(true);
     await currentFrame.contentFrame().locator("html.sh-open").waitFor();
+    assert.ok(Math.abs(await currentFrame.evaluate(el => el.contentWindow.scrollY) - offset) < 4, "lost scroll while pinning");
+    await currentFrame.evaluate(el => el.contentWindow.scrollTo({ top: 0, behavior: "instant" }));
     await button("Tùy chọn ảnh 1").click();
     await page.getByRole("menuitem",{name:"Căn ảnh"}).click();
     await page.getByRole("slider",{name:"Thu phóng ảnh"}).press("End");
